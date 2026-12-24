@@ -239,3 +239,7 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | The wall and a trophy (v254) | `POP254.wall(b)`, `POP254.tr(id)` | `p254`: frames; its story, take it down, sell, give, fetch it back |
 | A small event (v255) | `POP255.open(id)` | `p251 p255`: a face, the text, what he would do himself, three answers with their effects |
 | What came of it, what happened before (v255) | `POP255.end(L) / log()` | `p255`: the result in the same window; the last twelve |
+| A road that comes back (v257) | `open257(k)` | the story poster (`k112 thread`, story id `th257`): its picture, a voice, take it / your way / leave it / a last word |
+| The book (v257) | `POP257.book(tab)`, `journal112()` | `jr112`: BURNING, BURNING LOW, ROADS WE WENT, OUT, EVERY CHOICE |
+| A road (v257) | `POP257.road(k)` | `rd257`: its picture, hint, what you said, whose it is; call it back: table, one of ours, a favour |
+| A last word (v257) | `show245("snuff",o)` | the candle that goes out (`m_candle`) and the closing line |

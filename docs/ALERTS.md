@@ -422,3 +422,4 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 - `z253:au` (an auditor waits for an answer), `z253:pa` (a partner has counted the cash), `z253:<id>` (a till is short) (v253). Alerts: the letter, the answer, a partner who asks, a hand in the till, the warning when the chance of an audit crosses 10 % a month.
 - `t254` (one or more of ours wait for a card), `tr254` (a stolen trophy hangs on their wall) (v254).
 - `e255` one line for all small events that wait (at most three; a heavy one is yellow) (v255).
+- v257: a side story (tip, destiny, machete, cousin, angelo, nonna, paolo, loyal, nonna22, aff44) and a road that comes back raise **no** alert: a candle on the map, a number at the Codex, the book. The chapters and the big stories keep their 🕯️ tile.

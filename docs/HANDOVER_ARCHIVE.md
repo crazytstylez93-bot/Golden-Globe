@@ -948,3 +948,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v254 (moved from the handover, Session 118)
 
 **v254 (Session 118; on the work branch, not in `main`) — who they become.** 🃏 190 talent cards for life: whoever rises draws three (his skill, what he lived, a wild one) and one stays. New ladders of work for drivers, truckers, pilots, captains, guards, cooks, enforcers. 🖼️ Trophies on the walls of safe houses: stolen, fetched back, sold, given. A rival chief who survives comes back with a scar and a name (`python3 tools/codemap.py v254`).
+
+## v255 (moved from the handover, Session 119)
+
+**v255 (Session 118; on the work branch, not in `main`) — the 250 small events.** About eight a year, from people, streets and loads we really have. One line in Needs you, three wait at most, no clock; a small window with a face, three answers and what each does; left alone the man settles it by his character; a switch for the small ones (`python3 tools/codemap.py v255`). **The action plan is built whole.**

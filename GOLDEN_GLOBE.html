@@ -32936,10 +32936,7 @@ function receipt112(C,N,c,o,k){if(MAPWIN||QUIET13())return;const f=layer112();co
 		const tick=now=>{const p=Math.min(1,(now-t0)/D),v=x.v*(1-Math.pow(1-p,3)),val=Number.isInteger(x.v)?Math.round(v):Math.round(v*10)/10;if(val&&p<1)tn.textContent=x.fmt(val);if(p<1)requestAnimationFrame(tick);else tn.textContent=x.fmt(x.v);};requestAnimationFrame(tick);});
 	let hold=0;e.onmouseenter=()=>{hold=1;clearTimeout(RC112);};e.onmouseleave=()=>{hold=0;RC112=setTimeout(()=>e.remove(),3000);};RC112=setTimeout(()=>{if(!hold)e.remove();},V112.keep);}
 /* ---------- the story so far ---------- */
-function journal112(){const J=(G.journal||[]).slice().reverse().slice(0,80);
-	const body=J.length?`<div class="jl112">${J.map(x=>`<div class="je112"><em>${esc(fmtDate(x.day,1))}</em><b>${link76(x.title||"")}</b><span>${link76(x.text||"")}</span></div>`).join("")}</div>`:`<p class="ex78p">Nothing yet: every choice you make in a story is written here.</p>`;
-	pop62("jr112",{ic:"📖",kick:"THE STORY SO FAR · "+J.length+" CHOICE"+(J.length===1?"":"S"),title:"Every choice you made",body,w:1100,cls:"jr112p",foot:"<span></span>"+btn62("◀ BACK TO THE STORY","","jb112")});
-	const b=$("#jb112");if(b)b.onclick=()=>{try{back110();}catch(e){$("#alClose").click();}};}
+function journal112(){/* v257 (in place): the list of choices is one leaf of the book */POP257.book();}
 document.addEventListener("click",e=>{const j=e.target.closest&&e.target.closest("[data-jr112]");if(j){e.preventDefault();e.stopPropagation();journal112();}},true);
 /* ---------- hooks ---------- */
 {const _p=popup;popup=function(o){const r=_p.apply(this,arguments);try{if(o&&!DRY112)build112(o);}catch(e){console.warn("v112",e);}return r;};}
@@ -52945,6 +52942,540 @@ SC245.fire.key="mood_fire";
 /* the three cards lie behind the window that asks which one stays */
 const ban256=()=>HAVE181.m_cards===1?`<img class="cb256" alt="" draggable="false" src="${url181("m_cards")}">`:"";
 /* ===================== end v256 ===================== */
+/* ===================== v257: the sleeping stories — what you leave lying finds its own way back (Session 119) =====================
+   (the owner: "never pushed constantly by alerts ... they come back by themself in other flavorfull ways unless the choise states that we do not want it")
+   Every road of a named story is a door: open, asleep or closed. A road that was not taken falls asleep and comes back later in another scene, another
+   place, at another price. A clear last word ends it, and the scene says so without saying it. Side stories raise no alert any more: a small candle on the
+   map, a line on the person's page, one number at the Codex. 📖 THE STORY SO FAR is the book: what burns, what burns low, what is out, where we went.
+   State G.v257 (lazy): th {road: {s low | lit | out | went | gone, d day, n how often it came back, sv scenes seen, vi the scene now, nx not before,
+   sn our answer then, by how it ended, why a line that opens the scene, bn cheaper by, who carried it, h an heir}}, q side stories that wait
+   [{id, arg, dist, d}], er errands [{k, n, u}], lt the day of the last light, st {ch, own, d} what was last noticed, df what the good coats add. */
+const V257={                       /* every number is a proposal and stands in the ⓘ */
+	first:[18,22],                 /* a road not taken comes back 18 to 40 days later */
+	again:[45,45],                 /* left lying again: 45 to 90 days */
+	gap:9,                         /* days between two roads that come back */
+	lit:3,                         /* roads that wait at the same time */
+	max:3,                         /* so often it comes by itself; then it waits in the book */
+	dear:[1,1.25,1.5],             /* the second and third time it costs more and gives more */
+	grow:[[0,1],[4,1.5],[8,2.5],[14,4]],   /* from this chapter on, sums times this */
+	big:6,                         /* from this chapter on a road skips its smallest scene */
+	stir:30,                       /* days between two happenings that wake a road */
+	table:1500,                    /* a table of our own */
+	send:[3,3],cut:.05,cutMax:.3,  /* an errand of 3 to 6 days; each point of charm and negotiation makes it 5% cheaper, 30% at most */
+	fav:.25,                       /* a favour called in makes it 25% cheaper */
+	iron:[0,8,14]};                /* the crate of iron: every house of ours is so much harder to break into */
+const day257=()=>Math.floor(G.t||0),fr257=(...a)=>frac(G.seed,"th257",...a);
+/* ---------- 1. the roads: what was left lying in every named story, and the three ways each comes back ----------
+   s the story, tk the answers that take the road, cl the answers that end it {answer: [the hint under it, the last line]}, p whose it is, at where,
+   pic the picture, lo the line when it falls asleep, hi what the book says, r the three scenes, a and b the two ways to take it [name, words, work],
+   c leaving it for later, d the last word, out the last line, q a voice, end when it is no road any more, on when it may come. */
+const N257={paolo:"Uncle Paolo Virelli",nonna:"Nonna “Mamma Lupa” Virelli",elena:"Elena Virelli",serena:"Serena Virelli",angelo:"Angelo Virelli",frankie:"Francesco “Frankie” Virelli",lucia:"Aunt Lucia Virelli",carmela:"Aunt Carmela “Mel” Virelli",
+	sal:"Salvatore “Sal” Bianchi",adri:"Adriano “Adri” Romano",vic:"Vittorio “Vic” Bellini",lex:"Alessio “Lex” Taviani",art:"Arturo “Art” Velásquez",flick:"Felix “Flick” Mendoza",machete:"Mateo “Machete” Garza",emilio:"Emilio Rivera",ice:"Isandro “Ice” Mena",rook:"Ruben “Rook” Hernández",javi:"Javier “Javi” Delgado",giulia:"Giulia Marino",salvito:"Salvador “Salvito” Rivas"};
+const TH257={
+"open.paolo":{dies:1,s:"open",tk:"a",p:"paolo",at:"sla",pic:"story_paolo",t:`Uncle Paolo's Trust`,
+	lo:`Paolo dries your glass last and puts it back on the shelf, where he can reach it.`,hi:`Paolo closes the shop alone on Saturdays, and he is not as young as he says.`,
+	r:[[`The Freezer Door`,[`It is past eleven and the big freezer has died, with four hundred pounds of dough and cheese behind the door. Paolo has not called a repairman. He has called you.`,`"I do not need a boss tonight," he says. "I need a nephew with two arms."`],"b_piz"],
+		[`What Elena Saw`,[`{Elena} stops you on the church steps and holds on to your sleeve. "He carries flour for the baker on Vermont. At four in the morning. To pay a bill he will not talk about."`,`She lets go. "He thinks I sleep."`],"mood_church"],
+		[`Thirty Years to the Day`,[`Thirty years ago tonight Paolo lit the oven for the first time. Sixty people are coming, two waiters are not, and the wine man wants his money before he unloads a bottle.`,`On the big table there is one card with no name on it. Paolo turns it over when he sees you: it says Luis.`],"m_dinner"]],
+	a:[`Take off your jacket and help him`,`No talk, no speeches. You work beside him until it is done.`,x=>{x.trust(["paolo"],5);x.trust(["elena"],2);x.resp(1);x.path(`Uncle Paolo's Trust`,`Paolo noticed. The shops are yours to use, a little at a time, if you never make him regret it.`);}],
+	b:[`Pay for it before he can say no`,`The bill is gone by morning. He will know who it was.`,x=>{x.pay(9000);x.trust(["paolo"],3);x.img(1);x.path(`Uncle Paolo's Trust`,`Paolo noticed. The shops are yours to use, a little at a time, if you never make him regret it.`);}],
+	c:[`Not this week`,`"Go, go," he says. "It stood here before you, it will stand here on Sunday."`],d:[`Tell him it is time to sell`,`An old shop, an old man. Somebody has to say it.`,x=>{x.trust(["paolo"],-8);}],
+	out:`Paolo wipes the counter from one end to the other, slowly, and hangs his apron on the hook that used to be yours.`,q:["Elena",`He keeps a plate warm for you. He would die before he told you that.`]},
+
+"open.street":{s:"open",tk:"b",p:"art",at:"sla",pic:"m_contact",t:`The faces from the kickback`,
+	lo:`On 62nd the music goes on without you. Somebody keeps a folding chair free until two.`,hi:`Art, Emilio and Flick still drink three streets from the pizzeria.`,
+	r:[[`A Dead Battery on Florence`,[`A Civic with one blue door has died in front of the pizzeria, right where the delivery van has to stand. {Emilio} has his head under the hood, {Art} is holding a phone for light, and neither of them knows anything about cars.`,`Art looks up at the sign. "Virelli," he reads. "You're the one who didn't come."`],"b_piz"],
+		[`Paint on the Shutter`,[`{Flick} is painting your shutter at five in the morning. Not a tag: a wolf, three colours, better than anything on the block. He does not run when you unlock the door.`,`"Your grandmother paid me in veal," he says. "Said it was a present for you. Art is asleep in the car. He'll want coffee."`],"mood_night"],
+		[`The Same Chairs, Years Later`,[`The folding chairs from that night still stand in the yard on 61st. {Art} has kept every number he ever got there, and half of those people run something now.`,`"You were the only one in the street who never came," he says. "They still ask me about you. Should I tell them you are coming?"`],"story_clip"]],
+	a:[`Coffee and cannoli for everybody`,`You sit down with them and ask nothing. That is how people start to talk.`,x=>{x.cred(3);x.meets(["art","emilio","flick","javi"]);x.path(`Faces on Hoover`,`Art, Emilio and Flick know you are looking for something. Street people remember who asked quietly.`);}],
+	b:[`Give them something to do`,`An errand each, paid in cash, no questions. You learn who comes back with the change.`,x=>{x.pay(1500);x.cred(5);x.meets(["art","emilio","flick","javi"]);x.loy(["art","emilio","flick"],3);x.path(`Faces on Hoover`,`Art, Emilio and Flick know you are looking for something. Street people remember who asked quietly.`);}],
+	c:[`Give them a push and a wave`,`They drive off laughing. They know where the oven is.`],d:[`Call them a tow truck and go inside`,`You do not need boys with one blue door.`,x=>{x.cred(-2);}],
+	out:`Art writes your number on the wall of the bus stop, looks at it, and crosses it out before the bus comes.`,q:["Javi",`Everybody you'll ever need was in that yard, Luis. Holding a paper plate.`],end:()=>["art","emilio","flick"].every(k=>G.met[N257[k]])},
+
+"open.adri":{s:"open",tk:"d",p:"adri",at:"dtla",pic:"story_adri",t:`A word with Adri`,
+	lo:`Vic waits ten minutes with the engine running. Then he drives off slowly, the way people do who will pass by again.`,hi:`Vic buys his bread on Florence. Where Vic is, Adri is never far.`,
+	r:[[`The Second Pew`,[`A funeral at San Sepolcro, for a man you never met. The man beside you in the second pew sings every word and never looks at the book. It is Adri Romano.`,`"You sit where my cousin used to sit," he says when the bells start. "He asked too many questions. You ask none. Walk with me."`],"m_funeral"],
+		[`The Wrong Delivery`,[`Forty boxes of blood oranges arrive at the pizzeria. Nobody ordered them. On the top one lies a card with an address off Alameda and one word: "Mistake?"`,`{Paolo} looks at the oranges, then at you. "People who make such mistakes," he says, "do not make mistakes."`],"story_adri"],
+		[`He Comes to You`,[`Adri Romano parks his own car, which he never does, and takes the table by the window, which he never does. He eats his whole plate before he speaks.`,`"They told me about you when you were nobody," he says. "I said: later. Now it is later."`],"m_dinner"]],
+	a:[`Ask him for work`,`Not money, not a promise. Work.`,x=>{x.meets(["adri","vic"]);x.resp(2);x.heat(1);x.path(`A Word with Adri`,`Adri listened and said nothing. The Italian crew may come back with a first job, or a test.`);}],
+	b:[`Bring him something first`,`A wrapped box, a bottle from his father's village. You ask for nothing at all.`,x=>{x.pay(4000);x.meets(["adri","vic"]);x.resp(3);x.loy(["adri"],6);x.path(`A Word with Adri`,`Adri listened and said nothing. The Italian crew may come back with a first job, or a test.`);}],
+	c:[`Nod, and keep your hands in your pockets`,`He nods back. That is a conversation too.`],d:[`Tell him you work alone`,`You say it kindly. You say it once.`,x=>{x.resp(2);}],
+	out:`Adri shakes your hand the way he shakes a stranger's, and lets go first. If you two ever sit at one table, it will be business, and he will bring a witness.`,q:["Vic",`Adri never asks. He only leaves the door open and watches who feels the draught.`],end:()=>!!G.met[N257.adri]},
+
+"open.night":{s:"open",tk:"c",p:"javi",at:"sla",pic:"story_clip",t:`The night on 62nd`,
+	lo:`Destiny holds the phone up so you can hear the crowd, and leaves the line open a while.`,hi:`Destiny still throws a party every time somebody gets out, gets married or gets away.`,
+	r:[[`Destiny's Birthday`,[`Destiny turns the parking lot behind the car wash into a dance floor: two trucks with their lights on, a DJ who owes her money, and half of Hoover in clean shoes.`,`She pulls you out of the car by the collar. "One night, Luis. One. They all think I made you up."`],"mood_night"],
+		[`Javi's Side Bet`,[`{Javi} has told a yard full of people that Luis Virelli can drink any man on 62nd under the table. He says it was the only way to get out of there alive.`,`"I put money on you," he adds. "Not my money."`],"story_clip"],
+		[`The Block Party`,[`The city has closed 62nd for the afternoon. Nobody at the city knows who asked for it. Grills, trumpets, old men with dominoes, and at the end of the street an empty stage.`,`"They want you up there," Destiny says. "Not long. Long enough to be told about."`],"mood_night"]],
+	a:[`Go, and dance badly`,`They will laugh with you. That lasts longer than fear.`,x=>{x.cred(5);x.heat(2);x.path(`The Night on 62nd`,`A clip of your night is going around. In South LA, the wrong video can start a war.`);}],
+	b:[`Pay for the whole street`,`Every plate, every bottle, every grandmother's taxi home.`,x=>{x.pay(3500);x.cred(6);x.img(2);x.hold("sla",3);x.path(`The Night on 62nd`,`A clip of your night is going around. In South LA, the wrong video can start a war.`);}],
+	c:[`Send a crate of beer and your love`,`She drinks one for you and keeps one cold.`],d:[`Tell her you have grown out of this`,`Parties are for people who have time.`,x=>{x.cred(-2);x.resp(1);}],
+	out:`Destiny laughs at that, a little too long. Then she takes your name off the wall behind her bar and hangs up a mirror.`,q:["Destiny",`You can be rich and boring later. Rich and boring waits for everybody.`]},
+
+"clip.salvito":{s:"clip",tk:"d",cl:{c:[`On 62nd a man reaches for the switch of his porch light.`,`Salvito watches your clip once, hands the phone back and switches off his porch light. Nobody on his block says your name again.`]},p:"salvito",at:"sla",pic:"story_clip",t:`Face to face with Salvito`,
+	lo:`Salvito lets it be known that he drinks his coffee outside, on the corner, at nine. Every morning.`,hi:`Salvito has his coffee on the corner at nine. Everybody knows it, so everybody knows he wants it known.`,
+	r:[[`Two Barbers, One Chair`,[`The barber on Slauson has one chair free. In the other, under the towel, sits Salvador Rivas, and he knows you by your shoes.`,`"The boy from the video," he says into the steam. "Sit. If I wanted to hurt you I'd have picked a better haircut."`],"story_clip"],
+		[`His Mother's Oven`,[`An old lady stands at your counter with a cake that will not rise. {Paolo} saves it in ten minutes. She pays with a kiss, and outside a black car opens its door for her.`,`Next day the box comes back, washed, with a note: "She says you are good people. I would like to hear it from you. S. Rivas."`],"b_piz"],
+		[`Between Two Kings`,[`Salvito does not send a boy any more. He stands in your door himself, hat in his hand, a grey hair or two he did not have that Monday.`,`"I crossed out your name once, in my head," he says. "It keeps coming back. Let us talk like people who own something."`],"m_deal_gang"]],
+	a:[`Sit down and explain it`,`No crew, no phone, both hands on the table.`,x=>{x.rel("f13",8);x.resp(3);x.spot("sla","f13");}],
+	b:[`Bring a gift from the oven`,`Bread first, business after. His mother's favourite.`,x=>{x.pay(2500);x.rel("f13",14);x.resp(2);}],
+	c:[`"Another morning"`,`"I am here at nine," he says. "I am always here at nine."`],d:[`Tell him the street is yours now`,`You say it with his whole block listening.`,x=>{x.rel("f13",-12);x.fear(2);}],
+	out:`Salvito turns his cup upside down on the saucer. The next morning there is no table on that corner, and no chair.`,q:["Art",`He'll forgive a bullet before he forgives being ignored.`]},
+
+"window.glass":{s:"window",tk:"cd",p:"flick",at:"sla",pic:"story_window",t:`Who threw the brick`,
+	lo:`Paolo keeps the brick. He uses it to hold the back door open, and he looks at it every night.`,hi:`The brick still holds the back door open. Somebody cut a letter into the bottom of it.`,
+	r:[[`The Glazier Remembers`,[`The glazier comes back for his ladder and stands a moment too long. "Same night, I fixed another window," he says. "Four streets up. Same bricks. A pallet of them in the yard, and one missing."`,`He folds his ladder. "I didn't say anything then. You didn't ask."`],"story_window"],
+		[`A Man in the Confessional`,[`The priest at San Sepolcro cannot tell you what he heard. He can tell you that a man cried about a window, that he lives above the tyre shop, and that his penance is to say it to your face.`,`He looks at his shoes. "I may have told you too much."`],"mood_church"],
+		[`The Brick Comes Home`,[`A man of forty puts a photograph on your counter: himself, younger, laughing, in front of a yard full of bricks. "They paid me twenty dollars," he says. "I have thought about that kitchen light every year since."`,`He has brought an address. He thinks you should know who paid him.`],"m_contact"]],
+	a:[`Take the address, thank him`,`You never raise your voice. He tells you more than you asked.`,x=>{x.spot("sla");x.cred(2);x.hon(1);}],
+	b:[`Follow it to the end`,`{Flick} reads the walls from there to the man who gave the order.`,x=>{x.pay(3000);x.spot("sla");x.spot("sla");x.cred(3);}],
+	c:[`"Let me think about it"`,`The brick goes back under the door.`],d:[`Throw the brick away`,`Over the fence, into the dark. Glass is only glass.`,x=>{x.hon(3);x.trust(["paolo"],3);}],
+	out:`Paolo hears it land. He closes the back door, for the first time in months, and finds that it stays shut by itself.`,q:["Flick",`Walls talk, Luis. Bricks just take longer.`]},
+
+"adri.corner":{s:"adri",tk:"c",p:"adri",at:"dtla",pic:"story_adri",t:`A corner from Adri`,
+	lo:`Adri turns the page of his ledger and leaves his thumb in the old one.`,hi:`Adri has more corners than people he trusts. That never lasts long.`,
+	r:[[`The Man on the Corner Went Home`,[`{Vic} buys a paper he does not read. "The man on the corner by the trucks went home to Bari," he says. "His mother. Or the police. With him it is always one of the two."`,`He folds the paper. "Adri has not said a name yet. I noticed he was looking at the pizza box."`],"pop_corner"],
+		[`Somebody Said Yes`,[`A gang took the corner you did not take. Adri gave it to them because nobody else had asked. Now they are short every Friday, and Adri does not like short.`,`"I should have waited for you," he says on the phone. For Adri that is a love letter.`],"story_adri"],
+		[`Not One Corner`,[`Adri lays a map over the crate, weights it with two oranges and an ashtray, and draws a circle with a pen that costs more than your first car.`,`"You were too polite to ask for this when you were small," he says. "So ask me now, when you are big."`],"m_deal_cartel"]],
+	a:[`Take it, and pay on Fridays`,`A place, not a wage. On time, every time.`,x=>{x.hold("sla",6);x.resp(2);x.meets(["adri"]);x.path(`A Corner from Adri`,`Adri promised to look away when Bone 17 moves on a corner near his trucks.`);}],
+	b:[`Pay him for the ground at once`,`Then it is yours, and nobody counts your Fridays.`,x=>{x.pay(12000);x.hold("sla",12);x.cred(2);x.meets(["adri"]);x.path(`A Corner from Adri`,`Adri promised to look away when Bone 17 moves on a corner near his trucks.`);}],
+	c:[`"Give it to somebody until I am ready"`,`"Until," Adri repeats, and writes the word down.`],d:[`Tell him you take corners yourself`,`You do not need to be given anything.`,x=>{x.fear(2);x.resp(1);}],
+	out:`Adri takes his thumb out of the ledger. The page falls shut, and he uses the book to press a flower for his mother.`,q:["Vic",`He gives a corner the way other men give a daughter.`]},
+
+"adri.iron":{s:"adri",tk:"d",p:"lex",at:"dtla",pic:"room_inside",t:`The crate of iron`,
+	lo:`Somebody pushes a long crate back into the shade with his foot. He does not put the lid on.`,hi:`There is still a crate in Adri's warehouse with nobody's name on it.`,
+	r:[[`Too Heavy for Oranges`,[`{Lex} drives a van that hangs low on its springs. "Four stops tonight," he says, "and one of them has just been arrested. I cannot drive back with this."`,`He opens the back a hand's width. Under the oranges it smells of oil.`],"k_dock"],
+		[`The Widow's Cellar`,[`A widow in Mid City wants her cellar empty before the new tenants come. Her husband collected tools, she says, heavy ones, and she has never opened the crate.`,`{Lex} has. "Adri sold it to him," he says. "It never left the paper."`],"mood_night"],
+		[`An Army Is Moving House`,[`A guarded depot gets a new roof, and for one night the old inventory lies on a truck without a list. {Lex} knows the driver, the road and the hour.`,`"This is not for a boy who is afraid of bricks," he says. "This is for a man with houses."`],"k_wh"]],
+	a:[`Take the crate`,`It goes behind a false wall. The men sleep better, and so do the doors.`,x=>{x.pay(3000);x.iron(1);x.fear(2);x.heat(2);}],
+	b:[`Take it and ask for a teacher too`,`Iron is nothing without somebody who knows when to leave it alone.`,x=>{x.pay(8000);x.iron(2);x.fear(3);x.heat(2);}],
+	c:[`"Drive on, and come past again"`,`He pulls the oranges back over it. The van groans away.`],d:[`Not in my houses`,`You say it so that everybody in the room can hear it.`,x=>{x.hon(3);}],
+	out:`Lex nails the lid on, eight nails, and writes FARM TOOLS on it in big honest letters. The crate goes to somebody who grows things.`,q:["Lex",`You never want it. You only want to know where it is.`]},
+
+"price.vic":{s:"price",tk:"abc",cl:{d:[`Vic is already folding the napkin.`,`Vic folds the napkin along the number, puts it in his pocket and pays for both coffees.`]},p:"vic",at:"dtla",pic:"story_price",t:`Vic's number on the napkin`,lo:``,hi:``,r:[]},
+
+"price.ice":{s:"price",tk:"c",p:"ice",at:"midc",pic:"room_evid",t:`Ice and his little scale`,
+	lo:`Across the street a thin man in a clean apron closes a small case and looks at his watch.`,hi:`Half the city buys by eye. Ice buys by weight, and he keeps a list of who was cheated.`,
+	r:[[`Something Tastes Wrong`,[`A crew in Mid City got sick from their own bag. Nobody died, everybody talked. The man who told them why is called {Ice}, and he found it with a teaspoon and a kitchen scale.`,`"You bought from the same people," he says at your counter. "Do you want to know, or do you want to sleep?"`],"room_evid"],
+		[`The Chess Tables`,[`{Ice} plays chess in MacArthur Park against men twice his age and beats them without looking at the board. He looks at you instead.`,`"You paid a price for something you never tested," he says. "In chess we call that a gift."`],"mood_night"],
+		[`A Laboratory With No Name`,[`{Ice} has been offered a white room by people who do not give their names. He came to you first. He does not say why.`,`He puts his little case on your table, between the salt and the pepper. "They would own me," he says. "You would only employ me."`],"k_lab"]],
+	a:[`Let him test what you have`,`Slow, silent, exact. He writes a number and turns the paper around.`,x=>{x.meets(["ice"]);x.resp(1);x.loy(["ice"],4);}],
+	b:[`Buy him the good scale`,`Swiss. He holds it like other men hold a child.`,x=>{x.pay(5000);x.meets(["ice"]);x.loy(["ice"],12);x.resp(2);}],
+	c:[`"I sleep well, thank you"`,`"For now," he says, and moves a pawn.`],d:[`Tell him you trust your friends`,`You do not need a man with a scale between you and them.`,x=>{x.hon(2);x.cred(1);}],
+	out:`Ice cleans his spoon with a white cloth, lays it in the case and turns the little key. He offers you a draw, and you see that he means goodbye.`,q:["Ice",`Friends lie to be kind. A scale has no friends.`],end:()=>!!G.met[N257.ice]},
+
+"wax.rook":{s:"wax",tk:"cd",p:"rook",at:"ela",pic:"story_wax",t:`Rook's tricks`,
+	lo:`Rook wipes his hands and leaves the garage door open by the width of one candle.`,hi:`Rook never stops at one idea. The candles were only the ones he wanted to show.`,
+	r:[[`The Dog That Sat Down`,[`A police dog sat down in front of the wrong car on Atlantic, and the whole street watched it wag its tail. {Rook} was standing across the road, writing in a little book.`,`"He likes wax now," he tells you. "I have been feeding him candles for a month."`],"story_wax"],
+		[`Easter Orders`,[`The church needs three hundred Easter candles and its own man is ill. {Rook} has offered to help, for nothing. The sister cried with joy.`,`"Three hundred," he says to you, very softly. "And not one dog in the city that would dare."`],"mood_church"],
+		[`The Whole Truck`,[`{Rook} has built a truck that weighs exactly what the paper says it weighs, empty or full. He has driven it over the scales at the border eleven times for fun.`,`"Bumpers are for boys," he says. "Shall I show you what I do for men?"`],"k_wh"]],
+	a:[`Buy the next trick`,`Wax, water and patience. Fewer of your loads are found.`,x=>{x.pay(8000);x.wax(9);x.loy(["rook"],3);}],
+	b:[`Buy Rook`,`A garage with your key in the door. Nobody else gets his ideas.`,x=>{x.pay(20000);x.wax(12);x.meets(["rook"]);x.loy(["rook"],8);x.fear(1);}],
+	c:[`"Keep it warm for me"`,`"Wax does not mind waiting," says Rook.`],d:[`"Not with the church"`,`You put his candle back in its box.`,x=>{x.hon(4);x.trust(["lucia","carmela"],4);}],
+	out:`Rook looks at the candle for a while. Then he lights it, an ordinary candle after all, and carries it across the yard to the side altar.`,q:["Rook",`Everybody looks inside a thing. Nobody looks at what it's made of.`],end:()=>((G.flags||{}).wax||0)>=12},
+
+"proxy.fuse":{s:"proxy",tk:"cd",p:"machete",at:"sla",pic:"story_proxy",t:`The war next door`,
+	lo:`Machete puts the matchbox on your table and does not pick it up again when he leaves.`,hi:`The matchbox still lies in your drawer. The two sides have not stopped counting each other's dead.`,
+	r:[[`Same Funeral Home, Same Hour`,[`Two families, two coffins, one funeral home, and a clerk who wrote both names at eleven o'clock. Forty men from each side stand on the same pavement and look at each other's hands.`,`{Machete} has parked across the street with the windows down. "One loud noise," he says. "A dustbin would do it."`],"m_funeral"],
+		[`They Hire the Same Man`,[`A man who sells information comes to you, very pale. Both sides are paying him, and both have asked him the same question about the other: when do they sleep?`,`"I cannot answer both," he says. "You could. You could answer both."`],"story_proxy"],
+		[`The Treaty`,[`The two sides want peace, for the first time in twenty years, and they need a room with no history. They ask for yours.`,`{Machete} looks at the long table, the two rows of chairs, the one door. "You will never have them closer together," he says.`],"m_deal_gang"]],
+	a:[`Tell each side what it fears`,`A word to the left, a word to the right. Both pay, both thank you.`,x=>{x.cash(6000);x.cred(2);x.two(3);}],
+	b:[`Drop the dustbin`,`You are three streets away when it starts, with witnesses and a coffee.`,x=>{x.wound(1.2);x.fear(2);x.heat(4);x.path(`The Fuse`,`Somebody started the war in South LA. If they ever find out who, it will be you.`);}],
+	c:[`Close the drawer again`,`The matches stay dry. So does the quarrel.`],d:[`Give the matches back`,`"No more mothers at that funeral home," you say. "Not from me."`,x=>{x.hon(5);x.two(5);}],
+	out:`Machete strikes the matches one after the other, all of them, and watches each one burn down to his thumb. Then he nods and asks what is for dinner.`,q:["Machete",`I like wars I don't have to attend.`]},
+
+"nonna.house":{dies:1,s:"nonna",tk:"c",p:"nonna",at:"sla",pic:"story_nonna",t:`Nonna's question`,
+	lo:`Nonna puts the lid back on the pot and turns the flame down to almost nothing.`,hi:`Nonna asked you something in her kitchen. She has not asked again. She has only started setting one plate more.`,
+	r:[[`The Loose Tile`,[`Nonna has found the loose tile behind the stove, and what lies under it. She has not touched it. She has put a saucer on top, with a sprig of basil, so that nobody steps there.`,`"I am mopping on Thursday," she says. "I thought you might want to know."`],"story_nonna"],
+		[`The County Letter`,[`The letter from the county lies under the sugar bowl again. {Lucia} read it to her aloud, twice, because Nonna said her glasses were at the shop. Her glasses were on her nose.`,`"Such a big number for such a small house," Nonna tells the soup.`],"story_nonna22"],
+		[`The Key on a Ribbon`,[`Nonna gives you the key of the house on a red ribbon. "I want to leave a clean house," she says, "and I do not mean the floors."`,`She has never asked you for anything in your life. You look at the key and see that this is the asking.`],"m_mass"]],
+	a:[`Carry it all out tonight`,`Every envelope, every bag, every box that is not hers.`,x=>{x.heat(-4);x.trust(["nonna"],4);x.path(`Clean Kitchen`,`The family house is clean. Whatever happens, they can say they never saw a thing.`);}],
+	b:[`Carry it out, and pay the house off`,`The county, the roof, the boiler. She will find the papers under the sugar bowl.`,x=>{x.pay(14000);x.heat(-4);x.trust(["nonna"],8);x.img(1);x.path(`Clean Kitchen`,`The family house is clean. Whatever happens, they can say they never saw a thing.`);}],
+	c:[`"After Sunday, Nonna"`,`She has heard that one from three generations. She stirs.`],d:[`Tell her the truth`,`All of it. With your hand on the table, where she can see it.`,x=>{x.hon(5);x.trust(["nonna"],-6);}],
+	out:`Nonna turns the flame off, takes your face in both hands and says a prayer you do not know. She sets the right number of plates that night, and every night after.`,q:["Aunt Lucia",`She knows. She has always known. She wants to be told by you and not by a policeman.`]},
+
+"angelo.van":{dies:1,s:"angelo",tk:"bc",cl:{d:[`Paolo's voice carries through two walls and a closed door.`,`Angelo hangs the van keys on the nail by the door. He never looks at that nail again.`]},p:"angelo",at:"sla",pic:"story_angelo",t:`Angelo and the van`,
+	lo:`Angelo shrugs, but he has cleaned the van, and he leaves the passenger seat empty.`,hi:`Angelo takes the long way home every night, past every door of yours, slowly.`,
+	r:[[`The Car in the Mirror`,[`Angelo comes in with a pizza he did not deliver. "Grey Ford," he says. "Two men. They followed me from Hoover to the bridge, so I took them to the other bridge, and then to the ocean."`,`He puts the box down. "They are still at the ocean. I am not stupid, cugino. I told you that."`],"mood_cops"],
+		[`{Serena}'s Bill`,[`{Serena} puts a repair bill on your counter: one bumper, one door, one mirror. "He drove between a drunk and a woman at the bus stop," she says. "He told me it was a pole."`,`She has not decided if she is angry. "He needs a real job, Luis. One where somebody pays for the mirror."`],"story_angelo"],
+		[`Twelve Vans`,[`Angelo has written it out on the back of a menu: twelve vans, one yard, one clean company, his name on the lease and your name nowhere.`,`"You never let me in," he says. "Fine. I will build something outside, and you can be my customer."`],"k_front"]],
+	a:[`Give him the clean job`,`Paper, wages, a pension, a boss who shouts. Everything real.`,x=>{x.trust(["angelo"],6);x.trust(["serena"],3);x.img(1);}],
+	b:[`Put money in his own company`,`He signs with his full name, in a tie that belongs to Paolo.`,x=>{x.pay(12000);x.trust(["angelo"],10);x.trust(["serena","paolo"],3);x.img(3);}],
+	c:[`"Drive carefully, cugino"`,`"Always do," he says, and takes the long way home.`],d:[`Send him to the uncle in Fresno`,`Two hundred miles of oranges between him and your life.`,x=>{x.trust(["angelo"],-6);x.trust(["paolo"],4);x.hon(2);}],
+	out:`Angelo packs one bag. On the seat of the van he leaves the little saint from the dashboard, face down.`,q:["Serena",`Give him something clean to be proud of, or he will find something dirty.`]},
+
+"paolo.books":{dies:1,s:"paolo",tk:"cd",cl:{a:[`Paolo closes the book with both hands.`,`Paolo ties a string around the book and puts it behind the flour, on the shelf nobody reaches by accident.`]},p:"paolo",at:"sla",pic:"story_paolo",t:`Paolo's second book`,
+	lo:`Paolo writes the small number with a pencil. The pen stays in his shirt.`,hi:`Paolo writes the weddings with a pencil. A pencil can always be made darker.`,
+	r:[[`Too Many Weddings`,[`{Elena} has counted the weddings of Los Angeles in the newspaper. "There are many more than we cook for," she says, and pushes the page across. "It would not look strange. It looks strange that we have so few."`,`Paolo studies the ceiling. He does not say no to the ceiling.`],"story_paolo"],
+		[`The Feast of San Gennaro`,[`For ten days the parish eats in the street and nobody on earth can say how many sausages were sold. Paolo has the permit, the grill and a face like Good Friday.`,`"One book for the priest," he says. "One book for you. I will hold them in different hands."`],"m_feast"],
+		[`A Hall With Two Hundred Chairs`,[`Paolo has found a banquet hall with two hundred chairs and a kitchen he keeps calling "the ship". He has already been there three times. He says he was passing.`,`"A hall like this," he says to nobody, "has a very thick book."`],"m_wedding"]],
+	a:[`A little more, never more than the tables`,`The pencil goes over the number once more.`,x=>{x.wash(20000);x.trust(["paolo"],1);}],
+	b:[`Give him the pen`,`Everything the books can carry. People may ask how.`,x=>{x.pay(10000);x.wash(35000);x.heat(2);x.trust(["elena"],3);}],
+	c:[`"Leave it as it is"`,`He sharpens the pencil and puts it behind his ear.`],d:[`Stop, and burn the second book`,`From tonight the shops are only shops.`,x=>{x.wash(0);x.trust(["paolo","elena"],10);x.hon(4);x.heat(-3);}],
+	out:`Paolo feeds the pages to the pizza oven one by one. The Margherita that night is the best he ever made, and he never makes it quite like that again.`,q:["Elena",`An honest book and a dishonest one weigh the same. I have carried both.`]},
+
+"renta.book":{s:"renta",tk:"",cl:{d:[`He has a long walk home, and he counts the streets.`,`He walks home in his pressed shirt. At the third corner he takes the little notebook out and drops it down a drain.`]},p:null,who:`The collector`,at:"sla",pic:"story_renta",t:`The collector's notebook`,
+	lo:`The collector writes something in his little notebook, tears out the page behind it and looks at you for a second.`,hi:`He writes everything down: who pays, who is late, who sits above whom.`,
+	r:[[`Laundry Day`,[`The collector's shirts are at the same laundry as {Sal}'s. He is standing there in his undershirt when his boss drives by, and he hides behind the dryers next to you.`,`"Eleven years," he says between the sheets. "Eleven years I carry their money, and I wash my own shirt."`],"mood_night"],
+		[`He Is Ten Dollars Short`,[`He comes on the right day, at the right hour, with the wrong face. Somebody upstairs has counted, and ten dollars are missing. He did not take them. That does not matter.`,`"They will ask me tomorrow," he says. "I would like to have an answer by then. Or a different job."`],"story_renta"],
+		[`The Man Who Knows All the Doors`,[`He has grown a beard and he limps. The people he collected for do not know he is alive, and he would like to keep it that way.`,`"I have it all here," he says, and taps his forehead, and then, to be safe, his jacket.`],"m_contact"]],
+	a:[`Buy the notebook`,`Names, doors, days of the week. He throws in the pencil.`,x=>{x.pay(6000);x.spot("sla");x.spot("sla");x.cred(2);}],
+	b:[`Offer him a chair on your side`,`He will know somebody who knows somebody. He always did.`,x=>{x.pay(3000);x.contact("gangster");x.resp(2);x.spot("sla");}],
+	c:[`Look the other way and lend him a shirt`,`"I bring it back," he says. He sounds as if he means it.`],d:[`Tell his boss where he is hiding`,`One call. They will owe you for it.`,x=>{x.rival("sla",12);x.hon(-4);}],
+	out:`He hears you ask for the number. He buttons the shirt up to the neck, folds his hands and waits by the window, like a man at a bus stop.`,q:["Sal",`The man who carries the money knows more than the man who counts it.`]},
+
+"payback.shadow":{s:"payback",tk:"c",p:"adri",at:"dtla",pic:"story_payback",t:`The shadow of the Italians`,
+	lo:`Across the street two men in good coats finish their coffee and leave the window seat warm.`,hi:`Adri's men still drink their coffee across the street from time to time. Nobody asked them to.`,
+	r:[[`Two Men Who Like the Coffee`,[`Two men in good coats have been sitting in the pizzeria since noon. They tip like tourists and look at the door like dogs.`,`"They are not mine," {Vic} says. "They are nobody's. Between jobs. It would be a pity if somebody else found them."`],"b_piz"],
+		[`The Photo Again`,[`The same photo of the pizzeria, this time pushed under the door of a man who only shares your name. Somebody is asking the wrong Virelli.`,`{Vic} turns it over. "Adri says: next time they find the right one," he reads. There is nothing written there.`],"story_payback"],
+		[`A Friendship Made Public`,[`Adri invites you to walk with him: from the church to the fish market, on a Saturday, arm in arm, with half the city buying bread.`,`"It is only a walk," he says. "The rest they will think themselves."`],"m_deal_cartel"]],
+	a:[`Let them stay for dinner`,`For as long as they like, at the table by the door.`,x=>{x.pay(5000);x.def(8);x.resp(1);}],
+	b:[`Make it something everybody sees`,`Good coats at every door you own. The street does the arithmetic.`,x=>{x.pay(15000);x.def(14);x.resp(3);x.fear(2);}],
+	c:[`Pay for their coffee`,`They lift their cups. The window seat stays warm.`],d:[`"I stand on my own feet"`,`You carry their coats to the door for them.`,x=>{x.fear(3);x.resp(1);}],
+	out:`The two men button up, shake hands with everybody, even the dishwasher, and turn the chairs up onto the table behind them.`,q:["Vic",`Protection is a coat. You only laugh at it in summer.`]},
+
+"machete.gate":{s:"machete",tk:"bcd",p:"machete",at:"sla",pic:"story_machete",t:`Machete, out of Chino`,
+	lo:`Machete folds the bus ticket very small and puts it in his shoe, like something he has not decided about.`,hi:`Machete never took that bus. The ticket is still in his shoe.`,
+	r:[[`The Night Watchman`,[`The warehouse next to the pizzeria has a new night watchman. He does push-ups between his rounds, and the rats have moved out.`,`"The bus goes to Bakersfield," says Machete. "Have you ever seen Bakersfield?"`],"story_machete"],
+		[`Three Men and a Broom`,[`Three men tried to rob the liquor store on Slauson. The man who was sweeping the floor asked them to wait outside for the ambulance. They did.`,`He is still sweeping when you come in. "I promised my mother no fighting," Machete says. "This was sweeping."`],"mood_cops"],
+		[`Everybody Who Forgot Him`,[`The list Machete carried out of Chino has nine names on it. Eight are crossed out. He shows you the ninth: it is his own.`,`"I am tired of being on it," he says. "I hear you give people something better to be."`],"m_release"]],
+	a:[`Make him a teacher`,`The young ones listen to a man who never raises his voice.`,x=>{x.meets(["machete"]);x.resp(2);x.loy(["machete"],5);}],
+	b:[`Give him a coat and a door to stand at`,`He asks what is behind the door. Then he says he does not need to know.`,x=>{x.pay(3500);x.meets(["machete"]);x.fear(3);x.loy(["machete"],10);}],
+	c:[`Bring him a coffee`,`He takes it black and thanks you by your full name.`],d:[`Drive him to the bus yourself`,`You wait until it leaves. You owe him that.`,x=>{x.pay(1500);x.hon(3);}],
+	out:`Machete gives the driver the ticket out of his shoe. He takes the last seat, facing backwards, and looks at Los Angeles until it is only lights.`,q:["Machete",`I don't want to be free. I want to be useful.`],end:()=>!!G.met[N257.machete]},
+
+"destiny.miami":{s:"destiny",tk:"b",p:null,who:`The Miami pair`,at:"marina",pic:"story_destiny",t:`Two men who do not dance`,
+	lo:`Two men by the wall put their glasses down at the same moment and write something on the same card.`,hi:`The two from Miami keep a boat in Marina del Rey. It has never been used for fishing.`,
+	r:[[`The Boat With Wet Ropes`,[`A white boat lies in Marina del Rey with dry fishing rods and wet ropes. Two men on deck are playing cards for matches.`,`"The boy with the pizzeria," says one. "We asked for you in Hollywood," says the other. "Nobody dances like that and stays unknown."`],"k_dock"],
+		[`Wrong Ocean`,[`The Coast Guard took their friend, their radio and their good humour. They stand in the kitchen of a motel in Venice with more cargo than friends.`,`"We need somebody who buys today," they say together, and look annoyed about it.`],"mood_sea"],
+		[`A House on the Water`,[`They have a villa now, white, with a jetty and a dog that hates everybody except you. They still wear the same shoes.`,`"We do not forget who was polite," says one. "And we do not forget who was not," says the other, and pours.`],"mood_sea"]],
+	a:[`Shake both hands`,`At the same time. They notice, and they like it.`,x=>{x.cred(2);x.img(1);x.path(`The Miami Pair`,`Two quiet men from Miami asked about you. They move product by boat.`);}],
+	b:[`Buy what lies under the rods`,`Cheaper than Vic. They count your money without looking at it.`,x=>{x.pay(36000);x.kg("coke",2);x.cred(2);x.path(`The Miami Pair`,`Two quiet men from Miami asked about you. They move product by boat.`);}],
+	c:[`"I get seasick"`,`"So does he," they both say, pointing at each other.`],d:[`Ask who else they work for`,`A fair question. Some questions are fair and still wrong.`,x=>{x.resp(1);x.fed(-2);}],
+	out:`They look at each other, for the first time since you met them. One pulls in the rope, the other starts the engine, and the card with your name goes over the side.`,q:["Destiny",`They tipped the valet a thousand and never said a word. That's money, Luis. Real money is quiet.`]},
+
+"destiny.cousin":{s:"destiny",tk:"d",p:null,who:`The councilman's cousin`,at:"holly",pic:"pop_council",t:`A cousin at City Hall`,
+	lo:`At the bar a man in a cheap tie tells a joke about parking permits. Only one person laughs, and he remembers who did not.`,hi:`The councilman's cousin has lunch at the same counter every Tuesday. He sits next to the empty chair.`,
+	r:[[`The Permit`,[`{Paolo} has waited eight months for a permit to put four chairs on the pavement. Today a man in a cheap tie brings it himself, stamped, and orders the lasagne.`,`"Four chairs," he says. "Imagine what I could do with a building."`],"b_piz"],
+		[`A Small Accident`,[`The cousin has parked his cousin's official car in a fountain. It is four in the morning, there are no pictures yet, and he has your number from somewhere.`,`"I need a tow truck with no memory," he says. The fountain can be heard behind him.`],"mood_night"],
+		[`The Councilman Himself`,[`The cousin has brought the councilman. He is smaller than on the posters and eats like a man who has not been alone at a table for years.`,`"My cousin says you never ask," the councilman says. "It makes me nervous. Ask me something."`],"pop_council"]],
+	a:[`Do him a favour and ask for nothing`,`He will carry it around like a stone in his shoe.`,x=>{x.img(3);x.owed("politician",1,"a small thing at City Hall");x.path(`A Cousin at City Hall`,`A councilman's cousin owes you a favour. On the payroll page, the city council is a little closer.`);}],
+	b:[`Put him on your guest list for good`,`Dinners, seats at the fight, a name on a door.`,x=>{x.pay(8000);x.img(4);x.owed("politician",2,"dinners, tickets and a closed mouth");x.cool(10);x.path(`A Cousin at City Hall`,`A councilman's cousin owes you a favour. On the payroll page, the city council is a little closer.`);}],
+	c:[`Laugh at the joke this time`,`He tells you another one. He has hundreds.`],d:[`Tell him you never saw him`,`Not today, not in Hollywood, not at the fountain.`,x=>{x.hon(2);x.heat(-3);}],
+	out:`He straightens the cheap tie, looks at you as at a stranger in a lift, and asks the waiter for the bill. For one.`,q:["Destiny",`He's nobody, darling. That's exactly why they let him carry the envelopes.`]},
+
+"detective.price":{s:"detective",tk:"b",cl:{d:[`He takes his father's photograph off his desk that same evening.`,`He pays for his last slice with a card, in his own name, and asks for the receipt.`]},p:null,who:`The detective`,at:"sla",pic:"story_detective",t:`The detective's price`,
+	lo:`The detective leaves half a slice on the plate and a clean fork beside it.`,hi:`He still eats at the counter on Fridays, and he has stopped asking Serena questions.`,
+	r:[[`Visiting Hours`,[`{Carmela} brings soup to the hospital on Wednesdays. In room nine sits a man she knows from the pizzeria, holding the hand of his father, with a bill folded in the other.`,`"He asked me not to say his job," she tells you. "So I will only say that he has a very tired gun."`],"mood_church"],
+		[`Off Duty`,[`He is sitting on the kerb outside the closed bank, tie undone. The house goes under the hammer on Monday. He does not know why he is telling you. He knows exactly why he is telling you.`,`"I am not here," the detective says. "Neither are you. So nobody said anything."`],"story_detective"],
+		[`He Wears a Better Badge Now`,[`They promoted him. The new office has a window, a flag and a drawer that does not lock.`,`"I kept your card," he says. "I do not know why I kept it." He pulls the drawer open and leaves it open.`],"pop_office"]],
+	a:[`Pay the hospital, say nothing`,`The bill comes back stamped. He will never thank you out loud.`,x=>{x.pay(12000);x.det();x.heat(-4);}],
+	b:[`Pay the house too`,`A man who sleeps in his own bed sleeps deeply.`,x=>{x.pay(22000);x.det();x.heat(-8);x.cool(12);}],
+	c:[`Buy him a slice`,`He eats all of it this time.`],d:[`Wish his father well, and go`,`Some doors should not have a price on them.`,x=>{x.hon(4);x.heat(-2);}],
+	out:`He watches you go. Then he stands up, does his tie, and for the first time in years he writes his report the same evening, all of it, in full sentences.`,q:["Sal",`Everybody has a price. The sad ones have a bill.`]},
+
+"feds.lawyer":{no:"Nobody needs him while the federal heat stands under 15.",s:"feds",tk:"b",p:"giulia",at:"dtla",pic:"story_feds",t:`The lawyer who knows the judges`,
+	lo:`Giulia hangs up, but she leaves a name scratched into the paint of the payphone.`,hi:`Giulia keeps a list of lawyers who win. It is a very short list.`,on:()=>(G.heatFed||0)>=15,
+	r:[[`The Name on the Payphone`,[`The payphone outside the courthouse is being taken away. {Giulia} had scratched a name into it, and the workman reads it out to you before he cuts the cable.`,`"Everybody writes numbers," he says. "This one wrote: he never lost before lunch."`],"story_feds"],
+		[`An Empty Gallery`,[`{Giulia} takes you to a trial nobody watches. A small man with a big case asks one question, sits down, and a jury forgets how to look at the prosecutor.`,`"He is free on Thursday," she whispers. "He is never free."`],"m_trial_won"],
+		[`He Calls You`,[`The best lawyer in Los Angeles calls you himself. He has read a file. He should not have read it, and he does not say whose it is.`,`"Professionally I am outraged," he says. "Personally I would like to win it."`],"pop_office"]],
+	a:[`Pay for one long afternoon`,`He reads, crosses out, reads again. The folder gets thinner.`,x=>{x.pay(30000);x.fed(-8);}],
+	b:[`Put him on a retainer`,`From today he speaks and you do not.`,x=>{x.pay(90000);x.fed(-16);x.cool(15);x.img(1);}],
+	c:[`Take his card`,`"Do not call me too late," he says. "They all call me too late."`],d:[`Tell him an innocent man needs no lawyer`,`You almost keep a straight face.`,x=>{x.resp(2);x.img(1);}],
+	out:`There is a short silence. "Then I wish you a very good memory," he says, and that afternoon the other side of the table hires him.`,q:["Giulia",`Good lawyers know the law. That one knows the judge's birthday.`]},
+
+"crypt.chair":{no:"Somebody of ours has to be there to sit down.",s:"crypt",tk:"abc",p:null,who:`The empty chair`,at:"dtla",pic:"story_crypt",t:`The chair beside the throne`,
+	lo:`Eleven men go up the stairs. The twelfth candle, in front of the empty chair, burns on.`,hi:`Everybody who comes down into the crypt looks at the throne first, and then at the chair beside it.`,on:()=>topCrew(1).length>0,
+	r:[[`A Coat on the Chair`,[`Somebody has laid his coat over the empty chair. Nobody says whose it is. Eleven men look at the coat, and nobody looks at you.`,`An empty chair, you learn, is never quite empty.`],"story_crypt"],
+		[`Two Orders, One Night`,[`You gave one order and two were carried out, by two good men, against each other. Nobody was wrong. Somebody is bleeding.`,`"We asked who speaks when you are not here," says the one with the bandage. "Nobody knew."`],"m_table_cattedrale"],
+		[`What If`,[`The priest reads the names of the dead of the year. When he is finished, the room stays silent a moment longer, and you know what every man in it is asking himself.`,`Not who sits on the throne. Who sits down on it that same evening.`],"m_mass"]],
+	a:()=>{const n=topCrew(1)[0];return [`${first22(n||"")}, sit down`,`${short22(n||"")} looks at the chair, then at you, and takes the coat away.`,x=>{x.under(n);x.resp(3);}];},
+	b:()=>{const n=topCrew(2)[1]||topCrew(1)[0];return [`${first22(n||"")} takes it tonight`,`${short22(n||"")} would never have asked. That is the reason.`,x=>{x.under(n);x.resp(2);x.hon(2);}];},
+	c:[`Light the candle again`,`The chair keeps its flame, and the men keep looking.`],d:[`Carry the chair out`,`Up the stairs, through the church, into the street. Eleven chairs, one throne.`,x=>{x.fear(5);x.resp(1);}],
+	out:`The old sexton finds the chair in the rain and takes it home. He says it is the best chair he ever had, and that his cat will not go near it.`,q:["Paolo",`A table with an empty place always has a guest you did not invite.`],end:()=>!!(G.hc||{}).Underboss},
+
+"state1.plug":{s:"state1",tk:"b",cl:{c:[`On every porch of that town the chairs go inside.`,`The people who were there before you carry their chairs inside, one porch after the other, and the whole street listens to the bolts.`]},p:null,who:`The people who were there before`,at:null,pic:"story_state1",t:`The locals across the line`,
+	lo:`On a porch across the state line an old man lifts his hat to your driver and does not ask his name.`,hi:`The locals across the line were running roads before there were roads.`,
+	r:[[`The Diner at Mile 40`,[`Your driver eats at the same diner every week. This week his bill is paid. The waitress points at a corner table where four people in work clothes are not looking at him.`,`"They want to know if your boss eats pie," she says.`],"mood_night"],
+		[`The Road Was Closed`,[`A bridge is out, a truck of yours is stuck, and at three in the morning somebody's grandfather shows the driver a road that is on no map. He will not take money for it.`,`"Tell him we have more of those," he says. "Roads, I mean."`],"mood_rain"],
+		[`A Wedding Over the Line`,[`You get an invitation in gold letters from a family you have never met. The bride's father runs everything between the two motorways and would like you to sit on his right.`,`"We have been neighbours so long," he writes, "that it is becoming impolite."`],"m_wedding"]],
+	a:[`Go and eat the pie`,`You sit down, you praise it, you leave a road open behind you.`,x=>{x.resp(3);x.cred(1);x.owed("trucker",1,"a road that is on no map");}],
+	b:[`Buy into the family business`,`Diner, garage, two roads and a grandfather.`,x=>{x.pay(25000);x.resp(4);x.owed("trucker",2,"we bought into their roads");x.contact("trucker");}],
+	c:[`Send a thank you card`,`They hang it behind the counter.`],d:[`Tell them you brought your own roads`,`It is a big state. There is room for one.`,x=>{x.fear(3);x.cred(1);}],
+	out:`Nobody argues. Next week the diner is closed on the day your driver comes, and the week after that it is closed again.`,q:["Lex",`You can buy a truck anywhere. You can't buy somebody's grandfather.`]},
+
+"state1.senator":{s:"state1",tk:"d",p:null,who:`The state senator`,at:"dtla",pic:"pop_council",t:`A friend in the state house`,
+	lo:`A senator's driver reads the plate of your truck, and then he reads it again aloud, slowly, to somebody in the back.`,hi:`There is a state senator who collects first editions, parking spaces and people who can keep quiet.`,
+	r:[[`The Charity Auction`,[`A signed baseball, a week in Tahoe, a dinner with the senator. The dinner goes for almost nothing, because nobody in the room wants to be seen bidding.`,`The senator smiles into the glass. The glass is empty.`],"pop_council"],
+		[`Row Three at the Opera`,[`The seat next to yours stays empty until the lights go out. Then somebody sits down who smells of cigars and committee rooms.`,`"I sleep through the second act," says the senator. "That is when I am most useful."`],"mood_night"],
+		[`The Bridge With No Name`,[`The state is building a bridge and cannot agree on the name. The senator can. The senator also knows who will inspect the trucks that cross it, and how often.`,`"It would be nice," says the senator, "to owe that bridge to somebody discreet."`],"m_official"]],
+	a:[`Buy the dinner`,`You talk about baseball for three hours. Not one word was about baseball.`,x=>{x.pay(18000);x.img(3);x.fed(-3);x.owed("politician",1,"a dinner nobody saw");}],
+	b:[`Pay for the campaign`,`Posters, buses, balloons. The face on them never forgets a face.`,x=>{x.pay(50000);x.img(4);x.fed(-6);x.owed("politician",2,"a whole campaign");}],
+	c:[`Applaud politely`,`The senator bows a little in your direction.`],d:[`Vote for the other one`,`And say so, in public, in a good suit.`,x=>{x.img(2);x.hon(3);}],
+	out:`The senator shakes your hand for the cameras a little longer than needed, lets go, and wipes the palm on a white handkerchief that goes straight into the bin.`,q:["Giulia",`A judge can close one case. A senator can close the drawer.`]},
+
+"abroad.voice":{s:"abroad",tk:"cd",p:null,who:`The voice with too many digits`,at:null,pic:"story_abroad",t:`The voice from abroad`,
+	lo:`The line stays open for eleven seconds after goodbye. You can hear the rooster.`,hi:`Once a month the phone rings twice and stops. The number has too many digits.`,
+	r:[[`The Rooster`,[`The phone in the pizzeria rings at an hour when nobody orders pizza. {Paolo} listens, says "Pronto" three times and holds it out to you. "It is a chicken," he says.`,`Behind the rooster somebody laughs. "You see," says the voice. "I told them he would come to the phone."`],"story_abroad"],
+		[`Coffee From Far Away`,[`A sack of coffee arrives with no sender. Inside, between the beans, lies a pencil drawing of a mountain, a river and a house with a very long table.`,`On the back somebody has written, in a careful hand, one chair. Yours.`],"k_farm"],
+		[`He Sends His Daughter`,[`She is a lawyer, she speaks five languages and she has flown fourteen hours to sit in a pizzeria. She puts the old phone on the table, the one with the rooster in it.`,`"My father is tired of calling," she says. "He says that people who own half a coast should be visited."`],"m_deal_cartel"]],
+	a:[`Ask to be the only one`,`Only you in Los Angeles, or nobody.`,x=>{x.resp(4);x.fear(1);}],
+	b:[`Get on the plane`,`A long table, a mountain, a rooster. You eat what they put in front of you.`,x=>{x.pay(8000);x.resp(7);x.fed(3);x.kg("coke",1);}],
+	c:[`Listen, and let them listen`,`Two silences, very far apart. It is a kind of contract.`],d:[`Ask them not to call this number again`,`It is a family shop. People order pizza here.`,x=>{x.hon(2);x.fed(-4);}],
+	out:`"Entendido," says the voice, quite friendly. You hear a hand close over the rooster, and then you hear nothing, not even the line.`,q:["The voice",`We are farmers, señor. We plant, and we wait. Waiting is not a problem.`]},
+
+"war.patron":{no:"Nobody hates us enough for that now.",s:"war",tk:"ad",p:null,who:`The people above them`,at:"ela",pic:"story_war",t:`A word with the people above them`,
+	lo:`The dents in the shutter fill with rain. Above the street an old man counts them from his balcony.`,hi:`The people who hate us most have somebody above them, and he hates noise.`,on:()=>Object.entries(G.rel||{}).some(([f,v])=>v<=-30&&FAC[f]),
+	r:[[`The Man Who Hates Noise`,[`He lives above a flower shop and breeds canaries. For two weeks they have not sung, because of the shooting, and he has sent for you.`,`"I do not care who is right," says the old man. "I care who is loud."`],"mood_night"],
+		[`A Mother in the Middle`,[`A woman comes to the pizzeria whose sons shot at it. She has brought a covered dish and she does not sit down until {Paolo} takes it from her.`,`"There is a man they all kiss on the hand," she says. "He was at my wedding. I can take you."`],"b_piz"],
+		[`The Old Man's Birthday`,[`He is ninety today, and he has only one wish: one table, all of them, no iron, until the cake is finished.`,`Everybody who has ever shot at you is choosing a tie this morning. So are you.`],"m_peace"]],
+	a:[`Kiss the ring and state your case`,`He listens with his eyes shut. The canaries go on being silent.`,x=>{x.pay(12000);x.calm(20);x.resp(1);}],
+	b:[`Bring them all to one table`,`You pay for the room, the wine and every coat that was ruined.`,x=>{x.pay(35000);x.calm(45);x.resp(4);x.heat(-4);}],
+	c:[`Send him a canary`,`It sings a little. He keeps it by the window.`],d:[`Let it be war`,`"Then close your window, old man," you say.`,x=>{x.calm(-15);x.fear(5);}],
+	out:`He opens the cage, one little door after the other. The canaries do not know what to do with it. Then they do, and the room is very quiet.`,q:["Sal",`There's always a man above the man. Up there they want to sleep.`]},
+
+"cousin.frankie":{dies:1,s:"cousin",tk:"bcd",p:"frankie",at:"sla",pic:"story_cousin",t:`Frankie, cap in his hands`,
+	lo:`Frankie puts his cap back on, wrong way round, and holds the kitchen door for you as if he worked here.`,hi:`Frankie has been on time everywhere for three weeks. Nobody asked him to.`,
+	r:[[`He Fixed the Oven`,[`Frankie has repaired Paolo's oven with a coat hanger and a video he watched in the car. It has not worked this well since the nineties. He is standing next to it with black hands, waiting for somebody to say something.`,`{Paolo} says: "Hm." In this family that is a medal.`],"b_piz"],
+		[`Frankie Said No`,[`Somebody offered Frankie money for the hour at which you lock up. Good money, more than he has seen this year. He drove across town to tell you, and ran out of petrol on the way.`,`"I walked the last part," he says. "I wanted to tell you before I could think about it."`],"mood_rain"],
+		[`A Ring in His Pocket`,[`Frankie is getting married. She has a job, a temper and a father who asked him what he does. He looked at the floor so long that the father looked too.`,`"One true sentence, Luis," he says. "I only want to be able to say one true sentence."`],"m_wedding"]],
+	a:[`Give him the keys to a front`,`Legal pay, clean books, his name on a little sign.`,x=>{x.hire("frankie",["manager"],[1,2,2,3,null],95);x.img(1);}],
+	b:[`Put him behind the wheel`,`Empty cars, straight roads, a wage. He cleans them without being asked.`,x=>{x.pay(2000);x.hire("frankie",["runner","trucker"],[2,2,4,2,null],96);}],
+	c:[`Tell him he did well`,`He stands up straighter. He can live on that for months.`],d:[`Find him a job far from all this`,`A shipyard, a cousin of a cousin, a room with a view of cranes.`,x=>{x.pay(2500);x.hon(4);x.trust(["frankie"],8);x.trust(["paolo"],3);}],
+	out:`Frankie sends a postcard with a crane on it. He has learned to weld. At the bottom, very neatly, stands one true sentence.`,q:["Paolo",`Nobody ever gave him a key in his life. Only addresses.`],end:()=>(G.crew||[]).includes(N257.frankie)},
+
+"tip.girl":{s:"tip",tk:"b",p:null,who:`The woman behind the bar`,at:"midc",pic:"story_tip",t:`The woman who hears everything`,
+	lo:`She wipes the counter in front of you and leaves one glass standing there, clean, upside down.`,hi:`At the Last Call a clean glass still stands upside down on the counter, at your place.`,
+	r:[[`Your Glass`,[`The bar is full and one place is empty. She turns the glass over when you come in and fills it before you can order.`,`"I kept a list," she says. "Things people say when they think I am furniture. It is getting long."`],"story_tip"],
+		[`She Changed Bars`,[`The Last Call has burnt out, and she is pouring drinks in a hotel now, with a bow tie and a better class of liars.`,`"They used to whisper about corners," she tells you. "Here they whisper about judges."`],"mood_fire"],
+		[`She Wants to Own One`,[`She has a place in mind: twelve stools, a back door, a piano nobody can play. She has half the money and all the secrets.`,`"I never forgot how you tipped," she says. "I never forget how anybody tips."`],"b_club"]],
+	a:[`Pay her for the list`,`Every month, in the same envelope, under the same glass.`,x=>{x.pay(1500);x.cred(1);x.spot("midc");x.spot("sla");}],
+	b:[`Put up the other half of the bar`,`Her name over the door, your ear behind the piano.`,x=>{x.pay(9000);x.contact("bartender");x.cred(2);x.spot("midc");x.spot("sla");}],
+	c:[`Turn the glass over yourself`,`She laughs. The place stays yours.`],d:[`Tell her to forget you were here`,`"I am good at that too," she says.`,x=>{x.heat(-4);}],
+	out:`She takes the glass away and gives it to the next man who sits down. When you nod from the door, she looks at you politely and asks if you have been here before.`,q:["The woman at the bar",`Men tell a priest their sins and a bartender their plans.`]},
+
+"mlupa.table":{noh:1,s:"mlupa23",tk:"a",p:"paolo",at:"sla",pic:"story_mlupa23",t:`Mamma Lupa's Sunday table`,
+	lo:`Lucia washes Nonna's big pot, dries it for a long time and hangs it where everybody can see it.`,hi:`Nonna's big pot hangs over the stove. Nobody has dared to use it, and nobody has dared to put it away.`,
+	r:[[`The Smell on the Stairs`,[`It is Sunday and the stairwell smells of her sauce. You run up the last steps like a boy. In the kitchen {Lucia} stands on a stool with the big pot and a page in Nonna's handwriting.`,`"It says a handful," she says, and she is crying. "Whose hand, Luis? Whose hand?"`],"story_nonna22"],
+		[`The Chairs in the Garage`,[`Somebody wanted to sell the twenty chairs from the Sunday table. {Paolo} bought them back from the dealer for twice the price and has told nobody. They stand in the garage under a sheet.`,`He lifts one corner. "I only wanted to see if they were all there," he says.`],"m_dinner"],
+		[`A Table for Strangers`,[`An old butcher from Florence Avenue asks if it is true, that at her table everybody could sit down, also those who had nothing to bring.`,`He has nothing to bring. Behind him on the pavement stand nine others.`],"m_feast"]],
+	a:[`Set the table`,`Every Sunday, all of them, phones in the bread basket.`,x=>{x.fam(4);x.hon(1);}],
+	b:[`Set it for the whole street`,`Her name on the wall, her sauce in the pot, and nobody is asked why he came.`,x=>{x.pay(20000);x.fam(5);x.img(3);x.hon(3);x.hold("sla",3);}],
+	c:[`"Next Sunday"`,`Somebody hangs the pot back on its hook.`],d:[`Give the pot away`,`To the parish kitchen. She would have wanted it used.`,x=>{x.hon(3);x.img(2);}],
+	out:`The hook stays on the wall. For years people who do not know about it hang their coats there.`,q:["Serena",`She never cooked for people. She cooked against loneliness.`]}
+};
+const GONE257={paolo:"the cook",nonna:"an old lady",elena:"the bookkeeper",serena:"the waitress",angelo:"the driver",frankie:"a cousin",lucia:"an old aunt",carmela:"a cousin",sal:"an old friend",adri:"a man off Alameda",vic:"a man off Alameda",lex:"the driver",art:"a man from Hoover",flick:"a man who reads walls",machete:"an old fighter",emilio:"his friend",ice:"a quiet man",rook:"a mechanic",javi:"a loud friend",giulia:"a clerk",salvito:"the man on the corner"};
+function dead257(k){try{return !!k&&dead231(N257[k]);}catch(e){return false;}}
+/* the names in a text; somebody who is dead by now does not walk through it */
+function tx257(t){return String(t).replace(/\{(\w+)\}/g,(m,w,i,s)=>{const k=w.toLowerCase();if(!N257[k])return m;if(!dead257(k))return w;const g=GONE257[k];return i===0||/[.!?"] $/.test(s.slice(Math.max(0,i-2),i))?g[0].toUpperCase()+g.slice(1):g;});}
+function v257Fix(){if(!G.v257){G.v257={v:1,th:{},q:[],er:[],lt:-99,st:{ch:chNow113(),own:(G.own||[]).length,d:-99},df:0};if(!MAPWIN)try{mig257();}catch(e){console.warn("v257 mig",e);}}return G.v257;}
+const grow257=()=>{const c=chNow113();return V257.grow.reduce((g,x)=>c>=x[0]?x[1]:g,1);};
+const span257=(L,...a)=>L[0]+Math.floor(fr257(...a)*(L[1]+1));
+const lits257=()=>G.v257?Object.keys(G.v257.th).filter(k=>TH257[k]&&G.v257.th[k].s==="lit"):[],lows257=()=>G.v257?Object.keys(G.v257.th).filter(k=>TH257[k]&&G.v257.th[k].s==="low"):[];
+const count257=()=>G.v257?lits257().length+G.v257.q.length:0;
+
+/* ---------- 2. the answer in the story: what it takes, what it leaves lying, what it ends ---------- */
+const BY257={};Object.keys(TH257).forEach(k=>(BY257[TH257[k].s]=BY257[TH257[k].s]||[]).push(k));
+function sleep257(k,d,sn,nx){const V=v257Fix(),T=V.th[k];if(T&&T.s!=="low")return;V.th[k]=Object.assign(T||{n:0,sv:[]},{s:"low",d,sn,nx:nx==null?d+span257(V257.first,"first",k,d):nx});}
+function turn257(id,c){const L=BY257[id];if(!L)return;const V=v257Fix(),d=day257(),k=c.k;
+	L.forEach(r=>{const R=TH257[r],T=V.th[r];if(R.cl&&R.cl[k]){V.th[r]=Object.assign(T||{n:0,sv:[]},{s:"out",d,sn:c.t,by:R.cl[k][1]});return;}
+		if(R.tk.includes(k)){if(!T||T.s==="low")V.th[r]=Object.assign(T||{n:0,sv:[]},{s:"went",d,sn:c.t,by:c.t});return;}
+		if(R.r.length&&!(R.end&&R.end()))sleep257(r,d,c.t);});
+	/* what the answer said and the game never did */
+	if(id==="adri")["adri","vic"].forEach(x=>G.met[N257[x]]=1);
+	if(id==="payback"&&k==="c")V.df=Math.max(V.df,8);
+	if(id==="crypt"&&k!=="d"&&G.underboss)seat257(G.underboss);}
+function seat257(n){G.hc=G.hc||{};Object.keys(G.hc).forEach(x=>{if(G.hc[x]===n)delete G.hc[x];});G.hc.Underboss=n;}
+
+/* ---------- 3. what a road does: the same row works it and says it ---------- */
+const GAIN257={def:v=>`🧥 Our houses are ${v} harder to break into`,iron:v=>v>1?`🔫 With a teacher: ${V257.iron[2]} instead of ${V257.iron[1]}`:`🔫 The crate stands behind the wall`,wax:v=>`🕯️ Seizure risk of our loads −${v}%`,owed:t=>`🤝 ${an255(tn255(t)).replace(/^a/,"A")} owes us a favour`,contact:t=>`📇 A new contact: ${an255(tn255(t))}`,wash:v=>v?`🧺 The shops wash ${money(v)} a month`:`🧺 The shops wash nothing more`,under:n=>`♟️ ${short22(n)} is Underboss`,det:()=>`🚔 The detective is on the payroll`,cool:v=>`🗂️ Our hottest file −${v}`,wound:()=>`⚔️ Two gangs of South LA bleed`};
+const hot257=()=>Object.entries(G.rel||{}).filter(([f])=>FAC[f]).sort((a,b)=>a[1]-b[1])[0];
+function work257(k,vi,say){const T=(G.v257||{th:{}}).th[k]||{},v=Math.min(2,T.n||0),g=grow257(),D=V257.dear[v],up=n=>n>1?n+v:n,out=[],rep=(a,n)=>{if(!say)G.rep[a]=(G.rep[a]||0)+up(n);},r5=n=>Math.max(500,Math.round(n/500)*500),I=(x,...a)=>{out.push(GAIN257[x](...a));return !say;};
+	const w={id:k+"|"+(T.n||0),city:"Los Angeles",n:"Luis Virelli",d:"sla"};
+	const X={v,out,pay(n){if(!say)payAny(r5(n*g*D*(1-(T.bn||0))));},cash(n){if(!say)G.dirty+=r5(n*g*D);},cred:n=>rep("cred",n),resp:n=>rep("respect",n),fear:n=>rep("fear",n),hon:n=>rep("honour",n),img:n=>rep("image",n),
+		heat(n){if(!say)G.heatSelf=Math.max(0,(G.heatSelf||0)+n);},fed(n){if(!say)G.heatFed=Math.max(0,(G.heatFed||0)+n);},trust(L,n){if(!say)L.filter(x=>!dead257(x)).forEach(x=>addTrust32(N257[x],n+(n>0?v:0)));},
+		meets(L){if(!say)L.filter(x=>!dead257(x)).forEach(x=>G.met[N257[x]]=1);},path(t,x){if(!say&&!(G.paths||[]).some(p=>p.title===t))addPath(t,x);},rel(f,n){if(!say&&FAC[f])addRel(f,n);},rival(d,n){if(!say)addRel(rivalIn(d),n);},
+		hold(d,n){if(!say)G.b17power[d]=Math.max(0,(G.b17power[d]||0)+up(n)*V255.hold);},spot(d,f){if(!say&&!revealIn(d,f)&&!revealIn(d))G.rep.cred+=1;},kg(p,n){if(!say)G.stash[p]=Math.round(((G.stash[p]||0)+n*g)*10)/10;},
+		two(n){if(!say)DISTRICTS.find(x=>x.id==="sla").pw.slice(0,2).forEach(p=>addRel(p[0],n));},wound(n){if(I("wound"))DISTRICTS.find(x=>x.id==="sla").pw.slice(0,2).forEach(p=>{G.dmg["sla|"+p[0]]=(G.dmg["sla|"+p[0]]||0)+n;G.heat.sla=clamp(G.heat.sla+6,0,100);});},
+		iron(n){if(n<2&&!(G.flags||{}).iron&&say)return;if(I("iron",n)){G.flags=G.flags||{};G.flags.iron=Math.max(+G.flags.iron||0,n);}},wax(n){if(I("wax",n)){G.flags=G.flags||{};G.flags.wax=Math.max(G.flags.wax||0,n);}},def(n){if(I("def",n))G.v257.df=Math.max(G.v257.df||0,n);},
+		owed(t,z,why){if(I("owed",t)&&!DRY112){const y=draw255(t,w);if(y)add207(y.n,"in",z,why);}},contact(t){if(I("contact",t)&&!DRY112){const y=draw255(t,w);if(y){if(met118(y))addTrust32(y.n,5);else meet118(y,"through "+(TH257[k]?TH257[k].t.toLowerCase():"an old story"),1);}}},
+		wash(n){const f=(G.flags||{}).pizzaWash||0,z=n?Math.max(f,n+5000*v):0;if(I("wash",z)){G.flags=G.flags||{};G.flags.pizzaWash=z;}},fam(n){if(!say)bump(Object.keys((G.fam22||{}).p||{}),n);},
+		det(){if(I("det")){const b=W2.bribes.find(x=>x.role==="det"&&x.scope==="d:sla"&&!x.honest);if(b){G.payroll=G.payroll||{};if(!G.payroll[b.id])G.payroll[b.id]=day257();}}},under(n){if(I("under",n)){G.underboss=n;G.trust[n]=clamp((G.trust[n]||80)+10,0,100);seat257(n);}},
+		calm(n){const h=hot257();if(!say&&h)addRel(h[0],n);},hire(x,roles,st,loy){if(!say&&!G.crew.includes(N257[x]))v10AddRecruit(N257[x],"family",st,roles,loy,2000);},cool(n){if(I("cool",n)){const c=hot207();if(c)c.prog=Math.max(0,c.prog-n);}}};X.loy=X.trust;return X;}
+/* the one who comes when the one whose road it was is dead */
+const HTAG257=["trucker","mechanic","bartender","cabbie","locksmith","dock"];
+const HEIR257=[[n=>`What Was Left in the Drawer`,n=>[`They have cleared out ${n}'s rooms, and at the bottom of a drawer lay an envelope with your name on it. The one who brings it is family, and nervous.`,`"It was never finished," the visitor says. "I thought somebody should finish it."`]],
+	[n=>`The Same Way of Holding a Cup`,n=>[`Somebody sits at ${n}'s old table who holds the cup exactly the way ${n} did. You have to look twice.`,`"We shared a grandfather," says the stranger. "And I think we share a debt to you, or you to us. I could not read the handwriting."`]],
+	[n=>`A Name on a Stone`,n=>[`You are not the only one who puts a flower down for ${n} this morning. The other one has been waiting for you, with a wet umbrella and an old address book.`,`"Your page is folded over," says the other one. "I did not want to unfold it alone."`]]];
+function heirRow257(k){const n=first22(N257[TH257[k].p]);return {a:["Sit down together",`Two coffees. You talk about ${n} until the cups are cold.`,x=>{x.contact(HTAG257[Math.floor(fr257("heir",k)*HTAG257.length)]);x.resp(2);}],
+	b:["Settle what was left open",`You pay what ${n} still owed, and a little more.`,x=>{x.pay(4000);x.contact(HTAG257[Math.floor(fr257("heir",k)*HTAG257.length)]);x.owed("politician",1,"what was left open with "+n);x.hon(2);}],
+	c:["\"Come back when you know the place\"","The visitor writes down the opening hours."],d:["Close the page",`${n} is dead. Let it be dead.`,x=>{x.hon(1);}],out:`The visitor folds the page the other way, along the old crease, and leaves by the door through which ${n} always came in.`};}
+const row257=k=>{const R=TH257[k],T=(G.v257||{th:{}}).th[k]||{};if(T.h)return heirRow257(k);const f=x=>(typeof x==="function"?x():x).map(y=>typeof y==="string"?tx257(y):y);return {a:f(R.a),b:f(R.b),c:f(R.c),d:f(R.d),out:R.out};};
+const scene257=(k,vi)=>{const T=(G.v257||{th:{}}).th[k]||{};if(T.h){const n=short22(N257[TH257[k].p]),H=HEIR257[vi%3];return [H[0](n),H[1](n),"m_funeral"];}const s=TH257[k].r[vi];return [tx257(s[0]),s[1].map(tx257),s[2]];};
+const who257=k=>{const R=TH257[k];return R.p?N257[R.p]:"";};
+
+/* ---------- 4. the scene itself: a story like the others, with a road to take, to leave or to end ---------- */
+const EV257={id:"th257",once:false,cond:()=>false,title:a=>scene257(a.k,a.vi)[0],
+	text:a=>{const T=(G.v257||{th:{}}).th[a.k]||{};return (T.why?[T.why]:[]).concat(scene257(a.k,a.vi)[1]);},
+	choices:a=>{const R=row257(a.k),mk=(k,tag,row,f)=>({k,tag,t:row[0],d:row[1],side257:k,fx:f});
+		return [mk("a","A · TAKE IT",R.a,()=>act257(a.k,"a",R)),mk("b","B · TAKE IT YOUR WAY",R.b,()=>act257(a.k,"b",R)),mk("c","C · LEAVE IT LYING",R.c,()=>act257(a.k,"c",R)),mk("d","D · A LAST WORD",R.d,()=>act257(a.k,"d",R))];}};
+function act257(k,side,R){const V=v257Fix(),T=V.th[k];if(!T)return;const d=day257(),x=work257(k,T.vi,false);
+	if(side==="a"||side==="b"||side==="d"){try{if(R[side][2])R[side][2](x);}catch(e){console.warn("v257 work",k,side,e);}Object.assign(T,side==="d"?{s:"out",d,by:R.out}:{s:"went",d,by:R[side][0]});delete T.nx;}
+	else{T.n=(T.n||0)+1;Object.assign(T,{s:"low",d,nx:T.n>=V257.max||T.vi===2?null:d+span257(V257.again,"again",k,T.n)});}
+	["why","bn","who"].forEach(z=>delete T[z]);}
+/* what it needs is gone for now: it burns low again */
+function low257(k){Object.assign(G.v257.th[k],{s:"low",d:day257(),nx:day257()+V257.gap});show257();}
+/* the map here, the map there and the number at the Codex */
+function show257(){drawWeather(true);badge257();if(!MAPWIN&&mapOpen())sendState();}
+const step257=(k,vi)=>Object.keys(TH257).indexOf(k)*10+vi;
+function open257(k){if(MAPWIN||!G.v257)return;const T=G.v257.th[k];if(!T||T.s!=="lit")return;if(!ready257(k)){low257(k);toast(TH257[k].no||"Not now.");return;}if($("#modal").classList.contains("on")&&$("#modal .ch")){toast("Finish the story that is open first.");return;}$("#modal").classList.remove("on");G.story=G.story||{q:[],last:-99,done:{}};
+	const last=G.story.last;pause();G.v257.op=k;storyShowNow(EV257,{k,vi:T.vi,step:step257(k,T.vi)});G.story.last=last;delete G.v257.op;show257();}
+
+/* ---------- 5. side stories wait without a word: no red square, and they no longer hold up the main story ---------- */
+const QT257=new Set(["tip","destiny","machete","cousin","angelo","nonna","paolo","loyal","nonna22","aff44"]);
+const waits257=id=>!!(G&&G.v257&&G.v257.q.some(x=>x.id===id));
+STORY.forEach(e=>{if(!QT257.has(e.id))return;const c=e.cond;e.cond=function(){return !waits257(e.id)&&c.apply(this,arguments);};});
+{const _ss=storyShow;storyShow=function(ev,arg){if(!ev||MAPWIN||!G)return _ss.apply(this,arguments);
+	if(ev.id==="th257"){show257();return;}/* put off: it stays lit */
+	if(!QT257.has(ev.id))return _ss.apply(this,arguments);
+	const V=v257Fix(),same=V.q.filter(x=>x.id===ev.id);G.story.last=day257();if(ev.id==="tip"){const W=v137Fix();W.tip=day257();W.tipN=(W.tipN||0)+1;}
+	if(same.length&&(ev.id==="loyal"||arg==null)||same.length>=3)return;V.q.push({id:ev.id,arg,dist:storyPlace(ev)||"sla",d:day257()});show257();};}
+function openQ257(i){if(MAPWIN||!G.v257)return;const x=G.v257.q[i];if(!x)return;if($("#modal").classList.contains("on")&&$("#modal .ch")){toast("Finish the story that is open first.");return;}const ev=STORY.find(e=>e.id===x.id);G.v257.q.splice(i,1);$("#modal").classList.remove("on");if(ev){pause();storyShowNow(ev,x.arg);}show257();}
+/* a worry of a man who is gone, a Sunday of somebody who died */
+function live257(x){if(x.id==="loyal")return G.crew.includes(x.arg)&&!dead231(x.arg);if(x.id==="nonna22"&&x.arg&&x.arg.n)return !dead231(x.arg.n);return !(BY257[x.id]||[]).some(k=>dead257(TH257[k].p));}
+
+/* ---------- 6. the days ---------- */
+const ready257=k=>{const R=TH257[k];try{return !R.on||!!R.on();}catch(e){return false;}};
+function light257(k,o){const V=v257Fix(),T=V.th[k],R=TH257[k];if(!T||!R||!R.r.length)return null;const left=[0,1,2].filter(i=>!(T.sv||[]).includes(i));let vi=left.length?left[0]:(T.n||0)%3;if(left.length===3&&chNow113()>=V257.big)vi=1;
+	T.h=R.p&&!R.dies&&!R.noh&&dead257(R.p)?1:0;T.sv=(T.sv||[]).filter(i=>i!==vi).concat(vi);Object.assign(T,{s:"lit",d:day257(),vi},o||{});return T;}
+/* what happens to us wakes what sleeps: a funeral, a new name, a new house */
+function stir257(day){const S=v257Fix().st,ch=chNow113(),own=(G.own||[]).length;let w="";
+	if(ch>S.ch&&LADDER[ch])w=`They have a new name for us on the street: ${LADDER[ch].n}. People who had lost your number have found it again.`;
+	else if(own>S.own){const b=G.own[G.own.length-1];w=`The paint on ${String(b.name||"the new house").split(" — ")[0]} is not dry yet, and already people come in who are not here for the paint.`;}
+	else{const D=(G.v46||{}).dead||{},n=Object.keys(D).find(x=>day-D[x]>=1&&day-D[x]<=6&&(G.trust[x]!=null||(G.fam22&&G.fam22.p&&G.fam22.p[x]))&&!FAC[(who24(x).riv||{}).fac]);if(n)w=`They buried ${short22(n)} this week. At the gate of the cemetery people count who is left, and remember to whom they still owe a word.`;}
+	S.ch=ch;S.own=own;if(!w||day-S.d<V257.stir)return;const L=lows257().filter(k=>G.v257.th[k].nx!=null&&G.v257.th[k].nx>day&&ready257(k));if(!L.length)return;const k=L[Math.floor(fr257("stir",day)*L.length)];S.d=day;Object.assign(G.v257.th[k],{nx:day,why:w});}
+function tick257(day){const V=v257Fix();if(V.ld===day)return;V.ld=day;let ch=false;
+	V.q.slice().forEach(x=>{if(!live257(x)){V.q.splice(V.q.indexOf(x),1);ch=true;}});
+	Object.keys(V.th).forEach(k=>{const R=TH257[k],T=V.th[k];if(!R||T.s!=="low"&&T.s!=="lit")return;let e=false;try{e=!!(R.end&&R.end());}catch(x){}
+		if(e){Object.assign(T,{s:"went",d:day,by:"We got there another way."});ch=true;}else if(R.dies&&dead257(R.p)){Object.assign(T,{s:"gone",d:day,by:`${short22(N257[R.p])} took it along.`});ch=true;}else if(T.s==="lit"&&!ready257(k))low257(k);});
+	V.er.filter(e=>e.u<=day).forEach(e=>{const T=V.th[e.k];if(T&&T.s==="low"){light257(e.k,{bn:e.c,who:e.n,why:`${short22(e.n)} has been there for you, has waited, has listened, and has come back with a day and an hour.`});ch=true;}});V.er=V.er.filter(e=>e.u>day);
+	stir257(day);
+	if(lits257().length<V257.lit&&day-V.lt>=V257.gap){const L=lows257().filter(k=>{const T=V.th[k];return T.nx!=null&&T.nx<=day&&!V.er.some(e=>e.k===k)&&ready257(k);}).sort((a,b)=>V.th[a].nx-V.th[b].nx||(a<b?-1:1));if(L.length){light257(L[0]);V.lt=day;ch=true;}}
+	if(ch){show257();}}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&G)tick257(day);}catch(e){console.warn("v257 day",e);}return r;};}
+/* an old save: what was answered long ago is read from the journal */
+function mig257(){const V=G.v257,J=G.journal||[],D=(G.story&&G.story.done)||{},d=day257();let i=0;const OP={a:"Stay for the family dinner",b:"Go to the kickback — keep it low-key",c:"Go all in at the kickback",d:"Skip it — ask Adri about real work"};
+	Object.keys(BY257).forEach(id=>{const ev=STORY.find(e=>e.id===id);let j=null,k="",t="";
+		if(id==="open"){j=J.find(x=>Object.values(OP).some(o=>String(x.title).endsWith(" — "+o)));if(j)k=Object.keys(OP).find(o=>j.title.endsWith(" — "+OP[o]));if(!j)return;}
+		else{if(!D[id]||typeof ev.title!=="string")return;j=J.slice().reverse().find(x=>String(x.title).startsWith(ev.title+" — "));if(j)k=j.k||"";if(j&&!k){try{const C=typeof ev.choices==="function"?ev.choices():ev.choices,c=C.find(c=>j.title.endsWith(" — "+c.t));k=c?c.k:"";}catch(e){}}}
+		t=j?j.title.split(" — ").slice(1).join(" — "):"";
+		BY257[id].forEach(r=>{const R=TH257[r],dd=j?j.day:d;if(k&&R.cl&&R.cl[k]){V.th[r]={n:0,sv:[],s:"out",d:dd,sn:t,by:R.cl[k][1]};return;}if(k&&R.tk.includes(k)){V.th[r]={n:0,sv:[],s:"went",d:dd,sn:t,by:t};return;}
+			if(!R.r.length)return;let e=false;try{e=!!(R.end&&R.end());}catch(x){}if(e||R.dies&&dead257(R.p))return;V.th[r]={n:0,sv:[],s:"low",d:dd,sn:t,nx:d+4+(i++)*6};});});
+	if((G.flags||{}).iron===1&&D.adri)G.flags.iron=1;}
+
+/* ---------- 7. calling a road back ourselves ---------- */
+const table257=()=>Math.round(V257.table*grow257()/500)*500;
+const idle257=()=>(G.crew||[]).filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&!dead231(n)).map(n=>{const c=sk106(n,"cha")+sk106(n,"neg");return {n,c:Math.min(V257.cutMax,Math.round(c*V257.cut*100/2)/100),d:Math.max(V257.send[0],V257.send[0]+V257.send[1]-Math.floor(c/4))};}).sort((a,b)=>b.c-a.c||a.d-b.d);
+const favs257=()=>{try{return led207().filter(f=>f.dir==="in").sort((a,b)=>a.sz-b.sz);}catch(e){return [];}};
+const canPull257=k=>{const T=G.v257&&G.v257.th[k];return T&&T.s==="low"&&!G.v257.er.some(e=>e.k===k)&&ready257(k);};
+const PAY257={table:{c:()=>table257(),b:"other",s:k=>["🕯️","A TABLE OF OUR OWN",TH257[k].t,who257(k)?short22(who257(k)):TH257[k].who||"",null],f:k=>{light257(k,{why:"You do not wait for it to come by. You have a table set, and you send word who should sit at it."});open257(k);}}};
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-p257]");if(!t||t.disabled||MAPWIN||typeof G==="undefined"||!G)return;const [a,k]=t.dataset.p257.split("~"),P=PAY257[a];if(!P||!canPull257(k))return;const c=P.c(k);if(clean()+G.dirty<c){toast("You need "+money(c)+".");return;}payAny(c);book14(P.b,c);P.f(k);});
+DEAL72.push(["[data-p257]",b=>{const [a,k]=b.dataset.p257.split("~"),P=PAY257[a];if(!P)return null;const c=P.c(k),s=P.s(k);return {ic:s[0],kick:s[1],title:s[2],who:s[3],lines:[["The table",c]],pay:c,tiles:[["It comes","tonight"]],ok:"PAY"};}]);
+
+/* ---------- 8. the candle: burning, burning low, out, and a road we went ---------- */
+const cn257=(s,x)=>`<span class="cn257 ${s}" ${x||""}><i class="gl"></i><i class="fl"></i><i class="sm"></i><i class="wx"></i></span>`;
+const d257=(...a)=>`data-d257="${esc(a.join("~"))}"`;
+const HOW257=()=>`Every named story has roads you did not take. They do not disappear: they fall asleep.\n🕯️ BURNING: it is back, in another scene. Open it when you like, nothing runs out. A small candle stands on the map and a number at 📖 Codex; there is no alert.\nBURNING LOW: it sleeps. It comes back ${V257.first[0]} to ${V257.first[0]+V257.first[1]} days after your answer, and ${V257.again[0]} to ${V257.again[0]+V257.again[1]} days after you leave it lying again; never two within ${V257.gap} days, never more than ${V257.lit} at a time. A funeral, a new house or a new name can wake one sooner. After its biggest scene, or after ${V257.max} times, it stops coming by itself and waits here for you.\nEach time it costs more and gives more: the second time ×${V257.dear[1]}, the third ×${V257.dear[2]}. The sums also grow with your chapter: ${V257.grow.slice(1).map(x=>`×${x[1]} from chapter ${x[0]+1}`).join(", ")}.\nOUT: you gave a last word (💨 under an answer). Nobody brings it up again.\nCALL IT BACK YOURSELF: a table of your own costs ${money(V257.table)} and up; one of ours goes and asks, ${V257.send[0]} to ${V257.send[0]+V257.send[1]} days, and everything gets up to ${Math.round(V257.cutMax*100)}% cheaper with charm and negotiation; a favour somebody owes you makes it ${Math.round(V257.fav*100)}% cheaper, tonight.`;
+const when257=T=>fmtDate(T.d,1);
+function line257(k){const T=G.v257.th[k],R=TH257[k];return T.s==="lit"?scene257(k,T.vi)[0]:T.s==="low"?(R.p&&!R.noh&&dead257(R.p)?`${first22(N257[R.p])} is dead. Somebody else may still come down this road.`:R.hi):T.s==="out"?T.by:T.by||"";}
+const card257=(k)=>{const T=G.v257.th[k],R=TH257[k],er=G.v257.er.find(e=>e.k===k);return `<button class="tc257 ${T.s}" ${T.s==="lit"?d257("open",k):d257("road",k)}>${cn257(T.s==="gone"?"out":T.s)}<span><b>${esc(R.t)}</b><small>${esc(T.s==="lit"?"“"+line257(k)+"”":er?short22(er.n)+" is asking around":line257(k))}</small></span></button>`;};
+const qcard257=(x,i)=>{const ev=STORY.find(e=>e.id===x.id);let t="";try{t=typeof ev.title==="function"?ev.title(x.arg):ev.title;}catch(e){}return `<button class="tc257 lit" ${d257("side",i)}>${cn257("lit")}<span><b>${esc(t)}</b><small>${esc("Since "+fmtDate(x.d,1))}</small></span></button>`;};
+function sets257(){const V=v257Fix(),K=s=>Object.keys(V.th).filter(k=>TH257[k]&&(s==="out"?["out","gone"].includes(V.th[k].s):V.th[k].s===s)).sort((a,b)=>V.th[b].d-V.th[a].d);return {lit:K("lit"),low:K("low"),out:K("out"),went:K("went"),q:V.q};}
+const jl257=()=>{const J=(G.journal||[]).slice().reverse().slice(0,80);return J.length?`<div class="jl112">${J.map(x=>`<div class="je112"><em>${esc(fmtDate(x.day,1))}</em><b>${link76(x.title||"")}</b><span>${link76(x.text||"")}</span></div>`).join("")}</div>`:`<p class="ex78p">Nothing yet: every choice you make in a story is written here.</p>`;};
+const NIL257={lit:"No candle burns. What sleeps comes by itself, and you can call it back under BURNING LOW.",low:"Nothing sleeps. When you leave a road lying in a story, it stands here.",out:"No door is shut.",went:"No road taken yet."};
+const pull257=k=>{const V=G.v257,T=V.th[k],er=V.er.find(e=>e.k===k);if(er)return `<p class="me">${esc(short22(er.n))} is asking around and is back in ${Math.max(1,er.u-day257())} day${er.u-day257()>1?"s":""}.</p>`;if(T.s!=="low")return "";if(!ready257(k))return `<p class="me">${esc(TH257[k].no||"Not now.")}</p>`;
+	const c=table257(),L=idle257().slice(0,3),F=favs257().slice(0,3),poor=clean()+G.dirty<c;
+	return `<h4>CALL IT BACK ${ii(HOW257())}</h4><div class="pl257"><div><b>🕯️ Set a table</b><small>It comes tonight.</small><button class="btn gold" ${poor?`disabled data-tip="You need ${money(c)}."`:`data-p257="table~${k}"`}>${money(c)}</button></div>
+		<div><b>👤 Send one of ours</b><small>Asks, waits, and makes it cheaper.</small>${L.length?L.map(x=>`<button class="mn257" ${d257("send",k,x.n)}>${face75(x.n)}<span><b>${esc(short22(x.n))}</b><small>${x.d} days${x.c?`, ${Math.round(x.c*100)}% cheaper`:""}</small></span></button>`).join(""):`<em>Nobody of ours is free.</em>`}</div>
+		<div><b>🤝 Call in a favour</b><small>Tonight, ${Math.round(V257.fav*100)}% cheaper.</small>${F.length?F.map(f=>`<button class="mn257" ${d257("fav",k,f.id)}>${face75(f.n)}<span><b>${esc(short22(f.n))}</b><small>${esc(f.why)}</small></span></button>`).join(""):`<em>Nobody owes you a favour.</em>`}</div></div>`;};
+let TAB257="";
+const POP257={
+	book(tab){if(MAPWIN){cmd239("pop257",["book",tab||""]);return;}const S=sets257(),n={lit:S.lit.length+S.q.length,low:S.low.length,went:S.went.length,out:S.out.length,all:(G.journal||[]).length};
+		if(!tab||n[tab]==null)tab=n.lit?"lit":n.low?"low":"all";TAB257=tab;const N={lit:"🕯️ BURNING",low:"BURNING LOW",went:"ROADS WE WENT",out:"OUT",all:"EVERY CHOICE"};
+		const body=tab==="all"?jl257():tab==="lit"?S.lit.map(card257).join("")+S.q.map(qcard257).join(""):S[tab].map(card257).join("");
+		pop62("jr112",{ic:"📖",kick:"THE STORY SO FAR",title:tab==="all"?"Every choice you made":tab==="lit"?"What came back":tab==="low"?"What sleeps":tab==="went"?"Where we went":"What is over",right:ii(HOW257()),w:1180,cls:"jr112p bk257",
+			body:`<div class="tb257">${Object.keys(N).map(k=>`<button class="tc249 ${k===tab?"on":""}" ${d257("book",k)}>${N[k]} <b>${n[k]}</b></button>`).join("")}</div>${tab==="all"?body:body?`<div class="gr257">${body}</div>`:`<p class="ex78p">${NIL257[tab]}</p>`}`,foot:"<span></span>"+btn62("◀ BACK","","jb112")});
+		const b=$("#jb112");if(b)b.onclick=()=>{try{back110();}catch(e){$("#alClose").click();}};},
+	open(k){open257(k);},side(i){openQ257(+i);},
+	road(k){if(MAPWIN){cmd239("pop257",["road",k]);return;}const V=v257Fix(),T=V.th[k],R=TH257[k];if(!T||!R)return;if(T.s==="lit")return open257(k);const n=who257(k),ev=STORY.find(e=>e.id===R.s),st=R.s==="open"?"The Family Table":ev?ev.title:"",pic=(scene257(k,T.vi==null?0:T.vi)||[])[2];
+		const seen=(T.sv||[]).filter(()=>T.n>0).map(i=>scene257(k,i)[0]);const u=[R.pic,pic].find(x=>HAVE181[x]===1);
+		pop62("rd257",{ic:"🕯️",kick:T.s==="low"?"IT BURNS LOW":T.s==="went"?"A ROAD WE WENT":"IT IS OUT",title:esc(R.t),right:ii(HOW257()),w:1080,cls:"rd257p",
+			body:`<div class="rh257">${u?`<img alt="" draggable="false" src="${url181(u)}" data-lb181="${u}">`:""}<div>${cn257(T.s==="gone"?"out":T.s,'style="--z:1.7"')}<p class="hi">${esc(line257(k))}</p><p class="sn">${esc(`“${st}”`)}${T.sn?`. You said: <b>${esc(T.sn)}</b>`:""}${seen.length?`<br>It came back: ${seen.map(x=>`<b>${esc(x)}</b>`).join(", ")}`:""}<br><small>${T.s==="low"?"Since":"On"} ${when257(T)}</small></p>${n?`<button class="mn257" data-p24="${esc(n)}">${face75(n)}<span><b>${esc(short22(n))}</b><small>${esc(who112(n)||"")}</small></span></button>`:R.who?`<p class="wh">${esc(R.who)}</p>`:""}</div></div>${pull257(k)}`,
+			foot:"<span></span>"+btn62("📖 THE STORY SO FAR","","",d257("book",T.s==="gone"?"out":T.s))});},
+	send(k,n){const V=v257Fix(),x=idle257().find(y=>y.n===n);if(!canPull257(k)||!x)return;V.er.push({k,n,c:x.c,u:day257()+x.d});G.crewState[n]={st:"asking around for Luis",until:G.t+x.d};renderAll();POP257.road(k);},
+	fav(k,id){const f=fav207(id);if(!canPull257(k)||!f)return;use207(id);light257(k,{bn:V257.fav,why:`${short22(f.n)} owed you something, and pays it back with a name, a place and an hour.`});open257(k);}
+};
+/* v112's list of choices is a leaf of the book now */
+CMDS.pop257=(k,...a)=>{if(POP257[k])POP257[k](...a);};
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-d257]");if(!t||t.disabled||typeof G==="undefined"||!G)return;e.preventDefault();e.stopPropagation();tip0x244();cmd239("pop257",t.dataset.d257.split("~"));},true);
+
+/* ---------- 9. on the poster and after the answer ---------- */
+Object.assign(KIND112,{thread:{ic:"🕯️",n:"IT COMES BACK"}});TIPK112.thread="A road you once left lying. Take it, leave it lying again, or give it a last word.";SKY112.thread=["#0a0c14","#2a2036","#8a5a2a"];FIG112.thread=["#f6d9a0","#8a5a2a"];KST111B.push([/^th257/,"The story · a road you left lying"]);
+{const _k=kind112;kind112=function(id){return /^th257/.test(String(id||""))?"thread":_k.apply(this,arguments);};
+	const _c=chap112;chap112=function(id,L){if(/^th257/.test(String(id||""))&&L&&L.arg){try{const T=G.v257.th[L.arg.k],R=TH257[L.arg.k],e=STORY.find(x=>x.id===R.s);return `FROM “${(R.s==="open"?"The Family Table":e.title).toUpperCase()}”`;}catch(e){}}return _c.apply(this,arguments);};
+	const _h=chain184;chain184=function(o){if(o&&/^th257/.test(String(o.id))&&o.k257){const s=scene257(o.k257.k,o.k257.vi);return [s[2],TH257[o.k257.k].pic,"kind_main"];}return _h.apply(this,arguments);};}
+let ON257=null;
+const base257=o=>String(o&&o.id||"").replace(/-\d+$/,"");
+{const _f=flair113b;flair113b=function(o){const X=o&&o.k257;if(!X)return _f.apply(this,arguments);const S=$("#modal > .pop .story");if(!S||S.querySelector(".fx113b"))return;const q=TH257[X.k].q,h=(q?`<blockquote class="qt113b"><span>“${link76(q[1])}”</span><cite>— ${link76(q[0])}</cite></blockquote>`:"")+`<p class="rm113b"><b>ON THE STREET</b> ${link76(pick113b(RUMX113B,X.k+X.vi))}</p>`;
+	const pp=S.querySelector(".pp112");if(pp)pp.insertAdjacentHTML("beforebegin",`<div class="fx113b">${h}</div>`);else S.insertAdjacentHTML("beforeend",`<div class="fx113b">${h}</div>`);try{fit112($("#modal > .pop"));}catch(e){}};}
+{const _p=popup;popup=function(o){const id=base257(o),R=BY257[id],mine=id==="th257"&&LATER111B&&LATER111B.arg;
+	if(o&&!DRY112&&!MAPWIN){if(mine)o.k257=o.k257||{k:mine.k,vi:mine.vi};
+		if(R&&Array.isArray(o.choices)&&!o.w257){o.w257=1;o.choices.forEach(c=>{const f=c.fx;c.fx=function(){const r=f.apply(this,arguments);try{turn257(id,c);}catch(e){console.warn("v257 turn",e);}return r;};});}}
+	const r=_p.apply(this,arguments);try{if(o&&!DRY112&&!MAPWIN)dress257(o,id,R);}catch(e){console.warn("v257 poster",e);}return r;};}
+/* under an answer: what the chips cannot say, and the breath of a last word */
+function dress257(o,id,R){const P=$("#modal > .pop");if(!P)return;const B=[...P.querySelectorAll(".choices .ch")],hint=(b,t)=>{const s=b.querySelector("small");if(s)s.insertAdjacentHTML("afterend",`<span class="hn257" data-tip="A last word. After this nobody brings it up again.">${cn257("out")}<em>${esc(t)}</em></span>`);};
+	if(R)R.forEach(k=>{const C=TH257[k].cl;if(C)o.choices.forEach((c,i)=>{if(C[c.k]&&B[i])hint(B[i],C[c.k][0]);});});
+	if(o.k257){const k=o.k257.k,W=row257(k),T=G.v257.th[k];o.choices.forEach((c,i)=>{if(!B[i])return;const f=W[c.k]&&W[c.k][2];if(f){const x=work257(k,o.k257.vi,true);try{f(x);}catch(e){}if(x.out.length)B[i].insertAdjacentHTML("beforeend",`<span class="xc257">${x.out.map(t=>`<span class="c112 g">${esc(t)}</span>`).join("")}</span>`);}
+			if(c.k==="d")hint(B[i],"The candle leans over, as if somebody had opened a window.");});
+		if(T&&T.bn){const h=P.querySelector(".choices h4");if(h)h.insertAdjacentHTML("beforeend",` <span class="bn257">${Math.round(T.bn*100)}% CHEAPER${T.who?" · "+esc(short22(T.who)).toUpperCase():""}</span>`);}}
+	try{fit112(P);}catch(e){}}
+{const _r=receipt112;receipt112=function(C,N,c,o,k){const r=_r.apply(this,arguments);try{const e=$("#rc112"),id=base257(o);if(!e||!G.v257)return r;const L=[],d=day257(),nl=e.querySelector(".nl112");
+	if(o.k257){const T=G.v257.th[o.k257.k],R=TH257[o.k257.k];if(nl)nl.remove();if(T.s==="out")L.push(["out",T.by]);else if(T.s==="low")L.push(["low",T.nx==null?R.hi:R.lo]);const W=T.s==="went"&&row257(o.k257.k)[c.k];if(W&&W[2]){const x=work257(o.k257.k,o.k257.vi,true);try{W[2](x);}catch(z){}const rr=e.querySelector(".rr112");if(rr&&x.out.length){if(!C.length)rr.innerHTML="";rr.insertAdjacentHTML("beforeend",x.out.map(t=>`<span class="c112 g">${esc(t)}</span>`).join(""));}}}
+	else if(BY257[id]){BY257[id].forEach(q=>{const T=G.v257.th[q];if(!T||T.d!==d)return;if(T.s==="out")L.unshift(["out",T.by]);else if(T.s==="low"&&TH257[q].lo)L.push(["low",TH257[q].lo]);});if(L.length&&nl&&!N.length)nl.remove();}
+	if(L.length){const h=`<div class="lo257">${L.slice(0,3).map(x=>`<p class="${x[0]}">${cn257(x[0])}<span>${esc(x[1])}</span></p>`).join("")}</div>`,g=e.querySelector(".gl112");if(g)g.insertAdjacentHTML("beforebegin",h);else e.insertAdjacentHTML("beforeend",h);}
+	const x=L.find(y=>y[0]==="out");if(x){const key=o.k257?o.k257.k:BY257[id].find(q=>G.v257.th[q]&&G.v257.th[q].by===x[1]);const n=key&&who257(key);show245("snuff",{t:key?TH257[key].t:"",x:x[1],n:n&&!dead231(n)?n:"",ic:"🕯️",lk:"snuff",big:1});}
+	show257();}catch(e){console.warn("v257 receipt",e);}return r;};}
+SC245.snuff={n:"A LAST WORD",md:1,ry:.55,T:1.6,E:5,a:"#ffcf8a",b:"#0c0908",w:3,key:"m_candle",h:o=>`<div class="cd251"><div class="ca"><i class="fl"></i><i class="sm"></i><i class="wx"></i></div></div>`};
+R256.snuff=o=>o.n?fp256(o,""):"";
+
+/* ---------- 10. on the map, at the Codex, on the person's page ---------- */
+const at257=()=>{const out=[];if(!G||!G.v257)return out;lits257().forEach(k=>{const at=TH257[k].at;if(at&&GEO.dist[at])out.push({at,k,t:scene257(k,G.v257.th[k].vi)[0]});});G.v257.q.forEach((x,i)=>{if(x.dist&&GEO.dist[x.dist]){let t="";try{const ev=STORY.find(e=>e.id===x.id);t=typeof ev.title==="function"?ev.title(x.arg):ev.title;}catch(e){}out.push({at:x.dist,q:i,t});}});return out;};
+let KEY257="";
+{const _d=drawWeather;drawWeather=function(force){const r=_d.apply(this,arguments);try{if(!M.svg||!GEO.dist.sla||!G)return r;let g=$("#gTh257");const W0=$("#gWx");if(!W0)return r;if(!g){g=el("g",{id:"gTh257"});W0.after(g);KEY257="";}
+	const L=at257(),z=zoomK(),sc=(26/Math.pow(z,.8))/12,key=JSON.stringify(L)+Math.round(z*3);if(!force&&key===KEY257)return r;KEY257=key;const by={};L.forEach(x=>(by[x.at]=by[x.at]||[]).push(x));
+	g.innerHTML=Object.keys(by).map(a=>{const D=GEO.dist[a],A=by[a];return A.map((x,i)=>`<g class="candle cm257" data-th257="${x.k?"open~"+x.k:"side~"+x.q}" data-tip="${esc("🕯️ "+x.t)}" transform="translate(${D.lx+(i-(A.length-1)/2)*19*sc},${D.ly-22*sc}) scale(${sc*.7})"><circle r="13" fill="#0000"/><circle class="hl" r="10" cy="-6" fill="#ffb347" opacity=".28"/><rect x="-3.4" y="-1" width="6.8" height="11" rx="1.4" fill="#efe2c0" stroke="#7a5a2a" stroke-width=".7"/><path class="fm" d="M0 -13C3.6 -8.6 3.2 -3 0 -2C-3.2 -3 -3.6 -8.6 0 -13Z" fill="#ffc24a" stroke="#f0701a" stroke-width=".7"/></g>`).join("");}).join("");}catch(e){console.warn("v257 map",e);}return r;};
+	const _b=bindCandles;bindCandles=function(){_b.apply(this,arguments);const s=M.svg;if(!s||s._c257)return;s._c257=1;let dn=null;s.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY];},true);
+		s.addEventListener("pointerup",e=>{if(!dn||Math.abs(e.clientX-dn[0])+Math.abs(e.clientY-dn[1])>5)return;const t=document.elementFromPoint(e.clientX,e.clientY),c=t&&t.closest&&t.closest("[data-th257]");if(!c)return;const a=c.dataset.th257.split("~");setTimeout(()=>cmd239("pop257",a),0);},true);};try{bindCandles();}catch(e){}}
+function badge257(){if(typeof document==="undefined"||!G)return;const n=count257();$$('#tabs button[data-tab="codex"],#rail47m button[data-tab="codex"]').forEach(b=>{let e=b.querySelector(".bd257");if(!n){if(e)e.remove();return;}if(!e){e=document.createElement("em");e.className="bd257";b.appendChild(e);}const t="🕯️"+n;if(e.textContent!==t){e.textContent=t;e.dataset.d257="book~lit";e.dataset.tip=n===1?"One story came back. Click: the book. It waits as long as you like.":n+" stories came back. Click: the book. They wait as long as you like.";}});}
+{const _r=renderTop;renderTop=function(){const r=_r.apply(this,arguments);try{badge257();}catch(e){}return r;};}
+{const _l=lay49;lay49=function(n){const r=_l.apply(this,arguments);try{const P=!MAPWIN&&G.v257?$("#modal .pop.pf49"):null;if(!P)return r;const L=lits257().concat(lows257()).filter(k=>who257(k)===n);if(!L.length||P.querySelector(".nk257"))return r;const nb=P.querySelector(".nb40");
+	if(nb)nb.insertAdjacentHTML("beforeend",L.slice(0,2).map(k=>`<button class="nk257 ${G.v257.th[k].s}" ${d257("road",k)} data-tip="${esc(line257(k))}">${cn257(G.v257.th[k].s)}${esc(TH257[k].t)}</button>`).join(""));}catch(e){console.warn("v257 file",e);}return r;};}
+/* Codex › Story › Story Paths: the candles stand over the paths */
+{const P=ORIG26.pages.dossier,old=()=>P("Story Paths");extPage26("dossier","Story Paths",()=>{let h=old();try{const S=sets257(),L=S.lit.map(card257).concat(S.q.map(qcard257),S.low.map(card257));const x=`<div class="card sp257"><h3>🕯️ What came back, and what sleeps ${ii(HOW257())}</h3><div class="gr257">${L.slice(0,9).join("")||`<p class="ex78p">${NIL257.low}</p>`}</div><p><button class="btn gold" ${d257("book","")}>📖 THE STORY SO FAR: ${S.lit.length+S.q.length} burning, ${S.low.length} low, ${S.out.length} out</button></p></div>`;const i=h.lastIndexOf('<div class="grid">');h=i>0?h.slice(0,i)+x+h.slice(i):h+x;}catch(e){console.warn("v257 page",e);}return h;});}
+
+/* ---------- 11. three things the stories said and the game did not do ---------- */
+/* the clip knows where you were that night */
+{const e=STORY.find(x=>x.id==="clip"),_t=e.text,was=()=>{const th=(G.v257||{th:{}}).th;return (th["open.paolo"]||{}).s==="went"&&!(th["open.paolo"].n>0)?"a":(th["open.adri"]||{}).s==="went"&&!(th["open.adri"].n>0)&&/ask Adri/.test(th["open.adri"].by||"")?"d":"";};
+	e.text=function(){const T=_t.apply(this,arguments),w=was();if(w==="a")T[0]=`By Monday the video from the kickback is on every phone between Slauson and Manchester. You are not in it. Your name is: Javi, a bottle in the air, shouting "this one is for Luis Virelli, who is home with his Nonna", and behind him a Florencia 13 tag somebody sprayed over that morning.`;
+		if(w==="d")T[0]=`By Monday there is a video on every phone between Slauson and Manchester. Twelve seconds, filmed from a car: Vic holding a door open, you getting in, and behind you both a Florencia 13 tag somebody sprayed over that morning.`;return T;};
+	const X=STX113B.clip,D=["A dark car on a dark street, and somebody in a parked van with nothing better to do. Nobody knows who filmed it. Everybody knows who is in it.",X[1]];Object.defineProperty(STX113B,"clip",{enumerable:true,configurable:true,get:()=>{try{return was()==="d"?D:X;}catch(e){return X;}}});}
+/* Adri's iron and the Italians' coats stand at our doors */
+{const _f=def244;def244=function(b){const o=_f.apply(this,arguments);try{if(!o||!o.R||!gBld87(b))return o;const i=V257.iron[Math.min(2,+((G.flags||{}).iron)||0)]||0,c=(G.v257||{}).df||0;if(i||c)return {d:o.d+i+c,R:o.R.concat(i?[["🔫 Adri's crate of iron",i]]:[],c?[["🧥 Good coats at the door",c]]:[])};}catch(e){}return o;};}
+FLAG112.iron="🔫 A crate of iron in the back room: every house of ours is "+V257.iron[1]+" harder to break into";
+TUTOR["main|Threads"]=HOW257();TUTOR["dossier|Story Paths"]=(TUTOR["dossier|Story Paths"]||"")+"\n"+HOW257();if(TUTOR["codex|dossier:Story Paths"])TUTOR["codex|dossier:Story Paths"]=TUTOR["dossier|Story Paths"];
+TUTOR["main|Story posters"]+=" 💨 Under an answer means a last word: that road ends there. Every other road you leave lying falls asleep and comes back in another scene (📖 THE STORY SO FAR).";
+TRICK108.push({id:"th257",ic:"🕯️",t:"A road you leave lying in a story is not lost: it comes back in another scene. The number at 📖 Codex counts the candles that burn. No hurry, they wait."});
+/* ===================== end v257 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -58803,6 +59334,39 @@ body.rm103 .cd244,body.rm103 .big244,body.rm103 #modal .pop.fl114 .bt114.rd244{a
 #modal .pop.k112 > .art.w184[data-lb181="story_table"] .when{right:14px!important}
 #sh245.own .ms245 + .bo2{margin-top:22px}
 /* end v256 css */
+/* v257: the sleeping stories */
+.cn257{--z:1;position:relative;display:inline-block;flex:none;width:calc(26px*var(--z));height:calc(44px*var(--z))}.cn257 i{position:absolute;display:block;left:50%}
+.cn257 .wx{bottom:0;width:calc(12px*var(--z));height:calc(21px*var(--z));margin-left:calc(-6px*var(--z));border-radius:calc(3px*var(--z)) calc(3px*var(--z)) 1px 1px;background:linear-gradient(90deg,#b99f6c,#fff3d2 40%,#a88c58)}
+.cn257 .wx:before{content:"";position:absolute;left:50%;top:calc(-4px*var(--z));width:1.6px;height:calc(5px*var(--z));margin-left:-.8px;background:#2a1a10}
+.cn257 .fl{bottom:calc(22px*var(--z));width:calc(10px*var(--z));height:calc(19px*var(--z));margin-left:calc(-5px*var(--z));border-radius:50% 50% 46% 46% / 66% 66% 34% 34%;background:radial-gradient(ellipse at 50% 78%,#fff6d0 0,#ffc24a 42%,#f0701a 78%,#0000 100%);transform-origin:50% 100%;animation:fl257 1.7s ease-in-out infinite alternate}
+.cn257 .gl{bottom:calc(6px*var(--z));width:calc(60px*var(--z));height:calc(60px*var(--z));margin-left:calc(-30px*var(--z));border-radius:50%;background:radial-gradient(circle,#ffb34755,#ffb34700 66%);animation:gl257 1.7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fl257{0%{transform:scale(1,.92) skewX(-3deg)}55%{transform:scale(.9,1.1) skewX(3deg)}to{transform:scale(1.05,.98) skewX(-1deg)}}@keyframes gl257{from{opacity:.65}to{opacity:1}}
+.cn257 .sm{display:none}.cn257.low .fl{height:calc(9px*var(--z));width:calc(7px*var(--z));margin-left:calc(-3.5px*var(--z));opacity:.85;animation-duration:3.2s}.cn257.low .gl{transform:scale(.55);animation:none;opacity:.7}
+.cn257.out .fl,.cn257.out .gl{display:none}.cn257.out .wx{filter:brightness(.6)}.cn257.out .sm{display:block;bottom:calc(24px*var(--z));width:calc(5px*var(--z));height:calc(20px*var(--z));margin-left:calc(-2.5px*var(--z));border-radius:50%;background:linear-gradient(#d8d0c000,#d8d0c0aa);animation:sm257 4s ease-in-out infinite}
+@keyframes sm257{0%{transform:translateY(4px) scaleX(.6);opacity:0}35%{opacity:.9}to{transform:translate(4px,-8px) scaleX(2);opacity:0}}
+.cn257.went .fl{background:radial-gradient(ellipse at 50% 78%,#fff 0,#ffe7a8 42%,#e2b04a 80%,#0000 100%)}.cn257.went .wx{background:linear-gradient(90deg,#8a6420,#f6dd98 40%,#8a6420)}
+@media (prefers-reduced-motion:reduce){.cn257 i,.cm257 *{animation:none!important}}.rm103 .cn257 i,.rm103 .cm257 *{animation:none!important}
+.tb257{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tb257 b{color:#e2c271;margin-left:5px}
+.gr257{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tc257{display:flex;align-items:center;gap:12px;min-height:84px;padding:9px 14px 9px 10px;text-align:left;cursor:pointer;color:#f4e8cf;background:linear-gradient(120deg,#241510,#170e0a);border:1px solid #5a4024;border-radius:9px;font:15px/1.3 Georgia,serif}.tc257:hover{border-color:#e2c271;background:#2a1811}
+.tc257 b{display:block;font-size:17px;color:#ffe7ae}.tc257 small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;color:#d9c8a6;margin-top:2px}
+.tc257.lit{border-color:#b98a34;box-shadow:inset 0 0 34px #ff9a3c1f}.tc257.out b,.tc257.gone b{color:#b9ab90}.tc257.out,.tc257.gone{background:#120c0a;border-color:#3c2c20}
+.bk257 .jl112{max-height:min(62vh,900px);overflow:auto}
+.rh257{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}.rh257>img{width:400px;height:225px;object-fit:cover;border:1px solid #b98a34;border-radius:8px;cursor:zoom-in}.rh257>div{position:relative;padding-left:62px;min-height:120px}.rh257>div>.cn257{position:absolute;left:4px;top:6px}
+.rh257 .hi{margin:4px 0 8px;font:italic 20px/1.4 Georgia,serif;color:#ffe7ae}.rh257 .sn{margin:0 0 10px;font-size:16px;line-height:1.5;color:#e4d6b8}.rh257 .sn b{color:#fff1cd}.rh257 small{color:#cdb98e;font-size:14px}.rh257 .wh{margin:0;font-size:16px;color:#cdb98e}
+.mn257{display:flex;align-items:center;gap:10px;width:100%;max-width:330px;margin-top:6px;padding:5px 10px 5px 5px;text-align:left;cursor:pointer;color:#f4e8cf;background:#1a110d;border:1px solid #5a4024;border-radius:8px;font:15px Georgia,serif}.mn257:hover{border-color:#e2c271}.mn257>:first-child:not(span){width:44px;height:52px;flex:none;object-fit:cover;border-radius:5px}.mn257 b{display:block}.mn257 small{display:block;font-size:14px;color:#cdb98e}
+.rd257p h4{margin:18px 0 8px;font:700 14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;color:#e2c271}.rd257p .me{margin:16px 0 0;font-size:17px;color:#ffe7ae}
+.pl257{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pl257>div{padding:12px 14px;background:#140c09;border:1px solid #4a3324;border-radius:9px}.pl257>div>b{display:block;font-size:17px;color:#ffe7ae}.pl257>div>small{display:block;font-size:14.5px;color:#d9c8a6;margin:2px 0 8px}.pl257 em{font-size:14.5px;color:#b9ab90}
+.nk257{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:0 9px 0 3px;height:28px;vertical-align:middle;cursor:pointer;font:14px Georgia,serif;color:#ffe7ae;background:#1d120c;border:1px solid #8a6a34;border-radius:14px}.nk257 .cn257{--z:.55}
+#modal .ch .hn257{display:flex;align-items:center;gap:6px;margin:5px 0 2px;color:#cfc2a6;font-size:15px}.hn257 .cn257{--z:.62;margin-left:-4px}.hn257 em{font-style:italic}
+#modal .ch .xc257{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bn257{margin-left:10px;font-size:.86em;color:#9fd68a}
+.lo257{margin:4px 0 12px}.lo257 p{display:flex;align-items:center;gap:8px;margin:0;font:italic 16.5px/1.35 Georgia,serif;color:#efe2c8}.lo257 p.out{color:#bfb39c}.lo257 .cn257{--z:.72}
+#modal .pop.k112.thread{--ac:#e0a24a}
+.bd257{position:absolute;right:-8px;top:-6px;z-index:2;padding:1px 7px 1px 4px;font:700 13px/1.35 Georgia,serif;color:#ffe7ae;background:#1d0f0a;border:1px solid #e2a94a;border-radius:11px;box-shadow:0 0 9px #ff9a3c88;cursor:pointer;opacity:1}
+#tabs button[data-tab="codex"],#rail47m button[data-tab="codex"]{overflow:visible}
+.cm257 .fm{transform-box:fill-box;transform-origin:50% 100%;animation:fl257 1.7s ease-in-out infinite alternate}.cm257 .hl{animation:gl257 1.7s ease-in-out infinite alternate}.cm257:hover .hl{opacity:.6}
+.sp257 .gr257{grid-template-columns:repeat(3,minmax(0,1fr))}.sp257 p{margin:12px 0 0}
+/* end v257 css */
 
 
 
