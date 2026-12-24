@@ -914,3 +914,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## Moved from the handover with v248 (Session 118)
 
 **v245 (Session 118; on the work branch, not in `main`) — the moments and the marks.** Points A and A2 of the action plan (`docs/ACTION_PLAN.md`). Twenty shows, one for each kind of moment, in three sizes; a click skips; at most one big one in ten minutes of play; the interrogation typed under a lamp. Every raid, heist, breakout, kill, abduction, fire and drive-by has three marks (🕊️ nobody hurt, 👁️ nobody saw, 💰 more than expected) with their chances on the plan board; 🕊️ or 👁️ is PERFECT and leaves no lead; two of three give honour and experience. A job with neither can now bring a witness. Off switch: Menu › Big shows (`python3 tools/codemap.py v245`).
+
+## Moved from the handover with v249 (Session 118)
+
+**v246 (Session 118; on the work branch, not in `main`) — loud on purpose.** Point A3 of the action plan. Under the marks on every plan board: 🤫 QUIET or 🔊 LOUD, WITH A STORY. WHAT WILL THEY FIND? has twelve ways, dead men of theirs (3 days, 30 in the cold store of a warehouse), their guns and colours, who says so afterwards, and what the police and the houses believe, line by line. Believed: the file is theirs, the houses blame each other. Seen through: ours, one step heavier, a grudge at both, one sit-down. Stories crack, are mended once, break, or hold for good after a year: 🎭 SCENES (Finances › Cases, Missions › Raids). A 🪤 BAIT RUN can be told to two houses (`python3 tools/codemap.py v246`).

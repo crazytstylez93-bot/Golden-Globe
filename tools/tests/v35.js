@@ -11,7 +11,7 @@ const sec=s=>p.evaluate(s=>{G.ui.sub.ops=OLDSUB26["ops|"+s]||s;G.ui.sec26=G.ui.s
 const MERGE_FIRST=await p.evaluate(()=>MERGE26.ops[0][1][0]);
 r=await p.evaluate(()=>({subs:SUBS.ops,first:SUBS.ops[0],piz:G.v35.br.piz,vch:!!G.v35.hd.vch.sign,dmi:!!G.v35.hd.dmi.sign,f:G.v35.hd.vch.f,tut:["Catalogue","Holdings","Companies"].every(s=>TUTOR["ops|"+s])}));
 console.log(JSON.stringify(r));/* v69: Catalogue is the first section of Business */ok(r.first==="Business"&&MERGE_FIRST==="Catalogue","Catalogue is the first Operations page");ok(r.piz.head==="Uncle Paolo Virelli"&&r.piz.mgr==="Marco Virelli","pizzerias: Paolo Head of Board, Marco manager");
-ok(r.vch&&!r.dmi&&!r.f[0]&&!r.f[1],"Virelli Cultural Holdings already on paper; the others not founded; co-founder seats vacant");ok(r.tut,"tutorial ⓘ on Catalogue, Holdings and Companies");
+ok(r.vch&&!r.dmi&&r.f.filter(Boolean).length===2,"Virelli Cultural Holdings already on paper with its two co-founders (v247: Nonna and Paolo); the others not founded");ok(r.tut,"tutorial ⓘ on Catalogue, Holdings and Companies");
 /* 2. the catalogue */
 /* v104: the Catalogue opens on cards; the old list stays behind ☰ */await p.evaluate(()=>{G.ui.cl104=1;});let t=await sec("Catalogue");r=await p.evaluate(()=>({folds:$$("#v-ops details.ct35").length,open:$$("#v-ops details.ct35[open]").length,boxes:$$("#v-ops [data-cb35]").length,all:SPECS.filter(x=>!(x.id in V174.room)).length}));/* v174: points are built on Ports & Landings, not in the Catalogue */
 ok(r.folds===7&&r.open===0&&r.boxes===r.all,"7 type folds, closed, "+r.boxes+" boxes");

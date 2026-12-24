@@ -4042,3 +4042,13 @@ Merged v236 to v244 into `main` on the owner's word, without the full battery (h
 **Tests put right.** `v138.js` (a scout now needs his lieutenant before a strike; its old save goes through a reload, which `steady.js` guards), `v244.js` (a chance that stands at its cap already), `v46.js` (seven questions), `v245.js` (the new show), `v185.js` (354 picture rows), `v187.js` (the opening of v247).
 
 **Checked.** `v248.js` 36 of 36 at both heights and with three seeds; at 1440 `v138 v139 v244 v46 v243 v245 v187`, at 1294 `v140 v141 v185`; `dup.js` 0, `reach.js` only the three kept names.
+
+## Session 118 (part 5) — v249, the Crime Book and who talks
+
+**Asked.** Session 2 of the action plan, points C and C2. **Built.** The Evidence Ledger is The Crime Book: OURS (every raid, heist, killing, fire, load, bribe, month of washing, with who of ours, what the police know, the traces, what we hold, who it is blamed on), THEIRS (what an ear, a prisoner, a house we took or an attack on us teaches), WHISPERS, INFORMANTS. A line is laid on any grown person of the game, from the line or from his file; a paid contact, an informant or one of four real people of the street carries it, in five ways; he talks, keeps quiet or runs to the man. The file goes from rumour to sentence over weeks, with news and the show SENT AWAY. A lie that breaks comes back to us. Whoever is caught talking sits down at the table first: six decisions, the stain for life, the false informant with his belief. Luis is called to the table when it comes out. A file that began with a voice on the phone can give us the name.
+
+**My calls [PROPOSED].** Our own men, our family, Luis and our payroll can not be named to the police here: they are judged at our table. A file the police have without a name is shown apart from a file on us. The raids and heists of v92 keep their evidence and PLANT IT on the same page, on the right.
+
+**Tests put right.** `v207.js` (six decisions), `v185.js` (355 picture rows), `v245.js` (the new show), and from v247 `v35.js`, `v45.js`, `v122.js` (the family holding stands from day one).
+
+**Checked.** `v249.js` 63 of 63 at both heights; the group `jobs` and 45 more older tests at 1440, all green; half a year of play with twenty whispers (3 sentenced, 8 broke, 4 silent, no child hit); `dup.js` 0, `reach.js` only the three kept names; an old save and the map window. **Found on the way:** Nonna's new post (v247) broke a row of the family tree (fixed), and about 95 older tests open the game by its full path (`docs/TESTS.md`).

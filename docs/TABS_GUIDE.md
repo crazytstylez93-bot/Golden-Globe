@@ -49,6 +49,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
 
+**v249 (Session 118) — no new section:** Finances › Law › Ledgers › *The Crime Book* (key `Evidence Ledger`): OURS, THEIRS, WHISPERS, INFORMANTS; on the right who tipped the police and what we kept from the heists. A person's file has 🧾 PUT SOMETHING ON HIM.
+
 **v248 (Session 118) — no new section:** Underworld › Street War, *their eye on us*, has the button 👁️ WHO KNOWS (how many houses, how many red); the 👁️ FOUND seal in a building file opens the same window.
 
 **v247 (Session 118) — no new section:** Finances › Laundering lists the three family shops with the other fronts and has the button 🍕 PAOLO'S EVENING TILL beside "wash all".

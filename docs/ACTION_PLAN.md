@@ -230,7 +230,7 @@ The most dangerous version of every way is a **cartel's** mark: believed at once
 
 The Family Firewall holds: no children in crime, none hurt or threatened in an event.
 
-### C. THE CRIME BOOK AND THE WHISPER
+### C. THE CRIME BOOK AND THE WHISPER — BUILT as v249
 
 **Where:** the page **Finances › Law › Evidence Ledger** becomes **The Crime Book**. No new tab. Everything else is a popup.
 
@@ -267,7 +267,7 @@ The Family Firewall holds: no children in crime, none hurt or threatened in an e
 
 **7 · The book over generations.** 200 open lines at most; older ones fold into a line a year. After ten years a crime without a file is cold and cannot be tipped any more, except murder.
 
-### C2. WHO TALKS — first the table, then the sentence [OWNER]
+### C2. WHO TALKS — first the table, then the sentence [OWNER] — BUILT as v249
 
 Whoever is caught talking to the police or to another house **always gets a sit-down first**, before anything is known outside. In place of today's four buttons (`ratCard207`) opens a table in the look of v244's sit-down (`sit244`): he sits there with Luis, the consigliere and his own chief (the seats as in the sit-downs; empty seats stay empty). He says why (fear, money, a charge, a grudge, love), true or not by his character, and what he gave away (lines in the Crime Book and in WHO KNOWS US are marked: *he told them this*).
 
@@ -411,7 +411,7 @@ With the false scenes, the talker's table and 190 talents it has grown from two 
 4. The strikes of v138 / v139 and the raids of v244 (`pick244`, `mk244`) ask the chain; `v244.js` stays right.
 - *Test:* catch the scout early = no strike; catch nobody = as today; clear the chain = the mark is gone.
 
-**Version 4: the Crime Book, the whisper, the talker's table (C, C2)**
+**Version 4: the Crime Book, the whisper, the talker's table (C, C2) — BUILT as v249**
 1. The book, both lists, filled by every act from now on, and from what the save still knows.
 2. Proof kept after every kind of job.
 3. Link from the crime or from the person, the fit with its reasons, the search over everybody.
