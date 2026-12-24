@@ -53,7 +53,7 @@
 
 ## The pictures to make (1600 × 900, no letters, no signs, no logos)
 
-**The full prompts to paste (24 pictures, 1920 × 1080): `docs/PICTURE_PROMPTS_SHOWS.md`.** The lines below are the first short versions.
+**All of them are in the game since v256: where a show has its picture, the painting is the scene.** The full prompts: `docs/PICTURE_PROMPTS_SHOWS.md`. The lines below are the first short versions.
 
 **Style line for every prompt:** *Cinematic oil painting, 1970s crime film mood, warm lamp light and deep black shadow, gold and dark red accents, film grain, wide 16:9, empty dark area on the left third, no text, no letters, no logos, no children, nothing explicit.*
 

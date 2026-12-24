@@ -1,6 +1,6 @@
 # The family table: the picture of the first pop-up (v247)
 
-**Save as** `images/banners/story_table.webp`, 1920×1080, WebP. The game finds it by itself; until then the pop-up shows `story_open.webp`.
+**Save as** `images/banners/story_table.webp`, 1920×1080, WebP. The game finds it by itself. A first one is in the game since v256.
 
 **Give these five portraits along as reference, in this order:**
 

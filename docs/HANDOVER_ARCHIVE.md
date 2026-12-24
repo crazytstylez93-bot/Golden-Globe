@@ -944,3 +944,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v253 (moved from the handover, Session 118)
 
 **v253 (Session 118; on the work branch, not in `main`) — projects that wash, and the people who ask.** 🏗️ OUR PROJECTS (Laundering, Open Projects): what they still take, a dirty slider each, what they pay and wash, the audit in per cent, SELL; 🔎 which project takes a sum. An auditor (a person: honest, tired, greedy, ambitious) writes first, 14 days, four answers. A partner who counted the cash; a front manager with a hand in the till; a contact who leans on the tax office; Serrano Vista folded away (`python3 tools/codemap.py v253`). **The crime systems plan is built whole.**
+
+## v254 (moved from the handover, Session 118)
+
+**v254 (Session 118; on the work branch, not in `main`) — who they become.** 🃏 190 talent cards for life: whoever rises draws three (his skill, what he lived, a wild one) and one stays. New ladders of work for drivers, truckers, pilots, captains, guards, cooks, enforcers. 🖼️ Trophies on the walls of safe houses: stolen, fetched back, sold, given. A rival chief who survives comes back with a scar and a name (`python3 tools/codemap.py v254`).

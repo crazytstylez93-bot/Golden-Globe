@@ -49980,12 +49980,12 @@ const BU245={reward:[[1.5,P=>{P.burst(800,330,26,{c:"#8e1f1a",v:420,r:4});P.burs
 function res245(o,S){const K=o.K,L=o.lines2||[];return `<div class="rs245"><small class="ki">${esc(o.kick||S.n)}</small><h2>${esc(o.t)}</h2>${o.x?`<p>${esc(o.x)}</p>`:""}${o.worth?`<div class="mo245"><span>${esc(o.wl||"WORTH")}</span><b data-n="${o.worth}">${money(o.worth)}</b>${o.exp?`<em class="${o.worth>=o.exp?"mup":"mdn"}">${o.worth>=o.exp?"+":"−"}${money(Math.abs(o.worth-o.exp))} against what the board said</em>`:""}</div>`:""}${K?`<div class="ms245">${MK245.map(([k,ic,n],i)=>K.job==="jail"&&k==="m"||K.kill&&k==="m"||K.job==="abduct"&&k==="m"||K.act==="burn"&&k==="m"?"":`<span class="${K[k]?"y":"n"}" style="--i:${i}"><i>${ic}</i><b>${n}</b></span>`).join("")}${K.pf?`<strong class="${K.c===3?"all":""}">${K.cg?"CLEAN GETAWAY":"PERFECT"}</strong>`:""}</div>${K.bn?`<p class="bo2">Honour +${V245.hon} · the crew learns half as much again</p>`:""}`:""}${L.length?`<p class="ex">${L.slice(0,3).map(esc).join("<br>")}</p>`:""}${o.wh?`<p class="wh">📍 ${esc(o.wh)}</p>`:""}</div>`;}
 /* the picture of a kind: the painted one of the list when it is there */
 function pic245(k){const S=SC245[k.kind],P=k.pic||(S.key&&HAVE181[S.key]===1?S.key:S.key?"":S.k);return P&&HAVE181[P]===1?P:"";}
-function stage245(o){const S=SC245[o.kind],still=still239(),d=document.createElement("div"),P=pic245(o);shut182();d.id="sh245";d.className=`k-${o.kind} ${still?"end still":""} ${S.loss?"ls":""} ${o.K&&o.K.pf?"pf":""} ${S.dark?"dk":""} ${P?"hp":""}`;d.setAttribute("role","dialog");d.setAttribute("aria-label",(o.kick||S.n)+": "+o.t);d.tabIndex=-1;d.style.setProperty("--kc",S.loss?"#c98a78":S.dark?"#e08a72":["#cdb98e","#a8c878","#9cc4ec","#f0cf7a","#f0cf7a"][o.w==null?S.w:o.w]);d.style.setProperty("--wc",S.loss?"#7a2a22":S.dark?"#8e1f1a":WC245[o.w==null?S.w:o.w]);
-	d.innerHTML=`<canvas class="gl"></canvas>${P?`<img class="pc" alt="" draggable="false" src="${url181(P)}">`:""}<div class="fr245"><div class="sc">${S.h(o)}</div>${res245(o,S)}</div><canvas class="pt"></canvas><div class="sk"></div>`;document.body.appendChild(d);
+function stage245(o){const S=SC245[o.kind],still=still239(),d=document.createElement("div"),P=pic245(o),OW=/* v256 (in place): the painting is the scene */own256(o,P);shut182();d.id="sh245";d.className=`k-${o.kind} ${still?"end still":""} ${S.loss?"ls":""} ${o.K&&o.K.pf?"pf":""} ${S.dark?"dk":""} ${P?"hp":""} ${OW?"own":""}`;d.setAttribute("role","dialog");d.setAttribute("aria-label",(o.kick||S.n)+": "+o.t);d.tabIndex=-1;d.style.setProperty("--kc",S.loss?"#c98a78":S.dark?"#e08a72":["#cdb98e","#a8c878","#9cc4ec","#f0cf7a","#f0cf7a"][o.w==null?S.w:o.w]);d.style.setProperty("--wc",S.loss?"#7a2a22":S.dark?"#8e1f1a":WC245[o.w==null?S.w:o.w]);
+	d.innerHTML=OW?html256(o,P,OW,res245(o,S)):`<canvas class="gl"></canvas>${P?`<img class="pc" alt="" draggable="false" src="${url181(P)}">`:""}<div class="fr245"><div class="sc">${S.h(o)}</div>${res245(o,S)}</div><canvas class="pt"></canvas><div class="sk"></div>`;document.body.appendChild(d);
 	const X={o,S,d,t:still?S.E:0,ev:[],done:0,still,at:performance.now(),lp:0,sc:1};SH245.on=X;SH245.last=performance.now();
 	const fit=()=>{X.sc=Math.min(innerWidth/1600,innerHeight/900);d.querySelector(".fr245").style.transform=`translate(-50%,-50%) scale(${X.sc})`;};fit();X.fit=fit;addEventListener("resize",fit);
-	X.gl=gl245(d.querySelector("canvas.gl"),S);if(!X.gl)d.classList.add("nogl");X.pt=pt245(d.querySelector("canvas.pt"));
-	X.ev=(BU245[o.kind]||[]).map(e=>[e[0],()=>e[1](X.pt)]);const m=d.querySelector(".mo245 b"),T1=S.E-1.6;if(m&&!still)X.cnt={e:m,v:+m.dataset.n,a:T1,b:S.E-.2};
+	X.gl=gl245(d.querySelector("canvas.gl"),OW?Object.assign({},S,{md:OW.md||1}):S);if(!X.gl)d.classList.add("nogl");X.pt=pt245(d.querySelector("canvas.pt"));
+	X.ev=OW?ev256(X,OW):(BU245[o.kind]||[]).map(e=>[e[0],()=>e[1](X.pt)]);const m=d.querySelector(".mo245 b"),T1=S.E-1.6;if(m&&!still)X.cnt={e:m,v:+m.dataset.n,a:T1,b:S.E-.2};
 	if(o.K&&o.K.c===3)X.ev.push([S.E-.1,()=>X.pt.burst(800,760,70,{c:"#ffe09a",v:620,up:1,g:420,l:2})]);
 	const end=()=>{if(X.done)return;X.done=1;X.t=Math.max(X.t,S.E);d.classList.add("end");d.querySelector(".sk").textContent="CLICK TO GO ON";if(X.cnt)X.cnt.e.textContent=money(X.cnt.v);if(S.loss)X.bye=setTimeout(()=>close245(X),3200);};X.end=end;
 	d.querySelector(".sk").textContent="CLICK TO SKIP";
@@ -52414,7 +52414,7 @@ const why254=(n,T)=>T.f==="l"?"He lived it":T.f==="w"?"A wild card":T.sk.map(k=>
 const cd254=(n,i,btn,x)=>{const T=card254(i);return `<div class="cd254 ${T.f==="l"?"go":T.f==="w"?"wi":""}"><i class="cr"></i><span class="ic">${T.ic}</span><b>${esc(T.n)}</b><p>${esc(he254(n,T.t))}</p><small>${esc(he254(n,x||why254(n,T)))}</small>${btn||""}</div>`;};
 const POP254={
 	draw(n,cer){if(MAPWIN)return;const V=v254Fix(),W=(V.wt[n]||[])[0];if(!W){$("#modal").classList.remove("on");return POP254.list();}const R=rkn254(W.o,W.s),own=own254(n,W.c,W.o,W.s);
-		pop62("draw254",{ic:"🃏",kick:cer?"THE NIGHT OF THE OATH":"WHO HE BECOMES".replace("HE",gender53(n)==="f"?"SHE":"HE"),title:`${esc(short22(n))}, ${esc(R[1])}`,w:1240,cls:"p244 p251 p254",right:ii(HOW254()),body:`<div class="hd251">${face254(n)}<div><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b><small>${R[0]} ${esc(R[1])} · loyalty ${Math.round(v10LoyOf(n))}</small><p>${he254(n,"One of the three stays with him for life.")}</p></div></div><div class="dk254">${W.c.map(i=>cd254(n,i,`<button class="btn gold" ${a254("take",n,W.o,W.s,i)}>THIS ONE</button>`)).join("")}</div>`,
+		pop62("draw254",{ic:"🃏",kick:cer?"THE NIGHT OF THE OATH":"WHO HE BECOMES".replace("HE",gender53(n)==="f"?"SHE":"HE"),title:`${esc(short22(n))}, ${esc(R[1])}`,w:1240,cls:"p244 p251 p254",right:ii(HOW254()),body:`<div class="hd251${ban256()?" cb":""}">${/* v256 (in place) */ban256()}${face254(n)}<div><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b><small>${R[0]} ${esc(R[1])} · loyalty ${Math.round(v10LoyOf(n))}</small><p>${he254(n,"One of the three stays with him for life.")}</p></div></div><div class="dk254">${W.c.map(i=>cd254(n,i,`<button class="btn gold" ${a254("take",n,W.o,W.s,i)}>THIS ONE</button>`)).join("")}</div>`,
 			foot:btn62(`${he254(n,"LET HIM CHOOSE").toUpperCase()}: ${card254(own).ic} ${esc(card254(own).n)}`,"","",a254("self",n,W.o,W.s))+btn62("📂 THE FILE","","",`data-p24="${esc(n)}"`)+(wait254().length>1?btn62(`🃏 ALL ${wait254().length} WAITING`,"","",a254("list")):"")});},
 	take(n,o,s,id){if(take254(n,o,+s,+id,"Luis")){toast(`🃏 ${short22(n)}: “${card254(id).n}”.`);}renderAll();if((G.v254.wt[n]||[]).length)return POP254.draw(n);if(wait254().length)return POP254.list();$("#modal").classList.remove("on");},
 	self(n,o,s){const W=(v254Fix().wt[n]||[]).find(w=>w.o===o&&w.s===+s);if(W)POP254.take(n,o,s,own254(n,W.c,o,+s));},
@@ -52892,6 +52892,59 @@ Object.assign(KIND117,{e255:{sp:"cons",st:"SETTLED",c:"i",v:["Nothing large, {L}
 try{Object.assign(SEL117,{e255:["#modal .p255 .ch255 button"]});Object.assign(TXT117,{e255:"Click: your answer"});Object.assign(V102.word,{e255:"Small things"});}catch(e){}
 TUTOR["main|Small things"]=HOW255();
 /* ===================== end v255 ===================== */
+/* ===================== v256: the painted moments (Session 118) =====================
+   The owner's 24 pictures. Where a moment has its own picture the painting IS the scene: the light comes up from its
+   lamp at the turn, smoke or rain moves over it, and the result (portrait, name, marks) stands at its empty side.
+   What the older scenes draw by code is left out, so nothing stands there twice.
+   P256: x, y the point of light in the picture (0 to 1), s the side of the words, b how bright, md the weather
+   (1 smoke, 3 rain), w the width of the words. */
+const P256={
+	m_kill:{x:.515,y:.572,s:"l",b:1.5,fl:1},m_blooded:{x:.579,y:.133,s:"l",b:1.4},m_abduct:{x:.37,y:.545,s:"r",b:1.4,md:3,w:400},
+	m_body_earth:{x:.631,y:.51,s:"l",b:1.4},m_body_water:{x:.665,y:.63,s:"l",b:1.35},m_body_works:{x:.704,y:.267,s:"r",b:1.3,w:470},
+	m_made:{x:.497,y:.47,s:"l",b:1.45},m_deal_gang:{x:.47,y:.655,s:"r",b:1.45,w:430},m_deal_mc:{x:.235,y:.155,s:"r",b:1.4,w:430,top:1,sh:.45},
+	m_deal_cartel:{x:.47,y:.70,s:"l",b:1.3,w:520},m_contact:{x:.316,y:.43,s:"r",b:1.35,w:440},m_official:{x:.6,y:.3,s:"l",b:1.15,w:500},
+	m_scene:{x:.26,y:.11,s:"r",b:1.5,w:520,bl:1},m_arrest_foe:{x:.515,y:.2,s:"l",b:1.3,w:470},m_last:{x:.485,y:.41,s:"l",b:1.2,w:520},
+	m_back:{x:.488,y:.665,s:"l",b:1.55,md:3,w:470},m_sent:{x:.375,y:.2,s:"l",b:1.6,w:460},m_doom:{x:.506,y:.195,s:"l",b:1.35,w:540},
+	m_candle:{x:.6275,y:.635,s:"l",b:1.4,w:470,out:1},m_trophy:{x:.4875,y:.155,s:"l",b:1.4,w:540}
+};
+const fp256=(o,c,x)=>`<div class="fp256 ${c||""}"><div class="pf245">${o.g?face248(o.g,o.n):face75(o.n)}</div>${x||""}</div>`,
+	bars256=`<svg class="ba" viewBox="0 0 200 240">${[0,1,2,3,4,5].map(i=>`<rect x="${10+i*34}" y="0" width="9" height="240" rx="3"/>`).join("")}<rect x="0" y="40" width="200" height="8"/><rect x="0" y="190" width="200" height="8"/></svg>`;
+/* what stands beside the picture */
+const R256={
+	kill:o=>`<div class="dc256"><em>✝</em>${P245.face(o.n)}<b>${esc(short22(o.n||""))}</b><small>${esc(fmtDate(o.d,1))}${o.at?"<br>"+esc(o.at):""}</small></div>`,
+	blood:o=>o.n?fp256(o,"rd")+`<b class="wd256">BLOODED</b>`:"",
+	abduct:o=>(o.n?fp256(o,"",bars256):"")+(o.cell?`<p class="li256">${esc(o.cell)}<b>DAY 1</b></p>`:""),
+	earth:o=>o.n?fp256(o,"gy sn"):"",water:o=>o.n?fp256(o,"gy sn"):"",works:o=>o.n?fp256(o,"gy sn"):"",
+	made:o=>`${o.n?fp256(o,"gd"):""}${(o.seated||[]).length?`<div class="ts256">${o.seated.slice(0,5).map((n,i)=>`<span style="--i:${i}">${P245.face(n)}<b>${esc(short22(n))}</b></span>`).join("")}</div>`:""}`,
+	gang:o=>`<div class="em256">${P245.bone}<i>×</i>${P245.em(o.org,o.col)}</div>`,
+	mc:()=>`<div class="em256">${P245.bone}</div>`,
+	cartel:o=>`<div class="em256">${P245.em(o.org,o.col)}</div>${(o.lines||[]).length?`<ul class="ct256">${o.lines.slice(0,3).map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}`,
+	contact:o=>`<div class="cd256">${o.n?P245.face(o.n):""}<div><b>${esc(short22(o.n||""))}</b><small>${esc(o.job||"")}</small><em>${esc(o.at||"")}</em></div></div>${(o.doors||[]).length?`<div class="dr256">${o.doors.slice(0,4).map((d,i)=>`<span style="--i:${i}">🚪 ${esc(d)}</span>`).join("")}</div>`:""}`,
+	official:o=>`<div class="cd256 dk">${o.n?P245.face(o.n):""}<div><small>${esc(o.job||"")}</small><b>${esc(short22(o.n||""))}</b><em>${esc(o.at||"")}</em></div></div>`,
+	scene:o=>o.a||o.b?`<div class="em256">${o.a?P245.em(o.a):""}${o.a&&o.b?"<i>⚡</i>":""}${o.b?P245.em(o.b):""}</div>`:"",
+	foe:o=>o.n?fp256(o,"gy"):"",
+	last:o=>`<div class="ks256">${(o.F||[]).slice(-6).map((f,i)=>`<span style="--i:${i}"><span class="pf245">${face248(o.g,f)}</span></span>`).join("")}</div>`,
+	sent:o=>`<div class="yr256">${o.n?fp256(o,"",bars256):""}<b class="wd256 n">${esc(String(o.y||""))}<small>${esc(o.yt||"YEARS")}</small></b></div>`,
+	doom:o=>(o.n?fp256(o,"gy"):"")+`<b class="wd256">DEATH</b>`,
+	candle:o=>o.n?fp256(o,"gy rb"):"",trophy:()=>"",back:o=>o.n?fp256(o,"gd"):""
+};
+/* what lies in the picture itself: the flame that goes out, the club's patch on the bar, the thing in the frame */
+const I256={m_kill:()=>`<i class="fl256"></i>`,m_deal_mc:o=>`<div class="pa256">${P245.em(o.org,o.col)}</div>`,m_trophy:o=>`<div class="tr256"><i>${o.tr||"🖼️"}</i></div>`};
+function own256(o,P){const S=SC245[o.kind],W_=P&&P===S.key&&R256[o.kind]?P256[P]:null;return W_||null;}
+function html256(o,P,W_,res){const S=SC245[o.kind],p=`--x:${W_.x*100}%;--y:${W_.y*100}%;--b:${W_.b||1};--w:${W_.w||560}px;--sh:${W_.sh||1};--T:${S.T};--E:${S.E}`;let r="";try{r=R256[o.kind](o)||"";}catch(e){console.warn("v256 piece",e);}
+	return `<div class="ow256 ${W_.s}${W_.out?" out":""}" style="${p}"><div class="pw256"><img class="pc256" alt="" draggable="false" src="${url181(P)}">${I256[P]?I256[P](o):""}</div><canvas class="gl"></canvas>${W_.bl?'<i class="bl256"></i>':""}<div class="pw256 up"><i class="ir256"></i></div><i class="sd256"></i></div><div class="fr245 fw256 ${W_.s}${W_.top?" top":""}" style="${p}"><div class="sc">${r}</div>${res}</div><canvas class="pt"></canvas><div class="sk"></div>`;}
+/* the sparks rise from the light of the picture, not from the middle of the stage */
+function ev256(X,W_){const S=X.S;return [[S.T,()=>{const cov=Math.max(innerWidth/1600,innerHeight/900)/X.sc;X.pt.burst(800+(W_.x-.5)*1600*cov,450+(W_.y-.5)*900*cov,W_.md===3?26:40,{c:W_.md===3?"#cfe2ea":S.a,v:300,up:1,sp:2.6,g:S.dark||W_.out?-40:160,l:2,r:2.2});}]];}
+
+/* ---------- the enemy led away: a whisper of ours holds and he is charged ---------- */
+SC245.foe={n:"LED AWAY",md:1,ry:.5,T:1.4,E:4.2,a:"#ffe2b0",b:"#1a1412",w:2,key:"m_arrest_foe",h:o=>`<div class="bk254"><div class="pf245">${o.g?face248(o.g,o.n):face75(o.n)}</div></div>`};
+MOM181.push(["m_arrest_foe","The enemy led away","a proud heavy man in an expensive coat led down the steps of a villa at night between two police officers, white light from both sides"],["m_cards","The three cards","three old playing cards face down on a green cloth under a low lamp, a man's hand with a ring above them"]);HOOK182.add("m_arrest_foe");HOOK182.add("m_cards");
+{const _s=step249;step249=function(w){const s0=w.s,r=_s.apply(this,arguments);try{if(s0===1&&w.s===2&&w.st!=="broke"&&w.st!=="end"){const c=cr249(w.c);show245("foe",{t:short22(w.n),x:`Charged: ${what249(c)}. A judge decides next.`,n:w.n,g:w.org,ic:"👮",lk:"foe",wh:"Finances, Evidence Ledger"});}}catch(e){console.warn("v256 foe",e);}return r;};}
+/* a fire has its own picture; the concrete is not it */
+SC245.fire.key="mood_fire";
+/* the three cards lie behind the window that asks which one stays */
+const ban256=()=>HAVE181.m_cards===1?`<img class="cb256" alt="" draggable="false" src="${url181("m_cards")}">`:"";
+/* ===================== end v256 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -58698,6 +58751,58 @@ body.rm103 .cd244,body.rm103 .big244,body.rm103 #modal .pop.fl114 .bt114.rd244{a
 .rs255{margin-top:20px}.rs255 i{font-size:18px;padding:8px 16px;border-color:#a8843e;color:#f4e3ba}.on255{border-color:#6f9a4a!important;color:#cdeab0!important}
 .lg255{display:grid;gap:7px;max-height:760px;overflow:auto}.lg255>div{display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;padding:7px 12px;border:1px solid #4d3720;border-radius:9px;background:#1a110d}.lg255 .fc255{width:52px;height:60px;border-radius:7px;overflow:hidden;cursor:pointer}#modal .lg255 p{margin:0;font-size:15.5px;line-height:1.35;color:#efe2c4}.lg255 small{font-size:14px;color:#d8caa8}.lg255 b{display:block;font-size:16px;color:#f4e3ba}
 /* end v255 css */
+/* v256: the painted moments */
+#sh245.own{background:#030202}
+.ow256{position:absolute;inset:0;overflow:hidden}
+.pw256{position:absolute;left:50%;top:50%;width:max(100vw,177.778vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);pointer-events:none}
+.pc256{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(var(--b,1.3)) saturate(1.06);transform-origin:var(--x) var(--y);animation:zm256 9s cubic-bezier(.2,.5,.3,1) both}
+@keyframes zm256{from{transform:scale(1.09)}to{transform:none}}
+#sh245.own canvas.gl{mix-blend-mode:screen;opacity:.3}
+/* the light: a small round of it before the turn, then the whole room */
+.ir256{position:absolute;left:var(--x);top:var(--y);width:130vw;height:130vw;margin:-65vw 0 0 -65vw;background:radial-gradient(circle closest-side,#03020200 .9%,#030202aa 2.8%,#030202 6.1%);animation:ir256 1.5s cubic-bezier(.3,0,.3,1) both,io256 .5s linear both;animation-delay:calc((var(--T,1.6) - .1 - var(--k,0))*1s),calc((var(--T,1.6) + 1 - var(--k,0))*1s);will-change:transform,opacity}
+@keyframes ir256{from{transform:scale(5)}to{transform:scale(45)}}@keyframes io256{from{opacity:1}to{opacity:0;visibility:hidden}}
+/* a candle goes the other way: it lights the window, then it is dark */
+.out .ir256{background:radial-gradient(circle closest-side,#03020200 .65%,#03020299 2.8%,#030202 6.7%);animation:ic256 1.6s ease-in both;animation-delay:calc((var(--T,1.6) - var(--k,0))*1s)}
+@keyframes sh256{from{opacity:0}to{opacity:var(--sh,1)}}@keyframes ic256{from{transform:scale(45)}to{transform:scale(10)}}
+.sd256{position:absolute;inset:0;background:linear-gradient(90deg,#030202 0,#030202e0 20%,#03020299 36%,#0000 58%);opacity:0;animation:sh256 .9s ease-out both;animation-delay:calc((var(--T,1.6) + .2 - var(--k,0))*1s)}.ow256.r .sd256{transform:scaleX(-1)}
+/* the words beside it */
+.fr245.fw256{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:40px 70px;align-items:flex-start}.fw256.r{align-items:flex-end}.fw256.top{justify-content:flex-start}
+.fr245.fw256 .sc,.fr245.fw256 .rs245{position:static;width:var(--w);text-align:left;perspective:none}
+.fw256 .sc{display:flex;flex-direction:column;gap:14px;align-items:flex-start;opacity:0;animation:rin245 .7s ease-out both;animation-delay:calc((var(--T,1.6) + .35 - var(--k,0))*1s)}.fw256 .sc:empty{display:none}
+.fw256 .rs245 .ki{margin-left:0;letter-spacing:.3em}.fw256 .rs245 h2{font-size:52px;overflow-wrap:anywhere}.fw256 .mo245,.fw256 .ms245{justify-content:flex-start;flex-wrap:wrap}
+.fp256{position:relative;width:210px;height:252px;border:6px solid #8a6a34;box-shadow:0 18px 44px #000d;background:#1a100a}.fp256 .pf245{width:100%;height:100%}.fp256 .ba{position:absolute;inset:0;width:100%;height:100%}.fp256 .ba rect{fill:#24262a;stroke:#000;stroke-width:1.5}
+.fp256.gy .pf245{filter:grayscale(1) brightness(.85)}.fp256.gd{border:9px solid #b98a34;border-image:linear-gradient(135deg,#f6dd98,#9a6a1e 45%,#f0cf7a 60%,#7a5218) 1}.fp256.rd{border-color:#7a1218}
+.fp256.sn{transform:rotate(-4deg);border-color:#4a3a26}.fp256.rb:after{content:"";position:absolute;right:-6px;bottom:22px;width:120px;height:18px;background:#070504;transform:rotate(-38deg);transform-origin:100% 50%}
+.wd256{font:700 60px/1 var(--serif);letter-spacing:.16em;color:#e4554a;text-shadow:0 3px 14px #000}.wd256.n{color:#fff1cd;font-size:92px;letter-spacing:0}.wd256.n small{display:block;margin-top:8px;font-size:20px;letter-spacing:.3em;color:#cdb98e}.yr256{display:flex;gap:26px;align-items:center}
+.li256{margin:0;font-size:22px;color:#efe2c8;text-shadow:0 2px 8px #000}.li256 b{margin-left:14px;letter-spacing:.14em;color:#f0cf7a}
+.dc256{width:230px;padding:12px 0 16px;background:linear-gradient(#f0e4c4,#cbb688);border:13px solid #0b0706;box-shadow:0 22px 54px #000,0 0 0 2px #6a5a3a;color:#1a0f0a;text-align:center;transform:rotate(-2.5deg)}.dc256 em{display:block;font-style:normal;font-size:30px;line-height:1}.dc256 .pf245{width:140px;height:168px;margin:8px auto 10px;border:3px solid #1a0f0a;filter:grayscale(1)}.dc256 b{display:block;font-size:21px}.dc256 small{font-size:16px;line-height:1.35;display:block}
+.em256{display:flex;align-items:center;gap:22px}.em256 .em245{width:150px;height:150px}.em256 .bo245{width:210px;filter:drop-shadow(0 6px 14px #000)}.em256 i{font-style:normal;font-size:52px;color:#e8d9b0}
+.fw256 .em245,.pa256 .em245{animation:none}
+.ct256{list-style:none;margin:0;padding:0}.ct256 li{font-size:22px;line-height:1.45;color:#ffe7ae;text-shadow:0 2px 8px #000}
+.cd256{display:flex;gap:18px;align-items:center;width:100%;padding:14px 18px 14px 14px;background:linear-gradient(120deg,#fbf3dc,#e2d0a6);border:5px solid #c9ae74;box-shadow:0 20px 48px #000d;color:#2a1408;box-sizing:border-box}.cd256 .pf245{flex:none;width:118px;height:142px;border:2px solid #b98a34}.cd256 b{display:block;font-size:27px;line-height:1.15}.cd256 small{display:block;font-size:19px;color:#6a1a1c;margin:4px 0}.cd256 em{font-style:normal;font-size:17px}
+.cd256.dk{background:linear-gradient(120deg,#1a2230,#0c1018);border-color:#b98a34;color:#f6ecd2}.cd256.dk small{color:#e2c271}.cd256.dk em{color:#cfc4a8}
+.dr256{display:flex;flex-direction:column;gap:8px}.dr256 span{font-size:20px;color:#ffe7ae;text-shadow:0 2px 8px #000;opacity:0;animation:rin245 .4s ease-out both;animation-delay:calc((var(--T,1) + .8 + var(--i)*.3 - var(--k,0))*1s)}
+.ts256{display:flex;flex-wrap:wrap;gap:10px 18px}.ts256 span{display:flex;align-items:center;gap:8px;font-size:17px;color:#efe2c8;text-shadow:0 2px 6px #000}.ts256 .pf245{width:44px;height:53px;border:1px solid #b98a34}
+.ks256{display:grid;grid-template-columns:repeat(3,118px);gap:14px}.ks256>span{position:relative;display:block;width:118px;height:142px;border:4px solid #d9cba6;box-shadow:0 10px 24px #000c;opacity:0;animation:rin245 .4s ease-out both;animation-delay:calc((var(--T,2) + .4 + var(--i)*.2 - var(--k,0))*1s)}.ks256 .pf245{display:block;width:100%;height:100%;filter:grayscale(.8)}.ks256>span:after{content:"✔";position:absolute;right:-12px;bottom:-12px;width:34px;height:34px;border-radius:50%;background:#2f6b35;border:2px solid #0b0706;color:#eaffdf;font:700 20px/34px var(--serif);text-align:center}
+/* inside the picture */
+.fl256{position:absolute;left:var(--x);top:calc(var(--y) + .6%);width:1.5%;height:7%;margin:-3.9% 0 0 -.75%;border-radius:50% 50% 46% 46% / 66% 66% 34% 34%;background:radial-gradient(ellipse at 50% 78%,#fff6d0 0,#ffc24a 40%,#f0701a 74%,#0000 100%);box-shadow:0 0 90px 40px #ff9a3c55;transform-origin:50% 100%;animation:fo256 .35s ease-in both;animation-delay:calc((var(--T,1.6) - .35 - var(--k,0))*1s)}@keyframes fo256{40%{transform:scale(.8,1.15) skewX(10deg);opacity:1}to{transform:scale(.1,.05) skewX(-14deg);opacity:0}}
+.pa256{position:absolute;left:46.4%;top:79.2%;width:18.5%;aspect-ratio:1;transform:translate(-50%,-50%) perspective(900px) rotateX(61deg) rotate(-6deg)}.pa256 .em245{width:100%;height:100%;border:0;box-shadow:none;opacity:.82;filter:saturate(.7) brightness(.62) sepia(.25)}.pa256 .em245 b{font-size:9vw}
+.tr256{position:absolute;left:50%;top:47.5%;width:12.6%;height:35%;transform:translate(-50%,-50%);display:grid;place-items:center;opacity:0;animation:fad245 .8s ease-out both;animation-delay:calc((var(--T,1.4) + .5 - var(--k,0))*1s)}.tr256 i{font-style:normal;font-size:8.6vw;line-height:1;filter:drop-shadow(0 8px 18px #000) sepia(.15)}
+.bl256{position:absolute;inset:0;background:radial-gradient(ellipse at 85% 45%,#2f62ff66,#0000 60%);mix-blend-mode:screen;animation:bl256 2.4s ease-in-out infinite alternate}@keyframes bl256{from{opacity:.15}to{opacity:.9}}
+#sh245.end .pc256{animation:none}#sh245.end .bl256{animation-delay:0s!important}
+#sh245.still .bl256{animation:none;opacity:.5}
+/* the lamp over the chair: the painted one hangs there, the drawn one goes */
+.tk245{opacity:.72;filter:brightness(1.25);-webkit-mask-image:linear-gradient(#000 60%,#0009);mask-image:linear-gradient(#000 60%,#0009)}.tk245+.lm245{display:none}
+/* the three cards behind the choice */
+#modal .p254 .hd251.cb{position:relative;min-height:190px}.cb256{position:absolute;right:0;top:-14px;width:560px;height:216px;object-fit:cover;object-position:50% 72%;filter:brightness(1.35);pointer-events:none;border-radius:10px;-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%);mask-image:linear-gradient(90deg,#0000,#000 34%)}
+/* the family table: five faces wide in the band, not a small picture in its corner */
+#modal .pop.k112 > .art.w184[data-lb181="story_table"]{background:#0a0504}
+#modal .pop.k112 > .art.w184[data-lb181="story_table"] > .ar181{filter:brightness(1.18);transform:none;left:auto;right:0;width:76%;object-position:50% 21%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
+#modal .pop.k112 > .art.w184[data-lb181="story_table"] > :is(.wh184,.ps112){display:none}
+#modal .pop.k112 > .art.w184[data-lb181="story_table"] h3{max-width:42%}
+#modal .pop.k112 > .art.w184[data-lb181="story_table"] .when{right:14px!important}
+.own .mk245 + .bo2{margin-top:18px}
+/* end v256 css */
 
 
 

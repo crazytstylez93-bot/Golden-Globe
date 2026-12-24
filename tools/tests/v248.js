@@ -78,7 +78,7 @@ r=await p.evaluate(()=>{$("#modal").classList.remove("on");openLocation(B[1]);co
 
 /* 11. the show, by itself */
 await p.evaluate(()=>{$("#modal").classList.remove("on");localStorage.setItem("gg-sh245","1");SH245.last=0;const F=G.v248.ch[k248(B[0],"bloods")];show245("last",{t:gName87(B[0]),x:"The last man who knew: "+F.last+". What he saw is gone for ever.",n:F.last,F:F.N.filter(N=>!N.fk).map(N=>N.n),g:"bloods",big:1});});await wait(5600);
-r=await p.evaluate(()=>{const s=document.getElementById("sh245");return s&&[s.querySelectorAll(".kn").length,/NOBODY KNOWS THIS HOUSE/.test(s.textContent),!!s.querySelector(".sl svg")];});ok(r&&r[0]===5&&r[1]&&r[2],"the show: every face on the string, the seal closes "+J(r));await shot("show");await p.evaluate(()=>{close245();localStorage.setItem("gg-sh245","0");});await wait(400);
+r=await p.evaluate(()=>{const s=document.getElementById("sh245");return s&&[s.querySelectorAll(".kn,.ks256>span").length,/NOBODY KNOWS THIS HOUSE/.test(s.textContent),!!s.querySelector(".sl svg,.pc256")];});ok(r&&r[0]===5&&r[1]&&r[2],"the show: every face on the string, the seal closes "+J(r));await shot("show");await p.evaluate(()=>{close245();localStorage.setItem("gg-sh245","0");});await wait(400);
 
 /* 12. a month of the whole game, an old save, the map window */
 r=await p.evaluate(()=>{FX={};$("#modal").classList.remove("on");let n=0;for(let i=0;i<40;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");n++;}return n;});ok(r===40&&!errs.length,"forty days of the whole game "+J(errs));

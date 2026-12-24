@@ -1,8 +1,8 @@
-# The 24 pictures still to make: one prompt each (after v255)
+# The 24 pictures of the shows: one prompt each (all in the game since v256)
 
 Every prompt is complete: paste it whole, no style line needed. All pictures are 16:9, 1920×1080.
 
-**Giving them back:** name each picture exactly like the file name above its prompt. PNG and JPG are fine, they are turned into WebP for the game (`images/banners/`). They need not come all at once: every picture works on its own, and until it is there the game draws the scene itself.
+**All 24 came on 2026-12-24 and are built in. To replace one:** name each picture exactly like the file name above its prompt. PNG and JPG are fine, they are turned into WebP for the game (`images/banners/`). They need not come all at once: every picture works on its own, and until it is there the game draws the scene itself.
 
 ## The list
 
@@ -23,9 +23,9 @@ Every prompt is complete: paste it whole, no style line needed. All pictures are
 | 13 | `m_contact` | A VISITING CARD | a new contact |
 | 14 | `m_official` | ON THE PAYROLL | an official takes our money |
 | 15 | `m_scene` | THE FALSE SCENE | the police believe a false scene |
-| 16 | `m_arrest_foe` | THE ENEMY LED AWAY | a whisper to the police worked (no place in the game yet) |
+| 16 | `m_arrest_foe` | THE ENEMY LED AWAY | a whisper to the police holds: the person is charged |
 | 17 | `m_last` | NOBODY KNOWS THIS HOUSE | the last person who knew a hidden place is silent |
-| 18 | `m_cards` | WHO HE BECOMES | the three talent cards (no place in the game yet) |
+| 18 | `m_cards` | WHO HE BECOMES | the three talent cards, when one is chosen |
 | 19 | `m_back` | HE IS BACK | a rival chief who survived returns |
 | 20 | `m_sent` | SENT AWAY | Luis or one of ours goes to prison |
 | 21 | `m_doom` | THE DEATH SENTENCE | a judge gives the death penalty |
@@ -105,7 +105,7 @@ Every prompt is complete: paste it whole, no style line needed. All pictures are
 
 > A street at night behind plain police tape without writing. Blue light on wet asphalt, small blank yellow marker plates on the ground, a broken lamp. In the middle a detective in a long coat, seen from behind, kneels and draws in a notebook. Nobody lies there; only the empty place that everybody looks at. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, with visible brush strokes, warm lamp light against deep shadow, in dark espresso brown, bordeaux red and antique gold. Wide 16:9 format, 1920×1080. Keep the main subject in the middle third, with darker, emptier edges. No text, letters, numbers, logos, watermark or flags, no border around the picture, no recognisable real people, no children, nothing gory.
 
-**16. `m_arrest_foe`** · THE ENEMY LED AWAY: a whisper to the police worked (no place in the game yet)
+**16. `m_arrest_foe`** · THE ENEMY LED AWAY: a whisper to the police holds: the person is charged
 
 > The wide stone steps of a villa at night. A proud heavy man in an expensive coat, his hands behind his back, is led down between two police officers in plain dark uniforms. White flash light from both sides, long shadows on the steps, the great door open behind him with warm light. His chin is up, but it is over. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, with visible brush strokes, warm lamp light against deep shadow, in dark espresso brown, bordeaux red and antique gold. Wide 16:9 format, 1920×1080. Keep the main subject in the middle third, with darker, emptier edges. No text, letters, numbers, logos, watermark or flags, no border around the picture, no recognisable real people, no children, nothing gory.
 
@@ -113,7 +113,7 @@ Every prompt is complete: paste it whole, no style line needed. All pictures are
 
 > A wall with a dozen small photographs of men and women, joined by red string to one point in the middle. Every photograph is crossed out with green paint; the faces are only soft brush strokes. A hand in a dark sleeve reaches in from the side and takes the last one down. One desk lamp lights the wall from below. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, with visible brush strokes, warm lamp light against deep shadow, in dark espresso brown, bordeaux red and antique gold. Wide 16:9 format, 1920×1080. Keep the main subject in the middle third, with darker, emptier edges. No text, letters, numbers, logos, watermark or flags, no border around the picture, no recognisable real people, no children, nothing gory.
 
-**18. `m_cards`** · WHO HE BECOMES: the three talent cards (no place in the game yet)
+**18. `m_cards`** · WHO HE BECOMES: the three talent cards, when one is chosen
 
 > A round table with worn green cloth under a low hanging lamp. Three old playing cards lie side by side, face down, with a plain dark red and gold pattern on their backs. The one in the middle catches more light than the others. A man's hand with a gold ring hangs just above them and has not chosen yet. Smoke in the lamp light. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, with visible brush strokes, warm lamp light against deep shadow, in dark espresso brown, bordeaux red and antique gold. Wide 16:9 format, 1920×1080. Keep the main subject in the middle third, with darker, emptier edges. No text, letters, numbers, logos, watermark or flags, no border around the picture, no recognisable real people, no children, nothing gory.
 

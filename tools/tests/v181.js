@@ -75,7 +75,9 @@ r=await p.evaluate(()=>({y:document.querySelectorAll('#modal.on .bk-181 .tl181.y
 T(r.y===r.rows-1&&r.have===r.rows-1,"🔍 LOOK AGAIN finds what is in the folder (here every picture but the missing one) "+JSON.stringify(r));
 /* 9 */
 await shut(p);const [w]=await Promise.all([S.ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await w.waitForFunction(()=>typeof G!=='undefined'&&G);await w.waitForTimeout(1500);
-r=await w.evaluate(()=>{try{openLocation(G.own[0].id);}catch(e){return {err:e.message};}return 1;});await w.waitForTimeout(900);
+/* the browser may show the new window an empty store when the main window wrote it a moment ago (seen on v255 too): then the same list is handed over, as pictures.js does in the real folder */
+await w.evaluate(L=>{if(!Object.keys(HAVE181).length)know181(L);},await p.evaluate(()=>JSON.parse(localStorage.getItem(V181.lsKey)||"[]")));
+r=await w.evaluate(()=>{try{openLocation(G.own[0].id);}catch(e){return {err:e.message};}return 1;});await w.waitForFunction(()=>{const P=document.querySelector("#modal.on .pop"),i=P&&P.querySelector(".pi114 .pc181");return i&&i.naturalWidth>0&&P.querySelector(":scope > .bg181");},null,{timeout:9000}).catch(()=>{});
 r=await w.evaluate(()=>{const P=document.querySelector('#modal.on .pop');if(!P)return {noPop:1};const im=P.querySelector('.pi114 .pc181');return {im:!!im&&im.naturalWidth>0,bg:!!P.querySelector(':scope > .bg181')};});
 T(r.noPop||(r.im&&r.bg),"the map window: a file opened there shows the picture too "+JSON.stringify(r));
 r=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(G));delete s.v181;localStorage.setItem(Object.keys(localStorage).find(k=>/save|gg_?state|golden/i.test(k)&&k!=="gg181")||"x181",JSON.stringify(s));return G.v181===undefined;});
