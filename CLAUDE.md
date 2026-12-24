@@ -32,7 +32,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93 | `v112`, `v113`, `v93` |
 | **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
-| **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v256 (shows), v254, v255 | group `look` |
+| **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
 ## Keep it cheap
