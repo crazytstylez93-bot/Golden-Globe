@@ -318,7 +318,7 @@ The Dossier is the story of your reign. Story Paths shows which roads your A/B/C
 | Sub-tab | What it is for |
 |---|---|
 | Master Plans | (v43c: Missions › Master Plans) The Los Angeles plan (14 steps), La Cattedrale Ascends (10 steps) and one 8-step plan for every city where we own a building (focus from the city: farms, farms + labs, farms + warehouses, labs, street dealing); every finished step pays a reward (🎁). |
-| Story Paths | The paths your choices opened. Since v257 the candles stand above them: what came back, what sleeps, and the button to 📖 THE STORY SO FAR. Since v258 every path is a thread: a cord with its knots; click it to pull the next one. |
+| Story Paths | The paths your choices opened. Since v257 the candles stand above them: what came back, what sleeps, and the button to 📖 THE STORY SO FAR. Since v258 every path is a thread: a cord with its knots; click it to pull the next one. Since v259 the book also holds what you left lying in the chapters, the cities and the jobs, each on its own leaf. |
 | Journal | Every choice, newest first, colour-coded. |
 | The Ledger | Debts and monthly obligations both ways. |
 | Blood Rules | The six rules of La Cattedrale. |

@@ -74,18 +74,18 @@ T([sd,sf].every(x=>x&&!/capo/i.test(x.t)&&/lieutenant/.test(x.t)&&/Set Commander
 /* 9. the city story: one poster a plan step, never on a clock */
 R=await p.evaluate(()=>{G.story.pend=null;G.story.q=[];storyBusy=false;$("#modal").classList.remove("on");chainDaily113();return G.story.q.filter(x=>x.id==="citystep").map(x=>x.arg.city+":"+x.arg.step);});
 T(R.includes('San Diego:0')&&R.includes('San Francisco:0'),'every city with a building of ours starts its story: '+R.join(', '));
-R=await p.evaluate(()=>{G.story.q=G.story.q.filter(x=>x.arg&&x.arg.city==="San Diego");G.story.q[0].day=0;G.story.last=-99;storyDaily(Math.floor(G.t));return G.story.pend&&G.story.pend.arg;});
-await p.evaluate(()=>{G.dirty+=2e6;storyOpen();});await wait(1500);
+R=await p.evaluate(()=>{G.story.q=G.story.q.filter(x=>x.arg&&x.arg.city==="San Diego");G.story.q[0].day=0;G.story.last=-99;storyDaily(Math.floor(G.t));return G.v257.q.map(x=>x.id);});/* v259: the poster of a city waits as a candle */
+await p.evaluate(()=>{G.dirty+=2e6;openQ257(G.v257.q.findIndex(x=>x.id==="citystep"));});await wait(1500);
 R=await p.evaluate(()=>{const P=document.querySelector('#modal.on > .pop');return P?P.textContent:"";});
 T(/San Diego: Soft Entry \(1\/7\)/.test(R)&&/THE PLAN NOW — step 1 of 7/.test(R),'the San Diego poster names the plan\'s step '+R.slice(0,160));
 await p.screenshot({path:'shots/v113_city_'+H+'.png'});
 await p.click('#modal .ch.b');await wait(400);await p.evaluate(()=>{document.querySelectorAll('#rc112').forEach(x=>x.remove());$("#modal").classList.remove("on");});
 R=await p.evaluate(()=>{const C=G.cityOps["San Diego"];const met=Object.keys(G.v91.met).filter(k=>k.startsWith("l91_san_diego_")).length;for(let d=1;d<=40;d++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}
-	const q=G.story.q.concat(G.story.pend?[G.story.pend]:[]).filter(x=>x.id==="citystep"&&x.arg.city==="San Diego").map(x=>x.arg.step);return {step:C.step,met,q,done0:mpD113("c:San Diego",0)};});
+	const q=G.story.q.concat(G.v257.q).filter(x=>x.id==="citystep"&&x.arg.city==="San Diego").map(x=>x.arg.step);return {step:C.step,met,q,done0:mpD113("c:San Diego",0)};});
 T(R.step===1&&R.met>=1,'"Do it properly" moves the story on and meets a local of San Diego');
 T(R.done0===1&&R.q.includes(1),'plan step 1 is done (a house, a local) → the second poster comes');
-R=await p.evaluate(()=>{const q=G.story.q.concat(G.story.pend?[G.story.pend]:[]).filter(x=>x.id==="citystep"&&x.arg.city==="San Diego");G.cityOps["San Diego"].step=2;G.story.q=G.story.q.filter(x=>!(x.id==="citystep"&&x.arg.city==="San Diego"));if(G.story.pend&&G.story.pend.id==="citystep")G.story.pend=null;
-	for(let d=1;d<=40;d++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}return G.story.q.concat(G.story.pend?[G.story.pend]:[]).filter(x=>x.id==="citystep"&&x.arg.city==="San Diego").length;});
+R=await p.evaluate(()=>{G.cityOps["San Diego"].step=2;G.story.q=G.story.q.filter(x=>!(x.id==="citystep"&&x.arg.city==="San Diego"));G.v257.q=G.v257.q.filter(x=>x.id!=="citystep");
+	for(let d=1;d<=40;d++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}return G.story.q.concat(G.v257.q).filter(x=>x.id==="citystep"&&x.arg.city==="San Diego").length;});
 T(R===0,'forty days later the third poster still waits for plan step 2 (no clock)');
 /* 10. pages */
 for(const [t,s] of [["missions","The Path"],["missions","Master Plans"],["missions","Chapters"],["missions","Conquest"]]){await p.evaluate(([t,s])=>{$("#modal").classList.remove("on");manage(t,s);},[t,s]);await wait(500);}

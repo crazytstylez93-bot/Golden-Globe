@@ -175,7 +175,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **Story pop-ups**
   - Every pop-up has poster art and four choices: 🟩 A safe, 🟩 B smart, 🟧 C dangerous, 🟥 D extreme.
   - Choices have consequences that the game remembers (Story Paths).
-  - *(2026-12-24, Session 119)* **Nothing is lost by accident, and nobody is pushed.** A road not taken falls asleep and comes back in another scene, another place, at another price. Only a clear last word ends it; the text says so with a picture, never in plain words. Side stories raise no alert: they wait as a small candle (v257).
+  - *(2026-12-24, Session 119)* **Nothing is lost by accident, and nobody is pushed.** A road not taken falls asleep and comes back in another scene, another place, at another price. Only a clear last word ends it; the text says so with a picture, never in plain words. Side stories raise no alert: they wait as a small candle (v257). **Since v259** the same holds for the chapters, the steps of a city and the jobs: a skipped job moves house, a failed one comes back harder.
   - *(2026-12-24, Session 120)* **What an answer promises, the game keeps.** A path card leads somewhere: a person, steps to take, and something that stays for good.
 - **Old saves always keep working.** The owner plays one long save while the game grows; every new feature upgrades old saves by itself.
 - **How the file grows.** Each version is its own `<script>` block (v9, v10, v11 …) placed before the data block at the end. It wraps the earlier functions (`const _x=fn; fn=function(){…_x()…}`) instead of rewriting them, and adds its CSS to the `<style>` block. New state fields get a default in `newState` and in `upgrade`.

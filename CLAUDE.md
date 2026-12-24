@@ -10,9 +10,9 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat (the owner's rules and how he likes the file; 22–27 are the newest).
 1. Read **`HANDOVER.md`** (short: the state, what is next, open points, the checklist).
-2. **Wait for the owner to name the task, then read only what that task needs** — the table below says what. Never read whole: `docs/CODE_MAP.md`, `docs/SESSION_NOTES.md`, `docs/DECISIONS.md`, `docs/DESIGN.md`, `docs/TABS_GUIDE.md`, `docs/OPEN_POINTS.md`, `docs/HANDOVER_ARCHIVE.md` (search by version, name, session).
-3. After the request: the checklist in `HANDOVER.md`. A decided rule is never silently deleted: supersede it, dated.
-4. **Golden rule 22:** before the report, check every promise made in the session line by line — done and how it was checked, or not done and why. The report opens with that list; nothing is quietly dropped or counted differently.
+2. **Wait for the owner to name the task, then read only what that task needs** — the table below says what. Never read whole: `docs/CODE_MAP.md`, `docs/SESSION_NOTES.md`, `docs/DECISIONS.md`, `docs/DESIGN.md`, `docs/TABS_GUIDE.md`, `docs/OPEN_POINTS.md`, `docs/HANDOVER_ARCHIVE.md`.
+3. After the request: the checklist in `HANDOVER.md`. A decided rule is superseded, dated, never silently deleted.
+4. **Golden rule 22:** before the report, check every promise made in the session line by line: done and how checked, or not done and why. The report opens with that list.
 
 ## What to read for which task
 
@@ -29,7 +29,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 | A **popup** or a file | 10; §3 one design language | `docs/POPUPS.md` | v32, v62, v110, v111, v114 | `v111`, `v114`, `v110` |
 | The **map** or its frame | 7, 8, 13 | — | v47, v53, v75, v104, v106, v176-v179 | both windows: `v75`, `mw28`, the version's test |
 | **Alerts**, Needs you | §3 an alert names the thing | `docs/ALERTS.md` | v64, v117 | `v117` |
-| **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93, v257, v258 | `v258`, `v257`, `v112`, `v113`, `v93` |
+| **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93, v257-v259 | `v259`, `v258`, `v257`, `v112`, `v113`, `v93` |
 | **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
 | **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256 | group `look` |
@@ -37,7 +37,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 ## Keep it cheap
 
-- **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
+- **Name first, read after.** One task a chat. Read what the table above names.
 - **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 12 MB, lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
 - **Check by measuring, not by looking.** A test reads sizes and texts in the page. Screenshots: only the changed screens, once at the end.
 - **Docs after a version**: the four that are always due and the ones that only sometimes apply stand in `HANDOVER.md` › "After each version".
@@ -45,7 +45,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 ## Master file rule
 
-`GOLDEN_GLOBE.html` is the single game file. **The name never changes.**
+`GOLDEN_GLOBE.html` is the single game file. **Its name never changes.**
 
 - `docs/reference/vespara/VESPARA_GALAXY_DATA.html` is the owner's other project, a **look reference only**: never edit or link it; search it, never read it whole.
 - Every task modifies it **in place** with exact-string patches from a script file. Never a copy or backup; history lives in Git.
@@ -99,7 +99,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 - **A popup file** = one `SPEC114` row + its opener (or a `KIND114` selector). **A pay button** = one `DEAL72` row. **A place where a buy starts** shows its split (`sp137`; numbers `split137`, v137). **A list of organisations** uses `card82`; a long bar under a list is an `.ic82` chip.
 - **A branch** = a `SPECS` row + `BR238`, `TASTE238` / `FEED238`, `CLN238`, `LO238`, `MG97`, `CA239`, `SA239`, `SEA240`, `RN241`; a speciality is a place's (`at240`); earnings = `mon238` / `brMoney35`, never `specMonthly` (v238–v241).
 - **A map colouring** = a chip in `row176` + a `calc176` case (level: `areas176`).
-- **A rival's move** = a `KN138` kind + its case in `mkMove138` / `resolve138`; hits only what `found138` knows; **a building form** = a `V138.form` row (v138). **A demand in a dispute** = a `DEM225` row + its case in `do225`; a ruling = a `RUL217` row + `take223`; the don's word moves only by `chg227(v,why)` (v227). **A cartel's move** = a kind in `mkMove139` + its case in `resolve139` (`K139`); kilos bought: `buy139`, sold: `add139`; no city or cartel by name (`synC139`, `D139()`, `gangs139()`) (v139). **A street-house form** = a `SPECS` row at the END + its `estate` key in `ESTATE_BY`, `HOLD37`, `ROOM37`, `TCAP29`, `V138.form`; a held district: `band141(dist)` (v141). **A kind of person linked to us** = one `KEN140` row; **an act the police see** = `trail140(ev,o)` (v140). **A detective's move** = an `ACT142` + `ANS142` row; **a kind of proof** = `PK142` + `pk142`; a test's own case: `delete c.tr140` (v142). **A cover-story piece, a way to a safe house, a reason to talk** = a `STORY143` / `FIND143` / `WHY143` row (v143). **A board mark** = `links144` / `stamp144` / `cross144`; **a leak** = a `LEAK144` row (v144). **An alert** = a `KIND117` row (+ `items117`; `bld` → a map bubble). **A lock** needs nothing if its text names its need; a new kind of need = one `NEED107` row + one line in `parse107`. **A hint** = one `MIS108` / `TRICK108` row. **An empty page** = a `ROOM198` row + `room198(key)`. **A hover text for an element that says nothing** = one `TIPS133B` row. **A story with its own flair** = one `STX113B` row. **A show** = a `SC245` row + `show245(kind,o)` + its picture `MOM181`, `P256`, `R256`. **A false scene** = a `W246` row + `miss246` (v246); on a body `PL250`, `CA250` (v250); a sentence `PAY251` (v251). **A way for dirty money** = `WAY252` + `room252`, `vol252`, `do252`; a reason = an `A(…)` line in `mix252` (v252) or `ach253` (v253). **A talent card** = a `TAL254` row + its effect through `tal` / `seat254`; **a trophy** = a `TRO254` row + `addTr254` (v254). **A small event** = one line in `EV255_S` (effects `OP255`). **A road that comes back** = a `TH257` row; **a quiet side story** = `QT257` (v257). **A path** (`addPath`) = a `PT258` row, two that meet = `JN258`, what stays = `TK258` (v258).
+- **A rival's move** = a `KN138` kind + its case in `mkMove138` / `resolve138`; hits only what `found138` knows; **a building form** = a `V138.form` row (v138). **A demand in a dispute** = a `DEM225` row + its case in `do225`; a ruling = a `RUL217` row + `take223`; the don's word moves only by `chg227(v,why)` (v227). **A cartel's move** = a kind in `mkMove139` + its case in `resolve139` (`K139`); kilos bought: `buy139`, sold: `add139`; no city or cartel by name (`synC139`, `D139()`, `gangs139()`) (v139). **A street-house form** = a `SPECS` row at the END + its `estate` key in `ESTATE_BY`, `HOLD37`, `ROOM37`, `TCAP29`, `V138.form`; a held district: `band141(dist)` (v141). **A kind of person linked to us** = one `KEN140` row; **an act the police see** = `trail140(ev,o)` (v140). **A detective's move** = an `ACT142` + `ANS142` row; **a kind of proof** = `PK142` + `pk142`; a test's own case: `delete c.tr140` (v142). **A cover-story piece, a way to a safe house, a reason to talk** = a `STORY143` / `FIND143` / `WHY143` row (v143). **A board mark** = `links144` / `stamp144` / `cross144`; **a leak** = a `LEAK144` row (v144). **An alert** = a `KIND117` row (+ `items117`; `bld` → a map bubble). **A lock** needs nothing if its text names its need; a new kind of need = one `NEED107` row + one line in `parse107`. **A hint** = one `MIS108` / `TRICK108` row. **An empty page** = a `ROOM198` row + `room198(key)`. **A hover text for an element that says nothing** = one `TIPS133B` row. **A story with its own flair** = one `STX113B` row. **A show** = a `SC245` row + `show245(kind,o)` + its picture `MOM181`, `P256`, `R256`. **A false scene** = a `W246` row + `miss246` (v246); on a body `PL250`, `CA250` (v250); a sentence `PAY251` (v251). **A way for dirty money** = `WAY252` + `room252`, `vol252`, `do252`; a reason = an `A(…)` line in `mix252` (v252) or `ach253` (v253). **A talent card** = a `TAL254` row + its effect through `tal` / `seat254`; **a trophy** = a `TRO254` row + `addTr254` (v254). **A small event** = one line in `EV255_S` (effects `OP255`). **A road that comes back** = a `TH257` row; **a quiet side story** = `QT257` (v257). **A path** (`addPath`) = a `PT258` row, two that meet = `JN258`, what stays = `TK258` (v258). **What comes back** = a `CH259` + `RC259`, `CS259` + `RD259` or `MS259` row; a messenger = `CV259`; being remembered = `man259` (v259).
 
 ## Traps
 
@@ -139,9 +139,9 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 - **LA RETE** (golden rule 19, the code name): every new person goes into an existing location and is linked to its organisation, contacts, cargo, missions, deals and family tree; when the owner types LA RETE, run the LA RETE check.
 - **English only.** Commit and push to the work branch when a version is finished; merge only when he asks. A tool that fails twice: stop, say so.
-- The owner writes fast with typos ("hoover" = hover): read for intent.
+- The owner types fast ("hoover" = hover): read for intent.
 - The 7 Word-file folders are the source of truth for data; read them with `pandoc -t gfm --wrap=none` into the scratchpad and grep. `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look — never trace it or use the real city seal.
 - Every page: the Bribes & Law pattern (filters, summary cards, sortable sticky tables, green/red buttons) and one tutorial ⓘ (`TUTOR`). No grey small print. Filters and number cards fold into one toolbar line (v77). No list has page numbers: too long = a grid of name boxes on the same view (v78). Since v81 a main tab always opens on its first sub-tab (never store or restore where the player stood inside a tab). Since v82 lists of the same kind share one layout, a deal runs every month until stopped (v243), and a long bar under a list is a chip in the title row.
-- Everything owned has 📍; the map's panels and files link back with `manage()`.
-- Keep numbers as numbers; format money only with `money` / `bigMoney`. Animate only transform / opacity; respect `prefers-reduced-motion`. Wrap localStorage / IndexedDB in try/catch.
-- Target: two 2560×1440 monitors; no phone layout.
+- Everything owned has 📍; panels and files link back with `manage()`.
+- Keep numbers as numbers; format money only with `money` / `bigMoney`. Animate only transform, opacity; respect `prefers-reduced-motion`. Wrap localStorage / IndexedDB in try/catch.
+- Target: two 2560×1440 monitors, no phone.

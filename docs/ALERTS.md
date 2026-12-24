@@ -424,3 +424,4 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 - `e255` one line for all small events that wait (at most three; a heavy one is yellow) (v255).
 - v257: a side story (tip, destiny, machete, cousin, angelo, nonna, paolo, loyal, nonna22, aff44) and a road that comes back raise **no** alert: a candle on the map, a number at the Codex, the book. The chapters and the big stories keep their 🕯️ tile.
 - v258: a thread, a pair of threads and a man who comes back from one raise **no** alert: a candle with a red cord on the map, the number at the Codex, the book.
+- v259: a city's next poster (`citystep`) raises **no** alert any more: a candle above the city on every map, the number at the Codex, the book. Nothing that comes back from a chapter, a city or a job raises one.

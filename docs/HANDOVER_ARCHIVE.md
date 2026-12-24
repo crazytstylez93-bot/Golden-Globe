@@ -956,3 +956,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v256 (moved from the handover, Session 120)
 
 **v256 (Session 118; on the work branch, not in `main`) — the painted moments.** The owner's 24 pictures are in. Where a moment has its picture, the painting is the scene and only the result stands beside it; the family table lies over the whole band of the opening; new: LED AWAY, when a whisper of ours holds and the person is charged. A picture that is missing: the drawn scene plays (`python3 tools/codemap.py v256`).
+
+## v257 (moved from the handover, Session 121)
+
+**v257 (Session 119; on the work branch, not in `main`) — the sleeping stories, part one of the story plan.** A road you leave lying in the opening or a named story falls asleep and comes back in another scene (87 scenes); only a last word ends it, and the text says so with a picture. Side stories raise no alert: a small candle on the map, a number at 📖 Codex, a chip on the person's page. 📖 THE STORY SO FAR is the book; a road can be called back with a table, a man or a favour (`python3 tools/codemap.py v257`).
