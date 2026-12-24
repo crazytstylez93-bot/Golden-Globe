@@ -76,7 +76,7 @@ await p.screenshot({path:'shots/v36_prices.png'});
 /* 8. tiles */
 r=await p.evaluate(()=>["fin|The Books","fin|Deal Book","ops|Drug Prices"].map(k=>TILE26[k]()[0]));ok(r.every(x=>x!=null),"tiles: "+r.join(" · "));
 /* 9. 40 more days */
-await run(40);await p.evaluate(()=>{if($("#modal").classList.contains("on"))$("#alClose").click();});r=await p.evaluate(()=>({led:G.v36.led.length,off:G.v36.off.length}));ok(r.led>=3&&r.off>0,"40 days: "+r.led+" months closed, "+r.off+" offers");
+await run(40);await p.evaluate(()=>{if($("#modal").classList.contains("on")){const b=$("#alClose");if(b)b.click();else $("#modal").classList.remove("on");}});r=await p.evaluate(()=>({led:G.v36.led.length,off:G.v36.off.length}));ok(r.led>=3&&r.off>0,"40 days: "+r.led+" months closed, "+r.off+" offers");
 /* 10. old save without v36 */
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v36;const u=upgrade(o);return {v:!!u.v36,cur:u.v36.cur&&u.v36.cur.c0===Math.round(u.cash+u.bank),off:u.v36.off.length,luis:u.v36.luis};});
 ok(r.v&&r.cur&&r.off===0&&r.luis===0,"old save: v36 added, the month opens on the save's own balances");

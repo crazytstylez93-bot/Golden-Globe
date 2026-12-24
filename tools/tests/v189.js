@@ -95,7 +95,7 @@ T(r.sec==="The Books/Shells & Foundation"&&r.posts===3&&r.on===3&&r.tut&&r.ic,"F
 T(r.boxes===5&&r.thin===3&&r.prg===14/* v228: seven programmes */&&r.send&&r.give&&r.gave===1000,"the chain is drawn (fronts, three shells, the Holdings; thin ones red), the programmes have − and +, SEND and GIVE work ("+r.boxes+" boxes, "+r.thin+" thin)");
 T(r.fit&&r.wide&&r.cut===0,"the page fits one view, no text is cut ("+r.cut+")");
 T(r.paper&&/thin:/.test(r.ptxt)&&r.pfit&&r.ro===0,"Operations › Business › Paper Trail draws the chain and names where it is thin, one view: "+r.ptxt.slice(0,90));
-T(r.rows===110&&r.pics,"each of the four pop-ups has its own picture row ("+r.rows+" rows)");
+T(r.rows===111&&r.pics,"each of the four pop-ups has its own picture row ("+r.rows+" rows)");
 if(process.env.SHOT){await p.evaluate(()=>manage("fin","Shells & Foundation"));await p.waitForTimeout(600);await p.screenshot({path:path.resolve(__dirname,'shots/v189_page.png')});}
 
 console.log("8. an old save");

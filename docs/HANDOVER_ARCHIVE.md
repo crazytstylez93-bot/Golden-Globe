@@ -928,3 +928,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v249 (moved from the handover, Session 118)
 
 **v249 (Session 118; on the work branch, not in `main`) — the Crime Book, and who talks.** Points C and C2. Finances › Law › Ledgers › The Crime Book: OURS, THEIRS, WHISPERS, INFORMANTS. Any line is laid on any grown person who is not ours (also 🧾 on his file); a contact, an informant or a person of the street carries it; rumour, questioned, charged, sentenced; a lie that breaks comes back. Whoever is caught talking sits at the table first: six decisions, the stain for life, the false informant. Luis is called to the table when it comes out (`python3 tools/codemap.py v249`).
+
+## v250 (moved from the handover, Session 118)
+
+**v250 (Session 118; on the work branch, not in `main`) — the scene board and the coroner.** The popup of a body has 🎭 WHO DID IT?: one to four dead men, one named culprit, one thing on each of the dead, something in his house, a neighbour, and the quality with its reasons. The coroner is a person (🧑‍⚕️ in 🎭 SCENES, on a young murder file, ✍️ at a disposal): three in office, a type, a price, nerves; asks for more, takes the pension, or talks. The third scene with one trick opens a file on our hand (`python3 tools/codemap.py v250`).

@@ -228,3 +228,6 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | Who sits for it (v251) | `POP251.list()` | `p244 p246 p251`: everybody who sits for what we said, ours, what the dead weigh, bodies laid on us |
 | An appeal turns, somebody asks, he offers names, he came back, a body on ours (v251) | `POP251.turn / kin / talk / back / rv(id)` | `p251`: the person, the reasons, two to four answers |
 | Luis on death row (v251) | `POP251.luis()`, `POP251.sign()` | `p251`: the date, five ways out with their chance and reasons; who signs for it |
+| Where shall it go (v252) | `POP252.where()` | `p244 p252`: a sum, four ways with a slider, the mix with its reasons, SEND, KEEP IT RUNNING |
+| Give in our name (v252) | `POP252.gift()` | `p251 p252`: five houses, three sums, what is reasonable, our cover, the brass plates |
+| The Plaque and the Reporter (v252) | `repPop252(x)` | a story pop-up with four answers |

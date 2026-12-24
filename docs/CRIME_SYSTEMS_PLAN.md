@@ -1,6 +1,6 @@
 # Crime systems plan — murder and framing, cleaning money
 
-**Status: APPROVED by the owner (2026-12-23, Session 118): "lets do the whole plan". Built so far: the family shops wash (v247); the scene board, several bodies and the coroner (v250); the named man, trials, death row, appeals and the return (v251): **the murder part is complete.**** The source is the owner's Word file "Golden Globe Crime Systems Guideline" (written with Grok); it stands whole at the end. His words: "should be fully implemented, do not skip stuff", "you will have to invent dynamic stuff for these too", "we might need two more sessions". Everything marked [IDEA] is the session's own; every number is [PROPOSED].
+**Status: APPROVED by the owner (2026-12-23, Session 118): "lets do the whole plan". Built so far: the family shops wash (v247); the scene board, several bodies and the coroner (v250); the named man, trials, death row, appeals and the return (v251): **the murder part is complete**; where shall it go, the mix, gifts as cover and the reporter, shops that live, a bad month (v252).** The source is the owner's Word file "Golden Globe Crime Systems Guideline" (written with Grok); it stands whole at the end. His words: "should be fully implemented, do not skip stuff", "you will have to invent dynamic stuff for these too", "we might need two more sessions". Everything marked [IDEA] is the session's own; every number is [PROPOSED].
 
 ## 1. The document, line by line, against the game (v246)
 
@@ -13,15 +13,15 @@
 | 5 | Appeals run by themselves; we are asked only when something is about to turn | only a paid appeal for a man who sits for us (`inAct18`, 30 % off) | **BUILT, v251:** for both sides |
 | 6 | Corrupt coroner at disposal or early in a case | v246: "A word at the coroner's" $9,000, for a scene only; no such official exists as a person | **BUILT, v250:** three in office, five favours, a signature at a disposal |
 | 7 | Good planting keeps the background risk low | v246 `risk246` for scenes | **BUILT, v250** |
-| 8 | Fronts wash up to the monthly revenue, 10 % fee, less with managers, own heat | built (`launder`, `launderCap`); since v188 also "what the books explain" | the three family shops are missing (section 2) |
+| 8 | Fronts wash up to the monthly revenue, 10 % fee, less with managers, own heat | built (`launder`, `launderCap`); since v188 also "what the books explain" | **BUILT:** the family shops (v247), how full every shop is (v252) |
 | 9 | Projects: shares S to MEGA, dirty slider 0 to 100 %, dirty money first in the down payment and the calls, clean income, clean sale | built (`prjJoin`, `prjMonthly`, slider `pjD`) | show it as a way to clean money; what is left to come |
 | 10 | Some projects wash a little every month | built (perk `wash`: 1.2 % of what was paid, 8 % fee) | show it |
 | 11 | Audit risk: dirty share × federal heat; fine, income frozen, Legal reputation; judges, some projects and favours make it rarer | built, except favours: fine 3 % of the dirty part, one month frozen, −6 for a year | favours; the chance shown beforehand; a warning only when it matters |
-| 12 | Community, health, culture and government projects raise Image and Legal as cover | perks `standing`, `image` | count them as cover |
-| 13 | Gifts and charity take dirty money first, raise Image and Legal, open no case when reasonable; riskier under a heavy investigation | dirty first: yes (`payAny`) in the gifts looked at; no risk under investigation | what is reasonable, and the risk |
-| 14 | Combine: small sums fronts, large sums projects at 30 to 60 %, gifts as cover, never one front too full or all projects at 100 % in federal heat | the parts exist, nothing ties them together | the mix, shown and counted |
+| 12 | Community, health, culture and government projects raise Image and Legal as cover | perks `standing`, `image` | **BUILT, v252:** they count in "Cover" of the mix |
+| 13 | Gifts and charity take dirty money first, raise Image and Legal, open no case when reasonable; riskier under a heavy investigation | dirty first: yes (`payAny`) in the gifts looked at; no risk under investigation | **BUILT, v252:** the line of what is reasonable, the reporter |
+| 14 | Combine: small sums fronts, large sums projects at 30 to 60 %, gifts as cover, never one front too full or all projects at 100 % in federal heat | the parts exist, nothing ties them together | **BUILT, v252** |
 | 15 | Serrano Vista is legacy or optional | built (`invest`) | keep what runs; fold it away as optional |
-| 16 | The player picks the way and how dirty; the rest runs in the background, no extra screens | | the rule for all of it: pop-ups in the places we have |
+| 16 | The player picks the way and how dirty; the rest runs in the background, no extra screens | | **BUILT, v252:** the window, KEEP IT RUNNING |
 
 ## 2. The owner's question: why does Laundering say "No front yet"?
 
@@ -44,14 +44,14 @@ The two Virelli pizzerias and Nonna's Cuts are ours and earn, but they are not r
 10. **BUILT (v251). It happens to us too:** rivals plant a body on a man of ours by the same rules; our coroner can catch it.
 
 **Cleaning money**
-11. **WHERE SHALL IT GO?** one popup from Laundering and Dirty Cash: a sum, the ways beside each other (fronts, projects, gifts, shells), how long, what is left clean, how loud. A ready mix for careful, even and fast.
-12. **THE MIX:** one line 0 to 100 "how easy to follow". One way only, a full front, or many projects at 100 % in federal heat raise it; managers, cover and patience lower it.
-13. **Shops that live:** a full pizzeria with an empty dining room is seen by the neighbours; a real busy week hides more.
+11. **BUILT (v252). WHERE SHALL IT GO?** one popup from Laundering and Dirty Cash: a sum, the ways beside each other (fronts, projects, gifts, shells), how long, what is left clean, how loud. A ready mix for careful, even and fast.
+12. **BUILT (v252). THE MIX:** one line 0 to 100 "how easy to follow". One way only, a full front, or many projects at 100 % in federal heat raise it; managers, cover and patience lower it.
+13. **BUILT (v252). Shops that live:** a full pizzeria with an empty dining room is seen by the neighbours; a real busy week hides more.
 14. **The auditor is a person**: honest, tired, greedy or ambitious. He writes first; answer with clean books, a favour, a judge, or a good dinner.
 15. **The co-investor who asks:** one of the project's own partners sees too much cash: wants a larger share, wants out, or can be made a friend.
-16. **The plaque and the reporter:** a gift brings a plaque and Image; under a heavy file a reporter asks where it comes from.
+16. **BUILT (v252). The plaque and the reporter:** a gift brings a plaque and Image; under a heavy file a reporter asks where it comes from.
 17. **The manager who steals:** the one who washes knows the numbers.
-18. **A bad month:** a crackdown, a bank strike or a closed street shifts the money by itself to the next way, and one line tells it.
+18. **BUILT (v252). A bad month:** a crackdown, a bank strike or a closed street shifts the money by itself to the next way, and one line tells it.
 
 All of it speaks up only when something turns (point 16 of the table).
 
@@ -60,7 +60,7 @@ All of it speaks up only when something turns (point 16 of the table).
 - **Approved by the owner on 2026-12-23, all of it.** v247 became the family table (his new opening; the family shops wash since then), so every number below moved on by one.
 - **Session 2** as planned: v248 who knows us, v249 the Crime Book and the talker.
 - **Session 3, murder and framing:** v250 the scene board, several bodies, the coroner (**built**); v251 the named man, trials, death sentence, appeals, the return (**built**). It stands on the Crime Book, so it comes after it.
-- **Session 4, cleaning money:** v252 WHERE SHALL IT GO?, the mix, gifts and cover (the family shops are done, v247); v253 projects, the auditor, the partners, Serrano Vista folded away.
+- **Session 4, cleaning money:** v252 WHERE SHALL IT GO?, the mix, gifts and cover (**built**; the family shops since v247); v253 projects, the auditor, the partners, Serrano Vista folded away.
 - **Session 5:** v254 talents, trophies, the one who comes back; v255 the 250 small events (they were v249 and v250).
 
 ## 5. Open, the owner decides

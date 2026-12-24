@@ -8,7 +8,7 @@ const p=await b.newPage({viewport:{width:2560,height:H}});p.on('pageerror',e=>er
 await p.evaluate(()=>{const m=document.querySelector('#modal .ch');if(m)m.click();document.querySelector('#modal').classList.remove('on');});
 let r=await p.evaluate(()=>{const R=rows187(),all=rows181(),ks=new Set(all.map(x=>x.k));return {n:R.length,q:Object.keys(QARCH).length,h:HOME_EV.length,c:CITY_STEPS.length,inCat:R.filter(x=>ks.has(x.k)).length,x:(typeof SX188==="object"?Object.keys(SX188).length:0)+(typeof SX189==="object"?Object.keys(SX189).length:0)+(typeof SX190==="object"?Object.keys(SX190).length:0)+(typeof SX192==="object"?Object.keys(SX192).length:0)+(typeof SX194==="object"?Object.keys(SX194).length:0),
  dup:all.length-ks.size,thin:R.filter(x=>!x.d||x.d.length<40||!x.n).map(x=>x.k),letters:R.filter(x=>/\b(sign|letters) (reading|that reads|saying)/i.test(x.d)).map(x=>x.k)};});
-T(r.n===r.q+r.h+r.c+4+r.x&&r.q>=60,"a row for every quest storyline ("+r.q+"), home event ("+r.h+"), city step ("+r.c+") and the four single ones: "+r.n);
+T(r.n===r.q+r.h+r.c+5+r.x&&r.q>=60,"a row for every quest storyline ("+r.q+"), home event ("+r.h+"), city step ("+r.c+") and the five single ones: "+r.n);
 T(r.inCat===r.n&&r.dup===0,"all of them stand in the picture list, no key twice ("+r.inCat+", "+r.dup+")");
 T(!r.thin.length&&!r.letters.length,"each has a name and a scene to paint "+r.thin.concat(r.letters).join(","));
 r=await p.evaluate(()=>{const f=(o,m)=>chain184(o,m||"night","story");const bad=[];
