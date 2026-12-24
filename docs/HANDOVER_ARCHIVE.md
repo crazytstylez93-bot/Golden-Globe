@@ -932,3 +932,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v250 (moved from the handover, Session 118)
 
 **v250 (Session 118; on the work branch, not in `main`) — the scene board and the coroner.** The popup of a body has 🎭 WHO DID IT?: one to four dead men, one named culprit, one thing on each of the dead, something in his house, a neighbour, and the quality with its reasons. The coroner is a person (🧑‍⚕️ in 🎭 SCENES, on a young murder file, ✍️ at a disposal): three in office, a type, a price, nerves; asks for more, takes the pension, or talks. The third scene with one trick opens a file on our hand (`python3 tools/codemap.py v250`).
+
+## v251 (moved from the handover, Session 118)
+
+**v251 (Session 118; on the work branch, not in `main`) — who sits for it.** A scene the police believe puts its man through arrest, charge, trial and sentence: one dead = 15 to 30 years, two or three = life, four = death row. Appeals run by themselves and ask only when one is about to turn; his people, the names he offers, the return. ⛓️ WHO SITS FOR IT (🎭 SCENES; Family › Inside). Our men are weighed the same. Houses that hate us lay a body on one of ours. **Luis:** a federal trial, four dead, proof 125 % of the need = death row, five ways out, else the succession; the plea before the verdict (`python3 tools/codemap.py v251`). The murder part of the plan is complete.

@@ -149,7 +149,7 @@ await closeAll();await p.click('#tabs button[data-tab="map"]');await p.waitForTi
 /* 13. an old save, and the map window */
 await p.evaluate(()=>{save=function(){};});await p.waitForTimeout(6000);/* a packed save still on its way would win over the one written here */
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v82;o.ui.sub.under="Who's Who";(o.v36.ord||[]).forEach(x=>{x.end=Math.floor(o.t)+40;x.term=3;});(o.v36.off||[]).forEach(x=>{delete x.term;delete x.taste;});window.sv82=JSON.stringify(o);localStorage.setItem(SAVE_KEY,sv82);save=function(){};return (o.v36.ord||[]).length;});const nOrd=r;
-for(let i=0,st=0;i<20&&st<2;i++){await p.waitForTimeout(500);st=await p.evaluate(()=>{if(localStorage.getItem(SAVE_KEY)===sv82)return 1;localStorage.setItem(SAVE_KEY,sv82);return 0;})?st+1:0;}
+for(let i=0,st=0;i<20&&st<2;i++){await p.waitForTimeout(500);st=await p.evaluate(()=>{if(localStorage.getItem(SAVE_KEY)===sv82&&!localStorage.getItem(ZK31))return 1;localStorage.removeItem(ZK31);/* the packed save wins over the plain one */localStorage.setItem(SAVE_KEY,sv82);return 0;})?st+1:0;}
 await open(p);r=await p.evaluate(()=>({v:!!G.v82,sub:G.ui.sub.under,ord:G.v36.ord.length,end:G.v36.ord.every(o=>!o.end&&!o.term),crews:G.sc24.crews.length}));
 ok(r.v&&r.ord===nOrd&&r.end,"an old save loads by itself: v82 state made, running deals lose their end date (v243) ("+nOrd+" "+JSON.stringify(r)+")");
 await p.evaluate(()=>showTab("under"));await p.waitForTimeout(400);r=await where();ok(r.startsWith("under|Streets"),"… and a save that stood on Who's Who opens on Streets — "+r);

@@ -17,7 +17,7 @@ let r=await p.evaluate(()=>{const R=reg118(),faces=["work","suit","office","stre
 		ids:new Set(TAG118.map(t=>t.id)).size,names:new Set(TAG118.map(t=>t.n)).size,grp:GRP125.filter(g=>g[0]==="work").length,empty:NEWID132.filter(id=>!(R.byTag.get(id)||[]).length),
 		noSk:TAG118.filter(t=>!JOBSK132[t.id]).map(t=>t.id).sort().join(","),badSk:Object.keys(JOBSK132).filter(k=>!TBY118[k]||Object.keys(JOBSK132[k]).some(s=>!SK32.some(x=>x[0]===s))),
 		seat:NEWID132.filter(id=>!Object.values(MATCH131).some(L=>L.includes(id))&&!BLD131.some(x=>x[1].includes(id))),hook:(HOOK118.work||[]).length,tutor:!!TUTOR["main|The job makes the person"]};});
-T(r.n===45&&r.all,"45 new jobs stand in the job table ("+r.n+")");T(r.tags===165&&r.ids===165&&r.names===165,"165 jobs in all (v134: 55 more; v250: the coroner), no id and no name twice ("+r.tags+", "+r.ids+", "+r.names+")");
+T(r.n===45&&r.all,"45 new jobs stand in the job table ("+r.n+")");T(r.tags===166&&r.ids===166&&r.names===166,"166 jobs in all (v134: 55 more; v250: the coroner; v253: the auditor), no id and no name twice ("+r.tags+", "+r.ids+", "+r.names+")");
 T(!r.full.length,"each has an icon, a name, what it is for, a group and clothes "+r.full.join(","));T(r.grp===1,"the BY JOB bar has the group Everyday work");
 T(!r.empty.length,"every new job has someone in the world "+r.empty.join(","));
 T(r.noSk==="baker,chef,curator,dispatcher,family,forger,printer,recruit","every job has its skills, except the eight that fit none of the thirteen (v134: the printer) ("+r.noSk+")");T(!r.badSk.length,"the skill table names only jobs and skills that exist "+r.badSk.join(","));
@@ -83,7 +83,7 @@ T(pg&&/Paramedic/.test(pg.t)&&/Medicine/.test(pg.t),"the person page of a parame
 console.log("4b. the Rolodex: one group at a time");
 await p.evaluate(()=>{manage("crew","Rolodex");});await p.waitForTimeout(1300);await shut();
 r=await p.evaluate(()=>{const v=document.querySelector('#v-crew'),g=v&&v.querySelector('.rg125');if(!g)return {no:1};return {bar:g.querySelectorAll('[data-rg132]').length,on:g.querySelectorAll('.rgb132.on').length,shown:[...g.querySelectorAll('.rgp125')].filter(x=>!x.hidden).length,all:g.querySelectorAll('.rb125').length};});
-T(!r.no&&r.bar===11&&r.on===1&&r.shown===1&&r.all===163,"eleven group buttons (v134), one group open, 163 jobs behind them ("+JSON.stringify(r)+")");
+T(!r.no&&r.bar===11&&r.on===1&&r.shown===1&&r.all===164,"eleven group buttons (v134), one group open, 164 jobs behind them ("+JSON.stringify(r)+")");
 await p.click('[data-rg132="work"]');await p.waitForTimeout(900);await p.mouse.move(1300,1380);await p.waitForTimeout(300);
 r=await p.evaluate(()=>{const v=document.querySelector('#v-crew'),g=v.querySelector('.rg125'),R=v.querySelector('.rol125').getBoundingClientRect(),B=[...g.querySelectorAll('.rb125')].filter(x=>x.offsetParent);
 	return {vis:B.length,in:B.every(x=>{const r=x.getBoundingClientRect();return r.bottom<=Math.min(innerHeight,R.bottom)+1&&r.right<=innerWidth+1;}),sc:v.scrollHeight>v.clientHeight+3,on:(g.querySelector('.rgb132.on')||{}).textContent||"",head:(v.querySelector('.rh125 b')||{}).textContent||"",cut:B.filter(x=>{const b=x.querySelector('b');return b.scrollWidth>b.clientWidth+1;}).length,names:v.querySelectorAll('.rx125').length,

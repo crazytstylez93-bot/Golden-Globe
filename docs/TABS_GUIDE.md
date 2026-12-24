@@ -49,6 +49,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
 
+**v253 (Session 118) — no new section:** 🏗️ OUR PROJECTS on Finances › Laundering and 🧼 What they wash on Operations › Open Projects open one window: what they still take, the slider, the audit, the auditors, Serrano Vista (folded, optional).
+
 **v252 (Session 118) — no new section:** Finances › The Books › Laundering and Dirty Cash have 🧭 WHERE SHALL IT GO?; Laundering shows how full every shop is (BUSY WEEK) and THE MIX among the numbers.
 
 **v251 (Session 118) — no new section:** ⛓️ WHO SITS FOR IT opens from 🎭 SCENES (Finances › Cases) and from Family & Crew › People › Inside; Inside shows LIFE and DEATH ROW with an appeal a year; a federal file shows LUIS FACES DEATH with the plea.

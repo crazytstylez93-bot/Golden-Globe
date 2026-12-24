@@ -150,7 +150,7 @@ T(r.a===0&&r.st===0,"we take nothing from them any more: a step down every 30 da
 await p.evaluate(()=>{save=function(){};});await p.waitForTimeout(2500);/* the packed autosave may still be on its way */
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v138;(o.sc24.crews||[]).forEach(c=>{delete c.off138;});window.sv138=JSON.stringify(o);localStorage.setItem(SAVE_KEY,sv138);save=function(){};return 1;});
 /* a slow autosave (a busy machine) must not write over it: look until ours has stood for a second */
-for(let i=0,st=0;i<20&&st<2;i++){await p.waitForTimeout(500);st=await p.evaluate(()=>{if(localStorage.getItem(SAVE_KEY)===sv138)return 1;localStorage.setItem(SAVE_KEY,sv138);return 0;})?st+1:0;}
+for(let i=0,st=0;i<20&&st<2;i++){await p.waitForTimeout(500);st=await p.evaluate(()=>{if(localStorage.getItem(SAVE_KEY)===sv138&&!localStorage.getItem(ZK31))return 1;localStorage.removeItem(ZK31);/* the packed save wins over the plain one */localStorage.setItem(SAVE_KEY,sv138);return 0;})?st+1:0;}
 await p.reload();/* steady.js carries the store over a reload, not over a goto */await open();
 r=await p.evaluate(()=>{const had=!!G.v138,V=v138Fix();return {had,ok:Array.isArray(V.mv)&&Array.isArray(V.sc)&&typeof V.o==="object",crews:G.sc24.crews.length};});
 T(r.ok&&r.crews===3,"a save from before v138 loads; its fields are made on first use");

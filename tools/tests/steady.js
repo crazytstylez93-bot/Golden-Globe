@@ -10,11 +10,20 @@
 // 4. A RELOAD (Session 118). On a busy machine the browser can lose what was written just before page.reload(): the new page then starts
 //    a new game and an old-save check fails. Here the store is read before the reload (with the plain save the game writes when it closes)
 //    and the new page lays it down itself, before the game starts.
+// 5. A SAVE A TEST WRITES ITSELF (Session 118, v253). The game packs its own save in the background and the packed one wins at the next start: on a
+//    busy machine it lands after the test's save. Here the test's own write takes the packed save away, and that page packs no other over it.
+//    A page.goto that leaves a running game, or a new page after a save the test wrote, lays that store down itself first, for the same reason as in 4.
 const pw = require("playwright");
 const SEED = process.env.SEED || "";
 const init = (seed) => {
   try { if (localStorage.getItem("gg-sh245") === null) localStorage.setItem("gg-sh245", "0"); } catch (e) {}
   let n = 0, seen = "";
+  try {
+    const P = Storage.prototype, set = P.setItem, rem = P.removeItem; let own = false;
+    const key = () => { try { return SAVE_KEY; } catch (e) { return null; } }, test = () => /eval at evaluate/.test((new Error().stack || "").split("\n")[3] || "");
+    P.setItem = function (k, v) { const K = key(); if (K && k === K && test()) { own = window.__own113 = true; rem.call(this, K + ".z"); } else if (own && K && k === K + ".z") return; return set.call(this, k, v); };
+    P.removeItem = function (k) { const K = key(); if (own && K && k === K && !test()) return; return rem.call(this, k); };
+  } catch (e) {}
   const real = Date.now.bind(Date);
   const want = seed ? parseInt(seed.replace(/^GG-/, ""), 36) : 0;
   let boot = !!want;
@@ -47,6 +56,14 @@ const dress = async (ctx) => {
       }).catch(() => null);
       if (all) await pg.addInitScript(([id, o]) => { try { if (sessionStorage.getItem(id)) return; sessionStorage.setItem(id, "1"); localStorage.clear(); Object.keys(o).forEach((k) => localStorage.setItem(k, o[k])); } catch (e) {} }, [id, all]);
       return rl(...x);
+    };
+    const gt = pg.goto.bind(pg);
+    pg.goto = async (...x) => {
+      for (const q of ctx.pages()) {
+        const all = await q.evaluate(async (me) => { if (!window.__own113) { if (!me || typeof G === "undefined" || !G || (typeof MAPWIN !== "undefined" && MAPWIN)) return null; try { await SQ31; } catch (e) {} try { UNLOAD31 = 1; save(true); } catch (e) {} } const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; }, q === pg).catch(() => null);
+        if (all) { const id = "gt113_" + (++nr); await pg.addInitScript(([id, o]) => { try { if (sessionStorage.getItem(id)) return; sessionStorage.setItem(id, "1"); localStorage.clear(); Object.keys(o).forEach((k) => localStorage.setItem(k, o[k])); } catch (e) {} }, [id, all]); break; }
+      }
+      return gt(...x);
     };
     if (!pg.opener) return;
     let ready = null;

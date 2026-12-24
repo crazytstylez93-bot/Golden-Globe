@@ -51,7 +51,7 @@ r=await p.evaluate(()=>{const R=[...document.querySelectorAll("#modal .ls98 > .r
 await p.selectOption('#modal [data-sh106]','free');await p.selectOption('#modal [data-so106]','sk:cha');await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const N=[...document.querySelectorAll("#modal .ls98 > .r98:not(.hj106) .nm98 b")].map(x=>x.closest(".r98").querySelector("[data-p24]").dataset.p24);const v=N.map(n=>sk32(n).cha||0);return v.every((x,i)=>!i||v[i-1]>=x);});
 T(r,"SORT by a skill (Charisma)");
-r=await p.evaluate(()=>{const fam=Object.keys(G.fam22.p).filter(n=>G.fam22.p[n].dd==null&&adult22(G.fam22.p[n])&&n!=="Luis Virelli");const a=fam[0],c=fam[1],d=fam[2];
+r=await p.evaluate(()=>{const fam=Object.keys(G.fam22.p).filter(n=>G.fam22.p[n].dd==null&&adult22(G.fam22.p[n])&&n!=="Luis Virelli"&&!job106(n)/* v253: three who hold no post yet */);const a=fam[0],c=fam[1],d=fam[2];
 	G.made=G.made||{};G.made[a]=1;G.v37=G.v37||{};G.v37.cmd=G.v37.cmd||{};G.v37.cmd["Los Angeles"]=c;G.v35=G.v35||{};G.v35.br=G.v35.br||{};const s=Object.keys(G.v35.br)[0]||"pizzeria";G.v35.br[s]=Object.assign({},G.v35.br[s],{mgr:d});
 	const o={a:(job106(a)||{}).o,c:(job106(c)||{}).o,d:(job106(d)||{}).o};delete G.made[a];delete G.v37.cmd["Los Angeles"];G.v35.br[s].mgr=null;return o;});
 T(r.a==="c"&&r.c==="b"&&r.d==="h","stamps by organisation: a made man red, a commander purple, a manager blue ("+JSON.stringify(r)+")");

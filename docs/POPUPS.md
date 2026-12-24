@@ -231,3 +231,6 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | Where shall it go (v252) | `POP252.where()` | `p244 p252`: a sum, four ways with a slider, the mix with its reasons, SEND, KEEP IT RUNNING |
 | Give in our name (v252) | `POP252.gift()` | `p251 p252`: five houses, three sums, what is reasonable, our cover, the brass plates |
 | The Plaque and the Reporter (v252) | `repPop252(x)` | a story pop-up with four answers |
+| Projects that wash (v253) | `POP253.list()` | `p244 p252 p253`: five numbers, a row a project with a slider, the auditors, who can lean on them, Serrano Vista folded |
+| Which project takes it (v253) | `POP253.find()` | the sum, how dirty, three orders; LOOK AT IT opens the project window filled in |
+| A letter, a partner who asks, the till is short (v253) | `POP253.aud() / pa() / th(id)` | `p251 p253`: the person, the numbers, four or five answers |
