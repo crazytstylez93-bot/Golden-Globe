@@ -1,6 +1,6 @@
 # Crime systems plan — murder and framing, cleaning money
 
-**Status: DRAFT, waits for the owner's yes (2026-12-23, Session 118). Nothing of it is built.** The source is the owner's Word file "Golden Globe Crime Systems Guideline" (written with Grok); it stands whole at the end. His words: "should be fully implemented, do not skip stuff", "you will have to invent dynamic stuff for these too", "we might need two more sessions". Everything marked [IDEA] is the session's own; every number is [PROPOSED].
+**Status: APPROVED by the owner (2026-12-23, Session 118): "lets do the whole plan". Built so far: the family shops wash (v247).** The source is the owner's Word file "Golden Globe Crime Systems Guideline" (written with Grok); it stands whole at the end. His words: "should be fully implemented, do not skip stuff", "you will have to invent dynamic stuff for these too", "we might need two more sessions". Everything marked [IDEA] is the session's own; every number is [PROPOSED].
 
 ## 1. The document, line by line, against the game (v246)
 
@@ -57,15 +57,16 @@ All of it speaks up only when something turns (point 16 of the table).
 
 ## 4. The order [PROPOSED]
 
-- **Session 2** as planned: v247 who knows us, v248 the Crime Book and the talker.
-- **Session 3, murder and framing:** v249 the scene board, several bodies, the coroner; v250 the named man, trials, death sentence, appeals, the return. It stands on the Crime Book, so it comes after it.
-- **Session 4, cleaning money:** v251 the family shops, WHERE SHALL IT GO?, the mix, gifts and cover; v252 projects, the auditor, the partners, Serrano Vista folded away.
-- **Session 5:** v253 talents, trophies, the one who comes back; v254 the 250 small events (they were v249 and v250).
+- **Approved by the owner on 2026-12-23, all of it.** v247 became the family table (his new opening; the family shops wash since then), so every number below moved on by one.
+- **Session 2** as planned: v248 who knows us, v249 the Crime Book and the talker.
+- **Session 3, murder and framing:** v250 the scene board, several bodies, the coroner; v251 the named man, trials, death sentence, appeals, the return. It stands on the Crime Book, so it comes after it.
+- **Session 4, cleaning money:** v252 WHERE SHALL IT GO?, the mix, gifts and cover (the family shops are done, v247); v253 projects, the auditor, the partners, Serrano Vista folded away.
+- **Session 5:** v254 talents, trophies, the one who comes back; v255 the 250 small events (they were v249 and v250).
 
 ## 5. Open, the owner decides
 
 1. The family shops: after a yes from Paolo and Nonna (recommended), or washing from day one?
-2. Can the death sentence fall on OUR men? Recommended: yes for our men, never for Luis himself.
+2. Can the death sentence fall on OUR men? **Answered on 2026-12-23: yes for our men, and also for Luis himself, if he is caught with enough evidence.**
 3. The order of section 4.
 
 ## 6. The document itself (whole, unchanged)

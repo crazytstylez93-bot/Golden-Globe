@@ -49,6 +49,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
 
+**v247 (Session 118) — no new section:** Finances › Laundering lists the three family shops with the other fronts and has the button 🍕 PAOLO'S EVENING TILL beside "wash all".
+
 **v246 (Session 118) — no new section:** the button 🎭 SCENES on Finances › Cases (first in the row above the table) and on Missions › Jobs › Raids (OUR JOBS). On every plan board of a raid, heist, kill, abduction, fire or drive-by, under the marks: 🤫 QUIET / 🔊 LOUD, WITH A STORY.
 
 **v245 (Session 118) — no new section:** Menu gains the card **Big shows** (on or off, in this browser). Under the risk of every raid, heist, breakout, kill, abduction and mission stands a strip with the three marks and their chances; reports end with them.

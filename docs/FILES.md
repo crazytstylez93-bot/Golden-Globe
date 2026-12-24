@@ -76,7 +76,8 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `docs/HANDOVER_ARCHIVE.md` | The states of earlier sessions, the roads ahead (built), the owner's old lists, the old checklist. | Move the handover's older state here when a new one is written. Search, never read whole. |
 | `docs/OPEN_POINTS.md` | Everything the owner still has to judge in the game, back to v35. | Move the handover's older points here; tick an answered one with a dated line. |
 | `docs/FILES.md` | This table. | A row for every new file. |
-| `docs/CRIME_SYSTEMS_PLAN.md` | The owner's document on murder, framing and cleaning money, checked against the game, with a draft plan. | DRAFT until he says yes. |
+| `docs/CRIME_SYSTEMS_PLAN.md` | The owner's document on murder, framing and cleaning money, checked against the game, with a draft plan. | Approved on 2026-12-23 (Luis can get the death sentence too). |
+| `docs/PICTURE_PROMPT_TABLE.md` | The prompt for the opening picture (v247) with its five reference portraits. | Until `story_table.webp` is in the folder. |
 
 | `docs/AUDIT_SESSION_115.md` | The full look-over of Session 115: every page and popup against the golden rules, what can be improved. | A list to choose from; tick a line with a dated note when it is built. |
 

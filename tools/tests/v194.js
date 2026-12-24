@@ -45,7 +45,7 @@ r=await p.evaluate(()=>{const out={},V=G.v192,N=V.np[0],off=()=>document.querySe
 T(r.title==="After the Storm"&&r.ch===4&&r.key==="story_relief194"&&r.once,"a storm where a non-profit has a chapter: one appeal a storm, four answers, its own picture");
 T(r.A.bank===Math.round(r.pool*.1)&&r.A.tr===55&&r.A.work===r.pool-r.A.bank&&r.A.kn===2&&r.A.last===r.pool/2,"a full appeal raises two months of its size ("+r.pool+"): an honest cut, real work, knowledge, trust +5");
 T(r.B.moved===Math.min(9e6,r.pool)&&r.B.acc===Math.round(r.B.moved*.95)&&r.B.tr===45,"the suitcase: our own cash rides in at 5% to the account there, trust −5 ("+r.B.moved+")");
-T(r.C.bank===Math.round(r.pool*.6)&&r.C.tr===35&&r.C.wd===1&&r.D===10000&&r.rows===109,"skimmed: 60% to us, trust −15 and a reporter; or a quiet cheque of $10,000; 109 picture rows "+JSON.stringify([r.C,r.D,r.rows,r.pool]));
+T(r.C.bank===Math.round(r.pool*.6)&&r.C.tr===35&&r.C.wd===1&&r.D===10000&&r.rows===110,"skimmed: 60% to us, trust −15 and a reporter; or a quiet cheque of $10,000; 110 picture rows "+JSON.stringify([r.C,r.D,r.rows,r.pool]));
 
 console.log("5. screens");
 r=await p.evaluate(async()=>{const out={},N=G.v192.np[0],off=()=>document.querySelector('#modal').classList.remove('on');off();N.t=1;N.ch=[];delete N.gr;N.gt=null;N.wd=1;N.tr=50;manage("fin","Non-Profits");let c=document.querySelector('#v-fin [data-np192="'+N.id+'"]');out.eye=/👁️/.test(c.textContent);c.click();let P=document.querySelector('#modal.on .po192');out.rows=P.querySelectorAll('.pr192').length;out.lb=P.querySelectorAll('[data-lb194]').length;out.lock=/State size/.test(P.querySelector('.pr194').textContent);const rc=P.getBoundingClientRect();out.in=rc.bottom<=innerHeight+2&&rc.top>=-2;

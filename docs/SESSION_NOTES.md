@@ -4020,3 +4020,15 @@ Merged v236 to v244 into `main` on the owner's word, without the full battery (h
 **Not built as written.** "Who did it" names a house or nobody, not one man by name: putting a crime on a person is the Crime Book (v248). The status *held · cracking · broken* stands in 🎭 SCENES until the Crime Book is there.
 
 **Checked.** `v246.js` 44 of 44 at both heights; the groups `jobs`, `look`, `money`, `smoke`; `dup.js` 0, `reach.js` only the three kept names.
+
+## Session 118 (part 3) — the plan is approved; v247, the family table
+
+**Asked.** "lets do the whole plan, and luis can also be sentenced to death if caught with enough evidence. Also the start of a new game should be a pop up with a picture where luis sits around the table with Nonna, Paolo and vincent virelli and the notari … they have decided to build the family pizzaria and butchery under a holding "virelli cultural holding" and this runs everything smooth. Start with the first session 2." Then, on the first picture of it: "Low side real made pictures buddy" (the faces at the bottom were drawn, not painted).
+
+**Built.** The first evening is the family table: Luis, Nonna, Uncle Paolo, Vincent and Dott. Belardi (he was in the game already, with a portrait), the paper of Virelli Cultural Holdings with the three shops and the five names under the choices; the four ways to end the night stay as they were. From that evening on the two pizzerias and Nonna's Cuts wash money like every front, with their own meter, inspector and feast; 🍕 PAOLO'S EVENING TILL washes by itself what the books explain. All faces in the first pop-up are the painted portraits, also at the very first start of a session.
+
+**Found on the way.** With two co-founders on the first paper the game would have started at a spread of 68 % and no file could have climbed to RICO; the family's own names now hide nobody there (38 %, as before).
+
+**Tests put right.** `v246.js` counted every dead man of a night (now only its own two); `v185.js` took a new contact (`m_contact`) for a new continent (`m_cont_`); `v82.js` wrote its old save while the game's own packed save was still on its way; `v188.js` counts six washing places instead of three; the picture lists count one row more (`v185`, `v189`, `v190`, `v192`, `v194`).
+
+**Checked.** `v247.js` 16 of 16 at both heights; the groups `money`, `look`, `smoke` and `v111 v112 v113 v122 v35 v45 v13 v64 v117` at 1440; `dup.js` 0, `reach.js` only the three kept names.

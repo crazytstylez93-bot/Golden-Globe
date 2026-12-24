@@ -1,5 +1,7 @@
 # The action plan — handover for a new chat (after v244)
 
+**The version numbers moved (2026-12-23):** v247 became the family table (the owner's new opening). Session 2 = v248 (D, who knows us) and v249 (C and C2); then murder and framing v250 and v251, cleaning money v252 and v253 (`docs/CRIME_SYSTEMS_PLAN.md`), talents v254, the small events v255.
+
 Asked and decided 2026-12-23 in a side chat, while v244 ("they come for us") was being finished in the main chat. **NOT BUILT. Every number is [PROPOSED].** The code was checked at v243 (`c0957ef`); v244 (`dd152f0`) was pushed at the end: its design text (`docs/DESIGN.md` › v244) was read and its functions listed, not measured.
 
 **What v244 already gives, and where this plan joins it:**

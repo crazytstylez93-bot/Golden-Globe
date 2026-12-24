@@ -275,3 +275,7 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 ## The pictures of the shows (v245, Session 118)
 
 Eighteen pictures, 1600 × 900 (or 1920 × 1080) WebP into `images/banners/`: the prompts stand in `docs/ACTION_SHOWS.md` › "The pictures to make". Thirteen (v245) have their place in the game now (`m_kill`, `m_blooded`, `m_abduct`, `m_talk`, `m_body_earth`, `m_body_water`, `m_body_works`, `m_made`, `m_deal_gang`, `m_deal_mc`, `m_deal_cartel`, `m_contact`, `m_official`); `m_scene` too since v246, `m_last` with v247, `m_arrest_foe` with v248, `m_cards` and `m_back` with v249. Until they are there the show is drawn.
+
+## The opening (v247, Session 118)
+
+One picture: `images/banners/story_table.webp`, 1920 × 1080: the family table. The prompt and the five reference portraits stand in `docs/PICTURE_PROMPT_TABLE.md`. Until it comes the pop-up shows `story_open.webp`.

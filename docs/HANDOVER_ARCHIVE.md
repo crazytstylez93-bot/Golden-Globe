@@ -904,3 +904,9 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **Before that (v180, Session 109; in `main`):** blueprints and district policies — `docs/HANDOVER_ARCHIVE.md` › "Session 109".
 
 **Older (v177: Bone 17 worldwide; v144 to v151):** `docs/HANDOVER_ARCHIVE.md` › "Sessions 84–86", "Session 87", "Session 88". **In a test: `trial(name)` makes a running trial, `force(100)` / `force(0)` the verdict.**
+
+## Moved from the handover with v247 (Session 118)
+
+**v244 (Session 117; in `main`) — the jobs, session 3 of 3: they come for us.** Anybody with a grudge who has watched a house long enough comes 30 days later; a rat or our people at the house warn us; one ⚠ and one red countdown left of the name in the Holdings, both as buttons in the building file; guards and security teams without a limit; they take what lies there; OUR GOODS on the raids page; MOVE THE GOODS, LAY BAIT, trackers, 🪤 BAIT RUN; Scientist Retrieval; false colours, sit-downs, our right to a payment or a war; rats tell by rank (`python3 tools/codemap.py v244`; how the bait is done: `docs/DESIGN.md` › v244).
+
+**v243 (Session 117; in `main`) — the jobs, session 2 of 3: the gangs and the table.** RESPECT TOWARDS US everywhere, low to hostile at the start; a connect opens a book; the grudge deed by deed; ☠️ BETWEEN US in every file (seen when somebody inside talks, who warns 1 to 10 days ahead); offers are telegrams in the colour of the product; deals run every month without an end; a contact behind his boss's back; the split by the trap house; shot-callers only at the table; THE TREE, BRANCHES and HISTORY as boxes in the file (`python3 tools/codemap.py v243`).

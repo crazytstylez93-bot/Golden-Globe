@@ -37,7 +37,7 @@ Feel: **The Godfather** in muted vintage colours: family dinners, Catholic noir,
 | Family | Known, warm, mostly **not** in the business. Members join one at a time through events and trust. | owner |
 | Start date | 1 November 2025 [PROPOSED] (the finance tabs use November 2025) | — |
 
-Pizzeria ownership [PROPOSED]: the pizzerias belong to the family (Uncle Paolo runs them). Luis uses them as home base. Turning them into laundering fronts is one of the first story missions, so the game does not start with free clean income.
+Pizzeria ownership [PROPOSED]: the pizzerias belong to the family (Uncle Paolo runs them). Luis uses them as home base. Turning them into laundering fronts is one of the first story missions, so the game does not start with free clean income. **Superseded on 2026-12-23 (v247):** the family signs Virelli Cultural Holdings at the table on the first evening, and from then on the shops can wash what their books explain.
 
 ---
 

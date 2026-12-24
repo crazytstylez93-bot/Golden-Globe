@@ -2814,7 +2814,7 @@ const PAGES = {
 ops(s){
 	let h=`<h2>Operations</h2><p class="lead">Everything Bone 17 runs. Right now that is nothing: the two pizzerias belong to the family.</p>`+subBar("ops");
 	if(s==="Buildings") h+=T(["Building","Where","Type","Status"],HOME_SPOTS.map(H=>[`<b>${esc(H.n)}</b>`,esc(H.addr)+", South LA",BKIND[H.kind].ic+" "+(H.kind==="safe"?"Home (rented)":"Pizzeria"),H.kind==="safe"?"Luis, Marco & Sal live here":`<span class="pill">Family business — Uncle Paolo</span> <span class="pill lock">Not a front yet</span>`]))
-		+`<p class="muted small">Turning the pizzerias into fronts (laundering) comes through the story. Build new buildings from the map: click a district › Build.</p>`;
+		+`<p class="muted small">The family shops wash dirty cash too: Finances › The Books › Laundering. Build new buildings from the map: click a district › Build.</p>`;
 	else if(s==="Street Lines"){
 		h+=lockbox("No street lines yet. A line needs a crew and starting product (cheapest: a Starter meth line, $6,000). Street lines open in the next version.");
 		h+=`<h3 style="margin-top:16px">Crew line reference (monthly, crew keeps 45%)</h3>`;
@@ -3071,16 +3071,16 @@ function popup(o){
 function addPath(title,text){G.paths.push({title,text,day:Math.floor(G.t)});}
 function bump(names,n){names.forEach(x=>{const base=(FAMILY.find(f=>f[0]===x)||CONTACTS.find(c=>c[0]===x)||[0,0,50])[2];G.trust[x]=clamp((G.trust[x]!=null?G.trust[x]:base)+n,0,100);});}
 function openingStory(){
-	popup({id:"open",title:"Home Is Where the Dough Rises",when:"Saturday night · 1 November 2025",
-	text:["The ovens at Virelli Family Pizzeria on Florence & Hoover are cooling like tired giants. Marco drags two tables together, Serena counts the tip jar twice, Angelo kills the neon sign, and little Mateo sleeps on Sal's shoulder with sauce on his cheek.",
-		"Uncle Paolo pours cheap red into mismatched glasses and watches you from the end of the table the way he watches dough: patient, proud, ready to slap it back into shape. Somebody tells the burnt-calzone story for the hundredth time and everyone still laughs.",
-		"Your phone buzzes on the checkered cloth. Destiny: a kickback on Hoover & 62nd, music already loud. Sal raises an eyebrow. Javi is outside with the Civic's keys.",
-		"You have $400 in your pocket, $640 in the credit union and a neighbourhood that knows your name. Nobody here owns a corner. Not yet."],
+	popup({id:"open",title:"The Family Table",when:"Saturday night · 1 November 2025",
+	text:["The neon is off at Virelli Pizzeria on Florence & Hoover. One lamp still burns, over the round table at the back. Nonna sits with her hands folded, Uncle Paolo pours cheap red into mismatched glasses, and Vincent has come straight from the butchery with his sleeves still rolled up. In the fifth chair sits Dott. Belardi, the notary, with a leather folder and a black pen.",
+		"It was decided before the coffee. Both pizzerias and Nonna's Cuts go under one paper: Virelli Cultural Holdings. One book for three shops, one roof over the family. The wages, the suppliers and the taxes run by themselves from tonight, and Paolo gives his word: when money needs a clean till, the shops are yours to use. A little, Luis. Never more than the tables can explain.",
+		"Nonna signs first. You sign last. Belardi presses the seal, closes his folder and will not hear of a fee.",
+		"Then your phone buzzes on the checkered cloth. Destiny: a kickback on Hoover & 62nd, music already loud. Javi waits outside with the Civic's keys. You have $400 in your pocket, $640 in the credit union, and a name on a contract."],
 	choices:[
-		{k:"a",tag:"🟩 A — SAFE",t:"Stay for the family dinner",d:"Help Paolo close and walk Nonna home. The family sees who you are.",fx(){bump(FAMILY.map(f=>f[0]),2);bump(["Uncle Paolo Virelli"],3);G.rep.respect+=1;addPath("Uncle Paolo's Trust","Paolo noticed. One day he may let the pizzerias work for you — if you never make him regret it.");}},
-		{k:"b",tag:"🟩 B — SAFE",t:"Go to the kickback — keep it low-key",d:"Bring Sal and Javi, shake hands, listen more than you talk.",fx(){G.rep.cred+=3;["Arturo “Art” Velásquez","Emilio Rivera","Felix “Flick” Mendoza","Javier “Javi” Delgado"].forEach(n=>G.met[n]=1);addPath("Faces on Hoover","Art, Emilio and Flick know you are looking for something. Street people remember who asked quietly.");}},
-		{k:"c",tag:"🟧 C — DANGEROUS",t:"Go all in at the kickback",d:"Drinks, the spotlight, phones filming. Somebody important will notice — and not everybody kindly.",fx(){G.rep.cred+=6;G.rep.fear+=1;G.heatSelf+=5;G.heat.sla=clamp(G.heat.sla+3,0,100);["Arturo “Art” Velásquez","Emilio Rivera","Javier “Javi” Delgado"].forEach(n=>G.met[n]=1);addPath("The Night on 62nd","A clip of your night is going around. In South LA, the wrong video can start a war.");}},
-		{k:"d",tag:"🟥 D — EXTREME",t:"Skip it — ask Adri about real work",d:"Ask Vic for a sit-down with Adri tonight. Once you ask, you can't un-ask.",fx(){G.met["Adriano “Adri” Romano"]=1;G.met["Vittorio “Vic” Bellini"]=1;G.rep.respect+=2;G.heatSelf+=2;addPath("A Word with Adri","Adri listened and said nothing. The Italian crew may come back with a first job — or a test.");}}
+		{k:"a",tag:"🟩 A — SAFE",t:"Stay for the family dinner",d:"Help Paolo close and walk Nonna home. The family sees who you are.",fx(){sign247();bump(FAMILY.map(f=>f[0]),2);bump(["Uncle Paolo Virelli"],3);G.rep.respect+=1;addPath("Uncle Paolo's Trust","Paolo noticed. The shops are yours to use, a little at a time, if you never make him regret it.");}},
+		{k:"b",tag:"🟩 B — SAFE",t:"Go to the kickback — keep it low-key",d:"Bring Sal and Javi, shake hands, listen more than you talk.",fx(){sign247();G.rep.cred+=3;["Arturo “Art” Velásquez","Emilio Rivera","Felix “Flick” Mendoza","Javier “Javi” Delgado"].forEach(n=>G.met[n]=1);addPath("Faces on Hoover","Art, Emilio and Flick know you are looking for something. Street people remember who asked quietly.");}},
+		{k:"c",tag:"🟧 C — DANGEROUS",t:"Go all in at the kickback",d:"Drinks, the spotlight, phones filming. Somebody important will notice — and not everybody kindly.",fx(){sign247();G.rep.cred+=6;G.rep.fear+=1;G.heatSelf+=5;G.heat.sla=clamp(G.heat.sla+3,0,100);["Arturo “Art” Velásquez","Emilio Rivera","Javier “Javi” Delgado"].forEach(n=>G.met[n]=1);addPath("The Night on 62nd","A clip of your night is going around. In South LA, the wrong video can start a war.");}},
+		{k:"d",tag:"🟥 D — EXTREME",t:"Skip it — ask Adri about real work",d:"Ask Vic for a sit-down with Adri tonight. Once you ask, you can't un-ask.",fx(){sign247();G.met["Adriano “Adri” Romano"]=1;G.met["Vittorio “Vic” Bellini"]=1;G.rep.respect+=2;G.heatSelf+=2;addPath("A Word with Adri","Adri listened and said nothing. The Italian crew may come back with a first job — or a test.");}}
 	]});
 }
 
@@ -4067,7 +4067,7 @@ function drawPlan(){}
 function launderCap(o){const S=SPECS.find(x=>x.id===o.spec);return S&&S.rev?S.rev:0;}
 function launderLeft(o){return Math.max(0,launderCap(o)-((G.laund||{})[o.id]||0));}
 function launder(id,amt){
-	const o=(G.own||[]).find(x=>x.id===id); amt=Math.min(Math.round(amt),launderLeft(o),G.dirty); if(!o||amt<=0) return;
+	const o=wo247().find(x=>x.id===id); amt=Math.min(Math.round(amt),launderLeft(o),G.dirty); if(!o||amt<=0) return;
 	G.laund=G.laund||{}; G.laund[id]=(G.laund[id]||0)+amt; G.dirty-=amt; G.bank+=Math.round(amt*.9); G.launderedTotal=(G.launderedTotal||0)+amt;
 	G.heatSelf+=amt/50000; hist(id,`Washed ${money(amt)} (fee ${money(amt*.1)}).`);
 	alert({ic:"🧼",cat:"money",title:`Washed ${money(amt)} through ${o.name.split(" — ")[0]}`,lines:[`${money(amt*.9)} landed clean in the bank.`]}); renderAll();
@@ -4156,7 +4156,7 @@ PAGES.ops=function(s){
 		const rows=(G.own||[]).map(o=>{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist),m=specMonthly(S,d);return {o,S,d,inc:m.rev,cost:m.cost,net:m.rev-m.cost};});
 		const k=G.ui.sortKey||"net"; rows.sort((a,b)=>k==="name"?a.o.name.localeCompare(b.o.name):k==="dist"?a.d.n.localeCompare(b.d.n):b[k]-a[k]);
 		const tot=rows.reduce((s,r)=>s+r.net,0);
-		return head+`<div class="grid" style="margin-bottom:12px"><div class="card"><h3>🏛️ Your empire</h3><p>${rows.length} buildings · ${empirePower().toFixed(1)}⚡ · net a month ${goodBad(tot)}</p></div><div class="card"><h3>🍕 Family businesses</h3><p>Two Virelli pizzerias and the Florence house — not yours to run yet. ${ii("Turning the pizzerias into fronts comes through the story with Uncle Paolo.")}</p></div></div>`
+		return head+`<div class="grid" style="margin-bottom:12px"><div class="card"><h3>🏛️ Your empire</h3><p>${rows.length} buildings · ${empirePower().toFixed(1)}⚡ · net a month ${goodBad(tot)}</p></div><div class="card"><h3>🍕 Family businesses</h3><p>Two Virelli pizzerias and Nonna's Cuts, under Virelli Cultural Holdings. ${ii("They wash dirty cash like any front: Finances › The Books › Laundering.")}</p></div></div>`
 		+(rows.length?`<div class="tw"><table class="t sortable"><tr>${[["name","Building"],["dist","District"],["value","Value"],["inc","Income / mo"],["cost","Costs / mo"],["net","Net / mo"]].map(([kk,l])=>`<th data-sort="${kk}">${l}${k===kk?" ▾":""}</th>`).join("")}<th>Guards</th><th>⚡</th><th></th></tr>`
 		+rows.map(r=>`<tr><td>${r.o.ic} <a href="#" data-file="${r.o.id}">${esc(r.o.name)}</a></td><td>${esc(r.d.n)}</td><td>${money(r.o.cost)}</td><td>${r.inc?goodBad(r.inc):"—"}</td><td><b class="bad">−${money(r.cost)}</b></td><td>${goodBad(r.net)}</td><td>${esc(r.S.sec)}</td><td>${r.o.pw}</td><td><button class="lnk" data-map="${r.o.dist}">📍</button></td></tr>`).join("")+`</table></div>`:lockbox("You own nothing yet. Open a district on the map › Build."));
 	}
@@ -5924,7 +5924,7 @@ linesDaily=function(){
 		G.dirty+=v;l.earned+=v;G.mstat.lines=(G.mstat.lines||0)+v;});
 };
 const _la9=launder;
-launder=function(id,amt){const before=((G.laund||{})[id])||0;_la9(id,amt);const o=(G.own||[]).find(x=>x.id===id),d=(((G.laund||{})[id])||0)-before;if(o&&d>0&&v9Fill(o)){const b=Math.round(d*.03*v9Fill(o));G.bank+=b;hist(id,`Front manager saved ${money(b)} on the fee.`);renderTop();}};
+launder=function(id,amt){const before=((G.laund||{})[id])||0;_la9(id,amt);const o=wo247().find(x=>x.id===id),d=(((G.laund||{})[id])||0)-before;if(o&&d>0&&v9Fill(o)){const b=Math.round(d*.03*v9Fill(o));G.bank+=b;hist(id,`Front manager saved ${money(b)} on the fee.`);renderTop();}};
 const _sp9=seizePct;
 seizePct=function(){const w=(G.own||[]).filter(o=>o.k==="wh").reduce((s,o)=>s+v9Fill(o),0);return Math.min(80,_sp9()+Math.min(5,Math.round(w)));};
 const _sb9=strikeBack;
@@ -6136,7 +6136,7 @@ function v9Month(){
 	let bRev=0,bCost=0; (G.own||[]).forEach(o=>{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist);if(!S||!d)return;const m=specMonthly(S,d);bRev+=m.rev;bCost+=m.cost;});
 	const lines=(G.lines||[]).reduce((s,l)=>{const T=(G.own||[]).find(o=>o.id===l.trap);return s+lineInfo(l.prod,l.pur,l.tier).net*(1-rentaRate(l.dist))*(G.heat[l.dist]>70?.7:1)*(1+(T?v9Fill(T)*.1:0));},0);
 	const payroll=payB97().reduce((s,b)=>s+bprice(b),0), wages=Object.keys(G.recruits||{}).filter(n=>G.crew.includes(n)).reduce((s,n)=>s+G.recruits[n].wage,0);
-	const cities=Object.values(G.cityOps||{}).reduce((s,c)=>s+c.inc,0), wash=(G.own||[]).reduce((s,o)=>s+launderLeft(o),0);
+	const cities=Object.values(G.cityOps||{}).reduce((s,c)=>s+c.inc,0), wash=wo247().reduce((s,o)=>s+launderLeft(o),0);
 	return {bRev,bCost,lines,payroll,wages,cities,wash,home:1450};
 }
 const _finPage9=PAGES.fin;
@@ -6594,7 +6594,7 @@ linesDaily=function(){_ld10();const f=(v10HC("Flow Bishop")?.05:0)+(v10HC("The B
 	(G.lines||[]).forEach(l=>{const car=(G.fleet||[]).some(x=>{const g=v10Own(x.g);return VBY[x.v]&&VBY[x.v].c==="car"&&g&&g!=="house"&&g.dist===l.dist;}),k=f+(car?.05:0);if(!k)return;const I=lineInfo(l.prod,l.pur,l.tier),v=Math.round(I.net*(1-rentaRate(l.dist))*(G.heat[l.dist]>70?.7:1)/30*k);G.dirty+=v;l.earned+=v;G.mstat.lines=(G.mstat.lines||0)+v;});};
 function v10FeeCut(o){const hk=Math.min(3,Object.values(G.recruits||{}).filter((R,i)=>R.src==="hacker").length);return (v10HC("Il Notaio")?.01:0)+hk*.01;}
 const _la10=launder;
-launder=function(id,amt){const before=((G.laund||{})[id])||0;_la10(id,amt);const o=(G.own||[]).find(x=>x.id===id),d=(((G.laund||{})[id])||0)-before,c=o?v10FeeCut(o):0;if(d>0&&c){G.bank+=Math.round(d*c);renderTop();}};
+launder=function(id,amt){const before=((G.laund||{})[id])||0;_la10(id,amt);const o=wo247().find(x=>x.id===id),d=(((G.laund||{})[id])||0)-before,c=o?v10FeeCut(o):0;if(d>0&&c){G.bank+=Math.round(d*c);renderTop();}};
 const _bp10=bprice; bprice=function(b){const hk=Math.min(3,Object.keys(G.recruits||{}).filter(n=>G.crew.includes(n)&&G.recruits[n].src==="hacker").length);return Math.round(_bp10(b)*(1-hk*.05)/100)*100;};
 const _sz10=seizePct; seizePct=function(){const sm=Math.min(4,(G.fleet||[]).reduce((s,f)=>s+f.crew.filter(n=>((G.recruits||{})[n]||{}).src==="smuggle").length,0));return Math.min(85,_sz10()+(v10HC("Il Corvo d'Oro")?2:0)+sm);};
 const _sb10=strikeBack;
@@ -7511,7 +7511,7 @@ function needs13(){const out=[],th=(G.threats||[]).filter(t=>!t.done).sort((a,b)
 	th.slice(0,1).forEach(t=>{const o=(G.own||[]).find(x=>x.id===t.own);out.push({ic:"⚠️",k:"threat",t:`${FAC[t.f].n} plans to hit ${o?sn13(o):"your spot"} in ${Math.max(0,Math.round(t.strike-G.t))} days. Hit them first or put guards on it.`,b:["📍 Show","map",t.dist]});});
 	const thin=(G.own||[]).filter(o=>CREWT[o.k]&&v10Ready(o)&&v9Staff(o.id).length<Object.values(CREWT[o.k].slots).reduce((s,x)=>s+x,0));
 	if(thin.length)out.push({ic:"👥",k:"need",t:`${thin.length} building${thin.length>1?"s run":" runs"} without a full crew${ltMan("crews")&&G.lt.crews.on?" — your Crews lieutenant fills them on Mondays":""}.`,b:["👥 Crews","tab","crew","Crews"]});
-	const room=(G.own||[]).reduce((s,o)=>s+launderCap(o),0),wl=ltMan("wash")&&G.lt.wash.on;
+	const room=wo247().reduce((s,o)=>s+launderCap(o),0),wl=ltMan("wash")&&G.lt.wash.on;
 	if(G.dirty>50000&&G.dirty>room*1.5)out.push({ic:"🧼",k:"need",t:`${money(G.dirty)} dirty cash, and your fronts wash at most ${money(room)} a month. Buy another front.`,b:["🏛️ Buildings","tab","ops","Buildings"]});
 	else if(G.dirty>100000&&!wl)out.push({ic:"🧼",k:"need",t:`${money(G.dirty)} dirty cash is waiting to be washed.`,b:["🧼 Laundering","tab","fin","Laundering"]});
 	const made=Object.keys(G.made||{}).filter(n=>G.crew.includes(n)),free=Object.keys(LT_SYS).filter(k=>!ltMan(k));
@@ -7597,7 +7597,7 @@ PAGE_BIND.crew=function(s){if(_crewB13)_crewB13(s);if(s!=="Lieutenants")return;
 /* ---------- Operations: one "Empire health" card on top of every sub-page ---------- */
 function health13(){const E=v9Month(),fleet=(G.fleet||[]).filter(f=>f.v!=="civic").reduce((s,f)=>s+v10FleetMonthly(f),0),pj=prjInc13();
 	const inc=E.bRev+E.lines+E.cities+E.home+pj,cost=E.bCost+E.payroll+E.wages+fleet,net=inc-cost;
-	const traps=(G.own||[]).filter(o=>o.k==="trap"),idle=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"),cap=(G.own||[]).reduce((s,o)=>s+launderCap(o),0);
+	const traps=(G.own||[]).filter(o=>o.k==="trap"),idle=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"),cap=wo247().reduce((s,o)=>s+launderCap(o),0);
 	const unl=(G.own||[]).filter(o=>["farm","lab"].includes(o.k)&&v10Ready(o)&&!o.to&&!GEO.dist[o.dist]),thin=(G.own||[]).filter(o=>CREWT[o.k]&&v10Ready(o)&&v9Fill(o)<1),bld=(G.own||[]).filter(o=>!v10Ready(o));
 	let bn;
 	if(!traps.length)bn=["No trap house","Street lines need a trap house. Buy one in a district you control.",["ops","Buildings"]];
@@ -11329,14 +11329,14 @@ const _pob25=PAGE_BIND.ops; PAGE_BIND.ops=function(s){if(_pob25)_pob25(s);if(s==
 function coFile25(c){const H=G.hold22,m=H.co[c.id]||{},B=br22(c.spec),S2=SPECS.find(x=>x.id===c.spec),d=findPlace(c.dist),others=H.owners.filter(x=>x.id!==m.h),st=c.o?v9Staff(c.o.id):[];
 	return `<div class="cf25"><div class="cfh25"><span class="ci22">${c.ic}</span><div><h3>${esc(c.n)}</h3><span class="small">${B.ic} ${esc(B.n)} · ${esc(B.mother)}</span></div>${c.o?`<button class="btn gold" data-of25="${c.o.id}">📜 FILE</button>`:""}</div>
 		<div class="cfg25"><div class="card"><span class="muted small">📍 Where</span><b>${c.o?`<a class="lnk" data-dmap22="${c.dist}">${esc(d?d.n:c.dist)}</a>`:"South Los Angeles"}</b></div><div class="card"><span class="muted small">💵 Revenue a month</span><b>${c.home?"family shop":money((S2&&S2.rev)||0)}</b></div>
-			<div class="card"><span class="muted small">🧼 Washes a month</span><b>${c.o&&c.k==="front"?money(launderCap(c.o)):"—"}</b></div><div class="card"><span class="muted small">⚖️ Owner on paper</span><b>${owner22(c.id)?esc(short22(owner22(c.id))):m.h?"vacant seat":"— none —"}</b></div>
+			<div class="card"><span class="muted small">🧼 Washes a month</span><b>${(c.o||c.home)&&c.k==="front"?money(launderCap(c.o||c)):"—"}</b></div><div class="card"><span class="muted small">⚖️ Owner on paper</span><b>${owner22(c.id)?esc(short22(owner22(c.id))):m.h?"vacant seat":"— none —"}</b></div>
 			<div class="card"><span class="muted small">👥 Crew</span><b>${st.length?st.map(short22).join(", "):"hired locals"}</b></div><div class="card"><span class="muted small">🏗️ Built</span><b>${c.o?(v10Ready(c.o)?"ready":"building"):"since 1974"}</b></div></div>
 		<div class="v12f"><span class="small">Boss: <select data-hb22="${c.id}"><option value="">— nobody —</option>${bossCand22(m.boss).map(n=>`<option ${n===m.boss?"selected":""}>${esc(n)}</option>`).join("")}</select></span>
 			${others.length?`<span class="small">⇄ <select data-hm22="${c.id}"><option value="">move to…</option>${others.map(x=>`<option value="${x.id}">${esc(x.n||"vacant seat")}</option>`).join("")}<option value="-">— out of the holding —</option></select></span>`:""}</div></div>`;}
 function holdPage25(){const H=G.hold22,L=legal22(),sel=G.ui.ho22&&seat22(G.ui.ho22)?G.ui.ho22:(H.owners[0]||{}).id,S=seat22(sel),un=L.filter(c=>!(H.co[c.id]||{}).h),nob=L.filter(c=>!(H.co[c.id]||{}).boss),cand=ownerCand22();
 	let h=head10("ops","Operations","Holdings: click a CEO for his companies and the ones you can add, then click a company for its file.");
 	h+=sum10([card10("⚖️","CEOs on paper",H.owners.filter(s=>s.n).length+" / "+H.owners.length),card10("🏢","Companies in holdings",(L.length-un.length)+" / "+L.length),card10("⚠️","Not in a holding",un.length,un.length?"bad":""),card10("🏪","Without a boss",nob.length,nob.length?"bad":""),
-		card10("💵","CEO salaries a month",money(H.owners.filter(s=>s.n).reduce((t,s)=>t+OWNER_PAY22[0]+OWNER_PAY22[1]*seatCos22(s.id).length,0))),card10("🧼","Laundering capacity",money(L.filter(c=>c.o).reduce((t,c)=>t+launderCap(c.o),0)))]);
+		card10("💵","CEO salaries a month",money(H.owners.filter(s=>s.n).reduce((t,s)=>t+OWNER_PAY22[0]+OWNER_PAY22[1]*seatCos22(s.id).length,0))),card10("🧼","Laundering capacity",money(L.filter(c=>c.o||c.home).reduce((t,c)=>t+launderCap(c.o||c),0)))]);
 	h+=`<h3>⚖️ The CEOs ${ii("An adult relative or a made man signs as the owner on paper (legal for the family: no trust cost). Each holds up to "+HOLD_MAX22+" companies in at most "+HOLD_BR22+" branches; the second branch opens after "+HOLD_NEXT22+" in the first. Salary "+money(OWNER_PAY22[0])+" + "+money(OWNER_PAY22[1])+" per company a month (clean). Click a CEO to open his holdings. [PROPOSED]")}</h3><div class="ceo25">`;
 	H.owners.forEach(s=>{const cos=seatCos22(s.id),m=seatBr22(s.id),ini=s.n?short22(s.n).split(" ").map(w=>w[0]).join("").slice(0,2):"?",k=skills22(s.n);
 		h+=`<div class="cb225 ${s.id===sel?"on":""} ${s.n?"":"vac"}" data-ho22="${s.id}"><span class="ini22">${esc(ini)}</span><b>${s.n?esc(short22(s.n)):"VACANT SEAT"}</b><span class="small">🏢 ${cos.length} / ${HOLD_MAX22} · ${[...m.keys()].map(b=>(HB22.find(x=>x.id===b)||{}).ic).join(" ")||"no branch"}</span>
@@ -12206,7 +12206,7 @@ function stamp27(){if(!G.v27||!G.rep23)return;const u=stageOf27(UNDER_ST,repUnde
 		celebrate(v.toUpperCase());alert({ic:up?"🏅":"⬇️",imp:1,cat:"story",title:`${lab} name: ${v}`,lines:[up?`The street calls you something new.${OPENS27[v]?" It opens: "+OPENS27[v]+".":""}`:"Your name slipped a step."]});if(up&&k==="U")paper(`WHO IS LUIS VIRELLI?`,`Word on the street calls him a ${v.toLowerCase()} now.`);});}
 const _dt27c=dayTick; dayTick=function(day){_dt27c(day);if(MAPWIN)return;try{stamp27();}catch(e){}};
 /* ---------- Finances: the money as one pipe — dirty → laundering → clean → projects; Bribes & Law fast ---------- */
-function mpipe27(){const wash=(G.own||[]).filter(o=>o.k==="front"&&v10Ready(o)).reduce((s,o)=>s+launderCap(o),0),proj=((G.proj&&G.proj.stakes)||[]).filter(s=>s.st!=="sold").reduce((s,x)=>s+(x.paid||0),0);
+function mpipe27(){const wash=wo247().filter(o=>o.k==="front"&&v10Ready(o)).reduce((s,o)=>s+launderCap(o),0),proj=((G.proj&&G.proj.stakes)||[]).filter(s=>s.st!=="sold").reduce((s,x)=>s+(x.paid||0),0);
 	const N=[["💰","Dirty",bigMoney(G.dirty),G.dirty>wash*3&&G.dirty>100000?"bad":""],["🧼","Laundering",bigMoney(wash)+"/mo",!wash?"off":""],["🏦","Clean",bigMoney(clean()),clean()<0?"bad":""],["🏗️","Projects",bigMoney(proj),!proj?"off":""]];
 	return `<div class="pp26">${N.map((n,i)=>`<div class="pn26 ${n[3]}"><span>${n[0]}</span><b>${n[1]}</b><span class="small">${esc(n[2])}</span></div>${i<N.length-1?`<div class="pl26 ${N[i+1][3]==="bad"?"bad":""}"><i></i><i></i><i></i></div>`:""}`).join("")}</div>`;}
 const _pf27=PAGES.fin; PAGES.fin=function(s){const h=_pf27(s),bar=subBar("fin"),i=h.indexOf(bar);let p="";try{p=mpipe27();}catch(e){}return i>=0?h.slice(0,i+bar.length)+p+h.slice(i+bar.length):p+h;};
@@ -24229,7 +24229,7 @@ zFit53=function(w){const zv=w.querySelector(".zv53"),zc=w.querySelector(".zc53")
 
 /* ---------- WASH ALL: one wash, one report, one redraw (it used to redraw the whole page and raise a report after every single front:
    a minute and a half with 300 fronts) ---------- */
-function washAll78(){const L=(G.own||[]).filter(o=>launderLeft(o)>0);if(!L.length||G.dirty<=0)return 0;
+function washAll78(){const L=wo247().filter(o=>launderLeft(o)>0);if(!L.length||G.dirty<=0)return 0;
 	const d0=G.dirty,b0=G.bank,RA=renderAll,RT=renderTop,AL=alert;let n=0;
 	renderAll=function(){};renderTop=function(){};alert=function(){};
 	try{L.forEach(o=>{if(G.dirty>0){const a=Math.min(launderLeft(o),G.dirty);if(a>0){const x=G.dirty;launder(o.id,a);if(G.dirty<x)n++;}}});}catch(e){console.warn("v78 wash",e);}
@@ -34158,7 +34158,7 @@ function items117(x){const k=kOf117(x),day=day117(),L=[];
 		if(miss.length)L.push(it117("b:"+o.id,bIc117(o),bN117(o),`${dN117(o.dist)} · MISSING: ${miss.join(", ")}`,{bld:o.id,go:{pop:()=>openLocation(o.id),sel:o.k==="trap"?[`#modal .vac122`,`#modal [data-ba39b="bag|${o.id}"]`,`#modal [data-bs39b="crew"]`]:[`#modal .nd122 [data-af43c="b:${o.id}"]`,`#modal [data-af43c="b:${o.id}"]`,`#modal [data-bs39b="crew"]`],txt:miss.join(", ")+" missing — click to "+(o.k==="trap"?"pick or hire":"fill the seats")}}));});break;
 	case "n13:💊":(G.own||[]).filter(o=>o.k==="trap"&&v10Ready(o)&&!((G.sc24||{}).crews||[]).some(c=>c.trap===o.id)).forEach(o=>{let src="";try{src=srcOf29(o).map(s=>s.stash?"the stash (no warehouse linked)":s.plug?"the Plug's pickup":s.n).join(", ");}catch(e){}
 		L.push(it117("t:"+o.id,"💊",bN117(o),`${dN117(o.dist)} · no corner crew sells from it${src?" · product from "+src:""}`,{bld:o.id,go:{tab:"ops",sec:"The Flow",sel:()=>{try{if(typeof flowPick122==="function")flowPick122(unit28(o.dist).city,o.id);}catch(e){}const r=document.querySelector(`.view.page.on [data-src37="${o.id}"],.view.page.on [data-fl122="${o.id}"]`),w=r&&r.closest(".fl98,.fl37r");return w&&(w.querySelector(".es98,[data-vac29]")||r);},txt:"Click: put a corner crew on "+bN117(o).split(" — ").slice(-1)[0]}}));});break;
-	case "n13:🧼":{let room=[];try{room=(G.own||[]).map(o=>[o,launderCap(o)]).filter(z=>z[1]>0).sort((a,b)=>b[1]-a[1]);}catch(e){}const cap=room.reduce((s,z)=>s+z[1],0),tight=G.dirty>cap*1.5;
+	case "n13:🧼":{let room=[];try{room=wo247().map(o=>[o,launderCap(o)]).filter(z=>z[1]>0).sort((a,b)=>b[1]-a[1]);}catch(e){}const cap=room.reduce((s,z)=>s+z[1],0),tight=G.dirty>cap*1.5;
 		L.push(it117("dirty","🧼",money(Math.round(G.dirty))+" dirty",tight?`Your fronts wash at most ${money(cap)} a month — buy another front`:`Fronts with room: ${room.slice(0,3).map(z=>(z[0].name||bN117(z[0])).split(" — ")[0]+" "+money(z[1])).join(", ")||"none"}`,{go:tight?{tab:"ops",sec:"Catalogue",sel:['.view.page.on [data-kc104="front"]','.view.page.on [data-kc104]'],txt:"Click: a front washes money"}:{tab:"fin",sec:"Laundering",sel:["#ln67",".view.page.on [data-wa78]"],txt:"Click: LAUNDER"}}));break;}
 	case "n13:🎖️":{const made=Object.keys(G.made||{}).filter(n=>G.crew.includes(n)&&rk22ok(n)&&!/dead|custody|prison/.test(crewStatus(n))&&!(ltBusy()||[]).includes(n));Object.keys(LT_SYS).filter(s=>!ltMan(s)).forEach(s=>L.push(it117("lt:"+s,"🎖️",LT_SYS[s].n,`No lieutenant · free made men: ${made.slice(0,3).map(short22).join(", ")||"none yet"}`,{go:{tab:"crew",sec:"Lieutenants",sel:[`.view.page.on [data-ln13="${s}"]`],txt:"Click: seat a made man on "+LT_SYS[s].n}})));break;}
 	case "n13:🩸":G.crew.filter(n=>n!=="Luis Virelli"&&!(G.made||{})[n]&&v10LoyOf(n)>=70&&(!(G.recruits||{})[n]||G.t-G.recruits[n].day>=30)).forEach(n=>{const R=(G.recruits||{})[n],dw=R?Math.round(G.t-R.day):null;
@@ -36540,7 +36540,7 @@ function soCapo122(R){const x=((G.v43c||{}).capo||[]).find(x=>x&&x.c===R&&capoOk
 function soCmd122(c){try{const n=cmd43c(c);return n&&G.crew.includes(n)&&!/dead|prison|custody/.test(crewStatus(n))?n:"";}catch(e){return "";}}
 function soKeep122(){const K=new Set(ltBusy());try{cities43c().forEach(c=>{const n=soCmd122(c);if(n)K.add(n);});}catch(e){}return K;}
 function soWhere122(k){const own=G.own||[],m=new Map(),add=(w,o)=>{if(!w)return;if(!m.has(w))m.set(w,[]);if(o)m.get(w).push(o);};
-	if(k==="wash"){own.forEach(o=>{if(launderCap(o)>0)add(soState122(soCity122(o)),o);});((G.v43c||{}).capo||[]).forEach(x=>{if(x&&x.c&&capoOk43c(x.n))add(x.c);});if(!m.size)add("California");
+	if(k==="wash"){wo247().forEach(o=>{if(launderCap(o)>0)add(soState122(soCity122(o)),o);});((G.v43c||{}).capo||[]).forEach(x=>{if(x&&x.c&&capoOk43c(x.n))add(x.c);});if(!m.size)add("California");
 		return [...m].map(([w,L])=>({w,n:soCapo122(w),L,c:L.length}));}
 	if(k==="scout")return [{w:"Los Angeles",n:soCmd122("Los Angeles"),L:[],c:DISTRICTS.filter(d=>d.pw&&d.pw.length).length}];
 	own.forEach(o=>{if(k==="street"?o.k==="trap":!!CREWT[o.k])add(soCity122(o),o);});if(!m.size)add("Los Angeles");
@@ -41841,12 +41841,12 @@ const V170={mem:730,reo:{ch:.35,gap:90,prog:25,att:15,pic:5},
 self.MEM170=V170.mem;
 const PST170=[["❓","A new gang","They see a drug and corners, not who runs them."],["🦴","Bone 17","They know Bone 17 sells it."],["⛪","La Cattedrale","They know Bone 17 answers to La Cattedrale."],["🏛️","The holdings","They follow the money to Virelli's companies."]];
 const HOW170="THE POLICE'S PICTURE: at first the police see a new gang. Evidence in every case (open, or closed and kept two years in their memory), the names our men give in the interview room, a detective's hunt and the stamp on our drugs fill three pieces: who sells it (Bone 17), who stands behind Bone 17 (La Cattedrale: a made man named, the Church stamp, files at the task-force step), and where the money goes (the holdings: money files, files at the grand jury, Luis named). The picture never fades; each stage known makes every file climb a little faster. A closed file is reopened when new evidence in its district links to it. RICO needs the whole picture AND one owner the money can be tied to: spread the holdings (Operations › Business › Paper Trail) and no file climbs past the grand jury — Luis stays a clean businessman.";
-const HOWP170="THE PAPER TRAIL: a RICO case needs one owner the money can be tied to. Spread counts 40 % for the holdings founded and signed (of five), 30 % for the different co-founders on paper across them, 30 % for the branches in use that have a Head of Board and an Operational Manager. From 60 % the trail splits at the holdings: no file climbs past the grand jury, whatever the police know. Spread also slows the money piece of the police's picture.";
+const HOWP170="THE PAPER TRAIL: a RICO case needs one owner the money can be tied to. Spread counts 40 % for the holdings founded and signed (of five), 30 % for the different co-founders on paper across them (Nonna and Uncle Paolo on the first family paper hide nobody: the same name is on the door), 30 % for the branches in use that have a Head of Board and an Operational Manager. From 60 % the trail splits at the holdings: no file climbs past the grand jury, whatever the police know. Spread also slows the money piece of the police's picture.";
 function v170Fix(){if(!G.v170)G.v170={k:[0,0,0],st:0,last:-1,reo:[],log:[],f:{}};const V=G.v170;if(!Array.isArray(V.k)||V.k.length!==3)V.k=[0,0,0];["reo","log"].forEach(k=>{if(!Array.isArray(V[k]))V[k]=[];});if(!V.f||typeof V.f!=="object")V.f={};return V;}
 function log170(t){const V=v170Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>30)V.log.splice(0,V.log.length-30);}
 /* the paper trail: how far the holdings are spread (0–1) */
 function spread170(){const S=V170.spread,day=Math.floor(G.t),K=spread170.k;if(K&&K.day===day&&K.g===G&&K.n===(G.own||[]).length)return K.v;let v=0,parts={hold:0,fnd:0,br:0,signed:0,names:0,brIn:0,brOk:0};
-	try{const H=(G.v35&&G.v35.hd)||{},sg=H35.filter(h=>H[h.id]&&H[h.id].sign),names=new Set();sg.forEach(h=>(H[h.id].f||[]).forEach(n=>{if(n&&n!=="Luis Virelli")names.add(n);}));
+	try{const H=(G.v35&&G.v35.hd)||{},sg=H35.filter(h=>H[h.id]&&H[h.id].sign),names=new Set();sg.forEach(h=>(H[h.id].f||[]).forEach(n=>{if(n&&n!=="Luis Virelli"&&!H[h.id].sign.t247/* v247 (in place): Nonna and Paolo on the family paper hide nobody */)names.add(n);}));
 		parts.signed=sg.length;parts.names=names.size;parts.hold=sg.length/H35.length;parts.fnd=sg.length?Math.min(1,names.size/(2*sg.length)):0;
 		const B=(G.v35&&G.v35.br)||{},inH=s=>H35.some(h=>h.specs.includes(s)),specs=[...new Set(legal22().map(c=>c.spec).filter(inH))];parts.brIn=specs.length;parts.brOk=specs.filter(s=>B[s]&&B[s].head&&B[s].mgr).length;parts.br=specs.length?parts.brOk/specs.length:0;
 		v=S.hold*parts.hold+S.fnd*parts.fnd+S.br*parts.br;}catch(e){}
@@ -43038,7 +43038,7 @@ function pic185(n){if(!n)return "";const s=slug185(n);if(HAVEP185[s]===1)return 
 	if(k)return `<svg class="fc75 d76 pp185" data-ink109="1" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${esc(urlP185(k))}" x="0" y="0" width="100" height="120" preserveAspectRatio="xMidYMid slice"/></svg>`;
 	return _f.apply(this,arguments);};}
 try{knowP185(JSON.parse(localStorage.getItem(V185.lsKey)||"[]"));}catch(e){}
-try{const sc=document.createElement("script");sc.src=V185.dir+"people.js";sc.onload=()=>{try{knowP185(window.PPL185);}catch(e){}};sc.onerror=()=>{};document.head.appendChild(sc);}catch(e){}
+try{const sc=document.createElement("script");sc.src=V185.dir+"people.js";sc.onload=()=>{try{knowP185(window.PPL185);late247();}catch(e){}};sc.onerror=()=>{};document.head.appendChild(sc);}catch(e){}
 
 /* ---------- who needs a portrait ---------- */
 const POOLX185={gang:"a member of a street crew",biker:"a member of a motorcycle club, in a plain leather or denim vest with no club name on it",syn:"a member of an organised-crime family, soberly and expensively dressed"};
@@ -43180,7 +43180,7 @@ const FEAST188=[[3,19,"joseph","Saint Joseph's Table","Long tables of bread and 
 	[12,20,"natale","The Christmas Market","Stalls and a crib in the square before Christmas.","Stalls of chestnuts and wooden toys ring the square, a crib stands under the tree with a real straw roof, and the choir sings on the church steps with their breath in the air."]];
 function v188Fix(){if(!G.v188||typeof G.v188!=="object")G.v188={};const V=G.v188;[["odd",{}],["plate",{}],["mw",{}],["shut",{}],["fest",{}],["told",{}],["hist",[]],["q",[]],["log",[]]].forEach(([k,d])=>{if(V[k]==null||typeof V[k]!=="object")V[k]=d;});
 	if(typeof V.given!=="number")V.given=0;if(typeof V.gm!=="number")V.gm=0;return V;}
-function fronts188(){return (G.own||[]).filter(o=>{try{return launderCap(o)>0;}catch(e){return false;}});}
+function fronts188(){return wo247().filter(o=>{try{return launderCap(o)>0;}catch(e){return false;}});}
 function mk188(day){const D=dateOf(day);return D.y+"|"+D.m;}
 function log188(t){const V=v188Fix();V.log.unshift({d:Math.floor(G.t),t});if(V.log.length>30)V.log.length=30;}
 /* a feast's next day on or after `day` */
@@ -43202,7 +43202,7 @@ function mark188(o,pts){const V=v188Fix(),a=V.odd[o.id]||0;let b=Math.max(0,Math
 	if(b>=V188.caseAt){V.odd[o.id]=V188.after;case188(o,`The books of ${fn188(o)} do not match its trade: more cash than customers.`,V188.caseW);log188(`A money file on the books of ${fn188(o)}.`);
 		alert({ic:"🧾",imp:1,cat:"money",title:`A money file on ${fn188(o)}`,lines:["The till took more than the tables could have paid, month after month. Somebody added it up.","Finances › Cases."]});}}
 let AUTO188=0;
-{const _la=launder;launder=function(id,amt){if(MAPWIN||!G)return _la.apply(this,arguments);const o=(G.own||[]).find(x=>x.id===id);if(!o)return _la.apply(this,arguments);const V=v188Fix();
+{const _la=launder;launder=function(id,amt){if(MAPWIN||!G)return _la.apply(this,arguments);const o=wo247().find(x=>x.id===id);if(!o)return _la.apply(this,arguments);const V=v188Fix();
 	if(shut188(o)){if(!AUTO188)toast(`🚪 ${fn188(o)} washes nothing this month: the tap is closed for the inspector's visit.`);return;}
 	const before=((G.laund||{})[id])||0,bel=bel188(o);if(AUTO188)amt=Math.min(amt,Math.max(0,bel-before));if(!(amt>0))return;
 	const r=_la.call(this,id,amt),d=(((G.laund||{})[id])||0)-before;if(d<=0)return r;V.mw[id]=(V.mw[id]||0)+d;
@@ -43225,7 +43225,7 @@ function telPop188(x){const V=v188Fix(),n=tellerN188()||"a teller at the branch"
 			C_("Let the form go","Nothing is paid. A money file opens on the deposits.",()=>{case188(big,`A bank report on ${money(T)} in cash deposits in one month.`,V188.telW);log188("The teller's form reached the task force.");})]});}
 /* --- 5. the inspector's visit --- */
 function hand188(o){let ch=V188.prep,n="";try{if(v9Fill(o))ch+=V188.prepMgr;}catch(e){}try{const w=owner22(o.id);if(w){n=w;ch+=V188.prepBook*(skills22(w).books||0);}}catch(e){}return {n,ch:Math.min(V188.prepMax,Math.round(ch))};}
-function audPop188(){const V=v188Fix(),A=V.aud,o=A&&(G.own||[]).find(x=>x.id===A.id);if(!o){V.aud=null;return;}const H=hand188(o),br=Math.max(V188.bribeMin,Math.round(launderCap(o)*V188.bribe/1000)*1000),bch=Math.max(40,Math.round(90-(G.heatFed||0)/2)),m=odd188(o.id);
+function audPop188(){const V=v188Fix(),A=V.aud,o=A&&wo247().find(x=>x.id===A.id);if(!o){V.aud=null;return;}const H=hand188(o),br=Math.max(V188.bribeMin,Math.round(launderCap(o)*V188.bribe/1000)*1000),bch=Math.max(40,Math.round(90-(G.heatFed||0)/2)),m=odd188(o.id);
 	popup({id:"audit188",title:"The Inspector Writes",when:fmtDate(G.t)+" · "+fn188(o),
 		text:[`A letter on state paper: an inspector of the tax board will visit ${fn188(o)} on ${fmtDate(A.day)} and wishes to see the till rolls, the supplier invoices and the last twelve months of deposits.`,
 			"He is said to count the chairs, then the napkins, then the flour — and to do the sum in his head before he opens a single book."],
@@ -43233,7 +43233,7 @@ function audPop188(){const V=v188Fix(),A=V.aud,o=A&&(G.own||[]).find(x=>x.id===A
 			B_("Close the tap for the month",fn188(o)+" washes nothing until the month is out. He finds a quiet shop and honest books.",()=>{A.st="shut";A.ch=100;V.shut[o.id]=mk188(Math.floor(G.t));if(dateOf(A.day).m!==dateOf(Math.floor(G.t)).m)V.shut2=o.id;}),
 			C_("An envelope for the inspector",money(br)+". "+bch+"% that he takes it — if not, the offer is on record.",()=>{payAny(br);try{book14("law",br);}catch(e){}A.st="bribe";A.ch=bch;}),
 			D_("Let him come","Nothing is done: "+Math.max(5,100-m)+"% that the books hold as they are.",()=>{A.st="none";A.ch=Math.max(5,100-m);})]});}
-function audEnd188(day){const V=v188Fix(),A=V.aud;if(!A||day<A.day)return;const o=(G.own||[]).find(x=>x.id===A.id);V.aud=null;V.audLast=day;if(!o)return;const ch=A.ch==null?Math.max(5,100-odd188(o.id)):A.ch,ok=frac(G.seed,"aud188",A.id,A.day)*100<ch,nm=fn188(o);
+function audEnd188(day){const V=v188Fix(),A=V.aud;if(!A||day<A.day)return;const o=wo247().find(x=>x.id===A.id);V.aud=null;V.audLast=day;if(!o)return;const ch=A.ch==null?Math.max(5,100-odd188(o.id)):A.ch,ok=frac(G.seed,"aud188",A.id,A.day)*100<ch,nm=fn188(o);
 	if(ok){V.odd[o.id]=Math.max(0,(V.odd[o.id]||0)-(A.st==="prep"?35:A.st==="shut"?30:20));log188(`The inspector found the books of ${nm} in order.`);
 		alert({ic:"✅",imp:1,cat:"money",title:`The inspector found nothing at ${nm}`,lines:[A.st==="bribe"?"He counted the envelope instead of the napkins.":A.st==="shut"?"A quiet month, honest books. He signed and left.":"Every page agreed with the one before it. He signed and left."]});return;}
 	if(A.st==="bribe"){case188(o,`An inspector of the tax board reported an offer of money at ${nm}.`,V188.bribeW);log188(`The inspector reported our envelope at ${nm}.`);
@@ -43269,7 +43269,7 @@ function daily188(day){const V=v188Fix(),D=dateOf(day);
 /* --- the page: Finances › The Books › Laundering --- */
 const HOW188="Turn dirty money into clean money through your fronts — and keep the books believable.\nA front washes up to its monthly revenue (fee 10%; less with a manager, hackers, Il Notaio or a CEO with Clean Books). But its books can explain only a part of that: 60% by themselves, more with a 🕯️ charity plate (+15%), in the month of a sponsored 🎉 feast (+25%), with a manager in the front (+5%) and with a wide paper trail (up to +20%; Operations › Business › Paper Trail).\nWhat you wash over that marks the books (0–100). At 50 they look odd; from 30 the tax inspector may announce a visit; at 100 a money file opens with the front as its proof. A month under the line wipes 10 off.\nA month far above the months before can bring the bank teller's form. A charity plate gives 5% of what the front washes to the parish — it lifts your image.\nTip: WASH WHAT THE BOOKS EXPLAIN is always safe. The standing order that washes by itself never goes over the line. [PROPOSED numbers]";
 function meter188(o){const m=odd188(o.id);return `<span class="mt188 ${m>=V188.warn?"b":m>=V188.audAt?"m":""}" data-tip="The books of ${esc(fn188(o))}: ${m} of 100. From ${V188.audAt} the inspector may come, at ${V188.warn} they look odd, at ${V188.caseAt} a money file opens. A month under the line wipes ${V188.decay} off."><i style="width:${m}%"></i></span> <b class="${m>=V188.warn?"bad":""}">${word188(o)}</b>`;}
-function page188(){const V=v188Fix(),day=Math.floor(G.t),F=(G.own||[]).filter(o=>launderCap(o)>0||o.k==="front"),left=F.reduce((t,o)=>t+launderLeft(o),0),room=F.reduce((t,o)=>t+(shut188(o)?0:Math.min(launderLeft(o),Math.max(0,bel188(o)-((G.laund||{})[o.id]||0)))),0),R=risk188(),B=busy188(day);
+function page188(){const V=v188Fix(),day=Math.floor(G.t),F=wo247().filter(o=>launderCap(o)>0||o.k==="front"),left=F.reduce((t,o)=>t+launderLeft(o),0),room=F.reduce((t,o)=>t+(shut188(o)?0:Math.min(launderLeft(o),Math.max(0,bel188(o)-((G.laund||{})[o.id]||0)))),0),R=risk188(),B=busy188(day);
 	let h=head10("fin","Finances","Fronts wash dirty cash up to their monthly revenue — but only what the books can explain is safe. Fee 10%; less with a front manager, Il Notaio and hackers.");
 	h+=sum10([card10("💰","Dirty cash",money(G.dirty),"bad"),card10("📒","The books explain (left)",money(room)),card10("🧼","Can still wash this month",money(left)),card10("✅","Washed so far",money(G.launderedTotal||0)),card10("🧾","Case risk",R.w,R.c),card10("🕯️","Given to the parish",money(V.given))]);
 	h+=`<p><button class="buy g" id="wb188" data-tip="Every front washes up to what its books can explain this month. Nothing is marked.">🧼 WASH WHAT THE BOOKS EXPLAIN ${money(Math.min(room,G.dirty))}</button> <button class="buy r" id="wa188" data-tip="Every front washes up to its full revenue. What goes over the believable volume marks the books.">🧼 WASH ALL ${money(Math.min(left,G.dirty))}</button> ${ii(HOW188)}</p>`;
@@ -43280,7 +43280,7 @@ function page188(){const V=v188Fix(),day=Math.floor(G.t),F=(G.own||[]).filter(o=
 	const fs=feasts188(day).slice(0,4),c=feastCost188();
 	h+=`<div class="rw188"><div class="card bx188"><b>🎉 Feast days ${ii("The parish's feasts. Sponsor one (from the clean money, up to a month ahead) and its whole month is a busy one for every front: the books explain 25% more. On the day the street thanks the family.")}</b>${fs.map(x=>`<div class="fr188"><span>${esc(x.F[3])}</span><span>${fmtDate(x.fd)}${x.in===0?" · today":" · in "+x.in+" days"}</span>${V.fest[x.k]?`<span class="pill ok">✔ ours</span>`:x.in<1?`<span class="pill">today — too late to sponsor</span>`:x.in>V188.feastWin?`<span class="pill">opens a month ahead</span>`:`<button class="buy g" data-fs188="${x.k}">SPONSOR ${money(c)}</button>`}</div>`).join("")}</div>`
 		+`<div class="card bx188"><b>🧾 The inspector and the bank ${ii("From a mark of 30 the tax inspector may announce a visit on the 1st (never twice within 90 days). A month far above the months before can bring the bank teller's form.")}</b>`
-		+(V.aud?(()=>{const o=(G.own||[]).find(x=>x.id===V.aud.id);return `<div class="fr188"><span>The inspector visits ${esc(o?fn188(o):"a front")}</span><span>${fmtDate(V.aud.day)}</span><span class="pill">${({told:"not answered",prep:"the books are being prepared",shut:"the tap is closed",bribe:"an envelope is out",none:"we let him come"})[V.aud.st]||""}</span></div>`;})():`<div class="fr188"><span>No visit is announced.</span><span></span><span></span></div>`)
+		+(V.aud?(()=>{const o=wo247().find(x=>x.id===V.aud.id);return `<div class="fr188"><span>The inspector visits ${esc(o?fn188(o):"a front")}</span><span>${fmtDate(V.aud.day)}</span><span class="pill">${({told:"not answered",prep:"the books are being prepared",shut:"the tap is closed",bribe:"an envelope is out",none:"we let him come"})[V.aud.st]||""}</span></div>`;})():`<div class="fr188"><span>No visit is announced.</span><span></span><span></span></div>`)
 		+`<div class="fr188"><span>The bank teller</span><span>${V.tel&&V.tel.until>day?esc(V.tel.n||"the teller")+" is ours":"nobody at the branch is ours"}</span><span>${V.tel&&V.tel.until>day?"until "+fmtDate(V.tel.until):""}</span></div>`
 		+V.log.slice(0,3).map(l=>`<div class="fr188 lg188"><span>${fmtDate(l.d)}</span><span>${esc(l.t)}</span><span></span></div>`).join("")+`</div></div>`;
 	return h;}
@@ -43296,8 +43296,8 @@ function bind188(){try{v10Common("fin");}catch(e){}const re=()=>{try{renderPage(
 	$$("#v-fin [data-pl188]").forEach(b=>b.onclick=()=>{plate188(b.dataset.pl188);re();});
 	$$("#v-fin [data-fs188]").forEach(b=>b.onclick=()=>{sponsor188(b.dataset.fs188);});
 	$$("#v-fin [data-pin188]").forEach(b=>b.onclick=()=>{try{openLocation(b.dataset.pin188);}catch(e){}});}
-function plate188(id){const V=v188Fix(),o=(G.own||[]).find(x=>x.id===id);if(!o)return;if(V.plate[id])delete V.plate[id];else V.plate[id]=1;toast(V.plate[id]?`🕯️ A plate for the parish stands at the till of ${fn188(o)}.`:`The plate at ${fn188(o)} is taken away.`);}
-extPage26("fin","Laundering",page188,bind188);
+function plate188(id){const V=v188Fix(),o=wo247().find(x=>x.id===id);if(!o)return;if(V.plate[id])delete V.plate[id];else V.plate[id]=1;toast(V.plate[id]?`🕯️ A plate for the parish stands at the till of ${fn188(o)}.`:`The plate at ${fn188(o)} is taken away.`);}
+/* v247 (in place): the Laundering page is registered in v247, with the evening till */
 TUTOR["fin|Laundering"]=HOW188;
 DEAL72.push(["#v-fin [data-fs188]",b=>{const k=String(b.dataset.fs188),x=feasts188(Math.floor(G.t)).find(z=>z.k===k);if(!x)return null;const c=feastCost188();
 	return {ic:"🎉",kick:"A FEAST FROM THE FAMILY",title:x.F[3]+" — "+fmtDate(x.fd),lines:[["The parish committee",V188.feastBase],["Stalls, lights and bread — "+fronts188().length+" front"+(fronts188().length===1?"":"s"),c-V188.feastBase]],pay:c,tiles:[["The books","explain 25% more all month"],["On the day","the street thanks the family"],["Paid from","the clean money"]],ok:"SPONSOR IT"};}]);
@@ -50413,6 +50413,49 @@ SC245.scene={n:"THEY LOOK THE OTHER WAY",md:5,T:1.7,E:4.6,a:"#7fb4ff",b:"#141b2a
 BU245.scene=[[1.7,P=>P.burst(800,300,26,{c:"#bcd6ff",v:420})]];
 MOM181.push(["m_scene","The false scene","a night street behind police tape, blue light on wet asphalt, small numbered plates on the ground, a detective in a long coat seen from behind drawing in a notebook, nobody lying there"]);HOOK182.add("m_scene");
 /* ===================== end v246 ===================== */
+/* ===================== v247: the family table (Session 118) =====================
+   The owner: "the start of a new game should be a pop up with a picture where Luis sits around the table with Nonna, Paolo and Vincent and the notary ... they have decided to
+   build the family pizzeria and butchery under a holding, Virelli Cultural Holdings, and this runs everything smooth."
+   In place: openingStory (the table; the same four ways to end the night), and every reader of the washing (page, inspector, feast, standing order, totals) asks wo247().
+   1. The paper: signed by Luis, Nonna, Paolo and Vincent before Dott. Belardi on the first evening (sign247).
+   2. The three family shops wash like any front (homes247). They never stand in G.own: nothing else of the game changes for them.
+   3. PAOLO'S EVENING TILL: a switch on the Laundering page; the shops wash by themselves what their books explain, and never more. */
+const V247={keep:5000,min:500};
+function v247Fix(){return G.v247||(G.v247={till:0,seen:0});}
+let HO247={k:"",L:[]};
+/* the family's shops as fronts: the same objects as long as the list is the same */
+function homes247(){if(!G)return [];let F=[];try{F=familyCos22();}catch(e){return [];}const k=F.map(c=>c[0]).join();if(HO247.k!==k)HO247={k,L:F.map(([id,ic,n,spec="piz"])=>({id,ic,n,name:n,dist:"sla",spec,k:"front",grp:"b17",home:1,day:0,cost:0}))};return HO247.L;}
+/* everything of ours that can wash: what we bought, and the family's shops */
+function wo247(){return (G&&G.own||[]).concat(homes247());}
+function sign247(){try{const hd=hd35("vch"),V=v247Fix();V.seen=1;if(hd.f[0]||hd.f[1]||(hd.sign&&!hd.sign.legacy))return false;const day=Math.floor(G.t);hd.f=[NONNA22,PAOLO22];hd.sign={d:day,cs:{},t247:1};[NONNA22,PAOLO22,VIN22,"Dott. Belardi"].forEach(n=>countersign35("vch",n));
+	const b=G.v35.br.cuts;if(b&&b.head)countersign35("vch",b.head);note35("Virelli Cultural Holdings signed at the family table: both pizzerias and Nonna's Cuts run under one paper.");log("money","📜 Virelli Cultural Holdings: signed at the family table before Dott. Belardi.");return true;}catch(e){console.warn("v247 sign",e);return false;}}
+/* the paper on the table, under the four choices */
+function paper247(){const P=$("#modal > .pop"),s=P&&P.querySelector(".choices");if(!s||P.querySelector(".pa247"))return;
+	const sg=(n,r)=>`<span class="sg247"><i>${esc(n)}</i><small>${esc(r)}</small></span>`;
+	s.insertAdjacentHTML("beforeend",`<div class="pa247"><div class="hd247"><b>VIRELLI CULTURAL HOLDINGS</b><small>No. VCH-0001 · Studio Belardi & Associati</small></div><div class="sh247">${homes247().map(o=>`<span>${o.ic} ${esc(o.name)}</span>`).join("")}</div><div class="sn247">${sg("Luis Virelli","80%")}${sg("Mamma Lupa","10%")}${sg("Paolo Virelli","10%")}${sg("Vincent Virelli","runs the butchery")}${sg("Dott. Belardi","notary")}</div></div>`);}
+{const _o=openingStory;openingStory=function(){const r=_o.apply(this,arguments);try{const P=$("#modal > .pop");if(P&&P.dataset.s111b==="open"){paper247();fit112(P);}}catch(e){console.warn("v247",e);}return r;};}
+/* the first evening has its own flair, and the notary stands in the story by his name */
+STX113B.open=["The ovens tick as they cool. Flour hangs in the lamplight, and the pen lies across the paper like something that could go off.",["Nonna","A name on paper is still a name, Luis. Do not make me sorry I can read."]];
+{const _n=name112;name112=function(n){return n==="Dott. Belardi"?"Belardi":_n.apply(this,arguments);};const _w=who112;who112=function(n){return n==="Dott. Belardi"?"The family's notary":_w.apply(this,arguments);};}
+/* the very first pop-up is drawn before the list of painted portraits (images/people/people.js) has arrived: once it is there, its faces are painted again */
+function late247(){try{const P=$("#modal > .pop.k112");if(!P)return 0;let n=0;P.querySelectorAll(".pf112[data-p24]").forEach(b=>{const f=b.querySelector(".fc112");if(f&&!f.querySelector(".pp185")){f.outerHTML=face112(b.dataset.p24);n++;}});
+	P.querySelectorAll(".ch").forEach(b=>{const r=b.querySelector(".rw112");if(r&&b._r112&&r.querySelector(".fc112 svg:not(.pp185)")){r.innerHTML=chips112(b._r112);n++;}});return n;}catch(e){console.warn("v247 faces",e);return 0;}}
+/* v112 measures once; a poster with the paper is measured again after it was drawn smaller */
+{const _f=fit112;fit112=function(P){const r=_f.apply(this,arguments);try{if(P&&P.querySelector(".pa247"))for(let k=0;k<4&&P.scrollHeight>P.clientHeight+1;k++){const z=(+P.style.zoom||1)*P.clientHeight/P.scrollHeight*.997;P.style.setProperty("zoom",z.toFixed(3),"important");P.style.setProperty("max-height",Math.round(innerHeight*V112.fill/z)+"px","important");}}catch(e){}return r;};}
+/* the pin of a family shop opens its own file */
+{const _l=openLocation;openLocation=function(id){if(id==="home:nc43"&&!MAPWIN)return ncFile43();return _l.call(this,/^home:piz/.test(String(id))?String(id).slice(5):id);};}
+/* its own picture: story_table; until it is made the old one shows */
+{const _c=chain184;chain184=function(o){const c=_c.apply(this,arguments);try{if(o&&o.id==="open"&&!c.includes("story_table"))c.unshift("story_table");}catch(e){}return c;};}
+{const _r=rows187;rows187=function(){return _r.apply(this,arguments).concat([{k:"story_table",n:"The opening · The Family Table",d:"five people at a round table in a closed pizzeria at night, a contract and a fountain pen under the lamp: a young man, his grandmother, two uncles and an old notary"}]);};}
+/* Paolo's evening till: once a day, only what the books explain, and only what lies over the cash kept in the house */
+function till247(){const V=G.v247;if(!V||!V.till||MAPWIN)return 0;let left=Math.floor(G.dirty-V247.keep),n=0;if(left<V247.min)return 0;const RA=renderAll,RT=renderTop,AL=alert;renderAll=renderTop=alert=function(){};AUTO188=1;const d0=G.dirty;
+	try{homes247().forEach(o=>{if(left<V247.min||shut188(o)||!v10Ready(o))return;const a=Math.min(left,launderLeft(o),Math.max(0,bel188(o)-((G.laund||{})[o.id]||0)));if(a<V247.min)return;const b=G.dirty;launder(o.id,a);left-=b-G.dirty;n++;});}catch(e){console.warn("v247 till",e);}finally{AUTO188=0;renderAll=RA;renderTop=RT;alert=AL;}
+	const w=d0-G.dirty;V.sum=(V.sum||0)+w;return w;}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&G&&G.v247){if(dateOf(day).d===1)G.v247.sum=0;till247();}}catch(e){console.warn("v247 day",e);}return r;};}
+const HELP247="Your family's shops: both Virelli pizzerias and Nonna's Cuts. Since the evening at the table they stand under Virelli Cultural Holdings and wash like any front you buy.\nPAOLO'S EVENING TILL: when it is on, the three shops wash by themselves every evening, never more than their books can explain, and $5,000 of dirty cash always stays in the house. The normal fee is taken. [PROPOSED numbers]";
+{const add=h=>{const V=v247Fix(),n=homes247().length;if(!n||!/id="wa188"/.test(h))return h;return h.replace(/(id="wa188"[\s\S]*?<\/button>)/,`$1 <button class="buy ${V.till?"r":"g"}" id="ti247" data-tip="The family's shops wash by themselves each evening, only what their books explain. This month: ${money(V.sum||0)}.">🍕 PAOLO'S EVENING TILL: ${V.till?"ON, STOP IT":"START"}</button> ${ii(HELP247)}`);};
+	const _q=page188;extPage26("fin","Laundering",function(){return add(_q.apply(this,arguments));},function(){const r=bind188.apply(this,arguments);const b=$("#ti247");if(b)b.onclick=()=>{const V=v247Fix();V.till=V.till?0:1;toast(V.till?"🍕 Paolo counts the till every evening: what the books explain goes through.":"The till stays as it is.");if(V.till)till247();renderAll();};return r;});}
+/* ===================== end v247 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -56079,6 +56122,13 @@ body.rm103 .cd244,body.rm103 .big244,body.rm103 #modal .pop.fl114 .bt114.rd244{a
 .cs245 .wh{position:absolute;left:0;right:0;top:215px;display:flex;justify-content:center;align-items:center;gap:270px;opacity:0;animation:whd246 .6s ease-out both;animation-delay:calc((2.5 - var(--k,0))*1s)}.cs245 .wh .em245{width:230px;height:230px}@keyframes whd246{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}.cs245 .cx{flex:none;margin:0 -4px;width:8px;height:260px;background:linear-gradient(#0000,#ff6a5a 20%,#ff6a5a 80%,#0000);transform:rotate(14deg)}
 @media (prefers-reduced-motion:reduce){.cs245 .bl{animation:none!important;opacity:.5}}
 /* end v246 css */
+/* v247: the family table, the paper under the story */
+.pa247{margin:14px 0 4px;padding:14px 18px 12px;background:linear-gradient(#efe2c4,#e2d1a8);color:#2b1d10;border:1px solid #b08d45;box-shadow:0 6px 18px #0007,inset 0 0 40px #b98f4a33;font-family:Georgia,serif;transform:rotate(-.35deg)}
+.pa247 .hd247{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px double #8a6a2f;padding-bottom:6px}.pa247 .hd247 b{letter-spacing:.12em;font-size:17px;color:#5a1616}.pa247 .hd247 small{font-size:13.5px;color:#4a3820}
+.pa247 .sh247{display:flex;flex-wrap:wrap;gap:4px 20px;padding:8px 0;font-size:15px}
+.pa247 .sn247{display:flex;flex-wrap:wrap;gap:6px 14px;border-top:1px solid #a98a4d;padding-top:8px}.pa247 .sg247{flex:1 1 105px;display:flex;flex-direction:column;border-bottom:1px solid #6b5330;padding-bottom:3px}
+.pa247 .sg247 i{font:italic 19px "Snell Roundhand","Segoe Script","Brush Script MT",Georgia,cursive;color:#1b2a5a;white-space:nowrap}.pa247 .sg247 small{font-size:13px;color:#4a3820}
+/* end v247 css */
 
 
 
