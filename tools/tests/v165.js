@@ -65,7 +65,7 @@ r=await p.evaluate(()=>{const P=V165.old.pStr,C=V165.old.capStr,S=V165.old.str;V
 T(r.n>0&&r.n<=3&&r.why&&!r.ours&&r.city&&r.hl>=r.n,"5 strangers of old age in our cities die in v125's mv (never ours, never met), three at most, a ticker line "+JSON.stringify(r));
 /* 6 wedding and child */
 r=await p.evaluate(()=>{const P=V165.fam.pWed,K=V165.fam.pKid;V165.fam.pWed=1;const ns=ours165().filter(n=>!wedOf165(n)&&age44(n)>=24&&age44(n)<=50);
-	ns.forEach(n=>{if(age44(n)>50)G.recruits[n].day=G.t;});A165.length=0;const day=first165(Math.floor(G.t)+1);let o;try{o=fam165(day);}finally{V165.fam.pWed=P;}
+	ns.forEach(n=>{if(age44(n)>50)G.recruits[n].day=G.t;});A165.length=0;const day=first165(Math.floor(G.t)+1);let o;const FR=free231;free231=()=>true;/* a crew where everybody young already goes out with somebody has nobody free: not what is tested here */try{o=fam165(day);}finally{V165.fam.pWed=P;free231=FR;}
 	if(!o.wed.length)return {none:1,ns:ns.length};const [n,w]=o.wed[0];
 	G.t+=1;reg118();const tA=(ties118(n)||[]).some(t=>t.x===w&&t.ctx==="wed125"),tB=(ties118(w)||[]).some(t=>t.x===n&&t.ctx==="wed125");G.t-=1;
 	const al=A165.filter(x=>x.ic==="💍").length;const o2=fam165(day+31);

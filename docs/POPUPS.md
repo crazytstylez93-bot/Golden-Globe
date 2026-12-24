@@ -225,3 +225,6 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | The rat (v207, since v249) | `ratPop207()` | `rp207 p249`: the table with its faces, what was said and given away, six decisions |
 | The scene board (v250) | `POP250.board(body)` | `p244 p246 p250`: who lies there and what lies on them, who did it, the coroner; two readings with their reasons |
 | The coroner's office (v250) | `POP250.cor(file)` | `p250`: three people with face, type and nerves; with a file the five favours |
+| Who sits for it (v251) | `POP251.list()` | `p244 p246 p251`: everybody who sits for what we said, ours, what the dead weigh, bodies laid on us |
+| An appeal turns, somebody asks, he offers names, he came back, a body on ours (v251) | `POP251.turn / kin / talk / back / rv(id)` | `p251`: the person, the reasons, two to four answers |
+| Luis on death row (v251) | `POP251.luis()`, `POP251.sign()` | `p251`: the date, five ways out with their chance and reasons; who signs for it |

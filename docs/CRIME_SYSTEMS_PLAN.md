@@ -1,6 +1,6 @@
 # Crime systems plan — murder and framing, cleaning money
 
-**Status: APPROVED by the owner (2026-12-23, Session 118): "lets do the whole plan". Built so far: the family shops wash (v247); the scene board, several bodies and the coroner (v250).** The source is the owner's Word file "Golden Globe Crime Systems Guideline" (written with Grok); it stands whole at the end. His words: "should be fully implemented, do not skip stuff", "you will have to invent dynamic stuff for these too", "we might need two more sessions". Everything marked [IDEA] is the session's own; every number is [PROPOSED].
+**Status: APPROVED by the owner (2026-12-23, Session 118): "lets do the whole plan". Built so far: the family shops wash (v247); the scene board, several bodies and the coroner (v250); the named man, trials, death row, appeals and the return (v251): **the murder part is complete.**** The source is the owner's Word file "Golden Globe Crime Systems Guideline" (written with Grok); it stands whole at the end. His words: "should be fully implemented, do not skip stuff", "you will have to invent dynamic stuff for these too", "we might need two more sessions". Everything marked [IDEA] is the session's own; every number is [PROPOSED].
 
 ## 1. The document, line by line, against the game (v246)
 
@@ -8,9 +8,9 @@
 |---|---|---|---|
 | 1 | Evidence planting quality is the main choice at disposal | `DISP17` has 38 ways to get rid of one body, five of them staged; "made to look like a rival gang's hit" asks only 20 % intel. The materials and the belief line by line exist since v246, for a JOB, not for a disposal | **BUILT, v250:** one thing on each of the dead, quality with its reasons |
 | 2 | Framing with several bodies at disposal time | one body at a time (`dispModal17`); up to four dead in a scene of v246 | **BUILT, v250:** one to four |
-| 3 | Arrests and sentences of the framed run by themselves | v246: "somebody of theirs is charged" after 150 days, no name, no sentence | a named person, arrest, charge, trial, sentence, his seat empty |
-| 4 | Death penalty for 4 bodies or more | does not exist | build |
-| 5 | Appeals run by themselves; we are asked only when something is about to turn | only a paid appeal for a man who sits for us (`inAct18`, 30 % off) | build, for both sides |
+| 3 | Arrests and sentences of the framed run by themselves | v246: "somebody of theirs is charged" after 150 days, no name, no sentence | **BUILT, v251** |
+| 4 | Death penalty for 4 bodies or more | does not exist | **BUILT, v251:** theirs, ours and Luis |
+| 5 | Appeals run by themselves; we are asked only when something is about to turn | only a paid appeal for a man who sits for us (`inAct18`, 30 % off) | **BUILT, v251:** for both sides |
 | 6 | Corrupt coroner at disposal or early in a case | v246: "A word at the coroner's" $9,000, for a scene only; no such official exists as a person | **BUILT, v250:** three in office, five favours, a signature at a disposal |
 | 7 | Good planting keeps the background risk low | v246 `risk246` for scenes | **BUILT, v250** |
 | 8 | Fronts wash up to the monthly revenue, 10 % fee, less with managers, own heat | built (`launder`, `launderCap`); since v188 also "what the books explain" | the three family shops are missing (section 2) |
@@ -34,14 +34,14 @@ The two Virelli pizzerias and Nonna's Cuts are ours and earn, but they are not r
 **Murder and framing**
 1. **BUILT (v250). THE SCENE BOARD** in the popup of a body: pick one to four bodies, the culprit, what is planted on whom; the quality 0 to 95 with its reasons (the engine of v246, one table for both).
 2. **BUILT (v250). The coroner is a person**: name, face, price, nerve. He can shift the hour, change the cause, lose a sample, swap two files, sign fast. Each favour makes him more nervous; a nervous one asks for more, retires, or talks.
-3. **A named man falls**: from the framed house, somebody real who fits (rank, record, where he was). Arrest, charge, trial, sentence in the news. His seat is empty, a younger man takes it, his house weakens.
-4. **Bodies weigh:** 1 = years, 2 to 3 = life, 4 and more = the death sentence, with years on death row before it.
-5. **Appeals in the background:** every year a small chance by the quality of the planting. We are asked only when it is about to turn: pay the witness again, a judge of the appeals court, let it go, or give them another name.
-6. **He can come back:** a man set free after eight years knows somebody laid it. Grudge and a scar on his file (joins the one who comes back, `ACTION_PLAN.md` › F).
-7. **He talks before he goes:** on death row he offers names. Ours, when he guesses right.
-8. **His people:** a brother who does not believe it, a wife who hires a detective, a reporter who writes a series.
+3. **BUILT (v251). A named man falls**: from the framed house, somebody real who fits (rank, record, where he was). Arrest, charge, trial, sentence in the news. His seat is empty, a younger man takes it, his house weakens.
+4. **BUILT (v251). Bodies weigh:** 1 = years, 2 to 3 = life, 4 and more = the death sentence, with years on death row before it.
+5. **BUILT (v251). Appeals in the background:** every year a small chance by the quality of the planting. We are asked only when it is about to turn: pay the witness again, a judge of the appeals court, let it go, or give them another name.
+6. **BUILT (v251). He can come back:** a man set free after eight years knows somebody laid it. Grudge and a scar on his file (joins the one who comes back, `ACTION_PLAN.md` › F).
+7. **BUILT (v251). He talks before he goes:** on death row he offers names. Ours, when he guesses right.
+8. **BUILT (v251). His people:** a brother who does not believe it, a wife who hires a detective, a reporter who writes a series.
 9. **BUILT (v250). The habit:** the police know a hand after the third scene with the same trick (the file "one hand").
-10. **It happens to us too:** rivals plant a body on a man of ours by the same rules; our coroner can catch it.
+10. **BUILT (v251). It happens to us too:** rivals plant a body on a man of ours by the same rules; our coroner can catch it.
 
 **Cleaning money**
 11. **WHERE SHALL IT GO?** one popup from Laundering and Dirty Cash: a sum, the ways beside each other (fronts, projects, gifts, shells), how long, what is left clean, how loud. A ready mix for careful, even and fast.
@@ -59,7 +59,7 @@ All of it speaks up only when something turns (point 16 of the table).
 
 - **Approved by the owner on 2026-12-23, all of it.** v247 became the family table (his new opening; the family shops wash since then), so every number below moved on by one.
 - **Session 2** as planned: v248 who knows us, v249 the Crime Book and the talker.
-- **Session 3, murder and framing:** v250 the scene board, several bodies, the coroner (**built**); v251 the named man, trials, death sentence, appeals, the return. It stands on the Crime Book, so it comes after it.
+- **Session 3, murder and framing:** v250 the scene board, several bodies, the coroner (**built**); v251 the named man, trials, death sentence, appeals, the return (**built**). It stands on the Crime Book, so it comes after it.
 - **Session 4, cleaning money:** v252 WHERE SHALL IT GO?, the mix, gifts and cover (the family shops are done, v247); v253 projects, the auditor, the partners, Serrano Vista folded away.
 - **Session 5:** v254 talents, trophies, the one who comes back; v255 the 250 small events (they were v249 and v250).
 

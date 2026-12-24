@@ -281,3 +281,5 @@ Eighteen pictures, 1600 × 900 (or 1920 × 1080) WebP into `images/banners/`: th
 One picture: `images/banners/story_table.webp`, 1920 × 1080: the family table. The prompt and the five reference portraits stand in `docs/PICTURE_PROMPT_TABLE.md`. Until it comes the pop-up shows `story_open.webp`.
 - `m_last.webp` (v248, 1920 × 1080): the moment NOBODY KNOWS THIS HOUSE. Until it comes the show is drawn by code.
 - `m_sent.webp` (v249, 1920 × 1080): the moment SENT AWAY, a cell door closing. Until it comes the show is drawn by code.
+- `m_doom.webp` (v251, 1920 × 1080): the moment THE SENTENCE (death). Prompt: an empty wooden chair under a single hanging lamp in a bare concrete room, a round clock on the wall shortly before midnight, nobody in the picture. Until it comes the show is drawn by code.
+- `m_candle.webp` (v251, 1920 × 1080): the moment AT MIDNIGHT. Prompt: one candle burning down in a dark church window at night, rain on the glass, the first thread of smoke, nobody in the picture. Until it comes the show is drawn by code.

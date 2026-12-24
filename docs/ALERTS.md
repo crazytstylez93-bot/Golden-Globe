@@ -417,3 +417,4 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 - `kn248` (v248): a house was found; hot while only the scout knows it (hours count), else warm. The click opens the man.
 - `tb249`, `qu249`, `fi249` (v249): La Cattedrale calls Luis to the table (hot, days count); somebody knows and said nothing; the informant sees the detective this month. Each opens its own window.
 - `cr250:<name>` (v250): a coroner wants more money, the days count; opens the coroner's office. Alerts: sleeps badly, takes the pension, talks, "the police see one hand".
+- `lu251` (Luis is on death row), `dg251:<case>` (Luis faces the death sentence: opens the trial), `z251:<id>` (an appeal about to turn, somebody asks, names offered, a man who came back, a body laid on one of ours) (v251). Alerts: arrested, sentenced, walks out, executed, came back.

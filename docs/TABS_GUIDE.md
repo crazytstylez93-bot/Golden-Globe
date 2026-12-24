@@ -49,6 +49,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
 
+**v251 (Session 118) — no new section:** ⛓️ WHO SITS FOR IT opens from 🎭 SCENES (Finances › Cases) and from Family & Crew › People › Inside; Inside shows LIFE and DEATH ROW with an appeal a year; a federal file shows LUIS FACES DEATH with the plea.
+
 **v250 (Session 118) — no new section:** 🎭 SCENES (Finances › Cases) has ⚰️ THE SCENE BOARD and 🧑‍⚕️ THE CORONER; the popup of a body has 🎭 WHO DID IT? and ✍️ THE CORONER SIGNS; a young murder file has 🧑‍⚕️ THE CORONER.
 
 **v249 (Session 118) — no new section:** Finances › Law › Ledgers › *The Crime Book* (key `Evidence Ledger`): OURS, THEIRS, WHISPERS, INFORMANTS; on the right who tipped the police and what we kept from the heists. A person's file has 🧾 PUT SOMETHING ON HIM.
