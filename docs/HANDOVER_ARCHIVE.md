@@ -952,3 +952,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v255 (moved from the handover, Session 119)
 
 **v255 (Session 118; on the work branch, not in `main`) — the 250 small events.** About eight a year, from people, streets and loads we really have. One line in Needs you, three wait at most, no clock; a small window with a face, three answers and what each does; left alone the man settles it by his character; a switch for the small ones (`python3 tools/codemap.py v255`). **The action plan is built whole.**
+
+## v256 (moved from the handover, Session 120)
+
+**v256 (Session 118; on the work branch, not in `main`) — the painted moments.** The owner's 24 pictures are in. Where a moment has its picture, the painting is the scene and only the result stands beside it; the family table lies over the whole band of the opening; new: LED AWAY, when a whisper of ours holds and the person is charged. A picture that is missing: the drawn scene plays (`python3 tools/codemap.py v256`).

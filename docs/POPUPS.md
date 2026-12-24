@@ -240,6 +240,9 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | A small event (v255) | `POP255.open(id)` | `p251 p255`: a face, the text, what he would do himself, three answers with their effects |
 | What came of it, what happened before (v255) | `POP255.end(L) / log()` | `p255`: the result in the same window; the last twelve |
 | A road that comes back (v257) | `open257(k)` | the story poster (`k112 thread`, story id `th257`): its picture, a voice, take it / your way / leave it / a last word |
-| The book (v257) | `POP257.book(tab)`, `journal112()` | `jr112`: BURNING, BURNING LOW, ROADS WE WENT, OUT, EVERY CHOICE |
+| The book (v257) | `POP257.book(tab)`, `journal112()` | `jr112`: BURNING, 🧵 THREADS and 🎁 WHAT STAYED (v258), BURNING LOW, ROADS WE WENT, OUT, EVERY CHOICE |
 | A road (v257) | `POP257.road(k)` | `rd257`: its picture, hint, what you said, whose it is; call it back: table, one of ours, a favour |
 | A last word (v257) | `show245("snuff",o)` | the candle that goes out (`m_candle`) and the closing line |
+| A thread (v258) | `POP257.thread(k)` | `pt258`: the cord, the scene, one of ours / money / a favour, the pair it lies close to, let go of it |
+| The last knot, two threads meet (v258) | `POP257.tend(k)`, `POP257.join(j)` | the story poster (`k112 knot`, `k112 twine`; id `th258`) |
+| Tied for good (v258) | `show245("knot",o)` | two cords tie themselves between the faces, and what it left |
