@@ -223,3 +223,5 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | Who knows (v248) | `POP248.list(id,name)` | `p248`: left the houses that were found, right the chain (five steps), the man with his seven ways, MORE NAMES, the police line |
 | The Crime Book (v249) | `POP249.who / carry / put / trap / fi / luis` | `p249`: who did this (six best, the search, the reasons), who carries it (contacts left, five ways and four people right), put something on him, the trap, the informant, Luis at the table |
 | The rat (v207, since v249) | `ratPop207()` | `rp207 p249`: the table with its faces, what was said and given away, six decisions |
+| The scene board (v250) | `POP250.board(body)` | `p244 p246 p250`: who lies there and what lies on them, who did it, the coroner; two readings with their reasons |
+| The coroner's office (v250) | `POP250.cor(file)` | `p250`: three people with face, type and nerves; with a file the five favours |
