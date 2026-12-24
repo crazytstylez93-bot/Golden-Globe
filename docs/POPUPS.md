@@ -234,3 +234,6 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | Projects that wash (v253) | `POP253.list()` | `p244 p252 p253`: five numbers, a row a project with a slider, the auditors, who can lean on them, Serrano Vista folded |
 | Which project takes it (v253) | `POP253.find()` | the sum, how dirty, three orders; LOOK AT IT opens the project window filled in |
 | A letter, a partner who asks, the till is short (v253) | `POP253.aud() / pa() / th(id)` | `p251 p253`: the person, the numbers, four or five answers |
+| Three cards (v254) | `POP254.draw(n)` | `p244 p254`: three cards, one stays for life |
+| Who waits for a card (v254) | `POP254.list()` | a button a person; LET THEM ALL CHOOSE |
+| The wall and a trophy (v254) | `POP254.wall(b)`, `POP254.tr(id)` | `p254`: frames; its story, take it down, sell, give, fetch it back |

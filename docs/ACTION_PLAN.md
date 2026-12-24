@@ -335,7 +335,7 @@ So speed counts: catch the scout early and the house never learns it.
 
 **Built on:** `scout138`, `scoutEnd138`, `fd`, `told139`, `know243`, `rat243`, `mind139`, `IK46` / `learn46`, `W.people`, `trees118b`, and v244's raids (they must ask the chain, not the old mark).
 
-### E. TALENT CARDS [OWNER]
+### E. TALENT CARDS [OWNER] — BUILT as v254
 
 **What.** Who earns a rank draws **three cards that fit him; one is chosen and stays for life**, next to his perks (`BST40`: those are bought and used by need; a talent is who he became). No talent is ever lost: not by a lower seat, prison, or a move to another house.
 
@@ -369,7 +369,7 @@ So speed counts: catch the scout early and the house never learns it.
 
 **Built on:** `rung50`, `ACT50.promote`, `passed50`, `lay49` (perks box), `BST40` / `hasB40`, `TR44`, `sk32`, `G.v92.drv`, v218 mentors.
 
-### F. TROPHIES AND THE ONE WHO COMES BACK
+### F. TROPHIES AND THE ONE WHO COMES BACK — BUILT as v254
 
 **Trophies hang in our safe houses** [OWNER]. A unique thing from a large job (a painting, a ring, a belt, a chief's chain, the first kilo's stamp). A wall for 3 in an apartment, 4 in a row house, 6 in a duplex; on the building file as real frames, each with day, crew and story. Each gives that house or its quarter a small good (loyalty of who sleeps there, fear in the quarter, one respect). **They can be lost:** raiders take them (then they hang on THEIR wall and can be fetched back), and a stolen painting found by the police ties us to that heist. It may be hung elsewhere, sold through a fence, or given to a chief as a present.
 
@@ -424,7 +424,7 @@ With the false scenes, the talker's table and 190 talents it has grown from two 
 
 ### Session 3 — who they become
 
-**Version 5: talents, trophies, the one who comes back (E, F)**
+**Version 5: talents, trophies, the one who comes back (E, F) — BUILT as v254**
 1. The new ranks of drivers, truckers, pilots, captains, guards, cooks, enforcers, from real work.
 2. The 190 cards, the draw of three, the ceremony, the box on the file beside the perks, who chooses himself.
 3. Each effect wired and measured: with and without the card.

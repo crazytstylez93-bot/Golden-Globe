@@ -1,14 +1,14 @@
-# Golden Globe — Handover (Session 118; the game is at v253 on the work branch; **`main` holds everything through v244**; the full battery has not run since v235)
+# Golden Globe — Handover (Session 118; the game is at v254 on the work branch; **`main` holds everything through v244**; the full battery has not run since v235)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v253 (Session 118, newest; on the work branch, not in `main`) — projects that wash, and the people who ask.** 🏗️ OUR PROJECTS (Laundering, Open Projects): what they still take, a dirty slider each, what they pay and wash, the audit in per cent, SELL; 🔎 which project takes a sum. An auditor (a person: honest, tired, greedy, ambitious) writes first, 14 days, four answers. A partner who counted the cash; a front manager with a hand in the till; a contact who leans on the tax office; Serrano Vista folded away (`python3 tools/codemap.py v253`). **The crime systems plan is built whole.**
+**v254 (Session 118, newest; on the work branch, not in `main`) — who they become.** 🃏 190 talent cards for life: whoever rises draws three (his skill, what he lived, a wild one) and one stays. New ladders of work for drivers, truckers, pilots, captains, guards, cooks, enforcers. 🖼️ Trophies on the walls of safe houses: stolen, fetched back, sold, given. A rival chief who survives comes back with a scar and a name (`python3 tools/codemap.py v254`).
 
-**v252 (Session 118; on the work branch, not in `main`) — where shall it go.** 🧭 One window for dirty money (Laundering, Dirty Cash): a sum, four ways with a slider, three ready mixes, what is left clean, THE MIX (0 to 100, how easy to follow, with its reasons). From 65 somebody may draw the line and open a money file. KEEP IT RUNNING sends it every five days and goes round a bank strike or a closed street. 🎗️ GIVE IN OUR NAME: brass plates, cover, and under a heavy file a reporter with four answers. Shops are full or empty (`python3 tools/codemap.py v252`).
+**v253 (Session 118; on the work branch, not in `main`) — projects that wash, and the people who ask.** 🏗️ OUR PROJECTS (Laundering, Open Projects): what they still take, a dirty slider each, what they pay and wash, the audit in per cent, SELL; 🔎 which project takes a sum. An auditor (a person: honest, tired, greedy, ambitious) writes first, 14 days, four answers. A partner who counted the cash; a front manager with a hand in the till; a contact who leans on the tax office; Serrano Vista folded away (`python3 tools/codemap.py v253`). **The crime systems plan is built whole.**
 
-**v247 (the family table), v248 (who knows us), v249 (the Crime Book), v250 (the scene board and the coroner) and v251 (who sits for it):** `docs/HANDOVER_ARCHIVE.md`; on the work branch too.
+**v247 (the family table), v248 (who knows us), v249 (the Crime Book), v250 (the scene board and the coroner) , v251 (who sits for it) and v252 (where shall it go):** `docs/HANDOVER_ARCHIVE.md`; on the work branch too.
 
 **v245 (the moments and the marks) and v246 (the false scene):** `docs/HANDOVER_ARCHIVE.md`; on the work branch too.
 
@@ -18,8 +18,8 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v254**.
-0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): v245 to v253 are built (sessions 1 to 4 are complete, the crime systems plan whole); **next and last: session 5** = v254 (talents, trophies, the one who comes back) and v255 (250 small events).
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v255**.
+0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): v245 to v254 are built; **next and last: v255** (250 small events).
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
@@ -34,11 +34,12 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) is running. The next version is **v254**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 119**. No poster waits; seven farm towns need a map.
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) is running. The next version is **v255**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 119**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **The full battery** for v236 to v253: on the owner's word only.
+- [ ] **The full battery** for v236 to v254: on the owner's word only.
+- [ ] **v254:** every number of `V254` is [PROPOSED] (what each of the 190 cards does, how much work a rank asks, how often a trophy comes). Two pictures to make: `m_trophy`, `m_back` (`docs/PICTURES.md`). Look at the first cards of your lieutenants: are three enough to choose from?
 - [ ] **v253:** every number of `V253` is [PROPOSED] (the auditor's types, the fine, the price of a dinner, how often a partner asks, 5 % in the till). Play half a year with two projects at 100 % dirty: do the letters come often enough, and is a dinner too cheap?
 - [ ] **v252:** every number of `V252` is [PROPOSED] (what raises and lowers the mix, 65 and 30 as its lines, what a reasonable gift is, how often a bad month comes). Play three months with KEEP IT RUNNING and say whether the mix climbs too fast. One picture to make: `story_reporter252` (`docs/PICTURES.md`).
 - [ ] **v251:** every number of `V251` is [PROPOSED] (the years, the chance of an appeal, how often his people ask, what a warning needs, the five ways out). In my trial with a scene of quality 70 every 45 days about four men a year were sentenced and two questions a year came. Play a year with three men who sit; say whether the questions come too often. Two pictures to make: `m_doom`, `m_candle` (prompts in `docs/PICTURES.md`).
@@ -101,7 +102,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 119). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v253 on the work branch of Session 118 (`claude/blissful-mayer-4pp3pl`): start from that branch; `main` holds everything through v244. The full battery has not run for v236 to v253 (my choice; I say when). Built so far: v245 the moments and the marks, v246 loud on purpose, v247 the family table at the start, v248 who knows us, v249 the Crime Book and who talks, v250 the scene board and the coroner, v251 who sits for it, v252 where shall it go (the mix, gifts and the reporter), v253 projects that wash (the auditor, the partner, the manager). Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v254.
+> Golden Globe (Session 119). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v254 on the work branch of Session 118 (`claude/blissful-mayer-4pp3pl`): start from that branch; `main` holds everything through v244. The full battery has not run for v236 to v254 (my choice; I say when). Built so far: v245 the moments and the marks, v246 loud on purpose, v247 the family table at the start, v248 who knows us, v249 the Crime Book and who talks, v250 the scene board and the coroner, v251 who sits for it, v252 where shall it go (the mix, gifts and the reporter), v253 projects that wash (the auditor, the partner, the manager). Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v255.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

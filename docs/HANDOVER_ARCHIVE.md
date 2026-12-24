@@ -936,3 +936,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v251 (moved from the handover, Session 118)
 
 **v251 (Session 118; on the work branch, not in `main`) — who sits for it.** A scene the police believe puts its man through arrest, charge, trial and sentence: one dead = 15 to 30 years, two or three = life, four = death row. Appeals run by themselves and ask only when one is about to turn; his people, the names he offers, the return. ⛓️ WHO SITS FOR IT (🎭 SCENES; Family › Inside). Our men are weighed the same. Houses that hate us lay a body on one of ours. **Luis:** a federal trial, four dead, proof 125 % of the need = death row, five ways out, else the succession; the plea before the verdict (`python3 tools/codemap.py v251`). The murder part of the plan is complete.
+
+## v252 (moved from the handover, Session 118)
+
+**v252 (Session 118; on the work branch, not in `main`) — where shall it go.** 🧭 One window for dirty money (Laundering, Dirty Cash): a sum, four ways with a slider, three ready mixes, what is left clean, THE MIX (0 to 100, how easy to follow, with its reasons). From 65 somebody may draw the line and open a money file. KEEP IT RUNNING sends it every five days and goes round a bank strike or a closed street. 🎗️ GIVE IN OUR NAME: brass plates, cover, and under a heavy file a reporter with four answers. Shops are full or empty (`python3 tools/codemap.py v252`).
