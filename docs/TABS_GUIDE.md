@@ -49,6 +49,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
 
+**v255 (Session 118) — no new section:** small events come through Needs you and open one small window; WHAT HAPPENED BEFORE and the switch MY MEN SETTLE THE SMALL ONES stand in it.
+
 **v254 (Session 118) — no new section:** talents and the rank of work stand on every person's file beside the perks; a safe house shows its wall on the building file; one line in Needs you when a card waits.
 
 **v253 (Session 118) — no new section:** 🏗️ OUR PROJECTS on Finances › Laundering and 🧼 What they wash on Operations › Open Projects open one window: what they still take, the slider, the audit, the auditors, Serrano Vista (folded, optional).

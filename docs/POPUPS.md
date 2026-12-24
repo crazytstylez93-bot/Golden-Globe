@@ -237,3 +237,5 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | Three cards (v254) | `POP254.draw(n)` | `p244 p254`: three cards, one stays for life |
 | Who waits for a card (v254) | `POP254.list()` | a button a person; LET THEM ALL CHOOSE |
 | The wall and a trophy (v254) | `POP254.wall(b)`, `POP254.tr(id)` | `p254`: frames; its story, take it down, sell, give, fetch it back |
+| A small event (v255) | `POP255.open(id)` | `p251 p255`: a face, the text, what he would do himself, three answers with their effects |
+| What came of it, what happened before (v255) | `POP255.end(L) / log()` | `p255`: the result in the same window; the last twelve |

@@ -421,3 +421,4 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 - `mix252` (our money is easy to follow: opens the window) (v252). Alerts: the mix over the line, somebody follows the money, nobody eats there and the till is full, a bank strike, a closed street, the reporter wrote.
 - `z253:au` (an auditor waits for an answer), `z253:pa` (a partner has counted the cash), `z253:<id>` (a till is short) (v253). Alerts: the letter, the answer, a partner who asks, a hand in the till, the warning when the chance of an audit crosses 10 % a month.
 - `t254` (one or more of ours wait for a card), `tr254` (a stolen trophy hangs on their wall) (v254).
+- `e255` one line for all small events that wait (at most three; a heavy one is yellow) (v255).

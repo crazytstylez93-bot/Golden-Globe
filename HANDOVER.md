@@ -1,14 +1,14 @@
-# Golden Globe — Handover (Session 118; the game is at v254 on the work branch; **`main` holds everything through v244**; the full battery has not run since v235)
+# Golden Globe — Handover (Session 118; the game is at v255 on the work branch; **`main` holds everything through v244**; the full battery has not run since v235)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v254 (Session 118, newest; on the work branch, not in `main`) — who they become.** 🃏 190 talent cards for life: whoever rises draws three (his skill, what he lived, a wild one) and one stays. New ladders of work for drivers, truckers, pilots, captains, guards, cooks, enforcers. 🖼️ Trophies on the walls of safe houses: stolen, fetched back, sold, given. A rival chief who survives comes back with a scar and a name (`python3 tools/codemap.py v254`).
+**v255 (Session 118, newest; on the work branch, not in `main`) — the 250 small events.** About eight a year, from people, streets and loads we really have. One line in Needs you, three wait at most, no clock; a small window with a face, three answers and what each does; left alone the man settles it by his character; a switch for the small ones (`python3 tools/codemap.py v255`). **The action plan is built whole.**
 
-**v253 (Session 118; on the work branch, not in `main`) — projects that wash, and the people who ask.** 🏗️ OUR PROJECTS (Laundering, Open Projects): what they still take, a dirty slider each, what they pay and wash, the audit in per cent, SELL; 🔎 which project takes a sum. An auditor (a person: honest, tired, greedy, ambitious) writes first, 14 days, four answers. A partner who counted the cash; a front manager with a hand in the till; a contact who leans on the tax office; Serrano Vista folded away (`python3 tools/codemap.py v253`). **The crime systems plan is built whole.**
+**v254 (Session 118; on the work branch, not in `main`) — who they become.** 🃏 190 talent cards for life: whoever rises draws three (his skill, what he lived, a wild one) and one stays. New ladders of work for drivers, truckers, pilots, captains, guards, cooks, enforcers. 🖼️ Trophies on the walls of safe houses: stolen, fetched back, sold, given. A rival chief who survives comes back with a scar and a name (`python3 tools/codemap.py v254`).
 
-**v247 (the family table), v248 (who knows us), v249 (the Crime Book), v250 (the scene board and the coroner) , v251 (who sits for it) and v252 (where shall it go):** `docs/HANDOVER_ARCHIVE.md`; on the work branch too.
+**v247 (the family table), v248 (who knows us), v249 (the Crime Book), v250 (the scene board and the coroner), v251 (who sits for it), v252 (where shall it go) and v253 (projects that wash; the crime systems plan is built whole):** `docs/HANDOVER_ARCHIVE.md`; on the work branch too.
 
 **v245 (the moments and the marks) and v246 (the false scene):** `docs/HANDOVER_ARCHIVE.md`; on the work branch too.
 
@@ -18,8 +18,8 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v255**.
-0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): v245 to v254 are built; **next and last: v255** (250 small events).
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v256**.
+0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255.** Next: whatever the owner names; what is owed stands below.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
@@ -34,19 +34,18 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) is running. The next version is **v255**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 119**. No poster waits; seven farm towns need a map.
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v256**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 119**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **The full battery** for v236 to v254: on the owner's word only.
+- [ ] **The full battery** for v236 to v255: on the owner's word only.
+- [ ] **v255:** every number of `V255` is [PROPOSED] (eight a year, what the sums are counted from, what each answer does). Play a year: do they come too often or too seldom, are the sums right for your size? A very small game runs out of events that fit after about seven years.
 - [ ] **v254:** every number of `V254` is [PROPOSED] (what each of the 190 cards does, how much work a rank asks, how often a trophy comes). Two pictures to make: `m_trophy`, `m_back` (`docs/PICTURES.md`). Look at the first cards of your lieutenants: are three enough to choose from?
 - [ ] **v253:** every number of `V253` is [PROPOSED] (the auditor's types, the fine, the price of a dinner, how often a partner asks, 5 % in the till). Play half a year with two projects at 100 % dirty: do the letters come often enough, and is a dinner too cheap?
 - [ ] **v252:** every number of `V252` is [PROPOSED] (what raises and lowers the mix, 65 and 30 as its lines, what a reasonable gift is, how often a bad month comes). Play three months with KEEP IT RUNNING and say whether the mix climbs too fast. One picture to make: `story_reporter252` (`docs/PICTURES.md`).
 - [ ] **v251:** every number of `V251` is [PROPOSED] (the years, the chance of an appeal, how often his people ask, what a warning needs, the five ways out). In my trial with a scene of quality 70 every 45 days about four men a year were sentenced and two questions a year came. Play a year with three men who sit; say whether the questions come too often. Two pictures to make: `m_doom`, `m_candle` (prompts in `docs/PICTURES.md`).
-- [ ] **v250:** every number of `V250` is [PROPOSED] (what each thing on a dead man counts, the price and the nerves of the coroner, three scenes with one trick). Play two months: lay four dead on one man, and ask one coroner until it breaks.
-- [ ] **v249:** every number of `V249` is [PROPOSED] (how well a person fits, who talks, how long to the sentence, the price of a lie, the stain, the informant). Play four months: lay two crimes on two houses, catch one talker and let him go on talking.
 - [ ] **v247:** make `story_table.webp` (prompt and five portraits: `docs/PICTURE_PROMPT_TABLE.md`). Play the first three months: do the three shops make the start too easy? Every number of `V247` is [PROPOSED].
-- [ ] **v246, v248:** `docs/OPEN_POINTS.md` › "Moved from the handover with v253".
+- [ ] **v246, v248, v249, v250:** `docs/OPEN_POINTS.md` › "Moved from the handover with v253" and "with v255".
 - [ ] **v243, v244, v245:** every number is [PROPOSED]; what to play and watch: `docs/OPEN_POINTS.md` › "Moved from the handover with v252". The 18 pictures for the moments: prompts in `docs/ACTION_SHOWS.md`.
 - [ ] **v236, v238 to v241:** every number is [PROPOSED]: `docs/OPEN_POINTS.md` › "v236–v239", "v240 and v241" and "v237 and v242 (moved from the handover)".
 - [ ] **The 33 second-in-commands (566–598):** their houses' looks (`tools/gangs/syndicates.txt`), origins and one-line lives (`tools/gangs/seniors.txt`) are the session's own [PROPOSED]; what the game already said of a person was kept. They stand in the prompts only, not in the game.
@@ -102,11 +101,11 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 119). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v254 on the work branch of Session 118 (`claude/blissful-mayer-4pp3pl`): start from that branch; `main` holds everything through v244. The full battery has not run for v236 to v254 (my choice; I say when). Built so far: v245 the moments and the marks, v246 loud on purpose, v247 the family table at the start, v248 who knows us, v249 the Crime Book and who talks, v250 the scene board and the coroner, v251 who sits for it, v252 where shall it go (the mix, gifts and the reporter), v253 projects that wash (the auditor, the partner, the manager). Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v255.
+> Golden Globe (Session 119). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v255 on the work branch of Session 118 (`claude/blissful-mayer-4pp3pl`): start from that branch; `main` holds everything through v244. The action plan and the crime systems plan are built whole (v245 to v255). The full battery has not run for v236 to v255 (my choice; I say when). Work happens on the session's work branch; merge only on my word. The next version is v256.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
-> **This chat:** build SESSION 5, the last one of the action plan, whole, nothing skipped. v254 = talents, trophies and the one who comes back (`docs/ACTION_PLAN.md`, `docs/ACTION_TALENTS.md`; build on the marks of v245 and on `V251`, which has the return of a sentenced man already). Then v255 = the 250 small events (`docs/ACTION_EVENTS.md`). No new tabs; it speaks up only when something turns; every number is a proposal, explained in an ⓘ; old saves must load. Finish, test and push one before you start the next. When both are done, ask me about the full battery and the merge.
+> **This chat:** run the full battery for v236 to v255 (`BOTH=1 node run.js full`, then `node run.js slow`), every red line replayed with its seed and repaired, never left; then ask me about the merge into `main`. [Or name another task here.]
 >
 > Working rules that cost time before: a test never leans on a dice roll (fix `rng` or `frac` in the test); a line "passed when run again" is replayed with its seed; never edit the game file while a test run is going; a patch or test script with long game code is written to a file and run, never typed as a shell heredoc; no invented flavour text on a pay button, and a pay button is tested with a real click through the deal sheet.
 >

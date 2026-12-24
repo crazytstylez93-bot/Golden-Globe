@@ -940,3 +940,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v252 (moved from the handover, Session 118)
 
 **v252 (Session 118; on the work branch, not in `main`) — where shall it go.** 🧭 One window for dirty money (Laundering, Dirty Cash): a sum, four ways with a slider, three ready mixes, what is left clean, THE MIX (0 to 100, how easy to follow, with its reasons). From 65 somebody may draw the line and open a money file. KEEP IT RUNNING sends it every five days and goes round a bank strike or a closed street. 🎗️ GIVE IN OUR NAME: brass plates, cover, and under a heavy file a reporter with four answers. Shops are full or empty (`python3 tools/codemap.py v252`).
+
+## v253 (moved from the handover, Session 118)
+
+**v253 (Session 118; on the work branch, not in `main`) — projects that wash, and the people who ask.** 🏗️ OUR PROJECTS (Laundering, Open Projects): what they still take, a dirty slider each, what they pay and wash, the audit in per cent, SELL; 🔎 which project takes a sum. An auditor (a person: honest, tired, greedy, ambitious) writes first, 14 days, four answers. A partner who counted the cash; a front manager with a hand in the till; a contact who leans on the tax office; Serrano Vista folded away (`python3 tools/codemap.py v253`). **The crime systems plan is built whole.**

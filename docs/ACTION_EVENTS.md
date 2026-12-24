@@ -1,6 +1,6 @@
 # The 250 small events (belongs to `docs/ACTION_PLAN.md` › B)
 
-**NOT BUILT. Every effect is [PROPOSED].** One line = one row of the table in the game.
+**BUILT as v255 (Session 118); the lines below are the ones in the game, with both wordings. Every effect is [PROPOSED].** One line = one row of the table (`EV255_S`). Fifteen lines were moved from shops the game does not have to our seven branches (pizzerias, cuts, saints, pace, silk, club, hotel).
 
 **How to read a line:** `code · kind+weight · the text · choice → what it does / choice → … `
 - **Kind:** N nuisance · I information gets out or comes in · B bruises · T threat · L luck. **Weight** 1 (a shrug) to 4 (can hurt).
@@ -10,291 +10,291 @@
 - An event only comes when what it speaks of is there: a real load on the road, a real corner, a real shop. Nobody under 18 stands in any event.
 
 ## Corner crews, any product (26)
-A01 · N1 · Rain for a week; {n}'s crew stands under one awning and sells nothing. · Wait it out → sales − / Rent the laundromat's doorway → $ / Deliver to the door → sales +, heat +
-A02 · N1 · The shopkeeper on {s} wants the crew away from his window. · Pay him monthly → $, he warns us / Move ten metres → nothing / Lean on him → fear +, lead?
-A03 · I2 · The same jogger passes the corner four times an hour. · Close for the day → sales − / Follow him → we learn who sent him / Carry on → heat +, lead?
-A04 · N2 · The lookout was on the phone when a patrol car turned in. · Send him home → loy −, lookout new / A fine → loy − / A second chance → loy +, may happen again
-A05 · B2 · Two drunks start a fight in the middle of the queue. · Break it up → hurt? / Let them → heat + / Buy them a taxi → $
-A06 · L1 · {n} finds a wallet with a badge in it. · Bring it back → fav of a policeman / Keep the badge → a disguise for a raid / Throw it away → nothing
-A07 · I2 · A regular offers a name for his debt: who is buying from {g}. · Take the name → a place of {g} / Take the money → +$ / Both → he stays away
-A08 · N1 · Somebody painted over our tag on {s}. · Paint it again → nothing / Find out who → a rival corner on the map / Paint theirs → fear +, {g} colder
-A09 · T2 · A car with dark windows stood across the street for an hour. · Send somebody over → hurt? or a name / Change the hours → sales − / Photograph the plate → we learn whose
-A10 · N1 · The crew wants new jackets, all the same. · Buy them → $, loy +, easier to recognise / Buy different ones → $, loy + / No → loy −
-A11 · N2 · A dealer sells on credit to half the street. · Collect → +$, B? / Forgive the poor ones → block likes us / Take it off his pay → loy −
-A12 · I2 · A woman from the paper asks who runs this corner. · Nobody speaks → nothing / Give her {g}'s name → {g} in the paper / Buy her a coffee → she becomes a contact?
-A13 · B2 · One of the dealers was robbed of his roll by two men on a moped. · Find them → +$, hurt? / Swallow it → fear − / Send a second man along → wages +
-A14 · N1 · The street is closed for a film shoot. · Take the week off → sales − / Sell to the film crew → sales +, a famous buyer? / Play a passer-by → a laugh, loy +
-A15 · L2 · The film's star wants to shake the hand of "somebody real". · Let {n} go → a contact / Go yourself → image +, a photo exists / No → nothing
-A16 · N2 · The church asks for the corner to be empty on Sunday mornings. · Agree → Honour +, block likes us / Pay for the roof instead → $$, Honour + / Refuse → block −
-A17 · I3 · {n} saw one of ours get out of an unmarked car. · Tell nobody and watch → the rat is found? / Ask him openly → loy −, truth? / Change the stash today → a wasted day, safe
-A18 · T2 · {g} wants "rent" for the last twenty metres of {s}. · Pay once → $, fear − / Refuse → B? / Offer to share the lookout → {g} warmer
-A19 · N1 · Street lights are out; buyers are afraid to come. · Call the city → 5 days / Our own electrician → $, block likes us / Leave it dark → sales −, 👁️ easier
-A20 · B1 · {n} twisted an ankle running from nothing. · Three days off → hurt / Sit on a chair and count → works on / Laugh at him → loy −
-A21 · N2 · A dealer is always ten short. · Catch him counting → he pays back / Set a trap → truth / Let it go → more is missing
-A22 · I1 · A taxi driver tells {n} where the police park at night. · Thank him → heat − / Pay him monthly → $, one warning a month / Ask what he wants → fav?
-A23 · N1 · Two of the crew love the same waitress. · Swap their shifts → nothing / Let them settle it → B? / Send one to another corner → crew −1 for a week
-A24 · T3 · A finger-sized hole in the wall where {n} always leans. · Move the corner → sales − / Find the shooter → we learn who / Put {n} in a vest → $, loy +
-A25 · L1 · The old man from number 40 leaves {n} his car. · Keep it → a clean car / Sell it → +$ / Give it to his widow → block likes us
-A26 · N2 · A preacher shouts at the crew every evening at six. · Listen → loy + / A donation → $, he shouts at {g} / Another corner at six → sales −
+A01 · N1 · Rain for a week. {n}'s crew stands under one awning on {s} and sells nothing. / It has rained on {s} since Monday. The buyers stay home and {n}'s men count puddles. · Wait it out → sales −30% for a week / Rent the laundromat's doorway → −$ / Deliver to the door → sales +20% for a week, heat +3
+A02 · N1 · The shopkeeper on {s} wants the crew away from his window. / A shopkeeper on {s} says our men cost him his morning customers. · Pay him every month → −$ a month, for a year, heat −4 / Move ten metres → nothing / Lean on him → fear +1, 30 in 100: leaves a trace of ours. Else nothing
+A03 · I2 · The same jogger passes {n}'s corner four times an hour. He never sweats. / A jogger has discovered {s}. Four rounds an hour, and always a look at {n}. · Close for the day → sales −15% for a week / Follow him → 60 in 100: we learn a name of the {g}. Else heat +2 / Carry on → heat +4, 25 in 100: leaves a trace of ours. Else nothing
+A04 · N2 · {n} was on the phone when a patrol car turned into {s}. / A patrol car rolled down {s} and the lookout, {n}, was laughing into a phone. · Send him home for a week → away for 7 days, loyalty −3 / A fine → loyalty −5, +$ / A second chance → loyalty +4, 35 in 100: in 40 days: heat +5. Else nothing
+A05 · B2 · Two drunks start a fight in the middle of {n}'s queue. / Half of the queue on {s} is throwing punches over a place in it. · Break it up → respect +1, 30 in 100: hurt for 8 days. Else nothing / Let them → heat +5 / Buy them a taxi → −$
+A06 · L1 · {n} finds a wallet on {s}. There is a badge in it. / A wallet lay in the gutter of {s}. {n} opened it and stopped smiling: a police badge. · Bring it back → a police officer owes us a favour / Sell the badge → +$$, 20 in 100: leaves a trace of ours. Else nothing / Throw it away → nothing
+A07 · I2 · A regular of {n} owes too much. He offers a name instead: who buys from the {g}. / A regular cannot pay {n}. He can tell where the {g} keep their goods, he says. · Take the name → we learn a place of the {g} / Take the money → +$ / Both → +$, we learn a place of the {g}, sales −10% for 2 weeks
+A08 · N1 · Somebody painted over our tag on {s}. / Overnight our sign on {s} became a flower. Not a bad flower. · Paint it again → nothing / Find out who → 70 in 100: we learn a place of the {g}. Else nothing / Paint over theirs → fear +1, the {g} −6
+A09 · T2 · A car with dark windows stood across from {n}'s corner for an hour. / An hour, a dark car, the engine running. {n} counted the minutes on {s}. · Send somebody over → 35 in 100: hurt for 10 days, we learn a name of the {g}. Else we learn a name of the {g} / Change the hours → sales −15% for a week / Photograph the plate → we learn a name of the {g}
+A10 · N1 · The crew on {s} wants new jackets, all the same. / {n}'s men saw a film. Now they want matching jackets. · Buy them → −$, everybody here: loyalty +4, heat +2 / Buy different ones → −$, everybody here: loyalty +3 / No → everybody here: loyalty −2
+A11 · N2 · {n} sells on credit to half of {s}. / Half of {s} is in the little book of {n}. Nobody in it is in a hurry. · Collect → +$$, 25 in 100: hurt for 7 days. Else nothing / Forgive the poor ones → honour +1, our hold on the quarter +1 / Take it off his pay → +$, loyalty −5
+A12 · I2 · A woman from the paper asks who runs the corner on {s}. / A reporter buys {n} a coffee and asks who is the boss of {s}. · Nobody speaks → nothing / Give her the name of the {g} → the {g} −5, a crime of the {g} for our Crime Book / Buy her the next coffee → 55 in 100: a new contact: a journalist. Else heat +2
+A13 · B2 · Two men on a moped took the roll of {n} and were gone before the light changed. / {n} stands on {s} with empty pockets. A moped, two helmets, ten seconds. · Find them → +$, fear +1, 30 in 100: hurt for 9 days. Else nothing / Swallow it → fear −1 / Send a second man along → −$ a month, for a year, loyalty +4
+A14 · N1 · {s} is closed for a film shoot. / There are lamps, cables and forty people on {s}. A film. No buyer comes through. · Take the week off → sales −25% for a week, everybody here: loyalty +2 / Sell to the film crew → sales +15% for a week, 30 in 100: a new contact: a celebrity. Else nothing / Play a passer-by → loyalty +4, sales −10% for a week
+A15 · L2 · The star of a film wants to shake the hand of "somebody real". His own people sent him to {n}. / An actor stands on {s} in a clean leather jacket and wants to meet "somebody real". · Let {n} go → a new contact: an actor / Go yourself → public image +2, heat +3 / No → nothing
+A16 · N2 · The church on {s} asks for an empty corner on Sunday mornings. / The priest comes by in person. On Sundays he would like {s} to himself, he tells {n}. · Agree → honour +1, our hold on the quarter +1, sales −5% for 2 weeks / Pay for the roof instead → −$$, honour +2 / Refuse → our hold on the quarter −1
+A17 · I3 · {n} saw one of ours get out of an unmarked car. / A grey car, no plates to speak of, and one of our own getting out. {n} is sure of it. · Tell nobody and watch → we learn if one of ours talks / Ask everybody openly → everybody here: loyalty −4, we learn if one of ours talks / Change the stash today → sales −15% for a week
+A18 · T2 · The {g} want "rent" for the last twenty metres of {s}. / Two men of the {g} explain to {n} that a part of {s} was always theirs, and that it costs. · Pay once → −$, fear −1, the {g} +4 / Refuse → fear +1, the {g} −5, 35 in 100: hurt for 12 days. Else nothing / Offer to share the lookout → the {g} +8
+A19 · N1 · The street lights on {s} are out. The buyers are afraid to come. / {s} has been dark for three nights. {n}'s customers prefer light. · Call the city → sales −10% for a week / Our own electrician → −$, our hold on the quarter +1 / Leave it dark → sales −15% for 2 weeks, heat −5
+A20 · B1 · {n} twisted an ankle, running from nothing. / A dog barked and {n} ran. Now the ankle is as big as a melon. · Three days off → hurt for 3 days, loyalty +2 / Sit on a chair and count → loyalty +1 / Laugh → loyalty −3
+A21 · N2 · {n} is always ten dollars short. Always ten. / Every evening ten dollars are missing, and every evening it is {n}. · Catch him counting → +$, loyalty −2 / Set a trap → 60 in 100: +$, loyalty −4. Else loyalty +3 / Let it go → in 30 days: $ goes missing
+A22 · I1 · A taxi driver tells {n} where the police park at night. / "Behind the car wash, from ten to four," says a taxi driver to {n}. He means the police. · Thank him → heat −5 / Pay him every month → −$ a month, for a year, heat −8 / Ask what he wants → a taxi driver owes us a favour
+A23 · N1 · Two of {n}'s crew love the same waitress. / There is a waitress near {s}. Two of our men have stopped speaking to each other. · Swap their shifts → nothing / Let them settle it → everybody here: loyalty +1, 40 in 100: hurt for 5 days. Else nothing / Send one to another corner → sales −10% for a week
+A24 · T3 · A hole the size of a finger in the wall on {s}, just where {n} always leans. / Somebody shot at the wall on {s} last night. It is where {n} stands every evening. · Move the corner for a week → sales −25% for a week / Find the shooter → we learn a name of the {g}, the {g} −3 / A vest for {n} → −$, loyalty +6
+A25 · L1 · The old man from number 40 leaves {n} his car. / A neighbour on {s} died at 91. In the will: "The car goes to {n}. He always said good morning." · Sell it → +$$ / Keep it for the crew → everybody here: loyalty +4 / Give it to his widow → honour +2, our hold on the quarter +1
+A26 · N2 · A preacher shouts at {n}'s crew every evening at six. / Six o'clock on {s}: a man on a crate tells {n} about hell. · Listen → loyalty +4, honour +1 / A donation, and he shouts at the {g} → −$, the {g} −3 / Another corner at six → sales −10% for a week
 
 ## Corner crews, by product (40)
 **Cocaine**
-B01 · I2 · A man in a good suit wants ten times the usual and pays with new notes. · Sell → +$$, lead? / Sell half → +$ / Send him off and follow him → who he is
-B02 · N2 · A bar owner wants it on the house for his guests, "for the reputation". · A little → name + / No → a customer less / For a share of the bar → a new selling place
-B03 · N1 · Finance people complain that it is weaker than last month. · Give them the better one → purity stock − / Blame the season → name − / Raise the price → sales ?, laughs
-B04 · T2 · A model's bodyguard says she must never be sold to again. · Agree → fav / Shrug → B? / Ask who pays him → a contact
-B05 · L2 · A party on the hills wants a man all night. · Send {n} → +$$, a contact? / Send two → +$, safe / No → nothing
+B01 · I2 · A man in a good suit wants ten times the usual from {n} and pays with new notes. / New notes, a good suit and an order for ten times what anybody buys on {s}. · Sell → +$$$, 35 in 100: leaves a trace of ours. Else nothing / Sell half → +$$ / Send him off and follow him → we learn a name of the {g}
+B02 · N2 · A bar owner wants cocaine on the house for his guests, "for the reputation". / "Think of it as advertising," says a bar owner to {n}. He wants it free. · A little → −$, respect +1 / No → sales −5% for a week / For a table in his bar → −$, a new contact: a bar or club owner
+B03 · N1 · The finance people complain to {n} that it is weaker than last month. / Three men in ties hand it back to {n}. "Last month was better." · Give them the better one → −$, sales +10% for 2 weeks / Blame the season → sales −10% for a week / Raise the price → 50 in 100: sales +20% for 2 weeks. Else sales −20% for 2 weeks
+B04 · T2 · A model's bodyguard tells {n} that she must never be sold to again. / A very wide man stands before {n}. The lady is off the list, he says. · Agree → honour +1, a model owes us a favour / Shrug → 40 in 100: hurt for 9 days. Else +$ / Ask who pays him → a new contact: a security guard
+B05 · L2 · A party on the hills wants a man all night. / There is a house with a view, two hundred guests, and nobody to serve them. They ask for {n}. · Send {n} → +$$, 40 in 100: a new contact: a celebrity. Else nothing / Send two → +$, everybody here: loyalty +2 / No → nothing
 **Crack**
-B06 · N2 · Somebody sleeps on the stairs and scares the tenants. · A room for a week → $, block likes us / Chase him → B? / A shelter's van → heat −
-B07 · B2 · A buyer throws a bottle because it is closed. · Take it → hurt / Hit back → fear +, heat + / Open ten minutes → +$
-B08 · N1 · Copper pipes are offered as payment. · Cash only → sales − / Take them → +$, stolen goods in the house / Ask where from → an empty building
-B09 · I2 · A regular saw who burned the car on {s}. · Buy the story → a crime of THEIRS / Tell him to forget it → fav / Send him to the police → {g} under fire
-B10 · N2 · The housing board counts visitors in the stairwell. · Move a floor up → $ / Two doors → sales −, heat − / A word with the board → an official's price
+B06 · N2 · Somebody sleeps on the stairs near {s} and scares the tenants. / The tenants near {s} step over the same man every morning. They blame {n}. · A room for a week → −$, our hold on the quarter +1, honour +1 / Chase him → fear +1, our hold on the quarter −1 / Call the shelter's van → heat −3
+B07 · B2 · A buyer throws a bottle at {n} because the corner is closed. / Closed is closed, said {n}. The answer was a bottle. · Take it → hurt for 4 days, respect +1 / Hit back → fear +2, heat +3 / Open for ten minutes → +$
+B08 · N1 · Copper pipes are offered to {n} as payment. / A man stands on {s} with forty kilos of copper pipe and no money. · Cash only → sales −5% for a week / Take them → +$, 20 in 100: leaves a trace of ours. Else nothing / Ask where from → 60 in 100: +$$. Else nothing
+B09 · I2 · A regular saw who burned the car on {s}. It was the {g}. / The burned car on {s}? One of {n}'s regulars watched the {g} do it. · Buy the story → −$, a crime of the {g} for our Crime Book / Tell him to forget it → the {g} +6 / Send him to the police → the {g} −10, a police officer owes us a favour
+B10 · N2 · The housing board counts visitors in the stairwell next to {n}'s corner. / A lady with a clipboard sits in the stairwell off {s} and draws little lines. · Move a floor up → −$ / Use two doors → sales −10% for a week, heat −4 / A word with the board → −$$, heat −8
 **Heroin**
-B11 · N3 · A regular lies in the stairwell and does not wake. · Call an ambulance and vanish → he lives, lead? / Carry him to the clinic → he lives, fav, seen? / Leave → death?, case?
-B12 · N1 · A nurse asks {n} to send the weak ones to her door. · Do it → block likes us, overdoses − / Pay her → $, the same / No → nothing
-B13 · I2 · An old musician pays with stories about judges. · Listen → material on an official? / Cash → +$ / Drive him home → a contact
-B14 · T2 · A brother comes looking for who sold it. · Talk to him → loy, truth? / Hide {n} for a week → crew −1 / Pay the funeral → $$, Honour +
-B15 · N2 · The buyers moved to a park two streets away. · Follow them → a new corner?, {g}? / Lower the price → sales + / Wait → half come back
+B11 · N3 · A regular of {n} lies in the stairwell and does not wake. / {n} knows the man on the stairs. He bought an hour ago. He is grey. · Call an ambulance and vanish → honour +1, 25 in 100: leaves a trace of ours. Else nothing / Carry him to the clinic → honour +3, a nurse owes us a favour, heat +3 / Leave → 50 in 100: a line in a police file, heat +8. Else nothing, honour −2
+B12 · N1 · A nurse asks {n} to send the weak ones to her door. / "Send me the ones who shake," says a nurse to {n}. "No names, no police." · Do it → honour +1, our hold on the quarter +1 / Pay her as well → −$, honour +2, our hold on the quarter +1 / No → nothing
+B13 · I2 · An old musician pays {n} with stories about judges. / He played at every party of the seventies. Now he owes {n}, and he remembers who was there. · Listen → a judge owes us a favour / Cash → +$ / Drive him home → a new contact: a musician
+B14 · T2 · A brother comes to {s}, looking for who sold it. / A man with a photograph of his brother asks everybody on {s} the same question. · Talk to him → loyalty +3, 60 in 100: honour +2. Else hurt for 7 days / Hide {n} for a week → away for 7 days, sales −20% for a week / Pay the funeral → −$$, honour +3
+B15 · N2 · {n}'s buyers moved to a park two streets away. / {s} is empty. All of {n}'s regulars now sit in the park. · Follow them → sales +10% for 2 weeks, heat +2 / Lower the price → sales −5% for 2 weeks / Wait → sales −20% for a week
 **Methamphetamine**
-B16 · B3 · A buyer has not slept for four days and holds a knife. · Talk → ? / Hit → hurt? / Give it to him → sales −, safe
-B17 · N1 · Somebody took the corner's bicycle apart, neatly. · Laugh → loy + / Buy a new one → $ / Hire him → a mechanic
-B18 · N2 · A trucker wants enough for his whole depot. · Sell → +$$, lead? / Little by little → +$ / Ask for his route → a trucker who owes us
-B19 · I2 · A buyer swears men in vans follow him. This time he is right. · Close → sales − / Look at the vans → a stake-out seen / Send him another way → they follow him
-B20 · N1 · The crew's own man is awake too long. · Send him to a doctor → $, loy + / Off the corner → crew −1 / Say nothing → he makes mistakes
+B16 · B3 · A buyer has not slept for four days. He holds a knife and looks at {n}. / Four days awake, one knife, and he is sure {n} is somebody else. · Talk → 65 in 100: respect +2. Else hurt for 14 days / Hit first → fear +1, 40 in 100: hurt for 9 days. Else nothing / Give it to him → −$
+B17 · N1 · Somebody took the corner's bicycle apart, neatly, screw by screw. / The delivery bicycle of {s} lies on a blanket in 114 parts, sorted by size. · Laugh → everybody here: loyalty +3 / Buy a new one → −$ / Hire him → a new contact: a mechanic
+B18 · N2 · A trucker wants enough from {n} for his whole depot. / "For me and the depot," says a trucker on {s}. The depot has sixty drivers. · Sell → +$$$, 30 in 100: leaves a trace of ours. Else nothing / Little by little → +$$ / Ask for his route → a trucker owes us a favour
+B19 · I2 · A buyer swears that men in vans follow him. This time he is right. / He always sees vans. Tonight {n} sees them too. · Close → sales −20% for a week, heat −5 / Look at the vans → heat −3, we learn a name of the {g} / Send him another way → heat −6, honour −1
+B20 · N1 · {n} has been awake too long. He sells and he talks to the lamp post. / The goods are for sale, not for the staff. {n} has not slept since Friday. · A doctor → −$, loyalty +6 / Off the corner for two weeks → away for 14 days, loyalty +1 / Say nothing → in 25 days: sales −20% for 2 weeks, heat +3
 **Fentanyl (pills)**
-B21 · T3 · The health office warns of "blue ones from {s}". · Take them off for a month → sales −, heat − / Another colour → heat ? / Go on → heat +, case?
-B22 · N2 · A dealer mixed up two bags. · Throw both away → $ / Find out who has it → $, nobody dies / Say nothing → death?, case?
-B23 · I2 · A pharmacist asks where they are pressed. · Send him off → nothing / Ask what he pays → a buyer or a trap / Follow him home → who he is
-B24 · N1 · Somebody counts the pills after every sale, loudly. · Count with him → loy + / Whole bags only → sales + / Refuse him → a customer less
-B25 · N3 · A widow puts up posters with her husband's photograph. · Leave them → heat + / Give for her cause, unnamed → Honour + / Move the corner → sales −
+B21 · T3 · The health office warns of "blue ones from {s}". / There is a warning on the radio, with our colour and our street: {s}. · Off the street for a month → sales −50% for 4 weeks, heat −10 / Another colour → −$, 50 in 100: heat +4. Else heat −4 / Go on → heat +8, 30 in 100: a line in a police file. Else nothing
+B22 · N2 · {n} mixed up two bags. / Two bags, one label. {n} is very quiet on the phone. · Throw both away → −$$ / Find out who has it → −$, honour +2 / Say nothing → 35 in 100: a line in a police file, heat +6. Else nothing, honour −3
+B23 · I2 · A pharmacist asks {n} where the pills are pressed. / He knows the binder and the weight, and he asks {n} for the address of the machine. · Send him off → nothing / Ask what he pays → 55 in 100: +$$. Else heat +6 / Follow him home → a new contact: a pharmacist
+B24 · N1 · Somebody counts the pills after every sale. Loudly. / "Forty-eight, forty-nine..." On {s} a man counts, and the whole street hears it. · Count with him → loyalty +3 / Whole bags only → sales +5% for 2 weeks / Refuse him → sales −5% for a week
+B25 · N3 · A widow puts up posters with her husband's photograph along {s}. / Every post on {s} has the same photograph. His widow comes at night with the glue. · Leave them → heat +5 / Give for her cause, unnamed → −$$, honour +3 / Move the corner → sales −25% for 2 weeks
 **Queens Powder**
-B26 · L2 · A club wants our crown on its guest list. · Agree → fame + / Only the good nights → fame +, heat − / No → nothing
-B27 · N2 · A blogger rates it five stars, with our street in the photo. · Buy the post → $ / Let it stand → fame +, heat + / Send him {g}'s street next time → {g} heat +
-B28 · I2 · A chemist from abroad buys three times, one gram each. · Sell him the weak one → he copies badly / Follow him → a hidden lab? / Hire him → a chemist
-B29 · N1 · Two ladies argue whose dealer is the real one. · Flatter both → +$ / Choose one → one stays / Send {n} in a suit → name +
-B30 · T2 · Somebody sells pink sugar under our crown. · Find his source → a rival place / Break his table → fear +, B? / Warn the clubs → fame safe
+B26 · L2 · A club wants our crown on its guest list. / The door of the best club in {city} wants Queens Powder inside, and says so. · Agree → Queens Powder: street fame +3, heat +2 / Only the good nights → Queens Powder: street fame +2 / No → nothing
+B27 · N2 · A blogger gives it five stars, with {s} in the photo. / "Worth the drive," writes a man with 40,000 readers, and shows our corner. · Buy the post → −$$ / Let it stand → Queens Powder: street fame +3, heat +6 / Send him to the street of the {g} next time → the {g} −4, Queens Powder: street fame +1
+B28 · I2 · A chemist from abroad buys three times from {n}, one gram each. / One gram on Monday, one on Tuesday, one today. He holds it against the light. · Sell him the weak one → +$ / Follow him → we learn a name of the {g} / Hire him → a new contact: a chemist
+B29 · N1 · Two ladies argue whose dealer is the real one. / Two ladies, one table, one question: who has the real {n}? · Flatter both → +$ / Choose one → sales −5% for a week, respect +1 / Send {n} in a suit → −$, Queens Powder: street fame +2
+B30 · T2 · Somebody sells pink sugar under our crown. / It is pink, it is sweet, and it has our crown on the bag. It is not ours. · Find his source → we learn a place of the {g} / Break his table → fear +2, the {g} −4, 30 in 100: hurt for 8 days. Else nothing / Warn the clubs → −$, Queens Powder: street fame +1
 **Gold Rocks**
-B31 · T2 · Yellow stones under our name, two streets away. · Find his source → a rival place / Break his hands → fear +, lead? / Hire him → a dealer who knows {g}
-B32 · N1 · A jeweller complains that people ask him for "gold rocks". · Laugh → nothing / Pay him to send them on → $, sales + / Ask to sell him some gold → a fence?
-B33 · N2 · Buyers come from another city and sleep in their cars. · Rooms at our motel → +$ / Send them home → sales − / A seller for their city → an open door there
-B34 · I2 · A young man, nineteen, says his boss will pay for the recipe. · Name the boss → a rival seen / Sell a false one → +$$, he is angry later / Send him home → nothing
-B35 · L1 · A song on the radio names it. · Enjoy it → fame + / Meet the singer → a contact / Have it stopped → heat −
+B31 · T2 · Yellow stones under our name, two streets from {s}. / "Gold Rocks," says the bag. {n} bites one: candle wax. · Find his source → we learn a place of the {g} / Break his hands → fear +3, 30 in 100: leaves a trace of ours. Else nothing / Hire him → a new hand: a dealer, the {g} −3
+B32 · N1 · A jeweller near {s} complains: people ask him for "gold rocks". / The jeweller has had eleven customers today. Ten wanted {n}. · Laugh → loyalty +1 / Pay him to send them on → −$, sales +15% for 2 weeks / Ask to sell him some gold → a new contact: a jeweller
+B33 · N2 · Buyers come from another city and sleep in their cars on {s}. / There are eleven cars on {s} with plates from three states. All of them wait for {n}. · Rent them rooms → +$ / Send them home → sales −10% for a week, heat −3 / Serve them all → +$$, heat +4, Gold Rocks: street fame +2
+B34 · I2 · A man of nineteen says his boss will pay for the recipe. The boss is with the {g}. / "My boss pays well," says a nervous man of nineteen. He has the scarf of the {g} in his pocket. · Ask for the boss's name → we learn a name of the {g} / Sell a false one → +$$$, the {g} −8 / Send him home → nothing
+B35 · L1 · A song on the radio names it. / There is a new song. The third line is our product. · Enjoy it → Gold Rocks: street fame +4, heat +2 / Meet the singer → a new contact: a musician, Gold Rocks: street fame +2 / Have it stopped → −$, heat −4
 **Liquid Gold**
-B36 · N2 · Bottles break in the bag; the whole street smells of honey. · Throw all away → $ / Wash the street → heat − / Say it is perfume → ?, a laugh
-B37 · N1 · Buyers bring the empty bottles back for a discount. · Give it → sales + / New bottles only → nothing / Sell the empties to {g} → they are caught with them
-B38 · I3 · The bottle maker asks why a perfume firm orders so many. · A story → ? / Another maker → $, 10 days / Buy his firm → $$$, silence
-B39 · T2 · A hotel's head of security found one in suite 9. · Pay → $ / Ask who the guest was → material / Offer him a post → a guard with keys
-B40 · L2 · A collector pays triple for bottle number one. · Sell → +$$ / Give it → fav / Keep it → a trophy
+B36 · N2 · Bottles broke in {n}'s bag. The whole street smells of honey. / {n} fell over a dog. Now {s} smells like a bakery. · Throw all away → −$ / Wash the street → −$, heat −3 / Say it is perfume → 60 in 100: loyalty +3. Else heat +4
+B37 · N1 · Buyers bring the empty bottles back to {n} for a discount. / "Do you take these back?" There are forty empty bottles on the wall of {s}. · Give it → sales +10% for 2 weeks / New bottles only → nothing / Leave the empties at the {g}'s door → the {g} −4, heat −4
+B38 · I3 · The bottle maker asks why a perfume firm orders so many. / "Two thousand a month," says the bottle maker. "What does it smell of?" · A story → 60 in 100: nothing. Else heat +6 / Another maker → −$, sales −15% for a week / Buy his silence → −$$$, heat −4
+B39 · T2 · A hotel's head of security found a bottle in suite 9. / He puts the little bottle on {n}'s table. He found it in suite 9, and he can read. · Pay → −$$ / Ask who the guest was → a politician owes us a favour / Offer him work → a new contact: a security guard
+B40 · L2 · A collector pays triple for bottle number one. / He collects first bottles of everything. For ours he brings cash. · Sell → +$$$ / Give it → an investor owes us a favour / Keep it → a trophy for the wall
 
 ## Trap houses (22)
-C01 · N1 · The neighbour counts cars and writes in a notebook. · A basket of fruit → she stops? / A visit → fear +, lead? / Ask what she needs → fav, an eye for us
-C02 · N3 · Over 40 kg: a pipe bursts and a plumber stands in the bagging room. · Pay him double → KNOWS? / Tell him who we are → fear, KNOWS / Move everything tonight → $, safe
-C03 · N1 · The power is off in the whole street. · Generator → $, noise / Work by candle → bagging − / A day off → bagging −, loy +
-C04 · I2 · A letter for "the men in number 12", no stamp. · Open it → a warning or a joke / Watch the box → who brings it / Burn it → nothing
-C05 · B2 · A bagger cut himself badly. · Our doctor → $, no questions / The hospital → lead? / A bandage → hurt longer, loy −
-C06 · N2 · Three grams are missing every night. · New scales → $ / Weigh everybody → loy −, found / Weigh one → found?
-C07 · N1 · The landlord wants to show the flat to a buyer. · Buy it ourselves → $$$, safe / Empty it for a day → bagging − / A dog that hates landlords → he gives up
-C08 · T3 · Somebody tried the back door at four in the morning. · A new door → $ / Sit up three nights → a name or nothing, B? / Move the cash → safe
-C09 · N1 · Rats in the wall eat through the wrapping. · Poison → $ / A cat → loy + / New hiding place → a day
-C10 · I2 · The man from the gas company does not know the gas company's name. · Keep him talking → who he is / No entry → heat + / Let him see an empty flat → they lose interest
-C11 · N2 · A bagger's cousin sleeps on the sofa, "only this week". · Out → loy − / Put him to work → a hand, KNOWS / Pay his hotel → $
-C12 · B2 · Two baggers fought over the radio. · Both home → bagging − / Two radios → $, loy + / Hit the louder one → fear +, loy −
-C13 · L1 · Behind the tiles: a box of old coins. · Sell → +$ / Give it to the finder → loy + / Keep it → a trophy
-C14 · N2 · The bin men found the wrong bag. · Buy it back → $ / A friend at the depot → monthly $, no trash pulls / Hope → lead?
-C15 · I3 · A drone hangs over the yard. · Shoot it → heat +, a rival's or the police's / Hang out washing → they see nothing / Follow it home → who flies it
-C16 · N1 · The house next door is for sale. · Buy → $$$, a wall we can use / Send a friend → a quiet neighbour / Leave it → anybody comes
-C17 · T2 · One of ours owes {g} from a card game; they wait outside. · Pay it → $, he owes us / Send him out → loy −, B? / Go out with him → fear +, {g} colder
-C18 · N2 · Summer: the smell reaches the street. · Filters → $ / A barbecue every night → block likes us / Move it for a month → a day, safe
-C19 · I2 · A bagger talks about "the house" in the bar. · Move him → crew −1 / A warning → loy − / Give him a wrong house to talk about → a false place
-C20 · N1 · The house has a birthday cake on the table and nobody worked. · Eat a piece → loy + / Back to work → loy − / Send a second cake → $, loy ++
-C21 · L2 · A runner of {g} brings his bag to the wrong door. · Keep it → +$$, grudge? / Give it back → {g} warmer / Follow him → their real house
-C22 · T3 · Bagging money burned in the oven, by mistake, he says. · Believe him → loy + / Search him → truth / Take it off his pay for a year → loy −
+C01 · N1 · The neighbour of {house} counts cars and writes in a notebook. / There is a lady at the window beside {house}. She has a notebook and good eyes. · A basket of fruit → −$, 70 in 100: heat −4. Else nothing / A visit → fear +1, 25 in 100: leaves a trace of ours. Else nothing / Ask what she needs → −$, heat −6
+C02 · N3 · A pipe bursts in {house}, and a plumber stands in the bagging room. / {house}: water from the ceiling, {kg} on the table, and a plumber in the door. · Pay him double → −$$, 35 in 100: the {g} learn where one of our houses is. Else nothing / Tell him who we are → fear +2, 50 in 100: the {g} learn where one of our houses is. Else nothing / Move everything tonight → −$$, sales −15% for a week
+C03 · N1 · The power is off in the whole street. {house} is dark. / No light in {house}, no scales, no music. · A generator → −$, heat +2 / Work by candle → sales −10% for a week / A day off → sales −10% for a week, everybody here: loyalty +3
+C04 · I2 · A letter for "the men in number 12" lies in {house}. No stamp. / Somebody pushed an envelope under the door of {house}. There is no name on it. · Open it → 50 in 100: we learn a name of the {g}. Else loyalty +1 / Watch the door → we learn a name of the {g} / Burn it → nothing
+C05 · B2 · {n} cut a hand badly in {house}. / There is blood on the scales of {house}. {n} holds a towel and says it is nothing. · Our doctor → −$, loyalty +4 / The hospital → 25 in 100: leaves a trace of ours. Else nothing, loyalty +3 / A bandage → hurt for 12 days, loyalty −4
+C06 · N2 · Three grams are missing every night in {house}. / The scales of {house} are honest. Somebody else is not. · New scales → −$ / Weigh everybody → everybody here: loyalty −3, +$ / Weigh one → 45 in 100: +$. Else loyalty −3
+C07 · N1 · The landlord wants to show {house} to a buyer on Thursday. / "Just ten minutes," says the landlord. He wants to walk a family through {house}. · Pay a year ahead → −$$$, loyalty +1 / Empty it for a day → sales −10% for a week / Borrow a dog that hates landlords → 70 in 100: everybody here: loyalty +2. Else heat +3
+C08 · T3 · Somebody tried the back door of {house} at four in the morning. / There are fresh marks on the back door of {house}. A crowbar, and patience. · A new door → −$$, the house is 6 harder to break into / Sit up three nights → 55 in 100: we learn a name of the {g}, fear +1. Else hurt for 7 days / Move the cash → −$
+C09 · N1 · Rats in the wall of {house} eat through the wrapping. / Something in the wall of {house} is very fat and very happy. · Poison → −$ / A cat → everybody here: loyalty +3 / A new hiding place → sales −5% for a week
+C10 · I2 · The man from the gas company does not know the name of the gas company. / He wants to read the meter of {house}. {n} asks which company sent him. He looks at his sleeve. · Keep him talking → we learn a name of the {g} / No entry → heat +3 / Let him see an empty room → heat −5
+C11 · N2 · {n}'s cousin sleeps on the sofa of {house}, "only this week". / There is a stranger on the sofa of {house}. "My cousin," says {n}. "Only this week." · Out → loyalty −4 / Put him to work → a new hand: a bagger, 20 in 100: the {g} learn where one of our houses is. Else nothing / Pay his hotel → −$, loyalty +3
+C12 · B2 · Two of ours fought over the radio in {house}. / One wanted football, one wanted opera. {house} has no radio now. · Both home → sales −10% for a week / Two radios → −$, everybody here: loyalty +3 / Shout at the louder one → fear +1, everybody here: loyalty −3
+C13 · L1 · Behind the tiles of {house} stands a box of old coins. / {n} hung up a mirror in {house}, and a tin box fell out of the wall. · Sell → +$$ / Give it to {n} → loyalty +8 / Keep it → a trophy for the wall
+C14 · N2 · The bin men took the wrong bag from {house}. / The wrong bag went out with the garbage of {house}. The truck is gone. · Buy it back → −$$ / A friend at the depot → −$ a month, for a year, heat −5 / Hope → 35 in 100: leaves a trace of ours, heat +3. Else nothing
+C15 · I3 · A drone hangs over the yard of {house}. / It hums, it has a small red light, and it likes {house}. · Shoot it → heat +4, fear +1 / Hang out washing → heat −3 / Follow it home → we learn a name of the {g}
+C16 · N1 · The house next to {house} is for sale. / There is a sign in the garden beside {house}: FOR SALE. · Rent it → −$$$, the house is 8 harder to break into / Send a friend → −$, heat −5 / Leave it → 50 in 100: nothing. Else heat +3
+C17 · T2 · {n} owes the {g} from a card game. They wait outside {house}. / Two men of the {g} lean on a car before {house}. {n} knows how much, and why. · Pay it → −$$, loyalty +6, the {g} +3 / Send him out → loyalty −8, 40 in 100: hurt for 10 days. Else nothing / Go out with him → fear +2, loyalty +5, the {g} −6
+C18 · N2 · It is summer, and the smell of {house} reaches the street. / Thirty-five degrees. Everybody on the street knows what {house} smells of. · Filters → −$, heat −3 / A barbecue every night → −$, our hold on the quarter +1, everybody here: loyalty +2 / Move it for a month → sales −10% for 2 weeks
+C19 · I2 · {n} talks about "the house" in the bar. / The barman says good evening and asks how things are in {house}. {n} looks at the floor. · Move him for two weeks → away for 14 days / A warning → loyalty −4 / A wrong house to talk about → the next raid on us hits an empty house, loyalty +2
+C20 · N1 · There is a birthday cake on the table of {house}. Nobody has worked. / {house} smells of candles. {n} is a year older and the scales are cold. · Eat a piece → everybody here: loyalty +3 / Back to work → everybody here: loyalty −4 / Send a second cake → −$, everybody here: loyalty +6
+C21 · L2 · A runner of the {g} brings his bag to the wrong door: {house}. / He rang, he said the word, he handed over a bag. Then he saw that this was {house}. · Keep it → +$$$, the {g} −10 / Give it back → the {g} +10 / Follow him → we learn a place of the {g}
+C22 · T3 · {n} burned a week of money in the oven of {house}. By mistake, he says. / There is ash in the oven of {house}. {n} swears the money was hidden there, and that nobody told the cook. · Believe him → −$$, loyalty +8 / Search him → 40 in 100: +$, loyalty −10. Else loyalty −5 / Take it off his pay for a year → +$, loyalty −7
 
 ## Safe houses (8)
-D01 · N1 · The man in hiding wants to see his wife. · One hour, by night → loy +, KNOWS? / A phone call → loy ?, trace? / No → loy −
-D02 · N1 · The tenant upstairs brings soup every day and looks round. · Take the soup → she is a friend / Talk at the door → nothing / Give her a radio → $, she hears less
-D03 · I2 · Police knock at every door about a stolen dog. · Open with a smile → ? / Nobody home → heat + / Find the dog → fav of the street
-D04 · B1 · The hidden man slipped in the shower. · Our doctor → $ / Ice → hurt / Hospital under a false name → lead?
-D05 · N2 · He has painted his own portrait on the wall. · Paint it over → loy − / Hang a curtain → nothing / Keep it → a trophy of this house
-D06 · T3 · A car sits in the street that nobody here knows. · Out through the cellar → safe, the house is burned / Wait → ? / Bring the driver a coffee → who he is
-D07 · I2 · The hidden man talks in his sleep, names and streets. · Another room → nothing / Write it down → a crime of THEIRS? / Wake him → loy −
-D08 · L1 · He taught himself to cook. The street smells of Naples. · Hire him for our kitchen → a cook for a shop / Eat → loy + / Windows shut → safe
+D01 · N1 · {n} lives in {house} and wants to see the family for one hour. / It has been weeks in {house}. {n} asks for one hour at home. · One hour, by night → loyalty +7, 20 in 100: the {g} learn where one of our houses is. Else nothing / A phone call → loyalty +3, 15 in 100: heat +3. Else nothing / No → loyalty −5
+D02 · N1 · The tenant upstairs brings soup to {house} every day, and looks round. / There is soup again. She stands in the door of {house} and counts the shoes. · Take the soup → loyalty +2, heat −2 / Talk at the door → nothing / Give her a radio → −$, heat −4
+D03 · I2 · The police knock at every door of {s} about a stolen dog. Now it is {house}. / "Have you seen this dog?" There are two officers before {house}. {n} has seen it: it sleeps in the kitchen. · Open with a smile → 70 in 100: nothing. Else heat +5 / Nobody home → heat +3 / Find the dog → our hold on the quarter +1, honour +1
+D04 · B1 · {n} slipped in the shower of {house}. / A crash in {house}, then words that no saint should hear. It was {n}, and the soap. · Our doctor → −$, loyalty +3 / Ice → hurt for 9 days / A hospital, under a false name → 20 in 100: leaves a trace of ours. Else nothing, loyalty +2
+D05 · N2 · {n} has painted a portrait of himself on the wall of {house}. / {house} has a new picture, two metres high. It is {n}, with a crown. · Paint it over → loyalty −5 / Hang a curtain → nothing / Keep it → a trophy for the wall, loyalty +4
+D06 · T3 · A car stands before {house} that nobody here knows. / Second night, same car, before {house}. {n} has moved away from the window. · Out through the cellar → −$, heat −4 / Wait → 55 in 100: nothing. Else the {g} learn where one of our houses is / Bring the driver a coffee → we learn a name of the {g}
+D07 · I2 · {n} talks in his sleep in {house}. Names, streets. / The wall of {house} is thin, and {n} dreams aloud. · Another room → nothing / Write it down → 60 in 100: a crime of the {g} for our Crime Book. Else loyalty −3 / Wake him → loyalty −2
+D08 · L1 · {n} learned to cook in {house}. The street smells of Naples. / Nobody in {house} is hungry any more. {n} makes the sauce for four hours. · Send a pot to our kitchen → +$ clean, loyalty +5 / Eat → everybody here: loyalty +4 / Windows shut → heat −2
 
 ## Guards of every place (18)
-E01 · N2 · He slept, and the back door stood open. · Home → a guard less / A fine → loy − / A warning → may happen again
-E02 · I2 · A friendly stranger brought the night shift pizza, three nights running. · Take no more → safe / Ask him in → who he is / Follow him → who sent him
-E03 · N1 · The dog bit the postman. · Pay him → $ / Say sorry with a bottle → nothing / Blame another dog → ?
-E04 · B2 · Somebody threw stones at the gatehouse. · After them → hurt? or a name / Lights on → $ / Let it be → fear −
-E05 · N1 · The guards play cards for their wages; one lost a month. · Give it back → loy + / Forbid cards → loy − / Play with them → a laugh, $?
-E06 · I3 · A guard was offered three months' pay for ten minutes of blindness. He told us. · Reward him → $, loy ++ / Let him accept → we wait for them / Change all shifts → safe
-E07 · N1 · The night shift wants a heater. · Buy → $, loy + / Blankets → loy ? / Winter ends → loy −
-E08 · T3 · A red dot moved over the wall for a second. · Everybody inside → a night lost / Search the roof opposite → a name? / A decoy in the chair → we learn if they mean it
-E09 · N2 · Two guards wear the same boots as the thieves on the camera. · Ask → truth? / Compare the soles → truth / Forget it → may come back
-E10 · B2 · A guard fell from the ladder changing the camera. · Our doctor → $, hurt / Pay his month → $, loy + / Give him a desk → a man for the screens
-E11 · I2 · The camera shows the same moth for six hours: it is a loop. · Say nothing and wait → we catch them / Change the system → $ / Ask the installer → who paid him
-E12 · N1 · He lets his girlfriend in "only for a minute". · Forbid it → loy − / Meet her → fine, or somebody's sister / Move him to the gate → nothing
-E13 · L1 · The guard dog had a night out; a breeder pays for the result. · Sell → +$ / Keep one → a dog for the house / Give one to a chief → fav
-E14 · N2 · His brother works for {g}. He never said so. · Trust him → loy ++, risk / Another house → safe / Use the brother → an ear?
-E15 · B3 · A drunk drove through the gate. · New gate → $ / Make him pay → +$, lead? / A stronger gate → $$, defence +
-E16 · I2 · Somebody left a teddy bear at the gate. It has a lens. · Turn it to the wall → they know / Let it see what we like → a false picture / Trace it → who
-E17 · T2 · "Quit, or we visit you at home," says a voice on his phone. · Move him and his wife → $$, loy ++ / Trace the call → who / Let him quit → a guard less, fear −
-E18 · N1 · He writes poems on the shift list. · Read them → loy + / A clean list → nothing / Print one in our paper → image +, loy ++
+E01 · N2 · {n} slept, and the back door of {house} stood open. / At five in the morning the back door of {house} was open and {n} was snoring. · Send him home → one guard less / A fine → loyalty −5, +$ / A warning → loyalty +2, 30 in 100: in 40 days: $ goes missing. Else nothing
+E02 · I2 · A friendly stranger brought pizza to {house}, three nights running. / Pepperoni again. The night shift of {house} likes the man. {n} does not. · Take no more → everybody here: loyalty −1 / Ask him in → we learn a name of the {g} / Follow him → 60 in 100: we learn a place of the {g}. Else heat +2
+E03 · N1 · The dog of {house} bit the postman. / The postman stands before {house} with half a trouser leg. The dog looks proud. · Pay him → −$ / A bottle and an apology → loyalty +1 / Blame another dog → 50 in 100: nothing. Else heat +3
+E04 · B2 · Somebody threw stones at {house}. / Two windows of {house} are gone. {n} holds a stone with a note: "Soon." · After them → 50 in 100: we learn a name of the {g}. Else hurt for 8 days / Lights on → −$, heat −1 / Let it be → fear −1
+E05 · N1 · The guards of {house} play cards for their wages. {n} lost a month. / {n} owes the night shift of {house} everything but the shoes. · Give it back → everybody here: loyalty +4 / Forbid cards → everybody here: loyalty −3 / Play with them → 50 in 100: +$, everybody here: loyalty +2. Else −$, everybody here: loyalty +5
+E06 · I3 · {n} was offered three months' pay for ten minutes of blindness at {house}. He told us. / "Ten minutes," said the voice. "Look the other way at {house}." {n} came straight to us. · Reward him → −$$, loyalty +12 / Let him say yes → we learn a name of the {g}, a crime of the {g} for our Crime Book, loyalty +4 / Change all shifts → the house is 4 harder to break into, everybody here: loyalty −2
+E07 · N1 · The night shift of {house} wants a heater. / {n} guards {house} in two coats and somebody's hat. · Buy one → −$, everybody here: loyalty +4 / Blankets → everybody here: loyalty +1 / Winter ends → everybody here: loyalty −4
+E08 · T3 · A red dot moved over the wall of {house} for a second. / {n} saw it twice: a small red dot, and then no dot. · Everybody inside → heat −2, fear −1 / Search the roof opposite → 55 in 100: we learn a name of the {g}. Else hurt for 9 days / A decoy in the chair → the {g} −3, we learn a name of the {g}
+E09 · N2 · {n} wears the same boots as a thief on the camera of {house}. / The camera of {house} shows a thief from the knees down. {n} has those boots. · Ask → 60 in 100: loyalty +2. Else loyalty −8, +$ / Compare the soles → 75 in 100: loyalty +4. Else loyalty −9, +$ / Forget it → 25 in 100: in 60 days: $ goes missing. Else nothing
+E10 · B2 · {n} fell from the ladder while changing the camera of {house}. / The camera of {house} works. {n} does not: the ladder was older than the house. · Our doctor → −$, hurt for 10 days, loyalty +3 / Pay a month at home → −$$, hurt for 20 days, loyalty +8 / A desk and six screens → the house is 4 harder to break into, loyalty +2
+E11 · I2 · The camera of {house} shows the same moth for six hours. It is a loop. / {n} has watched one moth since midnight. Somebody fooled the camera of {house}. · Say nothing and wait → we learn a name of the {g}, fear +1 / Change the system → −$$, the house is 5 harder to break into / Ask the installer → a new contact: an alarm installer
+E12 · N1 · {n} lets a visitor into {house}, "only for a minute". / There is perfume in the gatehouse of {house}. {n} can explain. · Forbid it → loyalty −5 / Meet the visitor → 80 in 100: loyalty +4. Else the {g} learn where one of our houses is / Move {n} to the gate → loyalty −1
+E13 · L1 · The guard dog of {house} had a night out. A breeder pays for the result. / Five puppies in {house}, and a breeder at the door with an envelope. · Sell them → +$ / Keep one → the house is 3 harder to break into, everybody here: loyalty +2 / Give one to the {g} → the {g} +8
+E14 · N2 · {n}'s brother works for the {g}. He never said so. / A photograph of a wedding: {n}, and beside him a brother in the colours of the {g}. · Trust him → loyalty +10, 15 in 100: the {g} learn where one of our houses is. Else nothing / Another house for him → one guard less / Use the brother → we learn a name of the {g}, the {g} −2
+E15 · B3 · A drunk drove through the gate of {house}. / There is a station wagon in the hall of {house}. The driver asks for the bill. · A new gate → −$ / Make him pay → +$$, 25 in 100: leaves a trace of ours. Else nothing / A stronger gate → −$$, the house is 8 harder to break into
+E16 · I2 · Somebody left a teddy bear at the gate of {house}. It has a lens. / {n} found a bear before {house}. It looks at everybody. · Turn it to the wall → nothing / Let it see what we like → the next raid on us hits an empty house / Trace it → we learn a name of the {g}
+E17 · T2 · "Quit, or we visit you at home," says a voice on {n}'s phone. / {n} played us the message. They know the street, the car and the name of the dog. · Move him and his family → −$$, loyalty +14 / Trace the call → we learn a name of the {g} / Let him quit → one guard less, fear −1
+E18 · N1 · {n} writes poems on the shift list of {house}. / "Night, and the gate, and I." The shift list of {house} rhymes since Monday. · Read them → loyalty +4 / A clean list, please → nothing / Print one in our paper → public image +1, loyalty +9
 
 ## Chauffeurs and vans, by the kilos on board (28)
 **1 to 5 kg**
-F01 · N1 · A tail light is out and a patrol car sits behind him. · Pull over calmly → ? / Into the car wash → safe, late / Call our man at the station → an official's price
-F02 · N1 · He stopped for a sandwich and locked the key in the car. · A locksmith → $, KNOWS? / Break the window → $ / Our man with a wire → an hour
-F03 · N1 · A traffic warden writes a ticket on the wrong car: ours. · Take it → $ / Argue → heat + / A smile and a story → ?
-F04 · I1 · The petrol station's man says somebody asked for this car. · Another car → $ / Ask how he looked → a name? / Let them ask → KNOWS?
-F05 · B1 · A cyclist hit the door. · Pay him now → $ / An ambulance → seen? / Drive on → lead?
-F06 · N1 · He took his mother along to the drop. · Drop her first → late / Let her sit → loy +, a laugh / Forbid it → loy −
-F07 · L1 · He won a radio quiz while driving. · Let him collect it → +$, his name on air / A cousin collects → +$ / Hang up → loy −
+F01 · N1 · A tail light is out, and a patrol car sits behind {n} with {kg}. / {n} counts three things: {kg}, one dead tail light, one patrol car. · Pull over calmly → 70 in 100: nothing. Else the load is lost, heat +4 / Into the car wash → 1 day late / Call our man at the station → −$$, heat −3
+F02 · N1 · {n} stopped for a sandwich and locked the key in the car. With {kg}. / The sandwich is good. The key lies on the seat, beside {kg}. · A locksmith → −$, 15 in 100: heat +4. Else nothing / Break the window → −$ / Our own man with a wire → 1 day late
+F03 · N1 · A traffic warden writes a ticket on the wrong car: ours, with {kg} inside. / {n} comes back to a ticket and a warden who loves his work. In the boot: {kg}. · Take it → −$ / Argue → heat +4 / A smile and a story → 65 in 100: loyalty +2. Else heat +3
+F04 · I1 · The man at the petrol station says that somebody asked for {n}'s car. / "Two men, a photo of your plate," says the man at the pump to {n}. · Another car → −$, heat −3 / Ask how they looked → we learn a name of the {g} / Let them ask → 30 in 100: the {g} learn where one of our houses is. Else nothing
+F05 · B1 · A cyclist hit the door of {n}'s car. / {n} opened the door and a cyclist came through it. On the seat lie {kg}. · Pay him now → −$ / An ambulance → 25 in 100: heat +5. Else honour +1 / Drive on → 35 in 100: leaves a trace of ours. Else nothing, honour −1
+F06 · N1 · {n} took his mother along to the drop. / On the seat beside {kg} sits an old lady with a handbag. {n}: "She wanted to see the sea." · Drop her first → 1 day late / Let her sit → loyalty +5 / Forbid it → loyalty −4
+F07 · L1 · {n} won a radio quiz while driving {kg} through town. / "What is your name, caller?" {n} knew the capital of Peru, and has {kg} in the boot. · Let him collect it → +$, loyalty +4, heat +2 / A cousin collects → +$ / Hang up → loyalty −3
 **5 to 25 kg**
-F08 · I2 · A woman he likes asked for a lift; she sits beside the bag. · Drop her at once → loy − / Drive on → KNOWS? / Ask who sent her → truth?
-F09 · N2 · The boot will not open at the drop. · Break it → $ / Drive back → a day / Leave the whole car → $$, safe
-F10 · N2 · A friend in uniform waves him over to chat. · Chat → ? / A sick aunt → ? / Give him tickets for the match → $, fav
-F11 · B2 · He was hit from behind; the other driver wants the police. · Pay cash → $$ / "My fault, my friend" → $ / Leave the car, take the bag → a car less
-F12 · I2 · The receiver is not the man he knows. · Drive away → a day, safe / Ask for the word → truth / Hand it over → lost?
-F13 · N2 · He counts one packet too few. · Count again at the house → truth / He pays → loy − / Search the car → found under the seat
-F14 · T2 · Two mopeds take turns behind him. · Into a car park → ? / Straight to our house with guards → B? for them / Throw the bag to {n} on a bridge → ?, tale
+F08 · I2 · Somebody {n} likes asked for a lift and sits beside the bag with {kg}. / {n} has company in the car, a nice smile, and {kg} between them. · Drop the passenger at once → loyalty −3 / Drive on → loyalty +2, 30 in 100: the {g} learn where one of our houses is. Else nothing / Ask who sent them → we learn a name of the {g}
+F09 · N2 · The boot will not open at the drop. {kg} are in it. / Three men, one crowbar, one boot, {kg}. It does not move. · Break it → −$ / Drive back → 1 day late / Leave the whole car → −$$
+F10 · N2 · A friend in uniform waves {n} over to chat. {kg} on board. / An old school friend of {n}, now a policeman, wants to hear everything. Behind the seat: {kg}. · Chat → 75 in 100: loyalty +1. Else heat +6 / A sick aunt → 85 in 100: nothing. Else heat +4 / Tickets for the match → −$, a police officer owes us a favour
+F11 · B2 · {n} was hit from behind. The other driver wants the police. / A bang, broken glass, a man with a phone. {n} has {kg} on board. · Pay cash → −$$ / "My fault, my friend" → −$, 20 in 100: heat +4. Else nothing / Leave the car, take the bag → −$$, 1 day late
+F12 · I2 · The receiver of {kg} is not the man {n} knows. / {n} looks at the man, the man looks at {kg}. "He is ill," he says. "I am his brother." · Drive away → 1 day late / Ask for the word → 80 in 100: nothing. Else we learn a name of the {g}, 1 day late / Hand it over → 40 in 100: the load is lost. Else nothing
+F13 · N2 · {n} counts one packet too few. / There should be more. {n} counts {kg} for the third time. · Count again at the house → 1 day late / He pays → +$, loyalty −5 / Search the car → 70 in 100: loyalty +2. Else 10% of the load is lost
+F14 · T2 · Two mopeds take turns behind {n}, who carries {kg}. / A red moped, a black moped, a red moped. {n} knows this song, and has {kg} on board. · Into a car park → 60 in 100: 1 day late. Else half of the load is lost / Straight to a house of ours → fear +1, we learn a name of the {g} / Throw the bag from a bridge to our man → 70 in 100: a story he will tell, loyalty +4. Else the load is lost
 **25 to 100 kg**
-F15 · I3 · The same grey car, three turns long. · Lose them → escape? / To a false address → a false place / Stop and look them in the eye → who, B?
-F16 · N3 · A smell in the van; the dog at the crossing sits down. · Say it is the dog's lunch → ? / Leave the van → load lost / Our man at the station → an official's price
-F17 · N2 · Engine warning, and the garage closes in ten minutes. · A garage of ours → a day / Any garage → KNOWS? / Drive on → stops halfway?
-F18 · B3 · He fell asleep and woke in a field. · Another car to fetch it → $, late / A farmer with a tractor → $, KNOWS? / He carries it → tale, hurt
-F19 · T3 · "Leave the van and walk, and you go home tonight." · Leave it → load lost, he lives / Put his foot down → escape? hurt?, tale / Talk → who they are
-F20 · I2 · The motorway camera flashed twice. · A friend in the office → $ / Burn the van → a van less / Wait → lead?
-F21 · N2 · Two loads, one car park, identical vans. He took the wrong one. · Swap back tonight → ? / Look what is inside → L or trouble / Send the other driver a note → {g} or an honest baker
+F15 · I3 · The same grey car, three turns long. {n} carries {kg}. / Left, left, left, and the grey car is still behind {n} and {kg}. · Lose them → 65 in 100: he learns from it. Else half of the load is lost, heat +3 / Drive to a false address → the next raid on us hits an empty house, 1 day late / Stop and look them in the eye → we learn a name of the {g}, 30 in 100: hurt for 10 days. Else fear +1
+F16 · N3 · A smell in the van, and the dog at the crossing sits down beside {kg}. / The dog of the police sits down next to {n}'s van and looks happy. {kg}. · Say it is the dog's lunch → 35 in 100: loyalty +4. Else the load is lost, heat +6 / Leave the van → the load is lost, loyalty +3 / Our man at the station → −$$
+F17 · N2 · The engine warning is on, and the garage closes in ten minutes. {kg} on board. / Smoke, a yellow light and {kg}. {n} is not a mechanic. · A garage of ours → 1 day late / Any garage → −$, 25 in 100: the {g} learn where one of our houses is. Else nothing / Drive on → 60 in 100: nothing. Else 3 days late
+F18 · B3 · {n} fell asleep at the wheel and woke in a field with {kg}. / Corn to the left, corn to the right, and {n} in the middle with {kg}. · Another car to fetch it → −$, 1 day late / A farmer with a tractor → −$, 25 in 100: the {g} learn where one of our houses is. Else nothing / He carries it → hurt for 6 days, loyalty +3, a story he will tell
+F19 · T3 · "Leave the van and walk, and you go home tonight," they tell {n}. In the van: {kg}. / Two men with scarves, one shotgun, and {n} with {kg}. They are polite. · Leave it → the load is lost, loyalty +3 / Foot down → 55 in 100: a story he will tell, loyalty +5, fear +1. Else the load is lost, hurt for 21 days / Talk → we learn a name of the {g}, 50 in 100: nothing. Else half of the load is lost
+F20 · I2 · The motorway camera flashed twice at {n}, with {kg} in the van. / Two flashes. Somewhere there is a fine picture of {n} and the van with {kg}. · A friend in the office → −$$, heat −3 / Another van → −$$, loyalty +1 / Wait → 30 in 100: leaves a trace of ours, heat +3. Else nothing
+F21 · N2 · There were two loads and one car park, with identical vans. {n} took the wrong one. / {n} opened the van to find 900 baguettes. Somebody else has {kg}. · Swap back tonight → 80 in 100: 1 day late. Else the load is lost / Send the other driver a note → 2 days late, 50 in 100: honour +1. Else the {g} +5 / Sell the bread and look for ours → +$ clean, 2 days late
 **Over 100 kg**
-F22 · T4 · A roadblock 800 metres ahead that was not there this morning. · Turn round → ? / Pay → $$$ / Leave the van and walk → load lost, he is free
-F23 · T4 · The helicopter has been above him for six minutes. · Into the tunnel and stop → ? / Split at the junction → half safe / Drive exactly 90 → ?
-F24 · I3 · Only four people knew this road. Somebody waits on it. · Turn off → safe / Let an empty car go first → who waits / Ask the four → the rat?
-F25 · B4 · The convoy's first car is burning. · Drive through → hurt?, load safe / Everybody back → a day / Fight → hurt?, a right against them
-F26 · N3 · The weighbridge says 140 kg too much. · Blame the olives → ? / Pay the clerk → $$ / Unload in a barn → KNOWS?
-F27 · I4 · He says a detective offered him ten years less. He came to us first. · Reward him → $$, loy ++ / Let him say yes → a false informant (C2) / Take him off the road → safe, loy −
-F28 · N3 · A bridge is closed; the only other road goes through {g}'s streets. · Ask {g} for passage → $$, {g} warmer / Go fast, by night → ? / Wait two days → late
+F22 · T4 · There is a roadblock 800 metres ahead that was not there this morning. {n} carries {kg}. / Blue lights on the hill. Behind {n}: {kg}. Ahead: 800 metres. · Turn round → 60 in 100: 2 days late. Else the load is lost, heat +8 / Pay → −$$$ / Leave it and walk → the load is lost, loyalty +4
+F23 · T4 · The helicopter has been above {n} for six minutes. {kg}. / {n} drives, the helicopter flies, and between them are {kg}. · Into the tunnel and stop → 60 in 100: 1 day late, a story he will tell. Else the load is lost, heat +6 / Split the load at the junction → half of the load is lost / Drive exactly at the limit → 50 in 100: nothing. Else the load is lost, heat +5
+F24 · I3 · Only four people knew {n}'s road. Somebody waits on it. {kg} on board. / A car without lights stands on a road that is on no map. {n} has {kg}. · Turn off → 1 day late / Let an empty car go first → we learn a name of the {g}, 1 day late / Ask the four → we learn if one of ours talks, 1 day late
+F25 · B4 · The first car of {n}'s convoy is burning. {kg} are in the second. / Fire on the road, shots from the left. {n} has {kg} and ten seconds. · Drive through → 35 in 100: hurt for 21 days, fear +2. Else fear +2 / Everybody back → 2 days late / Fight → fear +3, the {g} −10, 45 in 100: hurt for 28 days. Else loyalty +5
+F26 · N3 · The weighbridge says {n} is 140 kg too heavy. {kg} are not on the paper. / A clerk, a scale and a number that is wrong by 140. {n} smiles. · Blame the olives → 55 in 100: nothing. Else half of the load is lost / Pay the clerk → −$$ / Unload in a barn → 1 day late, 25 in 100: the {g} learn where one of our houses is. Else nothing
+F27 · I4 · {n} says a detective offered ten years less. He came to us first. / "They know my road," says {n}. "They gave me a number to call. Here it is." · Reward him → −$$, loyalty +15 / Let him say yes → he becomes our false informant, loyalty +3 / Take him off the road → away for 30 days, loyalty −4
+F28 · N3 · A bridge is closed. The only other road goes through the streets of the {g}. {n} has {kg}. / The river is wide, the bridge is shut, and the detour belongs to the {g}. · Ask the {g} for passage → −$$, the {g} +8 / Go fast, by night → 60 in 100: he learns from it. Else half of the load is lost, the {g} −6 / Wait two days → 2 days late
 
 ## Truckers (20)
-G01 · N1 · The scale at the state line says 90 kg too much. · Pay the clerk → $ / Blame the olives → ? / Back road → a day
-G02 · I2 · A hitchhiker of a motor club saw the broken seal. · Money → $, silent? / A job → a new hand / A long walk → KNOWS
-G03 · N1 · Forty tons of ripe tomatoes and a broken cooler. · Sell them at the roadside → +$ / Give them to a kitchen → Honour + / Let them rot → a smell no dog likes
-G04 · N2 · The logbook shows him in two states at once. · A new book → $ / A friend at the office → fav used / Hope → lead?
-G05 · B2 · A fight at the truck stop over a parking place. · Leave → late / Stand his ground → hurt?, name + / Coffee for all → a warning on channel nineteen
-G06 · I2 · Other truckers talk of a new check at the pass. · Around it → a day / Wait → two days / Ask what they look for → we learn it
-G07 · N1 · The dog of the trucker before him is still in the cab. · Keep it → loy + / A shelter → nothing / Give it to our guards → a dog
-G08 · T3 · A pick-up drives beside him and points at the verge. · Brake hard → escape? / Pull over → load lost? / Ram it → hurt?, tale
-G09 · N1 · He is paid in frozen fish. · Our restaurant takes it → +$ / Send it back → cash later / Give it to the harbour → block likes us
-G10 · N2 · Customs wants the papers in French. · Our clerk → $ / A bottle → ? / Turn round → two days
-G11 · I2 · The depot's new boss counts our pallets himself. · Invite him → an official's price / Another depot → $ / Let him count olives → he stops
-G12 · L2 · A trailer stands on the lot for a year and nobody asks. · Look inside → goods +$$ / Ask its owner → fav / Leave it → nothing
-G13 · N1 · Snow. The road is closed behind and in front of him. · Wait → late / Walk to the inn → loy + / Chains → ?, tale
-G14 · B2 · A pallet fell on his foot. · Our doctor → $, hurt / The hospital → lead? / He drives on → hurt longer, loy −
-G15 · I3 · Somebody fixed a small box under the axle. · Onto another truck → they follow bananas / Leave it on, change the load → a bait run / Tear it off → they know
-G16 · N1 · His wife rides along and wants to see the sea. · A detour → a day, loy ++ / Next time → loy − / Tickets for both → $, loy +
-G17 · N2 · Fuel thieves emptied the tank. · Fill up → $ / Wait for them → B?, +$ / A lock on the tank → $
-G18 · T2 · A union man says no truck leaves without his stamp. · Pay → $ / A seat at our table → fav / Drive at night → ?
-G19 · N1 · He gave the load to the right firm in the wrong town. · Fetch it → $, late / Sell it there → −$, a new buyer? / Let him explain → a laugh, loy ?
-G20 · I2 · At the border the officer writes his plate by hand. · New plates → $ / Ask our man why → we learn it / Change the driver → safe
+G01 · N1 · The scale at the state line says {n} is 90 kg too heavy. / "Ninety kilos too much," says the scale to {n}. In a hollow floor lie {kg}. · Pay the clerk → −$ / Blame the olives → 60 in 100: nothing. Else 2 days late, heat +3 / A back road → 1 day late
+G02 · I2 · A hitchhiker from a motor club saw the broken seal on {n}'s truck. / {n} gave a lift to a man in a leather vest. He looked at the seal for a long time. · Money → −$, 25 in 100: the {g} learn where one of our houses is. Else nothing / A job → a new hand: a dealer / A long walk home → fear +1, 40 in 100: the {g} learn where one of our houses is. Else nothing
+G03 · N1 · {n} has forty tons of ripe tomatoes and a broken cooler. / The cooler died in the desert. {n}'s tomatoes are getting ideas. · Sell them at the roadside → +$ / Give them to a kitchen → honour +2 / Let them rot → heat −4, loyalty −1
+G04 · N2 · The logbook shows {n} in two states at once. / On Tuesday at noon {n} was in two places. The logbook has it in writing. · A new book → −$ / A friend at the office → we owe an office clerk a favour / Hope → 35 in 100: leaves a trace of ours. Else nothing
+G05 · B2 · A fight at the truck stop over a parking place. {n} is in it. / There is one free place, and two drivers with forty tons each. {n} is one of them. · Leave → 1 day late / Stand his ground → respect +1, 35 in 100: hurt for 10 days. Else nothing / Coffee for all → −$, heat −4
+G06 · I2 · Other truckers tell {n} of a new check at the pass. / "They open everything at the pass," says the radio to {n}. He carries {kg}. · Around it → 1 day late / Wait → 2 days late, heat −3 / Ask what they look for → 70 in 100: he learns from it. Else heat +2
+G07 · N1 · The dog of the trucker before {n} is still in the cab. / {n} got the truck, the keys, and a dog named Diesel. · Keep it → loyalty +5 / A shelter → loyalty −1 / Give it to our guards → the house is 3 harder to break into, loyalty +1
+G08 · T3 · A pick-up drives beside {n} and points at the verge. In the truck: {kg}. / A pick-up, two men, one arm out of the window. "Stop," it says to {n}. · Brake hard → 60 in 100: 1 day late. Else half of the load is lost / Pull over → 35 in 100: nothing. Else the load is lost / Ram it → 60 in 100: a story he will tell, fear +2. Else hurt for 18 days, half of the load is lost
+G09 · N1 · {n} is paid in frozen fish. / "No cash," said the customer, "but cod." {n} has four tons of it. · Our kitchens take it → +$ clean / Send it back → in 20 days: +$ / Give it to the harbour → honour +1, a dock worker owes us a favour
+G10 · N2 · Customs wants {n}'s papers in French. / A new officer, an old rule, and {n} with the wrong language. · Our clerk → −$ / A bottle → 55 in 100: nothing. Else 2 days late / Turn round → 2 days late
+G11 · I2 · The new boss of the depot counts {n}'s pallets himself. / He is thirty, he has a tablet, and he counts everything {n} brings. · Invite him → −$$, a freight forwarder owes us a favour / Another depot → −$ / Let him count olives → 65 in 100: nothing. Else heat +4
+G12 · L2 · A trailer has stood on {n}'s lot for a year, and nobody asks for it. / There is grass under the wheels of a trailer beside {n}'s truck. The lock is rust. · Look inside → 70 in 100: +$$. Else nothing / Ask for its owner → a trucker owes us a favour / Leave it → nothing
+G13 · N1 · Snow. The road is closed behind {n}, and in front of him too. / White to the left, white to the right. {n} has a blanket, a radio and {kg}. · Wait → 2 days late / Walk to the inn → loyalty +4, 1 day late / Chains → 65 in 100: a story he will tell, loyalty +3. Else 3 days late
+G14 · B2 · A pallet fell on {n}'s foot. / The pallet weighs 300 kg. {n}'s foot does not. · Our doctor → −$, hurt for 10 days, loyalty +4 / The hospital → hurt for 10 days, 20 in 100: leaves a trace of ours. Else nothing / He drives on → hurt for 24 days, loyalty −5
+G15 · I3 · Somebody fixed a small box under the axle of {n}'s truck. / {n} looked for a noise and found a small black box with a light. · Onto another truck → heat −6 / Leave it on, change the load → the next raid on us hits an empty house, 1 day late / Tear it off → heat +2, fear +1
+G16 · N1 · Somebody at home wants to ride along with {n} and see the sea. / {n} has a second seat, a long road and somebody who has never seen the ocean. · A detour → 1 day late, loyalty +9 / Next time → loyalty −4 / A holiday for two → −$, loyalty +5
+G17 · N2 · Fuel thieves emptied {n}'s tank at night. / The tank is empty, the cap lies in the grass, and {n} is awake now. · Fill up → −$ / Wait for them → 55 in 100: +$, fear +1. Else hurt for 8 days / A lock on every tank → −$, loyalty +1
+G18 · T2 · A union man says no truck of {n}'s leaves without his stamp. / He has a stamp, a chair and all day. {n} has {kg} and an hour. · Pay → −$ / A seat at our table → −$$, an union boss owes us a favour / Drive at night → 60 in 100: nothing. Else 2 days late
+G19 · N1 · {n} brought the load to the right firm in the wrong town. / The name was right. The town was 200 km wrong. {n} has already unloaded. · Fetch it → −$, 2 days late / Sell it there → 20% of the load is lost, a new contact: an import-export broker / Let him explain → loyalty +2, 3 days late
+G20 · I2 · At the border the officer writes {n}'s plate down by hand. / Everybody else drove through. {n}'s number went into a little book. · New plates → −$, heat −3 / Ask our man why → −$, we learn a name of the {g} / Change the driver → away for 7 days
 
 ## Pilots (10)
-H01 · N2 · Fog, half a tank, and a second strip that belongs to somebody else. · Land there → KNOWS?, −fav / Turn back → a day / Go low → ?, tale
-H02 · N1 · Cows on the runway. · Wait → late / Wake them from the air → ? / Pay the farmer to move them for good → $
-H03 · I2 · The tower asks for the same number three times. · Repeat it calmly → ? / Another number → ? / Land elsewhere → a day
-H04 · B2 · A bird through the window. · Down at once → KNOWS? / Fly on with a scarf → hurt, tale / Throw weight off → half the load
-H05 · N1 · The mechanic wants a week for one screw. · Wait → late / Our own man → $ / Fly without it → ?
-H06 · T3 · Lights on the strip that should be dark. · Do not land → a day, safe / One round over it → we see who / Land → trap?
-H07 · I2 · A passenger list has one name too many. · Look at him → a stowaway or a spy / Call it off → a day / Fly with him → KNOWS
-H08 · L1 · From the air he sees a farm that is on no map. · Mark it → a rival place / Fly lower → which house / Say nothing → loy ?
-H09 · N2 · A storm sits on the only route. · Around it → $ / Wait → late / Through → ?, tale
-H10 · N1 · He asks to write our initials in the sky for Luis's birthday. · Yes → image +, loy + / Only a heart → a laugh / No → loy −
+H01 · N2 · Fog, half a tank, and a strip below {n} that belongs to somebody else. / {n} sees one light in the fog, and it is not ours. {kg} on board. · Land there → we owe a pilot a favour, 20 in 100: the {g} learn where one of our houses is. Else nothing / Turn back → 1 day late / Go low → 60 in 100: a story he will tell, loyalty +3. Else the load is lost
+H02 · N1 · There are cows on {n}'s runway. / {n} circles with {kg}. Below, forty cows are having breakfast. · Wait → 1 day late / Wake them from the air → 70 in 100: loyalty +2. Else hurt for 5 days / Pay the farmer to move them for good → −$
+H03 · I2 · The tower asks {n} for the same number three times. / "Say again," says the tower to {n}. And again. And again. · Repeat it calmly → 75 in 100: nothing. Else heat +6 / Give another number → 55 in 100: heat −3. Else heat +7 / Land elsewhere → 1 day late
+H04 · B2 · A bird came through {n}'s window. / There is a goose in the cockpit, and {n} has glass in his hair. · Down at once → 1 day late, 20 in 100: the {g} learn where one of our houses is. Else nothing / Fly on with a scarf → hurt for 8 days, a story he will tell, loyalty +3 / Throw weight off → half of the load is lost
+H05 · N1 · The mechanic wants a week for one screw of {n}'s plane. / It is a small screw. It comes from Kansas. {n} looks at the sky. · Wait → 4 days late / Our own man → −$ / Fly without it → 75 in 100: nothing. Else the load is lost, hurt for 14 days
+H06 · T3 · There are lights on the strip that should be dark. {n} is above it with {kg}. / Our strip is lit like a Christmas tree. {n} did not order that. · Do not land → 1 day late / One round over it → we learn a name of the {g}, 1 day late / Land → 45 in 100: nothing. Else the load is lost, heat +5
+H07 · I2 · The passenger list of {n} has one name too many. / Four seats, five names. {n} counts again. · Look at him → 50 in 100: we learn a name of the {g}. Else a new contact: an investor / Call it off → 1 day late / Fly with him → the {g} learn where one of our houses is
+H08 · L1 · From the air {n} sees a farm that is on no map. / {n} saw green roofs in a valley where there is nothing. · Mark it → we learn a place of the {g} / Fly lower → we learn a place of the {g}, heat +2 / Say nothing → loyalty +1
+H09 · N2 · A storm sits on the only route of {n}. / The radar is red from edge to edge. {n} has {kg} and a schedule. · Around it → −$ / Wait → 2 days late / Through → 60 in 100: a story he will tell, loyalty +4. Else half of the load is lost, hurt for 10 days
+H10 · N1 · {n} asks to write our initials in the sky for the birthday of Luis. / {n} has smoke, an idea and a free afternoon. · Yes → −$, public image +1, loyalty +5 / Only a heart → loyalty +2 / No → loyalty −3
 
 ## Ship and boat captains (12)
-I01 · T2 · A sailor found a bale and wants a share. · Pay → $ / Make him one of us → a hand / The sea is large → fear +, a body
-I02 · N1 · The harbour's crane is on strike. · Wait → late / By hand, by night → $, loy + / Soup for the strikers → fav of the union
-I03 · I2 · A fishing boat without nets keeps the same distance. · Change course → a day / Come closer → who / Fish → they lose interest
-I04 · N2 · A container with our seal stands on the wrong quay. · Fetch it by night → ? / A paper → $ / Let another firm open it → lead for them
-I05 · B2 · A rope snapped. · The ship's doctor → hurt / A helicopter → seen / Turn back → late
-I06 · N1 · The cook has left the ship; eleven men and rice. · Hire one on the quay → KNOWS? / The captain cooks → a laugh, loy + / Straight home → late
-I07 · T3 · The coast guard comes alongside. · Papers and coffee → ? / Overboard with it → half is fished out / Our man ashore → an official's price
-I08 · I2 · The pilot who guides us in is new and asks much. · Answer little → ? / Ask for the old one → $ / Ask him to dinner → a contact?
-I09 · L2 · A wreck on the sandbank, and nobody on it. · Look inside → goods or old wine / Report it → fav of the harbour / Mark the place → a hiding place at sea
-I10 · N2 · Water in hold two; forty sacks are wet. · Dry them → 6 days / Sell cheap → −$ / Throw them away → safe
-I11 · N1 · A sailor wants to marry the harbour master's daughter, 26. · Luis gives a toast → fav of the harbour / Wish them luck → loy + / Another ship for him → loy −
-I12 · T4 · A second ship answers to our name. · Follow it → who uses our papers / A new name → $$ / Tell the coast guard → they are taken, KNOWS?
+I01 · T2 · A sailor of {n}'s ship found a bale and wants a share. / "I can count," says a sailor to {n}. "There are {kg} under the coffee." · Pay → −$ / Make him one of us → a new hand: a guard / The sea is large → fear +3, honour −2, 30 in 100: leaves a trace of ours. Else nothing
+I02 · N1 · The crane of the harbour is on strike. {n} waits with {kg}. / Nobody works at the quay. {n} looks at the hook that does not move. · Wait → 3 days late / By hand, by night → −$, loyalty +3 / Soup for the strikers → −$, an union boss owes us a favour, 1 day late
+I03 · I2 · A fishing boat without nets keeps the same distance from {n}. / {n} has watched a fishing boat for two days. It has not caught anything. · Change course → 1 day late / Come closer → we learn a name of the {g} / Cast a net ourselves → 65 in 100: heat −3. Else heat +3
+I04 · N2 · A container with our seal stands on the wrong quay. / {n}'s container took a walk. It stands with the frozen shrimp of another firm. · Fetch it by night → 70 in 100: nothing. Else half of the load is lost / A paper → −$$ / Let the other firm open it → the load is lost, heat −6
+I05 · B2 · A rope snapped on {n}'s ship. / A rope as thick as an arm broke, and {n} stood beside it. · The ship's doctor → hurt for 12 days / A helicopter → loyalty +6, heat +4 / Turn back → 3 days late, loyalty +3
+I06 · N1 · The cook has left {n}'s ship: eleven men, and rice. / The cook met somebody in the last port. {n} has rice for three weeks. · Hire one on the quay → −$, 15 in 100: the {g} learn where one of our houses is. Else nothing / {n} cooks → loyalty +4 / Straight home → 2 days late
+I07 · T3 · The coast guard comes alongside {n}'s ship. {kg} on board. / A grey boat, a loudspeaker, and {n} with {kg} under the coffee. · Papers and coffee → 65 in 100: nothing. Else the load is lost, heat +6 / Overboard with it → half of the load is lost / Our man ashore → −$$
+I08 · I2 · The pilot who guides {n} into port is new and asks much. / He is new, he is polite, and he asks {n} what coffee costs these days. · Answer little → 75 in 100: nothing. Else heat +4 / Ask for the old one → −$ / Ask him to dinner → a new contact: a harbour pilot
+I09 · L2 · A wreck lies on the sandbank before {n}, and nobody is on it. / {n} sees a ship lying on its side, with the lights still on. · Look inside → 60 in 100: +$$. Else loyalty +1 / Report it → honour +1, a harbour pilot owes us a favour / Mark the place → loyalty +2
+I10 · N2 · There is water in hold two of {n}'s ship, and forty sacks are wet. / {n} stands in hold two up to the knees. The sacks float. · Dry them → 4 days late / Sell cheap → 40% of the load is lost, +$ / Throw them away → 30% of the load is lost
+I11 · N1 · A sailor of {n}'s wants to marry the harbour master's daughter, 26. / There is a ring, a sailor and a harbour master who does not like sailors. {n} asks for advice. · Luis gives a toast → −$, a dock worker owes us a favour / Wish them luck → loyalty +3 / Another ship for him → loyalty −4
+I12 · T4 · A second ship answers to the name of {n}'s. / "{n}, we already have you on the radar," says the harbour. It is not us. · Follow it → we learn a name of the {g}, 1 day late / A new name → −$$, heat −4 / Tell the coast guard → heat −5, 35 in 100: the {g} learn where one of our houses is. Else nothing
 
 ## Labs, farms, scientists (20)
-J01 · L2 · A batch came out blue and stronger than ever. · Sell it → sales ++ / Test it → 5 days, a recipe? / Pour it away → safe
-J02 · N1 · The foreman's rooster wakes the whole barn at three. · Sell it → loy − / Work from three → output + / Soup → a laugh, loy −
-J03 · I2 · The foreman's cousin photographs the drying barn. · Buy the phone → $ / Hire the cousin → a hand / Frighten both → fear +, KNOWS?
-J04 · B3 · A valve burst; two men with red eyes. · Our doctor → $, hurt / Air and rest → hurt longer / Close for a week → output −, safe
-J05 · N2 · The barrels carry the wrong label. · Send them back → 6 days / Use them → purity? / Ask the supplier for a price → −$
-J06 · N1 · The scientist wants his name on it. · A secret mark → loy ++ / Money instead → $ / No → loy −
-J07 · I3 · A school friend of the chemist works for the drug police. · They never meet again → loy − / Let them meet, with our words → a false informant / Move the chemist → a week
-J08 · T3 · A letter: "Your chemist earns twice as much with us." · Raise his pay → $$, loy + / Two guards → $ / Answer in his name → who they are
-J09 · N2 · Water in the river is brown; the village notices. · A new filter → $ / A well for the village → $$, Honour + / Wait for rain → lead?
-J10 · N1 · Harvest and a wedding on the same day. · Wedding first → late, loy ++ / Harvest first → loy − / Wedding in the field → $, both
-J11 · B2 · A field hand was bitten by a snake. · Drive him to town → seen? / Our doctor → $ / The old woman's herbs → ?, tale
-J12 · N2 · An inspector counts how much power a dairy needs. · Buy ten cows → $, he is happy / Pay him → an official's price / Work with candles → output −
-J13 · I2 · A plane crosses the farm twice at noon. · Nets over the field → $ / Everybody waves → ? / Harvest early → output −, safe
-J14 · N1 · Goats ate a corner of the field. They are very calm. · Fence → $ / Keep the goats → a laugh, loy + / Sell the cheese → +$
-J15 · T3 · {g} asks the village who sleeps in the big house. · Feed the village → $, silence / A few guards more → $ / Let them say a wrong house → a false place
-J16 · N2 · The new assistant writes everything down. · Burn the book → loy − / Read it → he is good, or a spy / Give him a code → safe
-J17 · L1 · Rain exactly when it was needed. · Give thanks in the church → Honour + / A day off → loy + / Work on → output +
-J18 · B2 · Two cooks no longer speak and one of them limps. · Two shifts → output − / Dinner with both → loy + / One to another lab → 5 days
-J19 · N1 · The lab's cover, a soap shop, sells out. · Make more soap → +$ clean / Close it → eyes / A brand → a new small front
-J20 · I2 · The university asks why its machine is in our photographs. · Give it back → a machine less / Buy it → $$ / A gift to the faculty → image +
+J01 · L2 · A batch in {house} came out blue, and stronger than ever. / It is blue. Nobody in {house} knows why, and {n} is dancing. · Sell it → next month's batch +20% / Test it → next month's batch −5%, 50 in 100: in 30 days: next month's batch +40%. Else he learns from it / Pour it away → next month's batch −15%, heat −2
+J02 · N1 · {n}'s rooster wakes everybody at {house} at three. / Three in the morning, {house}, and the rooster of {n} has opinions. · Sell it → loyalty −3 / Work from three → next month's batch +10% / Soup → everybody here: loyalty +1, loyalty −2
+J03 · I2 · {n}'s cousin photographs the drying barn of {house}. / A beautiful sunset over {house}. In the middle of the photograph: the drying barn. · Buy the phone → −$ / Hire the cousin → a new hand: a harvester / Frighten both → fear +1, loyalty −5, 25 in 100: the {g} learn where one of our houses is. Else nothing
+J04 · B3 · A valve burst in {house}. {n} has red eyes and no voice. / There was a bang, a cloud, and {n} running out of {house}. · Our doctor → −$, hurt for 10 days, loyalty +4 / Air and rest → hurt for 18 days / Close for a week → next month's batch −25%, everybody here: loyalty +3
+J05 · N2 · The barrels for {house} carry the wrong label. / "Shampoo," says the label. {n} is almost sure it is not shampoo. · Send them back → next month's batch −15% / Use them → 60 in 100: next month's batch +5%. Else next month's batch −30% / Ask the supplier for a price → +$, next month's batch −5%
+J06 · N1 · {n} wants his own mark on what leaves {house}. / "A painter signs," says {n} in {house}. "Why not I?" · A secret mark → loyalty +9, heat +1 / Money instead → −$, loyalty +4 / No → loyalty −5
+J07 · I3 · A school friend of {n} works for the drug police. / {n} was at a wedding. At the same table: an old school friend, now with the drug police. · They never meet again → loyalty −5 / Let them meet, with our words → he becomes our false informant / Move {n} for a week → away for 7 days, next month's batch −10%
+J08 · T3 · A letter to {n}: "You earn twice as much with us." / {n} puts a letter on the table of {house}. Twice the money, a house, a boat. · Raise his pay → −$$, loyalty +12 / Two men at the door → −$ a month, for a year, the house is 3 harder to break into, loyalty +3 / Answer in his name → we learn a name of the {g}, loyalty +2
+J09 · N2 · The river below {house} is brown, and the village notices. / The fish are gone, the river below {house} is brown, and people talk. · A new filter → −$, heat −2 / A well for the village → −$$, honour +3, a priest owes us a favour / Wait for rain → 30 in 100: leaves a trace of ours, heat +4. Else nothing
+J10 · N1 · The harvest of {house} and a wedding fall on the same day. / {n} has a field that is ripe, and a daughter of 24 in white. · The wedding first → next month's batch −10%, everybody here: loyalty +7 / The harvest first → everybody here: loyalty −4, next month's batch +5% / A wedding in the field → −$, everybody here: loyalty +5
+J11 · B2 · {n} was bitten by a snake at {house}. / It was a small snake, says {n}, whose leg is not small any more. · Drive him to town → hurt for 5 days, 20 in 100: heat +4. Else nothing / Our doctor → −$, hurt for 7 days, loyalty +3 / The old woman's herbs → 60 in 100: loyalty +5. Else hurt for 20 days
+J12 · N2 · An inspector counts how much power {house} needs. / "This farm uses more light than the village," says a man with a folder before {house}. · Buy ten more cows → −$, heat −3 / Pay him → −$$, heat −6 / Work with candles → next month's batch −20%
+J13 · I2 · A plane crosses {house} twice at noon. / {n} waves at a plane over {house}. It comes back and does not wave. · Nets over the field → −$, heat −2 / Everybody waves → 65 in 100: nothing. Else heat +5 / Harvest early → next month's batch −20%, heat −4
+J14 · N1 · Goats ate a corner of the field of {house}. They are very calm. / Eleven goats lie in the field of {house} and look at the sky. · A fence → −$ / Keep the goats → everybody here: loyalty +4, next month's batch −3% / Sell the cheese → +$
+J15 · T3 · The {g} ask the village who sleeps in {house}. / The baker told {n}: two men of the {g} asked who lives in {house}. · Feed the village → −$, honour +1, heat −3 / A few men more → −$ a month, for a year, the house is 5 harder to break into / Let them name a wrong house → the next raid on us hits an empty house
+J16 · N2 · {n} writes everything down. Every evening, in {house}. / There is a notebook in {house}. {n} fills three pages a night. · Burn it → loyalty −6 / Read it → 75 in 100: he learns from it, loyalty +2. Else we learn a name of the {g}, loyalty −4 / Give him a code → loyalty +3
+J17 · L1 · Rain on {house}, exactly when it was needed. / {n} stands in the field of {house} with open arms. It rains. · Give thanks in the church → −$, honour +2 / A day off → everybody here: loyalty +4 / Work on → next month's batch +12%
+J18 · B2 · Two of ours in {house} no longer speak, and one of them limps. / Something happened in {house} on Sunday. {n} says it was the stairs. · Two shifts → next month's batch −10% / Dinner with both → everybody here: loyalty +4 / One of them to another place → next month's batch −8%, everybody here: loyalty +1
+J19 · N1 · What {house} sells for show sells out. / {house} has a queue. For the honest goods. {n} is confused. · Make more of it → +$ clean / Close the counter → heat +3 / A label of our own → −$, +$$ clean, public image +1
+J20 · I2 · The university asks why its machine stands in a photograph of {house}. / A professor writes, very politely. The machine behind {n} has the number of his institute. · Give it back → next month's batch −15% / Buy it → −$$, public image +1 / A gift to the faculty → −$$, public image +2, a new contact: a teacher
 
 ## Warehouses (8)
-K01 · N1 · The forklift driver parked on the lift and went home. · Fetch him → loy − / A crane → $ / Load by hand → a day
-K02 · I2 · A pallet that is not ours stands in the middle. · Open it → goods, or a tracker / Send it back → safe / Leave it and watch → who comes
-K03 · N2 · The fire brigade wants to test every door, tomorrow. · Move the goods tonight → $ / A gift for their new engine → $$, fav / Let them test the front half → ?
-K04 · B2 · A shelf came down. · Our doctor → $, hurt / New shelves → $$ / Prop it up → may happen again
-K05 · T3 · A hole in the fence, cut from outside, neatly hidden. · Mend it → they know / Leave it and wait → we catch them / Leave bait beside it → a bait
-K06 · N1 · A pigeon family lives above hall three; the men named them. · Leave them → loy + / A net → $ / A cat → loy −
-K07 · I2 · The night count and the day count differ by one box. · Count together → found / Watch the night man → truth / Change both → loy −
-K08 · L1 · Behind the wall: a bricked-up cellar. · Open it → room for more / Search it → an old treasure? / Close it → nothing
+K01 · N1 · {n} parked the forklift on the lift of {house} and went home. / The lift of {house} is stuck between two floors. On it: a forklift. The key is with {n}. · Fetch him → loyalty −3 / A crane → −$ / Load by hand → everybody here: loyalty −2
+K02 · I2 · A pallet that is not ours stands in the middle of {house}. / {n} counted twice. There is one pallet too many in {house}. · Open it → 60 in 100: +$$. Else heat +4 / Send it back → nothing / Leave it and watch → we learn a name of the {g}
+K03 · N2 · The fire brigade wants to test every door of {house}, tomorrow. / "All the doors," says the letter to {house}. "Also the ones at the back." · Move the goods tonight → −$ / A gift for their new engine → −$$, a firefighter owes us a favour / Let them test the front half → 65 in 100: nothing. Else heat +6
+K04 · B2 · A shelf came down in {house}. {n} was under it. / There was a long, slow noise in {house}, and then {n} asked for help. · Our doctor → −$, hurt for 9 days, loyalty +3 / New shelves for everybody → −$$, everybody here: loyalty +5, hurt for 9 days / Prop it up → hurt for 9 days, 30 in 100: in 50 days: $ goes missing. Else nothing
+K05 · T3 · There is a hole in the fence of {house}, cut from outside and neatly hidden. / {n} leaned on the fence of {house} and fell through it. Somebody had cut it. · Mend it → −$, the house is 3 harder to break into / Leave it and wait → we learn a name of the {g}, fear +1 / Leave a crate of bricks beside it → the {g} −4, fear +1
+K06 · N1 · A pigeon family lives above hall three of {house}. The men have named them. / {house} has new tenants: Gina, Tony and four eggs. · Leave them → everybody here: loyalty +3 / A net → −$ / A cat → everybody here: loyalty −3
+K07 · I2 · The night count and the day count of {house} differ by one box. / Every night one box leaves {house}, and the paper says nothing. · Count together → +$, everybody here: loyalty −1 / Watch the night man → 70 in 100: +$, fear +1. Else everybody here: loyalty −2 / Change both → everybody here: loyalty −4
+K08 · L1 · Behind a wall of {house}: a bricked-up cellar. / {n} drilled a hole in {house}, and the drill fell into the dark. · Open it for our goods → −$, the house is 6 harder to break into / Search it → 50 in 100: a trophy for the wall. Else +$ / Close it again → nothing
 
 ## Managers of the shops, by branch (22)
-L01 · N1 · Pizzeria: a critic sits at table four and the oven is out. · Cold plates and a story → ? / Luis's mother's recipe from next door → image + / Tell him the truth → image ?
-L02 · N1 · Bakery: 400 loaves too many. · Give them away → image +, block likes us / Pigs → nothing / Bread pudding for a week → +$
-L03 · N2 · Silk Lounge: a known actor breaks a mirror and a nose. · Pay the nose → $ / Call the press → name +, he hates us / Ask him for a favour later → fav
-L04 · I2 · Nightclub: the cloakroom girl found a wire in a coat. · Give the coat back → they heard nothing / Find the owner → who / A loud song near it → a laugh
-L05 · N2 · Funeral home: two families come for one coffin. · Apologise → image − / Blame the hospital → ? / Look inside → a surprise, I or L
-L06 · N1 · Car wash: a wedding car goes in white and comes out pink. · Pay → $ / "It is the fashion" → ? / Paint it by night → $, image +
-L07 · N1 · Laundromat: one sock too many in every machine. · A box for lost socks → image + / Search the machines → money or a phone / Ignore it → nothing
-L08 · T2 · Bar: a man says he is the new "insurance" for this street. · Laugh → B? / Ask for his card → who / Pay once and follow him → their place
-L09 · N1 · Gym: a champion wants to train free. · A photo on the wall → name + / Half price → +$ / Let him teach our men → a guard learns
-L10 · I2 · Hotel: suite 9 has been paid for a month by a firm that does not exist. · Look inside → material / Ask reception → who / Raise the price → +$
-L11 · N2 · Restaurant: the health inspector finds a cat in the kitchen. · "She is staff" → ? / Pay → $ / Close for a day → $, image safe
-L12 · N1 · Garage: a customer's car is ready and he is in prison. · Keep it for him → fav / Sell it → +$ / Send it to his wife → fav
-L13 · L2 · Art gallery: a picture bought for the frame is real. · Sell it → +$$$ / Hang it → a trophy / Give it to the museum → image ++
-L14 · N2 · Casino: a lady wins eleven times. · A room and flowers → she loses it again / Look at her hands → truth / Ban her → image −
-L15 · B2 · Building site: a man fell from the scaffold. · Pay his year → $$, loy + / Our doctor → $ / Say he was drunk → case?
-L16 · N1 · Flower shop: every bunch today goes to the same grave. · Ask no questions → fav / Deliver free → Honour + / Read the card → a rival's dead friend
-L17 · I2 · Barber: a detective talks more than he should under the razor. · Listen → a file's next step / A free shave → he comes back / Shave in silence → nothing
-L18 · N2 · Trucking firm: three drivers want the same Monday off. · Draw lots → loy ? / Pay double → $, loy + / Drive yourself → a laugh, loy ++
-L19 · N1 · Winery: a barrel tastes of cherries. · Bottle it apart → a special wine, +$ / Mix it in → nothing / Ask the priest → Honour +
-L20 · T3 · Jeweller: a man looks at the cameras longer than at the rings. · Close early → safe / Glass instead of stones → we catch them / Greet him by name → he leaves
-L21 · N1 · Record shop: a line round the block for a record we do not have. · Print a list → +$ later / Coffee for the line → image + / Buy the last ones → $
-L22 · I3 · Property office: somebody buys three houses round ours. · Buy the fourth → $$$ / Find out who → a gang, or the police / Sell him ours → +$$, move
+L01 · N1 · A critic sits at table four of the pizzeria, and the oven is out. / {n} knows that face from the newspaper. The oven chooses this minute to die. · Cold plates and a story → 55 in 100: public image +2. Else public image −1 / Nonna sends food from her own kitchen → public image +2, 1 day of takings lost / Tell him the truth → public image +1
+L02 · N1 · 400 dough balls too many at the pizzeria. / Somebody wrote 500 instead of 100. {n} is surrounded by dough. · Give the pizza away → public image +2, our hold on the quarter +1 / To the pigs → nothing / Garlic bread for a week → +$ clean
+L03 · N2 · A known actor breaks a mirror and a nose at Silk Vice. / He is famous, he is drunk, and the nose at Silk Vice belonged to a guest. · Pay for the nose → −$$ / Call the press → public image +1, fear +1 / A favour, later → −$, an actor owes us a favour
+L04 · I2 · The cloakroom of the club found a wire in a coat. / {n} holds a coat with a microphone in the collar. The guest is dancing. · Give the coat back → nothing / Find the owner → we learn a name of the {g} / A loud song beside it → loyalty +4
+L05 · N2 · Two families came for one coffin at La Pace Eternal. / There are flowers from the left, flowers from the right, and one name plate. {n} is sweating. · Apologise → public image −1, honour +1 / Blame the hospital → 60 in 100: nothing. Else public image −2 / Look inside → 50 in 100: +$$. Else we learn a name of the {g}
+L06 · N1 · A white hearse of La Pace Eternal comes out of the wash pink. / It was one red sock, says {n}. The hearse is now the colour of a flamingo. · Rent another → −$ / "It was her favourite colour" → 60 in 100: public image +2. Else public image −1 / Paint it by night → −$, public image +1
+L07 · N1 · The hotel laundry has one sock too many in every machine. / {n} has a basket with 212 socks. All of them are left socks. · A box for lost socks → public image +1 / Search the machines → 50 in 100: +$. Else nothing / Ignore it → nothing
+L08 · T2 · A man tells {n} that he is the new "insurance" for this street. / He sits down at Silk Vice, orders water, and offers {n} protection. From us. · Laugh → fear +1, 30 in 100: 3 days of takings lost. Else nothing / Ask for his card → we learn a name of the {g} / Pay once and follow him → −$, we learn a place of the {g}
+L09 · N1 · A boxing champion wants to drink free at the club for a year. / {n} looks up. And up. The champion would like his own table. · A photo on the wall → −$, public image +2 / Half price → +$ clean / Let him teach our men → −$, a new contact: a boxing trainer
+L10 · I2 · Suite 9 of the hotel has been paid for a month by a firm that does not exist. / {n} checked the address of the guest in suite 9. It is a parking lot. · Look inside → a politician owes us a favour / Ask reception → we learn a name of the {g} / Raise the price → +$ clean
+L11 · N2 · The health inspector finds a cat at Nonna's Cuts. / A cat sleeps between the hams at Nonna's Cuts. The inspector writes and writes. · "She is staff" → 50 in 100: public image +1. Else −$ / Pay → −$$ / Close for a day → 1 day of takings lost
+L12 · N1 · An order at La Pace Eternal is ready, and the customer is in prison. / A marble angel stands in {n}'s yard. The man who ordered it got nine years. · Keep it for him → honour +1, a gang member owes us a favour / Sell it → +$ clean / Send it to his wife → honour +2
+L13 · L2 · A picture bought for its frame at Saints & Statues is real. / {n} wanted the frame. The expert wants the picture, and he is breathing fast. · Sell it → +$$$ clean / Hang it with us → a trophy for the wall / Give it to the museum → public image +4, a new contact: a curator
+L14 · N2 · A lady wins eleven times at the card table of the club. / She smiles, she wins, she orders tea. {n} has counted eleven. · A room and flowers → 65 in 100: +$ clean. Else −$ / Look at her hands → 50 in 100: +$ clean, fear +1. Else public image −1 / Ban her → public image −1
+L15 · B2 · A man fell from the scaffold of the new hotel wing. / There was a plank, a shout and an ambulance. {n} stands beside the scaffold. · Pay his year → −$$, honour +2, loyalty +3 / Our doctor → −$ / Say he was drunk → 40 in 100: a line in a police file. Else nothing, honour −2
+L16 · N1 · Every wreath today goes to the same grave. / {n} has forty orders and one address: row nine, number four. · Ask no questions → a florist owes us a favour / Deliver free → −$, honour +2 / Read the cards → we learn a name of the {g}
+L17 · I2 · A detective talks more than he should at the counter of Nonna's Cuts. / He takes 200 grams of salami and tells {n} about his whole week. · Listen → our hottest file −8 / A free sausage → −$, a detective owes us a favour / Cut in silence → nothing
+L18 · N2 · Three drivers of Nonna's Cuts want the same Monday off. / A christening, a match and a headache: {n} has three empty vans on Monday. · Draw lots → loyalty +1 / Pay double → −$, loyalty +3 / Luis drives a van → loyalty +8
+L19 · N1 · A barrel of the house wine tastes of cherries. / {n} tasted it four times to be sure. It is still cherries. · Bottle it apart → +$$ clean / Mix it in → nothing / Ask the priest → honour +2
+L20 · T3 · A man at Saints & Statues looks at the cameras longer than at the saints. / He asks {n} the price of nothing and counts the exits. · Close early → 1 day of takings lost / Plaster instead of silver tonight → we learn a name of the {g}, fear +1 / Greet him by a name → 75 in 100: fear +1. Else 3 days of takings lost
+L21 · N1 · A line round the block of the club, for a band that is not playing. / Somebody printed the wrong date. {n} has 600 people and no band. · Take their names → in 14 days: +$ clean / Coffee for the whole line → −$, public image +2 / Find a band → −$$, public image +3
+L22 · I3 · Somebody buys the houses round our hotel, one after another. / Three houses in two months, always the same lawyer. {n} has the names on a napkin. · Buy the fourth → −$$$, public image +1 / Find out who → we learn a name of the {g} / Sell him a corner of ours → +$$ clean
 
 ## Heads of board (8)
-M01 · I3 · A shareholder asks why the olive oil earns more than the harvest allows. · Show him the good books → ? / A seat for his son, 30 → fav / Let him ask → a money case?
-M02 · N2 · Two board members no longer sit in one room. · Dinner → loy + / Vote one out → loy − / Two meetings → $
-M03 · N1 · The yearly photograph: who stands beside Luis? · The oldest → Honour + / The best → loy + of one, − of others / Nobody → image ?
-M04 · T3 · A rival fund buys our shares quietly. · Buy back → $$$ / Find who is behind it → a house / Sell high → +$$, a stranger at the table
-M05 · I2 · Minutes of the last meeting lie on a train. · Offer a reward → $, KNOWS? / Search the lost property office → ? / Say they were a novel → ?
-M06 · L2 · A town names a street after the firm. · Luis cuts the ribbon → image ++ / Name it after his mother → Honour +, image + / Decline → heat −
-M07 · N2 · The board wants a jet. · No → loy − / Rent one → $$ / Buy one → $$$, a clean plane
-M08 · T3 · A whistle-blower sits in accounting; the board knows, he does not. · Promote him → $, silent? / Give him false books → a false trail / Talk to him → truth, loy ?
+M01 · I3 · A shareholder asks {n} why {shop} earns more than it can sell. / "I can count too," says a shareholder, and puts the figures of {shop} before {n}. · Show him the good books → 65 in 100: nothing. Else a line in a money file / A seat for his son, 30 → −$, an investor owes us a favour / Let him ask → 35 in 100: a line in a money file. Else public image +1
+M02 · N2 · Two men on {n}'s board no longer sit in one room. / {n} has two of them at the table and one of them in the corridor. · Dinner → −$, loyalty +4 / Vote one out → loyalty −5, respect +1 / Two meetings → −$
+M03 · N1 · The yearly photograph: who stands beside Luis? / The photographer waits, and {n} has straightened a tie for the third time. · The oldest → honour +2 / {n} → loyalty +9 / Nobody → public image −1
+M04 · T3 · Somebody buys shares of {shop} quietly. / {n} found it in the register: small orders, every day, for {shop}. · Buy them back → −$$$ / Find who is behind it → we learn a name of the {g} / Sell high → +$$$ clean, loyalty −4
+M05 · I2 · The minutes of {n}'s last meeting lie on a train. / Forty pages about {shop}, and {n} left them on the 7.15. · A reward → −$, 20 in 100: leaves a trace of ours. Else nothing / Search the lost property office → 60 in 100: nothing. Else leaves a trace of ours / Say it is a novel → 50 in 100: public image +1. Else heat +4
+M06 · L2 · A town wants to name a street after our firm. / {n} has a letter with a seal: the Via Virelli, if we like. · Luis cuts the ribbon → public image +3, heat +2 / Name it after Nonna → honour +2, public image +1 / Decline → heat −4
+M07 · N2 · {n}'s board wants a jet. / There is a brochure on {n}'s table. On the front: leather seats and clouds. · No → loyalty −4 / Rent one → −$$, loyalty +3 / Buy one → −the price, a light private jet in the fleet, loyalty +6, public image +1
+M08 · T3 · A clerk in {n}'s accounting is about to talk. He does not know that we know. / He copies pages at night, {n} says. Forty so far. · Promote him → −$$, 75 in 100: nothing. Else leaves a trace of ours / Give him false books → heat −4, the next raid on us hits an empty house / Talk to him → 60 in 100: loyalty +3. Else a line in a money file
 
 ## Officials on our payroll (8)
-N01 · N2 · His wife found the envelope. · A story → ? / A holiday for two → $$ / A larger envelope → $, monthly
-N02 · T3 · A new chief wants to see everybody's bank account. · A lawyer → $$ / Pause his money → $ −, he is slow for a while / Pay the new chief → an official's price?
-N03 · N1 · He wants tickets for the final. Six. · Six → $, fav / Two → loy ? / Our box → fav, seen together
-N04 · I3 · He was photographed beside Luis. · Buy the picture → $$ / A charity evening on the same date → image + / Let it come out → his seat shakes
-N05 · N2 · He drinks, and then he tells stories. · A clinic → $$, loy ++ / A driver who listens → $ / Another man for his seat → a new price
-N06 · T2 · He wants double, or he "remembers things". · Pay → $$, monthly / Show him what we remember → material used, fear + / A sit-down → truth
-N07 · L2 · He is promoted and wants to show his thanks. · A name → fav / A file closed → a lead less / Nothing now → fav for later, larger
-N08 · I2 · He says a man of ours was seen in the building, third floor. · Ask who → the rat? / Ask for the paper → what was said / Thank him → fav −
+N01 · N2 · {n}'s family found the envelope. / "What is this?" There was an envelope in {n}'s coat, and now there are questions at home. · A story → 55 in 100: nothing. Else loyalty −8 / A holiday for two → −$$, loyalty +8 / A larger envelope → −$ a month, for a year, loyalty +5
+N02 · T3 · A new chief wants to see everybody's bank account. Also {n}'s. / There is a form on {n}'s desk. Every account, every house, every boat. · A lawyer → −$$, loyalty +3 / Pause his money → loyalty −6, heat −3 / Pay the new chief → −$$$, a police officer owes us a favour
+N03 · N1 · {n} wants tickets for the final. Six. / "Six," says {n}. "Good ones." The final is on Sunday. · Six → −$, loyalty +6 / Two → loyalty −2 / Our own box → −$, he owes us a favour, heat +3
+N04 · I3 · {n} was photographed beside Luis. / There is a picture: Luis, {n}, two glasses. It is a good picture. · Buy it → −$$ / A charity evening on the same date → −$$, public image +2 / Let it come out → loyalty −8, heat +5
+N05 · N2 · {n} drinks, and then he tells stories. / The barman called. {n} was telling a story, and we were in it. · A clinic → −$$, loyalty +12 / A driver who listens → −$ a month, for a year, loyalty +2 / Another person for the seat → a new face, a new price
+N06 · T2 · {n} wants double, or he "remembers things". / "My memory," says {n}, "gets better every month." He wants double. · Pay → −$$ a month, for a year, loyalty +4 / Show him what we remember → fear +2, loyalty −6 / A sit-down → 60 in 100: loyalty +5. Else loyalty −5
+N07 · L2 · {n} is doing well and wants to show thanks. / {n} has a new office and a long memory for friends. · A name → we learn a name of the {g} / Lose a paper → our hottest file −12 / Nothing now → he owes us a favour
+N08 · I2 · {n} says that a man of ours was seen in the building, third floor. / "Third floor, grey jacket, one of yours," says {n}, and looks out of the window. · Ask who → we learn if one of ours talks / Ask for the paper → −$, we learn a name of the {g} / Say thanks → we owe him a favour, loyalty +3

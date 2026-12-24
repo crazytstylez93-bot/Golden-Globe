@@ -620,3 +620,8 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 - [ ] **v248:** every number of `V248` is [PROPOSED] (how fast a man tells it on, the prices of silence, the chances). Play three months with two houses that look for us and catch one scout early.
 - [ ] **v246:** every number of `V246` is [PROPOSED]: how much a dead man, a gun or a word at the coroner's counts, how often a story cracks, what it costs to mend. Play three loud raids: one with a dead man of theirs, one with only a witness, one with the ghost crew. A well laid scene (two dead, their guns, a neighbour) reaches 95: say whether that is too easy. The culprit of a loud job is a house; since v250 a board names the man.
+
+## Moved from the handover with v255 (Session 118)
+
+- [ ] **v250:** every number of `V250` is [PROPOSED] (what each thing on a dead man counts, the price and the nerves of the coroner, three scenes with one trick). Play two months: lay four dead on one man, and ask one coroner until it breaks.
+- [ ] **v249:** every number of `V249` is [PROPOSED] (how well a person fits, who talks, how long to the sentence, the price of a lie, the stain, the informant). Play four months: lay two crimes on two houses, catch one talker and let him go on talking.

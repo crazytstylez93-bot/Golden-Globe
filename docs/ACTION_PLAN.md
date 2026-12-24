@@ -196,7 +196,7 @@ On the plan board of every raid, hit, fire and heist stands one choice: **🤫 Q
 
 The most dangerous version of every way is a **cartel's** mark: believed at once, and if it comes out, that cartel asks for blood.
 
-### B. 250 SMALL EVENTS
+### B. 250 SMALL EVENTS — BUILT as v255
 
 **How they come.** One table, one line an event: who · where · product · from–to kilos · seriousness 1–4 · text · two or three choices. The day picks from what we really have: a real driver with a real load on the road, a real crew on its corner. So the person, the street, the kilos and the money in the text are true.
 
@@ -432,7 +432,7 @@ With the false scenes, the talker's table and 190 talents it has grown from two 
 5. The survivor with his scar and grudge.
 - *Test:* all 190 do what they say; none appears twice in a draw; a card stays after demotion, prison, a move; an old save.
 
-**Version 6: the 250 small events (B)**
+**Version 6: the 250 small events (B) — BUILT as v255. THE WHOLE PLAN IS BUILT.**
 1. The engine, the bubble, the small popup, the man who decides himself, the switch.
 2. The 250 lines, in the spread of B, checked by a test: counts, true names, no broken sentence, every choice does what it says.
 3. The links: a lead (C), a person who knows (D), a favour, a contact, a talent lived (E).
