@@ -53,6 +53,8 @@
 
 ## The pictures to make (1600 × 900, no letters, no signs, no logos)
 
+**The full prompts to paste (24 pictures, 1920 × 1080): `docs/PICTURE_PROMPTS_SHOWS.md`.** The lines below are the first short versions.
+
 **Style line for every prompt:** *Cinematic oil painting, 1970s crime film mood, warm lamp light and deep black shadow, gold and dark red accents, film grain, wide 16:9, empty dark area on the left third, no text, no letters, no logos, no children, nothing explicit.*
 
 1. `m_kill` — One candle just gone out on a dark wooden table, a thin line of smoke, a black-edged blank card beside it, a man's silhouette leaving through a door.

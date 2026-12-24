@@ -274,7 +274,7 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 
 ## The pictures of the shows (v245, Session 118)
 
-Eighteen pictures, 1600 × 900 (or 1920 × 1080) WebP into `images/banners/`: the prompts stand in `docs/ACTION_SHOWS.md` › "The pictures to make". Thirteen (v245) have their place in the game now (`m_kill`, `m_blooded`, `m_abduct`, `m_talk`, `m_body_earth`, `m_body_water`, `m_body_works`, `m_made`, `m_deal_gang`, `m_deal_mc`, `m_deal_cartel`, `m_contact`, `m_official`); `m_scene` too since v246, `m_last` with v247, `m_arrest_foe` with v248, `m_cards` and `m_back` with v249. Until they are there the show is drawn.
+Eighteen pictures, 1600 × 900 (or 1920 × 1080) WebP into `images/banners/`: the prompts stand in `docs/ACTION_SHOWS.md` › "The pictures to make". Thirteen (v245) have their place in the game now (`m_kill`, `m_blooded`, `m_abduct`, `m_talk`, `m_body_earth`, `m_body_water`, `m_body_works`, `m_made`, `m_deal_gang`, `m_deal_mc`, `m_deal_cartel`, `m_contact`, `m_official`); `m_scene` (v246), `m_last` (v248) and `m_back` (v254) too. **`m_arrest_foe` and `m_cards` have no place in the code yet**: give them one when the pictures come. Until they are there the show is drawn. **All 24 pictures still to make, one full prompt each: `docs/PICTURE_PROMPTS_SHOWS.md`.**
 
 ## The opening (v247, Session 118)
 
