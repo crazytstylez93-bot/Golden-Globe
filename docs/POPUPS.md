@@ -220,3 +220,4 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | What will they find? (v246) | `POP246.find(key)` | `pop62` "find246", class `p244 p246`: the ways left, who and what right, the two readers below; LAY IT READY (deal sheet) · QUIET AFTER ALL · ◀ BACK TO THE PLAN |
 | The stories we told (v246) | `POP246.list()` | `pop62` "list246": stories with how they stand, the dead we have, the crew that does not exist |
 | The family table (v247) | `openingStory()` | the first story poster (`k112`), with the signed paper `.pa247` under the choices; picture `story_table`, else `story_open` |
+| Who knows (v248) | `POP248.list(id,name)` | `p248`: left the houses that were found, right the chain (five steps), the man with his seven ways, MORE NAMES, the police line |

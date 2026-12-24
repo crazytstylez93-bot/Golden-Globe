@@ -107,7 +107,7 @@ T(!r.seen0&&r.need&&r.al,"a scout we do not see stays unknown; once seen it stan
 T(r.c.includes("THEY FIND OUT")&&r.c.includes("RUN THEM OFF")&&r.B.some(x=>/RUN THEM OFF/.test(x))&&r.B.some(x=>/GUARD IT/.test(x)),"its popup: they find out · run them off — 👊 RUN THEM OFF, 🛡️ GUARD IT");
 T(r.see>=.4,`we see them: ${Math.round(r.see*100)}% with a lookout on the block`);
 r=await p.evaluate(([sid,ids])=>{const V=v138Fix(),s=V.sc.find(x=>x.id===sid);G.crew.push("Tst Free");G.recruits["Tst Free"]={loy:70,src:"street"};const B=best138();runOff138(sid);const first={tried:s.tried,ran:!!s.ran,done:!!s.done};runOff138(sid);
-	const day=Math.floor(G.t),t=ids[0],s2={id:"hs1",f:"f13",k:"b",t,dist:"sla",d0:day,due:day,seeD:0,seen:1,roll:0};V.sc.push(s2);scoutEnd138(s2,day);const fd=found138(t,"f13");
+	const day=Math.floor(G.t),t=ids[0],s2={id:"hs1",f:"f13",k:"b",t,dist:"sla",d0:day,due:day,seeD:0,seen:1,roll:0};V.sc.push(s2);scoutEnd138(s2,day);const alone=!found138(t,"f13");const lt248=(t,f)=>{/* v248: the scout has told his lieutenant */run248(Math.floor(G.t));const C=G.v248.ch[k248(t,f)];if(C&&!able248(t,f)){C.N[0].q=[[1,Math.floor(G.t)]];tell248(C,Math.floor(G.t));}};lt248(t,"f13");const fd=alone&&found138(t,"f13");
 	const s3={id:"hs2",f:"f13",k:"b",t:ids[1],dist:"sla",d0:day,due:day,seeD:0,seen:0,roll:.999};V.sc.push(s3);scoutEnd138(s3,day);
 	bf39b(t);const seal=!!document.querySelector("#modal .pop.bf39b .fd138"),form=(document.querySelector("#modal .pop.bf39b .fm138")||{}).textContent||"";document.querySelector("#modal").classList.remove("on");return {B:!!B,first,fd:!!fd,kn:fd&&fd.kn,nf:!found138(ids[1],"f13"),seal,form,t};},[SID,IDS]);
 T(r.B&&r.first.tried===1&&(r.first.ran?r.first.done:true),"RUN THEM OFF: one try with our best free man ("+(r.first.ran?"it worked: the scout is gone":"they slipped away")+")");
@@ -147,8 +147,9 @@ r=await p.evaluate(()=>{const V=v138Fix();V.mv.forEach(m=>{m.done=1;});V.next=1e
 T(r.bad===0&&r.rel===-60,`60 days hated by every gang with nothing found: ${r.n} strikes of the old kind (they must find us first); the opinions stand as they were`);
 r=await p.evaluate(()=>{const V=v138Fix(),O=o138("f13");O.st=2;O.low=0;O.paid=0;V.next=1e9;G.sc24.crews.forEach(c=>{c.prod="qp";});const a=allow138("f13");const ss=storyShow;storyShow=function(){};try{for(let i=0;i<62;i++){G.t=Math.floor(G.t)+1;tick138(Math.floor(G.t));}}finally{storyShow=ss;}G.sc24.crews.forEach(c=>{c.prod="coke";});return {a,st:O.st};});
 T(r.a===0&&r.st===0,"we take nothing from them any more: a step down every 30 days, back to quiet");
+await p.evaluate(()=>{save=function(){};});await p.waitForTimeout(2500);/* the packed autosave may still be on its way */
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v138;(o.sc24.crews||[]).forEach(c=>{delete c.off138;});localStorage.setItem(SAVE_KEY,JSON.stringify(o));save=function(){};return 1;});
-await open();
+await p.reload();/* steady.js carries the store over a reload, not over a goto */await open();
 r=await p.evaluate(()=>{const had=!!G.v138,V=v138Fix();return {had,ok:Array.isArray(V.mv)&&Array.isArray(V.sc)&&typeof V.o==="object",crews:G.sc24.crews.length};});
 T(r.ok&&r.crews===3,"a save from before v138 loads; its fields are made on first use");
 await days(45);

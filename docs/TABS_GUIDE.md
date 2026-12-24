@@ -49,6 +49,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
 
+**v248 (Session 118) — no new section:** Underworld › Street War, *their eye on us*, has the button 👁️ WHO KNOWS (how many houses, how many red); the 👁️ FOUND seal in a building file opens the same window.
+
 **v247 (Session 118) — no new section:** Finances › Laundering lists the three family shops with the other fronts and has the button 🍕 PAOLO'S EVENING TILL beside "wash all".
 
 **v246 (Session 118) — no new section:** the button 🎭 SCENES on Finances › Cases (first in the row above the table) and on Missions › Jobs › Raids (OUR JOBS). On every plan board of a raid, heist, kill, abduction, fire or drive-by, under the marks: 🤫 QUIET / 🔊 LOUD, WITH A STORY.

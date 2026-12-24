@@ -1,0 +1,89 @@
+// v248 — who knows us: the men who know a house of ours, whom they told, how they are silenced, and the end of a chain (docs/ACTION_PLAN.md > D).
+const {chromium}=require("playwright"),path=require("path");const FILE="file://"+path.resolve(__dirname,"../../GOLDEN_GLOBE.html"),H=+(process.env.H||1440);let good=0,bad=0;const ok=(c,t)=>{c?good++:bad++;console.log((c?"ok   ":"FAIL ")+t);},J=x=>JSON.stringify(x).slice(0,700);
+(async()=>{const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:2560,height:H}}),p=await ctx.newPage(),errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(/v248/.test(m.text()))errs.push(m.text().slice(0,300));});
+const wait=ms=>p.waitForTimeout(ms),shot=async k=>{if(process.env.SHOTS)await p.screenshot({path:path.join(__dirname,"shots",`v248_${k}_${H}.jpg`),type:"jpeg",quality:86});};
+const setup=()=>p.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};paper=function(){};localStorage.setItem("gg-sh245","0");
+	/* the rolls: fix("turn",1) lets every roll of that kind succeed, 0 fail */
+	window.FX={};if(!window.fr0){window.fr0=frac;frac=function(...a){if(a[1]==="v248"&&FX[a[2]]!=null)return FX[a[2]]?0:.9999;return fr0.apply(this,a);};}
+	window.mk=(b,k,o)=>{const X=v138Fix();(X.fd[b]=X.fd[b]||{})[k]=Object.assign({d:Math.floor(G.t),kn:1,i:1,w:0},o||{});run248(Math.floor(G.t));return G.v248.ch[k248(b,k)];};
+	window.go=n=>{for(let i=0;i<n;i++){G.t+=1;run248(Math.floor(G.t));}};window.rs=C=>C.N.filter(N=>!N.fk).map(N=>N.r).join("");});
+await p.goto(FILE+(process.env.SEED?"#"+process.env.SEED:""));await p.waitForFunction(()=>typeof G!=="undefined"&&G);await wait(500);console.log("seed "+await p.evaluate(()=>G.seed));
+let r=await p.evaluate(()=>!G.v248||!Object.keys(G.v248.ch||{}).length);ok(r,"a new game: nobody knows anything");await setup();
+await p.evaluate(()=>{G.cash=5e6;G.dirty=5e6;SPECS.filter(s=>s.k==="trap").slice(0,3).forEach(T=>buyBuilding(T.id,"watts"));G.own.forEach(b=>b.ready=0);window.B=G.own.slice(-3).map(b=>b.id);v248Fix().on=1;["Destiny Rose"].forEach(()=>{});$("#modal").classList.remove("on");});
+
+/* 1. a man carries it home */
+r=await p.evaluate(()=>{FX={ear:0,pass:0,two:0};const C=mk(B[0],"bloods"),o={a:rs(C),m:!!mark248(B[0],"bloods"),f:!!found138(B[0],"bloods"),ab:able248(B[0],"bloods"),n:C.N[0]};let one=0,at={};for(let i=1;i<=60;i++){go(1);const s=rs(C);[1,2,3,4].forEach(q=>{if(at[q]==null&&s.includes(q))at[q]=i;});if(!one&&able248(B[0],"bloods"))one=i;}o.at=at;o.one=one;o.f2=!!found138(B[0],"bloods");
+	o.who=C.N.map(N=>[N.n,(find118b(N.n)||{B:{}}).B.id,age44(N.n)>=18,G.crew.includes(N.n)]);o.kn=C.N.filter(N=>N.kn).length;o.uni=new Set(C.N.map(N=>N.n)).size===C.N.length;return o;});
+ok(r.a==="0"&&r.m&&!r.f&&!r.ab&&r.n.kn===1&&r.n.src==="seen","day 0: only the scout knows; the mark stands, but they cannot strike yet");
+ok(r.at[1]>=2&&r.at[1]<=6&&r.one===r.at[1]&&r.f2,"after 2 to 6 days his lieutenant knows, and from that day on they can strike "+J(r.at));
+ok(r.at[2]-r.at[1]>=2&&r.at[2]-r.at[1]<=5&&r.at[3]-r.at[1]>=7&&r.at[3]-r.at[1]<=20&&r.at[4]-r.at[3]>=10&&r.at[4]-r.at[3]<=25,"then the man beside him, the commander after 7 to 20 days, the boss after 10 to 25 more");
+ok(r.who.every(w=>w[1]==="bloods"&&w[2]&&!w[3])&&r.uni&&r.kn===1,"every one a real grown person of that house, each only once; we know only the one we saw");
+
+/* 2. every kind of house has its men */
+r=await p.evaluate(()=>{const o={};for(const k of ["sinaloa","cosa","mc0","eme","crips","triads"]){const C=mk(B[1],k,{w:3,kn:0});o[k]=[rs(C),C.N.every(N=>(find118b(N.n)||{B:{}}).B.id===org34o(k).id),able248(B[1],k)];}delete v138Fix().fd[B[1]];run248(Math.floor(G.t));o.left=Object.values(G.v248.ch).filter(C=>C.b===B[1]).length;return o;});
+ok(["sinaloa","cosa","mc0","eme","crips","triads"].every(k=>r[k][0]==="0123"&&r[k][1]&&r[k][2])&&r.left===0,"gangs, clubs, brokers and cartels all have their own men; a mark that is gone takes its chain along "+J(r));
+
+/* 3. the window */
+r=await p.evaluate(()=>{const id=k248(B[0],"bloods"),C=G.v248.ch[id];manage("under","Street War");return [!!document.querySelector(".wk248"),(document.querySelector(".wk248")||{}).textContent];});await wait(500);ok(r[0]&&/WHO KNOWS \(1, 1 red\)/.test(r[1]),"Underworld, Street War has the button 👁️ WHO KNOWS "+J(r));
+await p.click(".wk248");await wait(500);
+const box=()=>p.evaluate(()=>{const m=$("#modal .pop.p248");if(!m)return null;const b=m.querySelector(".bd62");return {over:[m.scrollHeight-m.clientHeight,b.scrollHeight-b.clientHeight],in:m.getBoundingClientRect().bottom<=innerHeight+1,cut:[...m.querySelectorAll("button,small,b,h4,p")].filter(e=>e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=="inline").map(e=>e.textContent.slice(0,40)),nd:[...m.querySelectorAll(".nd248")].map(e=>e.className),ac:m.querySelectorAll(".ar248").length,wy:m.querySelectorAll(".wy248>div").length,co:m.querySelectorAll(".co248").length,txt:m.textContent.length};});
+r=await box();ok(r&&r.over[0]<=1&&r.over[1]<=1&&r.in&&!r.cut.length&&r.nd.length===1&&/\br\b/.test(r.nd[0])&&r.ac===7&&r.wy===4&&r.co===5,"the window: five steps, one red man, seven ways to silence him, four ways to more "+J(r));
+await p.evaluate(()=>{const id=k248(B[0],"bloods"),C=G.v248.ch[id];C.N.forEach(N=>N.kn=1);fake248(C,"","a guess");POP248.list(id);});await wait(300);r=await box();ok(r.over[0]<=1&&r.over[1]<=1&&r.in&&!r.cut.length&&r.nd.length===6,"the whole chain with every name fits too "+J([r.over,r.nd.length,r.cut]));await shot("chain");
+ok(await p.evaluate(()=>/THE BOSS KNOWS/.test($("#modal .bo248").textContent)&&$("#modal .bo248").querySelectorAll("button").length===3),"the boss knows: move the goods, make peace, more guards");
+
+/* 4. the names: three ways, with a real click through the deal sheet */
+r=await p.evaluate(()=>{const C=mk(B[1],"crips",{kn:0});FX.ear=0;UI248.n="";return [C.N[0].kn,lst248().length];});ok(r[0]===0&&r[1]===1,"nobody saw him: no name, and we do not even know of it "+J(r));
+r=await p.evaluate(()=>{const id=k248(B[1],"crips"),C=G.v248.ch[id];v138Fix().fd[B[1]].crips.kn=1;POP248.list(id);FX.find=1;return /SOMEBODY OF THE CRIPS KNOWS/i.test($("#modal .fi248 h4").textContent);});ok(r,"SOMEBODY OF THE CRIPS KNOWS. WHO?");
+const m1=await p.evaluate(()=>clean()+G.dirty);await p.click("[data-fd248$='~str']");await wait(400);const sh=await p.evaluate(()=>$("#deal72")&&$("#deal72").textContent);await p.click("#deal72 [data-d72='ok']");await wait(500);
+r=await p.evaluate(m0=>{const C=G.v248.ch[k248(B[1],"crips")];return [m0-(clean()+G.dirty),C.N[0].kn,C.N[0].src,ways248(C)[0].no,!!$("#modal .p248 .nd248")];},m1);ok(r[0]===2500&&/ASK THE STREET/.test(sh||"")&&r[1]===1&&r[2]==="a guess"&&/Again in/.test(r[3])&&r[4],"ASK THE STREET through the deal sheet: the scout's name, and the street rests for two weeks "+J(r));
+r=await p.evaluate(()=>{const id=k248(B[1],"crips"),C=G.v248.ch[id],n=C.N.length;FX.find=0;FX.wrong=1;delete C.w.str;const a=clean()+G.dirty,F=find248(id,"str");return [F&&F.fk,F&&F.n!==C.N[0].n,C.N.length-n,a-(clean()+G.dirty),over248(C,1)];});ok(r[0]===1&&r[1]&&r[2]===1&&r[3]===2500&&!r[4],"a miss can name a man who knows nothing");
+
+/* 5. Needs you */
+r=await p.evaluate(()=>{const x=needsAll64().find(x=>/^kn248:/.test(x.id));if(x)go64(x);return x&&[x.t,x.lv,!!$("#modal .p248"),UI248.id===k248(B[1],"crips")];});ok(r&&/found/.test(r[0])&&r[1]==="hot"&&r[2]&&r[3],"Needs you: one man found it and has told nobody yet; the click opens him "+J(r));
+
+/* 6. the ways to silence */
+r=await p.evaluate(()=>{const id=k248(B[1],"crips"),C=G.v248.ch[id],S=C.N[0],o={};G.crew.push("Marco Test");v130Fix().mig=1;const L=acts248(C,S);o.k=L.map(a=>a.k+(a.no?"-":""));const m=clean()+G.dirty;
+	o.pay=do248(id,S.n,"pay");o.cost=m-(clean()+G.dirty);o.st=state248(S);o.end=C.end!=null;o.fd=!(v138Fix().fd[B[1]]||{}).crips;o.cold=cold248(B[1],"crips");o.able=able248(B[1],"crips");return o;});
+ok(r.pay&&r.cost===900&&r.st==="paid"&&r.end&&r.fd&&r.cold&&!r.able,"PAY: the only man who knew is quiet for $900 a month: nobody knows the house, the mark is gone, they do not look again "+J(r));
+r=await p.evaluate(()=>{const id=k248(B[1],"crips"),C=G.v248.ch[id],S=C.N[0];FX.mo=1;const m=clean()+G.dirty;do go(1);while(dateOf(Math.floor(G.t)).d!==1);const o={cost:m-(clean()+G.dirty),st:state248(S)};FX.mo=0;do go(1);while(dateOf(Math.floor(G.t)).d!==1);o.st2=state248(S);o.end=C.end==null;o.mark=!!mark248(B[1],"crips");return o;});
+ok(r.cost===900&&r.st==="paid"&&r.st2==="free"&&r.end&&r.mark,"on the 1st he is paid again; the month his house pays more he talks, and the chain is open again "+J(r));
+r=await p.evaluate(()=>{const id=k248(B[1],"crips"),C=G.v248.ch[id],S=C.N[0],o={};C.N=[S];S.q=[[1,1e6]];S.no=0;FX.scare=0;o.f=do248(id,S.n,"scare");o.q=S.q[0][0]===1&&S.q[0][1]===Math.floor(G.t)+1;o.no=acts248(C,S).find(a=>a.k==="scare").no;S.no=0;FX.scare=1;S.q=[[1,1e6]];Object.keys(G.crewState).forEach(n=>delete G.crewState[n]);o.s=do248(id,S.n,"scare");o.st=S.st;o.end=C.end!=null;FX.mo=0;S.m=1;do go(1);while(dateOf(Math.floor(G.t)).d!==1);o.back=S.st;return o;});
+ok(r.f===false&&r.q&&/on his guard/.test(r.no)&&r.s&&r.st==="scare"&&r.end&&r.back==="free","SCARE: who is not afraid runs home the next day; who is, forgets it for a while "+J(r));
+r=await p.evaluate(()=>{const id=k248(B[1],"crips"),C=G.v248.ch[id],S=C.N[0],o={};C.N=[S];S.no=0;S.q=[[1,Math.floor(G.t)]];go(1);const L=C.N[1];L.kn=0;FX.turn=1;const m=clean()+G.dirty;o.no=!!rat243("crips")&&rat243("crips").n;o.t=do248(id,S.n,"turn");o.cost=m-(clean()+G.dirty);o.st=S.st;o.kn=L.kn;o.ear=rat243("crips");o.end=C.end==null;
+	const l=liar248(C);o.li=l&&l.n===S.n;FX.lh=1;FX.lu=0;o.ab0=able248(B[1],"crips");o.lie=lie248(id);o.ab1=able248(B[1],"crips");o.two=lie248(id);go(12);o.hit=C.lie.hit;go(50);o.ab2=able248(B[1],"crips");return o;});
+ok(r.t&&r.cost===2700&&r.st==="ours"&&r.kn===1&&r.ear&&r.end,"TURN: he works for us, names the lieutenant he told, and is our ear in his house "+J([r.cost,r.ear]));
+ok(r.li&&r.ab0&&r.lie&&!r.ab1&&!r.two&&r.hit&&r.ab2,"A FALSE ADDRESS: they follow it, storm an empty house, and then know better; it works once "+J(r));
+r=await p.evaluate(()=>{const id=k248(B[1],"crips"),C=G.v248.ch[id],L=C.N.find(N=>N.r===1),o={};L.kn=1;o.bl=acts248(C,L).find(a=>a.k==="black").no;o.b=do248(id,L.n,"black");o.st=L.st;L.until=Math.floor(G.t)+1;go(2);o.back=L.st;o.once=acts248(C,L).find(a=>a.k==="black").no;
+	o.c0=acts248(C,L).find(a=>a.k==="cop").no;const b=W2.bribes.find(x=>x.cat==="law");G.payroll=G.payroll||{};G.payroll[b.id]=b.price||1000;const h=G.rep.honour||0;o.c=do248(id,L.n,"cop");o.h=(G.rep.honour||0)-h;go(12);o.jail=state248(L);L.until=Math.floor(G.t)+1;go(2);o.out=state248(L);return o;});
+ok(r.bl===""&&r.b&&r.st==="black"&&r.back==="free"&&/once/.test(r.once),"HOLD SOMETHING OVER HIM: needs an ear inside, lasts for months, once");ok(r.c0!==""&&r.c&&r.h===-1&&r.jail==="jail"&&r.out==="free","THE POLICE: a paid policeman picks him up within days, honour −1; when he comes out he knows it still "+J(r));
+
+/* 7. the cell: who did you tell */
+r=await p.evaluate(()=>{const id=k248(B[0],"bloods"),C=G.v248.ch[id],o={};C.N.forEach(N=>{if(!N.fk){N.kn=0;}});const L=C.N.find(N=>N.r===1);L.kn=1;const pr=addPr46(L.n,places46()[0].id,tg46(L.n));go(1);o.held=state248(L);o.ab=able248(B[0],"bloods");o.fit=ikFit46("told",pr)[0];o.un=ikFit46("told",{n:"Nobody Here",org:"bloods"})[0];
+	o.say=learn46("told",pr,Math.random);o.kids=C.N.filter(N=>N.by===L.n&&!N.fk).every(N=>N.kn);o.up=C.N.find(N=>N.r===0).kn;const n=C.N.length;o.lie=lied248(pr);o.f=C.N.length-n;window.__pr=pr.id;IN46={m:"photo",k:{told:1},w:"",p:pr.id};intPop46(pr.id);return o;});await wait(300);
+ok(r.held==="held"&&r.fit==="g"&&r.un==="x"&&/he told .+ and .+; he has it from/.test(r.say)&&r.kids&&r.up===1,"IN THE CELL he names whom he told and who told him "+J(r));ok(/he told /.test(r.lie)&&r.f===1,"a lie sounds the same and names a man who knows nothing");
+r=await p.evaluate(()=>{const m=$("#modal .in46");return [m.querySelectorAll(".ik46").length,/Who did you tell/.test(m.textContent),m.scrollHeight-m.clientHeight,m.getBoundingClientRect().bottom<=innerHeight+1];});ok(r[0]===7&&r[1]&&r[2]<=1&&r[3],"the board has the seventh question and still fits "+J(r));await shot("cell");
+r=await p.evaluate(()=>{const id=k248(B[0],"bloods"),C=G.v248.ch[id],L=C.N.find(N=>N.r===1),F=C.N.find(N=>N.fk===1);const s=said248(C,{n:F.n});V46free(prOf46(L.n));go(1);return [s,F.fk,state248(L),L.h];});ok(/never near/.test(r[0])&&r[1]===2&&r[2]==="free"&&r[3]===0,"the wrong man says so; who leaves our cell can talk again "+J(r));
+
+/* 8. the end of a chain */
+r=await p.evaluate(()=>{const id=k248(B[0],"bloods"),C=G.v248.ch[id],o={},V=v244Fix(),day=Math.floor(G.t);const t={id:"tgx",f:"bloods",b:B[0],dist:"watts",due:day+20,str:50,seen:day,kn:1};V.tg.push(t);C.N.filter(N=>!N.fk).forEach(N=>dead46(N.n,"test"));const n=v182Fix().log.length;window.SH=[];const s=show245;show245=function(k,x){SH.push([k,x]);return s.apply(this,arguments);};go(1);show245=s;
+	o.end=C.end!=null;o.all=C.all;o.t=t.done&&t.res;o.sh=SH.map(x=>[x[0],x[1].t===gName87(B[0]),/gone for ever/.test(x[1].x),x[1].F.length]);o.fd=!!mark248(B[0],"bloods");o.got=!blds138("bloods").filter(b=>!mark248(b,"bloods")&&!cold248(b,"bloods")).includes(B[0]);go(95);o.cold=cold248(B[0],"bloods");$("#modal").classList.remove("on");POP248.list(id);o.txt=/Nobody knows it since/.test($("#modal .p248").textContent);return o;});
+ok(r.end&&r.all===1&&r.t==="off"&&r.sh.length===1&&r.sh[0][0]==="last"&&r.sh[0][1]&&r.sh[0][2]&&r.sh[0][3]===5&&!r.fd&&r.got&&!r.cold&&r.txt,"the last man dead: the show, the mark is gone, the planned night is off, 90 days nobody of theirs looks for it "+J(r));
+/* 9. generations */
+r=await p.evaluate(()=>{const C=mk(B[2],"ms13"),S=C.N[0],o={},T=ties118;const heir=trees118b?name118b(tree118bOf("ms13"),holder118b(tree118bOf("ms13"),100)):"";o.nm=[S.n,S.st,heir];ties118=n=>n===S.n?[{x:heir,k:"son"}]:T(n);FX.heir=1;v125Fix().mv[S.n]={k:"dead",d:Math.floor(G.t),until:0,c:"Los Angeles",why:"old age"};go(1);ties118=T;o.st=S.st;o.h=C.N.find(N=>N.hi);o.end=C.end;return o;});ok(r.st==="dead"&&r.h&&r.h.kn===1&&r.end==null,"a man who dies of age can tell a grown heir on the last evening "+J(r));
+
+/* 10. the two hooks of the old systems: the scout of v138 and the watcher of v244 */
+r=await p.evaluate(()=>{const X=v138Fix(),day=Math.floor(G.t),o={};delete X.fd[B[1]];delete G.v248.ch[k248(B[1],"crips")];G.v248.shut={};const F=find138;find138=()=>1;scoutEnd138({f:"crips",k:"b",t:B[1],roll:0,seen:1,dist:"watts",id:"s1"},day);find138=F;o.w=X.fd[B[1]].crips.w;o.f=!!found138(B[1],"crips");const a=G.alerts[G.alerts.length-1];o.a=[a.title,/tells his lieutenant/.test(a.lines[0])];
+	X.fd[B[1]].e18={d:day,kn:0,i:3};o.old=!!found138(B[1],"e18");run248(day);o.old2=able248(B[1],"e18");return o;});ok(r.w===0&&!r.f&&/found/.test(r.a[0])&&r.a[1]&&r.old&&r.old2,"a scout who found a house brings it home first; a mark without a story stays what it was "+J(r));
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");openLocation(B[1]);const s=document.querySelector("#modal .fd138");return s&&!!s.dataset.d248;});await wait(400);ok(r,"the seal 👁️ FOUND on the house is a door");if(r){await p.click("#modal .fd138");await wait(400);ok(await p.evaluate(()=>!!$("#modal .p248")&&UI248.id===k248(B[1],"crips")),"a click on it opens the men who know this house");}
+
+/* 11. the show, by itself */
+await p.evaluate(()=>{$("#modal").classList.remove("on");localStorage.setItem("gg-sh245","1");SH245.last=0;const F=G.v248.ch[k248(B[0],"bloods")];show245("last",{t:gName87(B[0]),x:"The last man who knew: "+F.last+". What he saw is gone for ever.",n:F.last,F:F.N.filter(N=>!N.fk).map(N=>N.n),g:"bloods",big:1});});await wait(5600);
+r=await p.evaluate(()=>{const s=document.getElementById("sh245");return s&&[s.querySelectorAll(".kn").length,/NOBODY KNOWS THIS HOUSE/.test(s.textContent),!!s.querySelector(".sl svg")];});ok(r&&r[0]===5&&r[1]&&r[2],"the show: every face on the string, the seal closes "+J(r));await shot("show");await p.evaluate(()=>{close245();localStorage.setItem("gg-sh245","0");});await wait(400);
+
+/* 12. a month of the whole game, an old save, the map window */
+r=await p.evaluate(()=>{FX={};$("#modal").classList.remove("on");let n=0;for(let i=0;i<40;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");n++;}return n;});ok(r===40&&!errs.length,"forty days of the whole game "+J(errs));
+await p.evaluate(()=>{save=function(){};});await wait(1500);await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v248;const X=o.v138;X.fd={};X.fd[B[0]]={sur:{d:Math.floor(o.t)-50,kn:1,i:2}};window.name=B[0];localStorage.setItem(SAVE_KEY,JSON.stringify(o));});
+await p.reload();await p.waitForFunction(()=>typeof G!=="undefined"&&G);await wait(900);await setup();
+r=await p.evaluate(()=>{window.B=[window.name];const a=!!found138(B[0],"sur");go(1);const C=G.v248.ch[k248(B[0],"sur")];return [a,rs(C),able248(B[0],"sur"),C.N.filter(N=>N.kn).length];});ok(r[0]&&r[1]==="0123"&&r[2],"an old save: a house that was found is known up to the commander "+J(r));
+{const [w]=await Promise.all([ctx.waitForEvent("page"),p.evaluate(()=>openMapWindow())]);await w.waitForFunction(()=>typeof G!=="undefined"&&G,null,{timeout:20000});await wait(1200);r=await w.evaluate(()=>{const b=document.createElement("button");b.dataset.d248="list";b.id="t248";document.body.appendChild(b);b.click();return typeof CMDS.pop248;});await wait(700);ok(r==="function"&&await p.evaluate(()=>!!$("#modal .p248")),"from the map window it opens on the management screen");await w.close();}
+ok(!errs.length,"no page errors "+J(errs));console.log(`${good} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

@@ -62,7 +62,7 @@ await p.evaluate(()=>$("#modal").classList.remove("on"));
 const PID=await p.evaluate(n=>prOf46(n).id,TG);
 await p.evaluate(id=>intPop46(id),PID);await p.waitForTimeout(300);
 r=await p.evaluate(()=>({tm:$$("#modal .tm46").length,ik:$$("#modal .ik46").length,r:$$("#modal .tm46.r").length,go:!!$("#igo46"),dis:$("#igo46").disabled,who:$$("#iw46 option").length}));
-ok(r.tm===20&&r.ik===6&&r.go&&!r.dis&&r.who>=1,"the board: 20 methods, 6 things to learn, who asks ("+r.r+" methods locked)");ok(await fits(),"the board fits the screen");
+ok(r.tm===20&&r.ik===7&&r.go&&!r.dis&&r.who>=1,"the board: 20 methods, 7 things to learn, who asks ("+r.r+" methods locked)");ok(await fits(),"the board fits the screen");
 await p.screenshot({path:'shots/v46_board.png'});
 await p.evaluate(()=>{$('#modal [data-tm46="chapel"]').click();});await p.waitForTimeout(150);
 r=await p.evaluate(()=>$("#modal .tm46.on").dataset.tm46);ok(r==="chapel","the chapel opens with the hidden cell");

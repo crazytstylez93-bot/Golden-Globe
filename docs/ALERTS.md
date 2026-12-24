@@ -414,3 +414,4 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 **v244 (Session 117):** needs `tg244` (they come for one of our places: the red count; GO opens the window with every answer; the last 10 days it is hot; the place gets its map bubble), `cs244` (we were hit and are not certain who it was: GO opens who did it), `rg244` (they hit us first and owe us: GO opens our right). Alerts: a warning by a rat or by our people at the house, what a night took, a house they let go, what a bait run brought, what a tracker found, a scientist taken or home, a gang that cooks for itself, what a rat tells.
 
 **v246 (Session 118):** `cr246` "The story cracks: <place>" (hot in the last ten days) and `st246` "The <house> want to talk" (60 days); both open 🎭 SCENES.
+- `kn248` (v248): a house was found; hot while only the scout knows it (hours count), else warm. The click opens the man.

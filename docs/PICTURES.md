@@ -279,3 +279,4 @@ Eighteen pictures, 1600 × 900 (or 1920 × 1080) WebP into `images/banners/`: th
 ## The opening (v247, Session 118)
 
 One picture: `images/banners/story_table.webp`, 1920 × 1080: the family table. The prompt and the five reference portraits stand in `docs/PICTURE_PROMPT_TABLE.md`. Until it comes the pop-up shows `story_open.webp`.
+- `m_last.webp` (v248, 1920 × 1080): the moment NOBODY KNOWS THIS HOUSE. Until it comes the show is drawn by code.

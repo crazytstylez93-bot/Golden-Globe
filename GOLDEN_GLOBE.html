@@ -18956,7 +18956,7 @@ function need46(M,p){const P=plOf46(p.o);if(M[7]==="cell")return P&&P.cell?"":"N
 	if(M[7]==="la")return P&&DISTRICTS.some(d=>d.id===P.dist)?"":"Only in Los Angeles.";
 	if(M[7]==="wh")return P&&P.k==="wh"?"":"Only when he is held in a warehouse.";return "";}
 function ikFit46(k,p){const tg=tg46(p.n);if((k==="people"||k==="places"||k==="routes")&&!p.org)return ["x","He belongs to no outfit."];if(k==="material"&&!W2.bribes.length)return ["x","No officials known."];if(k==="cases"&&!(G.cs17||{cases:[]}).cases.some(c=>!c.closed))return ["x","No open case against us."];return ["g",""];}
-function ikCh46(k,M,p,who){const I=IK46.find(x=>x[0]===k),i=IK46.indexOf(I);let c=I[3]+M[5][i];if(who&&who.s)c+=who.s.st*5;else if(who)c+=Math.round(((sk32(who.n)||{}).itm-5)*3||0);
+function ikCh46(k,M,p,who){const I=IK46.find(x=>x[0]===k),i=IK46.indexOf(I);let c=I[3]+(M[5][i]!=null?M[5][i]:M[5][0]/* v248 (in place): a question of a later version goes like the names */);if(who&&who.s)c+=who.s.st*5;else if(who)c+=Math.round(((sk32(who.n)||{}).itm-5)*3||0);
 	const tg=tg46(p.n);if(k==="material"&&tg.off)c+=20;if(k==="cases"&&tg.off)c+=20;c-=Math.round(sp46tough(p)/2);c+=Math.min(15,(p.hurt||0)*3);return clamp(c,5,90);}
 function sp46tough(p){return Math.floor(rn46("tough",p.n)*20);}
 function intWho46(){const L=spFree46("int").map(s=>({id:"sp:"+s.id,l:"🕯️ "+s.n+" "+stars46(s.st),s}));crewFree46().map(n=>[n,(sk32(n)||{}).itm||5]).sort((a,b)=>b[1]-a[1]).slice(0,4).forEach(([n,v])=>L.push({id:"c:"+n,l:"👤 "+short22(n)+" — intimidation "+v,n}));return L;}
@@ -18985,8 +18985,8 @@ ACT46.int=(pid,mid,kinds,wid)=>{const p=G.v46.pr.find(x=>x.id===pid),M=TM46.find
 	const ks=IK46.filter(([k])=>kinds[k]&&ikFit46(k,p)[0]==="g");
 	for(const [k,ic,l] of ks){if(r()<die){out.push(["✝","He did not survive the night."]);dead46(p.n,"🕯️ "+M[2]);if(!spHere46("cln").length&&r()<V46.finishCase)case17Add("murder",`A body was found in ${dn46(P?P.dist:p.dist)}: ${p.n}.`,12,P?P.dist:p.dist,{vict:p.n});break;}
 		const ch=ikCh46(k,M,p,who);if(r()*100>=ch){out.push([ic,l+": nothing — he held out."]);continue;}
-		if(r()*100<M[6]){out.push(["⚠️",l+": a false lead — the address was an empty garage."]);heatAdd46(p.dist,2);continue;}
-		out.push([ic,l+": "+learn46(k,p,r)]);}
+		if(r()*100<M[6]){if(k==="told"){out.push([ic,l+" "+lied248(p)]);continue;}/* v248 (in place): a lie sounds like an answer */out.push(["⚠️",l+": a false lead — the address was an empty garage."]);heatAdd46(p.dist,2);continue;}
+		out.push([ic,l+(k==="told"?" ":": ")+learn46(k,p,r)]);}
 	if(G.v46.pr.includes(p))p.hurt=(p.hurt||0)+1;log46(`🕯️ ${M[2]} — ${p.n}: ${out.filter(x=>!/nothing|false/.test(x[1])).length} of ${ks.length}.`);return {n:p.n,m:M,out};};
 function learn46(k,p,r){const o=org34o?org34o(p.org):null,f=FAC[p.org]?p.org:"";
 	if(k==="people"){G.v46.met[p.n]=1;const L=lead46(o).filter(x=>!G.v46.met[x.n]&&x.n!==p.n);if(!L.length)return "every name he gave, we knew already.";const x=L[0];G.v46.met[x.n]=1;if(G.v34&&G.v34.xk&&o)G.v34.xk[o.id]=1;return `${x.n}, ${x.r} of the ${o?o.n:"outfit"}.`;}
@@ -38356,7 +38356,7 @@ function price138(f){let s=0;D139().forEach(D=>{if(!D.pw.some(p=>p[0]===f))retur
 /* our buildings in Los Angeles (in a gang's districts), their form, and how easily they are found */
 function blds138(f){const B=B139().filter(x=>!hid244(gBld87(x[0]),f));/* v244 (in place) */return (f?B.filter(x=>x[1].pw.some(p=>p[0]===f)):B).map(x=>x[0]);}
 function form138(o){if(!o||o.home)return null;const S=SPECS.find(x=>x.id===o.spec)||{};return V138.form[S.estate]||null;}
-function found138(id,f){const F=v138Fix().fd[id]||{};return F[f]&&!hid244(gBld87(id),f)?F[f]:null;}/* v244 (in place) */
+function found138(id,f){const F=v138Fix().fd[id]||{};return F[f]&&!hid244(gBld87(id),f)&&able248(id,f)?F[f]:null;}/* v244, v248 (in place): found = somebody who can send men knows it */
 function find138(id,f){const o=gBld87(id);if(!o)return 0;const F=form138(o);let p=(V138.find[o.k]||.3)*(F?F.known:1)*(1+V138.zKnown*(o.home?0:zOf87(o)));
 	p*=1+(((G.heat||{})[o.dist])||0)/V138.heat;const us=control(o.dist).find(x=>x.f==="bone17");p*=1-V138.ctrl*(us?us.pct:0)/100;p*=.7+V138.lvl*lvl138(f,o.dist);
 	if(!o.home)Object.keys(V138.up).forEach(u=>{const l=lv38(o,u);if(l)p*=Math.max(.3,1-V138.up[u]*l);});p*=1+V138.gSeen*gd87(id).n;return clamp(p,.05,.95);}
@@ -38372,14 +38372,14 @@ function see138(f,dist,id){const S=V138.see;let p=S.base;if(crewsIn24(dist).some
 	if(G.lt&&G.lt.scout&&G.lt.scout.n&&G.lt.scout.on)p+=S.scout;const D=D139().find(x=>x.id===dist);if(D&&D.pw.some(q=>q[0]!==f&&FAC[q[0]]&&FAC[q[0]].kind==="gang"&&relOf(q[0])>=20))p+=S.friend;return Math.min(S.max,p);}
 /* ---- scouting: a gang that is angry looks for our buildings and our people ---- */
 function scout138(f,day){const V=v138Fix(),O=o138(f),r=rng(G.seed+"|sc138|"+f+"|"+day),live=V.sc.filter(s=>s.f===f&&!s.done);if(live.length>=V138.scoutMax)return null;const A=allow138(f);
-	const T=blds138(f).filter(id=>!found138(id,f)&&!live.some(s=>s.t===id)).map(id=>({k:"b",t:id,d:gBld87(id).dist}));
+	const T=blds138(f).filter(id=>!mark248(id,f)&&!cold248(id,f)/* v248 (in place) */&&!live.some(s=>s.t===id)).map(id=>({k:"b",t:id,d:gBld87(id).dist}));
 	if(O.st>=2||A>=3)ppl138(f,A>=5).forEach(p=>{if(!(V.pk[p.n]||{})[f]&&!live.some(s=>s.t===p.n))T.push({k:"p",t:p.n,d:p.d});});
 	if(!T.length)return null;const t=pick(r,T),due=day+rnd138(r,V138.scout),sp=see138(f,t.d,t.k==="b"?t.t:null),s={id:"s"+(++V.seq),f,k:t.k,t:t.t,dist:t.d,d0:day,due,seeD:r()<sp?day+1+Math.floor(r()*Math.max(1,due-day-1)):0,seen:0,roll:r()};V.sc.push(s);return s;}
 function tName138(s){return s.k==="b"?gName87(s.t):s.t;}
 function scoutSeen138(s){s.seen=1;const nm=FAC[s.f].n;log138(`👁️ ${nm} watches ${tName138(s)}.`);
 	alert({ic:"👁️",imp:1,cat:"law",title:nm+" is watching "+tName138(s),lines:[s.k==="b"?`Our people saw the same car twice in ${dn37(s.dist)}. They want to know what the place is. If they find out, they can strike it.`:`Somebody asks questions about ${s.t} in ${dn37(s.dist)}. If they learn his ways, they can come for him.`,`Until about ${fmtDate(s.due,1)}: run them off, ${s.k==="b"?"guard the place":"let him lie low"} — or let them look.`]});}
 function scoutEnd138(s,day){const V=v138Fix();s.done=1;if(s.ran)return;const nm=FAC[s.f].n;
-	if(s.k==="b"){if(!gBld87(s.t))return;if(s.roll<find138(s.t,s.f)){(V.fd[s.t]=V.fd[s.t]||{})[s.f]={d:day,kn:s.seen?1:0};if(s.seen){log138(`👁️ ${nm} knows ${gName87(s.t)}.`);alert({ic:"👁️",imp:1,cat:"law",title:nm+" knows "+gName87(s.t),lines:["They watched long enough. From now on they can strike this place. A guard there stops most strikes."]});}}
+	if(s.k==="b"){if(!gBld87(s.t))return;if(s.roll<find138(s.t,s.f)){(V.fd[s.t]=V.fd[s.t]||{})[s.f]={d:day,kn:s.seen?1:0,w:0/* v248 (in place): only the man at the door */};if(s.seen){log138(`👁️ ${nm} found ${gName87(s.t)}.`);alert({ic:"👁️",imp:1,cat:"law",title:"A man of the "+nm+" found "+gName87(s.t),lines:["He watched long enough. In a few days he tells his lieutenant, and then they can strike this place. Before that it is one man who knows: 👁️ WHO KNOWS on Underworld › Street War, or in the file of the house."]});}}
 		else if(s.seen)alert({ic:"👁️",cat:"law",title:nm+" found nothing at "+gName87(s.t),lines:["They gave up watching. The place is still unknown to them."]});return;}
 	if(!G.crew.includes(s.t))return;if(!(V.low[s.t]>day)&&s.roll<V138.person*(.7+V138.lvl*lvl138(s.f,s.dist))){(V.pk[s.t]=V.pk[s.t]||{})[s.f]={d:day,kn:s.seen?1:0};if(s.seen){log138(`👁️ ${nm} knows the ways of ${s.t}.`);alert({ic:"👁️",imp:1,cat:"law",title:nm+" knows the ways of "+s.t,lines:["His car, his hours, his door. From now on they can come for him."]});}}
 	else if(s.seen)alert({ic:"👁️",cat:"law",title:nm+" lost "+s.t,lines:[V.low[s.t]>day?"He lay low and they never saw him.":"They asked around and learned nothing."]});}
@@ -38491,7 +38491,7 @@ try{Object.assign(SEL117,{mv138:["#modal [data-pay138]","#modal [data-a138]"],sc
 {const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="mv138"){$("#modal").classList.remove("on");return pop138(x.go[1]);}if(x&&x.go&&x.go[0]==="sc138"){$("#modal").classList.remove("on");return spop138(x.go[1]);}return _g.apply(this,arguments);};}
 function pips138(n){return `<span class="pp138" data-tip="${esc("Step "+n+" of 5: "+STEP138[n][1])}">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;}
 const HOW138="A gang answers what we take from it, never that we are there. WE TAKE = our corner crews (and the crews we flipped from it) against the corners of its district, by its weight there (the strongest gang minds first); Queen's Night is nobody's market until a city knows it. Steps: from "+V138.thr.map(x=>Math.round(x*100)+"%").join(" · ")+" → a price · a push (men hurt) · a hard push or a lieutenant (men can die) · a strike on a building or a lieutenant; a gang at war uses all of it and the commanders. One step at a time, one move every "+V138.gap[0]+"–"+V138.gap[1]+" days in the city. A paid price buys "+V138.peace+" days and keeps it at step 1; no answer lets them push. They can only hit what they FOUND: every week an angry gang scouts our buildings and our lieutenants. A trap house is found easily, a safe house, a warehouse or a lab hardly; a flat in a block is known sooner but has room for two more guards, a duplex for one; hidden walls, a quiet house, lookouts and cameras hide a place; guards are seen but stop the strike. A lookout on the corner, guards, cameras, our scouts and a friendly gang let us SEE them watch or come — then we can run them off, guard, lie low, pay, pull the crew back, or hit them first in that district (a raid, a drive-by, a kidnap or a kill). The police hold back too: a flat in a block ×"+V138.form.apt.cop+", a duplex ×"+V138.form.dup.cop+", a guarded place up to −"+Math.round(V138.cop*100)+"% raids. [PROPOSED]";
-function eye138(){const V=v138Fix(),day=Math.floor(G.t),rows=[];gangs139().forEach(f=>{const O=V.o[f]||{st:0},T=take138(f),A=allow138(f),fb=blds138().filter(id=>(found138(id,f)||{}).kn),sc=V.sc.filter(s=>s.f===f&&!s.done&&s.seen),m=live138().find(x=>x.f===f&&x.seen),pk=Object.keys(V.pk).filter(n=>(V.pk[n][f]||{}).kn);
+function eye138(){const V=v138Fix(),day=Math.floor(G.t),rows=[];gangs139().forEach(f=>{const O=V.o[f]||{st:0},T=take138(f),A=allow138(f),fb=blds138().filter(id=>(mark248(id,f)/* v248 (in place) */||{}).kn),sc=V.sc.filter(s=>s.f===f&&!s.done&&s.seen),m=live138().find(x=>x.f===f&&x.seen),pk=Object.keys(V.pk).filter(n=>(V.pk[n][f]||{}).kn);
 		if(!O.st&&!A&&!fb.length&&!sc.length&&!m)return;rows.push({f,O,T,A,fb,sc,m,pk});});
 	rows.sort((a,b)=>(b.O.st||0)-(a.O.st||0)||b.T.v-a.T.v);
 	const body=rows.length?T(["Gang","Step","We take","They found","Watching now","Their next move",""],rows.map(x=>[`${FAC[x.f].em||""} <b>${esc(FAC[x.f].n)}</b>`,pips138(x.O.st||0)+` <span>${STEP138[x.O.st||0][1]}</span>`+(x.O.paid>day?` <span class="ok" data-tip="Paid: quiet until ${fmtDate(x.O.paid,1)}">💵 paid</span>`:""),
@@ -38527,7 +38527,7 @@ function spop138(sid){const V=v138Fix(),s=V.sc.find(x=>x.id===sid);if(!s)return;
 		body:`<p class="sy138">${s.k==="b"?`${esc(nm)} wants to know what ${esc(gName87(s.t))} is${F?" — "+F.n:""}. A place they found can be struck; a guard stops most strikes${F&&F.room?", and this one has room for "+F.room+" more":""}.`:`${esc(nm)} asks about ${esc(s.t)}. A man whose ways they know can be hurt or killed; a man who lies low cannot be found.`}</p><div class="or82 sp137 cd138">${cards.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`,
 		foot:btn.join("")+`<button class="btn62" id="alClose">Close</button>`});}
 {const _b=bf39b;bf39b=function(id){const r=_b.apply(this,arguments);try{const p=$("#modal .pop.bf39b"),g=p&&p.querySelector(".bfg39b"),o=gBld87(id);if(g&&o&&!g.querySelector(".fd138")){const K=Object.keys(v138Fix().fd[id]||{}).filter(f=>v138Fix().fd[id][f].kn&&FAC[f]),F=form138(o);
-	g.insertAdjacentHTML("afterbegin",(K.length?`<span class="ws87 fd138" data-tip="${esc("Found by "+K.map(f=>FAC[f].n).join(", ")+": they can strike this place. A guard stops most strikes.")}">👁️ FOUND</span>`:"")+(F?`<span class="gs87b fm138" data-tip="${esc("To a gang: found ×"+F.known+", room for "+F.room+" more guard"+(F.room===1?"":"s")+". To the police: raids ×"+F.cop+", and fewer still with a guard. [PROPOSED]")}">${F.n}</span>`:""));}}catch(e){}return r;};}
+	g.insertAdjacentHTML("afterbegin",(K.length?`<span class="ws87 fd138" ${a248("list",k248(id,K[0]))} data-tip="${esc("Found by "+K.map(f=>FAC[f].n).join(", ")+". Click: who of them knows it, and how to silence him. A guard stops most strikes.")}">👁️ FOUND</span>`:"")+(F?`<span class="gs87b fm138" data-tip="${esc("To a gang: found ×"+F.known+", room for "+F.room+" more guard"+(F.room===1?"":"s")+". To the police: raids ×"+F.cop+", and fewer still with a guard. [PROPOSED]")}">${F.n}</span>`:""));}}catch(e){}return r;};}
 try{TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+" THEIR EYE ON US: "+HOW138;}catch(e){}
 /* ===================== end v138 ===================== */
 /* ===================== v139: the cartels, Queen's Night known in phases, the other cities — a cartel counts the kilos we sell in its cities that are not its own, takes our people to learn where we are, and climbs seven steps; our own drug is free until a city knows it (the owner, Session 79) ===================== */
@@ -38577,7 +38577,7 @@ function bought139(x){const V=v139Fix();return Math.max(V.buy[x]||0,V.buyl[x]||0
 function take139(x){const rows=[];let sold=0;cities139().forEach(c=>{if(synC139(c)!==x)return;const K=kg139(c),ph=ph139(c),v=K.c+K.q*V139.qc[ph];if(K.c||K.q)rows.push({city:c,c:K.c,q:K.q,ph,v});sold+=v;});const b=bought139(x);return {v:Math.max(0,+(sold-b).toFixed(1)),sold:+sold.toFixed(1),b,rows};}
 function allow139(x){const t=take139(x).v;let a=V139.thr.filter(n=>t>=n).length;if(a&&relOf(x)<=V87.warRel)a=7;return a;}
 function fee139(x){return Math.max(V139.feeMin,Math.round(take139(x).v*V139.fee/100)*100);}
-function fnd139(id,x){const F=v138Fix().fd[id]||{};return !!F[x]||Object.keys(F).some(g=>syn139(g)===x);}
+function fnd139(id,x){const F=v138Fix().fd[id]||{};return Object.keys(F).some(g=>(g===x||syn139(g)===x)&&able248(id,g));/* v248 (in place) */}
 function knows139(n,x){const P=v138Fix().pk[n]||{};return !!P[x]||Object.keys(P).some(g=>syn139(g)===x);}
 /* ---- the cartel's ladder ---- */
 function crewsOf139(x){return ((G.sc24||{}).crews||[]).filter(c=>synC139((unit28(c.dist)||{}).city||"Los Angeles")===x&&!off138(c));}
@@ -49487,10 +49487,10 @@ function worth244(b){return goods244(b).reduce((s,x)=>s+(x.src==="bait"?val244(x
 function eye244(k,day){const V=v244Fix(),X=v138Fix(),o=org34o(k),g=grudge243(k),p=V244.eye[0]+(V244.eye[1]-V244.eye[0])*clamp((g-V244.min)/60,0,1),r=i=>frac(G.seed,"eye244",k,day,i);if(!o||r(0)>=p)return "";
 	/* a face from the street: with it they can link a front */
 	if(r(1)<V244.face){const St=[...street244().keys()].filter(n=>!((X.pk[n]||{})[k])&&!(X.low[n]>day));if(St.length){const n=St[Math.floor(r(2)*St.length)];(X.pk[n]=X.pk[n]||{})[k]={d:day,kn:0};LK244=null;return "face";}}
-	const P=pool244(k),need=b=>V244.need[size244(gBld87(b))]||2,got=P.filter(b=>found138(b,k)),wait=got.filter(b=>(X.fd[b][k].i||1)<need(b));
+	const P=pool244(k),need=b=>V244.need[size244(gBld87(b))]||2,got=P.filter(b=>mark248(b,k))/* v248 (in place): watching goes on, whoever knows */,wait=got.filter(b=>(X.fd[b][k].i||1)<need(b));
 	if(wait.length&&(r(3)<.7||wait.length>2)){const b=wait.sort((a,c)=>worth244(c)-worth244(a)||(a<c?-1:1))[0];X.fd[b][k].i=(X.fd[b][k].i||1)+1;return "watch";}
-	const N=P.filter(b=>!got.includes(b));if(!N.length)return "";const b=N[Math.floor(r(4)*N.length)];let q=.3;try{q=find138(b,k)*(1-Math.min(.6,cover244(b)/100));}catch(e){}if(front244(gBld87(b)))q=1;/* a link needs no search */
-	if(r(5)<q){(X.fd[b]=X.fd[b]||{})[k]={d:day,kn:0,i:1};return "found";}return "";}
+	const N=P.filter(b=>!got.includes(b)&&!cold248(b,k));if(!N.length)return "";const b=N[Math.floor(r(4)*N.length)];let q=.3;try{q=find138(b,k)*(1-Math.min(.6,cover244(b)/100));}catch(e){}if(front244(gBld87(b)))q=1;/* a link needs no search */
+	if(r(5)<q){(X.fd[b]=X.fd[b]||{})[k]={d:day,kn:0,i:1,w:0};return "found";}return "";}
 /* the house that pays best and that they dare: enough watching, and not too many men at the door */
 function pick244(k,day){const X=v138Fix(),z=V244.str[pw244(k)-1],L=pool244(k).filter(b=>{const f=found138(b,k);return f&&(f.i||1)>=(V244.need[size244(gBld87(b))]||2)&&!live244().some(t=>t.b===b);}).map(b=>{const s=z*V244.size[size244(gBld87(b))],h=hold244(b,s);return {b,s,h,w:(worth244(b)+3e4)*(1-h)};}).filter(x=>x.h<V244.shy&&worth244(x.b)>=V244.poor).sort((a,b)=>b.w-a.w);return L[0]||null;}
 function mk244(k,b,day,o){const V=v244Fix(),p=pw244(k),x=gBld87(b),z=size244(x),id=id244("tg"),t={id,f:k,b,dist:x.dist,d0:day,due:day+V244.days,pw:p,men:Math.round(V244.men[p-1]*V244.size[z]),str:Math.round(V244.str[p-1]*V244.size[z]),carry:V244.carry[p-1],fl:"",seen:0,by:"",how:"",done:0};
@@ -50456,6 +50456,223 @@ const HELP247="Your family's shops: both Virelli pizzerias and Nonna's Cuts. Sin
 {const add=h=>{const V=v247Fix(),n=homes247().length;if(!n||!/id="wa188"/.test(h))return h;return h.replace(/(id="wa188"[\s\S]*?<\/button>)/,`$1 <button class="buy ${V.till?"r":"g"}" id="ti247" data-tip="The family's shops wash by themselves each evening, only what their books explain. This month: ${money(V.sum||0)}.">🍕 PAOLO'S EVENING TILL: ${V.till?"ON, STOP IT":"START"}</button> ${ii(HELP247)}`);};
 	const _q=page188;extPage26("fin","Laundering",function(){return add(_q.apply(this,arguments));},function(){const r=bind188.apply(this,arguments);const b=$("#ti247");if(b)b.onclick=()=>{const V=v247Fix();V.till=V.till?0:1;toast(V.till?"🍕 Paolo counts the till every evening: what the books explain goes through.":"The till stays as it is.");if(V.till)till247();renderAll();};return r;});}
 /* ===================== end v247 ===================== */
+/* ===================== v248: who knows us (Session 118) =====================
+   docs/ACTION_PLAN.md > D. A house of ours is not simply "found" any more: a man found it, he walks home with it and tells it on. Only when a lieutenant or higher knows can they
+   plan a strike. Every man who knows can be silenced in his own way; when nobody is left who can talk, nobody knows the house.
+   1. The mark of v138 stays (v138.fd[house][gang]); beside it stands the chain of the men who know, G.v248.ch["house|gang"]. mark248 = there is a mark, able248 = they can use it.
+   2. The chain grows day by day (tell248), men drop out or come back (state248), and it ends (over248).
+   3. What we know of it: the first name (find248), the question WHO DID YOU TELL in the cell (IK46 "told"), our ear.
+   4. Ways to silence a man: kill, take, turn, pay, blackmail, scare, the police, a false address.
+   In place: found138, fnd139, scout138, scoutEnd138, eye138, eye244, ikCh46, ACT46.int, the FOUND seal. */
+const V248={
+	tell:{0:[2,6],1:[2,5],2:[20,40],3:[10,25]},cmd:[7,20],again:[8,20],   /* days: the scout to his lieutenant · the lieutenant to one beside him · a man beside him to a new lieutenant · the commander to the boss; the lieutenant to the commander; a new superior when the old one is silent */
+	side2:.4,pass:.5,shut:90,lie:[35,55],lieHit:[9,18],
+	pay:[900,3500,1400,9000,30000],mul:{syn:2.5,biker:1.4,gang:1,broker:2},hold:.9,turnX:3,
+	turn:[46,-9,.15,.2,14],scare:[52,-10,.25,.95,.12],black:[120,270],jail:[300,900],cop:[3,10],copTalk:.03,caught:.03,rest:30,
+	find:{str:[2500,.45,"a guess",14],ear:[0,.8,"heard",21],tab:[0,.4,"a guess",30]},wrong:.35,ask:45,heir:.33,done:60};
+const RO248=[["🥾","The scout","He stood at the door"],["🎖️","The lieutenant","He can send men"],["👥","Beside him","Heard it at the table"],["⭐","The commander","He decides the night"],["👑","The boss","The house itself knows"]];
+const SK248={
+	kill:["🗡️","KILL HIM","For ever. It leaves a body, a grudge and maybe a file."],
+	take:["🚐","TAKE HIM","As long as he sits in our cell. There he can be asked WHO DID YOU TELL."],
+	turn:["🤝","TURN HIM","He works for us from now on and names everybody he told. His own house may find him out."],
+	pay:["💵","PAY HIS SILENCE","Every month on the 1st, until you stop. Less sure when his house hates us."],
+	black:["🗂️","HOLD SOMETHING OVER HIM","Our ear inside knows what he hides from his boss. It lasts for months, once."],
+	scare:["😨","SCARE HIM","Two men and a quiet word. Strong at first, weaker every month."],
+	cop:["👮","GIVE HIM TO THE POLICE","A policeman we pay picks him up within days. In prison he may sell what he knows."]};
+const v248Fix=()=>{const V=G.v248=G.v248||{};V.ch=V.ch||{};V.shut=V.shut||{};V.log=V.log||[];return V;},day248=()=>Math.floor(G.t),k248=(b,k)=>b+"|"+k;
+const fr248=(...a)=>frac(G.seed,"v248",...a),ra248=(A,...a)=>A[0]+Math.floor(fr248(...a)*(A[1]-A[0]+1));
+/* a mark, whoever carries it · a house nobody looks for any more after its chain was broken */
+function mark248(b,k){const F=v138Fix().fd[b]||{};return F[k]&&!hid244(gBld87(b),k)?F[k]:null;}
+function cold248(b,k){return ((G.v248||{shut:{}}).shut[k248(b,k)]||0)>G.t;}
+/* they can plan with it: somebody who can send men knows, he is free, and they do not follow a false address */
+function able248(b,k){const F=v138Fix().fd[b];if(!F||!F[k])return false;const C=((G.v248||{}).ch||{})[k248(b,k)];if(!C||C.end!=null)return F[k].w!==0;if(C.lie&&C.lie.u>G.t)return false;
+	const L=C.N.filter(N=>!N.fk);return !L.length||L.some(N=>N.r>=1&&N.r!==2&&free248(N));}
+/* how a man stands today: dead, held, ours, paid, black, scare, jail or free */
+function state248(N){const n=N.n;if(N.st==="dead"||G.v46&&G.v46.dead[n])return "dead";const o=out125(n);if(o==="dead")return "dead";try{const w=who24(n).riv;if(w&&G.ppl[w.id]==="dead")return "dead";}catch(e){}if(prOf46(n))return "held";if(o==="jail"||N.st==="jail")return "jail";return N.st||"free";}
+/* his painted portrait: his own, or the one of his seat in the house */
+function pic248(k,n){try{return pic185(n)||oc201((org34o(k)||{}).id,n)||"";}catch(e){return "";}}
+function face248(k,n){try{return pic185(n)?face75(n):face201({id:(org34o(k)||{}).id},n);}catch(e){return face75(n);}}
+const free248=N=>state248(N)==="free";
+const SG248={dead:["g","✝","SILENT FOR EVER"],held:["o","⛓️","IN OUR CELL"],ours:["o","🤝","WORKS FOR US"],paid:["o","💵","PAID"],black:["o","🗂️","WE HOLD SOMETHING"],scare:["o","😨","SCARED"],jail:["o","👮","IN PRISON"],free:["r","🔴","FREE, AND TALKING"]};
+
+/* ---------- 1. who the men are: from the tree of their own house, near the place ---------- */
+function band248(B,r){const L=Math.max(1,lad118b(B).length-1);if(B.kind==="gang")return [[2,L],[1,1],[2,2],[0,0],[0,0]][r];if(B.kind==="biker")return [[10,L],[3,4],[5,10],[1,2],[0,0]][r];return [[Math.min(5,L),L],[Math.min(3,L),Math.min(4,L)],[Math.min(4,L),Math.min(5,L)],[Math.min(1,L),Math.min(2,L)],[0,0]][r];}
+function man248(b,k,r,C,x){const o=org34o(k);if(!o)return null;const used=new Set(C.N.map(N=>N.n)),ok=n=>n&&n!=="?"&&!used.has(n)&&!(G.crew||[]).includes(n)&&!(G.v46&&G.v46.dead[n])&&!out125(n)&&!prOf46(n);let P=[];
+	try{const B=tree118bOf(o.id),H=gBld87(b)||{},city=city87(b),dist=H.dist;if(B){const [a,z]=band248(B,r),near=[[],[],[]];
+		B.seats.forEach((s,i)=>{if(s.r<a||s.r>z)return;const u=B.units[s.u]||{};near[r===4?2:u.dist&&u.dist===dist?0:u.city===city?1:2].push(i);});
+		for(const L of near){const W=L.map(i=>[i,name118b(B,holder118b(B,i))]).filter(([i,n])=>ok(n)&&!(age44(n)<18));if(W.length){if(r===4)return W[0][1];P=W.map(w=>w[1]);const Q=P.filter(n=>pic248(k,n));/* a man with a painted portrait goes first */if(Q.length)P=Q;else if(r===3){const Z=near[1].map(i=>name118b(B,holder118b(B,i))).filter(n=>ok(n)&&pic248(k,n));if(Z.length)P=Z;}break;}}}}catch(e){console.warn("v248 man",e);}
+	if(!P.length)try{P=lead46(o).map(q=>q.n).filter(ok);}catch(e){}
+	return P.length?P[Math.floor(fr248("man",b,k,r,C.N.length,x||0)*P.length)]:null;}
+function join248(C,r,by,day,o){const n=(o&&o.n)||man248(C.b,C.k,r,C);if(!n)return null;const N=Object.assign({n,r,by:by||"",d:day,st:"free",kn:0,q:[]},o||{});C.N.push(N);plan248t(C,N,day);const p=C.N.find(x=>x.n===by);if(p)p.a=0;
+	/* an ear of ours at his table hears it the same day; a man of ours who was told by nobody new stays quiet */
+	if(p&&state248(p)==="ours"){N.kn=1;N.src="our man";p.a=1;}return N;}
+/* whom he tells next, and when */
+function plan248t(C,N,day){const x=(A,i)=>day+ra248(A,"q",C.b,C.k,N.n,i);if(N.r===0)N.q=[[1,x(V248.tell[0],0)]];else if(N.r===1){N.q=[[2,x(V248.tell[1],1)],[3,x(V248.cmd,2)]];if(fr248("two",C.b,C.k,N.n)<V248.side2)N.q.push([2,x(V248.tell[1],3)+2]);}else if(N.r===3)N.q=[[4,x(V248.tell[3],4)]];else N.q=[];}
+/* a new chain: from a scout, from somebody who told them, or an old mark of an old save */
+function new248(b,k,F,day,old){const V=v248Fix(),C=V.ch[k248(b,k)]={b,k,d0:F.d!=null?F.d:day,N:[],w:{}},w=F.w!=null?F.w:old?3:1;
+	if(w===0){const N=join248(C,0,"",C.d0);if(N){if(F.kn){N.kn=1;N.src="seen";}else ear248(C,N);}}
+	else{const s=join248(C,0,"",C.d0,{q:[]}),l=join248(C,1,s?s.n:"",C.d0);if(s)s.q=[];if(w===3&&l){l.q=[];const a=join248(C,2,l.n,C.d0),c=join248(C,3,l.n,C.d0);if(a)a.q=[];if(c)c.q=[[4,day+ra248(V248.tell[3],"old",b,k)]];}
+		if(!old&&F.kn&&s){s.kn=1;s.src="seen";}}
+	return C;}
+/* our ear in their house names him when he sits high enough */
+function ear248(C,N){try{const r=rat243(C.k);if(r&&r.n!==N.n&&fr248("ear",C.b,C.k,N.n)<r.lv/12){N.kn=1;N.src="heard";N.sb=r.n;return true;}}catch(e){}return false;}
+
+/* ---------- 2. the days: he tells it on, men come back, the chain ends ---------- */
+function alert248(C,ic,t,x,imp){alert({ic,imp:imp?1:0,cat:"law",title:t,lines:[x+" 👁️ WHO KNOWS stands on Underworld › Street War and in the file of the house."]});}
+const lg248=t=>{const V=v248Fix();V.log.unshift([day248(),t]);if(V.log.length>V248.done)V.log.length=V248.done;log138(t);};
+function tell248(C,day){for(const N of C.N.slice()){if(N.fk||!free248(N)||!N.q||!N.q.length)continue;const due=N.q.filter(q=>q[1]<=day);if(!due.length)continue;N.q=N.q.filter(q=>q[1]>day);
+	for(const [r] of due){if(r!==2&&C.N.some(x=>!x.fk&&x.r===r&&state248(x)!=="dead"&&(r===4||state248(x)==="free")))continue;const M=join248(C,r,N.n,day);if(!M)continue;
+		if(M.kn||ear248(C,M)){const o=RO248[r];lg248(`👁️ ${short22(N.n)} told ${short22(M.n)} about ${gName87(C.b)}.`);if(r!==2)alert248(C,o[0],`${on244(C.k)}: ${r===1?"the lieutenant":r===3?"the commander":"the boss"} knows ${gName87(C.b)}`,`${N.n} told ${M.n}.${r===1?" From now on they can plan a night there.":r===4?" The chain is wide now: move the goods, make peace, or make war.":""}`,r!==3);}
+		if(r===3)pass248(C,day);}}
+	/* nobody above him is left who can use it: he finds a new ear */
+	if(!C.N.some(N=>!N.fk&&N.r>=1&&N.r!==2&&free248(N))){const N=C.N.find(x=>!x.fk&&free248(x)&&!(x.q||[]).length);if(N)N.q=[[1,day+ra248(V248.again,"ag",C.b,C.k,N.n,C.N.length)]];}}
+/* a cartel tells a gang of its own */
+function pass248(C,day){const o=org34o(C.k);if(!o||o.kind!=="syn"||C.ps)return;C.ps=1;if(fr248("pass",C.b,C.k)>=V248.pass)return;const g=gangs139().filter(f=>syn139(f)===C.k&&cityOf139(f)===city87(C.b))[0];if(!g)return;const F=v138Fix().fd[C.b]=v138Fix().fd[C.b]||{};if(!F[g])F[g]={d:day,kn:0,i:1,by:C.k};}
+/* a man who dies of age in the night tells a grown heir, one time in three (never a child) */
+function heir248(C,N,day){N.hr=1;const m=v125Fix().mv[N.n];if(!m||m.why!=="old age"||fr248("heir",C.b,C.k,N.n)>=V248.heir)return;const no=x=>C.N.some(y=>y.n===x)||!(age44(x)>=18)||(G.crew||[]).includes(x)||out125(x),me=age44(N.n);let h=null;
+	/* his own blood first, else the young man he treated like a son */
+	try{const T=(ties118(N.n)||[]).filter(t=>!no(t.x));h=T.find(t=>/family|son|daughter|child/.test(t.k))||T.filter(t=>t.good&&age44(t.x)<=me-12).sort((a,b)=>age44(a.x)-age44(b.x))[0]||null;}catch(e){}
+	if(h){const M=join248(C,N.r,N.n,day,{n:h.x,hi:1});if(M&&N.kn){M.kn=1;M.src="heard";lg248(`🕯️ ${N.n} is dead. On the last evening he told ${h.x} about ${gName87(C.b)}.`);}}}
+function month248(C,N,day){const s=state248(N),x=(p,i)=>fr248("mo",C.b,C.k,N.n,day,i)<p,g=grudge243(C.k)/100;
+	if(s==="paid"){const p=N.pr||pay248(N,C.k);if(N.pd!==day){if(clean()+G.dirty<p){loose248(C,N,"The money did not come.");return;}payAny(p);book14("hush248",p);}if(!x(Math.max(.5,V248.hold-g*.3),"p"))loose248(C,N,"His house pays more.");}
+	else if(s==="scare"){N.m=(N.m||0)+1;if(!x(Math.max(.05,V248.scare[3]-V248.scare[4]*N.m),"s"))loose248(C,N,"The fear has worn off.");}
+	else if(s==="ours"&&x(V248.caught,"o")){dead248(C,N,day);lg248(`🩸 ${N.n} worked for us and his own house found out.`);alert248(C,"🩸",N.n+" is dead","The "+on244(C.k)+" found out who he worked for. What he knew is gone with him.",1);}
+	else if(s==="jail"&&N.st==="jail"&&x(V248.copTalk,"j")&&!N.sold){N.sold=1;case17Add("drug",`A prisoner of the ${on244(C.k)} talks about a house.`,10,(gBld87(C.b)||{}).dist||"sla",{title:"What a prisoner sold · "+dn37((gBld87(C.b)||{}).dist||"sla")});alert248(C,"👮",N.n+" sold what he knows",`He sits in prison and talked to a detective about ${gName87(C.b)}.`,1);}}
+/* he can talk again */
+function loose248(C,N,why){N.st="free";delete N.until;N.m=0;if(!N.q||!N.q.length)plan248t(C,N,day248());lg248(`🔴 ${N.n} talks again about ${gName87(C.b)}. ${why}`);alert248(C,"🔴",N.n+" can talk again",`${why} He knows ${gName87(C.b)}.`,1);back248(C);}
+/* a silent chain wakes up */
+function back248(C){if(C.end==null)return;delete C.end;const F=v138Fix().fd[C.b]=v138Fix().fd[C.b]||{};if(!F[C.k])F[C.k]={d:day248(),kn:1,i:1};delete v248Fix().shut[k248(C.b,C.k)];}
+function dead248(C,N,day){const V=v125Fix();N.st="dead";if(!G.v46.dead[N.n])V.mv[N.n]=V.mv[N.n]||{k:"dead",d:day,until:0,c:city87(C.b),why:"his own house"};}
+function over248(C,day){const L=C.N.filter(N=>!N.fk);if(!L.length||L.some(free248))return false;C.end=day;const V=v248Fix(),F=v138Fix().fd[C.b];if(F){delete F[C.k];if(!Object.keys(F).length)delete v138Fix().fd[C.b];}V.shut[k248(C.b,C.k)]=day+V248.shut;
+	live244(C.k).filter(t=>t.b===C.b).forEach(t=>off244(t,"Nobody is left who can lead them to the door."));
+	const all=L.every(N=>state248(N)==="dead"),z=L.filter(N=>N.t1).sort((a,b)=>b.t1-a.t1)[0]||L[L.length-1];C.all=all?1:0;C.last=z.n;V.n=(V.n||0)+1;lg248(`🔒 Nobody of the ${on244(C.k)} knows ${gName87(C.b)} any more. The last man who knew: ${z.n}.`);
+	show245("last",{t:gName87(C.b),x:`The last man who knew: ${z.n}. ${all?"What he saw is gone for ever.":"Some of them live. As long as they stay silent the door stays closed."}`,n:z.n,F:L.slice(-6).map(N=>N.n),g:C.k,big:1});return true;}
+function run248(day){const V=v248Fix(),X=v138Fix(),first=!V.on,mo=dateOf(day).d===1;V.on=1;
+	Object.keys(X.fd).forEach(b=>{if(!gBld87(b))return;Object.keys(X.fd[b]).forEach(k=>{const id=k248(b,k);if(!V.ch[id]||V.ch[id].end!=null){if(!org34o(k))return;if(V.ch[id])back248(V.ch[id]);else new248(b,k,X.fd[b][k],day,first);}});});
+	Object.keys(V.ch).forEach(id=>{const C=V.ch[id];if(!gBld87(C.b)||(C.end==null&&!(X.fd[C.b]||{})[C.k])){delete V.ch[id];return;}
+		C.N.forEach(N=>{if(N.fk)return;const s=state248(N);
+			if(s==="dead"){if(!N.hr)heir248(C,N,day);if(!N.t1)N.t1=day;N.st="dead";return;}
+			if(s==="held"){N.h=1;if(!N.t1)N.t1=day;return;}
+			if(N.h){N.h=0;N.t1=0;if(s==="free"){N.q=(N.r<1?[[1,day]]:N.r===1?[[3,day]]:N.r===3?[[4,day]]:[]).concat(N.q||[]);lg248(`🔴 ${N.n} is out of our cell and goes straight home.`);alert248(C,"🔴",N.n+" is out of our cell",`He knows ${gName87(C.b)} and he goes straight home with it.`,1);back248(C);}}
+			if(N.pk&&day>=N.pk){delete N.pk;if(s==="free"){N.st="jail";N.t1=day;N.until=day+ra248(V248.jail,"jail",C.b,C.k,N.n);lg248(`👮 ${N.n} was picked up on a word from us.`);alert248(C,"👮",N.n+" was arrested",`As long as he sits he tells his house nothing about ${gName87(C.b)}.`);}}
+			if((N.st==="jail"||N.st==="black")&&N.until&&day>=N.until)loose248(C,N,N.st==="jail"?"He has done his time.":"What we held over him is worth nothing any more.");
+			else if(mo&&N.st!=="free")month248(C,N,day);});
+		if(C.end!=null)return;
+		if(C.lie&&!C.lie.hit&&day>=C.lie.d1){C.lie.hit=1;const F=(X.fd[C.b]||{})[C.k];if(F)F.i=1;lg248(`🧭 The ${on244(C.k)} stormed an empty house.`);alert248(C,"🧭","They stormed an empty house",`The ${on244(C.k)} went to the false address instead of ${gName87(C.b)}. They will not believe it a second time.`,1);}
+		tell248(C,day);over248(C,day);});
+	Object.keys(V.shut).forEach(id=>{if(V.shut[id]<=day)delete V.shut[id];});}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);if(!MAPWIN&&G)try{run248(day);}catch(e){console.warn("v248 day",e);}return r;};}
+/* after a night at the house everybody in it knows the door */
+{const _h=hit244;hit244=function(t,day){const r=_h.apply(this,arguments);try{const F=t&&(v138Fix().fd[t.b]||{})[t.f],V=v248Fix(),C=V.ch[k248(t.b,t.f)];if(F&&gBld87(t.b)){if(C){C.lie=null;[1,3].forEach(q=>{if(!C.N.some(N=>!N.fk&&N.r===q&&free248(N))){const a=C.N.find(N=>!N.fk&&free248(N));join248(C,q,a?a.n:"",day);}});}else new248(t.b,t.f,{d:day,w:3,kn:0},day);}}catch(e){console.warn("v248 hit",e);}return r;};}
+
+/* ---------- 3. what we know of it ---------- */
+const in248=n=>Object.values((G.v248||{ch:{}}).ch).filter(C=>C.N.some(N=>N.n===n));
+const nd248=(C,n)=>C&&C.N.find(N=>N.n===n);
+/* how far it got, as far as we can tell */
+function far248(C){const L=C.N.filter(N=>!N.fk);let r=null;try{r=rat243(C.k);}catch(e){}if(r&&r.lv>=5)return {r:Math.max(...L.map(N=>N.r)),by:r.n,free:L.filter(free248).length};const K=L.filter(N=>N.kn);return {r:K.length?Math.max(...K.map(N=>N.r)):-1,by:"",free:null};}
+/* the question in the cell */
+IK46.push(["told","🔗","Who did you tell about our house?",V248.ask]);
+{const _f=ikFit46;ikFit46=function(k,p){if(k!=="told")return _f.apply(this,arguments);return in248(p.n).length?["g",""]:["x","He knows none of our houses."];};}
+function said248(C,p){const N=nd248(C,p.n);if(!N)return "";const nm=gName87(C.b);if(N.fk){N.fk=2;return `he was never near ${nm}. We were sent to the wrong man`;}
+	if(!N.kn){N.kn=1;N.src="he said it";}const L=C.N.filter(x=>x.by===N.n&&!x.fk);N.a=1;L.forEach(x=>{if(!x.kn){x.kn=1;x.src="he said it";}});const up=C.N.find(x=>x.n===N.by&&!x.fk);if(up&&!up.kn){up.kn=1;up.src="he said it";}
+	return `${nm}: ${L.length?"he told "+L.map(x=>x.n).join(" and "):"he told nobody yet"}${up?`; he has it from ${up.n}`:""}`;}
+{const _l=learn46;learn46=function(k,p){if(k!=="told")return _l.apply(this,arguments);return in248(p.n).map(C=>said248(C,p)).filter(Boolean).join(". ")+".";};}
+/* a lie under the lamp sounds like any other answer */
+function fake248(C,by,src){const n=man248(C.b,C.k,fr248("fkr",C.b,C.k,C.N.length)<.5?0:2,C,"fake");if(!n)return null;const N={n,r:2,by:by||"",d:day248(),st:"free",kn:1,q:[],fk:1,src};C.N.push(N);return N;}
+function lied248(p){const C=in248(p.n)[0];if(!C)return "nothing we did not know.";const N=nd248(C,p.n);if(N&&N.fk)return `${gName87(C.b)}: he swears he told nobody.`;const F=fake248(C,p.n,"he said it");return F?`${gName87(C.b)}: he told ${F.n}.`:`${gName87(C.b)}: he swears he told nobody.`;}
+/* three ways to a name when nobody saw the man at the door */
+function ways248(C){const V=V248.find,day=day248(),r=(()=>{try{return rat243(C.k);}catch(e){return null;}})(),o=org34o(C.k),sit=V244.who.sit,W=(k,ic,n,x,cost,ch,no)=>{const u=(C.w||{})[k]||0;return {k,ic,n,x,cost,ch:Math.round(clamp(ch,0,1)*100),no:no||(u>day?`Again in ${u-day} day${u-day===1?"":"s"}.`:clean()+G.dirty<cost?"You need "+money(cost)+".":"")};};
+	return [W("str","🚬","ASK THE STREET","Who stood there too long? Two men go from door to door.",V.str[0],V.str[1]+Math.min(.2,intelOf((gBld87(C.b)||{}).dist||"sla",key243(C.k))/400)),
+		W("ear","🐀","ASK OUR EAR",r?`${r.n} sits in their house and listens.`:"Nobody inside talks to us.",0,r?.25+r.lv*.07:0,r?"":"Nobody inside talks to us."),
+		W("tab","🍷","ASK AT A SIT-DOWN","They give a name to have peace, or a name to be rid of a man.",sit,V.tab[1]+clamp(rel82(o)/250,-.2,.25),rel82(o)<=-85?"They do not sit down with us.":"")];}
+function find248(id,k){const C=v248Fix().ch[id],W=C&&ways248(C).find(w=>w.k===k);if(!W||W.no)return null;const day=day248();if(W.cost){payAny(W.cost);book14("hush248",W.cost);}(C.w=C.w||{})[k]=day+V248.find[k][3];
+	const U=C.N.filter(N=>!N.fk&&!N.kn&&state248(N)!=="dead"),hit=fr248("find",id,k,day)*100<W.ch;let N=null;
+	if(hit&&U.length){N=U.slice().sort((a,b)=>k==="ear"?b.r-a.r:a.r-b.r)[0];N.kn=1;N.src=V248.find[k][2];}
+	else if(!hit&&k!=="ear"&&fr248("wrong",id,k,day)<V248.wrong)N=fake248(C,"",V248.find[k][2]);
+	toast(N?`${W.ic} One name: ${N.n}.`:hit?`${W.ic} They name nobody we do not know.`:`${W.ic} Nobody saw anything.`);if(N)UI248.n=N.n;return N;}
+
+/* ---------- 4. how a man is silenced ---------- */
+function pay248(N,k){const o=org34o(k);return Math.round(V248.pay[N.r]*(V248.mul[o?o.kind:"gang"]||1)/100)*100;}
+function cop248(){return W2.bribes.find(b=>b.cat==="law"&&onPay(b.id));}
+function ch248(C,N,k){const T=V248[k],R=[],add=(t,v)=>{v=Math.round(v);if(v)R.push([t,v]);};add("A man like him",T[0]);add("His place in the house",T[1]*N.r);add("They fear us",(G.rep.fear||0)*(k==="turn"?T[2]:T[2]));if(k==="turn"){add("His house hates us",-grudge243(C.k)*T[3]);if(state248(N)==="held")add("He sits in our cell",T[4]);if(rat243(C.k))add("Our ear speaks for us",6);}return {R,v:clamp(Math.round(R.reduce((s,x)=>s+x[1],0)),5,90)};}
+function acts248(C,N){const s=state248(N),L=[],day=day248(),rest=N.no&&N.no>day?`He is on his guard. Again in ${N.no-day} day${N.no-day===1?"":"s"}.`:"",r=(()=>{try{return rat243(C.k);}catch(e){return null;}})(),A=(k,cost,ch,no,R)=>L.push({k,cost,ch,no:no||(cost&&clean()+G.dirty<cost?"You need "+money(cost)+".":""),R});
+	if(s==="dead")return L;const T=(()=>{try{return tg46(N.n);}catch(e){return {ok:false};}})(),stop=T.ok?"":T.why||"He cannot be reached.";
+	if(s!=="held"){A("kill",0,null,stop);A("take",0,null,s==="jail"?"He sits in prison.":stop);}
+	if(s==="free"||s==="held"||s==="scare"){const c=ch248(C,N,"turn");A("turn",pay248(N,C.k)*V248.turnX,c.v,rest,c.R);}
+	if(s==="free"){A("pay",pay248(N,C.k),Math.round(Math.max(.5,V248.hold-grudge243(C.k)*.003)*100),"");A("black",0,100,N.bl?"It was used once already.":!r||r.n===N.n?"Nobody inside tells us what he hides.":"");const c=ch248(C,N,"scare");A("scare",0,c.v,rest||(best138()?"":"Nobody of ours is free."),c.R);A("cop",0,100,N.pk?`They pick him up before ${fmtDate(N.pk,1)}.`:cop248()?"":"No policeman is on our payroll.");}
+	return L;}
+/* the wrong man shows it as soon as we deal with him */
+function wrong248(C,N){if(!N.fk)return false;N.fk=2;toast(`${short22(N.n)} has no idea what we are talking about.`);lg248(`❌ ${N.n} never knew ${gName87(C.b)}: the wrong man.`);return true;}
+function fail248(C,N,k){const day=day248();N.no=day+V248.rest;if(!N.fk)N.q=[[N.r<1?1:N.r===3?4:3,day+1]].concat(N.q||[]);lg248(`🏃 ${N.n} would not hear of it and ran to his own people.`);toast(`${short22(N.n)} ${k==="turn"?"does not turn":"is not afraid"}. He runs to his own people.`);}
+function do248(id,n,k){const C=v248Fix().ch[id],N=nd248(C,n),A=N&&acts248(C,N).find(a=>a.k===k);if(!A||A.no||MAPWIN)return false;const day=day248();
+	if(k==="turn"){payAny(A.cost);book14("hush248",A.cost);if(wrong248(C,N))return true;if(fr248("turn",id,n,day)*100>=A.ch){fail248(C,N,k);return false;}if(prOf46(n)){V46free(prOf46(n));N.h=0;}N.st="ours";N.t1=day;N.q=[];if(!N.kn)N.kn=1;said248(C,{n});lg248(`🤝 ${n} of the ${on244(C.k)} works for us now.`);toast(`🤝 ${short22(n)} works for us now.`);}
+	else if(k==="pay"){payAny(A.cost);book14("hush248",A.cost);if(wrong248(C,N))return true;N.st="paid";N.pr=A.cost;N.pd=day;N.t1=day;lg248(`💵 ${n} is paid ${money(A.cost)} a month for ${gName87(C.b)}.`);toast(`💵 ${short22(n)} keeps quiet for ${money(A.cost)} a month.`);}
+	else if(k==="black"){if(wrong248(C,N))return true;N.bl=1;N.st="black";N.t1=day;N.until=day+ra248(V248.black,"bl",id,n);lg248(`🗂️ We hold something over ${n}.`);toast(`🗂️ ${short22(n)} keeps his mouth shut.`);}
+	else if(k==="scare"){const b=best138();if(b)G.crewState[b.n]={st:"busy",until:G.t+1};if(wrong248(C,N))return true;if(fr248("scare",id,n,day)*100>=A.ch){fail248(C,N,k);return false;}N.st="scare";N.m=0;N.t1=day;G.rep.fear=(G.rep.fear||0)+1;lg248(`😨 ${n} was told to forget ${gName87(C.b)}.`);toast(`😨 ${short22(n)} forgets what he saw. For now.`);}
+	else if(k==="cop"){if(wrong248(C,N))return true;N.pk=day+ra248(V248.cop,"cop",id,n);G.rep.honour=(G.rep.honour||0)-1;lg248(`👮 A word to ${cop248().n} about ${n}.`);toast(`👮 They pick him up within days. Honour −1.`);}
+	else return false;
+	over248(C,day);return true;}
+/* a false address: from a man of ours, or from one in our cell */
+function liar248(C){return C.N.find(N=>!N.fk&&["ours","held"].includes(state248(N)));}
+function lie248(id){const C=v248Fix().ch[id],N=C&&liar248(C);if(!N||C.lie||C.end!=null)return false;const day=day248();C.lie={d:day,by:N.n,d1:day+ra248(V248.lieHit,"lh",id),u:day+ra248(V248.lie,"lu",id)};live244(C.k).filter(t=>t.b===C.b).forEach(t=>off244(t,"They follow a false address."));lg248(`🧭 ${N.n} gave his house a false address instead of ${gName87(C.b)}.`);toast("🧭 They look at the wrong door now.");return true;}
+function unpay248(id,n){const C=v248Fix().ch[id],N=nd248(C,n);if(N&&N.st==="paid")loose248(C,N,"We stopped paying him.");}
+/* a man who turned is an ear of ours in his house */
+{const _r=rat243;rat243=function(id){let r=_r.apply(this,arguments);try{const V=G&&G.v248;if(V&&V.ch){const k=key243(id);for(const C of Object.values(V.ch)){if(key243(C.k)!==k)continue;for(const N of C.N){if(N.st!=="ours"||N.fk||state248(N)!=="ours")continue;const lv=[3,7,5,9,10][N.r];if(!r||lv>r.lv)r={n:N.n,how:"he turned and works for us",lv};}}}}catch(e){}return r;};}
+Object.assign(OUT14,{hush248:"🤫 Silence (men who know our houses)"});try{OUTACC36.hush248="catt";const p=OUTP62.find(x=>x[0]==="people");if(p&&!p[4].includes("hush248"))p[4].push("hush248");}catch(e){}
+
+/* ---------- 5. the screen ---------- */
+const UI248={id:"",n:""},a248=(k,...a)=>`data-d248="${esc([k].concat(a).join("~"))}"`;
+const HOW248=()=>`A house of ours is found by a MAN, and he carries it home: 🥾 the scout tells his lieutenant after ${V248.tell[0].join(" to ")} days, the lieutenant tells one or two beside him and after ${V248.cmd.join(" to ")} days the commander, then the boss hears it. Only when the lieutenant or somebody higher knows can they plan a strike, so an early catch saves the house.\n🔴 red: free and talking · 🟠 orange: silent for now · 🟢 green: silent for ever.\nA man in our cell can be asked WHO DID YOU TELL; a lie sends us to a man who knows nothing. When nobody is left who can talk, the house is unknown again and nobody of theirs looks for it for ${V248.shut} days. An orange one who comes back opens the chain again. [PROPOSED numbers]`;
+const lst248=()=>Object.entries((G.v248||{ch:{}}).ch).filter(([id,C])=>gBld87(C.b)&&(C.end!=null?C.N.some(N=>N.kn):((v138Fix().fd[C.b]||{})[C.k]||{}).kn||C.N.some(N=>N.kn)));
+function police248(b){const o=gBld87(b)||{},nm=gName87(b);return openCases().filter(c=>c.dist===o.dist||(c.ev||[]).some(e=>String(e.t||e.txt||e[1]||"").includes(nm))).slice(0,4);}
+function card248(C,N,on){const s=state248(N),S=SG248[s],bad=N.fk===2;return `<button class="nd248 ${bad?"x":S[0]} ${on?"on":""}" ${a248("man",k248(C.b,C.k),N.n)}><span class="fa248">${face248(C.k,N.n)}</span><b>${esc(short22(N.n))}</b><em>${bad?"KNOWS NOTHING":S[1]+" "+S[2]}</em>${N.by&&nd248(C,N.by)&&nd248(C,N.by).kn?`<small>from ${esc(short22(N.by))}</small>`:N.hi?"<small>heard it at a deathbed</small>":`<small>${esc(N.src||"")}</small>`}</button>`;}
+const POP248={
+	list(id,n){const L=lst248(),V=v248Fix();if(!L.some(x=>x[0]===id))id=(L.filter(x=>x[1].end==null)[0]||L[0]||[""])[0];UI248.id=id;const C=V.ch[id];if(n)UI248.n=n;const day=day248();
+		const row=([x,c])=>{const K=c.N.filter(N=>N.kn&&N.fk!==2),red=c.end!=null?0:K.filter(free248).length;return `<button class="pl248 ${x===id?"on":""} ${c.end!=null?"g":red?"r":""}" ${a248("list",x)}><span class="em248">${P245.em(c.k)}</span><span><b>${esc(gName87(c.b))}</b><small>${esc(on244(c.k))} · ${c.end!=null?"🔒 nobody knows it":K.length?K.length+" name"+(K.length===1?"":"s")+(red?`, ${red} free`:""):"no name yet"}</small></span></button>`;};
+		const open=L.filter(x=>x[1].end==null),shut=L.filter(x=>x[1].end!=null);let R="";
+		if(!C)R=`<div class="no248"><b>🔒</b><p>As far as we know, nobody of theirs has found a house of ours.</p><p>Lookouts, an ear in their house and quiet men at the door show it first when somebody does.</p></div>`;
+		else{const K=C.N.filter(N=>N.kn),F=far248(C),W=ways248(C);if(!K.some(N=>N.n===UI248.n))UI248.n=(K.filter(N=>N.fk!==2&&free248(N))[0]||K[0]||{}).n||"";const N=nd248(C,UI248.n),li=liar248(C);
+			const cols=RO248.map((r,i)=>{const M=K.filter(N=>N.r===i);return `<div class="co248"><h5>${r[0]} ${r[1]}</h5>${M.map(N=>card248(C,N,N.n===UI248.n)).join("")||`<div class="qu248">${F.r>=i?`<b>?</b><span>${i===2?"Maybe somebody":"Somebody"}, no name yet</span>`:`<b>·</b><span>${F.by?"not yet":"we cannot tell"}</span>`}</div>`}</div>`;}).join("");
+			const asked=N&&N.fk!==2?(N.a?(t=>t.length?`He told ${t.map(x=>x.n).join(" and ")}.`:"He has told nobody.")(C.N.filter(x=>x.by===N.n&&x.kn)):state248(N)==="held"?"He sits in our cell: ask him who he told.":"We do not know whom he told."):"";
+			const acts=N&&C.end==null&&N.fk!==2?acts248(C,N):[];
+			R=`<div class="hd248"><span class="em248">${P245.em(C.k)}</span><div><h4>${esc(gName87(C.b))}</h4><p>Found by the <a class="lnk" data-o34="${esc(C.k)}">${esc(on244(C.k))}</a> on ${fmtDate(C.d0,1)}. ${C.end!=null?`<b class="ok">🔒 Nobody knows it since ${fmtDate(C.end,1)}.</b>`:able248(C.b,C.k)&&(F.r>=1||!K.length)?`<b class="bad">They can plan a night here.</b>`:C.lie&&C.lie.u>day?`<b class="ok">🧭 They follow a false address.</b>`:F.r===0&&F.by?`<b class="ok">Only the scout knows it so far.</b>`:""} ${F.by?`<span class="dim">Our ear ${esc(short22(F.by))} says: ${esc(RO248[F.r][1].toLowerCase())} knows${F.free!=null&&C.end==null?`, ${F.free} of them can talk`:""}.</span>`:""}</p></div><button class="btn" ${a248("house",C.b)}>🏠 THE HOUSE</button></div>
+			<div class="tr248">${cols}</div>
+			${C.end==null&&F.r===4?`<div class="bo248"><b>👑 THE BOSS KNOWS.</b> The chain is wide. <button class="btn gold" ${a248("mv",C.b)}>🚐 MOVE THE GOODS</button><button class="btn" ${a248("sd",C.k)}>🍷 MAKE PEACE</button><button class="btn" ${a248("gd",C.b)}>🛡️ MORE GUARDS</button></div>`:""}
+			${N?`<div class="mn248"><div class="wo248"><span class="fb248" data-p24="${esc(N.n)}">${face248(C.k,N.n)}</span><h4>${esc(N.n)}</h4><p>${RO248[N.r][0]} ${esc(RO248[N.r][2])}</p><p>${N.fk===2?"The wrong man: he never knew the house.":esc(asked)}</p>${N.st==="paid"&&state248(N)==="paid"?`<p>${money(N.pr)} a month.</p><button class="btn" ${a248("stop",id,N.n)}>STOP PAYING</button>`:N.until&&state248(N)!=="free"&&state248(N)!=="dead"?`<p>Until about ${fmtDate(N.until,1)}.</p>`:""}${state248(N)==="held"?`<button class="btn gold" ${a248("ask",N.n)}>🕯️ ASK HIM</button>`:""}</div>
+				<div class="ac248">${acts.map(a=>{const S=SK248[a.k],pay=a.cost>0;return `<div class="ar248 ${a.no?"off":""}"><i>${S[0]}</i><div><b>${S[1]}</b><small>${esc(a.no||S[2])}</small></div><span ${a.R?`data-tip="${esc(a.R.map(x=>`${x[0]} ${x[1]>0?"+":""}${x[1]}`).join("\n"))}"`:""}>${a.ch!=null&&a.ch<100?a.ch+"%"+(a.k==="pay"?" a month":""):""}</span><button class="btn ${a.no?"":"gold"}" ${a.no?"disabled":pay?`data-go248="${esc([id,N.n,a.k].join("~"))}"`:a248("do",id,N.n,a.k)}>${pay?money(a.cost)+(a.k==="pay"?" / MONTH":""):a.k==="kill"||a.k==="take"?"PLAN IT":"DO IT"}</button></div>`;}).join("")||`<p class="dim">${state248(N)==="dead"?"What he knew is gone with him.":C.end!=null?"The chain is closed. If he talks again it opens by itself.":"Nothing to do here."}</p>`}</div></div>`:""}
+			${C.end==null?`<div class="fi248"><h4>${K.length?"🔍 MORE NAMES":"🔍 SOMEBODY OF THE "+esc(on244(C.k)).toUpperCase()+" KNOWS. WHO?"}</h4><div class="wy248">${W.map(w=>`<div class="${w.no?"off":""}"><b>${w.ic} ${w.n}</b><small>${esc(w.no||w.x)}</small><button class="btn ${w.no?"":"gold"}" ${w.no?"disabled":w.cost?`data-fd248="${esc(id+"~"+w.k)}"`:a248("find",id,w.k)}>${w.cost?money(w.cost):"ASK"} · ${w.ch}%</button></div>`).join("")}<div class="${li&&!C.lie?"":"off"}"><b>🧭 A FALSE ADDRESS</b><small>${C.lie?"They will not believe a second one.":li?esc(short22(li.n))+" sends them to an empty house. Works once.":"Needs a man of theirs who is ours, or in our cell."}</small><button class="btn ${li&&!C.lie?"gold":""}" ${li&&!C.lie?a248("lie",id):"disabled"}>SEND THEM THERE</button></div></div></div>`:""}`;
+			const P=police248(C.b);R+=`<p class="po248">👮 <b>The police:</b> ${P.length?P.map(c=>`<a class="lnk" ${a248("case",c.id)}>${esc(c.title||"a file")}</a>`).join(" · ")+" looks at this part of the city.":"no open file looks at this part of the city."}</p>`;}
+		pop62("who248"+(id?":"+id:""),{ic:"👁️",kick:"WHO KNOWS",title:"The men who know our houses",w:1640,cls:"p244 p248",right:ii(HOW248()),body:`<div class="wr248"><nav><h4>FOUND <small>${open.length}</small></h4>${open.map(row).join("")||`<p class="dim">Nothing that we know of.</p>`}${shut.length?`<h4>SILENT AGAIN <small>${shut.length}</small></h4>${shut.map(row).join("")}`:""}</nav><main>${R}</main></div>`});},
+	man(id,n){UI248.n=n;POP248.list(id);},
+	find(id,k){find248(id,k);POP248.list(id);},
+	lie(id){lie248(id);POP248.list(id);},
+	stop(id,n){unpay248(id,n);POP248.list(id);},
+	do(id,n,k){if(k==="kill"||k==="take")return blood46(n,k==="take"?"abduct":"kill");do248(id,n,k);if(!document.getElementById("sh245"))POP248.list(id);renderTop();},
+	ask(n){const p=prOf46(n);if(p){IN46={m:"photo",k:{told:1},w:"",p:p.id};intPop46(p.id);}},
+	house(b){$("#modal").classList.remove("on");openLocation(b);},
+	gd(b){guardOne87(b);},mv(b){POP244.mv(b);},sd(k){POP244.sd(k);},
+	case(c){$("#modal").classList.remove("on");G.ui.c17=c;manage("fin","Cases");}
+};
+CMDS.pop248=(k,...a)=>{if(POP248[k])POP248[k](...a);};
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-d248]");if(!t||t.disabled||typeof G==="undefined"||!G)return;e.preventDefault();e.stopPropagation();const [k,...a]=t.dataset.d248.split("~");tip0x244();cmd239("pop248",[k].concat(a));},true);
+/* the buttons that pay go through the deal sheet */
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-go248],[data-fd248]");if(!t||t.disabled||MAPWIN||typeof G==="undefined"||!G)return;const d=t.dataset;
+	if(d.go248){const [id,n,k]=d.go248.split("~");POP248.do(id,n,k);}else{const [id,k]=d.fd248.split("~");POP248.find(id,k);}});
+DEAL72.push(["#modal [data-go248]",b=>{const [id,n,k]=b.dataset.go248.split("~"),C=v248Fix().ch[id],N=nd248(C,n),a=N&&acts248(C,N).find(x=>x.k===k);if(!a)return null;const S=SK248[k];return {ic:S[0],kick:S[1],title:n,who:`of the ${on244(C.k)}, about ${gName87(C.b)}`,lines:[[k==="pay"?"Every month, from today":"To change sides",a.cost]],pay:a.cost,tiles:k==="pay"?[["He keeps quiet",a.ch+"% a month"],["Next","on the 1st"],["Stop","any time"]]:[["He turns",a.ch+"%"],["If not","he runs home"],["If yes","he names them all"]],ok:S[1]};}],
+	["#modal [data-fd248]",b=>{const [id,k]=b.dataset.fd248.split("~"),C=v248Fix().ch[id],w=C&&ways248(C).find(x=>x.k===k);return w?{ic:w.ic,kick:"A NAME",title:w.n,who:`who of the ${on244(C.k)} found ${gName87(C.b)}`,lines:[[k==="tab"?"The table":"Doors and drinks",w.cost]],pay:w.cost,tiles:[["A name",w.ch+"%"],["How sure",V248.find[k][2]],["Again in",V248.find[k][3]+" days"]],ok:w.n}:null;}]);
+/* where it opens: Street War, the seal on a building, Needs you */
+{const _e=eye138;eye138=function(){const h=_e.apply(this,arguments);try{const L=lst248().filter(x=>x[1].end==null),r=L.filter(([id,C])=>C.N.some(N=>N.kn&&!N.fk&&free248(N))).length;return h.replace("</h3>",` <button class="btn gold wk248" ${a248("list")} data-tip="Who of theirs knows our houses, whom he told, and how to silence him.">👁️ WHO KNOWS${L.length?` (${L.length}${r?`, ${r} red`:""})`:""}</button></h3>`);}catch(e){return h;}};}
+{const _n=needsAll64;needsAll64=function(){const out=_n.apply(this,arguments);try{const V=G.v248;if(V)lst248().forEach(([id,C])=>{if(C.end!=null)return;const s=C.N.find(N=>!N.fk&&N.r===0&&N.kn&&free248(N));if(s&&!C.N.some(N=>!N.fk&&N.r>=1)){const n=Math.max(0,((s.q||[])[0]||[0,0])[1]-day248());out.push({id:"kn248:"+id,ic:"🥾",lv:"hot",u:88-n,t:`${short22(s.n)} found ${gName87(C.b)}`,s:`He has told nobody of the ${on244(C.k)} yet. A few days are left.`,go:["p248",id]});}});}catch(e){console.warn("v248 needs",e);}return out;};}
+{const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="p248"){$("#modal").classList.remove("on");return POP248.list(x.go[1]);}return _g.apply(this,arguments);};}
+Object.assign(KIND117,{kn248:{sp:"cons",st:"SILENCED",c:"i",v:["One pair of eyes, {L}. {a}.","{a}. Before he sits down with his lieutenant.","{L}, {a}. Tonight it is one man, next week it is a house."]}});
+try{Object.assign(SEL117,{kn248:["#modal .p248 .ac248 .btn.gold"]});Object.assign(TXT117,{kn248:"Click: silence him"});Object.assign(V102.word,{kn248:"One man knows"});}catch(e){}
+TUTOR["main|Who knows"]=HOW248();try{TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+" WHO KNOWS: "+HOW248();}catch(e){}
+
+/* ---------- 6. the show: the last man who knew ---------- */
+SC245.last={n:"NOBODY KNOWS THIS HOUSE",md:1,ry:.5,T:2.1,E:4.8,a:"#d8b070",b:"#2f2014",w:4,key:"m_last",h:o=>{const F=(o.F||[]).slice(-6),n=Math.max(1,F.length),x=i=>800-(n-1)*110+i*220,y=i=>i%2?250:170;return `<div class="ls248"><svg viewBox="0 0 1600 900"><path class="st" d="${F.map((f,i)=>`${i?"L":"M"}${x(i)} ${y(i)-62}`).join("")}"/></svg>${F.map((f,i)=>`<div class="kn" style="--i:${i};left:${x(i)}px;top:${y(i)}px"><div class="pf245">${face248(o.g,f)}</div><i></i></div>`).join("")}<div class="sl">${P245.seal("🔒","#2f6b35")}</div></div>`;}};
+BU245.last=[[2.3,P=>P.burst(800,470,34,{c:"#a8e6a0",v:460})]];
+MOM181.push(["m_last","The last man who knew","a wall with photographs joined by red string, every face crossed out in green, a hand taking down the last one"]);HOOK182.add("m_last");
+/* ===================== end v248 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -56129,6 +56346,30 @@ body.rm103 .cd244,body.rm103 .big244,body.rm103 #modal .pop.fl114 .bt114.rd244{a
 .pa247 .sn247{display:flex;flex-wrap:wrap;gap:6px 14px;border-top:1px solid #a98a4d;padding-top:8px}.pa247 .sg247{flex:1 1 105px;display:flex;flex-direction:column;border-bottom:1px solid #6b5330;padding-bottom:3px}
 .pa247 .sg247 i{font:italic 19px "Snell Roundhand","Segoe Script","Brush Script MT",Georgia,cursive;color:#1b2a5a;white-space:nowrap}.pa247 .sg247 small{font-size:13px;color:#4a3820}
 /* end v247 css */
+/* v248: who knows us */
+.wr248{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;min-height:560px}.wr248 nav{display:flex;flex-direction:column;gap:6px;max-height:980px;overflow:auto;padding-right:6px;border-right:1px solid #4a3324}.wr248 main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.p248 h4 small{font:14px Georgia,serif;letter-spacing:0;color:#d8caa8}.p248 .dim{margin:0;font-size:15px;color:#cdbf9e}
+.pl248{display:grid;grid-template-columns:44px minmax(0,1fr);gap:9px;align-items:center;flex:none;padding:6px 9px 6px 13px;text-align:left;font:inherit;color:#f1e4c3;background:#1a110d;border-radius:8px;cursor:pointer;--l:#6b4a26;box-shadow:inset 5px 0 0 var(--l)!important}.pl248:hover,.pl248.on{border-color:#e2c271}.pl248.on{background:#2c1c10}.pl248.r{--l:#d8402c}.pl248.g{--l:#6fae5a}.pl248 b{display:block;font-size:16px;line-height:1.2}.pl248 small{font-size:14px;color:#d8caa8}
+.em248{display:block;width:44px;height:44px}.em248 .em245{width:44px;height:44px;font-size:14px}.em248 .em245 b{font-size:15px}.em248 img{width:100%;height:100%;object-fit:contain}
+.hd248{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}.hd248 .em248,.hd248 .em245{width:56px;height:56px}.hd248 h4{margin:0;font:700 23px Georgia,serif;letter-spacing:0;color:#fff}.hd248 p{margin:3px 0 0;font-size:16px;line-height:1.4}
+.tr248{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:11px;border:1px solid #5a4024;border-radius:10px;background:linear-gradient(170deg,#211610,#120b08)}.co248{display:flex;flex-direction:column;gap:7px;min-width:0;position:relative}.co248:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:70px;font-size:24px;color:#b8892f}
+.co248 h5{margin:0;font:700 13px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;color:#e2c271;white-space:nowrap}
+.nd248{--c:#d8402c;display:grid;grid-template-columns:74px minmax(0,1fr);gap:1px 10px;align-content:center;padding:9px 8px 13px;text-align:left;font:inherit;color:#f1e4c3;background:#1a110d;border-radius:9px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--c),inset 0 -5px 0 var(--c)!important}.nd248.o{--c:#d9962b}.nd248.g{--c:#6fae5a}.nd248.x{--c:#77695a;opacity:.7}.nd248.on{background:#3a2413;box-shadow:inset 0 0 0 1px var(--c),inset 0 -5px 0 var(--c),0 0 0 2px #e2c271!important}.nd248:hover{background:#2c1c10}
+.nd248 b{font-size:16px;line-height:1.15;align-self:end}.nd248 em{font:700 12px/1.25 "IBM Plex Mono",ui-monospace,monospace;color:var(--c);filter:brightness(1.35)}.nd248 small{font-size:14px;color:#d8caa8}
+.fa248{grid-row:1/4;width:74px;height:88px;border-radius:7px;overflow:hidden;background:#0008}.fa248 svg,.fb248 svg{width:100%;height:100%;display:block}.nd248.g .fa248{filter:grayscale(1)}
+.qu248{display:grid;place-items:center;align-content:center;min-height:110px;padding:8px;text-align:center;border:1px dashed #5a4024;border-radius:9px;color:#cdbf9e}.qu248 b{font:700 34px Georgia,serif;color:#e2c271}.qu248 span{font-size:14px}
+.mn248{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;padding:12px;border:1px solid #5a4024;border-radius:10px;background:#1a110d}.wo248{display:grid;justify-items:center;align-content:start;gap:5px;text-align:center}.wo248 h4{margin:0;font:700 18px Georgia,serif;letter-spacing:0;color:#fff;display:block}.wo248 p{margin:0;font-size:15px;line-height:1.35}.fb248{width:120px;height:144px;border-radius:9px;overflow:hidden;background:#0008;cursor:pointer}
+.ac248{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start}.ar248{display:grid;grid-template-columns:28px minmax(0,1fr) auto 150px;gap:9px;align-items:center;padding:7px 10px;border:1px solid #4a3324;border-radius:8px;background:#211610}.ar248 i{font-style:normal;font-size:21px}.ar248 b{font-size:15px;letter-spacing:.03em}.ar248 small{display:block;font-size:14px;line-height:1.25;color:#d8caa8}.ar248>span{font:700 15px "IBM Plex Mono",ui-monospace,monospace;color:#ffe7a8;white-space:nowrap}.ar248 .btn{width:100%;padding-left:4px;padding-right:4px;font-size:13px}.ar248.off{opacity:.72}
+.fi248 h4{margin:0 0 6px}.wy248{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.wy248>div{display:grid;grid-template-rows:auto 1fr auto;gap:5px;padding:9px 11px;border:1px solid #4a3324;border-radius:8px;background:#1a110d}.wy248 b{font-size:15px}.wy248 small{font-size:14px;line-height:1.3;color:#d8caa8}.wy248>div.off{opacity:.72}
+.bo248{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:16px;border:1px solid #d8402c;border-radius:9px;background:#3a120d}.bo248 .btn:first-of-type{margin-left:auto}.po248{margin:0;font-size:15px;color:#d8caa8}
+.no248{display:grid;place-items:center;align-content:center;min-height:420px;text-align:center;font-size:18px}.no248 b{font-size:60px}.no248 p{margin:4px}
+.wk248{margin-left:10px;vertical-align:middle}.fd138[data-d248]{cursor:pointer}
+.ls248{position:absolute;inset:0}.ls248 svg.wx245{position:static}.ls248>svg{position:absolute;inset:0;width:100%;height:100%}.ls248 .st{fill:none;stroke:#c0392b;stroke-width:4;stroke-dasharray:2000;stroke-dashoffset:2000;animation:st248 1.1s ease-out both;animation-delay:calc((.1 - var(--k,0))*1s)}@keyframes st248{to{stroke-dashoffset:0}}
+.ls248 .kn{position:absolute;width:120px;height:144px;margin:-72px 0 0 -60px;padding:6px 6px 16px;background:#e9dfc6;box-shadow:0 10px 24px #000a;transform:rotate(calc((var(--i) - 2.5)*1.6deg));animation:kn248 .35s ease-out both;animation-delay:calc((.15 + var(--i)*.12 - var(--k,0))*1s)}@keyframes kn248{from{opacity:0;scale:1.4}}
+.ls248 .kn .pf245{position:static;width:100%;height:100%;border-radius:0;margin:0;border:0;overflow:hidden}.ls248 .kn .pf245 svg{width:100%;height:100%}.ls248 .kn>i{position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#6fae5a;box-shadow:0 0 14px #8fe07a;animation:kd248 .3s ease-out both;animation-delay:calc((1.1 + var(--i)*.16 - var(--k,0))*1s)}@keyframes kd248{from{background:#c0392b;box-shadow:none;scale:1.8}}
+.ls248 .sl{position:absolute;left:50%;top:345px;width:190px;height:190px;margin-left:-95px;animation:sl248 .45s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc((2.1 - var(--k,0))*1s)}.ls248 .sl svg{width:100%;height:100%}@keyframes sl248{from{opacity:0;transform:scale(2.6)}}
+@media (prefers-reduced-motion:reduce){.ls248 *{animation-duration:.01s!important}}
+/* end v248 css */
 
 
 

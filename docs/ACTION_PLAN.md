@@ -295,7 +295,7 @@ Whoever is caught talking to the police or to another house **always gets a sit-
 
 Under 20 they know. Then he is charged, or he turns a second time: against us, with the truth. The line shows belief, months served, what he carried.
 
-### D. WHO KNOWS US
+### D. WHO KNOWS US — BUILT as v248
 
 **Where:** the block *their eye on us* on **Underworld › Street War** gets the button **👁️ WHO KNOWS**, and the 👁️ FOUND seal on a building opens the same popup for that place. No new tab.
 
@@ -404,7 +404,7 @@ With the false scenes, the talker's table and 190 talents it has grown from two 
 
 ### Session 2 — who talks, who knows
 
-**Version 3: who knows us (D)**
+**Version 3: who knows us (D) — BUILT as v248**
 1. The scout as a man, the chain, the spread by days, old saves.
 2. The ledger popup with the first lead; the tree of who told whom.
 3. "Who did you tell?" on the interrogation board; what each action gives; breaking the seal, with its show.

@@ -4032,3 +4032,13 @@ Merged v236 to v244 into `main` on the owner's word, without the full battery (h
 **Tests put right.** `v246.js` counted every dead man of a night (now only its own two); `v185.js` took a new contact (`m_contact`) for a new continent (`m_cont_`); `v82.js` wrote its old save while the game's own packed save was still on its way; `v188.js` counts six washing places instead of three; the picture lists count one row more (`v185`, `v189`, `v190`, `v192`, `v194`).
 
 **Checked.** `v247.js` 16 of 16 at both heights; the groups `money`, `look`, `smoke` and `v111 v112 v113 v122 v35 v45 v13 v64 v117` at 1440; `dup.js` 0, `reach.js` only the three kept names.
+
+## Session 118 (part 4) — v248, who knows us
+
+**Asked.** "Start with the first session 2": point D of the action plan. **Built.** A house is not simply found any more: a man of that house found it, walks home, and tells his lieutenant after 2 to 6 days; then it goes on to one or two beside him, the commander, the boss; a cartel passes it to its gangs. Only when a lieutenant or higher knows can they plan a night. 👁️ WHO KNOWS (Underworld › Street War, and the seal on a house) shows the men and who told whom: green silent for ever, orange for now, red free and talking. Seven ways to silence a man, three ways to a name, a false address, "Who did you tell?" in the cell. When nobody free is left who knows: 🔒 NOBODY KNOWS THIS HOUSE, with its own show, and 90 days they do not look for it.
+
+**My calls [PROPOSED].** A mark made by a threat or a kidnapped man who talked starts at the lieutenant. An old save starts at the commander. A turned man is an ear like the rat of v243. A false name in a chain never keeps it open.
+
+**Tests put right.** `v138.js` (a scout now needs his lieutenant before a strike; its old save goes through a reload, which `steady.js` guards), `v244.js` (a chance that stands at its cap already), `v46.js` (seven questions), `v245.js` (the new show), `v185.js` (354 picture rows), `v187.js` (the opening of v247).
+
+**Checked.** `v248.js` 36 of 36 at both heights and with three seeds; at 1440 `v138 v139 v244 v46 v243 v245 v187`, at 1294 `v140 v141 v185`; `dup.js` 0, `reach.js` only the three kept names.
