@@ -4173,14 +4173,14 @@ Merged v236 to v244 into `main` on the owner's word, without the full battery (h
 |---|---|---|
 | Three shops (v247) | they can wash about $124,000 a month; the scripted beginner ended the year with $32,000 dirty and $7,600 clean (one seed; he found no way to buy a front) | keep |
 | The boat (v258) | $17,000 a kilo; the same quality costs $36,000 at the Plug | $26,000 (`V258.boat[1]`) |
-| Wash mix (v252) | middle: 47 to 58 at first, then 30 to 33, one month at 50; big: mostly 48 to 66, over the line of 65 in four of 36 months | keep |
+| Wash mix (v252) | middle: 40 to 58 in the first four months, then mostly 30 to 33; big: mostly 48 to 66, over the line of 65 in four of 36 months | keep |
 | Alerts | 24 / 64 / 130 a month (small / middle / big); in a big game's first two months 76 a month were marked important | friends of the family, robbed vans and scouts run off once a month in one line: about 24 fewer a month in a big game |
 | Small events, roads and chapters that return (v255, v257, v259) | 8 and about 6 a year | keep |
 | Questions of prisoners (v251) | not measured: nobody was sentenced in these nine years | play it |
 | Risk of jobs, stars (v260) | average 5 to 6 %; 128 of 135 jobs clean. The stars hardly count, the risk is low before them | base +12 (`V92.sz`): tried, average 10 %, 42 of 46 clean |
 | Back to a failed job (v259) | +7 % risk, +30 % loot: about a fifth more on average (worked out, not played) | keep |
 
-**Limits.** The middle and big empires began with a stock of goods from the set-up, and goods bought later were counted at $17,000 a kilo: their profit is flattered and proves nothing. The scripted player does nothing about cases: a big empire ended with 26 to 31 files.
+**Limits.** The middle and big empires began with a stock of goods from the set-up, and goods bought later were counted at $17,000 a kilo: their profit is flattered and proves nothing. The scripted player does nothing about cases: a big empire ended with 23 to 27 open files.
 
 **Checked.** Groups `jobs` (31) and `look` (84) at 1440, `smoke`; v261, v138, v139 at 1294; v64, v75, v130 again on the last build. `dup.js` 0, `undef.js` only its four known names, `reach.js` only `KEEP`. After those groups only two CSS lines of the move card and two empty comment lines changed. The full battery is due before a merge.
 
