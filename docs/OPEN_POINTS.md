@@ -625,3 +625,9 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 - [ ] **v250:** every number of `V250` is [PROPOSED] (what each thing on a dead man counts, the price and the nerves of the coroner, three scenes with one trick). Play two months: lay four dead on one man, and ask one coroner until it breaks.
 - [ ] **v249:** every number of `V249` is [PROPOSED] (how well a person fits, who talks, how long to the sentence, the price of a lie, the stain, the informant). Play four months: lay two crimes on two houses, catch one talker and let him go on talking.
+
+## Moved from the handover with v261 (Session 123)
+
+- [x] **v235:** the leaders' own files still tell their old looks. *Answered 2026-12-25: v240 had already done it; 597 of 597 files were read against their prompts and agree. A gang's character has an effect on play since v261.*
+- [x] **v222, the comments:** *decided 2026-12-25: out (v261, 577 KB). Every number of `V222` stays [PROPOSED].*
+- [x] **v144, the rival charged after a tip:** *built in v261. Still not built: a trial of a gang soldier.*

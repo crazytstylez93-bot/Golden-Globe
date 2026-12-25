@@ -132,7 +132,7 @@ function masterPlan(S){const t=String(S[0]||""),m=t.match(/step (\d+): (.+)$/);i
 	const open=mpStep22(St).it.filter(x=>!x.ok);if(!open.length){try{mpCheck22(1);}catch(e){}return "every item stands · waiting for the plan to count it";}const why=[];
 	for(const x of open){const T=x.I.t,go=(x.I.go||[])[0]||"";let r;
 		if(/^map:/.test(go)&&/Safe house|Trap house|Stash house/.test(T))r=house(/Safe/.test(T)?"safe":/Trap/.test(T)?"trap":"stash",go.slice(4));
-		else if(/relation (\d+)\+/.test(T)){const need=+T.match(/relation (\d+)\+/)[1],nm=T.split(":")[0],id=Object.keys(FAC).find(f=>{try{return fn22(f)===nm;}catch(e){return false;}});r=id?warm(id,need):"who is "+nm+"?";}
+		else if(/(?:relation|respect towards us) (\d+)\+/.test(T)){const need=+T.match(/(?:relation|respect towards us) (\d+)\+/)[1],nm=T.split(":")[0],id=Object.keys(FAC).find(f=>{try{return fn22(f)===nm;}catch(e){return false;}});r=id?warm(id,need):"who is "+nm+"?";}
 		else if(/Adri in the crew/.test(T))r=talkIn(["Adriano “Adri” Romano"]);
 		else if(/a (\w+) contact recruited/.test(T)){const g=T.match(/a (\w+) contact recruited/)[1],L=CONTACTS.filter(c=>String(c[4]||"").indexOf(g)===0).map(c=>c[0]);r=L.some(n=>G.crew.includes(n))?"":talkIn(L);}
 		else r="no hand for: "+T.slice(0,50);
