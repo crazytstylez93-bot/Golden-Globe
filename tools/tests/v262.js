@@ -7,7 +7,7 @@ p.on('console',m=>{if(m.type()==='warning'&&/v262/.test(m.text()))errs.push(m.te
 await p.goto('file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof V262!=='undefined');await p.waitForTimeout(600);
 const wait=ms=>p.waitForTimeout(ms),shot=async n=>{if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+"/v262_"+n+".png"});};
 const shut=()=>p.evaluate(()=>{const m=document.querySelector("#modal");m.classList.remove("on");try{STK32.length=0;}catch(e){}});
-const go=async(t,s)=>{await shut();await p.evaluate(([t,s])=>manage(t,s),[t,s]);await wait(500);};
+const go=async(t,s)=>{await shut();if(process.env.SHOT)await p.evaluate(()=>{const x=document.querySelector(".x112");if(x)x.click();});await p.evaluate(([t,s])=>manage(t,s),[t,s]);await wait(500);};
 await p.evaluate(()=>{G=newState("GG-t262");start();const c=document.querySelector("#modal .ch");if(c)c.click();document.querySelector("#modal").classList.remove("on");pause();showDinner33=function(){};brief64=function(){};paper=function(){};show245=function(k,o){window.SHOW=[k,o&&o.t];};
 	v130Fix().mig=1;G.cash=5e7;G.dirty=5e6;const V=v138Fix();V.nx=V.nx||{};cities139().forEach(c=>{V.nx[c]=1e9;});V138.scoutWk=0;window.day=()=>Math.floor(G.t);window.F0=frac;window.dice=v=>{frac=function(...k){for(const x in v)if(k.includes(x))return v[x];return F0(...k);};};
 	window.hand=(n,s,w)=>{G.crew.push(n);G.recruits[n]={loy:70,wage:0,src:"street"};G.crewState[n]={st:"idle",until:0};if(s){CREWSTATS[n]=CREWSTATS[n]||s.slice();}return n;};

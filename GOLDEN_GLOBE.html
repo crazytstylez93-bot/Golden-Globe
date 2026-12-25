@@ -48962,7 +48962,7 @@ function v262Fix(){if(!G.v262)G.v262={tm:[],al:[],s1:{},seq:0};const V=G.v262;V.
 const day262=()=>Math.floor(G.t);
 function man262(n,eq){const A=ARM25[eq]||ARM25[0];let f=5;if(n)try{const s=sk32(n)||{};f=((s.sho||1)*2+Math.max(s.str||1,s.mel||1))/3;}catch(e){}return (V87.gBase+A.prot*V87.gProt)*(V262.man[0]+V262.man[1]*f);}
 function eq262(p){const w=wpn92(p);return w==="none"?0:w==="stun"?1:clamp(wL92(p),1,4);}
-function us262(T,p){const R=[],q=eq262(p);(p.crew||[]).forEach((n,i)=>{if(!n)return;const h=p.rl[i]==="muscle"?1:V262.half;R.push([short22(n)+(h<1?" ("+HROLE[p.rl[i]].n.toLowerCase()+")":""),Math.round(man262(n,q)*h)]);});
+function us262(T,p){const R=[],q=eq262(p);(p.crew||[]).forEach((n,i)=>{if(!n)return;const h=p.rl[i]==="muscle"?1:V262.half;R.push([short22(n)+(h<1&&HROLE[p.rl[i]]?" ("+HROLE[p.rl[i]].n.toLowerCase()+")":""),Math.round(man262(n,q)*h)]);});
 	if(T.raid)al94(T,p).forEach(a=>R.push([(a.own?"🦴 ":"🤝 ")+a.n,V262.ally[0]+V262.ally[1]*a.t]));let s=R.reduce((a,x)=>a+x[1],0);
 	const N=intelN92(T),k=(p.intel||0)/N*V262.know+(DIS92.some(D=>p.dis&&p.dis[D[0]])?V262.dis:0),x=Math.round(s*k);if(x){R.push(["We know the place and come unseen",x]);s+=x;}return {v:Math.round(s),R};}
 function them262(T,p){const n=V262.men[T.s],q=T.raid?clamp(tier94(T)-1,1,4):V262.heq[T.s],l=T.jail?3:lock242(T)||1,a=n*man262("",q),b=a*(V262.lock[0]+V262.lock[1]*l),R=[[n+" armed men, "+ARM25[q].n.toLowerCase()+" gear",Math.round(a)]];if(Math.round(b-a))R.push(["How well the place is guarded",Math.round(b-a)]);
