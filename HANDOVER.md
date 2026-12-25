@@ -1,10 +1,12 @@
-# Golden Globe — Handover (after Session 123; **`main` holds everything through v263**; **v264 stands on the work branch**, not merged; the full battery is due for v261 to v264, "later", when he says so)
+# Golden Globe — Handover (after Session 123; **`main` holds everything through v265**; the full battery is due for v261 to v265, "later", when he says so)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v264 (Session 123, newest) — who knows whom.** A man who talks gives up only the people he really knows, so a police file climbs only as far as the people in it reach: corner, hustler, lieutenant, Commander and Crown, made man, capo, High Command, Luis. Without a way to him Luis is no suspect and it never becomes RICO (the strip in Finances › Cases › The web says where the trail stops; 🕶️ WHO KNOWS WHOM on Family & Crew). A City Crown needs no oath and does not know Luis. Somebody below the line may find out: convince, frighten, send away or silence (`python3 tools/codemap.py v264`).
+**v265 (Session 123, newest) — they were there.** Every killing binds the people of ours who did it: they talk less, more so when they were two or three, and one of them can be told "you were there too" (180 days: stays, asks for nothing, tells nobody; it costs loyalty). They also know where the body lies: a talker shows the police, and there are twelve days to move it. Contracts and silenced witnesses stand in the Dirty Ledger too (`python3 tools/codemap.py v265`).
+
+**v264 (Session 123) — who knows whom.** A man who talks gives up only the people he really knows, so a police file climbs only as far as the people in it reach: corner, hustler, lieutenant, Commander and Crown, made man, capo, High Command, Luis. Without a way to him Luis is no suspect and it never becomes RICO (the strip in Finances › Cases › The web says where the trail stops; 🕶️ WHO KNOWS WHOM on Family & Crew). A City Crown needs no oath and does not know Luis. Somebody below the line may find out: convince, frighten, send away or silence (`python3 tools/codemap.py v264`).
 
 **v263 (Session 123) — after the job.** 💨 One card when a job worked and one of theirs still stands: spare, take along (our cell), leave a message, lay the scene (a rule per team). Wounds in grades: a graze, three weeks, badly hurt (a doctor the same night or a scar for life). 📁 THEIR CASES (Finances › Cases): every tip and scene, with only what we know; their lawyer can be paid, frightened or left alone. 👊 The lieutenant answers small attacks (the alert still comes), counts them and settles it by his character, or asks for ⛪ a table: commander, crown, made men, the capo; Luis is never in the room, his word counts two votes. 🕶️ Who knows Luis stands on every man of ours (`python3 tools/codemap.py v263`).
 
@@ -22,7 +24,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v265**.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v266**.
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
@@ -39,19 +41,16 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v265**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v266**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v265:** every number of `V265` is [PROPOSED]. Send three men on two killings and one on a third: is it worth it to share the blood? Hold one of them twice: does the price feel right? Do talkers show a body too often (every second one who knows of one)?
 - [ ] **v264:** every number of `V264` is [PROPOSED]. Play half a year with thirty people below the line: does somebody find out too often (10 to 25 % a month)? Is a street witness (weight 9, two more a rung) worth silencing? Do too few files reach Luis now?
 - [ ] **v263:** every number of `V263` is [PROPOSED]. Do ten raids: is the card after the job worth the click, do too many of ours come home hurt? Let one lieutenant handle a month of small attacks: does he settle it too soon or too late? Follow one of their cases to the verdict.
 - [ ] **v262:** every number of `V262` is [PROPOSED]. Plan three raids on big gangs and three heists: are the nerves too high at the start, and do you see them fall as your name grows? Save two teams and use them. Set one corner to 45 % and one to 65 % and look at the loyalty after a month.
 - [ ] **v261:** every number of `TM261` and `V261` is [PROPOSED]. Look at five gangs near your corners: does the temper fit the house, and do you feel it when they move? Send one tip and see the case through.
-- [ ] **v257 to v260:** `docs/OPEN_POINTS.md` › "Moved from the handover with v264".
-- [ ] **v256:** look at the twenty moments in play. `story_table`: the faces are close, not equal (Paolo has hair at the sides, Nonna is younger); a new file under the same name replaces it.
-- [ ] **v255:** every number of `V255` is [PROPOSED] (eight a year, what the sums are counted from, what each answer does). Play a year: do they come too often or too seldom, are the sums right for your size? A very small game runs out of events that fit after about seven years.
-- [ ] **v254:** every number of `V254` is [PROPOSED] (what each of the 190 cards does, how much work a rank asks, how often a trophy comes). Look at the first cards of your lieutenants: are three enough to choose from?
-- [ ] **v253:** every number of `V253` is [PROPOSED] (the auditor's types, the fine, the price of a dinner, how often a partner asks, 5 % in the till). Play half a year with two projects at 100 % dirty: do the letters come often enough, and is a dinner too cheap?
+- [ ] **v253 to v260:** `docs/OPEN_POINTS.md` › "Moved from the handover with v264" and "with v265".
 - [ ] **v252:** every number of `V252` is [PROPOSED] (what raises and lowers the mix, 65 and 30 as its lines, what a reasonable gift is, how often a bad month comes). Play three months with KEEP IT RUNNING and say whether the mix climbs too fast.
 - [ ] **v251:** every number of `V251` is [PROPOSED] (the years, the chance of an appeal, how often his people ask, what a warning needs, the five ways out). In my trial with a scene of quality 70 every 45 days about four men a year were sentenced and two questions a year came. Play a year with three men who sit; say whether the questions come too often.
 - [ ] **v247:** play the first three months: do the three shops make the start too easy? Every number of `V247` is [PROPOSED].

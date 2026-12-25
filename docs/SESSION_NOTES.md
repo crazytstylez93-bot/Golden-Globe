@@ -4233,3 +4233,11 @@ His answers to the three questions: "1. Ok 2. Ok 3. Give the option"; then, on t
 **Said plainly.** The oath stays possible later in the normal way, and then the matter is closed by itself. A failed silencing is the dearest outcome: he runs to the police and that file knows Luis. A flight or a boat is not needed for the card, but some of the eight ways need a specialist or a boat, as always.
 
 **Checked.** `v264.js` 43 checks at 1440 and 1294. Group `jobs` and forty neighbours at 1440 (76 tests): v65 got the new tile's name; v169 leaned on Danny Tran being alive after a month (a dispute killed him) and on a button that sits behind a name box when four men talk: both repaired in the test and replayed with their seeds. `dup.js` 0, `undef.js` its known names, `reach.js` only `KEEP`, no comments. **The full battery did not run; due for v261 to v264.**
+
+### v265 — they were there (the same session)
+
+His question on the report of v264: is silencing not the planner we have, and could several go, so that we hold something on them? The planner was the same one and took three already; the dirt it wrote down did nothing to our own people. v265 gives it a use and a price.
+
+**How it hangs together.** Nothing new is written about a killing: the Dirty Ledger has who, whom, when and how. From it follow who talks less (`tie265`), who can name whom (`knows169`) and who knows a grave (`bodies265`). Only a hold and what happened to a body are stored.
+
+**Found on the way.** Contracts and silenced witnesses never stood in the Dirty Ledger, although the page says "every kill". Two settings of the first draft shared the name `hard`; the first run of the test showed it (NaN in the card).
