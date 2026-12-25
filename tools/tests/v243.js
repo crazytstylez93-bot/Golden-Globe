@@ -38,7 +38,8 @@ r=await p.evaluate(()=>{const v=$("#v-fin"),C=[...v.querySelectorAll(".t243")],T
 ok(r.n===r.all&&r.n>=5&&!r.tab&&r.ok&&!r.emp,"every offer is a telegram: their side, our connect, kilos, total, the last day, the drop-off point "+JSON.stringify([r.n,r.all,r.h,r.emp]));
 ok(r.over<=1&&new Set(r.col.map(x=>x.split("|")[1])).size===r.col.length,"the colour is the product, nothing runs over "+JSON.stringify([r.over,r.col]));
 /* kilos and the drop-off point on the card; TAKE IT through the deal sheet, a real click */
-r=await p.evaluate(()=>{const c=[...$$("#v-fin .t243")].find(c=>c.offsetParent&&c.querySelector("[data-of36]")),id=c.dataset.c243;window.OF=id;const o=find243(id);return {id,kg:o._kg,tot:c.querySelector(".t243t b").textContent};});
+/* v266: the houses stand behind "+ more" */await p.evaluate(()=>{const b=document.querySelector("#v-fin .mr266 .nx266");if(b&&b.offsetHeight)b.click();});await wait(200);
+r=await p.evaluate(()=>{const c=[...$$("#v-fin .t243")].find(c=>c.offsetParent&&c.querySelector("[data-tk243]")&&(find243(c.dataset.c243)||{}).org!=null&&c.querySelector("[data-kg243]:last-of-type")),id=c.dataset.c243;window.OF=id;const o=find243(id);return {id,kg:o._kg,tot:c.querySelector(".t243t b").textContent};});
 await p.click(`#v-fin [data-c243="${r.id}"] .k243 [data-kg243]:last-of-type`);await wait(200);
 let r2=await p.evaluate(()=>{const c=$(`#v-fin [data-c243="${OF}"]`),o=find243(OF);return {kg:o._kg,tot:c.querySelector(".t243t b").textContent};});ok(r2.kg>r.kg&&r2.tot!==r.tot,"＋ adds kilos and the sum follows "+JSON.stringify([r,r2]));
 const spent=await p.evaluate(()=>clean()+G.dirty);await p.click(`#v-fin [data-tk243="${r.id}"]`);await wait(350);

@@ -64,7 +64,7 @@ for(const c of ["Europe","Asia"]){await p.evaluate(c=>{const k=Object.keys(CQC29
 await go('under','Street Gang Rankings');
 const rank=()=>p.evaluate(()=>{const v=document.querySelector('#v-under'),q=s=>[...v.querySelectorAll(s)],L=v.querySelector('.rl200');
 	return {cards:q('.rc82').length,mv:q('.mv200').map(x=>x.textContent+"|"+x.dataset.mv200+"|"+x.className.replace("mv200 ","")+"|"+x.dataset.tip),line:L?L.innerText.replace(/\s+/g,' '):"",kinds:q('[data-race200]').map(x=>x.dataset.race200+(x.classList.contains('hot')?"!":"")),
-		noName:q('.rc82 .tx82').filter(x=>x.offsetWidth<20).length,cut:q('.rc82').filter(c=>{const a=c.getBoundingClientRect(),b=c.querySelector('.pb82').getBoundingClientRect();return b.bottom>a.bottom+1||b.right>a.right+1;}).length,
+		noName:q('.rc82 .tx82').filter(x=>x.closest('.rc82').offsetHeight&&x.offsetWidth<20).length,cut:q('.rc82').filter(c=>c.offsetHeight).filter(c=>{const a=c.getBoundingClientRect(),b=c.querySelector('.pb82').getBoundingClientRect();return b.bottom>a.bottom+1||b.right>a.right+1;}).length,
 		small:L?[...L.querySelectorAll('*')].filter(x=>x.children.length===0&&x.textContent.trim()&&parseFloat(getComputedStyle(x).fontSize)*(L.getBoundingClientRect().width/L.offsetWidth)<11.9).length:0,
 		us:(q('.rc82.us .rk82')[0]||{}).textContent,d:G.v200&&G.v200.d,keys:G.v200?Object.keys(G.v200.rk).sort().join():""};});
 r=await rank();T(r.cards>=50&&r.mv.length===0,"a new game shows no move ("+r.mv.length+")");T(r.d>=1&&/cartel\|w/.test(r.keys)&&/gang\|la/.test(r.keys)&&/gang\|usa/.test(r.keys),"the first look takes the picture of every ranking ("+r.keys+")");
