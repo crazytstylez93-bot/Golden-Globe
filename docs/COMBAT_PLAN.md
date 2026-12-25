@@ -1,6 +1,6 @@
 # The combat plan (Session 123, 2026-12-25)
 
-**Status: PROPOSED. Not built, waits for the owner's go.** His words: "Then after this let's go into combat system and how it works and how we can improve it so it makes sense and it's fun."
+**Status: his answers are in (2026-12-25, section 4): two sessions, v262 and v263. Section 4 wins over sections 2 and 3.**
 
 ## 1. How it works now (read in the code, measured with `tools/tests/balance.js`)
 
@@ -45,3 +45,37 @@ Three versions, each playable by itself:
 - **Third: the war** (the long plan).
 
 A fight never runs on a clock, asks at most three clicks, and old saves and running jobs load as they are.
+
+## 4. His decisions (2026-12-25) and the two sessions
+
+| Idea | His word | So |
+|---|---|---|
+| 1 One strength | "ok" | built (v262) |
+| 2 The night in three moments | "no I want to do 1 preparation and then get the outcome" | dropped; golden rule 4 stays: jobs are sent, not played |
+| 3 Storm, flank, hold; 9 The ground | no answer | left out: they need cards during the fight |
+| 4 Only big fights call you | "idk what you mean" | explained again; with idea 2 gone only THEIR attacks on us are left: small ones the leader on the spot answers, big ones ask us [PROPOSED] (v263) |
+| 5 Every man his card | "should be all ready able in jobs and heists" | it is: roles, job skills (v132), talents (v254); nothing new, the strength counts them |
+| 6 Nerve | next to the success chance, a number that changes; a well-known gang makes our men nervous; as our name grows it goes down; it can turn a success into a loss | built (v262) |
+| 7 Wounds | "ok" | built (v263) |
+| 8 An armoury | "just use the teams chosen light to extreme provided with guns like they already have" | dropped; the gear levels stay |
+| 10 When the smoke clears | "Love that, so on jobs we can abduct and do the other things" | built (v263) |
+| New: saved teams | "a quick prep button or saved setting button (So I can prep raid teams and give them names like Trap Raid Team or bank raid Team)" | built (v262) |
+| New: job risk | "Good for reality but make sure we can decrease it to close to 0" | `V92.sz` base +12, and a test that a fully prepared job of every size reaches 2 % (v262) |
+| New: alerts | "I hope this is not pausing alerts?" | they are not switched off: the three kinds go into one monthly line that lists each one; everything else stays as it is (v262) |
+| New: the rival's case | follow it, "not with all intel"; threaten or bribe their lawyer | built (v263) |
+
+**Session 1 = v262, before the job.**
+1. One strength (men × skill × gear level), two bars on the job card; the same sum when they come for a corner or a house.
+2. 😰 Nerves beside the success chance [PROPOSED]: their name against ours, less for a good leader, for men who have worked together (v260) and for scouting. A part of it swings from job to job; the card shows the range, after scouting the exact number. Nerves that break on the night turn a success into a loss: they run without the loot. The hover shows the true chance of both together. A name that is big enough brings it to 0.
+3. Base risk +12, still down to 2 % when everything is prepared.
+4. Saved teams: men, roles, gear, vehicles and disguises under a name ("Trap Raid Team"); one click fills the plan; somebody away, hurt or dead is shown and the best free one is offered. GO stays his click.
+5. The three alert kinds in one monthly line.
+6. Measured again with `balance.js`: nerves and +12 together must not choke the small start.
+
+**Session 2 = v263, after the job.**
+1. When the smoke clears: one card after a job that met people: spare, take one along (he goes to a cell, the prisoners' system), leave a message, lay the scene (v246). A default can be set in the saved team.
+2. Wounds: a graze, hurt, badly hurt (a doctor or a scar), dead; on both sides, after good jobs too, seldom.
+3. The rival's case: one place for every file we pushed onto somebody (tip and false scene), with only what we know: the stage always (it is in the papers), the chance, the judge and the lawyer only through an ear, a paid officer or scouting. Their lawyer: bribe, threaten, or leave alone; each can go wrong and tell them who did it.
+4. Their attacks: small ones the leader answers, big ones ask us (idea 4, waits for his yes).
+
+**Not in these two:** THE WAR (the long plan).

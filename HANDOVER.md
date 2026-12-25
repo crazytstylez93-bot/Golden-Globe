@@ -26,7 +26,7 @@
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
-4. **Waits for his word (Session 123):** which numbers of the balance table change (the boat, the alerts, the risk of jobs), and the go for the combat system (`docs/COMBAT_PLAN.md`, v262).
+4. **Decided (Session 123):** the combat system in two sessions, v262 (before the job) and v263 (after the job): `docs/COMBAT_PLAN.md` › 4. **Waits for his word:** the boat at $26,000 instead of $17,000 a kilo; who answers their small attacks (idea 4).
 
 **v223–v235 (Session 116):** disputes, Respect and Influence, City Friends, generations, the cathedral's table, the leagues, who they are (`LOOK235`: change a line in `tools/gangs/gangs_*.txt`, run `to_game.py`) — `docs/HANDOVER_ARCHIVE.md` › "v228–v235".
 
