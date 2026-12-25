@@ -4185,3 +4185,25 @@ Merged v236 to v244 into `main` on the owner's word, without the full battery (h
 **Checked.** Groups `jobs` (31) and `look` (84) at 1440, `smoke`; v261, v138, v139 at 1294; v64, v75, v130 again on the last build. `dup.js` 0, `undef.js` only its four known names, `reach.js` only `KEEP`. After those groups only two CSS lines of the move card and two empty comment lines changed. The full battery is due before a merge.
 
 **Tests brought in line.** v138 and v139 measure the plain numbers (`tm261` set aside). `pace_bot.js` reads the new wording of a plan step.
+
+### v262 — before the job (the same session)
+
+**Asked.** Session 1 of the combat plan (`docs/COMBAT_PLAN.md` › 4), plus his last word: the boat comes in our own purity, and he sets the price at which La Cattedrale sells to a corner crew. "No more battery until later, now first the patches."
+
+**Built.** One strength (`man262`), nerves (`nerve262`), all in all (`all262`), base risk +12, saved teams and QUICK PREP, the month in short, the boat, the corner's purity and price. Found on the way: no price between La Cattedrale and Bone 17 existed, the income was a fixed table and the menu let a corner sell a purity the stash did not hold. 55 % of the street price gives exactly the old income, so an old game earns the same until he changes it or the stash changes purity.
+
+**Measured.**
+
+| What | Result |
+|---|---|
+| A gang comes for a corner (Crips, level 3), five gear levels | before 68 / 56 / 44 / 32 / 23 %, now 74 / 56 / 43 / 33 / 28 % |
+| First day, no name, a filled plan, no scouting | raid 50 %, heist 74 % all in all |
+| The same after scouting | raid 64 %, heist 90 % |
+| Small raids with a name of 350 / 600 / 1,000 | 72 / 76 / 80 % |
+| Everything prepared, best men, every size | risk down to 2 % on the quietest targets |
+| `balance.js`, 240 days, 4 jobs a month, seed GG-bal1, middle | 27 jobs: 23 clean, 4 lost their nerve; average risk 14 % |
+| The same, big | 21 jobs: 17 clean, 3 lost their nerve, 1 beaten; average risk 10 % |
+
+**Limits.** The scripted beginner has no men and dropped all 30 of his jobs, as before: the small start is measured on plans, not played. One seed a size.
+
+**Checked.** `v262.js` 34 checks at 1440 and 1294. Groups `jobs` and `money` and fourteen neighbours at 1440 (81 tests; v92 and v94 apart). Four were red and replayed with their seeds: v258 held the boat's old price; v242 put one man in an empty plan, which now stands at the 95 % ceiling; v260 found a true fault (a man in a place without a role broke the strength row, repaired); v161 is a speed limit that failed beside two other runners and passed alone. `dup.js` 0, `undef.js` its four known names, `reach.js` only `KEEP`. **The full battery did not run (his word); it is due for v261 and v262.**
