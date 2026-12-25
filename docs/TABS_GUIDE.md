@@ -49,6 +49,28 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
 
+**v255 (Session 118) — no new section:** small events come through Needs you and open one small window; WHAT HAPPENED BEFORE and the switch MY MEN SETTLE THE SMALL ONES stand in it.
+
+**v254 (Session 118) — no new section:** talents and the rank of work stand on every person's file beside the perks; a safe house shows its wall on the building file; one line in Needs you when a card waits.
+
+**v253 (Session 118) — no new section:** 🏗️ OUR PROJECTS on Finances › Laundering and 🧼 What they wash on Operations › Open Projects open one window: what they still take, the slider, the audit, the auditors, Serrano Vista (folded, optional).
+
+**v252 (Session 118) — no new section:** Finances › The Books › Laundering and Dirty Cash have 🧭 WHERE SHALL IT GO?; Laundering shows how full every shop is (BUSY WEEK) and THE MIX among the numbers.
+
+**v251 (Session 118) — no new section:** ⛓️ WHO SITS FOR IT opens from 🎭 SCENES (Finances › Cases) and from Family & Crew › People › Inside; Inside shows LIFE and DEATH ROW with an appeal a year; a federal file shows LUIS FACES DEATH with the plea.
+
+**v250 (Session 118) — no new section:** 🎭 SCENES (Finances › Cases) has ⚰️ THE SCENE BOARD and 🧑‍⚕️ THE CORONER; the popup of a body has 🎭 WHO DID IT? and ✍️ THE CORONER SIGNS; a young murder file has 🧑‍⚕️ THE CORONER.
+
+**v249 (Session 118) — no new section:** Finances › Law › Ledgers › *The Crime Book* (key `Evidence Ledger`): OURS, THEIRS, WHISPERS, INFORMANTS; on the right who tipped the police and what we kept from the heists. A person's file has 🧾 PUT SOMETHING ON HIM.
+
+**v248 (Session 118) — no new section:** Underworld › Street War, *their eye on us*, has the button 👁️ WHO KNOWS (how many houses, how many red); the 👁️ FOUND seal in a building file opens the same window.
+
+**v247 (Session 118) — no new section:** Finances › Laundering lists the three family shops with the other fronts and has the button 🍕 PAOLO'S EVENING TILL beside "wash all".
+
+**v246 (Session 118) — no new section:** the button 🎭 SCENES on Finances › Cases (first in the row above the table) and on Missions › Jobs › Raids (OUR JOBS). On every plan board of a raid, heist, kill, abduction, fire or drive-by, under the marks: 🤫 QUIET / 🔊 LOUD, WITH A STORY.
+
+**v245 (Session 118) — no new section:** Menu gains the card **Big shows** (on or off, in this browser). Under the risk of every raid, heist, breakout, kill, abduction and mission stands a strip with the three marks and their chances; reports end with them.
+
 **v210 (Session 115) — no new section, the same pages in a large game:** Bone 17 Tree (a city drop-down in the heading past 12 cities), Wall (empty seats of a kind as one row past 14), Recruit (dense cards with a whole name), Capos and Commanders (the places drawn small when they do not fit), The Flow (the open city whole, the others as chips; no "Show 40 more"), Stock Market (the chart left, the list right — no inner tabs), Menu (three columns).
 
 **v211 (Session 115) — no new section:** Bone 17 Tree (crew boxes lined in purple, the best earner in gold with 🏆), People › Wall (list of 20 | portraits of the same 20 | empty seats; PREVIOUS / NEXT under the list), Recruiting › Recruit · By Job · The List · Prison List · Poaching (🔎 WHAT THE ICONS MEAN).
@@ -296,7 +318,7 @@ The Dossier is the story of your reign. Story Paths shows which roads your A/B/C
 | Sub-tab | What it is for |
 |---|---|
 | Master Plans | (v43c: Missions › Master Plans) The Los Angeles plan (14 steps), La Cattedrale Ascends (10 steps) and one 8-step plan for every city where we own a building (focus from the city: farms, farms + labs, farms + warehouses, labs, street dealing); every finished step pays a reward (🎁). |
-| Story Paths | The paths your choices opened. |
+| Story Paths | The paths your choices opened. Since v257 the candles stand above them: what came back, what sleeps, and the button to 📖 THE STORY SO FAR. Since v258 every path is a thread: a cord with its knots; click it to pull the next one. Since v259 the book also holds what you left lying in the chapters, the cities and the jobs, each on its own leaf. |
 | Journal | Every choice, newest first, colour-coded. |
 | The Ledger | Debts and monthly obligations both ways. |
 | Blood Rules | The six rules of La Cattedrale. |

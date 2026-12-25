@@ -17,8 +17,11 @@ const look=()=>p.evaluate(async()=>{const P=document.querySelector('#modal.on > 
  return {key:A.dataset.lb181||"",whole:!!w,nat:w?w.naturalWidth:0,ratio:R?+(R.width/R.height).toFixed(3):0,pw:R?Math.round(R.width/(+P.style.zoom||1)):0,inside:R?R.left>=a.left-1&&R.right<=a.right+1&&R.top>=a.top-1&&R.bottom<=a.bottom+1:false,
   title:R?h3.right<=R.left+1:false,when:R&&q?q.right<=R.left+1||q.bottom<=R.top+1:true,fits:Q.bottom<=innerHeight+1&&Q.top>=-1,x:(()=>{const x=A.querySelector('.x111');if(!x||!R)return true;const c=x.getBoundingClientRect();return c.left>=R.right-1||c.bottom<=R.top+1;})(),band:A.offsetHeight,ch:P.querySelectorAll('.ch').length};});
 /* 1 */
-let r=await look();
-T(r.key&&r.whole&&r.nat===1920&&Math.abs(r.ratio-16/9)<.02&&r.inside&&r.title&&r.when&&r.fits,"a first load: the opening poster has its picture, whole at 16:9 beside the title "+JSON.stringify(r));
+let r=await p.evaluate(()=>{const P=document.querySelector("#modal.on > .pop.k112"),A=P.querySelector(":scope > .art"),i=A.querySelector(".ar181"),a=A.getBoundingClientRect(),b=i.getBoundingClientRect(),w=A.querySelector(".wh184"),h=A.querySelector("h3"),g=document.createRange();g.selectNodeContents(h);const t=g.getBoundingClientRect();return {key:A.dataset.lb181,nat:i.naturalWidth,part:Math.round(b.width/a.width*100),blur:/blur/.test(getComputedStyle(i).filter),small:w?w.getClientRects().length:0,title:Math.round((t.right-a.left)/a.width*100),fits:P.getBoundingClientRect().bottom<=innerHeight+1};});
+T(r.key==="story_table"&&r.nat>=1600&&r.part>=70&&!r.blur&&!r.small&&r.title<=42&&r.fits,"a first load: the family table lies wide and sharp in the band, the title at its dark side (v256) "+JSON.stringify(r));
+/* without it the opening shows Where it begins, whole beside the title */
+await p.evaluate(()=>{delete HAVE181.story_table;$("#modal").classList.remove("on");openingStory();});await p.waitForFunction(()=>{const w=document.querySelector("#modal.on .wh184");return w&&w.complete&&w.naturalWidth;},null,{timeout:8000}).catch(()=>{});await p.waitForTimeout(500);r=await look();
+T(r.key&&r.whole&&r.nat===1920&&Math.abs(r.ratio-16/9)<.02&&r.inside&&r.title&&r.when&&r.fits,"without that picture: the opening poster has its other one, whole at 16:9 beside the title "+JSON.stringify(r));
 T(r.pw>=400,"the whole picture is large enough to read ("+r.pw+" px wide, band "+r.band+")");
 await p.evaluate(()=>{const m=document.querySelector('#modal .ch');if(m)m.click();document.querySelector('#modal').classList.remove('on');});
 /* 2 */

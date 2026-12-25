@@ -45,7 +45,7 @@ r=await p.evaluate(()=>{const o={},h=H("det"),p0=h.p,l0=h.ld;month168();o.step=h
 T(r.step,"4 the month: a move, a lead, progress ("+r.mv+")");
 T(r.diff===8,"  the stamp: Bone 17 makes it 8 points easier for the police than a rival's mark ("+r.diff+")");
 /* 5 */
-r=await p.evaluate(()=>{const o={},day=Math.floor(G.t);A168.length=0;const C=C17(),n0=C.cases.length,p0=P168().length;
+r=await p.evaluate(()=>{const o={},day=Math.floor(G.t);A168.length=0;const C=C17(),n0=C.cases.length;/* v252: an open drug file of the district would take the new one in */C.cases.forEach(c=>c.closed=1);const p0=P168().length;
 	const det=H("det");det.p=99;det.L=[];step168(det,day+1);o.det=det.st==="won"&&!!C.cases.find(c=>c.id===det.cid&&/The Gold Rocks hunt/.test(c.title));
 	const j=H("jrn"),dist=dist168(j.c),h0=G.heat[dist],f0=G.v167.f.gr[j.c];j.p=99;step168(j,day+1);o.jrn=j.st==="won"&&(G.heat[dist]>h0||h0>=100)&&G.v167.f.gr[j.c]>f0;
 	const rv=H("riv"),org=org34o(rv.org),fac=org.fac||rv.org,r0=relOf(fac);rv.p=99;step168(rv,day+1);o.riv=rv.st==="won"&&relOf(fac)<r0;

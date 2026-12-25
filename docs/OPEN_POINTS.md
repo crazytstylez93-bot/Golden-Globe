@@ -599,3 +599,29 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 - [ ] **v242:** every number of `V242`, `FT242`, `FO242`, `FC242`, `MK242` is [PROPOSED] (how full a place is, the five locks, what a man, a lookout and a car count, the limits and mouths of the fences): play a few raids of every size. The bill of a very large plan is small beside its haul.
 - [ ] **v237:** look at the emblems in the game (Underworld › Streets, all five sections; a gang's file). At 20 pixels in a chip the dark ones are hard to tell apart; the large ones are on the poster.
+
+## Moved from the handover with v246 (Session 118)
+
+- [ ] **v221:** every number of `V221` is [PROPOSED]; the league's costs are counted only from the day v221 loads.
+- [ ] **v209–v219:** the numbers are [PROPOSED]; the lines stand in `docs/OPEN_POINTS.md` › "v209–v219 (moved from the handover)".
+- [ ] **v176–v179 (the living map):** look at them in the game — `docs/OPEN_POINTS.md` › "v176–v179 (moved from the handover)".
+- [ ] **v220:** every number of `V220` is [PROPOSED]; the car is no vehicle in the garage; the derby's measure "kilos" is not built.
+- [ ] **v204:** the numbers in `V204` are [PROPOSED]. The source backstory still has Luis from Sicily (v203).
+- [ ] **Group 12 revised (51 portraits in):** look at them in the game; Group 15's 120 portraits are not in the game yet.
+- [ ] **The tab check (v197–v200, Session 114):** open Operations › The Flow › Prices, Underworld › Streets › Street Gang Rankings (all 100), and in a new game Street War, Prison List, The List, Inside, Street Fame, the ledgers, Dirty Cash, Trade Deals. Also Family & Crew › Recruiting (four tiles, chips) and Missions › Records › Goals. v200: Logistics › Network with a load under way, Missions › Expansion, a ranking after a month. The promised list is done (by tab: the session note "Session 114"); Who We Know and Officials stayed as they are — measured the game's own way they hold about 200 words. **My calls:** one drug open at a time; the smallest ranking card shows the power as a number only; which existing painting stands in which room; each room's GO; Raids & Taps keeps its tables; the tile names Muscle and Experts; a folded goal card shows the branch and "4 ladders". **The five room paintings are in** (`room_inside`, `room_evid`, `room_list`, `room_fame`, `room_queen`; 224 pictures; rows of the picture book through `RX199`).
+
+## Moved from the handover with v252 (Session 118)
+
+- [ ] **v245:** every number of `V245` is [PROPOSED] (the chances of the marks, honour +1, ten minutes between big shows, the witness on a job without 🕊️ and 👁️: 18 in 100 and 6 more a size). Watch ten shows with sound off and say which are too long. The 18 pictures for the new moments: prompts in `docs/ACTION_SHOWS.md`; until they come the shows are drawn by code. Not built: small effects at the button for a sale, a delivery, a finished building.
+- [ ] **v244:** every number of `V244` is [PROPOSED] (how fast they come, how strong, what a team adds, the steps of the right, the chances at a sit-down): play half a year with two or three gangs that hate us, once with guards and once without. In my trial with six angry gangs and few guards they came about twenty times in the first year and two to eight times in the second (eight guards a house from the middle of the first year on, the grudges fading).
+- [ ] **v243:** every number of `V243` is [PROPOSED] (where respect starts, what a deed counts, how long it lasts, 60 as the line, the chances behind the boss's back): play a few months with two gangs, one raided and one paid. The Underworld name no longer opens a cartel.
+
+## Moved from the handover with v253 (Session 118)
+
+- [ ] **v248:** every number of `V248` is [PROPOSED] (how fast a man tells it on, the prices of silence, the chances). Play three months with two houses that look for us and catch one scout early.
+- [ ] **v246:** every number of `V246` is [PROPOSED]: how much a dead man, a gun or a word at the coroner's counts, how often a story cracks, what it costs to mend. Play three loud raids: one with a dead man of theirs, one with only a witness, one with the ghost crew. A well laid scene (two dead, their guns, a neighbour) reaches 95: say whether that is too easy. The culprit of a loud job is a house; since v250 a board names the man.
+
+## Moved from the handover with v255 (Session 118)
+
+- [ ] **v250:** every number of `V250` is [PROPOSED] (what each thing on a dead man counts, the price and the nerves of the coroner, three scenes with one trick). Play two months: lay four dead on one man, and ask one coroner until it breaks.
+- [ ] **v249:** every number of `V249` is [PROPOSED] (how well a person fits, who talks, how long to the sentence, the price of a lie, the stain, the informant). Play four months: lay two crimes on two houses, catch one talker and let him go on talking.

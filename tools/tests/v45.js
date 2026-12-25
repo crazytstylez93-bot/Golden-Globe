@@ -11,7 +11,7 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 await p.evaluate(()=>{G.ui.h45="vch";manage("ops","Holdings");});await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const v=$("#v-ops");return {v:!!G.v45,pil:v.querySelectorAll("[data-h45]").length,vac:v.querySelectorAll(".plt45.vac").length,act:v.querySelectorAll("[data-act45h]").length,tabs:v.querySelectorAll("[data-b45]").length,add:!!v.querySelector("[data-add45]"),
 	piz:/Virelli Pizzeria/.test(v.innerText),cards:v.querySelectorAll(".card").length,wide:document.documentElement.scrollWidth>window.innerWidth,tut:/Click a round icon/.test(TUTOR["ops|Holdings"])};});
-console.log(JSON.stringify(r));ok(r.v&&r.pil===5,"five holdings as pillars");ok(r.vac>=1&&r.act>=2,"VACANT plates with ACTIVATE");ok(r.tabs>=5&&r.add,"a tab per branch and a ＋ box");ok(r.piz,"the family pizzerias sit in their branch before anything is bought");ok(!r.wide&&r.tut,"no sideways scroll; the tutorial");
+console.log(JSON.stringify(r));ok(r.v&&r.pil===5,"five holdings as pillars");ok(r.vac>=1&&r.act>=1,"VACANT plates with ACTIVATE (the two co-founders of the family holding sit since v247)");ok(r.tabs>=5&&r.add,"a tab per branch and a ＋ box");ok(r.piz,"the family pizzerias sit in their branch before anything is bought");ok(!r.wide&&r.tut,"no sideways scroll; the tutorial");
 await p.screenshot({path:'shots/v45_holdings.png'});
 r=await p.evaluate(()=>{$("#v-ops").querySelector("[data-act45h]").click();const pop=!!$("#modal .pop");$("#modal").classList.remove("on");return {pop};});ok(r.pop,"ACTIVATE opens the holding");
 /* 1. RENT next to BUY */

@@ -20,7 +20,7 @@ r=await p.evaluate(()=>{const o={};o.roles=["medic","demo","locksmith","tech"].e
 	o.past=PAST134.length;o.pu=new Set(PASTN134).size;o.pbad=PASTSK134.filter(S=>!Object.keys(S).length||Object.keys(S).some(k=>!"cha,neg,itm,str,mel,sho,drv,snk,loc,hak,chm,med,exp".split(",").includes(k)||S[k]<3||S[k]>9)).length;
 	o.tut=!!TUTOR["crew|The Bench"]&&!!TUTOR["main|Depth"];return o;});
 T(r.roles&&r.post===4,"four new seats — medic, demolition man, locksmith, tech — each with a fit and the trades that suit it");
-T(r.new===55&&r.in&&r.uniq&&r.uname&&r.jobs===164,"55 new jobs, 164 in all, no id and no name twice ("+r.jobs+")");
+T(r.new===55&&r.in&&r.uniq&&r.uname&&r.jobs===166,"55 new jobs, 166 in all (v250: the coroner, v253: the auditor), no id and no name twice ("+r.jobs+")");
 T(r.grp===11&&r.craft===19&&r.serve===16&&r.grpOk&&r.hook,"two new groups: Crafts & machines (19) and Service & shops (16) — eleven groups, every job in one");
 T(r.nosk.join()==="printer"&&!r.know.length&&!r.badsk.length,"every new job teaches a skill (the printer none, on purpose) and knows something "+r.nosk.concat(r.know).join(","));
 T(r.noseat.length<=14&&r.pool===55,"most new jobs suit a seat ("+(55-r.noseat.length)+" of 55; without: "+r.noseat.join(", ")+")");

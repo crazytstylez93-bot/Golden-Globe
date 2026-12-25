@@ -49,7 +49,7 @@ r=await p.evaluate(()=>{const P=document.querySelector("#modal .pop.f111"),h=P&&
 T(r.k&&/books|ledger/i.test(r.k)&&(r.above||r.f114),"the ledger's kicker sits over its title ("+r.k+(r.f114?"; since v115 in the file frame":"")+")");T(/Palatino/.test(r.ff)&&r.tt==="none","the title is the serif of the v62 frame, in ordinary letters");
 T(r.corner,"the ✕ sits in the top right corner");T((r.last&&/c111/.test(r.cl))||r.f114,"Close is the last foot button and plain ("+r.cl+")");
 await p.screenshot({path:'shots/v111_ledger.png'});
-await p.click("#modal .pop.f111 .x62");await p.waitForTimeout(300);r=await p.evaluate(()=>$("#modal").classList.contains("on"));T(!r,"a click on the ✕ shuts the old box");
+await p.mouse.move(8,700);await p.evaluate(()=>hide53(1));/* v260: a name card the mouse rested on for three seconds stays pinned until the next click */await p.click("#modal .pop.f111 .x62");await p.waitForTimeout(300);r=await p.evaluate(()=>$("#modal").classList.contains("on"));T(!r,"a click on the ✕ shuts the old box");
 /* 3. gold = go, bordeaux = danger */
 r=await p.evaluate(()=>{const o=(G.v36.off||[])[0];if(!o)return null;sheet36(o.id);return 1;});await p.waitForTimeout(400);
 if(r){r=await p.evaluate(()=>{const P=document.querySelector("#modal .pop.f111"),fr=!!(P&&P.dataset.f114);const F=[...document.querySelectorAll(fr?"#modal .pop.f111 button,#modal .pop.f111 .btn":"#modal .pop.f111>.foot>button,#modal .pop.f111>.foot>.btn")],f=t=>F.find(b=>b.textContent.includes(t));const bg=b=>b&&getComputedStyle(b).backgroundImage;

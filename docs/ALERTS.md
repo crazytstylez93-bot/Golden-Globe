@@ -412,3 +412,16 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 **v242 (Session 117):** one need, `ho242` (an empty house after a raid: burn it, leave it or keep it — GO opens the choice).
 
 **v244 (Session 117):** needs `tg244` (they come for one of our places: the red count; GO opens the window with every answer; the last 10 days it is hot; the place gets its map bubble), `cs244` (we were hit and are not certain who it was: GO opens who did it), `rg244` (they hit us first and owe us: GO opens our right). Alerts: a warning by a rat or by our people at the house, what a night took, a house they let go, what a bait run brought, what a tracker found, a scientist taken or home, a gang that cooks for itself, what a rat tells.
+
+**v246 (Session 118):** `cr246` "The story cracks: <place>" (hot in the last ten days) and `st246` "The <house> want to talk" (60 days); both open 🎭 SCENES.
+- `kn248` (v248): a house was found; hot while only the scout knows it (hours count), else warm. The click opens the man.
+- `tb249`, `qu249`, `fi249` (v249): La Cattedrale calls Luis to the table (hot, days count); somebody knows and said nothing; the informant sees the detective this month. Each opens its own window.
+- `cr250:<name>` (v250): a coroner wants more money, the days count; opens the coroner's office. Alerts: sleeps badly, takes the pension, talks, "the police see one hand".
+- `lu251` (Luis is on death row), `dg251:<case>` (Luis faces the death sentence: opens the trial), `z251:<id>` (an appeal about to turn, somebody asks, names offered, a man who came back, a body laid on one of ours) (v251). Alerts: arrested, sentenced, walks out, executed, came back.
+- `mix252` (our money is easy to follow: opens the window) (v252). Alerts: the mix over the line, somebody follows the money, nobody eats there and the till is full, a bank strike, a closed street, the reporter wrote.
+- `z253:au` (an auditor waits for an answer), `z253:pa` (a partner has counted the cash), `z253:<id>` (a till is short) (v253). Alerts: the letter, the answer, a partner who asks, a hand in the till, the warning when the chance of an audit crosses 10 % a month.
+- `t254` (one or more of ours wait for a card), `tr254` (a stolen trophy hangs on their wall) (v254).
+- `e255` one line for all small events that wait (at most three; a heavy one is yellow) (v255).
+- v257: a side story (tip, destiny, machete, cousin, angelo, nonna, paolo, loyal, nonna22, aff44) and a road that comes back raise **no** alert: a candle on the map, a number at the Codex, the book. The chapters and the big stories keep their 🕯️ tile.
+- v258: a thread, a pair of threads and a man who comes back from one raise **no** alert: a candle with a red cord on the map, the number at the Codex, the book.
+- v259: a city's next poster (`citystep`) raises **no** alert any more: a candle above the city on every map, the number at the Codex, the book. Nothing that comes back from a chapter, a city or a job raises one.

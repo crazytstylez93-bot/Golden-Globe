@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;const errs=[];
 const ctx=await b.newContext({viewport:{width:2560,height:1294}});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
-const FILE='file:///home/user/Golden-Globe/GOLDEN_GLOBE.html';
+const FILE='file://'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html');
 const open=async pg=>{await pg.goto(FILE);await pg.waitForFunction(()=>typeof G!=='undefined'&&G);await pg.waitForTimeout(500);
 	await pg.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};brief64=function(){};paper=function(){};});await pg.waitForTimeout(900);};
 await open(p);
@@ -154,7 +154,7 @@ r=await p.evaluate(async()=>{const W=ms=>new Promise(z=>setTimeout(z,ms)),c0=cmd
 ok(!r.c0&&!!r.c1,"＋ ADD a commander appoints the set commander of the city ("+r.c1+")");ok(r.seat,"a crew's box opens its seats with AUTO-FILL");
 
 /* 12. quests and asks in the MISSIONS popup */
-r=await p.evaluate(async()=>{const W=ms=>new Promise(z=>setTimeout(z,ms));G.v40.asks.push({id:"t81",st:"open",k:"task",n:G.crew[1]||"Someone",o:"b",t:"Test ask for the list",ic:"🙋"});renderTop();await W(200);const chip=$("#ms78 i");$("#ms78").click();await W(400);const q=$("#modal .q81m"),a={chip:chip&&chip.textContent,top:q&&q===$("#modal .ms78p .bd62").firstElementChild,tx:q&&q.innerText};a.ask=!!(q&&q.querySelector('[data-q81go="crew:Asks & Tasks"]'));G.v40.asks=G.v40.asks.filter(x=>x.id!=="t81");const b=q&&q.querySelector("[data-q81go]");if(b)b.click();await W(500);a.tab=G.ui.tab;a.sub=G.ui.sub.missions;return a;});
+r=await p.evaluate(async()=>{const W=ms=>new Promise(z=>setTimeout(z,ms));const A81=G.v40.asks.slice();G.v40.asks=G.v40.asks.filter(x=>x.st!=="open")/* v260: the box shows six at the most */;G.v40.asks.push({id:"t81",st:"open",k:"task",n:G.crew[1]||"Someone",o:"b",t:"Test ask for the list",ic:"🙋"});renderTop();await W(200);const chip=$("#ms78 i");$("#ms78").click();await W(400);const q=$("#modal .q81m"),a={chip:chip&&chip.textContent,top:q&&q===$("#modal .ms78p .bd62").firstElementChild,tx:q&&q.innerText};a.ask=!!(q&&q.querySelector('[data-q81go="crew:Asks & Tasks"]'));G.v40.asks=A81;const b=q&&q.querySelector("[data-q81go]");if(b)b.click();await W(500);a.tab=G.ui.tab;a.sub=G.ui.sub.missions;return a;});
 ok(+(r.chip||0)>=1&&r.top&&/Test ask/.test(r.tx||""),"the 🎯 MISSIONS chip counts the open quests and asks in its one number (v102), and its popup lists them on top");ok(r.ask&&r.tab==="missions"&&r.sub==="Quests","OPEN goes to Missions › Quests");
 
 /* 13. every page of Family & Crew and Missions is one view */

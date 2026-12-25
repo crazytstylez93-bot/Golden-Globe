@@ -119,7 +119,7 @@ const rol=()=>p.evaluate(()=>{const v=document.querySelector('#v-crew'),g=v.quer
 		small:[...g.querySelectorAll('*')].filter(x=>x.children.length===0&&x.textContent.trim()&&parseFloat(getComputedStyle(x).fontSize)*z<11.5).length,tile:[...v.querySelectorAll('.tl26,.t26,[data-sec26]')].some(x=>/Rolodex/.test(x.textContent)),
 		k:[0,1,2,3].map(k=>g.querySelectorAll('.rx125.k'+k).length).join(","),tool:(v.querySelector('.rt125')||v).textContent.replace(/\s+/g," ").slice(0,500)};});
 r=await rol();
-T(!r.no&&r.boxes===162&&r.grp===11,"162 jobs in eleven groups (v132: one group shows at a time; v134: 55 more jobs)");T(r.gaps>0&&r.gaps<162,"jobs where we know nobody are red ("+r.gaps+")");T(r.head===r.on&&r.what&&r.names>0,"the open job says what it is for: "+r.head+" — "+String(r.what).slice(0,70));
+T(!r.no&&r.boxes===164&&r.grp===11,"164 jobs in eleven groups (v132: one group shows at a time; v134: 55 more jobs)");T(r.gaps>0&&r.gaps<163,"jobs where we know nobody are red ("+r.gaps+")");T(r.head===r.on&&r.what&&r.names>0,"the open job says what it is for: "+r.head+" — "+String(r.what).slice(0,70));
 T(r.in&&r.bot&&!r.sc,"one view, nothing cut, nothing scrolls");T(!r.bad&&!r.small,"no undefined, nothing too small");
 await p.screenshot({path:'shots/v125_rolodex_'+H+'.png'});
 await p.evaluate(()=>{document.querySelector('#v-crew [data-rt125="mechanic"]').click();});await p.waitForTimeout(900);r=await rol();

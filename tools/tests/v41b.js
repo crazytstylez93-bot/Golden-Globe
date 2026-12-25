@@ -40,7 +40,7 @@ r=await p.evaluate(n=>{let t=0;while(!fk41(n)&&t<8){for(let i=0;i<30;i++){G.t+=1
 console.log(JSON.stringify(r));ok(r.k&&r.rows>=2&&r.where.every(w=>/📍 .+, .+/.test(w)),"the family is found: every relative with city and country");ok(r.kids===0,"children have no buttons (the Family Firewall)");
 await p.waitForTimeout(600);await p.screenshot({path:'shots/v41b_family.png'});
 /* 6. everyone has a family: a gang member, a professional, a contact */
-r=await p.evaluate(()=>{const P=allPros41()[0],riv=W.people[0],con=(CONTACTS[0]||[])[0];const f=n=>{const F=famOf41(n);return F?F.map(x=>x.city+", "+x.ctry):null;};return {pro:f(P.n),riv:f(riv.name),con:f(con),luis:famOf41("Luis Virelli"),fam:Object.keys(G.fam22.p).slice(0,1).map(famOf41)[0]};});
+r=await p.evaluate(()=>{const P=allPros41().find(x=>!REL41.has(x.n))/* v260: not one who is related to our own */,riv=W.people[0],con=(CONTACTS[0]||[])[0];const f=n=>{const F=famOf41(n);return F?F.map(x=>x.city+", "+x.ctry):null;};return {pro:f(P.n),riv:f(riv.name),con:f(con),luis:famOf41("Luis Virelli"),fam:Object.keys(G.fam22.p).slice(0,1).map(famOf41)[0]};});
 console.log(JSON.stringify(r));ok(Array.isArray(r.pro)&&Array.isArray(r.riv)&&r.luis===null&&r.fam===null,"professionals and gang members have families; our own family uses the tree");
 /* 7. using the family: threat, take, kill — never a child */
 r=await p.evaluate(()=>{G.known=G.known||{};const P=W.people.find(x=>x.rank==="cmd"&&(famOf41(x.name)||[]).filter(y=>!y.minor).length>=2);G.known[P.id]=1;const n=P.name;G.v41.fk[n]={t:G.t,by:"test"};const F=famOf41(n),ad=F.filter(x=>!x.minor);

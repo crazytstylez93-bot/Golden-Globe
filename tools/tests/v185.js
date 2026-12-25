@@ -13,16 +13,16 @@ const ctx=await b.newContext({viewport:{width:2560,height:H}});await ctx.route(u
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(1500);
 /* 4 (first: the opening poster is up) */
-let r=await p.evaluate(()=>{const A=document.querySelector('#modal.on > .pop.k112 > .art');return {key:A?A.dataset.lb181:"",ch:chain184({id:"open"},"night","main"),row:rows181().find(x=>x.k==="story_open"),have:HAVE181.story_open===1};});
+let r=await p.evaluate(()=>{const A=document.querySelector('#modal.on > .pop.k112 > .art');return {key:A?A.dataset.lb181:"",ch:chain184({id:"open"},"night","main"),row:rows181().find(x=>x.k==="story_open"),have:HAVE181.story_open===1,tb:HAVE181.story_table===1};});
 T(r.row&&/pizzeria/.test(r.row.d),"the opening story has its row and its prompt in the list");
-T(r.ch[0]==="story_open"&&r.ch[1]==="m_newgame","the opening asks for its own picture, then for Where it begins "+JSON.stringify(r.ch));
-T(r.key===(r.have?"story_open":"m_newgame"),"the opening poster shows "+r.key);
+T(r.ch[0]==="story_table"&&r.ch[1]==="story_open"&&r.ch[2]==="m_newgame","the opening asks for its own picture, then for Where it begins "+JSON.stringify(r.ch));
+T(r.key===(r.tb?"story_table":r.have?"story_open":"m_newgame"),"the opening poster shows "+r.key);
 await p.evaluate(()=>{const m=document.querySelector('#modal .ch');if(m)m.click();document.querySelector('#modal').classList.remove('on');});
 /* 1 */
 r=await p.evaluate(()=>{book181();const P=document.querySelector('#modal .bk-181');const v=[...P.querySelectorAll('.vb185')].map(b=>b.textContent+(b.classList.contains('on')?"*":""));
  return {v,tiles:P.querySelectorAll('.bw181 .tl181').length,rows:rows181().length,txt:P.querySelector('.bn181').textContent,mom:rows181().filter(x=>/^m_(first|cont|hold)_/.test(x.k)).length};});
 T(r.v.length===3&&/ALL PICTURES\*/.test(r.v[0]),"the picture book has three views, all pictures first "+JSON.stringify(r.v));
-T(r.tiles===r.rows&&r.rows===338&&r.mom===12,"all pictures: one tile a row, twelve new moment rows ("+r.tiles+" / "+r.rows+", "+r.mom+")");
+T(r.tiles===r.rows&&r.rows===362&&r.mom===12,"all pictures: one tile a row, twelve new moment rows ("+r.tiles+" / "+r.rows+", "+r.mom+")");
 r=await p.evaluate(()=>{HAVE181.b_piz=0;document.querySelector('[data-v185="bld"]').click();const P=document.querySelector('#modal .bk-181'),W=P.querySelector('.bw181');
  const kinds=Object.keys(KN181),S=SPECS.filter(s=>KN181[s.k]);const sz=new Set(S.filter(s=>s.s).map(s=>s.k+s.s));const piz=[...W.querySelectorAll('.tl181')].find(t=>/b_piz\.webp/.test(t.textContent));
  const o={h:W.querySelectorAll('h4').length,kinds:kinds.length,tiles:W.querySelectorAll('.tl181').length,want:kinds.length+sz.size+S.length,on:P.querySelector('.vb185.on').dataset.v185,
@@ -83,7 +83,7 @@ T(r.a[0]==="m_hold_25"&&r.a[1]==="A quarter of Los Angeles"&&r.a[2]===1&&r.once=
 T(r.mid===1&&r.b[0]==="m_hold_75"&&r.b[2]===2&&r.c[0]==="m_hold_100"&&/whole of/.test(r.c[1]),"only on the 1st of a month; 80 % gives the 75 card, 100 % the whole city: "+r.b[1]+" / "+r.c[1]);
 T(!r.keys.length,"every new card has its row in the picture list "+r.keys.join(","));
 r=await p.evaluate(()=>{delete G.v185;save();return 1;});await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(1200);
-r=await p.evaluate(()=>{const m=document.querySelector('#modal');if(m)m.classList.remove('on');const had=!!G.v185;const n0=v182Fix().log.length;for(let i=0;i<35;i++){G.t+=1;dayTick(Math.floor(G.t));}return {had,pl:!!(G.v185&&G.v185.pl&&G.v185.hd),cards:v182Fix().log.slice(n0).filter(x=>/^m_(first|cont|hold|country)/.test(x.k)).length};});
+r=await p.evaluate(()=>{const m=document.querySelector('#modal');if(m)m.classList.remove('on');const had=!!G.v185;const n0=v182Fix().log.length;for(let i=0;i<35;i++){G.t+=1;dayTick(Math.floor(G.t));}return {had,pl:!!(G.v185&&G.v185.pl&&G.v185.hd),cards:v182Fix().log.slice(n0).filter(x=>/^m_(first_|cont_|hold_|country)/.test(x.k)).length,list:v182Fix().log.slice(n0).map(x=>x.k+" "+x.t+" @"+x.d)};});
 T(!r.had&&r.pl&&r.cards===0,"an old save loads by itself, plays 35 days, and gets no card for what it already holds "+JSON.stringify(r));
 T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
 console.log("v185: "+ok+" ok, "+bad+" failed");await b.close();process.exit(bad?1:0);})();

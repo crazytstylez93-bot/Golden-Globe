@@ -272,3 +272,17 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 | `m_bribe.webp` | Bought | an envelope passed under a table to a man in uniform |
 | `m_gameover.webp` | The end *(no card yet)* | an empty chair at the head of the table, a hat left on it |
 
+## The pictures of the shows (v245, Session 118)
+
+**All 24 are in the game since v256** (the owner made them; the prompts: `docs/PICTURE_PROMPTS_SHOWS.md`). Twenty are the scene of their show (`P256`, `R256`); `story_table` lies over the band of the opening, `m_talk` behind the questioning, `story_reporter252` on its pop-up, `m_cards` beside the name when a talent card is chosen. A new picture under the same name replaces the old one: WebP, 16:9, into `images/banners/`; if its light or its empty side is somewhere else, its `P256` row follows.
+
+## The opening (v247, Session 118)
+
+One picture: `images/banners/story_table.webp`, 1920 × 1080: the family table. The prompt and the five reference portraits stand in `docs/PICTURE_PROMPT_TABLE.md`. In the game since v256.
+- `m_last.webp` (v248, 1920 × 1080): the moment NOBODY KNOWS THIS HOUSE. In the game since v256.
+- `m_sent.webp` (v249, 1920 × 1080): the moment SENT AWAY, a cell door closing. In the game since v256.
+- `m_doom.webp` (v251, 1920 × 1080): the moment THE SENTENCE (death). Prompt: an empty wooden chair under a single hanging lamp in a bare concrete room, a round clock on the wall shortly before midnight, nobody in the picture. In the game since v256.
+- `m_candle.webp` (v251, 1920 × 1080): the moment AT MIDNIGHT. Prompt: one candle burning down in a dark church window at night, rain on the glass, the first thread of smoke, nobody in the picture. In the game since v256.
+- `story_reporter252.webp` (v252): THE PLAQUE AND THE REPORTER. Prompt: a new brass plate on a stone wall beside a church door in morning light, a reporter in a raincoat copying it into a notebook, a man in a dark suit waiting two steps behind. In the game since v256.
+- `m_trophy.webp` (v254, 1920 × 1080): the moment FOR THE WALL. Prompt: an empty gilded picture frame half covered by a fallen dark red cloth on an old plaster wall, one small brass lamp above it, nobody in the picture. In the game since v256.
+- `m_back.webp` (v254, 1920 × 1080): the moment HE IS BACK. Prompt: a match just struck in a dark doorway, the small flame lights a wet coat collar and a hat brim, the face in shadow. In the game since v256.

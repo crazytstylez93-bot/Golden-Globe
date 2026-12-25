@@ -216,3 +216,36 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 - **Session 115, v217–v221 (popups, all `pop62`):** `tb217:<id>` La Cattedrale's table (everyone speaks once, four rulings); `cw218:<id>` the crew's page (👥 in the league: the people, their names, jealousy, MAKE HUSTLER, the answers to a dealer who asks); `gf220:<n>` a gift from Luis; `sy220:<n>` the street remembers; `lg212:<city>` the league is the city's screen with four tabs since v221 (`[data-tb221]` shows `[data-pn221]`; nothing is rebuilt).
 
 - **Session 116, v223–v235 (popups, all `pop62` unless said):** `tb217:<id>` is now a meeting (🤝) or La Cattedrale's table (⛪) with the demands and the bar; `tn223:<id>` a man who may turn; the leaders' quarrels, promises and permissions use one frame (`.dw227p`); `pts228` Respect and Influence (what a name can buy); `tc232:<id>` a sworn man or a manager before the table; `cn232:<id>` a candidate for the oath; `show234(city)` the city's league with the tab The rivals. **v235, no new popup:** the organisation's file (`org34`) has the card of who they are under the picture and the rail panel 🎭 How they look (`lk235`).
+- **The big show (v245):** `show245(kind,o)`, no file: a full-screen scene over everything (`#sh245`), closed by a click, Space or Escape; `SC245` has the kinds. Off: Menu › Big shows.
+| What will they find? (v246) | `POP246.find(key)` | `pop62` "find246", class `p244 p246`: the ways left, who and what right, the two readers below; LAY IT READY (deal sheet) · QUIET AFTER ALL · ◀ BACK TO THE PLAN |
+| The stories we told (v246) | `POP246.list()` | `pop62` "list246": stories with how they stand, the dead we have, the crew that does not exist |
+| The family table (v247) | `openingStory()` | the first story poster (`k112`), with the signed paper `.pa247` under the choices; picture `story_table` wide in the band (v256), else `story_open` |
+| Who knows (v248) | `POP248.list(id,name)` | `p248`: left the houses that were found, right the chain (five steps), the man with his seven ways, MORE NAMES, the police line |
+| The Crime Book (v249) | `POP249.who / carry / put / trap / fi / luis` | `p249`: who did this (six best, the search, the reasons), who carries it (contacts left, five ways and four people right), put something on him, the trap, the informant, Luis at the table |
+| The rat (v207, since v249) | `ratPop207()` | `rp207 p249`: the table with its faces, what was said and given away, six decisions |
+| The scene board (v250) | `POP250.board(body)` | `p244 p246 p250`: who lies there and what lies on them, who did it, the coroner; two readings with their reasons |
+| The coroner's office (v250) | `POP250.cor(file)` | `p250`: three people with face, type and nerves; with a file the five favours |
+| Who sits for it (v251) | `POP251.list()` | `p244 p246 p251`: everybody who sits for what we said, ours, what the dead weigh, bodies laid on us |
+| An appeal turns, somebody asks, he offers names, he came back, a body on ours (v251) | `POP251.turn / kin / talk / back / rv(id)` | `p251`: the person, the reasons, two to four answers |
+| Luis on death row (v251) | `POP251.luis()`, `POP251.sign()` | `p251`: the date, five ways out with their chance and reasons; who signs for it |
+| Where shall it go (v252) | `POP252.where()` | `p244 p252`: a sum, four ways with a slider, the mix with its reasons, SEND, KEEP IT RUNNING |
+| Give in our name (v252) | `POP252.gift()` | `p251 p252`: five houses, three sums, what is reasonable, our cover, the brass plates |
+| The Plaque and the Reporter (v252) | `repPop252(x)` | a story pop-up with four answers |
+| Projects that wash (v253) | `POP253.list()` | `p244 p252 p253`: five numbers, a row a project with a slider, the auditors, who can lean on them, Serrano Vista folded |
+| Which project takes it (v253) | `POP253.find()` | the sum, how dirty, three orders; LOOK AT IT opens the project window filled in |
+| A letter, a partner who asks, the till is short (v253) | `POP253.aud() / pa() / th(id)` | `p251 p253`: the person, the numbers, four or five answers |
+| Three cards (v254) | `POP254.draw(n)` | `p244 p254`: three cards, one stays for life |
+| Who waits for a card (v254) | `POP254.list()` | a button a person; LET THEM ALL CHOOSE |
+| The wall and a trophy (v254) | `POP254.wall(b)`, `POP254.tr(id)` | `p254`: frames; its story, take it down, sell, give, fetch it back |
+| A small event (v255) | `POP255.open(id)` | `p251 p255`: a face, the text, what he would do himself, three answers with their effects |
+| What came of it, what happened before (v255) | `POP255.end(L) / log()` | `p255`: the result in the same window; the last twelve |
+| A road that comes back (v257) | `open257(k)` | the story poster (`k112 thread`, story id `th257`): its picture, a voice, take it / your way / leave it / a last word |
+| The book (v257) | `POP257.book(tab)`, `journal112()` | `jr112`: BURNING, 🧵 THREADS and 🎁 WHAT STAYED (v258), BURNING LOW, ROADS WE WENT, OUT, EVERY CHOICE |
+| A road (v257) | `POP257.road(k)` | `rd257`: its picture, hint, what you said, whose it is; call it back: table, one of ours, a favour |
+| A last word (v257) | `show245("snuff",o)` | the candle that goes out (`m_candle`) and the closing line |
+| A thread (v258) | `POP257.thread(k)` | `pt258`: the cord, the scene, one of ours / money / a favour, the pair it lies close to, let go of it |
+| The last knot, two threads meet (v258) | `POP257.tend(k)`, `POP257.join(j)` | the story poster (`k112 knot`, `k112 twine`; id `th258`) |
+| Something you left lying (v259) | `POP257.back(id)` / `open259(id)` | the story poster (id `bk259`; IT COMES BACK or 💼 A JOB COMES BACK), with PLAN IT or PICK THE TEAM on the receipt |
+| What sleeps in a chapter or a city, one matter (v259) | `POP257.grp(g)`, `POP257.see(id)` | `rd257p`: the picture, what you said then, the cards; call it back with a table, one of ours or a favour |
+| Crews with a name, one crew (v260) | `POP260.list()`, `POP260.crew(id)` | `p260`: the banner, who they are, what the name does, the last jobs; the player may change the name |
+| Tied for good (v258) | `show245("knot",o)` | two cords tie themselves between the faces, and what it left |

@@ -8,7 +8,7 @@ const p=await b.newPage({viewport:{width:2560,height:H}});p.on('pageerror',e=>er
 await p.evaluate(()=>{const m=document.querySelector('#modal .ch');if(m)m.click();document.querySelector('#modal').classList.remove('on');});
 let r=await p.evaluate(()=>{const R=rows187(),all=rows181(),ks=new Set(all.map(x=>x.k));return {n:R.length,q:Object.keys(QARCH).length,h:HOME_EV.length,c:CITY_STEPS.length,inCat:R.filter(x=>ks.has(x.k)).length,x:(typeof SX188==="object"?Object.keys(SX188).length:0)+(typeof SX189==="object"?Object.keys(SX189).length:0)+(typeof SX190==="object"?Object.keys(SX190).length:0)+(typeof SX192==="object"?Object.keys(SX192).length:0)+(typeof SX194==="object"?Object.keys(SX194).length:0),
  dup:all.length-ks.size,thin:R.filter(x=>!x.d||x.d.length<40||!x.n).map(x=>x.k),letters:R.filter(x=>/\b(sign|letters) (reading|that reads|saying)/i.test(x.d)).map(x=>x.k)};});
-T(r.n===r.q+r.h+r.c+3+r.x&&r.q>=60,"a row for every quest storyline ("+r.q+"), home event ("+r.h+"), city step ("+r.c+") and the three single ones: "+r.n);
+T(r.n===r.q+r.h+r.c+5+r.x&&r.q>=60,"a row for every quest storyline ("+r.q+"), home event ("+r.h+"), city step ("+r.c+") and the five single ones: "+r.n);
 T(r.inCat===r.n&&r.dup===0,"all of them stand in the picture list, no key twice ("+r.inCat+", "+r.dup+")");
 T(!r.thin.length&&!r.letters.length,"each has a name and a scene to paint "+r.thin.concat(r.letters).join(","));
 r=await p.evaluate(()=>{const f=(o,m)=>chain184(o,m||"night","story");const bad=[];
@@ -19,7 +19,7 @@ r=await p.evaluate(()=>{const f=(o,m)=>chain184(o,m||"night","story");const bad=
   clip:f({id:"clip"}).join(),open:f({id:"open"}).slice(0,2).join(),tail:f({id:"home1_1",title:"x"}).slice(1).join(),other:f({id:"blub",title:"x"})[0],q0:f({id:"qX"+"crew",title:"not a quest"})[0]};});
 T(!r.bad.length,"every quest, home event and city step asks for its own picture first "+r.bad.slice(0,5).join(","));
 T(r.bl==="story_bl"&&r.rico==="story_rico"&&r.qn==="story_qn","the blackmail, the indictment and the Golden Resin too ("+[r.bl,r.rico,r.qn]+")");
-T(/^story_clip,/.test(r.clip)&&!/story_q_|story_home|story_bl/.test(r.clip)&&r.open==="story_open,m_newgame","a written story keeps its own chain ("+r.open+")");
+T(/^story_clip,/.test(r.clip)&&!/story_q_|story_home|story_bl/.test(r.clip)&&r.open==="story_table,story_open","a written story keeps its own chain ("+r.open+")");
 T(r.tail==="story_home1_1,kind_story,mood_night"&&r.other==="story_blub"&&r.q0==="story_qXcrew","behind the own key the old chain stands, and a stranger's id gets none of ours ("+r.tail+")");
 // shown: with the picture a home event shows it; without, what it showed before
 r=await p.evaluate(async()=>{const show=()=>{document.querySelector('#modal').classList.remove('on');G.home19=G.home19||{lvl:0,ev:{}};G.home19.ev=G.home19.ev||{};homeEvent(2);const A=document.querySelector('#modal .pop .art');return A?(A.dataset.lb181||""):"none";};

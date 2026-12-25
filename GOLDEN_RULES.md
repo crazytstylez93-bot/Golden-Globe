@@ -175,6 +175,8 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **Story pop-ups**
   - Every pop-up has poster art and four choices: 🟩 A safe, 🟩 B smart, 🟧 C dangerous, 🟥 D extreme.
   - Choices have consequences that the game remembers (Story Paths).
+  - *(2026-12-24, Session 119)* **Nothing is lost by accident, and nobody is pushed.** A road not taken falls asleep and comes back in another scene, another place, at another price. Only a clear last word ends it; the text says so with a picture, never in plain words. Side stories raise no alert: they wait as a small candle (v257). **Since v259** the same holds for the chapters, the steps of a city and the jobs: a skipped job moves house, a failed one comes back harder.
+  - *(2026-12-24, Session 120)* **What an answer promises, the game keeps.** A path card leads somewhere: a person, steps to take, and something that stays for good.
 - **Old saves always keep working.** The owner plays one long save while the game grows; every new feature upgrades old saves by itself.
 - **How the file grows.** Each version is its own `<script>` block (v9, v10, v11 …) placed before the data block at the end. It wraps the earlier functions (`const _x=fn; fn=function(){…_x()…}`) instead of rewriting them, and adds its CSS to the `<style>` block. New state fields get a default in `newState` and in `upgrade`.
   - *(2026-12-10, Session 71)* How it is built today is in `CLAUDE.md` › How the file is built (a new block just before `boot();`; state through a lazy `vNNFix()`, not in `newState`); what every version holds is in `docs/CODE_MAP.md`.
@@ -259,6 +261,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
     - **This file is never shortened to save usage.** It is read whole, once a chat.
     - **The owner names the task first; then only what that task needs is read.** One task a chat.
     - **Tests in two tiers:** while working, the version's own test and the group its change touches (`node tools/tests/run.js <group>` — one line a test); the whole battery at both heights once, before a merge into `main`. The tests a rule names (golden rules 23, 24, 25: `place.js`, `text119.js`, `city.js`, the old-game comparison) are always run when that rule applies — the tiers never skip them.
+      - *(2026-12-25, Session 122, owner: "Yes, make that the new rule", after a day of testing took five hours — supersedes "the whole battery at both heights")* **The second window height is only for tests about the screen.** Before a merge every test runs once at 1440; at 1294 only the tests that measure sizes or places run again (`run.js` picks them by itself). Money, people and story rules do not depend on the window. The battery runs **once, when everything is finished**, not in between. A new painted city still runs group `city` at both heights (rule 24).
     - **Screenshots:** the changed screens, once, at the end — for the owner. Checks are made by measuring in the page.
     - **The model and the effort fit the chat** [my recommendation; the owner chooses]: rows-only work (a painted city, a page of names, texts, docs) at medium effort; a new system, an engine or a bug hunt at high effort.
 - **The owner writes fast, with typos.** Read for intent ("hoover" = hover, "Chat GTP" = ChatGPT).

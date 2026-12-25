@@ -892,3 +892,75 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v242 (Session 117; work branch) — the jobs, session 1 of 3: our raids and heists pay.** A place of theirs holds what the same place of ours holds, full by the power of the gang; 🔒 one to five locks; the honest profit; the plan board as he knows it with the crew as cars (a click opens the seats, ＋ another car) and a profit in the middle that moves with every click; the haul to click, FENCE or KEEP; fences, stamped kilos, the re-up day, the empty house, evidence rooms (`python3 tools/codemap.py v242`).
 
 **v237 (Session 117; work branch):** the owner's 266 emblems stand wherever an organisation's icon stood in front of its name, and large on the poster of its file; the POWER TIER bolts fit their ring (`python3 tools/codemap.py v237`). And 43 new prompts, 556–598, for every leader who had neither a picture nor a prompt: `docs/gang_prompts/PROMPTS_556-598.md` (**number 411 is left out**: that seat is Marcus Carter, 564).
+
+## Moved from the handover with v246 (Session 118)
+
+**v236 (Session 117; in `main`):** the first 250 of the 555 gang leaders have their portrait (numbers 1–250 of `docs/gang_prompts/`; 583 portraits in the folder), and in a small frame every painted portrait shows the face (`python3 tools/codemap.py v236`). **The next batch:** the files into `images/people/`, `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py` (fills the column Status of both look tables), look once at a sheet of the cuts, `node run.js v236 v185 v201`.
+
+**v209–v221 (Session 115):** the seat, the league, bonuses, incidents, names, the leaders' score, gifts, the city screen — `docs/HANDOVER_ARCHIVE.md` › "Session 115".
+
+**v206–v208 (Session 114; in `main`):** the bridge, favours and homes — the favour plan (`docs/FAVOUR_PLAN.md`) is complete (`docs/HANDOVER_ARCHIVE.md` › "v206–v208"). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
+
+**Before that (v180, Session 109; in `main`):** blueprints and district policies — `docs/HANDOVER_ARCHIVE.md` › "Session 109".
+
+**Older (v177: Bone 17 worldwide; v144 to v151):** `docs/HANDOVER_ARCHIVE.md` › "Sessions 84–86", "Session 87", "Session 88". **In a test: `trial(name)` makes a running trial, `force(100)` / `force(0)` the verdict.**
+
+## Moved from the handover with v247 (Session 118)
+
+**v244 (Session 117; in `main`) — the jobs, session 3 of 3: they come for us.** Anybody with a grudge who has watched a house long enough comes 30 days later; a rat or our people at the house warn us; one ⚠ and one red countdown left of the name in the Holdings, both as buttons in the building file; guards and security teams without a limit; they take what lies there; OUR GOODS on the raids page; MOVE THE GOODS, LAY BAIT, trackers, 🪤 BAIT RUN; Scientist Retrieval; false colours, sit-downs, our right to a payment or a war; rats tell by rank (`python3 tools/codemap.py v244`; how the bait is done: `docs/DESIGN.md` › v244).
+
+**v243 (Session 117; in `main`) — the jobs, session 2 of 3: the gangs and the table.** RESPECT TOWARDS US everywhere, low to hostile at the start; a connect opens a book; the grudge deed by deed; ☠️ BETWEEN US in every file (seen when somebody inside talks, who warns 1 to 10 days ahead); offers are telegrams in the colour of the product; deals run every month without an end; a contact behind his boss's back; the split by the trap house; shot-callers only at the table; THE TREE, BRANCHES and HISTORY as boxes in the file (`python3 tools/codemap.py v243`).
+
+## Moved from the handover with v248 (Session 118)
+
+**v245 (Session 118; on the work branch, not in `main`) — the moments and the marks.** Points A and A2 of the action plan (`docs/ACTION_PLAN.md`). Twenty shows, one for each kind of moment, in three sizes; a click skips; at most one big one in ten minutes of play; the interrogation typed under a lamp. Every raid, heist, breakout, kill, abduction, fire and drive-by has three marks (🕊️ nobody hurt, 👁️ nobody saw, 💰 more than expected) with their chances on the plan board; 🕊️ or 👁️ is PERFECT and leaves no lead; two of three give honour and experience. A job with neither can now bring a witness. Off switch: Menu › Big shows (`python3 tools/codemap.py v245`).
+
+## Moved from the handover with v249 (Session 118)
+
+**v246 (Session 118; on the work branch, not in `main`) — loud on purpose.** Point A3 of the action plan. Under the marks on every plan board: 🤫 QUIET or 🔊 LOUD, WITH A STORY. WHAT WILL THEY FIND? has twelve ways, dead men of theirs (3 days, 30 in the cold store of a warehouse), their guns and colours, who says so afterwards, and what the police and the houses believe, line by line. Believed: the file is theirs, the houses blame each other. Seen through: ours, one step heavier, a grudge at both, one sit-down. Stories crack, are mended once, break, or hold for good after a year: 🎭 SCENES (Finances › Cases, Missions › Raids). A 🪤 BAIT RUN can be told to two houses (`python3 tools/codemap.py v246`).
+
+## v247 and v248 (moved from the handover, Session 118)
+
+**v248 (Session 118; on the work branch, not in `main`) — who knows us.** Point D. A scout who finds a house is a man who walks home: his lieutenant knows after 2 to 6 days, then the commander, the boss. Only from the lieutenant on can they strike. 👁️ WHO KNOWS (Underworld › Street War, and the 👁️ FOUND seal) shows the chain, seven ways to silence each man, three ways to more names, a false address; the cell has "Who did you tell?". Nobody left who can talk = the mark is gone and 90 days nobody looks (`python3 tools/codemap.py v248`).
+
+**v247 (Session 118; on the work branch, not in `main`) — the family table.** A new game opens at the round table: Luis, Nonna, Paolo, Vincent and Dott. Belardi sign Virelli Cultural Holdings over the two pizzerias and Nonna's Cuts. From then on the three shops wash like any front (`wo247()` is the list every reader of the washing asks); 🍕 PAOLO'S EVENING TILL on Finances › Laundering washes by itself what the books explain. The picture `story_table.webp` is still to come (`docs/PICTURE_PROMPT_TABLE.md`; `python3 tools/codemap.py v247`).
+
+## v249 (moved from the handover, Session 118)
+
+**v249 (Session 118; on the work branch, not in `main`) — the Crime Book, and who talks.** Points C and C2. Finances › Law › Ledgers › The Crime Book: OURS, THEIRS, WHISPERS, INFORMANTS. Any line is laid on any grown person who is not ours (also 🧾 on his file); a contact, an informant or a person of the street carries it; rumour, questioned, charged, sentenced; a lie that breaks comes back. Whoever is caught talking sits at the table first: six decisions, the stain for life, the false informant. Luis is called to the table when it comes out (`python3 tools/codemap.py v249`).
+
+## v250 (moved from the handover, Session 118)
+
+**v250 (Session 118; on the work branch, not in `main`) — the scene board and the coroner.** The popup of a body has 🎭 WHO DID IT?: one to four dead men, one named culprit, one thing on each of the dead, something in his house, a neighbour, and the quality with its reasons. The coroner is a person (🧑‍⚕️ in 🎭 SCENES, on a young murder file, ✍️ at a disposal): three in office, a type, a price, nerves; asks for more, takes the pension, or talks. The third scene with one trick opens a file on our hand (`python3 tools/codemap.py v250`).
+
+## v251 (moved from the handover, Session 118)
+
+**v251 (Session 118; on the work branch, not in `main`) — who sits for it.** A scene the police believe puts its man through arrest, charge, trial and sentence: one dead = 15 to 30 years, two or three = life, four = death row. Appeals run by themselves and ask only when one is about to turn; his people, the names he offers, the return. ⛓️ WHO SITS FOR IT (🎭 SCENES; Family › Inside). Our men are weighed the same. Houses that hate us lay a body on one of ours. **Luis:** a federal trial, four dead, proof 125 % of the need = death row, five ways out, else the succession; the plea before the verdict (`python3 tools/codemap.py v251`). The murder part of the plan is complete.
+
+## v252 (moved from the handover, Session 118)
+
+**v252 (Session 118; on the work branch, not in `main`) — where shall it go.** 🧭 One window for dirty money (Laundering, Dirty Cash): a sum, four ways with a slider, three ready mixes, what is left clean, THE MIX (0 to 100, how easy to follow, with its reasons). From 65 somebody may draw the line and open a money file. KEEP IT RUNNING sends it every five days and goes round a bank strike or a closed street. 🎗️ GIVE IN OUR NAME: brass plates, cover, and under a heavy file a reporter with four answers. Shops are full or empty (`python3 tools/codemap.py v252`).
+
+## v253 (moved from the handover, Session 118)
+
+**v253 (Session 118; on the work branch, not in `main`) — projects that wash, and the people who ask.** 🏗️ OUR PROJECTS (Laundering, Open Projects): what they still take, a dirty slider each, what they pay and wash, the audit in per cent, SELL; 🔎 which project takes a sum. An auditor (a person: honest, tired, greedy, ambitious) writes first, 14 days, four answers. A partner who counted the cash; a front manager with a hand in the till; a contact who leans on the tax office; Serrano Vista folded away (`python3 tools/codemap.py v253`). **The crime systems plan is built whole.**
+
+## v254 (moved from the handover, Session 118)
+
+**v254 (Session 118; on the work branch, not in `main`) — who they become.** 🃏 190 talent cards for life: whoever rises draws three (his skill, what he lived, a wild one) and one stays. New ladders of work for drivers, truckers, pilots, captains, guards, cooks, enforcers. 🖼️ Trophies on the walls of safe houses: stolen, fetched back, sold, given. A rival chief who survives comes back with a scar and a name (`python3 tools/codemap.py v254`).
+
+## v255 (moved from the handover, Session 119)
+
+**v255 (Session 118; on the work branch, not in `main`) — the 250 small events.** About eight a year, from people, streets and loads we really have. One line in Needs you, three wait at most, no clock; a small window with a face, three answers and what each does; left alone the man settles it by his character; a switch for the small ones (`python3 tools/codemap.py v255`). **The action plan is built whole.**
+
+## v256 (moved from the handover, Session 120)
+
+**v256 (Session 118; on the work branch, not in `main`) — the painted moments.** The owner's 24 pictures are in. Where a moment has its picture, the painting is the scene and only the result stands beside it; the family table lies over the whole band of the opening; new: LED AWAY, when a whisper of ours holds and the person is charged. A picture that is missing: the drawn scene plays (`python3 tools/codemap.py v256`).
+
+## v257 (moved from the handover, Session 121)
+
+**v257 (Session 119; on the work branch, not in `main`) — the sleeping stories, part one of the story plan.** A road you leave lying in the opening or a named story falls asleep and comes back in another scene (87 scenes); only a last word ends it, and the text says so with a picture. Side stories raise no alert: a small candle on the map, a number at 📖 Codex, a chip on the person's page. 📖 THE STORY SO FAR is the book; a road can be called back with a table, a man or a favour (`python3 tools/codemap.py v257`).
+
+## v258 (moved from the handover, Session 122)
+
+**v258 (Session 120; on the work branch, not in `main`) — the threads, part two of the story plan.** Every path card is a cord of three to five knots: pull it with one of ours (a few days, for free), with money or with a favour. The last knot is a scene with two ends, and what it leaves stays: a boat that brings two kilos a month, a house, a friend for good, a trick, a trophy. Eleven pairs of threads can meet. Who dies is followed by a real person. No alert: a candle with a red cord. 📖 THE STORY SO FAR has the leaves 🧵 THREADS and 🎁 WHAT STAYED (`python3 tools/codemap.py v258`).

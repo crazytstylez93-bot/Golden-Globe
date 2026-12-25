@@ -89,7 +89,7 @@ r=await p.evaluate(()=>{const o={},e=STORY.find(x=>x.id==="adri"),c=e.choices[0]
 T(r.next==='["price",21]'&&r.others&&/Vic will come by once more/.test(r.d),"a polite no at Adri's leads to The Broker's Price 21 days later: "+r.d);
 T(r.q===21&&r.once===1,"an old save that said no gets Vic's visit once, 21 days on");
 r=await p.evaluate(()=>{const o={},e=STORY.find(x=>x.id==="tip"),V=v137Fix(),ss=storyShow;G.story.pend=null;const L0=LA_OWN();if(L0.length<2)G.own.push(Object.assign({},L0[0],{id:"x137"}));o.own=LA_OWN().length;const lad0=G.lad;G.lad=LSTEPS.findIndex(x=>x.ti>=1);/* Street Talk is a chapter-1 story (GATE113) */V.tip=-99;const c0=e.cond();
-	const seen=[];for(let i=0;i<6;i++){storyShow(e);seen.push(e.text()[0]);G.story.pend=null;G.alerts=G.alerts.filter(a=>!a.story);}o.diff=new Set(seen).size;o.stable=e.text()[0]===e.text()[0];o.thu=seen.every(t=>/Thursday/.test(t));o.c0=c0;o.c1=e.cond();const t0=G.t;G.t=V.tip+29;o.c29=e.cond();G.t=V.tip+30;o.c30=e.cond();G.t=t0;o.gap=V137.tipGap;G.own=G.own.filter(x=>x.id!=="x137");G.lad=lad0;return o;});
+	const seen=[];for(let i=0;i<6;i++){storyShow(e);seen.push(e.text()[0]);G.story.pend=null;if(G.v257)G.v257.q=[];/* v257: it waits as a quiet candle */G.alerts=G.alerts.filter(a=>!a.story);}o.diff=new Set(seen).size;o.stable=e.text()[0]===e.text()[0];o.thu=seen.every(t=>/Thursday/.test(t));o.c0=c0;o.c1=e.cond();const t0=G.t;G.t=V.tip+29;o.c29=e.cond();G.t=V.tip+30;o.c30=e.cond();G.t=t0;o.gap=V137.tipGap;G.own=G.own.filter(x=>x.id!=="x137");G.lad=lad0;return o;});
 T(r.diff===6&&r.stable&&r.thu,"Street Talk has six voices, one after the other");
 T(r.own>=2&&r.c0&&!r.c1&&!r.c29&&r.c30,"… and a month lies between two of them (day 29 no, day 30 yes)");
 

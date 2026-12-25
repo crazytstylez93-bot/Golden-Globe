@@ -73,7 +73,7 @@ T(r.closed&&r.gap,"wound up quietly it is gone; no second question at once");
 T(r.skel,"what the last treasurer left behind comes out: trust −25 and a question "+JSON.stringify(r.skelD));
 T(r.beq&&r.beq.a>=20000&&r.beq.a<=80000&&r.beq.u===60&&r.bt==="A Widow's Will"&&r.need==="","a will names the family: 60 days to choose ("+JSON.stringify(r.beq)+")");
 T(r.z&&/Bequest/.test(r.z.nm)&&r.z.tr===75&&r.z.last===(r.beq&&r.beq.a)&&r.z.don===2400&&r.used,"in her name: trust 75, her money explains the first month ("+(r.z&&r.z.nm)+")");
-T(r.rows===109&&r.pics,"both pop-ups have their own picture row ("+r.rows+")");
+T(r.rows===111&&r.pics,"both pop-ups have their own picture row ("+r.rows+")");
 
 console.log("6. screens");
 r=await p.evaluate(async()=>{const out={},V=G.v192,N=V.np[0],off=()=>document.querySelector('#modal').classList.remove('on');off();manage("fin","Non-Profits");const v=document.querySelector('#v-fin');out.cards=v.querySelectorAll('.np192').length===V.np.length;out.ways=v.querySelectorAll('.wy192').length;out.mother=!!v.querySelector('.mo192');

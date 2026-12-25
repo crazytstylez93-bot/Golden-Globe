@@ -76,6 +76,14 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `docs/HANDOVER_ARCHIVE.md` | The states of earlier sessions, the roads ahead (built), the owner's old lists, the old checklist. | Move the handover's older state here when a new one is written. Search, never read whole. |
 | `docs/OPEN_POINTS.md` | Everything the owner still has to judge in the game, back to v35. | Move the handover's older points here; tick an answered one with a dated line. |
 | `docs/FILES.md` | This table. | A row for every new file. |
+| `docs/ACTION_PLAN.md`, `docs/ACTION_SHOWS.md`, `docs/ACTION_TALENTS.md`, `docs/ACTION_EVENTS.md` | The action plan: the marks, the shows second by second, the 190 talent cards, the 250 small events. | All built (v245–v256, v260). Search; the lines are the ones in the game. |
+| `docs/JOBS_PLAN.md` | The jobs in three sessions: prices, difficulty, links. | All built (v242–v244). |
+| `docs/PICTURE_PROMPTS_SHOWS.md` | The 24 pictures of the shows, one prompt each. | All in the game (v256); a prompt here makes a replacement. |
+| `tools/pictures.py`, `tools/faces.js`, `tools/emblems.py` | Put new pictures into the game: the list of banners and portraits · where the face is in a portrait · emblems cut round and named. | Run after new files in `images/` (v181, v236, v237). |
+| `tools/leader_looks.py` | The leaders' looks, from the portrait prompts into the game. | After a changed prompt (v240). |
+| `tools/picture_prompts.js`, `tools/people_prompts.js`, `tools/world_plan.py` | Write the picture prompts, the checklists of the pictures, the table of the world's cities. | Only when their list changes. |
+| `docs/CRIME_SYSTEMS_PLAN.md` | The owner's document on murder, framing and cleaning money, checked against the game, with a draft plan. | Approved on 2026-12-23 (Luis can get the death sentence too); all built (v247, v250–v253, v260). |
+| `docs/PICTURE_PROMPT_TABLE.md` | The prompt for the opening picture (v247) with its five reference portraits. | In the game since v256; only to make a better one. |
 
 | `docs/AUDIT_SESSION_115.md` | The full look-over of Session 115: every page and popup against the golden rules, what can be improved. | A list to choose from; tick a line with a dated note when it is built. |
 

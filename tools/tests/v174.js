@@ -39,7 +39,7 @@ T(r.ok&&r.got==="berthS,coveS,dropS,stripS,dropS,farmS,anatra"&&r.days==="14,14,
 /* 4 */
 r=await p.evaluate(()=>{const o={};o.ab=[QB,QC,QS].every(ab173)&&!ab173(QD);o.room=[room173(QB),room173(QC),room173(QS),room173(QD)].join(",");
 	o.tg=v10LinkTargets(QB).map(x=>x.spec).sort().join(",");o.ftg=v10LinkTargets(QF).some(x=>x.id===QB.id);o.home=v10LinkTargets(QB).some(x=>x.id==="stash"||!ab173(x));o.dtg=v10LinkTargets(QD).length;
-	v10Link(QF.id,QB.id);first174();const V=G.v173;o.road=V.tr.filter(x=>x.f===QF.id&&x.t===QB.id).map(x=>x.kg).join(",");o.eq1=eq174("sa");run174(days173(QF,QB));o.held=held173(QB.id);o.eq2=eq174("sa");
+	v10Link(QF.id,QB.id);/* v260: the calendar may give his seat away on the very day of the harvest: every port official there is paid */const all=W2.bribes.filter(x=>x!==OFF174&&x.scope===OFF174.scope&&V174.PORT.includes(x.role));all.forEach(x=>{G.payroll[x.id]=Math.floor(G.t);});first174();all.forEach(x=>{delete G.payroll[x.id];});G.payroll[OFF174.id]=G.payroll[OFF174.id]||Math.floor(G.t);const V=G.v173;o.road=V.tr.filter(x=>x.f===QF.id&&x.t===QB.id).map(x=>x.kg).join(",");o.eq1=eq174("sa");run174(days173(QF,QB));o.held=held173(QB.id);o.eq2=eq174("sa");
 	o.chip=chip173(QB).replace(/<[^>]+>/g,"");V.h[QB.id].coke=40;stockOf("sa").coke=(stockOf("sa").coke||0)+40;o.sendL=sends173(QB,QL).join(",");o.sendS=sends173(QB,QS).sort().join(",");return o;});
 T(r.ab&&r.room==="3000,800,1000,0"&&r.dtg===0,"4 berths, coves and airstrips abroad hold goods (3,000 / 800 / 1,000 kg); a drop point holds nothing and links nowhere");
 T(r.tg==="anatra,coveS,stripS"&&r.ftg&&!r.home,"4 a berth links on to a lab or another point on the continent, never home by itself; a farm can link to a berth "+r.tg);

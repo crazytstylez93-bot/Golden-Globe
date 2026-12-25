@@ -205,7 +205,7 @@ let r=await p.evaluate(async()=>{const o={};storyShow=function(){};pause();docum
  let made=0;for(const S of SPECS){if(made>=2)break;try{const n0=G.own.length;quiet13(()=>buyBuilding(S.id,"sla"));if(G.own.length>n0){const b=G.own[G.own.length-1];b.ready=0;if(launderCap(b)>0)made++;else G.own.pop();}}catch(e){}}
  o.where0=soWhere122("wash").map(z=>[z.w,z.n,z.c]);const l0=(G.lines||[]).length;for(let i=0;i<8;i++){G.t+=1;dayTick(Math.floor(G.t));}
  o.log=(G.ltlog||[]).length;o.lines=(G.lines||[]).length-l0;o.dirty=G.dirty;o.needs=needs13().map(x=>x.ic+" "+x.t);o.grp=merged26("crew","Bone 17")[1].join(",");return o;});
-T(r.where0.length===1&&r.where0[0][0]==="California"&&!r.where0[0][1]&&r.where0[0][2]===2,"two fronts in California, no capo");
+T(r.where0.length===1&&r.where0[0][0]==="California"&&!r.where0[0][1]&&r.where0[0][2]===5,"two fronts and the three family shops (v247) in California, no capo");
 T(r.log===0&&r.lines===0&&r.dirty===600000,"no capo, no commander: no order runs");
 T(r.needs.some(x=>/^💊.*no Set Commander/.test(x)),"the line alert names the city with no commander: "+(r.needs.find(x=>/^💊/.test(x))||""));
 T(/Bone 17 Tree,Commanders,Lieutenants,Street Crews/.test(r.grp),"Bone 17 = Bone 17 Tree · Commanders · Lieutenants · Street Crews: "+r.grp);
@@ -233,7 +233,7 @@ await p.click('#modal.on #soc122');await p.waitForTimeout(400);T(await p.evaluat
 // the Capos tab
 await p.evaluate(()=>manage("crew","Capos"));await p.waitForTimeout(700);
 r=await p.evaluate(()=>[...document.querySelectorAll("#v-crew .sob122")].map(x=>x.className.replace("ac50 sob122","").trim()+":"+x.textContent.replace(/\s+/g," ").trim()));
-T(r.length===1&&/^r:.*California.*no capo.*2 fronts.*Laundering/.test(r[0]),"Capos: under STATES THAT NEED A CAPO, one red box for California with its order — "+r[0].slice(0,130));
+T(r.length===1&&/^r:.*California.*no capo.*5 fronts.*Laundering/.test(r[0]),"Capos: under STATES THAT NEED A CAPO, one red box for California with its order — "+r[0].slice(0,130));
 await p.click('#v-crew .sob122 [data-sw122]');await p.waitForTimeout(600);
 T(/Capo California/.test(await p.evaluate(()=>(document.querySelector("#modal.on .pop")||{}).textContent||"")),"🪑 on the red state box opens the capo's picker");
 await clr();
@@ -368,6 +368,7 @@ T(await p.evaluate(()=>rung50("Gio Virelli","b")===3),"PROMOTE on Lieutenant mak
 
 part('win','the old save and the map window',true,async(p,ctx)=>{
 // the old save
+await p.evaluate(()=>{save=function(){};});await p.waitForTimeout(2500);/* the packed autosave may still be on its way */
 await p.evaluate(()=>{document.querySelector("#modal").classList.remove("on");STK32.length=0;popup=function(){};xpMonth122();const S=JSON.parse(JSON.stringify(G));delete S.v122;localStorage.setItem(SAVE_KEY,JSON.stringify(S));});
 const p2=await ctx.newPage();const e2=[];p2.on('pageerror',e=>e2.push(e.message));p2.on('console',m=>{if(/v122 /.test(m.text()))e2.push(m.text());});await p2.goto(URL);await p2.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof V122!=='undefined');await p2.waitForTimeout(2200);
 let r=await p2.evaluate(async()=>{const out={v0:!!G.v122,crews:G.sc24.crews.length};const w=ms=>new Promise(r=>setTimeout(r,ms));popup=function(){};storyShow=function(){};

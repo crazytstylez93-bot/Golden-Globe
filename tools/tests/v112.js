@@ -30,11 +30,11 @@ await wait(1200);await p.screenshot({path:'shots/v112_open_'+H+'.png'});
 /* 2. choose: the stamp, the receipt, the goal */
 const before=await p.evaluate(()=>({d:G.dirty,j:G.journal.length}));
 await p.click('#modal .ch.a');await wait(250);
-const rc=await p.evaluate(()=>{const r=document.querySelector('#rc112');return r?{t:r.textContent,chips:r.querySelectorAll('.c112').length,goal:!!r.querySelector('[data-g112]'),modal:document.querySelector('#modal').classList.contains('on')}:null;});
+const rc=await p.evaluate(()=>{const r=document.querySelector('#rc112');return r?{t:r.textContent,low:!!r.querySelector('.lo257 p.low'),chips:r.querySelectorAll('.c112').length,goal:!!r.querySelector('[data-g112]'),modal:document.querySelector('#modal').classList.contains('on')}:null;});
 T(rc&&!rc.modal,'the choice closes the poster and the receipt appears');
 T(rc&&rc.chips>=1&&/YOU CHOSE/.test(rc.t),'the receipt lists what we got ('+(rc&&rc.chips)+' chips)');
 T(rc&&rc.goal&&/YOUR GOAL NOW/.test(rc.t),'the receipt shows the goal now with GO');
-T(rc&&(/What comes next|story is told/.test(rc.t)),'the receipt says what comes next');
+T(rc&&(/What comes next|story is told/.test(rc.t)||rc.low),'the receipt says what comes next, or what falls asleep (v257)');
 await wait(1200);await p.screenshot({path:'shots/v112_receipt_'+H+'.png'});
 T(await p.evaluate(()=>G.journal.length)===before.j+1,'the choice is written in the journal');
 await p.click('#rc112 [data-g112]');await wait(300);
@@ -53,7 +53,7 @@ await p.click('#modal .pf112');await wait(500);
 const xs=await p.$('#modal.on .x111:not(.xa111b), #modal.on #alClose');T(!!xs,'the person page has its ✕');if(xs)await xs.click().catch(()=>{});await wait(600);
 T(await p.evaluate(()=>!!document.querySelector('#modal.on .pop.k112 .ch')),'Close over the story never loses it: the story is back');
 /* 4. the journal */
-await p.click('#modal [data-jr112]');await wait(400);
+await p.click('#modal [data-jr112]');await wait(400);await p.click('#modal [data-d257="book~all"]');await wait(300);/* v257: a leaf of the book */
 T(await p.evaluate(()=>!!document.querySelector('#modal.on .jr112p')&&document.querySelectorAll('#modal .je112').length>=1),'THE STORY SO FAR lists the choices made');
 await p.click('#jb112');await wait(400);
 T(await p.evaluate(()=>!!document.querySelector('#modal.on .pop.k112 .ch')),'◀ BACK TO THE STORY returns');

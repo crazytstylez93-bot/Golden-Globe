@@ -86,9 +86,9 @@ r=await p.evaluate(()=>{const w=document.querySelector(".gv162d");if(w)w.open=tr
 T(r.box&&r.clicked,"the Officials page: a name in the world line opens that government's popup");
 await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 10 */
-r=await p.evaluate(()=>{delete G.v163;const s=JSON.stringify(G);G=JSON.parse(s);upgrade&&upgrade(G);const A0=A163.length,t0=Date.now();
-	for(let i=0;i<400;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}
-	const W=G.v163||{};return {ms:Date.now()-t0,bd:Object.keys(W.bd||{}).length,fz:Object.keys(W.fz||{}).length,log:(W.log||[]).length,el:Object.keys(W.el||{}).length,world:A163.slice(A0).filter(t=>/^The world in/.test(t)).length,amb:A163.slice(A0).filter(t=>/embassy/.test(t)).length};});
-T(r.bd===32&&r.log<=60&&r.fz<=13&&r.world>=1,`an old save without v163: 400 days ran (${r.ms} ms) — ${r.bd} meters watched, ${r.el} new governments, ${r.world} months of world news, ${r.amb} warnings, ${r.log} log lines`);
+r=await p.evaluate(()=>{delete G.v163;const s=JSON.stringify(G);G=JSON.parse(s);upgrade&&upgrade(G);const A0=A163.length,t0=Date.now();let due=0;/* v252: months that have news for us by this seed */
+	for(let i=0;i<400;i++){G.t+=1;{const D=dateOf(Math.floor(G.t));if(D.d===1&&cal163(D.y,D.m).some(e=>mine163().has(e.ctry)))due++;}dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}
+	const W=G.v163||{};return {due,ms:Date.now()-t0,bd:Object.keys(W.bd||{}).length,fz:Object.keys(W.fz||{}).length,log:(W.log||[]).length,el:Object.keys(W.el||{}).length,world:A163.slice(A0).filter(t=>/^The world in/.test(t)).length,amb:A163.slice(A0).filter(t=>/embassy/.test(t)).length};});
+T(r.bd===32&&r.log<=60&&r.fz<=13&&(r.world>=1||!r.due),`an old save without v163: 400 days ran (${r.ms} ms) — ${r.bd} meters watched, ${r.el} new governments, ${r.world} of ${r.due} months of world news, ${r.amb} warnings, ${r.log} log lines`);
 T(!errs.length,"no page errors"+(errs.length?": "+errs.slice(0,3).join(" | "):""));
 console.log(`v163: ${ok} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

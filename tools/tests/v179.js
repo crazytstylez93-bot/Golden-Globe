@@ -43,7 +43,7 @@ const ctr=sel=>p.evaluate(sel=>{const e=document.querySelector(sel);if(!e)return
 let xy=await ctr(`#st179 [data-st179="${B.t0}"] .lit179`);await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(600);
 r=await p.evaluate(()=>{const o={modal:$("#modal").classList.contains("on"),txt:$("#modal").textContent.slice(0,200)};cl179();return o;});
 T(r.modal,"4 a click on a lit building goes through the mark to the pin: its file opens");
-xy=await ctr(`#st179 [data-mo179="${B.fr}"] circle`);await p.evaluate(()=>{selectDistrict("wat",true);});await p.waitForTimeout(500);xy=await ctr(`#st179 [data-mo179="${B.fr}"] circle`);await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(600);
+xy=await ctr(`#st179 [data-mo179="${B.fr}"] circle`);await p.evaluate(()=>{const e=$("#rc112");if(e)e.remove();/* v260: the opening story's receipt may still lie over the map */selectDistrict("wat",true);});await p.waitForTimeout(500);xy=await ctr(`#st179 [data-mo179="${B.fr}"] circle`);await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(600);
 r=await p.evaluate(()=>{const o={modal:$("#modal").classList.contains("on"),sel:G.ui.sel};cl179();return o;});
 T(r.modal&&r.sel==="wat","4 a click on the 🎀 mark opens the building's file and chooses no other district");
 // 5. the switch
