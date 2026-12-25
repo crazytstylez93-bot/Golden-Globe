@@ -10,7 +10,9 @@ From `tools/tests/` (Playwright and Chromium are preinstalled):
 node run.js v129 place rete      # one line a test; only failed checks are printed
 BOTH=1 node run.js v129          # at 2560×1440 and at 2560×1294
 node run.js people               # a group
-BOTH=1 node run.js full          # the whole battery — before a merge into main
+BOTH=1 node run.js full          # the whole battery — before a merge into main (all at 1440, the screen tests at 1294 too)
+LIST=1 BOTH=1 node run.js full   # only says what would run at which height
+SHARD=1/3 BOTH=1 node run.js full   # a third: start 1/3, 2/3 and 3/3 side by side (three, never six, on four cores)
 SEED=GG-abc123 node run.js v41   # play a test again on the seed a failed line named (Session 113)
 ```
 
@@ -23,6 +25,8 @@ The full output of each test is in `tools/tests/shots/log_<test>_<height>.txt`. 
 
 1. **While working, before a push to the work branch:** the version's own test (both heights when the layout changed) and the group its change touches.
 2. **Before a merge into `main`:** `BOTH=1 node run.js full`; `audit30` (heavy game) and `sim30` (20 years) after a big change — they are slow (`node run.js slow`).
+
+**The second height is for the screen (the owner, 2026-12-25, Session 122).** With `BOTH=1` a group runs whole at 1440; at 1294 only the tests that read `H` **and** measure sizes or places (136 of 245 in v260). Measured then: 83 tests did not read `H` at all, so their second run was the first one again (47 of 166 minutes of testing), and 26 only check rules (11 minutes). A new rules test needs nothing; a new screen test reads `process.env.H`; `// both heights` in a test forces the second run; a test called by its own name always runs at both; `ALLH=1` runs everything twice as before. **The battery runs once, when the version is finished**: a run before the last repair is a run lost.
 
 | Group | Tests | Run it after a change to |
 |---|---|---|

@@ -6,6 +6,11 @@
 //   node run.js people                   a group (see GROUPS below; docs/TESTS.md says which group a change needs)
 //   SHARD=1/3 node run.js look           a third of a group: start 1/3, 2/3 and 3/3 side by side
 //   BOTH=1 node run.js full              the whole battery, before a merge into main
+//   LIST=1 BOTH=1 node run.js full       only says what would run at which height
+//
+// The second height is for the screen (the owner, Session 122): out of a group, only a test that reads H and measures sizes or
+// places runs at 1294 too. Money, people and story rules do not depend on the window. `// both heights` in a test forces it,
+// a test called by its own name always runs at both, and ALLH=1 brings the old way back.
 //
 // A test that fails is run once more alone before it is called a failure (some checks depend on the seed or the load).
 // Since Session 113 every test runs with steady.js: the seed of its game is printed, and SEED=GG-… plays a run again on the same seed.
@@ -54,8 +59,18 @@ function once(t, H) {
   return { out, seeds, failed: !!failed, bad, sum: sum.trim(), s: Math.round((Date.now() - t0) / 1000), timeout: r.error && r.error.code === "ETIMEDOUT" };
 }
 
+const MEASURES = /getBoundingClientRect|getClientRects|(?:scroll|client|offset)(?:Height|Width)|elements?FromPoint|\/\/ both heights/;
+function screenTest(t) {
+  if (process.env.ALLH || args.some(a => a.replace(/\.js$/, "") === t)) return true;
+  const f = path.join(DIR, t + ".js"), src = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
+  return !src || (/env\.H\b/.test(src) && MEASURES.test(src));
+}
+const plan = heights.map((H, i) => [H, i ? list.filter(screenTest) : list]);
+if (plan[1] && plan[1][1].length < list.length) console.log(`at ${plan[1][0]} only the ${plan[1][1].length} of ${list.length} tests that look at the screen`);
+if (process.env.LIST) { for (const [H, L] of plan) console.log(`@${H} (${L.length}): ${L.join(" ")}`); process.exit(0); }
+
 let fails = 0;
-for (const H of heights) for (const t of list) {
+for (const [H, L] of plan) for (const t of L) {
   if (!fs.existsSync(path.join(DIR, t + ".js"))) { console.log(`✘ ${t}: no such test`); fails++; continue; }
   let r = once(t, H), again = "";
   if (r.failed && !r.timeout) { const r1 = r, r2 = once(t, H); again = r2.failed ? " (failed twice)" : ` (passed when run again; the first try: seed ${r1.seeds[0] || "?"} — ${(r1.bad[0] || r1.sum).trim().slice(0, 140)})`; if (!r2.failed) fs.writeFileSync(path.join(DIR, "shots", `log_${t}_${H}_first.txt`), r1.out); r = r2; }

@@ -2,7 +2,7 @@
 
 **The version numbers moved (2026-12-23):** v247 became the family table (the owner's new opening). Session 2 = v248 (D, who knows us) and v249 (C and C2); then murder and framing v250 and v251, cleaning money v252 and v253 (`docs/CRIME_SYSTEMS_PLAN.md`), talents v254, the small events v255.
 
-Asked and decided 2026-12-23 in a side chat, while v244 ("they come for us") was being finished in the main chat. **NOT BUILT. Every number is [PROPOSED].** The code was checked at v243 (`c0957ef`); v244 (`dd152f0`) was pushed at the end: its design text (`docs/DESIGN.md` › v244) was read and its functions listed, not measured.
+Asked and decided 2026-12-23 in a side chat, while v244 ("they come for us") was being finished in the main chat. **BUILT WHOLE, v245 to v256, the last gaps in v260 (2026-12-24); what follows is the plan as it was agreed. Every number is [PROPOSED].** The code was checked at v243 (`c0957ef`); v244 (`dd152f0`) was pushed at the end: its design text (`docs/DESIGN.md` › v244) was read and its functions listed, not measured.
 
 **What v244 already gives, and where this plan joins it:**
 - *They watch a house 2 to 4 weeks, choose one, come 30 days later* (`eye244`, `pick244`, `mk244`, `foes244`). **D** hangs the named scout and the chain on exactly these: `eye244` creates the scout, `pick244` / `mk244` ask whether a lieutenant or higher knows. A house is also learned by the raid itself and by the stamps on our kilos (`stamp244`, mark `i:9`): then several men know at once.

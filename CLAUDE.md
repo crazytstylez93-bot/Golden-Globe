@@ -2,7 +2,7 @@
 
 A single-file HTML management game: from a small-time hustler in South Los Angeles to a global cartel. You play Luis Virelli. **Bone 17** is the street arm and **La Cattedrale** is the cartel it answers to; they are separate organisations. **Virelli Cultural Holdings** is the legal face. Style: The Godfather, vintage night-map look.
 
-**This file is loaded into every step of every chat. Keep it near 20 KB** (`tools/pack.py` warns past 24 KB). A version's code map goes into `docs/CODE_MAP.md`; here only a recipe, a trap or a working rule, one line each.
+**This file is loaded into every step of every chat. Keep it near 20 KB** (24 KB at most). A version's code map goes into `docs/CODE_MAP.md`; here only a recipe, a trap or a working rule, one line each.
 
 ## First thing every request
 
@@ -39,7 +39,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 - **Name first, read after.** One task a chat.
 - **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 12 MB, lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
-- **Check by measuring, not by looking.** A test reads sizes and texts. Screenshots: only changed screens, at the end.
+- **Check by measuring, not by looking.** Screenshots: only changed screens, at the end.
 - **Docs after a version**: the four that are always due and the ones that only sometimes apply stand in `HANDOVER.md` › "After each version".
 - Short reports.
 
@@ -132,14 +132,14 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 - The map window: `openMapWindow()` → `ctx.waitForEvent('page')`. Golden rule 13: check both (`v75.js`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
 - Wait with `typeof G!=='undefined'`, never `window.G`.
-- **Run tests through the runner** (from `tools/tests/`; full output in `shots/log_*.txt`): `node run.js v129 place` or a group — `people`, `city`, `look`, `jobs`, `money`, `smoke`, `full`, `slow`; `BOTH=1` adds height 1294. A failed line names its seed (`SEED=GG-… node run.js vNN` replays it): fixed, never left; no check leans on luck. What each test checks: `docs/TESTS.md`.
-- **Two tiers.** While working: the version's own test (both heights when the layout changed) and the group its change touches. Before a merge into `main`: `BOTH=1 node run.js full`, plus `audit30` after a big change. A version that moves a page brings the older tests in line in the same version.
+- **Run tests through the runner** (from `tools/tests/`; full output in `shots/log_*.txt`): `node run.js v129 place` or a group — `people`, `city`, `look`, `jobs`, `money`, `smoke`, `full`, `slow`; `BOTH=1` adds height 1294 for the tests that measure the screen. A failed line names its seed (`SEED=GG-… node run.js vNN` replays it): fixed, never left; no check leans on luck. What each test checks: `docs/TESTS.md`.
+- **Two tiers.** While working: the version's own test (both heights when the layout changed) and the group its change touches. Before a merge into `main`, once, when all is finished: `BOTH=1 node run.js full`, plus `audit30` after a big change. A version that moves a page brings the older tests in line in the same version.
 
 ## Standing rules
 
 - **LA RETE** (golden rule 19, the code name): every new person goes into an existing location and is linked to its organisation, contacts, cargo, missions, deals and family tree; when the owner types LA RETE, run the LA RETE check.
 - **English only.** Commit and push to the work branch when a version is finished; merge only when he asks. A tool that fails twice: stop, say so.
-- The owner types fast ("hoover" = hover): read for intent.
+- The owner types fast: read for intent.
 - The 7 Word-file folders are the source of truth for data; read them with `pandoc -t gfm --wrap=none` into the scratchpad and grep. `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look — never trace it or use the real city seal.
 - Every page: the Bribes & Law pattern (filters, summary cards, sortable sticky tables, green/red buttons) and one tutorial ⓘ (`TUTOR`). No grey small print. Filters and number cards fold into one toolbar line (v77). No list has page numbers: too long = a grid of name boxes on the same view (v78). Since v81 a main tab always opens on its first sub-tab (never store or restore where the player stood inside a tab). Since v82 lists of the same kind share one layout, a deal runs every month until stopped (v243), and a long bar under a list is a chip in the title row.
 - Everything owned has 📍; panels and files link back with `manage()`.

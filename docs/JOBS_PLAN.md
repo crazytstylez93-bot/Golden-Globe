@@ -1,4 +1,4 @@
-# The jobs: prices, difficulty, links (asked 2026-12-23, Session 117 — NOT BUILT; the ideas are approved, the second half waits for his answer)
+# The jobs: prices, difficulty, links (asked 2026-12-23, Session 117 — ✅ BUILT WHOLE: v242, v243, v244; what follows is the plan as it was agreed)
 
 **His words:** "look at picture 1 jobs but also heists because i think the numbers are way to low, like i undrsatnd a corner shop current payouts and these seem good but as soon as we implement drug and trap houses and evidence rooms and anything drug related then the price of those drug seem off like how can a trap house bring in 70k if cocaine is allready approx 35-50k per kg?? the prices really need to go up to make it worth it. And some trap locations should be more easuy tehn others and the more difficult the higher teh reward. Check how this is, check fully how these jobs and heists work and what we can do better, idea's and also prices.... How it is linked with everything and what we miss here"
 
@@ -55,7 +55,7 @@
 
 **Offered to finish it [PROPOSED], waits for his yes:** what lies in a street house by the gang's activity 15 / 35 / 60 % and 90 % on the re-up day, warehouses 10 / 20 / 40 %, a lab one month's cooking, a farm one harvest; our vehicles decide what we carry (car 100 kg, SUV 300, van 800, truck 2,800: `VEH92`); a buyer takes only so many kilos a week; a tracker in a bait truck; stamps on the bags; a hit under a false flag; many guards draw eyes; Luis himself links the pizzerias only once his name is known.
 
-# The three sessions (2026-12-23, fourth message; approved ideas, NOT BUILT, waits for his go)
+# The three sessions (2026-12-23, fourth message; approved ideas; ✅ built as v242, v243 and v244)
 
 He agreed to the six finishing ideas with the changes below. What stands here wins over everything above.
 
