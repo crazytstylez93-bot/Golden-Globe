@@ -973,3 +973,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## Moved from the handover with v266 (Session 123)
 
 **v261 (Session 123) — gangs with a temper, the rival in court, no comments in the file, a year measured.** Every one of the 266 houses is hot-headed, patient, business first, drilled, cruel, proud or quiet, and moves on us by it (the chip after its name says how); a tip to the police can end in the rival's charge and trial; 577 KB of comments are out (`tools/strip_comments.js`); `tools/tests/balance.js` plays a year of three sizes (`python3 tools/codemap.py v261`). The table of the year and the talk about combat: `docs/SESSION_NOTES.md` › Session 123.
+
+## Moved with v267 (Session 123)
+
+**v262 (Session 123) — before the job.** One strength for everybody, two bars; 😰 nerves beside the chance, 🧢 hard to scare calms them; base risk +12; 👥 TEAMS and ⚡ QUICK PREP; a monthly line for small alerts; the boat's purity and the price inside the house (`python3 tools/codemap.py v262`).

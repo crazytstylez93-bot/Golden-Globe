@@ -280,9 +280,9 @@ table.sortable th{cursor:pointer}
 }
 @media (min-width:1900px){
 	#top,#tabs{zoom:1.15}
-	.page{zoom:1.22}
+	.page{zoom:var(--z267,1)}
 	#dpanel{width:480px}
-	#dpanel .dh,#dpanel .dsub,#dpanel .db{zoom:1.18}
+	#dpanel .dh,#dpanel .dsub,#dpanel .db{zoom:var(--z267,1)}
 	#layers,#filtpop,#zoomctl,#legend,#alerts,#logpanel,#logbtn,#crumbs,#nomap{zoom:1.18}
 	.pop{zoom:1.2}
 	#toast{zoom:1.15}
@@ -3546,7 +3546,7 @@ function buyBuilding(specId,dist){
 function payClean(n){const a=Math.min(n,G.cash);G.cash-=a;n-=a;G.bank-=n;}
 function monthlyBuildings(){}
 
-function ii(t){return `<span class="ii" data-tip="${esc(String(t).replace(/<[^>]+>/g,""))}">i</span>`;}
+function ii(t){t=String(t).replace(/<[^>]+>/g,"");return `<span class="ii" data-tip="${esc(t.includes("\n")?t:two267(t))}">i</span>`;}
 document.addEventListener("mouseover",e=>{const n=e.target.closest&&e.target.closest("[data-tip]");if(!n||n.closest("#map,#map2,#mapFx30"))return;const t=$("#tip");t.innerHTML=esc(n.dataset.tip).replace(/\n/g,"<br>");t.style.display="block";const r=n.getBoundingClientRect();t.style.left=Math.max(6,Math.min(r.left,innerWidth-280))+"px";t.style.top=(r.bottom+8>innerHeight-120?r.top-8-t.offsetHeight:r.bottom+8)+"px";});
 document.addEventListener("mouseout",e=>{const n=e.target.closest&&e.target.closest("[data-tip]");if(n)$("#tip").style.display="none";});
 
@@ -6617,7 +6617,7 @@ const TUTOR = {
 };
 const _rp11=renderPage;
 renderPage=function(id){_rp11(id);const v=$("#v-"+id);if(!v)return;const s=G.ui.sub[id]||(SUBS[id]&&SUBS[id][0]),t=TUTOR[id+"|"+s];if(!t)return;const h=v.querySelector("h2");if(!h)return;
-	let i=h.querySelector(".ii");if(!i){h.insertAdjacentHTML("beforeend",ii(""));i=h.querySelector(".ii");}i.dataset.tip=t;i.classList.add("tut");};
+	let i=h.querySelector(".ii");if(!i){h.insertAdjacentHTML("beforeend",ii(""));i=h.querySelector(".ii");}i.dataset.tip=two267(t);i.classList.add("tut");};
 
 const _ops11=PAGES.ops;
 PAGES.ops=function(s){let h=_ops11(s);
@@ -8243,7 +8243,7 @@ function fgModal18(cid){const c=caseOf(cid);if(!c||c.closed)return;const m=$("#m
 			<b style="display:block;margin-top:10px">Lawyer</b>${LAWYER18.map((L,i)=>`<label class="crw ${i===law?"on":""}"><input type="radio" name="fgl" data-l="${i}" ${i===law?"checked":""}> <b>${L[0]}</b> · ${L[1]?money(L[1]):"free"} · sentence ×${L[2]} <span class="small">${esc(L[3])}</span></label>`).join("")}</div>
 		<div><table><tr><td>Sentence</td><td>${y} years</td></tr><tr><td>Prison</td><td>${esc(P.n)} (security ${P.sec})</td></tr><tr><td>Time actually served</td><td>about ${Math.round(days/30.44)} months</td></tr>
 			<tr><td>To his family, every month</td><td>${money(mo)}</td></tr><tr><td>When he walks out</td><td>${money(po)}</td></tr><tr><td>Up front (gang + lawyer)</td><td>${money((k?k.up:0)+LAWYER18[law][1])}</td></tr><tr><td><b>All in</b></td><td><b>${money(tot)}</b></td></tr></table>
-			<p class="small">Inside, he can introduce men who are about to get out — better recruits than the street. Miss payments and his loyalty drops; under 30 he may flip.</p></div></div></div>
+			${ii("Inside, he can introduce men who are about to get out. Miss a payment and his loyalty drops; under 30 he may flip.")}</div></div></div>
 		<div class="foot"><button class="btn ghost" id="fg18x" style="color:var(--ink2);border-color:#6b4a26">Cancel</button><button class="btn" id="fg18go" ${k?"":"disabled"}>He takes it (${money((k?k.up:0)+LAWYER18[law][1])} now)</button></div></div>`;
 		$$("#modal [data-i]").forEach(x=>x.onchange=()=>{sel=+x.dataset.i;draw();});$$("#modal [data-l]").forEach(x=>x.onchange=()=>{law=+x.dataset.l;draw();});
 		$("#fg18x").onclick=()=>m.classList.remove("on");$("#fg18go").onclick=()=>{m.classList.remove("on");take18(c,C[sel],law);};};draw();}
@@ -8640,8 +8640,6 @@ const _cod20=PAGES.codex; PAGES.codex=function(s){return s==="Guide"?guidePage()
 const _codB20=PAGE_BIND.codex; PAGE_BIND.codex=function(s){if(_codB20)_codB20(s);if(s!=="Guide")return;const q=$("#gq20");if(q){q.oninput=()=>{G.ui.gq20=q.value;clearTimeout(q._t);q._t=setTimeout(()=>{renderPage("codex");const n=$("#gq20");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},250);};}
 	$$("[data-g20go]").forEach(a=>a.onclick=()=>{const [t,ss]=a.dataset.g20go.split("|");manage(t,ss);});const sel=G.ui.gk20&&document.getElementById("g20_"+G.ui.gk20.replace(/[^a-z0-9]/gi,"_"));if(sel)sel.scrollIntoView({block:"center"});};
 const _logF20=PAGES.logistics; PAGES.logistics=function(s){const h=_logF20(s);if(s!=="Fleet")return h;const i=h.indexOf('<div class="sub">');if(i<0)return h;const j=h.indexOf("</div>",i)+6;return h.slice(0,j)+fleetDiagram20()+h.slice(j);};
-document.addEventListener("click",e=>{const n=e.target.closest&&e.target.closest(".ii");if(!n||!G)return;const v=n.closest("section.view.page");if(!v||v.id==="v-codex")return;const tab=v.id.slice(2),sub=G.ui.sub[tab]||(SUBS[tab]&&SUBS[tab][0]);const key=tab+"|"+sub;
-	G.ui.gk20=TUTOR[key]?key:"";G.ui.gq20="";manage("codex","Guide");},true);
 const _dt20=dayTick; dayTick=function(day){_dt20(day);if(MAPWIN)return;try{stocks20Daily(day);tm20Daily(day);ach20Daily(day);if(!G.epi20&&(G.lad||0)>=LSTEPS.length)setTimeout(()=>epilogue20(),600);}catch(e){console.warn("v20",e);}};
 const _nd20=needs13; needs13=function(){const out=_nd20(),c=G.tm20.cur;if(c&&c.st==="open"&&c.exp>G.t)out.push({ic:"🎲",k:"need",t:"This week's temptation: "+c.t+".",b:["🎯 Missions","tab","missions","Now"]});return out;};
 const _mis20=PAGES.missions; PAGES.missions=function(s){let h=_mis20(s);if(s!=="Now")return h;const c=G.tm20.cur;if(!c||c.st!=="open"||c.exp<=G.t)return h;const D=TEMPT20.find(x=>x.k===c.k);const card=`<div class="card tm20"><b>${D.ic} This week's temptation: ${esc(D.t)}</b> <span class="small">until ${fmtDate(c.exp,1)}</span> <button class="buy g" id="tm20o">LOOK AT IT</button></div>`;const i=h.indexOf('<div class="v9sum">');return i<0?h+card:h.slice(0,i)+card+h.slice(i);};
@@ -12771,7 +12769,7 @@ const _tl33=TILE26["crew|Dinner"];TILE26["crew|Dinner"]=()=>{const n=G.v33?G.v33
 
 const SERMON33 = ["The priest preached on the prodigal son. Nonna looked at Luis the whole time.","A long sermon about honest work. Uncle Gio fell asleep.","The choir was out of tune and nobody minded.","Father spoke about the neighbourhood: too many funerals for young men.","A baptism after Mass; the family stayed for the cake.","The collection plate came round twice. Paolo noticed.","Nonna lit three candles. She would not say for whom.","The new altar boys dropped the incense. Aunt Carmela will hear about it for weeks.","A cousin's banns were read out. The wedding talk starts now.","The priest asked for help with the roof again.","Mass for the dead of the month; the family read the names in silence.","The bishop came by. Everybody wore their best."];
 function church33(day){const V=G.v33,wk=Math.floor(day/7);if(V.ch.wk===wk)return;const r=rng(G.seed+"|ch33|"+wk),fam=Object.values(G.fam22.p).filter(p=>p.dd==null&&p.n!=="Luis Virelli");if(!fam.length)return;
-	const go=fam.filter(p=>p.n===NONNA22||r()<.75).map(p=>p.n);V.ch={wk,day,c:pick(r,CHURCH33),s:pick(r,SERMON33),go:go.slice(0,40),luis:0};if(!MAPWIN)churchCard33();}
+	const go=fam.filter(p=>p.n===NONNA22||r()<.75).map(p=>p.n);V.ch={wk,day,c:pick(r,CHURCH33),s:pick(r,SERMON33),go:go.slice(0,200),luis:0};if(!MAPWIN)churchCard33();}
 function churchCard33(){const C=G.v33.ch;if(!C||!C.c)return;let el=$("#ch33");if(!el){el=document.createElement("div");el.id="ch33";document.body.appendChild(el);}
 	el.innerHTML=`<div class="chh33">⛪ <b>Sunday Mass</b> · ${esc(C.c)}<button class="x33" data-chx33="1" title="Close">✕</button></div><p>${esc(C.s)}</p><p class="cw33">${C.go.length} of the family went${C.go.includes(NONNA22)?", Nonna in the front row":""}.</p>
 		${C.luis?`<p class="cw33">🙏 Luis was there.</p>`:`<button class="buy g" data-chg33="1" title="Legal name +1 (counts towards the monthly cap), Nonna trust +1, the family trust +1">🙏 LUIS GOES TOO</button>`}`;
@@ -14658,7 +14656,7 @@ function pf40(n){const m=$("#modal"),W=who24(n),K=kind40(n,W),KC=KC40[K]||KC40.l
 	const stars=`<div class="lv40">${Array.from({length:5},(_,i)=>`<i class="${i<L?"on":""}">★</i>`).join("")}<b>LVL ${L}</b></div>`;
 	const xpb=ours&&nx[1]?`<div class="xp40" data-tip="${num(nx[0])} of ${num(nx[1])} XP to ★ level ${L+1} — seats, tasks, missions and training give XP"><i style="transform:scaleX(${(nx[0]/nx[1]).toFixed(3)})"></i></div>`:"";
 	const pic=`<div class="pic40">${picBox("person:"+n,`<span class="bi19" style="font-size:110px">${esc(ini)}</span>`,"pbig19")}${stars}${xpb}<button class="btn ghost pp40" id="pp40">✎ ADD PICTURE</button>
-		<div class="bds40">${ring40(rep,"REP ON STREET",rep>=60?"#e6c46c":rep>=30?"#c9a24a":"#8a6a3a")}${ring40(loy,K==="ours"||K==="minor"?"LOYALTY":"TRUST",loy>=70?"#4f8a46":loy>=40?"#c9a24a":"#b5281f")}</div></div>`;
+		<div class="bds40">${n==="Luis Virelli"?"":ring267(n)}${ring40(rep,"REP ON STREET",rep>=60?"#e6c46c":rep>=30?"#c9a24a":"#8a6a3a")}${ring40(loy,K==="ours"||K==="minor"?"LOYALTY":"TRUST",loy>=70?"#4f8a46":loy>=40?"#c9a24a":"#b5281f")}</div></div>`;
 	const nm=`<div class="nm40"><div class="nb40"><span class="nl40">NAME</span><b>${ico?`<span class="ic32">${ico}</span> `:""}${esc(n)}</b><button class="btn ghost lgb32" data-lg32="1" title="What the icons mean">ⓘ</button></div>
 		<div class="tb40"><span class="nl40">TITLE</span><b>${rk[0]} ${esc(rk[1])}</b><em>${KC[2]}</em></div></div>`;
 	const skr=young?`<p class="small">Too young — family only.</p>`:SK32.map(([k,i,l],j)=>{const v=o[k],d=v-(base[k]||v);return `<div class="sr40" style="--i:${j}" data-tip="${esc(l+" "+v+"/10 — used in: "+SKU40[k])}"><span>${i} ${l}</span><i><b style="transform:scaleX(${(v/10).toFixed(2)})"></b></i><em>${v}${d>0?`<sup>+${d}</sup>`:""}</em></div>`;}).join("");
@@ -17493,7 +17491,7 @@ function council46(id){if(MAPWIN){toast("Open this on the management screen.");r
 		:`<div class="vd46"><p><b class="ok">Not guilty.</b></p><button class="buy g" data-vd46="free">🕊️ HE WALKS FREE</button></div>`;
 	m.innerHTML=`<div class="pop alpop cl46"><div class="head"><span class="ic">⚖️</span><div><h3>The Council — ${esc(ch.n)}</h3><p>${C[1]} ${esc(C[2])} · brought by ${esc(ch.by)} · ${fmtDate(ch.d,1)}</p></div></div>
 	<div class="lines"><p class="bl46l">${esc(C[4].split("{n}").join(ch.n).split("{a}").join(short22(ch.by)))}</p><div class="ch46o"><div class="tb46"><span>SOLO IL CERCHIO GIUDICA</span><b>${esc(short22(ch.n))}</b></div>${CR.map(seat).join("")}</div>${verdict}</div>
-	<div class="foot"><span class="small">A lit candle is a vote for guilty; a candle blown out is a vote to forgive. Empty chairs stay dark.</span><span class="bt43"><button class="btn" id="alClose">Close</button></span></div></div>`;
+	<div class="foot"><span class="small sm267">${ii("A lit candle is a vote for guilty; a candle blown out is a vote to forgive.")}</span><span class="bt43"><button class="btn" id="alClose">Close</button></span></div></div>`;
 	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");
 	m.querySelectorAll("[data-pv46]").forEach(b=>b.onclick=()=>{ch.pope=+b.dataset.pv46;save();council46(id);});
 	m.querySelectorAll("[data-vd46]").forEach(b=>b.onclick=()=>{do46("verdict",id,b.dataset.vd46);council46(id);if(G.ui.tab==="missions")renderPage("missions");});}
@@ -19095,7 +19093,7 @@ function pool53(n){const out=new Map(),add=(x,src,sub)=>{if(!x||x===n||out.has(x
 	try{W2.bribes.forEach(b=>{if(onPay(b.id)||G.met[b.n])add(b.n,"off",String(b.t||"").replace(/^🕶 /,""));});}catch(e){}
 	try{W.people.forEach(p=>{if(!gone(p)&&G.known[p.id])add(p.name,"st",(RANK[p.rank]||{n:""}).n+((FAC[p.fac]||{}).n?" · "+FAC[p.fac].n:""));});}catch(e){}
 	return [...out.values()];}
-function fitP53(a,b){const r=rel44(a,b).v,gap=Math.abs(age44(a)-age44(b));return clamp(Math.round(50+r*2-Math.max(0,gap-6)*3),1,99);}
+function fitP53(a,b){const r=RAW267(a,b).v,gap=Math.abs(age44(a)-age44(b));return clamp(Math.round(50+r*2-Math.max(0,gap-6)*3),1,99);}
 function trS53(x){let s=0,bad=0;Object.entries(tr44(x)).forEach(([k,l])=>{const T=TRM44.get(k);if(!T)return;if(T[3]){s-=l;bad=1;}else s+=l;});return {s,bad};}
 function chance53(a,b){const r=rel44(a,b).v,cha=((sk32(a)||{}).cha)||5,tr=G.crew.includes(b)?v10LoyOf(b):trustOf32(b);
 	return clamp(Math.round(V53B.pBase+r*V53B.pRel+(cha-5)*V53B.pCha+(tr-50)*V53B.pTrust+(fitP53(a,b)-50)*V53B.pFit),V53B.pMin,V53B.pMax);}
@@ -20310,9 +20308,9 @@ function offPop62(key){const P=rkPlaces62().find(x=>x.key===key)||{key,n:key.sli
 	const st=b=>onPay(b.id)?chip62("ON THE PAYROLL","calm"):(G.honest||{})[b.id]?chip62("REFUSES","hot"):bribeNeed(b).length?chip62("🔒 "+bribeNeed(b)[0].replace(/^.*?(Lv \d+).*$/i,"$1"),"dim").replace("<span ",`<span data-tip="${esc(bribeNeed(b)[0])}" `):chip62("FROM "+money(bprice(b))+"/MO","gold");
 	const sc=b=>b.scope.startsWith("d:")?"district":b.scope.startsWith("c:")?"city":"state";
 	const blocks=OFF34.map(a=>{const X=L.filter(b=>a.r.includes(b.role)).sort((x,y)=>y.rk-x.rk||x.n.localeCompare(y.n));if(!X.length)return "";const c=AGC62[a.id]||"#c9a24a";
-		return `<div class="ag62" style="--ac:${c}"><div class="agh62"><span>${a.ic}</span><b>${esc(BL41[a.id]||a.n)}</b><em>${X.filter(b=>onPay(b.id)).length} of ${X.length} on the payroll</em></div>${X.map(b=>`<div class="of62" data-b49="${esc(b.id)}" data-p24="${esc(b.n)}">${av62(b.n,c)}<div class="who62"><b>${esc(b.n)}</b><small>${esc(b.t)} · ${sc(b)} official</small></div><span class="rk62s">${"★".repeat(Math.min(6,b.rk))}<u>${"★".repeat(Math.max(0,6-b.rk))}</u></span><span class="pl62">📍 ${esc(b.place)}</span>${st(b)}<span class="gt62">›</span></div>`).join("")}</div>`;}).join("");
+		return `<div class="ag62" style="--ac:${c}"><div class="agh62"><span>${a.ic}</span><b>${esc(BL41[a.id]||a.n)}</b><em>${X.filter(b=>onPay(b.id)).length} of ${X.length} on the payroll</em></div>${X.map(b=>`<div class="of62" data-b49="${esc(b.id)}" data-p24="${esc(b.n)}">${av62(b.n,c)}<div class="who62"><b>${esc(b.n)}</b><small>${esc(b.t)}</small></div><span class="rk62s">${"★".repeat(Math.min(6,b.rk))}<u>${"★".repeat(Math.max(0,6-b.rk))}</u></span><span class="pl62">📍 ${esc(b.place)}</span>${st(b)}<span class="gt62">›</span></div>`).join("")}</div>`;}).join("");
 	const pay=L.filter(b=>onPay(b.id)).length;
-	const body=`<div class="hero62 sm62">${ring62(L.length?pay/L.length*100:0,pay,"OURS",V62.lv.calm,92)}<div class="hx62">${k62(esc(P.sub||P.city))}<h2>${esc(P.n)}</h2><p>${L.length} officials reach this place: the district's own, the city's and the state's. A click on a name opens the person; buy, blackmail or frame from there or from Bribes &amp; Law.</p></div>${btn62("💼 BRIBES & LAW","","ofBL")}</div>${blocks||`<p class="dim62">No officials on file here.</p>`}`;
+	const body=`<div class="hero62 sm62">${ring62(L.length?pay/L.length*100:0,pay,"OURS",V62.lv.calm,92)}<div class="hx62">${k62(esc(P.sub||P.city))}<h2>${esc(P.n)}</h2><p>${L.length} officials ${ii("The district's own officials, the city's and the state's. A click on a name opens the person.")}</p></div>${btn62("💼 BRIBES & LAW","","ofBL")}</div>${blocks||`<p class="dim62">No officials on file here.</p>`}`;
 	const m=pop62("of62:"+key,{ic:"⚖️",kick:"OFFICIALS",title:esc(P.n)+" · officials",body,w:1240});
 	const b=$("#ofBL");if(b)b.onclick=()=>{m.classList.remove("on");const F=uiB41();if(P.dist)Object.assign(F,{c:"na",s:"California",ci:"Los Angeles",d:P.dist});else Object.assign(F,{c:"na",s:P.state||"",ci:P.city,d:""});manage("fin","Bribes & Law");};}
 offPop62=stack32(offPop62,k=>"of62:"+k);
@@ -21235,7 +21233,7 @@ const _pin=pin59;pin59=function(){const r=_pin.apply(this,arguments);try{const b
 
 
 /* ===== v71: one page, one view (Session 29) ===== */
-const V71={gap:90,find:10,minCard:.7,spare:230,small:.16,minZoom:.95,minDraw:.34,wheelMs:140};
+const V71={gap:90,find:10,minCard:.7,spare:230,small:.16,minZoom:1,minDraw:.34,wheelMs:140};
 const TOP71=".lc-header,.v9sum,.r60,.v9filt,.v12f,.fb59a,.fl37,.v9q,.lctools45,.lcmarketfilter,.pp26,.tg26,.m22,.bar71,.pg71,.sgs62,.az62s,.az62k,.az62l,.top71,template,script,style";
 const DRAW71=".tb27,.pa26,.board,.rcg26,.rd59,.bg62,.pil45,.v10two,.ach20";
 const PAN71=".tw22,.lgw23,.lv33,.cg74,.rm74,.rc77,.md79";
@@ -23028,37 +23026,28 @@ function dinnerBind81(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[d
 	v.querySelectorAll("[data-td33]").forEach(b=>b.onclick=()=>{todoAct33(b.dataset.td33);renderPage("crew");});v.querySelectorAll("[data-dshow81]").forEach(b=>b.onclick=()=>showDinner33());try{prof24Scan&&prof24Scan(v);}catch(e){}}
 extPage26("crew","Dinner",dinnerPage81,dinnerBind81);
 
-const NV81={pews:13,half:5};
 function nextSun81(t){for(let d=t;d<t+8;d++)if(dateOf(d).w===0&&d>t)return d;return t+7;}
-function churchPage81(){const V=G.v33,C=V.ch&&V.ch.c?V.ch:null,t=Math.floor(G.t),P=G.fam22.p,went=C?C.go.filter(n=>P[n]&&P[n].dd==null):[],R=rng(G.seed+"|nave81|"+(C?C.wk:0));
+function churchPage81(){const V=G.v33,C=V.ch&&V.ch.c?V.ch:null,t=Math.floor(G.t),P=G.fam22.p,went=C?C.go.filter(n=>P[n]&&P[n].dd==null):[],all=Object.values(P).filter(p=>p.dd==null&&p.n!=="Luis Virelli"),H=house267(C),home=!!(G.v267||{}).home,every=!!(G.v102||{}).mass,sun=nextSun81(t),FR=come267(C,friends267().filter(n=>!H.some(x=>x.n===n)&&!(home&&G.crew.includes(n))),0),PA=come267(C,parish267(),1),NO=`<p class="mu81">Nobody yet.</p>`;
 	const fam=went.slice().sort((a,b)=>(a===NONNA22?-1:b===NONNA22?1:0)||((P[a].g||0)-(P[b].g||0)));if(C&&C.luis)fam.splice(Math.min(1,fam.length),0,"Luis Virelli");
-	const N=NV81.pews,Hf=NV81.half,seat=[];for(let p=0;p<N;p++)for(let s=0;s<Hf;s++){seat.push([p,0,s]);seat.push([p,1,s]);}
-	const at={};fam.forEach((n,i)=>{if(i<seat.length)at[seat[i].join("|")]=n;});
-	const head=(p,side,s)=>{const n=at[p+"|"+side+"|"+s];if(n)return `<button class="hd81 f${n==="Luis Virelli"?" lu":n===NONNA22?" no":""}" data-p24="${esc(n)}" data-tip="${esc(n)}">${face75(n)}</button>`;
-		const full=p<fam.length/(Hf*2)+1?0.9:0.62-p*0.02;return R()<full?`<i class="hd81 p${1+Math.floor(R()*5)}"></i>`:`<i class="hd81 e"></i>`;};
-	let pews="";for(let p=N-1;p>=0;p--){let a="",b="";for(let s=Hf-1;s>=0;s--)a+=head(p,0,s);for(let s=0;s<Hf;s++)b+=head(p,1,s);pews+=`<div class="pc81"><div class="bn81">${a}</div><div class="bn81">${b}</div></div>`;}
-	const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV"],wall=(k)=>{let h="";for(let i=0;i<7;i++){const st=k?13-i:i;h+=`<span class="pt81 c${(st%5)+1}" data-tip="Station ${ROM[st]} of the Way of the Cross"><i></i><b>${ROM[st]}</b></span>`;if(i===1||i===4)h+=`<span class="sg81 g${(i+k)%3+1}" data-tip="A stained-glass window: its colours fall on the floor"></span>`;if(i===2)h+=`<span class="sx81" data-tip="${k?"Saint Joseph":"Our Lady of Sorrows"}"><i>${k?"⚒":"✶"}</i></span>`;if(i===5)h+=`<span class="vr81" data-tip="Votive candles: one for each of ours who is gone">${"<i class=\"fl81c\"></i>".repeat(10)}</span>`;}return h;};
-	const sun=nextSun81(t);
-	let h=head10("crew","Family & Crew","Sunday Mass from above: the door on the left, the altar on the right, the family in the front benches.");
-	h+=`<div class="ch81w fill79" data-fill79="nave81"><div class="nvw81"><div class="nv81"><div class="wl81 t">${wall(0)}</div>
-		<div class="nb81"><div class="dz81"><span class="door81" data-tip="The doors">🚪</span><span class="font81" data-tip="The holy-water font"></span><span class="conf81" data-tip="The confessional">☩</span></div>
-		<div class="pw81"><div class="ai81"></div>${pews}</div>
-		<div class="az81"><div class="rail81"></div><span class="amb81" data-tip="The pulpit">📖</span><span class="pr81" data-tip="The priest${C?": “"+esc(C.s)+"”":""}"></span><span class="sv81 a"></span><span class="sv81 b"></span>
-			<div class="at81" data-tip="The altar"><i class="fl81c"></i><i class="fl81c"></i><i class="fl81c"></i><b>✝</b><i class="fl81c"></i><i class="fl81c"></i><i class="fl81c"></i></div>
-			<span class="tab81" data-tip="The tabernacle and the sanctuary lamp"><i class="fl81c r"></i></span><span class="flw81 a">💐</span><span class="flw81 b">💐</span><span class="crx81" data-tip="The crucifix above the altar">✝</span></div></div>
-		<div class="wl81 b">${wall(1)}</div><i class="lt81 a"></i><i class="lt81 b"></i><i class="lt81 c"></i><i class="lt81 d"></i></div></div>
+	const rkOf=n=>{const r=rk169(n);return n==="Luis Virelli"?"The Don":r>=5&&r<9?rkN169(r,city169(n)):age22(P[n])<1?"a baby":age22(P[n])+(age22(P[n])===1?" year":" years");},CD=n=>"<i class=\"fl81c\"></i>".repeat(n);
+	const sec=(ic,n,k,L,tip)=>`<h4 class="ph267">${ic} ${n} <u>${k}</u>${tip?ii(tip):""}</h4><div class="pg267">${L}</div>`,kin=home?0:men169().filter(x=>x.rk>=5&&x.rk<9&&!P[x.n]).length;
+	let h=head10("crew","Family & Crew","Sunday Mass: who sat in the pews.");
+	h+=`<div class="ch81w fill79" data-fill79="pews267"><div class="pws267"><div class="cn267">${CD(9)}<b>✝</b>${CD(9)}</div>
+		${C?sec("👪","THE FAMILY",went.length+" / "+all.length,fam.map(n=>pw267(n,rkOf(n),n==="Luis Virelli"?"lu":n===NONNA22?"no":"")).join("")):`<p class="mu81">The first Mass is on ${fmtDate(sun)}.</p>`}
+		${C?`<div class="hf267" style="grid-template-columns:${Math.max(4,H.length)}fr ${Math.max(4,FR.length)}fr"><div>${sec("⛪","THE HOUSE",home?"stayed home":H.length+" / "+kin,H.map(x=>pw267(x.n,rkN169(x.rk,x.c),"hs")).join("")||`<p class="mu81">${home?"Nobody of the house in the pews.":"No made man yet."}</p>`,"Whoever sits together can be seen together: if the police already watch a made man, a detective may link him to his capo, and a capo to the top. The chance is small.")}</div>
+		<div>${sec("🍷","FRIENDS OF THE BOSS",FR.length,FR.map(n=>pw267(n,"♥ +"+op267(n),"fr")).join("")||NO,"Not family, but loyalty and opinion both stand between 91 and 100. Good friends come to Mass with us.")}</div></div>`:""}
+		${C?sec("🔔","THE PARISH FAMILIES",PA.length,PA.slice(0,churchPage81.all?999:OP267.show).map(n=>pw267(n,"♥ +"+op267(n),"pa")).join("")+(PA.length>OP267.show&&!churchPage81.all?`<button class="btn mo267" data-pa267="1">+ ${PA.length-OP267.show} more</button>`:"")||NO,"Whoever of the parish has an opinion of Luis of +91 or more. Mass, the plate, gifts and feasts win a family's love."):""}</div>
 		<aside class="ca81"><div class="dh81"><span>⛪</span><div><small>${C?"THE LAST MASS · "+esc(fmtDate(C.day,1)).toUpperCase():"SUNDAY MASS"}</small><b>${C?esc(C.c):"The parish church"}</b><u>next Mass: ${fmtDate(sun)} · in ${sun-t} day${sun-t===1?"":"s"}</u></div></div>
-		${C?`<p class="sm81">“${esc(C.s)}”</p><div class="cn81b"><span><b>${went.length}</b> of the family went</span><span><b>${went.includes(NONNA22)?"Nonna":"—"}</b> in the front row</span><span><b>${(V.went||[]).filter(d=>d>t-365).length}</b> times Luis went this year</span></div>
-			${C.luis?`<p class="ok81">🙏 Luis was there, beside Nonna.</p>`:`<button class="buy g big81" data-chg81="1" data-tip="Legal name +1 (counts towards the monthly cap), Nonna trust +1, the family that went trust +1 (one in two); a chance to meet someone on the church steps">🙏 LUIS GOES TOO</button><p class="mu81">The bench beside Nonna is empty.</p>`}`
-			:`<p class="mu81">The family goes every Sunday; three out of four come along, Nonna always. The first Mass is on ${fmtDate(sun)}.</p>`}
+		${C?`<p class="sm81">“${esc(C.s)}”</p>`:""}
+		<div class="sw267"><button class="st267${every?" on":""}" data-ma81="luis" ${C&&!C.luis&&!every?`data-chg81="1"`:""} data-tip="${every?"He goes every Sunday. A click stops it.":"Every Sunday from now on: Legal name +1, Nonna trust +1, the family and the house a little closer."}"><i>🙏</i><b>LUIS</b><em class="${every&&C&&C.luis?"ok81":""}">${every?"✔ Every Sunday":"Stays away"}</em></button>
+			<button class="st267${home?"":" on"}" data-ma81="house" data-tip="${home?"A click brings them back to Mass.":"A click keeps the house away: nobody can be seen beside anybody."}"><i>🤵</i><b>THE HOUSE</b><em>${home?"Stays away":"✔ Every Sunday"}</em></button></div>
 		${donHtml81()}</aside></div>`;
 	return h;}
-function churchBind81(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[data-don81]").forEach(b=>b.onclick=()=>do81("don",b.dataset.don81));const b=v.querySelector("[data-chg81]");if(b)b.onclick=()=>{churchGo33();renderPage("crew");};try{prof24Scan&&prof24Scan(v);}catch(e){}}
-FILL79.nave81=p=>{const w=p.querySelector(".nvw81"),n=p.querySelector(".nv81");if(!w||!n)return;n.style.zoom=1;const z=Math.min(w.clientWidth/n.offsetWidth,w.clientHeight/n.offsetHeight);n.style.zoom=clamp(z,.3,1.6).toFixed(3);};
+function churchBind81(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[data-don81]").forEach(b=>b.onclick=()=>do81("don",b.dataset.don81));v.querySelectorAll("[data-ma81]").forEach(b=>b.onclick=()=>do81(b.dataset.ma81));v.querySelectorAll("[data-gv81]").forEach(b=>b.onclick=()=>do81("give",b.dataset.gv81));const pa=v.querySelector("[data-pa267]");if(pa)pa.onclick=()=>{churchPage81.all=1;renderPage("crew");};try{prof24Scan&&prof24Scan(v);}catch(e){}}
 FILL79.dn81=p=>{};
 extPage26("crew","Church Mass",churchPage81,churchBind81);
 TILE26["crew|Church Mass"]=()=>{try{const C=G.v33.ch;return C&&C.c?[C.luis?"Luis went":C.go.length+" went",!C.luis&&Math.floor(G.t)-C.day<2,"the last Mass"]:["Sundays"];}catch(e){return [""];}};
-TUTOR["crew|Family"]=(TUTOR["crew|Family"]||"")+" DINNER (v81): the family sits round Nonna's table — Nonna at the head, Luis opposite, couples side by side. 💬 marks who spoke at the last dinner (hover for the words); the four plates on the table are the month (money, crews, heat, family) and open their page. Right of the table: the next dinner, what was said, and the family's to-do list. CHURCH MASS (v81): the church from above, the door on the left and the altar on the right. Whoever of the family went on Sunday sits in the front benches, Nonna by the aisle; the grey heads are the parish. 🙏 LUIS GOES TOO puts Luis beside her (Legal name +1 inside the monthly cap, Nonna trust +1, the family that went +1 one time in two, and a chance to meet someone on the steps). The candles and the coloured light move; with reduced motion switched on in your system they stand still.";
+TUTOR["crew|Family"]=(TUTOR["crew|Family"]||"")+" DINNER (v81): the family sits round Nonna's table — Nonna at the head, Luis opposite, couples side by side. 💬 marks who spoke at the last dinner (hover for the words); the four plates on the table are the month (money, crews, heat, family) and open their page. Right of the table: the next dinner, what was said, and the family's to-do list. CHURCH MASS (v267): who went on Sunday, by portrait: the family, the house, the friends of the boss (loyalty and opinion 91 to 100) and the parish families who love us as much. LUIS, THE HOUSE and the plate stay as you set them, every Sunday.";
 
 function pair81(a,b,mid,cor,cls,extra){let tip="";try{tip=relHint44(a,b);}catch(e){}
 	return `<div class="hb81 ${cls||""}" data-tip="${esc(short22(a)+" & "+short22(b)+(tip?" — "+tip:""))}"><button class="hf81" data-p24="${esc(a)}">${face75(a)}<b>${esc(first22(a))}</b></button><span class="hl81"><u>${mid}</u></span><button class="hf81" data-p24="${esc(b)}">${face75(b)}<b>${esc(first22(b))}</b></button><i class="hc81c">${cor}</i>${extra||""}</div>`;}
@@ -23115,7 +23104,8 @@ function sunday81(day){const V=v81Fix(G),D=V.don,L=DON81[D.lv],amt=L[2];if(!amt)
 		alert({ic:"⛪",cat:"money",title:"The collection plate passed us by",lines:["The "+money(amt)+" for the church was not there in clean money.","The row of Sundays starts again at zero.","Family & Crew › Family › Church Mass"]});return;}
 	payClean(amt);book14("church81",amt);D.tot+=amt;D.wk++;D.n++;const E=DFX81[D.lv];fx81(E);
 	if(E.fam===1){const C=G.v33.ch;((C&&C.go)||[]).forEach(n=>{if(G.fam22.p[n]&&frac(G.seed,"don81",day,n)<1/3)G.trust[n]=clamp(trust22(n)+1,0,100);});}
-	const won=MS81.filter(m=>!D.got[m[0]]&&(m[1]==="t"?D.tot>=m[2]:D.wk>=m[2]));
+	won81(day);}
+function won81(day){const D=v81Fix(G).don,won=MS81.filter(m=>!D.got[m[0]]&&(m[1]==="t"?D.tot>=m[2]:D.wk>=m[2]));
 	won.forEach(m=>{D.got[m[0]]=Math.floor(day);fx81(m[6]);log81(m[3]+" "+m[4]+" — "+m[5]);});
 	if(won.length){alert({ic:"⛪",cat:"story",title:"The parish remembers",lines:won.map(m=>m[3]+" "+m[4]+": "+m[5]).concat([money(D.tot)+" given so far · "+D.wk+" Sundays in a row","Family & Crew › Family › Church Mass"])});try{toast("⛪ "+won[0][4]);}catch(e){}}}
 try{RLM53.set("sunday81","⛪ The collection plate");RLM53.set("fx81","⛪ The collection plate");}catch(e){}
@@ -23128,12 +23118,12 @@ if(typeof CMDS!=="undefined")CMDS.act81=(k,...a)=>{const f=ACT81[k];if(f)return 
 function donFx81(lv){const E=DFX81[lv],a=[];if(E.nonna)a.push("Nonna trust +"+E.nonna);if(E.L)a.push("Legal name +"+E.L);if(E.heat)a.push("heat −"+E.heat);if(E.fam)a.push("the family that went +1 (one in three)");return a.join(" · ")||"nothing";}
 function donHtml81(){const D=v81Fix(G).don,L=DON81[D.lv],nt=MS81.find(m=>m[1]==="t"&&!D.got[m[0]]),nw=MS81.find(m=>m[1]==="w"&&!D.got[m[0]]),short=L[2]&&clean()<L[2];
 	const row=m=>{const got=D.got[m[0]],cur=m[1]==="t"?D.tot:D.wk,p=got?100:clamp(cur/m[2]*100,0,100),need=m[1]==="t"?bigMoney(m[2]):m[2]+" Sundays";
-		return `<div class="mr81${got?" ok":""}" data-tip="${esc(m[4]+" — "+(m[1]==="t"?money(m[2])+" given in all":m[2]+" Sundays in a row without a miss")+"\nReward: "+m[5]+(got?"\n✔ reached "+fmtDate(got,1):"\nNow: "+(m[1]==="t"?money(cur):cur+" in a row")))}"><i>${got?"✔":m[3]}</i><b>${esc(m[4])}</b><u>${need}</u><span style="--p:${p.toFixed(0)}%"></span></div>`;};
+		const T=m[1]==="t"&&!got,a=T?m[2]-D.tot:0,no=T&&clean()<a;return `<${T?"button":"div"} class="mr81${got?" ok":T?" gv":""}" ${T?`data-gv81="${m[0]}"${no?" disabled":""}`:""} data-tip="${esc(m[4]+" — "+(m[1]==="t"?money(m[2])+" given in all":m[2]+" Sundays in a row without a miss")+"\nReward: "+m[5]+(got?"\n✔ reached "+fmtDate(got,1):"\n"+(m[1]==="t"?(no?"✘ Not enough clean money.":"A click gives what is still missing."):cur+" in a row now")))}"><i>${got?"✔":m[3]}</i><b>${esc(m[4])}</b><u>${got?"Given":m[1]==="t"?bigMoney(a):D.wk+" / "+m[2]}</u><span style="--p:${p.toFixed(0)}%"></span></${T?"button":"div"}>`;};
 	return `<div class="dp81"><h4>🧺 THE COLLECTION PLATE ${ii("Every Sunday the plate takes the amount you choose, in clean money. The level gives something each paid Sunday (the line under the buttons). What you have given in all, and the Sundays in a row you did not miss, unlock the parish's thanks once each (hover a line for the reward). A Sunday the clean money is not there breaks the row. All amounts and rewards are [PROPOSED].")}</h4>
-		<div class="db81">${DON81.map((x,i)=>`<button class="dv81${i===D.lv?" on":""}" data-don81="${i}" data-tip="${esc(x[1]+(x[2]?" — "+money(x[2])+" every Sunday ("+bigMoney(x[2]*52)+" a year)\nEach paid Sunday: "+donFx81(i):" — the plate passes"))}"><i>${x[0]}</i><b>${x[2]?bigMoney(x[2]):"—"}</b></button>`).join("")}</div>
-		<p class="de81${short?" bad":""}"><b>${esc(L[1])}</b>${L[2]?" · each paid Sunday: "+esc(donFx81(D.lv)):" · choose an amount to start the row"}${short?" · ✘ not enough clean money for next Sunday":""}</p>
-		<div class="ds81"><span><b>${bigMoney(D.tot)}</b> given in all</span><span><b>${D.wk}</b> Sundays in a row</span><span><b>${Object.keys(D.got).length} / ${MS81.length}</b> thanks</span></div>
-		<div class="ml81">${MS81.map(row).join("")}</div></div>`;}
+		<div class="db81">${DON81.map((x,i)=>`<button class="dv81${i===D.lv?" on":""}" data-don81="${i}" data-tip="${esc(x[1]+(x[2]?" — "+money(x[2])+" every Sunday ("+bigMoney(x[2]*52)+" a year)\nEach paid Sunday: "+donFx81(i):" — the plate passes"))}"><i>${x[0]}</i><b>${x[2]?bigMoney(x[2]):"None"}</b></button>`).join("")}</div>
+		<p class="de81${short?" bad":L[2]?" ok":""}">${L[2]?`✔ <b>${esc(L[1])}</b> · ${money(L[2])} every Sunday${short?" · ✘ clean money short":""}`:"No standing gift"}</p>
+		<div class="ds81"><span><b>${bigMoney(D.tot)}</b> given</span><span><b>${D.wk}</b> in a row</span><span><b>${Object.keys(D.got).length} / ${MS81.length}</b> thanks</span></div>
+		<h4>🎁 GIFTS TO THE PARISH</h4><div class="ml81">${MS81.map(row).join("")}</div></div>`;}
 TUTOR["crew|Family"]+=" THE COLLECTION PLATE (v81): on the Church Mass page you choose what the family gives every Sunday — nothing, $50, $250, $1,000, $5,000 or $20,000, in clean money. Each paid Sunday the level gives its own small thing (from Nonna's trust +1 up to Legal name +3 and heat −3). The total you have given unlocks six thanks once each ($500 a candle with the family's name → $2,000,000 the parish school wing: trust, Legal name, Public Image, Honour, less heat, and a brass plate that makes Luis's own visits count double), and four more come for Sundays in a row without a miss (4, 13, 26, 52). A Sunday the money is not there breaks the row. All of it is [PROPOSED].";
 
 function capo81(n){/* v129 (in place): ACT43C.capo swears him in at the seat */const S=G.v43c.capo;let i=S.findIndex(s=>!capoOk43c(s.n));
@@ -23358,7 +23348,7 @@ function boardDraw82(p){const box=p.querySelector(".bd82");if(!box)return;const 
 	N.forEach(n=>{const b=pos[n.o.id];if(!b)return;const F=n.o.fac&&FAC[n.o.fac]||{};s+=card(b[0],b[1],cw,n.o.em||"🔫",fit(n.o.n,cw),F.c||(n.o.kind==="biker"?"#8a8f98":"#b0483c"),(frac("bd82",n.o.id)-.5)*2.4,n.o.cr?"":`data-o34="${esc(n.o.id)}"`);});
 	s+=card(x0,cy,230,S.em||"🌐",fit(S.n,246),sel==="bone17"?"#4f8a46":"#8e1f1a",-1.2,sel==="bone17"?"":`data-o34="${esc(sel)}"`,1);
 	if(!N.length)s+=`<text x="${x0+270}" y="${cy+5}" font-family="Courier New" font-size="14" fill="#e6c46c">${sel==="bone17"?"Nobody buys from us yet — the Deal Book opens their doors once a designer drug is researched.":"No gang or club is tied to them here."}</text>`;
-	s+=`<text x="${W-16}" y="${H-12}" text-anchor="end" font-family="Impact,sans-serif" font-size="22" fill="#e6c46c" opacity=".5" letter-spacing="3">WHO ANSWERS TO WHOM</text>`;
+	s+=`<text x="16" y="24" font-family="Impact,sans-serif" font-size="18" fill="#e6c46c" opacity=".5" letter-spacing="3">WHO ANSWERS TO WHOM</text>`;
 	if(SF.origin||SF.act)s+=`<text x="${x0}" y="${cy+42}" font-family="Courier New" font-size="11.5" fill="#e6c46c" opacity=".9">${esc(fit((SF.origin||"")+(SF.profit?" · "+SF.profit+" a year":""),330))}</text>`;
 	box.innerHTML=s+"</svg>";}
 FILL79.cb82=p=>boardDraw82(p);
@@ -23497,7 +23487,7 @@ function plugPage82(){const D=dl24(),day=Math.floor(G.t),S=[...orgs34().values()
 	const openN=S.filter(o=>ok82(o,"buy")).length,top=Math.max(0,...S.map(o=>ok82(o,"buy")?rung82(o.id):0)),owed=led.reduce((s,d)=>s+(d.owed||0),0),des=designer82();
 	let h=head10("fin","Finances","The Plug: your line to the cartels. Bulk only, rung by rung.");
 	h+=sum10([card10("🌐","Cartels that answer",openN+" / "+S.length),card10("🪜","Your rung",(V82.rung[top]>=1000?V82.rung[top]/1000+" t":V82.rung[top]+" kg")+" a month"),card10("🔁","Deals running",ords.length+led.length),card10("🛒","Buying a month",money(ords.filter(o=>o.side==="buy").reduce((s,o)=>s-o.kg*price36(o,o.kg),0)),ords.some(o=>o.side==="buy")?"bad":""),card10("💰","Selling a month",money(ords.filter(o=>o.side==="sell").reduce((s,o)=>s+o.kg*price36(o,o.kg),0)),ords.some(o=>o.side==="sell")?"ok":""),card10("💵","Cash owed",money(owed),owed?"bad":"")]);
-	h+=`<div class="pi82 top71"><div class="pi82t"><b>📒 WHAT IS THE PLUG?</b><p>The Plug is your line to the source: the <b>cartels</b>. They deal in <b>bulk only</b> — a first deal is ${V82.rung[0]} kg a month. Three clean months count as one deal done, and every deal done moves you one rung up, as far as your Underworld name carries. They sell you product; once the research for a <b>designer drug</b> is done they also buy it from you — and nothing else${des.length?"":" (not done yet)"}. A deal runs until you stop it; after clean months they offer a bigger one. Gangs and motor clubs deal small: that is the <a class="lnk" data-go82="fin|Deal Book">Deal Book</a>.</p></div>
+	h+=`<div class="pi82 top71"><div class="pi82t"><b>📒 THE PLUG</b><p><a class="lnk" data-go82="fin|Deal Book">Deal Book</a></p></div>
 		<div class="pi82l"><span>THE LADDER · KG A MONTH</span><div class="ld82 big">${V82.rung.map((kg,i)=>`<i class="${i<top?"dn":i===top?"on":i>rungCap82()?"lk":""}" data-tip="${esc((kg>=1000?kg/1000+" tons":kg+" kg")+" a month · needs Underworld name "+V82.rungRep[i]+" and "+i+" deal"+(i===1?"":"s")+" done with that cartel")}">${kg>=1000?kg/1000+"t":kg}<small>${V82.rungRep[i]}</small></i>`).join("")}</div><span class="pi82s">the small number is the Underworld name a rung needs · yours: ${Math.round(repUnder().earned||0)}</span></div></div>`;
 	h+=`<h3>🌐 The cartels <span class="small">(${S.length})</span> ${ii("A cartel answers through a CONNECT: a cartel contact you met (below), a word put behind us, a gang of theirs at respect towards us 50, or respect towards us 10 with them. ASK FOR A DEAL writes an offer at once: you pick the product, the purity and the kilos, then bargain over the price with the bar.")}</h3><div class="pg82">${S.map(o=>{const ok=ok82(o,"buy"),v=relOf(o.id),w=relW62(v),n1=offs.filter(x=>x.org===o.id).length,n2=ords.filter(x=>x.org===o.id).length+led.filter(d=>d.sup===o.id).length,F=FAC[o.id]||{};
 		return `<div class="pc82${ok?"":" lk"}"><button class="rh82" data-o34="${esc(o.id)}"><i class="em82">${o.em||"🌐"}</i><span class="tx82"><b>${esc(o.n)}</b><small>T${o.tier||"—"} · ${esc(F.origin||"")} · ${goods82(o,"buy").map(p=>esc(pn36(p))).join(", ")}</small></span><u class="rl82 ${w[1]}">${w[0]} ${v>0?"+":""}${Math.round(v)}</u></button>
@@ -25500,9 +25490,9 @@ function parishPage88(){const V=v88Fix(G).v88,L=fams88(),t=Math.floor(G.t),G0=go
 	h+=`<div class="fb59a pf88t"><span class="lb87">FOR</span><select id="pw88">${G0.map(x=>`<option value="${esc(x)}" ${x===who?"selected":""}>${esc(x)} · ${age44(x)}</option>`).join("")||`<option>Nobody single in the family</option>`}</select>
 		<span class="small">${singles88(0).length} singles in ${L.length} families · ${Object.keys(V.met).length} met</span><span class="sp59a"></span><button class="btn ghost" data-cal88="1">📅 THE CALENDAR</button></div>`;
 	const card=F=>{const al=L=>{const d=L.filter(dead88).length;return (L.length-d)+(d?" ✝"+d:"");}/* v231 (in place) */,S=F.g3.filter(p=>!p.mar&&!dead88(p)&&age88(p)>=18),fr=V.fr[F.id]||0,mixed=F.g2.filter(x=>x.her!=="Italian").length;
-		return `<div class="fc88"><div class="fh88"><b>${esc(F.sur)}</b><small>${esc(F.town)}, ${esc(F.reg)} · since ${F.came}</small>${fr?`<em data-tip="How much the family likes us: every event we come to counts.">♥ ${fr}</em>`:""}<span class="if84" data-tip="${esc(`The grandparents ${F.g1.map(x=>x.n.split(" ")[0]).join(" and ")} were born in ${F.town}. ${F.g2.length} children: ${F.g2.map(x=>x.p.n.split(" ")[0]+" ("+x.her+" marriage)").join(", ")}. ${F.g3.length} grandchildren${F.kids?", "+F.kids+" small great-grandchildren":""}. ${mixed?mixed+" of the children married outside the Italians.":"Everyone married Italian."}`)}">i</span></div>
+		return `<div class="fc88"><div class="fh88"><b>${esc(F.sur)}</b><small>${esc(F.town)}, ${esc(F.reg)} · ${F.came}</small>${pill267(F.id)}<span class="if84" data-tip="${esc(`The grandparents ${F.g1.map(x=>x.n.split(" ")[0]).join(" and ")} were born in ${F.town}. ${F.g2.length} children: ${F.g2.map(x=>x.p.n.split(" ")[0]+" ("+x.her+" marriage)").join(", ")}. ${F.g3.length} grandchildren${F.kids?", "+F.kids+" small great-grandchildren":""}. ${mixed?mixed+" of the children married outside the Italians.":"Everyone married Italian."}`)}">i</span></div>
 			<div class="fg88"><span title="Born in Italy">🇮🇹 ${al(F.g1)}</span><span title="Their children">👪 ${al(F.g2.map(x=>x.p))}${mixed?` · ${mixed} mixed`:""}</span><span title="Grandchildren">🧒 ${al(F.g3)}</span></div>
-			<div class="fs88">${S.map(p=>`<button class="sc88 ${p.g}${V.met[p.n]?" met":""}" data-sg88="${esc(p.n)}"><b>${esc(p.n.split(" ")[0])}</b><small>${age88(p)}${V.met[p.n]?" ✔":""}</small></button>`).join("")||`<em>nobody single</em>`}</div></div>`;};
+			<div class="fs88">${S.map(p=>`<button class="sc88 ${p.g}${V.met[p.n]?" met":""}" data-sg88="${esc(p.n)}"><span class="pf267">${face75(p.n)}</span><b>${esc(p.n.split(" ")[0])}</b><small>${age88(p)}${V.met[p.n]?" ✔":""}</small></button>`).join("")||`<em>nobody single</em>`}</div></div>`;};
 	h+=`<div class="pg88 fill79" data-fill79="pg88"><div class="pl88g">${L.map(card).join("")}</div><div class="pr88c">
 		<div class="bx88">${ch62("👵 NONNA'S LIST","gold",N.length)}${N.map(x=>`<button class="nl88" data-sg88="${esc(x.p.n)}"><b>${esc(x.p.n)}</b><small>${age88(x.p)} · ${esc(x.p.it?"a cousin in Sicily":"the "+fam88(x.p.fam).sur+"s")} · ♥ ${Math.min(99,x.f)}</small></button>`).join("")||`<p class="small">Nonna has nobody in mind for ${esc(short22(who))} yet.</p>`}
 			<p class="small">${esc(`"For ${short22(who)}? I know just the family."`)}</p></div>
@@ -25513,7 +25503,7 @@ function parishBind88(){const v=$("#v-crew");if(!v)return;const s=v.querySelecto
 	v.querySelectorAll("[data-sg88]").forEach(b=>b.onclick=()=>single88(b.dataset.sg88));
 	v.querySelectorAll("[data-ev88]").forEach(b=>b.onclick=()=>{const [,k,d]=b.dataset.ev88.split(":");evPop88(k,+d);});
 	const c=v.querySelector("[data-cal88]");if(c)c.onclick=()=>cal81();}
-FILL79.pg88=function(p){const H=p.clientHeight,g=p.querySelector(".pl88g");if(!g)return;const n=g.children.length,cols=n>12?5:4,rows=Math.ceil(n/cols);g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;g.style.gridAutoRows=Math.max(110,Math.floor((H-(rows-1)*8)/rows))+"px";
+FILL79.pg88=function(p){const H=p.clientHeight,g=p.querySelector(".pl88g");if(!g)return;const n=g.children.length,cols=n>12?5:4,rows=Math.ceil(n/cols);g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;g.style.gridAutoRows="minmax(max-content,"+Math.max(110,Math.floor((H-(rows-1)*8)/rows))+"px)";
 	const c=p.querySelector(".pr88c");if(!c)return;c.querySelectorAll(".mr88").forEach(x=>x.remove());const L=[...c.querySelectorAll(".nl88,.ne88")];L.forEach(x=>x.style.display="");
 	const B=[...c.querySelectorAll(".bx88")].map(bx=>{const R=[...bx.querySelectorAll(".nl88,.ne88")],m=document.createElement("p");m.className="small mr88";m.style.display="none";bx.appendChild(m);return {R,m,v:R.length};});
 	for(let k=0;k<60&&c.scrollHeight>c.clientHeight+1;k++){const x=B.filter(b=>b.v>1).sort((p,q)=>q.v-p.v)[0]||B.filter(b=>b.v>0).sort((p,q)=>q.v-p.v)[0];if(!x)break;x.v--;x.R[x.v].style.display="none";x.m.style.display="";x.m.textContent="+ "+(x.R.length-x.v)+" more";}};
@@ -26599,7 +26589,7 @@ function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(
 	const mine=p?people92(p):[],idle=G.crew.filter(n=>n!=="Luis Virelli"&&(crewStatus(n)==="idle"||mine.includes(n)));
 	const opt=(cur,skill)=>`<option value="">— nobody —</option>`+idle.map(n=>`<option value="${esc(n)}" ${n===cur?"selected":""}>${esc(n)} (${skill(n)})</option>`).join("");
 	const rl=p?p.rl:base92(T),nR=rl.length,nb=base92(T).length,J=jobsL92(T),sv=seen92(T,p),wide=nR>7,oR=ord100(rl.slice()),oJ=ord100(J.map((c,i)=>i<sv?c[1]:"~"));
-	const pos=(i,n,top)=>{const a0=top?(wide?1.0:1.08):(wide?.82:.92),sp=top?(wide?1.0:.84):(wide?.64:.84),a=top?Math.PI*(a0+sp*(n<2?.5:i/(n-1))):Math.PI*(a0-sp*(n<2?.5:i/(n-1)));return [50+Math.cos(a)*(wide?43:41),50+Math.sin(a)*(top?(wide?44:40):38)];};
+	const pos=(i,n,top)=>{const a0=top?(wide?1.0:1.08):(wide?.82:.92),sp=top?(wide?1.0:.84):(wide?.64:.84),a=top?Math.PI*(a0+sp*(n<2?.5:i/(n-1))):Math.PI*(a0-sp*(n<2?0:i/(n-1)));return [50+Math.cos(a)*(wide?43:41),50+Math.sin(a)*(top?(wide?44:40):38)];};
 	let h=`<div class="bd92 ${p?"":"pre"} ${wide?"wd":""}"><svg class="sv92" viewBox="0 0 100 100" preserveAspectRatio="none">${rl.map((x,i)=>{const [a,b]=pos(oR[i],nR,1);return `<line x1="50" y1="50" x2="${a}" y2="${b}" class="${p&&p.crew[i]?"on":""}"/>`;}).join("")}${J.map((c,i)=>{const [a,b]=pos(oJ[i],J.length,0);return `<line x1="50" y1="50" x2="${a}" y2="${b}" class="${i<sv?(p&&p.jobs[i]?"on":"kn"):"q"}"/>`;}).join("")}</svg>
 		<div class="tg92"><span class="ti92">${T.ic}</span><em>${Z.ic} ${Z.n.toUpperCase()} · ${esc(HT92[T.type].n.toUpperCase())}</em><b>${esc(T.n)}</b><i>📍 ${esc(pl.n)}${pl.street?" · "+esc(pl.street):""}</i><p>${esc(T.txt)}</p>
 		<div class="py92"><span>${k>=N?"PAYOUT":"?? PAYOUT"}</span><b>${money(r[0])} – ${money(r[1])}</b><i>${k?esc(kinds):"rumours: "+esc(kinds)}</i></div>
@@ -27363,7 +27353,7 @@ function cost94(T,p){const c=costs92(T,p),r=range92(T,p),R=risk92(T,p),E=esc92(T
 	const by={};c.rows.forEach((x,i)=>{const g=grp(x,i);(by[g]=by[g]||[]).push(x);});
 	const ring=(ic,l,v,bad,tip,cls)=>`<div class="rg94 ${cls||""}" data-tip="${esc(tip)}"><span>${ic} ${l}</span><b class="${bad?"bad":""}">${v}</b></div>`;
 	const tip=X=>X.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n");
-	let h=`<div class="sm94"><div class="pf94 ${net(r[0])-c.all<0?"bad":"ok"}"><span>${p.intel>=intelN92(T)?"PROFIT":"?? PROFIT"}</span><b>${money(net(r[0])-c.all)} – ${money(net(r[1])-c.all)}</b><i>payout ${money(r[0])} – ${money(r[1])}; after the buyer and the crew (15% of product, 25% of the rest)${ac?", the allies' "+Math.round(ac*100)+"%":""}${hs?", shipping":""}${ft<1?" · only "+Math.round(ft*100)+"% fits in the vehicles":""}</i></div>
+	let h=`<div class="sm94"><div class="pf94 ${net(r[0])-c.all<0?"bad":"ok"}"><span>PROFIT</span><b>${money(net(r[0])-c.all)} – ${money(net(r[1])-c.all)}</b>${haul267(T,p)}</div>
 		<div class="rr94">${ring("🎯","CHANCE",(100-R.v)+"%",R.v>=50,tip(R)+"\nThe chance that the job itself goes right.")}${ring("🏃","ESCAPE",E.v+"%",E.v<40,tip(E)+"\nIf it goes wrong: run, fight or hide, with the moves we have.")}
 		${T.raid?ring("🚓","COPS COME",cop94(T,p).v+"%",cop94(T,p).v>=50,tip(cop94(T,p))+"\nIf it goes wrong: the cops come (the chase) — or the gang comes after us.")+ring("🏴","THEIR CHASE",gang94(T,p).v+"%",gang94(T,p).v>=50,tip(gang94(T,p))+"\nThe chance their own men catch us on the way out, when no police come.")+ring("🧠","THEY KNOW",know94(T,p).v+"%",know94(T,p).v>=50,tip(know94(T,p))+"\nRolled after the job: if they know, their respect towards us falls and they may want war."):/* v242 (in place): a heist gone wrong — are the police there in time? */T.jail?"":ring("🚔","COPS IN TIME",cops242(T,p).v+"%",cops242(T,p).v>=60,tip(cops242(T,p))+"\nOnly if the job goes wrong: in time, and it is a chase; too late, and we are gone.")}
 		${ring("⏳","TIME",dd+" day"+(dd>1?"s":""),0,"From GO to the hit.")}${ring("🔥","HEAT IF WRONG","+"+H.v,H.v>=30,tip(H))}</div></div>
@@ -27548,9 +27538,9 @@ function orgs96(k){const u=ui94(k),C=new Map();pool94(k).filter(T=>(u.w==="all"|
 function fill96(el){const tr=el.querySelector(".tr94"),mo=el.querySelector(".mo94");if(!tr||!mo)return;const rows=[...tr.children].filter(x=>x.classList.contains("rw94"));if(!rows.length)return;
 	const k=ui94(rows.some(r=>{const T=HSBY92[r.dataset.t94];return T&&T.raid;})?"r":"h");
 	rows.forEach(r=>r.style.display="");mo.innerHTML="";mo.style.display="none";tr.style.flex="";tr.classList.remove("d1");
-	const H=tr.clientHeight;if(tr.scrollHeight<=H+2){fixOz96(el);return;}tr.classList.add("d1");
-	const rh=rows[0].offsetHeight+2,per=Math.max(3,Math.floor((H-36)/rh)),N=rows.length,pages=Math.ceil(N/per);let pg=Math.min(pg96(k),pages-1);if(pg<0)pg=0;k.pg96=pg;
-	rows.forEach((r,i)=>{if(i<pg*per||i>=(pg+1)*per)r.style.display="none";});tr.style.flex="0 0 "+(per*rh+6)+"px";if(tr.scrollHeight>tr.clientHeight)tr.style.flex="0 0 "+(tr.scrollHeight+1)+"px";
+	const H=tr.clientHeight;const th=el.querySelector(".th94");tr.style.zoom="";tr.style.removeProperty("--rh267");if(th)th.style.zoom="";if(tr.scrollHeight<=H+2&&rows.length<V267.rowMax){fixOz96(el);return;}tr.classList.add("d1");
+	const rh=rows[0].offsetHeight+2,z=clamp((H-44)/(V267.rows*rh),1,V267.rowZ);tr.style.zoom=z.toFixed(3);if(th)th.style.zoom=z.toFixed(3);const per=Math.max(3,Math.min(V267.rows,Math.floor((H-44)/z/rh))),N=rows.length,pages=Math.ceil(N/per);let pg=Math.min(pg96(k),pages-1);if(pg<0)pg=0;k.pg96=pg;
+	rows.forEach((r,i)=>{if(i<pg*per||i>=(pg+1)*per)r.style.display="none";});tr.style.flex="1 1 auto";tr.style.setProperty("--rh267",Math.floor(((H-44)/z-per*2-4)/per)+"px");
 	const a=pg*per+1,b=Math.min(N,(pg+1)*per),nx=pg+1<pages?pg+1:0;
 	mo.style.display="";mo.className="mo94 pg96";
 	mo.innerHTML=`<button class="pv96" data-pv96 ${pg?"":"disabled"} data-tip="The rows before">▲</button><button class="nx96" data-nx96 data-tip="${esc(nx?"The next rows: "+(b+1)+"–"+Math.min(N,b+per)+" of "+N+". The mouse wheel over the list turns too.":"Back to the first rows.")}"><b>${a}–${b}</b> of ${N} · ${nx?"▼ NEXT "+Math.min(per,N-b):"▲ BACK TO THE TOP"}<i>${Array.from({length:Math.min(pages,24)},(_,i)=>`<em class="${i===pg?"on":""}"></em>`).join("")}</i></button>`;
@@ -28244,7 +28234,7 @@ function cf100(p,fn){const q=JSON.parse(JSON.stringify(p));q.cf100=1;fn(q);try{s
 function ms100(T,p){if(!p||p.cf100||p.st!=="plan"||!G.v92)return;p.ms=p.ms||{};ESC92.forEach(E=>{if(G.v92.own[E[0]]&&escOk92(T,E)&&p.ms[E[0]]===undefined)p.ms[E[0]]=true;});}
 {const _e=esc92;esc92=function(T,p){try{ms100(T,p);}catch(e){}return _e.apply(this,arguments);};}
 let OV100="";
-const ST100={r:"NOTHING",o:"HALF",g:"READY"};
+const ST100={r:"None",o:"Half",g:"Ready"};
 function bx100(T,p){const B=[],R0=risk92(T,p).v,E0=esc92(T,p).v;const dl=f=>{try{const q=cf100(p,f);return {r:R0-risk92(T,q).v,e:E0-esc92(T,q).v};}catch(e){return {};}};
 	{const s=seats92(p),rr=riders92(p),vd=p.vd||[],dn=vd.filter(Boolean).length,ft=fit92(T,p),ok=[s>=rr,vd.length&&dn===vd.length,ft>=1].filter(Boolean).length;
 		B.push(Object.assign({k:"rides",ic:"🚐",n:"Rides & drivers",st:ok===3?"g":dn||s>=rr?"o":"r",x:rr+" people · "+s+" seats · "+dn+"/"+vd.length+" drivers · "+Math.round(ft*100)+"% of the haul fits",f:"the escape and the haul"},dl(q=>{q.vd=(q.vd||[]).map(()=>"");})));}
@@ -28263,7 +28253,7 @@ function pc100(b){const o=[];if(b.r)o.push(`<span class="${b.r<0?"r":"g"}">risk 
 	if(b.kn)o.push(`<span class="${b.kn<0?"g":"r"}">they know ${b.kn>0?"+":"−"}${Math.abs(Math.round(b.kn))}%</span>`);return o.length?o.join(""):`<span class="n">for ${esc(b.f)}</span>`;}
 function col100(T,p,ck){const B=bx100(T,p),btn=(ck.match(/<button class="btn ghost tb262"[\s\S]*?<\/button>/)||[""])[0]+(ck.match(/<button class="btn ghost lc95"[\s\S]*?<\/button>/)||[""])[0]+(ck.match(/<button class="btn gold fl94"[\s\S]*?<\/button>/)||[""])[0];
 	return `<div class="bc100"><div class="bt100">${btn}</div><h6>THE PLAN ${ii("Every box is one part of the plan: red = nothing chosen, orange = half, green = ready. The line under it is what it does now (risk = the chance it goes wrong, escape = the chance to get away) — or what it is for. Click a box to fill it.")}</h6>
-		${B.map(b=>`<button class="bx100 ${b.st} ${OV100===b.k?"on":""}" data-bx100="${b.k}" ${b.rk?"data-rk100":""} data-tip="${esc(b.n+"\n"+b.x+"\nFor "+b.f+".")}"><span class="bi100">${b.ic}</span><b>${esc(b.n)}</b><em>${ST100[b.st]}</em><i>${esc(b.x)}</i><u>${pc100(b)}</u></button>`).join("")}</div>`;}
+		${B.map(b=>`<button class="bx100 ${b.st} ${OV100===b.k?"on":""}" data-bx100="${b.k}" ${b.rk?"data-rk100":""} data-tip="${esc(b.n+"\n"+b.x+"\nFor "+b.f+".")}"><span class="bi100">${b.ic}</span><b>${esc(b.n)}</b><em>${ST100[b.st]}</em></button>`).join("")}</div>`;}
 {const _b=body94;body94=function(T){const p=planOf92(T.id);if(!p||MAPWIN)return _b.apply(this,arguments);try{
 	const ck=ck94(T,p),U=ui92(),u=ui94(T.raid?"r":"h");if(OV100){if(OV100==="ally"||OV100==="frame")u.rk=OV100;else{U.k=OV100;u.rk="";}}
 	let bd=board94(T),tab="";const i=bd.indexOf('<div class="ch92s">');if(i>=0){tab=bd.slice(i);bd=bd.slice(0,i);}
@@ -28356,10 +28346,10 @@ addEventListener("click",e=>{const m=e.target.closest&&e.target.closest("[data-m
 TUTOR["crew|Organigram"]=(TUTOR["crew|Organigram"]||"")+" Since v101 the seats are large and the chart fills its panel: the branches stand three across, the made men in a few columns — beyond ten, ＋N opens the Made Men page.";
 /* ===== end v101 ===== */
 /* ===== v102: the frame — fixed tab rows, rail labels, words under Needs you, one MISSIONS number, stage bars, Mass by itself, ⓘ for long text, dimmed locks, fill the space (golden rule 21), text … */
-const V102={ts:[100,115,130],grow:1.45,used:.72,para:90,lines:2.3,
+const V102={para:60,lines:1.2,
 	word:{debt:"Debt due",loan:"Loan due",renta:"Green light",thr:"Raid coming",st:"Story",rq:"Council asks",sup70:"Crew dry",hq86:"HQ threat",gd87:"Guards",rq88:"Project ask",mt88:"Meeting",cl88:"Clipping",sd91:"Sit-down",hs92:"Chase!",fh92:"Fence",ct95:"Contract",sc99:"Scout back",pl99:"Prison list",dec68:"Decision",mm102:"Matchmaker"},
 	ic:{"👥":"Crew short","🧼":"Wash cash","🎖️":"Lieutenant","🩸":"Blood oath","💊":"No line","🗳️":"Council","🏙️":"San Diego","🗺️":"Heist ready"},
-	rail:{map:"MAP",missions:"MISSIONS",circle:"CIRCLE",ops:"OPERATIONS",logistics:"LOGISTICS",crew:"FAMILY",under:"UNDERWORLD",fin:"FINANCES",codex:"CODEX",menu:"MENU",proj:"PROJECTS",rep:"REPUTATION",dossier:"DOSSIER"},
+	rail:{map:"Map",missions:"Missions",circle:"Circle",ops:"Operations",logistics:"Logistics",crew:"Family",under:"Underworld",fin:"Finances",codex:"Codex",menu:"Menu",proj:"Projects",rep:"Reputation",dossier:"Dossier"},
 	stage:{L:"Local Businessman",U:"New Face"}};
 function v102Fix(g){g=g||G;const V=g.v102=g.v102||{};V.mass=V.mass?1:0;V.log=Array.isArray(V.log)?V.log:[];V.seq=V.seq||0;return g;}
 const LUIS102="Luis Virelli";
@@ -28408,30 +28398,14 @@ function para102(){}
 
 function lock102(root){if(!root)return;root.querySelectorAll(".pc82.lk [data-ask82]:not([disabled]):not(.dz107)").forEach(b=>{const w=b.closest(".pc82").querySelector(".pl82");b.disabled=true;b.classList.remove("rd62");b.dataset.tip="🔒 "+(w?w.textContent.replace(/^🔒\s*/,"").trim():"This cartel does not talk to us yet.");});}
 
-function grow102(v){if(!v||v.id==="v-map"||v.id==="v-menu")return;const K=[...v.children].filter(e=>e.offsetHeight&&!e.matches(".lc-header,.tb77,.bar71,.top71,template,script,style"));
-	K.forEach(e=>{if(e.dataset.gz102){e.style.zoom="";delete e.dataset.gz102;}});
-	if(!K.length||v.classList.contains("fit71")||v.querySelector(".fill79,[data-z71],.bx78,.pg71,.fs81")||over71(v)>2)return;
-	const vr=v.getBoundingClientRect();if(vr.height<200)return;const used=()=>Math.max(...K.map(e=>e.getBoundingClientRect().bottom))-vr.top;if(used()/vr.height>V102.used)return;
-	const ok=()=>over71(v)<=2&&v.scrollWidth<=v.clientWidth+2&&used()/vr.height<=.97;const set=z=>K.forEach(e=>{e.style.zoom=z;e.dataset.gz102=1;});
-	const key=K.length+"|"+v.querySelectorAll("*").length+"|"+Math.round(vr.width)+"x"+Math.round(vr.height);if(v._gz102&&v._gz102.k===key){if(v._gz102.z>1){set(v._gz102.z);if(ok())return;}else return;}
-	let lo=1,hi=V102.grow;for(let k=0;k<6;k++){const m=(lo+hi)/2;set(m);if(ok())lo=m;else hi=m;}if(lo<1.04){K.forEach(e=>{e.style.zoom="";delete e.dataset.gz102;});v._gz102={k:key,z:1};return;}set(lo.toFixed(3));if(!ok()){set(1);lo=1;}v._gz102={k:key,z:+lo.toFixed(3)};}
-function ts102(){let n=100;try{n=+localStorage.getItem("gg-ts102")||100;}catch(e){}return V102.ts.includes(n)?n:100;}
-function tsSet102(n){try{localStorage.setItem("gg-ts102",String(n));}catch(e){}tsApply102();}
-function tsApply102(){const n=ts102();V102.ts.forEach(x=>document.body.classList.toggle("ts"+x,x===n&&x!==100));}
-
 function pass102(t){const v=$("#v-"+t);if(!v||MAPWIN)return;rows102(v);para102(v);lock102(v);}
 {const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);try{pass102(t);}catch(e){console.warn("v102",e);}return r;};}
-{const _f=fit71;fit71=function(t){try{pass102(t);const v=$("#v-"+t);if(v)v.querySelectorAll("[data-gz102]").forEach(e=>{e.style.zoom="";delete e.dataset.gz102;});}catch(e){}
-	const r=_f.apply(this,arguments);try{if(!MAPWIN&&!BUSY71)grow102($("#v-"+t));}catch(e){console.warn("v102 grow",e);}return r;};}
+{const _f=fit71;fit71=function(t){try{pass102(t);}catch(e){}return _f.apply(this,arguments);};}
 new MutationObserver(()=>{try{lock102($("#modal"));}catch(e){}}).observe(document.getElementById("modal")||document.body,{childList:true,subtree:true});
 
-{const _p=PAGES.menu;PAGES.menu=function(){const h=_p.apply(this,arguments);const n=ts102();
-	const c=`<div class="card ts102c"><h3>Text size</h3><p>${V102.ts.map(x=>`<button class="btn ${x===n?"gold":"ghost"}" data-ts102="${x}">${x}%</button>`).join(" ")} ${ii("Every page grows with it: the tabs, the tables, the cards. The map and the top bar stay as they are. Kept on this computer for every save.")}</p></div>`;
-	return h.replace(/(<div class="card"><h3>New game<\/h3>)/,c+"$1");};}
-{const _b=PAGE_BIND.menu;PAGE_BIND.menu=function(){const r=_b?_b.apply(this,arguments):undefined;$$("[data-ts102]").forEach(b=>b.onclick=()=>{tsSet102(+b.dataset.ts102);renderPage("menu");});return r;};}
 
 TUTOR["main|The frame"]="Since v102 every tab has two fixed rows: the sub-tabs on the first, the open sub-tab's sections on the second — nothing moves sideways when you click. Every rail icon carries its name. Every Needs-you square has one word under it (hover for the whole story). The MISSIONS chip carries one number: rewards to collect plus quests and asks open. Legal and Underworld show the stage you stand on and a thin bar to the next one. Once Luis goes to Sunday Mass he goes every Sunday by himself (not on vacation, not on a job); the card folds to a small seal. Long explanations sit behind an ⓘ. A button that cannot work is grey, and its tip says why. Pages with room to spare draw larger; Menu › Text size makes every page 115% or 130%.";
-(function boot102(){const go=()=>{try{if(typeof G==="undefined"||!G||!document.body)return setTimeout(go,300);v102Fix(G);tsApply102();rail102();topStage102();ro102();}catch(e){console.warn("v102 boot",e);}};setTimeout(go,350);})();
+(function boot102(){const go=()=>{try{if(typeof G==="undefined"||!G||!document.body)return setTimeout(go,300);v102Fix(G);rail102();topStage102();ro102();}catch(e){console.warn("v102 boot",e);}};setTimeout(go,350);})();
 /* ===== end v102 ===== */
 /* ===== v103: the tabs regrouped (owner's brief, Session 48) — Missions in five, Operations' Projects and Prices, Logistics' Network and Runs, */
 const M103={
@@ -28516,7 +28490,7 @@ TUTOR["main|The tabs (v103)"]="Since v103 the tabs are regrouped. Missions: The 
 (function boot103(){const go=()=>{try{if(typeof G==="undefined"||!G||!document.body||!$("#tabs"))return setTimeout(go,300);rmApply103();rail103();}catch(e){console.warn("v103 boot",e);}};setTimeout(go,350);})();
 /* ===== end v103 ===== */
 /* ===== v104: the pages (the owner's brief "the user-friendly pass", Session 48) — the map's breadcrumb, START HERE and the locked places' */
-const V104={startSteps:5,tz:.9,cnCh:50,hover:350,pin:3000};
+const V104={startSteps:5,tz:1,cnCh:50,hover:350,pin:3000};
 function crumbs104(){const u=G.ui,l=u.level,out=[["🌍 World",0]];if(l==="world")return out;
 	const k=u.selCont||"na";out.push([CNAME21[k]||k,1]);if(l==="cont")return out;
 	if(l==="ctry"||l==="prov"){out.push([u.selCtry23||"—",2]);if(l==="prov"&&u.selProv23)out.push([u.selProv23,3]);return out;}
@@ -29678,10 +29652,6 @@ function post110(n){const pop=$("#modal .pop.pf49");if(!pop||pop.dataset.v110)re
 		const b=b2.querySelector(".so110");b.onclick=e=>{e.stopPropagation();if(pop._open49)pop._open49("soc");};}
 	try{picFill(pop);}catch(e){}}
 {const _l=lay49;lay49=function(n){const r=_l.apply(this,arguments);try{if(!MAPWIN)post110(n);}catch(e){console.warn("v110",e);}return r;};}
-function grow110(pop){const fb=pop&&pop.querySelector(".v110 .fb49, .fb49");if(!fb||!pop.classList.contains("v110")||fb._g110)return;fb._g110=1;try{if(fb.style.zoom&&+fb.style.zoom<1)return;fb.style.zoom="";
-	const R=[...fb.querySelectorAll(".fl49")];if(!R.length)return;let w=0;R.forEach(fl=>{const C=[...fl.children].filter(c=>c.style.display!=="none");const s=C.reduce((t,c)=>t+c.offsetWidth+6,0)+(fl.offsetLeft-fb.offsetLeft);if(s>w)w=s;});
-	const K=[...fb.children].filter(c=>c.offsetHeight),top=fb.getBoundingClientRect().top,sh=K.length?Math.max(...K.map(c=>c.getBoundingClientRect().bottom))-top+8:fb.scrollHeight,ch=fb.clientHeight,cw=fb.clientWidth;if(!sh||!w)return;const z=Math.min(V110.grow,ch/sh*.96,cw/w*.96);if(z>1.05)fb.style.zoom=z.toFixed(3);}catch(e){console.warn("v110 grow",e);}finally{setTimeout(()=>{fb._g110=0;},0);}}
-{const _f=fitFam75;fitFam75=function(pop){const r=_f.apply(this,arguments);try{grow110(pop);}catch(e){}return r;};}
 let ALL110=0;
 document.addEventListener("click",e=>{if(!e.isTrusted)return;const t=e.target.closest&&e.target.closest("#modal button, #modal a");if(!t)return;
 	if(t.closest(".bk32")&&t.classList.contains("bb110"))return;
@@ -29699,7 +29669,7 @@ function job110(n,minor,dead){if(dead)return null;if(n==="Luis Virelli")return {
 	let J=null;try{J=job106(n);}catch(e){}if(!J)return {o:"n",ic:"",t:"No job yet",tip:short22(n)+" holds no position with us yet"};
 	let P=[],ic="";try{P=pos40(n)||[];ic=icon106(n,P[0])||"";}catch(e){}if(/<svg|<span/.test(ic))ic=({c:"⛪",b:"🦴",h:"⚖️"})[J.o]||"";
 	const nm={c:"La Cattedrale",b:"Bone 17",h:"the holdings"}[J.o]||"";return {o:J.o,ic:ic||({c:"⛪",b:"🦴",h:"⚖️"})[J.o]||"",t:J.t,tip:short22(n)+" — "+(P.map(x=>x.t).join(" · ")||J.t)+(nm?" ("+nm+")":"")+(J.busy?" · on the job now":"")};}
-function strip110(x){return `<span class="jl110 ${x.o}" data-tip="${esc(x.tip)}">${x.ic?`<span class="ji110">${x.ic}</span>`:""}<span class="jx110">${esc(x.t)}</span></span>`;}
+function strip110(x){return `<span class="jl110 ${x.o}" data-tip="${esc(x.tip)}">${x.ic?`<span class="ji110">${x.ic}</span>`:""}<span class="jx110">${esc(String(x.t).split(" — ")[0])}</span></span>`;}
 {const _p=pcard22;pcard22=function(p){let h=_p.apply(this,arguments);try{if(!p||MAPWIN&&0)return h;const x=job110(p.n,!adult22(p),p.dd!=null);if(!x)return h;
 	h=h.replace(/^<div class="pc22/,`<div class="pc22 jb110 ${x.o}`);const k=h.lastIndexOf("</div>");if(k>0)h=h.slice(0,k)+strip110(x)+h.slice(k);}catch(e){console.warn("v110 tree",e);}return h;};}
 function ptDeco110(root){const P=G.fam22.p;root.querySelectorAll(".pt75 button.pc75[data-p24]:not(.jb110)").forEach(b=>{const n=b.dataset.p24,p=P[n],x=job110(n,p?!adult22(p):false,p?p.dd!=null:false);if(!x)return;
@@ -30489,7 +30459,7 @@ function svg114(ic,col,lab){try{defs109();}catch(e){}col=col||"#6e1a17";
 	<rect y="455" width="500" height="145" fill="#120c0a" opacity=".55"/><circle cx="250" cy="262" r="132" fill="#120c0a" opacity=".55"/>
 	<circle cx="250" cy="255" r="124" fill="${col}" stroke="#e2c271" stroke-width="9"/><circle cx="250" cy="255" r="106" fill="none" stroke="#120c0a" stroke-width="3" stroke-dasharray="7 7" opacity=".7"/>
 	<text x="250" y="262" text-anchor="middle" dominant-baseline="central" font-size="128">${ic||"🏛️"}</text>
-	${lab?`<rect x="70" y="398" width="360" height="44" rx="6" fill="#4a1014" stroke="#e2c271" stroke-width="3"/><text x="250" y="421" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="700" font-size="22" letter-spacing="3" fill="#f3e6c8">${esc(String(lab).toUpperCase().slice(0,22))}</text>`:""}</svg>`;}
+	${lab?`<rect class="pq267" x="70" y="398" width="360" height="44" rx="6" fill="#4a1014" stroke="#e2c271" stroke-width="3"/><text class="pq267" x="250" y="421" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="700" font-size="22" letter-spacing="3" fill="#f3e6c8">${esc(String(lab).toUpperCase().slice(0,22))}</text>`:""}</svg>`;}
 function face114(n){try{const s=face75(n);if(s)return `<div class="fc114">${s}</div>`;}catch(e){}return svg114("👤","#3b2a1a");}
 function file114(P,kind,S){if(!P||P.dataset.f114)return;P.dataset.f114=kind;P.classList.add("fl114","k114-"+kind);
 	const head=P.querySelector(":scope > .head, :scope > .hd62, :scope > .bfh39b, :scope > .hd114");
@@ -30571,7 +30541,7 @@ const SPEC114={
 	city(P,[n]){const C=city90(n);if(!C)return null;const pw=q114(P,".pw91"),tb=q114(P,".tb91"),cc=tb&&tb.querySelector(".cc91"),cq=(P.textContent.match(/Conquest\s*(\d)\s*\/\s*5/)||[])[1];let heat=0;try{heat=avgHeat90(n);}catch(e){}
 		const tabs=tb?[...tb.querySelectorAll("[data-t91]")]:[];const body=q114(P,".bd62");
 		return {picNode:pw,rings:[[cq!=null?cq/5*100:0,cq!=null?cq+"/5":"—","CONQUEST",RG114[0]],[heat,Math.round(heat),"HEAT",heat>=60?RG114[3]:heat>=35?RG114[2]:RG114[1]]],
-			facts:cc?[cc]:[],main:body?[...body.children].filter(x=>x!==tb):[],rail:tabs.map(b=>({b,s:{ctl:"status, the streets, conquest",build:"what we can build here",off:"who can be bought",jobs:"heists and raids in the city",prj:"projects to invest in",est:"houses for sale",ppl:"the locals and their streets",lnk:"the ladder: what runs, what is next"}[b.dataset.t91]||""}))
+			facts:cc?[cc]:[],main:body?[...body.children].filter(x=>x!==tb):[],rail:tabs.map(b=>({b,s:""}))
 				.concat(rail114(foot114(P),b=>/map/i.test(b.textContent)))};},
 	holding(P,[hid]){const H=(H35||[]).find(h=>h.id===hid);if(!H)return null;const own=qa114(P,".shc35"),seated=own.filter(x=>!x.classList.contains("vac")).length,rows=qa114(P,".lines table tbody tr"),
 			open=rows.filter(r=>+((r.children[3]||{}).textContent||0)>0).length;
@@ -30908,7 +30878,7 @@ KICK111.unshift([".k114-rep","Your name · the breakdown"],[".k114-ledger","The 
 /* ===== v116: the full-file check — bugs, double code and lag (the owner, Session 60: "check the full file for bugs, wrong code, double code and lag") ===== */
 const V116={lzMargin:"300px",txt:4};
 para102=function(v){if(!v||v.id==="v-map")return;const L=[];
-	v.querySelectorAll(PARA102).forEach(p=>{if(!p.offsetHeight||p.closest(NOPARA102))return;
+	v.querySelectorAll(PARA102).forEach(p=>{if(!p.offsetHeight||p.matches(KEEP267)||p.closest(NOPARA102))return;
 		const txt=p.textContent.replace(/\s+/g," ").trim();if(txt.length<V102.para||p.querySelector("button,input,select,textarea,table,img,svg,canvas"))return;
 		const cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.35||18;if(p.offsetHeight<lh*V102.lines)return;L.push([p,txt]);});
 	L.forEach(([p,txt])=>{if(p.closest(".h102"))return;
@@ -33086,7 +33056,7 @@ function flowBind122(){flowBind37();const v=$("#v-ops");if(!v)return;
 			const nx=B[(on+(e.deltaY>0?1:B.length-1))%B.length];flowPick122(c.dataset.cy122,nx.dataset.sc122);},{passive:false});});}
 extPage26("ops","The Flow",flowPage122,flowBind122);
 TUTOR["ops|The Flow"]=(TUTOR["ops|The Flow"]||"")+" Since v122 every city is one box with all its sets inside. Each set is a FLOW LINE. It starts with the Set Commander on top of that line's own DROP POINTS: the city's drop point (the kilos of each product your running deals bring in a month), a second box when a deal is dropped straight at that house, and every warehouse or lab linked to it — so one line can have more than one. A product the line's crews do not sell is dimmed. Click a drop point for the deals (add one, end one, send it to another drop point, or link the house to a warehouse); click a warehouse for its file. The lieutenant stands left of his corner crews, which sit two by two in a square.";
-Object.assign(V122,{flowZ:1.45,flowMin:.88});
+Object.assign(V122,{flowZ:1,flowMin:1});
 function flowUi122(){const U=G.ui.fl122=G.ui.fl122||{c:"",s:{}};U.s=U.s||{};return U;}
 FILL79.fl122=function(p){const z=p.querySelector(".fz122");if(!z)return;const C=[...z.querySelectorAll(".cy122")];if(!C.length)return;const U=flowUi122();
 	z.style.zoom="";C.forEach(c=>{c.classList.remove("cl122","mo122");c.querySelectorAll(".fl98").forEach(r=>{r.classList.remove("h122");r.style.order="";});c.querySelectorAll(".sc122").forEach(b=>b.classList.add("on"));});
@@ -33260,7 +33230,7 @@ function ltSets122(){const crews=(G.sc24||{}).crews||[];return (G.own||[]).filte
 function face122(n){try{return `<span class="pf122">${face75(n)}</span>`;}catch(e){return av62(n);}}
 const P0_122={p:ORIG26.pages.crew,b:ORIG26.bind.crew};
 function hh122(t,tip,extra){return `<h4 class="hh122">${t} ${tip?ii(tip):""}${extra||""}</h4>`;}
-Object.assign(V122,{pgZ:1.5});
+Object.assign(V122,{pgZ:1});
 FILL79.pg122=function(p){const g=p.querySelector(".gz122"),c=[...p.querySelectorAll(".cut122 .ac50")],m=p.querySelector(".mo122c");if(g)g.style.zoom="";c.forEach(e=>e.style.display="");if(m)m.textContent="";let i=c.length;
 	while(i>3&&p.scrollHeight>p.clientHeight+2){i--;c[i].style.display="none";}if(m&&i<c.length)m.textContent="＋ "+(c.length-i)+" more who are not ready yet";
 	if(g&&i===c.length){const fits=()=>p.scrollHeight<=p.clientHeight+2&&p.scrollWidth<=p.clientWidth+2;let lo=1,hi=V122.pgZ;g.style.zoom=hi;if(fits())return;for(let k=0;k<6;k++){const z=(lo+hi)/2;g.style.zoom=z;if(fits())lo=z;else hi=z;}g.style.zoom=lo>1.02?lo.toFixed(3):"";}};
@@ -37671,8 +37641,8 @@ function tick169(day){const V=v169Fix();for(const n in (G.crewState||{})){const 
 	V.tr.forEach(t=>{if(t.st!=="open"&&t.st!=="arrested")return;if(rk169(t.n)<0||crewStatus(t.n)==="dead"){t.st="cold";t.end=day;return;}
 		if(day-t.d>V169.cold*30.44){t.st="cold";t.end=day;log169(`❄️ The track on ${t.n} went cold.`);return;}
 		if(t.st!=="open"||held169(t.n))return;const c=caseOf(t.cid),p=V169.arrest*(1+((c&&c.stage)||0)*V169.stage)*(t.law?V169.law:1);
-		if(frac(G.seed,"wb169a",t.id,day)<p){t.st="arrested";t.at=day;G.crewState[t.n]={st:"arrested",until:day+V169.hold};if(c)clog17(c,`${t.n} was picked up on ${t.by}'s word.`);
-			log169(`🚔 ${t.n} was picked up on ${short22(t.by)}'s word.`);alert({ic:"🚔",imp:1,cat:"law",title:`${t.n} was picked up`,lines:[`${short22(t.by)} gave his name; now he sits in the interview room himself. What he knows is the next branch.`]});}});}
+		if(frac(G.seed,"wb169a",t.id,day)<p){t.st="arrested";t.at=day;G.crewState[t.n]={st:"arrested",until:day+V169.hold};if(c)clog17(c,t.mass?`${t.n} was picked up: seen at Mass beside ${t.by}.`:`${t.n} was picked up on ${t.by}'s word.`);
+			log169(t.mass?`🚔 ${t.n} was picked up: seen at Mass beside ${short22(t.by)}.`:`🚔 ${t.n} was picked up on ${short22(t.by)}'s word.`);alert({ic:"🚔",imp:1,cat:"law",title:`${t.n} was picked up`,lines:[`${t.mass?"A detective saw them share a pew":short22(t.by)+" gave his name"}; now he sits in the interview room himself. What he knows is the next branch.`]});}});}
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{tick169(day);}catch(e){console.warn("v169 tick",e);}return r;};}
 function below169(t){return men169().filter(x=>x.rk<t.rk&&x.n!==t.by&&x.n!==t.n&&!held169(x.n)&&crewStatus(x.n)!=="hurt"&&G.crew.includes(x.n)&&!F18().deals.some(d=>d.n===x.n&&["inside","trial"].includes(d.st)));}
 function will169(m,t){const A=V169.ans.fall;let w=A.base+(v10LoyOf(m)-50)*A.loy+((G.made||{})[m]?A.oath:0);try{w+=net165(m)*A.mem;}catch(e){}return clamp(Math.round(w),5,95);}
@@ -37680,7 +37650,7 @@ function cred169(m,t){return clamp(V169.ans.fall.cred-(t.rk-Math.max(0,rk169(m))
 function cost169(t,a){const A=V169.ans[a];if(a==="fall")return A.up*(1+t.rk);if(a==="law")return A.cost+A.rk*t.rk;if(a==="buy")return A.cost+A.rk*t.rk;return A.cost;}
 function why169(t,a){if(!open169(t))return "this track is closed";const tk=crewStatus(t.by)==="dead"||!men169().some(x=>x.n===t.by);
 	if(a==="fall"&&!below169(t).length)return "nobody below him is free to take it";if(a==="law"&&t.law)return "he already has a lawyer";if(a==="law"&&t.rk>=9)return "Luis has the holdings' lawyers";
-	if((a==="buy"||a==="kill")&&tk)return "the talker is gone";if(a==="buy"&&(v169Fix().fam[t.by]||0)>Math.floor(G.t))return "his family is already paid";return "";}
+	if((a==="buy"||a==="kill")&&t.mass)return "nobody talked: a detective saw them";if((a==="buy"||a==="kill")&&tk)return "the talker is gone";if(a==="buy"&&(v169Fix().fam[t.by]||0)>Math.floor(G.t))return "his family is already paid";return "";}
 function chance169(t,a,m){if(a==="fall")return m?will169(m,t)/100*cred169(m,t)/100:0;if(a==="law")return 1;
 	if(a==="buy"){const A=V169.ans.buy;return clamp(A.base+(v10LoyOf(t.by)-50)*A.loy+((G.made||{})[t.by]?A.oath:0),.05,.95);}return V169.ans.kill.ch;}
 function shut169(t,st,day){t.st=st;t.end=day;const c=caseOf(t.cid);if(c){const e=c.ev.find(x=>x.id===t.ev);if(e)e.st="gone";}if(st!=="arrested"&&crewStatus(t.n)==="arrested"&&t.at)G.crewState[t.n]={st:"idle",until:0};}
@@ -37705,20 +37675,20 @@ function answer169(id,a,m){const V=v169Fix(),t=V.tr.find(x=>x.id===id);if(!t||!A
 		else{if(c){c.att=clamp(c.att+A.att,0,100);c.prog=Math.min(100,c.prog+5);}say=`The hit on ${short22(t.by)} failed. He is under guard now, and angrier.`;}}
 	log169(`${ANS169[a].ic} ${ANS169[a].n} — ${t.n}: ${ok?"it worked":"it failed"}.`);try{toast(`${ANS169[a].ic} ${say}`);}catch(e){}return {ok,say};}
 DEAL72.push(["[data-wb169]",b=>{const [id,a,m]=String(b.dataset.wb169).split("|"),t=v169Fix().tr.find(x=>x.id===id);if(!t||!ANS169[a]||a==="fall"&&!m||why169(t,a))return null;const amt=cost169(t,a),c=chance169(t,a,m);
-	return {ic:ANS169[a].ic,kick:"THE WEB",title:`${ANS169[a].n} — ${t.n}`,lines:[[ANS169[a].n+(m?" · "+short22(m):""),amt]],pay:amt,tiles:[["Chance",Math.round(c*100)+" %"],["Named by",short22(t.by)],["What it does",ANS169[a].say]],ok:"DO IT"};}]);
+	return {ic:ANS169[a].ic,kick:"THE WEB",title:`${ANS169[a].n} — ${t.n}`,lines:[[ANS169[a].n+(m?" · "+short22(m):""),amt]],pay:amt,tiles:[["Chance",Math.round(c*100)+" %"],[t.mass?"Seen beside":"Named by",short22(t.by)],["What it does",ANS169[a].say]],ok:"DO IT"};}]);
 function stN169(t){return {open:"🔎 open",arrested:"🚔 picked up",paper:"🎩 on paper only",fall:"🙋 "+short22(t.fg||"")+" took the fall",recant:"🤐 taken back",dead:"🗡️ the talker is dead",cold:"❄️ cold"}[t.st]||t.st;}
 function btns169(t){return Object.keys(ANS169).map(a=>{const w=why169(t,a);if(a==="fall")return `<button class="wa169 ${w?"no":""}" data-wf169="${esc(t.id)}" ${w?"disabled":""} title="${esc(w||ANS169[a].say)}">${ANS169[a].ic} ${w?"✖ "+esc(w):esc(ANS169[a].n)+" · "+money(cost169(t,a))}</button>`;
 	return `<button class="wa169 ${w?"no":""}" data-wb169="${esc(t.id+"|"+a)}" ${w?"disabled":""} title="${esc(w||ANS169[a].say)}">${ANS169[a].ic} ${w?"✖ "+esc(w):esc(ANS169[a].n)+" · "+money(cost169(t,a))+(a==="law"?"":" · "+Math.round(chance169(t,a)*100)+" %")}</button>`;}).join("");}
-function web169(c){const V=G.v169;if(!V)return "";const L=V.tr.filter(t=>t.cid===c.id);if(!L.length)return "";const by=[...new Set(L.map(t=>t.by))];
+function web169(c){const V=G.v169;if(!V)return "";const L=V.tr.filter(t=>t.cid===c.id);if(!L.length)return "";const by=[...new Set(L.map(t=>t.by+(t.mass?"|m":"")))];
 	return `<h3 class="wbh169">🕸️ The web ${ii(HOW169)}</h3><div class="wb169">${V.link&&V.link.cid===c.id?`<p class="wl169">🔗 The police see the link: Bone 17 answers to La Cattedrale (${esc(short22(V.link.by))} named ${esc(short22(V.link.n))}, ${fmtDate(V.link.d,1)}).</p>`:""}
-		${by.map(b=>{const T=L.filter(t=>t.by===b),r=T[0].brk;return `<div class="wt169"><div class="wh169">🗣️ <b>${esc(b)}</b> <span>${esc(rkN169(r,city169(b)))}</span> talked on ${fmtDate(T[0].d,1)}</div>
+		${by.map(k=>{const T=L.filter(t=>t.by+(t.mass?"|m":"")===k),b=T[0].by,r=T[0].brk;return `<div class="wt169"><div class="wh169">${T[0].mass?"⛪":"🗣️"} <b>${esc(b)}</b> <span>${esc(rkN169(r,city169(b)))}</span> ${T[0].mass?"was seen at Mass on":"talked on"} ${fmtDate(T[0].d,1)}</div>
 			${T.map(t=>`<div class="wr169 ${open169(t)?"":"shut"}"><div class="wn169"><b>${esc(t.n)}</b> <span>${esc(rkN169(t.rk,t.c))}</span><small>${esc(t.w)} · ${esc(stN169(t))}</small>${t.rk>=9?`<small>On paper: the owner of Virelli Cultural Holdings, a clean businessman.</small>`:""}</div><div class="wa169s">${open169(t)?btns169(t):""}</div></div>`).join("")}</div>`;}).join("")}</div>`;}
 {const _cd=caseDetail17;caseDetail17=function(c){let h=_cd.apply(this,arguments);try{const s=web169(c);if(s){const i=h.indexOf(`<h3>The people`);h=i>=0?h.slice(0,i)+s+h.slice(i):h+s;}}catch(e){console.warn("v169 web",e);}return h;};}
 function fpop169(id,noPush){const t=v169Fix().tr.find(x=>x.id===id);if(!t)return;const B=below169(t).map(x=>({...x,wl:will169(x.n,t),cr:cred169(x.n,t)})).sort((a,b)=>b.wl*b.cr-a.wl*a.cr);const amt=cost169(t,"fall");
-	const body=`<p class="lead">${ii("Anyone below the named man can take the fall for him, by loyalty: willing = 45 % + (loyalty − 50) × 0.8, +20 with the blood oath, ±2 for each favour or slight he remembers. Believed = 85 % − 8 % for every rung between them. If they do not believe him he still goes in for 1 year (obstruction) and the track stays open. His family is paid every month as for any fall guy (Finances › Cases).")} ${esc(t.by)} named ${esc(t.n)} (${esc(rkN169(t.rk,t.c))}). Who takes it for him?</p>
+	const body=`<p class="lead">${ii("Anyone below the named man can take the fall for him, by loyalty: willing = 45 % + (loyalty − 50) × 0.8, +20 with the blood oath, ±2 for each favour or slight he remembers. Believed = 85 % − 8 % for every rung between them. If they do not believe him he still goes in for 1 year (obstruction) and the track stays open. His family is paid every month as for any fall guy (Finances › Cases).")} ${t.mass?`A detective saw ${esc(t.n)} (${esc(rkN169(t.rk,t.c))}) at Mass beside ${esc(t.by)}`:`${esc(t.by)} named ${esc(t.n)} (${esc(rkN169(t.rk,t.c))})`}. Who takes it for him?</p>
 		<div class="wf169">${B.length?B.map(x=>`<button class="wp169" data-wb169="${esc(t.id+"|fall|"+x.n)}"><b>${esc(x.n)}</b><span>${esc(rkN169(x.rk,x.c))} · ${esc(x.c)}</span><small>willing ${x.wl} % · believed ${x.cr} % · loyalty ${v10LoyOf(x.n)}${(G.made||{})[x.n]?" · 🩸 oath":""}</small></button>`).join(""):"<p>Nobody below him is free.</p>"}</div>`;
 	pop62("wf169",{ic:"🙋",kick:"THE WEB · SOMEONE TAKES THE FALL",title:esc(t.n),right:money(amt),body,foot:btn62("◀ BACK","","bk169")+btn62("CLOSE","","cl169"),w:1100},noPush);}
-function pf169(n){const r=rk169(n);if(r<0)return "";const V=G.v169||{tr:[]},c=city169(n),K=knows169(n),said=V.tr.filter(t=>t.by===n),named=V.tr.filter(t=>t.n===n);
+function pf169(n){const r=rk169(n);if(r<0)return "";const V=G.v169||{tr:[]},c=city169(n),K=knows169(n),said=V.tr.filter(t=>t.by===n&&!t.mass),named=V.tr.filter(t=>t.n===n);
 	const head=r>=9?`<p><b>Luis Virelli</b> — on paper the owner of Virelli Cultural Holdings, a clean businessman.${V.luis?` His name is in a file since ${fmtDate(V.luis.d,1)} (${esc(short22(V.luis.by))} gave it).`:" No file names him."}</p>`
 		:`<p><b>${esc(rkN169(r,c))}</b> · ${esc(c)} · talks under questioning: ${Math.round(talk169(n)*100)} % ${ii("Base 50 % − 0.8 % for every point of loyalty over 50; ×0.4 with the blood oath; ×0.5 when we paid his family; −2 % for every favour he remembers, +2 % for every slight; ×0.7 from made man up.")}</p>`;
 	return head+(K.length?`<h4>Truly knows</h4>`+T(["Name","Rank","City","How"],K.map(x=>[esc(x.n),esc(rkN169(x.rk,x.c)),esc(x.c),esc(x.w)])):(r<9?"<p>Knows nobody of ours by name.</p>":""))+
@@ -40306,7 +40276,7 @@ function earsPage207(){const V=v207Fix(),E=Object.values(V.ears).sort((a,b)=>(a.
 		if(e.ask&&B){try{q=(e.ask.type==="unit"?"📍 "+unm118b(B.units[e.ask.ref]):"🔎 "+seatTxt207(B,e.ask.ref).t)+" · "+fmtDate(e.ask.due,1);}catch(x){}}
 		return `<tr data-er207="${esc(e.n)}" class="${e.end!=null?"off":""}"><td>${nm207(e.n)}</td><td>${e.kind==="out"?"🦴 "+esc((FAC[e.org]||{n:e.org}).n):e.kind==="law"?"⚖️ the law":"🏢 business"}</td><td>${fmtDate(e.d,1)}</td><td>${e.got||0}</td><td>${e.end!=null?`<b class="bad">${esc(e.why||"ended")} ${fmtDate(e.end,1)}</b>`:esc(q)}</td>
 			<td>${e.end!=null?"":`${e.kind==="out"?`<button class="buy ${askSt207(e)?"x":"g"}" data-ea207="${esc(e.n)}" ${askSt207(e)?`disabled data-tip="${esc(askSt207(e))}"`:""}>❓ ASK</button> `:""}<button class="buy r" data-ed207="${esc(e.n)}">LET GO</button>`}</td></tr>`;}).join("")}</tbody></table>`
-		:`<p>No ears yet. An outsider who owes you a solid favour can become one: Family & Crew › People › Favours › CALL IN › 👂 Become an ear. A spared rat can be turned.</p>`}</div>`;return h;}
+		:`<p>No ears yet.${ii("An outsider who owes you a solid favour can become an ear: Family & Crew, People, Favours, CALL IN. A spared rat can be turned too.")}</p>`}</div>`;return h;}
 addSec26("crew","People","Favours");extPage26("crew","Favours",favPage207);addSec26("under","Meeting Rooms","Ears");extPage26("under","Ears",earsPage207);Object.assign(ICON26,{Favours:"🤝",Ears:"👂"});
 TUTOR["crew|Favours"]=HOW207;TUTOR["under|Ears"]=HOWE207;
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-ci207],[data-fn207],[data-fp207],[data-ea207],[data-ed207],[data-rd207]");if(!t||t.disabled)return;const D=t.dataset;
@@ -40648,7 +40618,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 FILL79.wl211=function(p){const f=p.querySelector(".wf26");if(!f)return;f.style.zoom="";f.style.width="";const C=[...f.querySelectorAll(".fc26")];if(!C.length)return;
 	const W=f.parentNode.clientWidth,H=p.clientHeight,r=C[0].getBoundingClientRect(),pz=(p.offsetWidth?p.getBoundingClientRect().width/p.offsetWidth:1)||1,w0=r.width/pz+8,h0=Math.max(...C.slice(0,6).map(c=>c.getBoundingClientRect().height))/pz+8,n=C.length;
 	let best=0,bc=1;for(let c=1;c<=n;c++){const rows=Math.ceil(n/c),z=Math.min(W/(c*w0),H/(rows*h0));if(z>best){best=z;bc=c;}}
-	best=Math.max(.6,Math.min(best,2.4));f.style.width=Math.ceil(bc*w0)+"px";f.style.zoom=best.toFixed(3);};
+	best=Math.max(.6,Math.min(best,1));f.style.width=Math.ceil(bc*w0)+"px";f.style.zoom=best.toFixed(3);};
 const LG211={
 	crew:[["⚔️","Combat","fights, raids, guard duty"],["🥷","Stealth","break-ins, tails, staying unseen"],["🚗","Driving","runs, pickups, getaways"],["🗣️","Talk","selling, deals, bribes"],["❤️","Loyalty","how surely he stays and keeps silent"],["🧢","Nerve","how hard to scare, 0–5: hover for why"]],
 	list:[["💪","Combat","fights, raids, guard duty"],["🕶️","Stealth","break-ins, tails, staying unseen"],["🚗","Driving","runs, pickups, getaways"],["🗣️","Talk","selling, deals, bribes"],["❤️","Loyalty","how surely he stays and keeps silent"],["🧢","Nerve","how hard to scare, 0–5: hover for why"]],
@@ -43947,7 +43917,7 @@ function board242(T,p,h0,h){const ro=p.st!=="plan",C=cars242(p),nb=base92(T).len
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CAR242.i!==-1&&!OV100&&$("#modal.on .pl94p .pn242")){e.stopImmediatePropagation();e.preventDefault();CAR242.i=-1;rd92();}},true);
 function hd242(T,p){const n=lock242(T),k=p?p.intel:0,o=T.raid?org94(T):null;if(!n)return "";const L=vals92(T).filter(x=>x.k==="d"),by=k?L.map(x=>`<span style="--dc:${(DR242[x.prod]||["","#ddd"])[1]}">${(DR242[x.prod]||["❄️"])[0]} ${esc(dn242(x.prod))} <i>${esc(x.raw?"raw":PURITY[x.pur]||"")}</i>${x.own?" <u>ours</u>":""}</span>`).join(""):"";
 	return `<div class="lk242w">${lk242(n,lr242(T),ln242(T,n))}${o&&T.form?`<span>${esc(fname242(T))} of ${esc(POWN242[pw242(T)]==="the strongest"?"the strongest":"a "+POWN242[pw242(T)]+" outfit")}</span>`:`<span>${esc(ln242(T,n))}</span>`}<button class="wh242" data-wh242 data-tip="What every place holds, theirs and ours">📐</button></div>${by?`<div class="pr242">${by}</div>`:""}`;}
-function pay242(T,p){const s=sum242(T,p),rg=(a,b)=>money(a)+" – "+money(b);return `<div class="py92 py242"><span>WORTH${p&&p.intel>=intelN92(T)?"":" · AS FAR AS WE KNOW"}</span><b>${rg(s.r[0],s.r[1])}</b><div class="wy242">${s.B?`<div><span>The buyer</span><b class="bad">−${bigMoney(-s.B)}</b></div>`:""}<div><span>The crew</span><b class="bad">−${bigMoney(-s.C)}</b></div>${s.A?`<div><span>The allies</span><b class="bad">−${bigMoney(-s.A)}</b></div>`:""}<div><span>Costs</span><b class="bad">−${bigMoney(s.cost)}</b></div></div><div class="kp242w ${s.lo<0?"bad":""}"><span>WHAT WE KEEP</span><b>${rg(s.lo,s.hi)}</b></div></div>`;}
+function pay242(T,p){const s=sum242(T,p),rg=(a,b)=>money(a)+" – "+money(b);return `<div class="py92 py242"><span>WORTH${p&&p.intel>=intelN92(T)?"":" · AS FAR AS WE KNOW"}</span><b>${rg(s.r[0],s.r[1])}</b><div class="wy242">${s.B?`<div><span>The buyer</span><b class="bad">−${bigMoney(-s.B)}</b></div>`:""}<div><span>The crew</span><b class="bad">−${bigMoney(-s.C)}</b></div>${s.A?`<div><span>The allies</span><b class="bad">−${bigMoney(-s.A)}</b></div>`:""}<div><span>Costs</span><b class="bad">−${bigMoney(s.cost)}</b></div></div><div class="kp242w ${s.lo<0?"bad":""}"><span>PROFIT</span><b>${rg(s.lo,s.hi)}</b>${haul267(T,p)}</div></div>`;}
 {const _c=card94;card94=function(k,T){let h=_c.apply(this,arguments);if(!T||T.jail)return h;try{const p=planOf92(T.id);h=h.replace(/<div class="py92">[\s\S]*?<\/div>/,()=>pay242(T,p)+hd242(T,p));const nx=ruKnown242(T,p)&&T.raid?reup242(T,Math.floor(G.t)):0;if(nx)h=h.replace('<div class="sg94">',()=>`<div class="ru242t">🌙 The next re-up: <b>${fmtDate(nx,1)}</b></div><div class="sg94">`);if(p)h=h.replace(/(<button class="pl94[^>]*>[\s\S]*?<\/button>)\s*(<button class="nx95[^>]*>[\s\S]*?<\/button>)/,(m,x,y)=>`<div class="bt242">${x}${y}</div>`).replace('class="tc94','class="tc94 pd242');}catch(e){console.warn("v242 card",e);}return h;};}
 {const _b=bind94;bind94=function(){const r=_b.apply(this,arguments);$$("#v-missions [data-wh242]").forEach(b=>b.onclick=()=>holds242());return r;};}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#modal [data-wh242]");if(b)holds242();});
@@ -44607,7 +44577,7 @@ const V245={gap:600,card:4300,cu:.36,wait:3,keep:160,log:40,
 	ord:{street:62,car:40,poison:84,sniper:88,accident:91,drown:80,suicide:95,vanish:86,van:70,honey:93,cops:84,home:56,airport:91,invite:76,sawCase:6,star:3},
 	mis:{raid:[60,34],burn:[80,44],driveby:[22,10],kidnap:[72,38],kill:[64,40],skill:3},min:4,max:96,
 	lead:[18,6],hon:1,xp:.5};
-const MK245=[["h","🕊️","NOBODY HURT"],["s","👁️","NOBODY SAW"],["m","💰","MORE THAN EXPECTED"]];
+const MK245=[["h","🕊️","NOBODY HURT"],["s","👁️","NOBODY SAW"],["m","💰","EXTRA LOOT"]];
 function v245Fix(){if(!G.v245||typeof G.v245!=="object")G.v245={};const V=G.v245;if(!V.f)V.f={};if(!V.mk)V.mk=[];if(!V.n)V.n={pf:0,cg:0,bn:0,ld:0};
 	if(!V.bl){V.bl={};try{(G.crew||[]).forEach(n=>{if(n!=="Luis Virelli"&&((G.made||{})[n]||rung50(n,"b")>=3))V.bl[n]=-1;});}catch(e){}}return V;}
 
@@ -49549,15 +49519,16 @@ function HOW265(){const S=V265.say,T=V265.tell,C=V265.body;return `THEY WERE THE
 try{TUTOR["fin|Dirty Ledger"]+=" "+HOW265();}catch(e){}
 /* ===================== end v265 ===================== */
 /* ===================== v266 ===================== */
-const V266={lo:14,from:9,step:.2,cap:15.2,popMax:2200,popGrow:1.35,popFill:.96,popFloor:16,rows:5,find:9,last:.8,sqz:.85,one:.78,room:38,rank:30,ring:380,big:.42,pack:.92,jump:16,show:[".dg251",".tr144h",".br238"]};
+const V266={lo:14,ti:16,cap:17,mid:24,show1:31,popMax:2200,popGrow:1.35,popFill:.96,popFloor:14,rows:5,find:9,last:1,sqz:1,one:1,room:38,rank:30,ring:380,big:.42,pack:1,jump:16,show:[".dg251",".tr144h",".br238"]};
 const SC266=":where(.page *,#modal *,#dpanel *,#toast *,#tip *,#deal72 *,#paper *,[id^=hc],[id^=hc] *,#wh108 *,#find71 *,#logpanel *,#cut46 *,#mo182 *,#sh245 *,#rc112 *):where(:not(svg,svg *,.ii))";
-function px266(n){return Math.max(n,Math.min(V266.cap,V266.lo+(n-V266.from)*V266.step));}
+function px266(n,t){return n<4?n:t?(n<V266.show1?V266.ti:n):n<=V266.cap?V266.lo:n<=V266.mid?V266.ti:n;}
+function ti266(s){return split266(s).every(x=>/(^|[\s>+~])h[1-5](?![\w-])[^\s>+~]*$/.test(x.replace(/\)+$/,"").trim()));}
 function split266(s){const O=[];let d=0,a=0;for(let i=0;i<s.length;i++){const c=s[i];if(c==="("||c==="[")d++;else if(c===")"||c==="]")d--;else if(c===","&&!d){O.push(s.slice(a,i));a=i+1;}}O.push(s.slice(a));return O;}
 function sel266(s){return split266(s).map(x=>{x=x.trim();const m=x.match(/::?(before|after|marker|placeholder|first-letter|first-line|-webkit-[\w-]+)(\([^)]*\))?$/);return m?x.slice(0,m.index)+SC266+m[0]:x+SC266;}).join(",");}
 function read266(){let n=0;const walk=S=>{const R=S.cssRules;for(let i=R.length-1;i>=0;i--){const r=R[i];if(r.cssRules&&r.cssRules.length&&!(r instanceof window.CSSKeyframesRule)&&!r.selectorText){walk(r);continue;}
 	if(!r.selectorText||!r.style)continue;let f=r.style.fontSize,v="",m;if(!f&&/var\(/.test(f=r.style.getPropertyValue("font")||(r.style.cssText.match(/(?:^|;)\s*font:([^;]*)/)||[])[1]||"")){m=f.match(/(?:^|\s)([\d.]+(?:px|em|%))/);f=m?m[1]:"";}if(!f)continue;const im=r.style.getPropertyPriority("font-size")||r.style.getPropertyPriority("font")||/font:[^;]*!important/.test(r.style.cssText);
-	if((m=f.match(/^([\d.]+)px$/))){const a=+m[1],b=px266(a);if(a<4||b-a<.05)continue;v=b.toFixed(1)+"px";}
-	else if((m=f.match(/^([\d.]+)(em|rem|%)$/))){const k=m[2]==="%"?+m[1]/100:+m[1];if(k>=1||k<=.3)continue;v="max("+V266.lo+"px,"+f+")";}
+	if((m=f.match(/^([\d.]+)px$/))){const a=+m[1],b=px266(a,ti266(r.selectorText));if(Math.abs(b-a)<.05)continue;v=b.toFixed(1)+"px";}
+	else if((m=f.match(/^([\d.]+)(em|rem|%)$/))){const k=m[2]==="%"?+m[1]/100:+m[1];if(k<=.3||k>1.7)continue;v=k<=1?"max("+V266.lo+"px,"+f+")":"min("+V266.ti+"px,"+f+")";}
 	else if(f==="smaller"||f==="small"||f==="x-small")v="max("+V266.lo+"px,.86em)";else continue;
 	try{S.insertRule(sel266(r.selectorText)+"{font-size:"+v+(im?"!important":"")+"}",i+1);n++;}catch(e){}}};
 	for(const s of document.styleSheets){try{walk(s);}catch(e){}}return n;}
@@ -49582,7 +49553,7 @@ function win266(K,host,items,fits,o){o=o||{};const U=Q266[K]||(Q266[K]={q:"",f:0
 	if(inp){inp.value=U.q;inp.oninput=()=>{U.q=inp.value;P71[K]=0;draw();};inp.onfocus=()=>{U.f=1;};inp.onblur=()=>setTimeout(()=>{if(inp.isConnected&&document.activeElement!==inp)U.f=0;},0);inp.onkeydown=e=>{e.stopPropagation();if(e.key==="Escape"){inp.value="";inp.oninput();}};
 		if(U.f&&(!document.activeElement||document.activeElement===document.body)){inp.focus({preventScroll:true});inp.setSelectionRange(U.q.length,U.q.length);}}
 	let last=0;const W=o.wheel||host;W.dataset.w71=1;W.onwheel=e=>{if(e.ctrlKey)return;e.preventDefault();e.stopPropagation();const q=performance.now();if(q-last<V71.wheelMs||Math.abs(e.deltaY)<4)return;last=q;if(e.deltaY>0?M.length-a-n>0:a>0)go(e.deltaY);};
-	const sq=()=>{if(!fits()&&!o.flat)for(const z of [.9,V266.sqz,V266.one]){host.style.zoom=z;draw();if(fits())return;}};b._d266=()=>{const was=n;if(!o.flat)host.style.zoom="";draw();if(a+n<M.length&&!a&&!o.flat){const n0=n;host.style.zoom=V266.pack;draw();if(n<n0+Math.max(1,Math.min(3,n0*.2))){host.style.zoom="";draw();}}sq();if(n===items.length&&!U.q){b.remove();if(!fits()){host.parentNode.insertBefore(b,host);}else delete P71[K];}return n!==was;};draw();return {b,sq,n:()=>n,first:()=>M[a]||items[0]};}
+	const sq=()=>{if(!fits()&&!o.flat&&host.style.zoom){b._z267="";host.style.zoom="";draw();}};b._d266=()=>{const was=n;if(!o.flat)host.style.zoom=b._z267||"";draw();sq();if(n===items.length&&!U.q){b.remove();if(!fits()){host.parentNode.insertBefore(b,host);}else delete P71[K];}return n!==was;};if(!o.flat)host.style.zoom="";draw();if(!o.flat)rows267(host,items,b,draw,()=>n,fits);return {b,sq,n:()=>n,first:()=>M[a]||items[0]};}
 function own266(v){return [...v.querySelectorAll("input")].some(e=>e.getClientRects().length&&/^(search|text|)$/.test(e.type)&&/find|filter|search a|a place or/i.test(e.placeholder||""));}
 function more266(v,K,C,items){const tb=C.tagName==="TBODY";items.forEach(e=>e.classList.remove("h71"));if(tb)items=items.filter(e=>!(e.querySelector("th")&&!e.querySelector("td")));if(items.length<2)return null;
 	const a0=items[0],alike=tb||items.every(e=>e.tagName===a0.tagName&&(e.classList[0]||"")===(a0.classList[0]||""));
@@ -49622,8 +49593,8 @@ let QT266=0;{const _b=bind94;bind94=function(k){const r=_b.apply(this,arguments)
 	i.onfocus=()=>{u.f266=1;};i.onblur=()=>setTimeout(()=>{if(i.isConnected&&document.activeElement!==i)u.f266=0;},0);i.onkeydown=e=>e.stopPropagation();i.oninput=()=>{u.q266=i.value;u.pg96=0;u.op266=0;clearTimeout(QT266);QT266=setTimeout(()=>rd92(),160);};
 	if(u.f266&&(!document.activeElement||document.activeElement===document.body)){i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length);}return r;};}
 {const _k=FILL79.rk82;FILL79.rk82=function(p){const C=[...p.querySelectorAll(".rc82")];p.querySelectorAll(".mr266").forEach(e=>e.remove());C.forEach(e=>e.classList.remove("h71"));p.style.gridTemplateRows="";const r=_k.apply(this,arguments);
-	if(C.length>V266.rank){const c=6,rows=Math.max(1,Math.floor((p.clientHeight-48)/150)),h=Math.floor((p.clientHeight-48-rows*8)/rows);p.style.setProperty("--c82",c);p.style.setProperty("--h82",h+"px");p.style.setProperty("--g82","8px");p.style.gridTemplateRows="40px";
-		p.className=p.className.replace(/\b(w\d|r\d|nb)\b/g,"").replace(/\s+/g," ").trim()+" w1 r2";win266("rk82#"+sec69(G.ui.tab),C[0],C,()=>C.filter(e=>!e.classList.contains("h71")).length<=c*rows,{flat:1,wheel:p});}
+	if(C.length>V266.rank){const c=4,rows=Math.max(1,Math.floor((p.clientHeight-48)/190)),h=Math.floor((p.clientHeight-48-rows*8)/rows);p.classList.add("z267r");p.style.setProperty("--c82",c);p.style.setProperty("--h82",h+"px");p.style.setProperty("--g82","8px");p.style.gridTemplateRows="40px";
+		p.className=p.className.replace(/\b(w\d|r\d|nb)\b/g,"").replace(/\s+/g," ").trim()+" w1 r2 z267r";win266("rk82#"+sec69(G.ui.tab),C[0],C,()=>C.filter(e=>!e.classList.contains("h71")).length<=c*rows,{flat:1,wheel:p});}
 	for(let i=0;i<8;i++){const m=p.className.match(/\br(\d)\b/),n=m?+m[1]:0;if(!n||!C.some(c=>c.scrollHeight>c.clientHeight+3))break;p.classList.replace("r"+n,"r"+(n-1));}return r;};}
 function sig266(P){let n=P.querySelectorAll("*").length;P.querySelectorAll(".mr266").forEach(b=>n-=b.querySelectorAll("*").length+1);return n+"|"+P.className.replace(/ ?l266/,"")+"|"+P.querySelectorAll(".h71").length+"|"+innerWidth+"x"+innerHeight+"|"+(P.querySelector("h3")||P).textContent.slice(0,80);}
 function lists266(P){const O=[];P.querySelectorAll("*").forEach(C=>{if(C.closest("svg,.mr266,select,.bt114,.fg114,.sp114,.gp266"))return;let I=[...C.children].filter(e=>e.getClientRects().length&&!e.matches(".mr266"));if(C.tagName==="TBODY")I=I.filter(e=>e.querySelector("td"));if(I.length<V266.rows)return;const a=I[0];if(!I.every(e=>e.tagName===a.tagName&&(e.classList[0]||"")===(a.classList[0]||"")))return;O.push([C,I,C.offsetHeight]);});
@@ -49640,6 +49611,137 @@ let IN266=0;{const _p=pop105;pop105=function(){const m=$("#modal"),P=m&&m.classL
 		list266(P);P.classList.toggle("l266",!!P.querySelector(".mr266"));P._s266=sig266(P);}catch(e){console.warn("v266 pop",e);}finally{IN266=0;}};}
 V111.min=.95;V114.min=.97;V266.fileGrow=1.25;
 /* ===================== end v266 ===================== */
+/* ===================== v267 ===================== */
+const V267={min:80,max:150,step:10,key:"gg-z267",fill:.975,ease:.05,tip:240,line:60,num:34,wide:.86,steps:[34,28,24,20],card:[1.45,1.35,1.25,1.15],rows:12,rowMax:15,rowZ:1.45};
+function z267(){let n=100;try{n=+localStorage.getItem(V267.key)||100;}catch(e){}return clamp(Math.round(n/V267.step)*V267.step,V267.min,V267.max);}
+function apply267(){const n=z267(),z=n/100;document.documentElement.style.setProperty("--z267",z);POP105.grow=1;V266.fileGrow=1;document.body.classList.toggle("ts115",n>=140);
+	document.querySelectorAll(".zm267").forEach(e=>{e.querySelector("b").textContent=n+"%";e.querySelector("[data-z267='-1']").disabled=n<=V267.min;e.querySelector("[data-z267='1']").disabled=n>=V267.max;});}
+function set267(n){try{localStorage.setItem(V267.key,String(clamp(n,V267.min,V267.max)));}catch(e){}apply267();redo267();}
+function redo267(){try{const P=document.querySelector("#modal.on > .pop");if(P){P._s266="";P._k267="";pop105();}if(!MAPWIN&&G&&G.ui&&G.ui.tab){const t=G.ui.tab,v=document.querySelector("#v-"+t);if(v&&t!=="map"){v._fk116="";v.querySelectorAll("canvas").length?renderPage(t):fit71(t,1);}}}catch(e){console.warn("v267 zoom",e);}}
+function btn267(){const n=z267();return `<span class="zm267" data-tip="Zoom"><button data-z267="-1" ${n<=V267.min?"disabled":""}>−</button><b data-z267="0">${n}%</b><button data-z267="1" ${n>=V267.max?"disabled":""}>+</button></span>`;}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-z267]");if(!b)return;e.stopPropagation();e.preventDefault();const d=+b.dataset.z267;set267(d?z267()+d*V267.step:100);},true);
+addEventListener("storage",e=>{if(e.key===V267.key){apply267();redo267();}});
+function put267(host,before){const w=document.createElement("span");w.innerHTML=btn267();const b=w.firstChild;host.insertBefore(b,before||null);return b;}
+{const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);try{const h=document.querySelector("#v-"+t+" > .lc-header");if(h&&!h.querySelector(":scope > .zm267"))put267(h);if(!h){const m=document.querySelector("#v-"+t+" > h2");if(m&&!m.querySelector(".zm267"))put267(m).classList.add("mn267");}}catch(e){console.warn("v267 head",e);}return r;};}
+function head267(){const m=document.querySelector("#modal"),P=m&&m.classList.contains("on")&&m.querySelector(":scope > .pop");if(!P||P.querySelector(".zm267"))return;
+	const x=xBtn111(P)||P.querySelector("#alClose");const H=P.querySelector(":scope > .hd62,:scope > .head");if(H&&x&&x.parentNode===H){put267(H,x);return;}
+	const b=put267(P);b.classList.add("fl267");for(const ms of [90,400])setTimeout(()=>{if(b.isConnected)spot267(P);},ms);}
+{const m=document.querySelector("#modal");if(m&&typeof MutationObserver!=="undefined")new MutationObserver(()=>{try{head267();}catch(e){console.warn("v267 pop",e);}}).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});}
+function size267(P,q){const w=Math.floor(V267.fill*innerWidth/q),h=Math.floor(V267.fill*innerHeight/q);P.style.setProperty("zoom",q.toFixed(3),"important");P.style.setProperty("--pz267",q);P.style.setProperty("max-width",w+"px","important");P.style.setProperty("max-height",h+"px","important");}
+apply267();
+const HIDE267=[["#v-menu .card p.muted,#v-menu .card p.pnote12",".card"],["#modal .bt114 small,#modal .bt114 .sm114","n",".bt114"],["#v-ops .kw104",".kc104"],["#v-ops .okw98,#v-ops .sb37,#v-ops .at98",""],["#v-ops .tk85",".ti85"],["#v-ops .add69>span",".add69"],[".hw159",".sh159"],[".wt78,.sh78>div>i",".sh78"],["#v-missions .cs43c .small",".cs43c"],["#v-missions .lk242w>span,.tg92 .lk242w>span",".lk242w"],["#v-missions .nc104>span",".nc104"],["#v-missions .hl79",""],
+	[".rh125 span>span,.rh125>div>span",".rh125"],[".lr211 u",".lr211"],[".lg211>p",".lg211"],["#v-crew .v9cand i.small",".v9cand"],["#v-crew .pc65 small",".pc65"],["#v-crew .ce81>span,#modal .ce81>span",".ce81"],["#v-crew .pc43b.add .sm43b",".pc43b"],["#v-crew .vac .sb26",".vac"],["#v-crew .be134,#v-fin .be134",""],["#v-crew .bk232>p",".bk232"],["#v-crew .ch81c>span,#modal .ch81c>span",".ch81c"],["#v-crew .ph229>small",".ph229"],
+	["#v-fin .pl170 em","div"],["#v-fin .lb62 small","td"],["#v-fin .flow22 p.small",".card"],["#v-fin .pi82s",".pi82"],["#v-fin .t243 .w243 small,#v-fin .t243 .c243 u",".t243"],["#v-fin .fr188>span","n",".fr188"],["#v-fin .ps229",".cd229,.gr229"],["#v-fin td>span.small","n","tr"],["#v-fin .pr170,#v-ops .pr170",".card"],["#v-fin .fv188","" ],
+	["#v-under .rr82.x1,#v-under .rr82.x3",".rc82"],["#v-under .lg82b>span",".lg82b"],["#v-logistics .gtb43>span",".gtb43"],["#v-logistics .bb80 small",".bb80"],
+	["#modal .jb92>i",".jb92"],["#modal .cd92.q small,#modal .cd92.q i",".cd92"],["#modal .cn92",""],["#modal .cc41>p,#modal .cc41 p",".cc41"],["#modal .crw .sk","label"],["#modal .crw .small","n","label"],["#modal .tl239 small",".tl239"],["#modal .arm25 .small","n","label"],["#modal .ckb46:not(.x) small",".ckb46"],["#modal .uc38>i",".uc38"],["#modal .fa25>.small","n",".fa25"],
+	["#modal .b243b small",".b243b"],["#modal .cs90 i,#modal .wyb25 .small","div"],["#modal .sc244 h4 small,#modal .hd244 small","h4,p"],["#modal .ex78p",".pop>.hd62,.pop>.head"],["#modal .lg98",".bd62"],["#modal .li87>small","n",".lr87"],["#modal .g17 .small","n","label"],["#modal .pc43>em,#modal .ppl43 em",".pc43"],["#modal .k112>.foot>span",""],["#modal .tm82 .pill",".tm82"],["#modal .cs43c .small",".cs43c"]];
+const KEEP267=".story,.story *,.tx51,.q35,.pg35 *,.tx88,.pf88,.bg76 *,.pbg25 *,.bl46l,.wh235>p,.lt91 *,.bfd39b *,.qt43,.qt107,.gv162y *,.sm81,.dl81 p,.rm33 p,.tc94 p,.tg92 p,.qi93,.pc82 .tx82,.fx113b *,.lx88,.nq45 *,.vx45 *,#v-codex *,.art *,.ca81 *,.qh93 *,.af34 *,.choices *,.nt207,[data-keep267]";
+function two267(t){t=String(t||"").replace(/\s+/g," ").trim();const P=t.match(/.+?(?:[.!?…](?:["”’)]*)(?=\s|$)|$)/g)||[t];let o=(P[0]||"").trim();if(P[1]&&(o+" "+P[1].trim()).length<=V267.tip)o+=" "+P[1].trim();return o;}
+function first267(t){const m=t.match(/^.{12,}?[.!?…](?:["”’)]*)(?=\s|$)/);return m?m[0]:t;}
+function tip267(host,t){if(!host||!t)return;const x=two267(t),had=host.dataset.tip||"";if(!had.includes(x))host.dataset.tip=had?had+"\n"+x:x;}
+function text267(e){const c=e.cloneNode(true);c.querySelectorAll(".ii,button,select,input").forEach(x=>x.remove());return c.textContent.replace(/\s+/g," ").trim();}
+function quiet267(R){if(!R||MAPWIN&&!R.closest("#modal"))return;for(const q of HIDE267){const nd=q.length===3;R.querySelectorAll(q[0]).forEach(e=>{if(e._q267)return;e._q267=1;if(e.querySelector("button,select,input"))return;const t=text267(e);if(!t||nd&&/\d|^(?:nobody|none|no |not |empty|off$|on$|open|closed|full|locked|already)/i.test(t))return;const h=q[nd?2:1];if(h)tip267(e.parentElement&&e.parentElement.closest(h)||document.querySelector(h.startsWith(".pop>")?"#modal "+h:"#_"),t);e.classList.add("q267");});}
+	R.querySelectorAll(".bt114[data-s114]").forEach(b=>{const s=b.dataset.s114;if(b.closest(".pr50")||/\d|^(?:nobody|none|no |not |empty|off$|on$|open|closed|full|locked|already)/i.test(s))return;delete b.dataset.s114;tip267(b,s);});
+	R.querySelectorAll("p,.lockbox,.em59a,.em82p,.em230,.pl102,.pl82,.nil85,.rq35,.x68,.e117,.tb82i,.pt174e").forEach(e=>{if(e._q267)return;e._q267=1;if(e.matches(KEEP267)||e.querySelector("button,select,input,table,img,a,.pill,svg"))return;const t=text267(e);if(t.length<V267.line)return;const f=first267(t),rest=t.slice(f.length).trim();if(e.closest(".hd69,.head")&&/[.!?]$/.test(t)){const h=e.closest(".head").querySelector("h3,h2");if(h){h.insertAdjacentHTML("beforeend",ii(t));e.classList.add("q267");}return;}
+		if(rest.length<4)return;const old=e.querySelector(".ii");e.textContent=f+" ";e.insertAdjacentHTML("beforeend",ii(rest+(old&&old.dataset.tip?" "+old.dataset.tip:"")));});}
+{const _f=fit71;fit71=function(t){if(!MAPWIN&&!BUSY71){try{quiet267(document.querySelector("#v-"+t));}catch(e){console.warn("v267 quiet",e);}}return _f.apply(this,arguments);};}
+{const m=document.querySelector("#modal");if(m&&typeof MutationObserver!=="undefined")new MutationObserver(()=>{const P=m.classList.contains("on")&&m.querySelector(":scope > .pop");if(P)try{quiet267(P);}catch(e){console.warn("v267 quiet",e);}}).observe(m,{childList:true,subtree:true});}
+function haul267(T,p){const L=vals92(T),W=worth92(T)||1,r=range92(T,p),ft=p?fit92(T,p):1,D={},O=new Set();L.forEach(x=>{if(x.k==="d"&&x.kg)D[x.prod]=(D[x.prod]||0)+x.kg;else if(x.k!=="x"&&x.k!=="d")O.add(x.k);});
+	const kg=(v,f)=>{const q=v*f*ft;return q<10?Math.round(q*10)/10:Math.round(q);},R=Object.entries(D).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${kg(v,r[0]/W)} – ${kg(v,r[1]/W)} kg ${esc(dn242(k))}</span>`);
+	[...O].forEach(k=>R.push(`<span>${k==="c"?"💵 Cash":FENCE92[k][0]+" "+FENCE92[k][1]}</span>`));return R.length?`<div class="hl267">${R.join("")}</div>`:"";}
+function chop267(R){let n=0;const C=new Map(),box=a=>{if(C.has(a))return C.get(a);const s=getComputedStyle(a),y=s.overflowY,r=a!==R&&y==="hidden"&&!a.matches(".zv53,.pan71")&&s.webkitLineClamp==="none"&&a.offsetHeight<400?a.getBoundingClientRect():/auto|scroll/.test(y)||s.webkitLineClamp!=="none"?1:null;C.set(a,r);return r;},w=document.createTreeWalker(R,4);while(w.nextNode()){const x=w.currentNode;if(!/[A-Za-z0-9$]/.test(x.textContent))continue;const e=x.parentElement;if(!e.getClientRects().length||e.closest("script,style,option,select,svg,canvas"))continue;const g=document.createRange();g.selectNodeContents(x);const r=g.getBoundingClientRect(),h=r.height;if(!h)continue;for(let a=e;a&&a!==R;a=a.parentElement){const q=box(a);if(q===1)break;if(q){const v=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);if(v>2&&v<h*.72){n++;break;}const u=Math.min(r.right,q.right)-Math.max(r.left,q.left),thin=q.width<44*(e.currentCSSZoom||1);if(thin&&u>2&&r.width>2.2*q.width){n++;break;}}}}return n;}
+function hits267(R){const L=[],w=document.createTreeWalker(R,4),C=new Map(),clip=a=>{if(C.has(a))return C.get(a);const s=getComputedStyle(a),r=s.overflowX!=="visible"||s.overflowY!=="visible"?a.getBoundingClientRect():null;C.set(a,a!==R&&+s.opacity<.1&&s.animationName==="none"?0:r);return C.get(a);};while(w.nextNode()){const x=w.currentNode;if(!/[A-Za-z0-9$]/.test(x.textContent))continue;const e=x.parentElement;if(!e.offsetWidth&&!e.getClientRects().length||e.closest("script,style,option,select,svg,.zm267")||e.checkVisibility&&!e.checkVisibility({visibilityProperty:true}))continue;
+	const g=document.createRange();g.selectNodeContents(x);for(const r of [...g.getClientRects()].slice(0,8)){let l=r.left,t=r.top,k=r.right,b=r.bottom;for(let a=e;a&&a!==R.parentElement;a=a.parentElement){const q=clip(a);if(q===0){k=l;break;}if(q){l=Math.max(l,q.left);t=Math.max(t,q.top);k=Math.min(k,q.right);b=Math.min(b,q.bottom);}}if(k-l>3&&b-t>3)L.push([l,t,k,b,e]);}}
+	L.sort((a,b)=>a[1]-b[1]);let n=0;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length&&L[j][1]<L[i][3]-5;j++){const p=L[i],q=L[j];if(p[4]!==q[4]&&Math.min(p[2],q[2])-Math.max(p[0],q[0])>4&&Math.min(p[3],q[3])-Math.max(p[1],q[1])>5)n++;}return n;}
+const PZ267=new Map();
+function cuts267(P){let n=0;if(P.scrollWidth>P.clientWidth+3)n+=5;if(P.scrollHeight>P.clientHeight+4)n+=5;for(const e of P.querySelectorAll("*")){if(!e.clientHeight||e.closest("svg,select,.hd62 small"))continue;if(e.clientHeight>40&&e.scrollHeight>e.clientHeight+6||e.clientWidth>60&&e.scrollWidth>e.clientWidth+6){if(getComputedStyle(e).overflowY!=="visible"||getComputedStyle(e).overflowX!=="visible")n++;}}if(P.matches(".pl94p"))n+=lap267(P)*3;return n+hits267(P)*4+chop267(P);}
+function lap267(P){const B=[...P.querySelectorAll(".bn96 > *")].filter(e=>e.tagName!=="svg"&&e.getClientRects().length).map(e=>[e,e.getBoundingClientRect()]).filter(x=>x[1].width>20);let n=0;B.forEach(([a,x],i)=>B.slice(i+1).forEach(([b,y])=>{if(Math.min(x.right,y.right)-Math.max(x.left,y.left)>6&&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>6)n++;}));return n;}
+function unfold267(P){P.querySelectorAll(".no266").forEach(e=>e.classList.remove("no266"));P.querySelectorAll(".mr266").forEach(e=>e.remove());P.querySelectorAll(".h71").forEach(e=>e.classList.remove("h71"));}
+function zoomed267(P){const z=z267()/100;if(z===1)return;if(z<1){size267(P,z);return;}const keep=["zoom","max-width","max-height"].map(k=>[k,P.style.getPropertyValue(k)]),was=parseFloat(P.style.zoom)||1,base=cuts267(P);
+	for(let q=z;q>was+.02;q-=V267.ease){unfold267(P);size267(P,q);if(!P.matches(POP105.skip))list266(P);if(cuts267(P)<=base)return;}
+	unfold267(P);keep.forEach(([k,v])=>v?P.style.setProperty(k,v,"important"):P.style.removeProperty(k));list266(P);}
+const NUM267=/^[~≈+−–-]?\s*[$€×★]?\s*\d[\d.,]*\s*(?:%|[kKmMbB]n?|kg|d|days?|months?)?(?:\s*[–-]\s*[−-]?\$?\d[\d.,]*\s*(?:%|[kKmMbB]n?|kg)?)?(?:\s*(?:\/|of)\s*\d[\d.,]*)?(?:\s+[A-Za-z]{1,9})?$/;
+function boxOf267(e,R){let a=e.parentElement;for(let i=0;i<3&&a&&a!==R;i++,a=a.parentElement){if(a.matches("tr,td,th,label,li,select,.nogrow267")||a.tagName==="BUTTON"&&a.offsetHeight<56)return null;const s=getComputedStyle(a);if(parseFloat(s.borderTopWidth)>0&&s.borderTopStyle!=="none"&&parseFloat(s.borderLeftWidth)>0)return a;}return null;}
+function grow267(R){if(!R)return;const old=[...R.querySelectorAll("[data-n267]")];old.forEach(e=>{e.style.removeProperty("font-size");e.style.removeProperty("line-height");delete e.dataset.n267;});const Q={};
+	for(const e of R.querySelectorAll("b,span,strong,em,u,div,i")){if(e.childElementCount||e.closest("svg,table,.mr266,.pg71,.tb77,.zm267,.lc-header,.hd62,.head,.foot,.art,.ii"))continue;const t=e.textContent.trim();if(t.length<2&&(!/\d/.test(t)||parseFloat(getComputedStyle(e).borderTopWidth)>0)||t.length>34||!NUM267.test(t)||!e.offsetHeight)continue;
+		const x=boxOf267(e,R);if(x&&(()=>{for(let a=e;a&&a!==x;a=a.parentElement)if(getComputedStyle(a).position==="absolute")return 1;})())continue;if(!x||x.offsetHeight>190||x.offsetHeight<30||x.textContent.trim().length>110)continue;const N=[...x.querySelectorAll("*")].filter(o=>o!==e&&!o.childElementCount&&o.offsetHeight&&o.textContent.trim()&&!o.closest(".hl267,.ii,.dl242")),r=e.getBoundingClientRect();
+		if(N.some(o=>NUM267.test(o.textContent.trim())))continue;if(N.some(o=>{const q=o.getBoundingClientRect();return Math.min(q.bottom,r.bottom)-Math.max(q.top,r.top)>4;}))continue;
+		const zc=(x.closest("[data-c267]")||x).dataset.c267?parseFloat(x.closest("[data-c267]").style.zoom)||1:1,z=e.currentCSSZoom||1,cs=getComputedStyle(x),w=x.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),g=document.createRange();g.selectNodeContents(e);const tw=g.getBoundingClientRect().width/z,fs=parseFloat(getComputedStyle(e).fontSize),k=(x.className||x.tagName)+"|"+(e.className||e.tagName)+"|"+(x.parentElement.className||"");if(!tw)continue;
+		const c=Math.min(Math.round(V267.num/zc),Math.floor(fs*w*V267.wide/tw));(Q[k]=Q[k]||{c:99,L:[],fs}).L.push([e,x]);Q[k].c=Math.min(Q[k].c,c);}
+	const A=Object.values(Q).filter(q=>q.c>q.fs+2);if(!A.length)return;const clip=new Map(),up=(x)=>{for(let a=x.parentElement;a;a=a.parentElement){if(clip.has(a))break;const s=getComputedStyle(a);if(a===R||s.overflowY!=="visible"||s.overflowX!=="visible")clip.set(a,[a.scrollHeight-a.clientHeight,a.scrollWidth-a.clientWidth]);if(a===R)break;}};A.forEach(q=>q.L.forEach(l=>up(l[1])));
+	const lap=R.matches(".pl94p")?lap267(R):0,put=(q,s)=>q.L.forEach(([e])=>{if(s){e.style.setProperty("font-size",Math.min(q.c,s)+"px","important");e.style.setProperty("line-height","1.15","important");e.dataset.n267="1";}else{e.style.removeProperty("font-size");e.style.removeProperty("line-height");delete e.dataset.n267;}});
+	const RH=R.matches(".pop")?Math.max(R.getBoundingClientRect().height,innerHeight*.975):1e9;const ok=L=>{if(R.getBoundingClientRect().height>RH+1)return false;for(const [a,[h,w]] of clip)if(a.scrollHeight-a.clientHeight>Math.max(h,0)+2||a.scrollWidth-a.clientWidth>Math.max(w,0)+2)return false;if(L.some(q=>q.L.some(([e,x])=>x.scrollHeight>x.clientHeight+3||x.scrollWidth>x.clientWidth+3)))return false;return !R.matches(".pl94p")||lap267(R)<=lap;};
+	const h0=hits267(R),ch0=chop267(R),fine=L=>{if(!ok(L))return false;return hits267(R)<=h0&&chop267(R)<=ch0;};for(const s of V267.steps){A.forEach(q=>put(q,s));if(fine(A))return;}A.forEach(q=>put(q,0));for(const q of A)for(const s of V267.steps){put(q,s);if(fine([q]))break;put(q,0);}}
+{const _p=pop105;pop105=function(){const r=_p.apply(this,arguments);const P=document.querySelector("#modal.on > .pop");if(!P||MAPWIN||IN266)return r;const k=P._s266+"|"+z267();if(P._k267===k&&(!P._m267||P._m267.isConnected))return r;try{if(P._k267!==k){P.classList.remove("ti267");P.style.setProperty("--pz267",1);if(P.scrollHeight>P.clientHeight+4)P.classList.add("ti267");zoomed267(P);}roomy267(P);grow267(P);spot267(P);P._s266=sig266(P);P._k267=P._s266+"|"+z267();P._m267=P.querySelector("[data-n267]");}catch(e){console.warn("v267 fit",e);}return r;};}
+{const _f=fit71;fit71=function(t){const v=document.querySelector("#v-"+t),big=!MAPWIN&&!BUSY71&&v&&v.clientHeight&&t!=="map"&&z267()>100,Z=z267()/100,K=big?t+"|"+sec69(t)+"|"+Z+"|"+innerWidth+"x"+innerHeight:"";if(v&&!BUSY71)v.style.zoom=big&&PZ267.get(K)||"";
+	let r=_f.apply(this,arguments);if(MAPWIN||BUSY71||!v||!v.clientHeight||t==="map")return r;try{if(big){const bad=()=>v.scrollHeight-v.clientHeight>3||v.scrollWidth-v.clientWidth>3||hits267(v)>0||chop267(v)>0;for(let q=(PZ267.get(K)||Z)-V267.ease;q>.99&&bad();q-=V267.ease){v.style.zoom=q.toFixed(2);PZ267.set(K,v.style.zoom);v._fk116="";r=_f.apply(this,arguments);}}const o0=Math.max(v.scrollHeight-v.clientHeight,3);roomy267(v);if(v.scrollHeight-v.clientHeight>o0)over267(v);grow267(v);}catch(e){console.warn("v267 grow",e);}return r;};}
+function over267(R){R.querySelectorAll("[data-c267]").forEach(e=>{e.style.removeProperty("zoom");delete e.dataset.c267;});R.querySelectorAll("[data-g267]").forEach(back267);}
+{const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const d=document.querySelector("#dpanel");if(d&&!d.querySelector(".zm267")&&d.childElementCount)put267(d,d.firstChild).classList.add("dp267");}catch(e){}return r;};}
+function cards267(R){const O=[],seen=new Set();for(const e of R.querySelectorAll("div,article,section,table,details,button")){const row=e.offsetWidth>700&&e.offsetHeight>=28&&e.offsetHeight<120&&e.classList[0]&&[...e.parentElement.children].filter(x=>x.classList[0]===e.classList[0]).length>2;if(!row&&(e.matches("button,details")||e.offsetHeight<70)||e.offsetWidth<170||e.offsetWidth>(row||e.tagName==="TABLE"?3e3:1150)||e.dataset.z71||e.style.zoom||e.closest(".mr266,.lc-header,.tb77,.hd62,.head,.foot,.art,svg,.bn96,.zm267,.nogrow267"))continue;let a=e.parentElement,in_=0;for(;a&&a!==R;a=a.parentElement)if(seen.has(a)){in_=1;break;}if(in_||e.querySelector("canvas,table,.mr266,.pg71,[data-z71]"))continue;if(e.tagName==="TABLE"){if(e.offsetWidth>300&&!e.querySelector(".h71")){seen.add(e);O.push(e);}continue;}
+		const s=getComputedStyle(e);if(s.position==="absolute"||s.position==="fixed"||!(parseFloat(s.borderTopWidth)>0&&parseFloat(s.borderLeftWidth)>0&&parseFloat(s.borderRightWidth)>0)||s.borderTopStyle==="none")continue;const c=(e.classList[0]||"");if(!c)continue;const B=[...e.children].some(x=>x.offsetHeight>70&&x.offsetWidth>170&&parseFloat(getComputedStyle(x).borderLeftWidth)>0&&!x.matches("button"));if(B&&!row)continue;seen.add(e);O.push(e);}
+	return O;}
+function back267(g){if(!g.dataset.g267)return;if(g.style.gridTemplateColumns===g._h267)g.style.gridTemplateColumns=g._g267||"";delete g.dataset.g267;}
+function roomy267(R){const old=R.querySelectorAll("[data-c267]");old.forEach(e=>{e.style.removeProperty("zoom");delete e.dataset.c267;});R.querySelectorAll("[data-g267]").forEach(back267);const C=cards267(R);if(!C.length)return;const G_={};C.forEach(e=>{(G_[e.classList[0]||e.tagName]=G_[e.classList[0]||e.tagName]||[]).push(e);});
+	const clip=new Map(),clipped=()=>{let n=0;C.forEach(c=>c.querySelectorAll("*").forEach(e=>{if(e.clientWidth>20&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflowX!=="visible")n++;}));return n;};C.forEach(c=>{for(let a=c.parentElement;a;a=a.parentElement){if(clip.has(a))break;const s=getComputedStyle(a);if(a===R||s.overflowY!=="visible"||s.overflowX!=="visible")clip.set(a,[a.scrollHeight-a.clientHeight,a.scrollWidth-a.clientWidth]);if(a===R)break;}});
+	const own=new Map(C.map(c=>[c,[c.scrollHeight-c.clientHeight,c.scrollWidth-c.clientWidth]])),n0=clipped(),put=(L,z)=>L.forEach(e=>{if(z){e.style.setProperty("zoom",z);e.dataset.c267="1";}else{e.style.removeProperty("zoom");delete e.dataset.c267;}}),H=innerHeight;
+	const RH=R.matches(".pop")?Math.max(R.getBoundingClientRect().height,innerHeight*.975):1e9;const ok=L=>{if(R.getBoundingClientRect().height>RH+1)return false;for(const [a,[h,w]] of clip)if(a.scrollHeight-a.clientHeight>Math.max(h,0)+2||a.scrollWidth-a.clientWidth>Math.max(w,0)+2)return false;if(L.some(c=>{const o=own.get(c);return c.scrollHeight-c.clientHeight>Math.max(o[0],0)+2||c.scrollWidth-c.clientWidth>Math.max(o[1],0)+2;}))return false;return clipped()<=n0;};
+	const GR=[...new Set(C.map(c=>c.parentElement))].filter(g=>getComputedStyle(g).display==="grid"&&[...g.children].filter(x=>x.offsetHeight).every(x=>C.includes(x))).map(g=>[g,getComputedStyle(g).gridTemplateColumns.split(" ").length]).filter(x=>x[1]>3),cols=d=>GR.forEach(([g,n])=>{if(d){if(!g.dataset.g267)g._g267=g.style.gridTemplateColumns;g.style.gridTemplateColumns=`repeat(${Math.max(3,n-d)},minmax(0,1fr))`;g._h267=g.style.gridTemplateColumns;g.dataset.g267="1";}else back267(g);});
+	const h0=hits267(R),ch0=chop267(R);for(const z of V267.card){put(C,z);for(let d=0;d<(GR.length?4:1);d++){cols(d);if(ok(C)&&hits267(R)<=h0&&chop267(R)<=ch0)return;}}put(C,0);cols(0);const K=Object.values(G_);if(K.length>1&&K.length<6)for(const L of K)for(const z of V267.card){put(L,z);if(ok(L)&&hits267(R)<=h0&&chop267(R)<=ch0)break;put(L,0);}}
+function lines267(I){const S=new Set();I.forEach(e=>{if(e.offsetHeight)S.add(Math.round(e.getBoundingClientRect().top));});return S.size;}
+function rows267(host,items,b,draw,n,fits){b._z267="";const L=lines267(items);if(L<=V267.rowMax)return;const wide=e=>e.scrollWidth>e.clientWidth+2,p=host.parentElement,cut=()=>{let k=wide(host)?9:0;if(p&&wide(p))k+=9;for(const i of items)if(i.offsetHeight)for(const e of i.querySelectorAll("*"))if(e.clientWidth>20&&wide(e))k++;return k;},c0=cut()/L;
+	for(let z=Math.min(V267.rowZ,L/V267.rows);z>1.06;z-=.09){host.style.zoom=z.toFixed(3);draw();if(fits()&&cut()/Math.max(1,lines267(items))<=c0+.01&&n()>1){b._z267=host.style.zoom;return;}}host.style.zoom="";draw();}
+function plate267(P){P.querySelectorAll(".pi114").forEach(p=>{const t=[...p.querySelectorAll(".ps114 .pq267")],R=[...p.querySelectorAll(".r62")];if(!t.length||!R.length)return;t.forEach(e=>e.style.display="");const q=t[0].getBoundingClientRect();if(R.some(r=>{const x=r.getBoundingClientRect();return x.top<q.bottom+4&&x.bottom>q.top&&x.left<q.right&&x.right>q.left;}))t.forEach(e=>e.style.display="none");});}
+function spot267(P){plate267(P);const b=P.querySelector(":scope > .zm267.fl267");if(!b)return;b.style.right="";const z=b.currentCSSZoom||1,R=P.getBoundingClientRect(),L=[];P.querySelectorAll("*").forEach(e=>{if(b.contains(e)||e.closest("svg")||e.childElementCount&&!e.matches("button")||!e.offsetWidth||!(e.matches("button,img")||e.textContent.trim()))return;const r=e.matches("button")?e.getBoundingClientRect():(()=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect();})();if(r.top<R.top+90*z&&r.width<R.width*.7&&getComputedStyle(e).visibility!=="hidden")L.push(r);});
+	const s=parseFloat(getComputedStyle(b).right)||64,free=()=>{const q=b.getBoundingClientRect();return !L.some(r=>r.left<q.right+6&&r.right>q.left-6&&r.top<q.bottom&&r.bottom>q.top);};for(let x=s;x<R.width/z*.8;x+=16){b.style.right=x+"px";if(free())return;}b.style.right="";}
+const MASS267={go:[.6,.8,.9],see:.02,stage:.15,law:.5,w:[2,1],loy:.25,tile:[170,150,132,116,104]};
+function v267Fix(){const V=G.v267=G.v267||{};V.home=V.home||0;["op","pl","vic","fb"].forEach(k=>{if(!V[k])V[k]={};});return V;}
+function house267(C){if(!C||!C.c||(G.v267||{}).home)return [];const P=G.fam22.p,M=men169();return M.filter(x=>x.rk>=5&&x.rk<9&&x.n!=="Luis Virelli"&&!P[x.n]&&!held169(x.n)&&crewStatus(x.n)!=="hurt"&&frac(G.seed,"mass267",C.wk,x.n)<MASS267.go[x.rk-5>1?2:x.rk-5]).sort((a,b)=>b.rk-a.rk||(a.n<b.n?-1:1));}
+function pews267(C){if(!C||!C.c)return [];const P=G.fam22.p,F=C.go.filter(n=>P[n]&&P[n].dd==null&&!held169(n)).map(n=>({n,rk:rk169(n),c:city169(n)}));return F.concat(house267(C)).filter(x=>x.rk>=5&&x.rk<9);}
+function seen267(n){return ((G.v169||{}).tr||[]).some(t=>t.n===n&&open169(t));}
+function see267(t){const c=caseOf(t.cid);return MASS267.see*(1+((c&&c.stage)||0)*MASS267.stage)*(t.law?MASS267.law:1);}
+function pew267(day,C){const V=G.v169;if(!V||!C||!C.c)return null;const S=pews267(C),named=new Set(V.tr.filter(open169).map(t=>t.n)),st=x=>{try{return reg107(x)||"";}catch(e){return "";}};
+	for(const t of V.tr.filter(t=>t.st==="open"&&t.rk>=5&&t.rk<=6&&S.some(x=>x.n===t.n))){if(frac(G.seed,"pew267",day,t.id)>=see267(t))continue;
+		const up=S.filter(x=>x.n!==t.n&&!named.has(x.n)&&(t.rk===5?x.rk===6:x.rk>6));if(!up.length)continue;const near=up.filter(x=>st(x.c)===st(t.c)),x=pick169(near.length?near:up,"pew267|"+day,1)[0],R=rkN169(x.rk,x.c),
+			c=case17Add("drug",`A detective at the back of the church saw ${x.n}, ${R}, share a pew with ${t.n}.`,MASS267.w[0]+MASS267.w[1]*x.rk,dist169(t.n),{title:(caseOf(t.cid)||{}).title,arrested:[]}),e=c&&c.ev[c.ev.length-1],
+			q={id:"w"+(++V.seq),n:x.n,rk:x.rk,c:x.c,by:t.n,brk:t.rk,w:"shared a pew with "+(pro169(t.n).him)+" at Sunday Mass",cid:c?c.id:t.cid,ev:e?e.id:"",d:day,st:"open",law:0,mass:1};
+		V.tr.push(q);log169(`⛪ A detective at Mass linked ${short22(t.n)} to ${x.n}, ${R}.`);alert({ic:"⛪",imp:1,cat:"law",title:"Seen at Mass: "+x.n,lines:[`A detective at the back of the church saw ${x.n}, ${R}, share a pew with ${t.n}.`,"The link is a side track of the case (Finances › Cases): answer it there."]});return q;}
+	return null;}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G&&dateOf(day).w===0)pew267(Math.floor(day),(G.v33||{}).ch);}catch(e){console.warn("v267 mass",e);}return r;};}
+{const _g=churchGo33;churchGo33=function(){const C=G.v33.ch,was=C&&C.luis;const r=_g.apply(this,arguments);try{if(!MAPWIN&&C&&!was&&C.luis)house267(C).forEach(x=>{if(frac(G.seed,"loy267",C.wk,x.n)<MASS267.loy)loyAdd46b(x.n,1);});}catch(e){console.warn("v267 mass",e);}return r;};}
+Object.assign(ACT81,{luis(){v102Fix(G);if(G.v102.mass){G.v102.mass=0;save();}else{G.v102.mass=1;churchGo33();save();}},house(){const V=v267Fix();V.home=V.home?0:1;save();},
+	give(k){const m=MS81.find(x=>x[0]===k&&x[1]==="t"),D=v81Fix(G).don;if(!m||D.got[k])return;const a=m[2]-D.tot;if(a>0){if(clean()<a){toast("The church takes clean money only.");return;}payClean(a);book14("church81",a);D.tot+=a;}won81(Math.floor(G.t));save();}});
+DEAL72.push(["#v-crew [data-gv81]",b=>{const m=MS81.find(x=>x[0]===b.dataset.gv81),D=v81Fix(G).don,a=m?m[2]-D.tot:0;if(!m||D.got[m[0]]||a<=0||clean()<a)return null;return {ic:m[3],kick:"THE CHURCH",title:m[4],who:"clean money",lines:[["Given so far",0],["Still to give",a]].slice(D.tot?1:1),pay:a,tiles:[["Given in all",money(m[2])],["Reward",m[5]],["Yours","for good"]],ok:"GIVE"};}]);
+function pw267(n,lab,cls){return `<button class="pw267 ${cls||""}" data-p24="${esc(n)}" data-tip="${esc(n)}"><span class="pf267">${face75(n)}</span><b>${esc(short22(n))}</b><small>${esc(lab)}</small>${seen267(n)?`<u class="eye267">👁 WATCHED</u>`:""}</button>`;}
+FILL79.pews267=p=>{const w=p.querySelector(".pws267");if(!w)return;for(const s of MASS267.tile){w.style.setProperty("--t267",s+"px");if(w.scrollHeight<=w.clientHeight+1)break;}};
+const OP267={love:91,step:10,up:8,down:1,cap:160,slack:10,mass:2,warm:[.4,1.2],plate:[0,0,1,1,2,3],drift:1,heat:1,gift:[3,5,8,12,18,25],ev:2,wed:40,blood:60,one:.25,show:14,start:[-10,20],go:[.85,.75]};
+const PC267=new Map();
+function fid267(n){if(!n||n==="Luis Virelli"||(G.fam22&&G.fam22.p[n]))return "";const p=pp88(n);return p&&p.fam&&p.fam!=="it"?p.fam:"";}
+function lraw267(id){const F=fam88(id);if(!F)return 0;const V=G.v267||{},P=(G.fam22||{}).p||{},S=OP267.start,k=G.seed+"|"+id+"|"+Object.keys(P).length;let w=PC267.get(k);if(w==null){w=Object.keys(P).some(n=>{const q=PB88.get(n);return q&&q.fam===id;})?OP267.wed:0;PC267.set(k,w);}
+	return clamp(Math.round(S[0]+frac(G.seed,"love267",id)*(S[1]-S[0]))+(((G.v88||{}).fr||{})[id]||0)*OP267.ev+((V.pl||{})[id]||0)+w,-100,100);}
+function love267(id){return Math.round(lraw267(id));}
+function lovAdd267(id,v){if(!v||!fam88(id))return;const V=v267Fix(),now=lraw267(id),to=clamp(now+v,-100,100);V.pl[id]=Math.round(((V.pl[id]||0)+to-now)*100)/100;}
+function warm267(id){const W=OP267.warm;return W[0]+frac(G.seed,"warm267",id)*(W[1]-W[0]);}
+function lovAll267(v){if(v)fams88().forEach(F=>lovAdd267(F.id,v>0?v*warm267(F.id):v));}
+const RAW267=rel44;rel44=function(a,b){const r=RAW267.apply(this,arguments);try{const L="Luis Virelli",x=a===L?b:b===L?a:"";if(!x||x===L)return r;const o=((G.v267||{}).op||{})[x]||0,id=fid267(x),l=id?love267(id):0;if(!o&&!l)return r;
+	const why=r.why.slice();if(o)why.push(["🤝 what Luis is to them",o]);if(l)why.push(["🔔 the family's love",l]);return {v:Math.round(Math.max(-100,Math.min(100,r.v+o+l))),why};}catch(e){return r;}};
+function loy267(n){return G.fam22.p[n]?trust22(n):G.crew.includes(n)?v10LoyOf(n):trustOf32(n);}
+function op267(n){try{return rel44(n,"Luis Virelli").v;}catch(e){return 0;}}
+function pull267(){const V=v267Fix(),S=new Set(G.crew);Object.keys(G.met||{}).forEach(n=>S.add(n));Object.values(G.fam22.p).forEach(p=>{if(p.dd==null)S.add(p.n);});S.delete("Luis Virelli");
+	S.forEach(n=>{if(fid267(n)||crewStatus(n)==="dead")return;const to=(loy267(n)-50)*2,v=op267(n),d=to>v?Math.min(OP267.up,Math.ceil((to-v)/OP267.step)):to<v-OP267.slack?-(to<0?Math.min(OP267.up,Math.ceil((v-to)/OP267.step)):OP267.down):0;if(d)V.op[n]=clamp((V.op[n]||0)+d,-OP267.cap,OP267.cap);});}
+function blood267(){const V=v267Fix();kills265().forEach(e=>{const id=fid267(e.vict);if(!id||V.vic[e.vict])return;V.vic[e.vict]=1;lovAdd267(id,-OP267.blood);});}
+function sun267(){const D=v81Fix(G).don;let v=D.wk>0?OP267.plate[D.lv]||0:0;try{if(heat64().lv==="hot")v-=OP267.heat;}catch(e){}fams88().forEach(F=>{const l=love267(F.id);lovAdd267(F.id,(v>0?v*warm267(F.id):v)-(l>0?OP267.drift/2:0));});}
+function friends267(){const S=new Set(G.crew),P=G.fam22.p;Object.keys(G.met||{}).forEach(n=>S.add(n));return [...S].filter(n=>{if(n==="Luis Virelli"||P[n]||fid267(n)||loy267(n)<OP267.love||op267(n)<OP267.love)return false;const k=kind40(n);return k!=="dead"&&k!=="minor"&&crewStatus(n)!=="dead";}).sort((a,b)=>op267(b)-op267(a)||(a<b?-1:1));}
+function parish267(){const P=G.fam22.p,O=[];fams88().forEach(F=>{if(love267(F.id)<OP267.love-65)return;[...F.g1,...F.g2.flatMap(x=>[x.p,x.sp]),...F.g3].forEach(p=>{if(!P[p.n]&&!dead88(p)&&op267(p.n)>=OP267.love)O.push(p.n);});});return O;}
+function come267(C,L,k){return !C||!C.c?[]:L.filter(n=>!held169(n)&&crewStatus(n)!=="hurt"&&frac(G.seed,"mass267",C.wk,n)<OP267.go[k]);}
+function news267(){const V=v267Fix(),day=Math.floor(G.t),A=[];friends267().forEach(n=>{if(V.fb[n]==null){V.fb[n]=day;A.push("🍷 "+n+": loyalty "+Math.round(loy267(n))+", opinion +"+op267(n));}});const Q=new Set(parish267().map(fid267));Q.forEach(id=>{if(V.fb[id]==null){V.fb[id]=day;A.push("🔔 The "+fam88(id).sur+" family");}});
+	if(A.length)alert({ic:"⛪",imp:0,cat:"crew",title:"New in our pews",lines:A.slice(0,8)});}
+function pill267(id){const l=love267(id);return `<em class="lv267 ${l>=OP267.love?"g":l>=20?"m":l<=-10?"r":""}" data-tip="How this family feels about us, from −100 to +100. Mass, the plate, gifts, feasts and a wedding raise it; heat and their blood lower it.">♥ ${l>0?"+":l<0?"−":""}${Math.abs(l)}</em>`;}
+function ring267(n){const v=op267(n);return ring40((v+100)/2,"OPINION",v>=70?"#4f8a46":v>=0?"#c9a24a":"#b5281f").replace(/(<text[^>]*>)[^<]*/,(m,a)=>a+(v>0?"+":"")+v);}
+{const _s=ACT53B.soc;ACT53B.soc=(n,k)=>{const id=fid267(n),a=id?(G.v44.rel[key44(n,"Luis Virelli")]||0):0,r=_s(n,k);if(id)lovAdd267(id,((G.v44.rel[key44(n,"Luis Virelli")]||0)-a)*OP267.one);return r;};}
+{const _g=churchGo33;churchGo33=function(){const C=G.v33.ch,was=C&&C.luis;const r=_g.apply(this,arguments);try{if(!MAPWIN&&C&&!was&&C.luis)lovAll267(OP267.mass);}catch(e){console.warn("v267 love",e);}return r;};}
+{const _w=won81;won81=function(){const g=v81Fix(G).don.got,had=Object.keys(g);const r=_w.apply(this,arguments);try{if(!MAPWIN)MS81.filter(m=>m[1]==="t").forEach((m,i)=>{if(g[m[0]]!=null&&!had.includes(m[0]))lovAll267(OP267.gift[i]);});}catch(e){console.warn("v267 love",e);}return r;};}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G){const d=dateOf(day);if(d.w===0){blood267();sun267();}if(d.d===1)pull267();if(d.w===0||d.d===1)news267();}}catch(e){console.warn("v267 opinion",e);}return r;};}
+/* ===================== end v267 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -50993,68 +51095,9 @@ button.pl81c{cursor:pointer}button.pl81c:hover{border-color:#e2c271}
 .mu81{font:italic 14px/1.4 Georgia,serif;color:#e4d6b4;margin:4px 0}
 .dt81{min-height:0;overflow:hidden}.dt81 .tdl33{margin:0}
 .ch81w{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:14px;min-height:440px}
-.nvw81{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.nv81{position:relative;flex:none;width:1540px;height:640px;box-sizing:border-box;display:grid;grid-template-rows:72px minmax(0,1fr) 72px;border:10px solid #5d5148;border-radius:22px 240px 240px 22px / 22px 50% 50% 22px;background:repeating-conic-gradient(#3b2d23 0 25%,#32251c 0 50%) 0 0/52px 52px;box-shadow:inset 0 0 0 4px #2a211b,inset 0 0 110px #000d,0 10px 30px #000c;overflow:hidden}
-.wl81{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 300px 0 60px;background:linear-gradient(#4d423a,#3a302a)}
-.wl81.t{border-bottom:3px solid #6b5d50}.wl81.b{border-top:3px solid #6b5d50}
-.pt81{position:relative;width:60px;height:42px;border:3px solid #c9a24a;box-shadow:0 2px 6px #000a,inset 0 0 0 1px #6b4a12}
-.pt81 i{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#f1d9a8 0 11%,transparent 12%),radial-gradient(ellipse at 50% 100%,#2a160c 0 38%,transparent 40%),linear-gradient(#27406b,#6b2a2a)}
-.pt81.c2 i{background:radial-gradient(circle at 38% 36%,#f1d9a8 0 10%,transparent 11%),radial-gradient(circle at 64% 44%,#e8caa0 0 9%,transparent 10%),linear-gradient(#5a3a16,#2a3a1a)}
-.pt81.c3 i{background:radial-gradient(circle at 50% 40%,#ffe9a8 0 16%,#c9a24a55 17% 30%,transparent 31%),linear-gradient(#6b1c20,#2a0d10)}
-.pt81.c4 i{background:radial-gradient(circle at 50% 34%,#f1d9a8 0 10%,transparent 11%),linear-gradient(90deg,transparent 46%,#3a1e0e 46% 54%,transparent 54%),linear-gradient(#7a6a48,#3a3020)}
-.pt81.c5 i{background:radial-gradient(circle at 44% 40%,#f1d9a8 0 10%,transparent 11%),radial-gradient(ellipse at 50% 90%,#f6eed8 0 30%,transparent 32%),linear-gradient(#1c3a4a,#14202a)}
-.pt81 b{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font:700 10px Georgia,serif;color:#e2c271}
-.wl81.b .pt81 b{bottom:auto;top:-16px}
-.sg81{width:36px;height:54px;border:3px solid #2a211b;border-radius:18px 18px 3px 3px;background:conic-gradient(from 20deg,#b3261e,#e0a13a,#2e7d5a,#2a5fa8,#7a3a9a,#b3261e);box-shadow:0 0 16px 4px #e0a13a55,inset 0 0 0 1px #000}
-.sg81.g2{background:conic-gradient(from 140deg,#2a5fa8,#7fae4a,#e0a13a,#b3261e,#2a5fa8);box-shadow:0 0 16px 4px #2a5fa855,inset 0 0 0 1px #000}
-.sg81.g3{background:conic-gradient(from 260deg,#7a3a9a,#b3261e,#e2c271,#2e7d5a,#7a3a9a);box-shadow:0 0 16px 4px #7a3a9a55,inset 0 0 0 1px #000}
-.sx81{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#f1ece2 0 34%,#b9b0a2 36% 58%,#6b6258 60%);box-shadow:0 0 0 2px #c9a24a,0 0 14px #f0d58a66,0 3px 8px #000a}
-.sx81 i{font-style:normal;font-size:15px;color:#6b4a12}
-.vr81{width:92px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px 8px;justify-items:center;padding:8px 8px;border-radius:6px;background:linear-gradient(#1c1612,#0f0b09);box-shadow:0 0 0 2px #4a3a2a,0 0 22px 6px #ffb43a33}
 .fl81c{display:inline-block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#fff6c9 0 25%,#ffc94a 45%,#ff7a1a 70%,transparent 72%);box-shadow:0 0 9px 3px #ffb43a99;animation:flick81 1.7s ease-in-out infinite alternate}
 .fl81c:nth-child(2n){animation-duration:1.3s;animation-delay:-.4s}.fl81c:nth-child(3n){animation-duration:2.1s;animation-delay:-1.1s}.fl81c:nth-child(5n){animation-duration:1.1s;animation-delay:-.7s}
-.fl81c.r{background:radial-gradient(circle,#ffd0c9 0 25%,#ff4a3a 50%,#a80f0f 72%,transparent 74%);box-shadow:0 0 10px 4px #ff3a2a88}
 @keyframes flick81{0%{opacity:.62;transform:scale(.82) translate(0,0)}35%{opacity:1;transform:scale(1.12) translate(.5px,-.5px)}70%{opacity:.8;transform:scale(.94) translate(-.5px,0)}100%{opacity:1;transform:scale(1.18) translate(0,-.6px)}}
-@keyframes glow81{0%{opacity:.16}100%{opacity:.42}}
-.lt81{position:absolute;z-index:1;width:230px;height:130px;border-radius:50%;filter:blur(22px);pointer-events:none;animation:glow81 7s ease-in-out infinite alternate}
-.lt81.a{left:300px;top:80px;background:radial-gradient(ellipse,#e0a13a,#b3261e 55%,transparent 72%)}
-.lt81.b{left:860px;top:80px;background:radial-gradient(ellipse,#2a5fa8,#7fae4a 55%,transparent 72%);animation-delay:-3s}
-.lt81.c{left:300px;bottom:80px;background:radial-gradient(ellipse,#7a3a9a,#b3261e 55%,transparent 72%);animation-delay:-5s}
-.lt81.d{left:860px;bottom:80px;background:radial-gradient(ellipse,#e2c271,#2e7d5a 55%,transparent 72%);animation-delay:-1.5s}
-.nb81{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr) 360px;min-height:0}
-.dz81{position:relative;z-index:2}
-.door81{position:absolute;left:-6px;top:50%;margin-top:-34px;width:26px;height:68px;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#3a1e0e,#6b3d1e);box-shadow:0 0 0 2px #c9a24a;font-size:0}
-.font81{position:absolute;left:58px;top:26px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#8fc4e6 0 44%,#d9d2c4 46% 70%,#8a8072 72%);box-shadow:0 3px 8px #000a}
-.conf81{position:absolute;left:14px;bottom:18px;width:64px;height:44px;border-radius:5px;background:linear-gradient(#5a3418,#3a1e0e);box-shadow:0 0 0 2px #2a160a,0 3px 8px #000a;display:flex;align-items:center;justify-content:center;color:#c9a24a;font-size:20px}
-.pw81{position:relative;display:flex;gap:6px;align-items:stretch;padding:12px 6px;min-width:0}
-.ai81{position:absolute;left:-110px;right:-150px;top:50%;height:46px;margin-top:-23px;background:linear-gradient(#7a1418,#5a0d10);box-shadow:inset 0 3px 0 #c9a24a,inset 0 -3px 0 #c9a24a,0 0 14px #0008}
-.pc81{position:relative;z-index:2;flex:1;min-width:0;display:flex;flex-direction:column;gap:58px}
-.bn81{flex:1;width:26px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;border-radius:5px;background:linear-gradient(90deg,#4a2a12,#7a4a24 45%,#5a3418);box-shadow:3px 0 0 #2a160a,0 3px 8px #0009}
-.hd81{flex:none;display:block;width:36px;height:36px;border-radius:50%;box-sizing:border-box}
-.hd81.f{padding:0;border:0;overflow:hidden;background:#1a100c;box-shadow:0 0 0 2px #e2c271,0 2px 6px #000;cursor:pointer}
-.hd81.f svg{width:100%;height:100%;display:block}
-.hd81.f.lu{box-shadow:0 0 0 3px #7fae4a,0 0 12px #7fae4a99}.hd81.f.no{box-shadow:0 0 0 3px #fff,0 0 10px #fff8}
-.hd81.f:hover{box-shadow:0 0 0 3px #fff,0 0 12px #e2c271}
-.hd81.f.sw{display:inline-block;width:16px;height:16px;vertical-align:-3px;background:#3a2418}
-.hd81.p1,.hd81.p2,.hd81.p3,.hd81.p4,.hd81.p5{width:26px;height:26px;margin:5px;background:radial-gradient(circle at 60% 50%,#2a1c14 0 46%,#6b6258 48%);box-shadow:-6px 0 0 -1px #4a4038,0 2px 4px #000a;opacity:.9}
-.hd81.p2{background:radial-gradient(circle at 60% 50%,#8a8a8a 0 46%,#4a4a52 48%);box-shadow:-6px 0 0 -1px #33333a,0 2px 4px #000a}
-.hd81.p3{background:radial-gradient(circle at 60% 50%,#5a3a1c 0 46%,#7a5a48 48%);box-shadow:-6px 0 0 -1px #5a3a30,0 2px 4px #000a}
-.hd81.p4{background:radial-gradient(circle at 60% 50%,#1a1a1a 0 46%,#3a4a5a 48%);box-shadow:-6px 0 0 -1px #2a3642,0 2px 4px #000a}
-.hd81.p5{background:radial-gradient(circle at 60% 50%,#c9c2b4 0 46%,#5a4a52 48%);box-shadow:-6px 0 0 -1px #42363c,0 2px 4px #000a}
-.hd81.e{visibility:hidden}
-.lg81 .hd81{display:inline-block;margin:0 4px 0 0;vertical-align:-6px;width:18px;height:18px;box-shadow:none}
-.az81{position:relative;z-index:2;background:linear-gradient(90deg,transparent 0 34px,#ffffff0b 34px 70px,#ffffff16 70px)}
-.rail81{position:absolute;left:14px;top:26px;bottom:26px;width:7px;border-radius:3px;background:linear-gradient(#c9a24a,#c9a24a 38%,transparent 38% 62%,#c9a24a 62%)}
-.amb81{position:absolute;left:52px;top:64px;width:40px;height:40px;border-radius:8px 8px 20px 20px;background:linear-gradient(#5a3418,#3a1e0e);box-shadow:0 0 0 2px #c9a24a,0 3px 8px #000a;display:flex;align-items:center;justify-content:center;font-size:18px}
-.pr81{position:absolute;left:104px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 62% 50%,#d9c9a8 0 24%,#2e7d5a 26% 62%,#f6eed8 64%);box-shadow:0 0 0 2px #c9a24a,0 3px 8px #000a}
-.sv81{position:absolute;left:112px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 62% 50%,#3a2418 0 30%,#f6eed8 32%);box-shadow:0 2px 5px #000a}
-.sv81.a{top:128px}.sv81.b{bottom:128px}
-.at81{position:absolute;left:166px;top:50%;margin-top:-108px;width:58px;height:216px;border-radius:5px;background:linear-gradient(90deg,#fbf6ea,#e9dcc0);box-shadow:0 0 0 3px #c9a24a,0 0 30px 6px #ffb43a33,0 5px 14px #000b;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
-.at81 b{font:900 30px Georgia,serif;color:#b08a35}
-.tab81{position:absolute;left:252px;top:50%;margin-top:-24px;width:34px;height:48px;border-radius:17px 17px 4px 4px;background:linear-gradient(#f0d58a,#b08a35);box-shadow:0 0 0 2px #6b4a12,0 0 16px #f0d58a88;display:flex;align-items:flex-start;justify-content:center}
-.tab81 .fl81c{margin-top:-14px}
-.flw81{position:absolute;left:238px;font-size:24px}.flw81.a{top:120px}.flw81.b{bottom:120px}
-.crx81{position:absolute;right:2px;top:50%;margin-top:-44px;font:900 74px/88px Georgia,serif;color:#f0d58a;text-shadow:0 0 22px #ffb43a,0 3px 6px #000}
 .sm81{margin:0;padding:10px 14px;border-left:4px solid #c9a24a;background:#170f0dcc;font:italic 16px/1.45 Georgia,serif;color:#f6eed8}
 .cn81b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cn81b span{padding:4px 6px;border:1px solid #6b5a3a;border-radius:6px;background:#140d0a;font:12px Georgia,serif;color:#cdb991;text-align:center}.cn81b b{display:block;font:700 17px "Didot",Georgia,serif;color:#f0d58a}
 .big81{font-size:17px!important;padding:12px 14px!important;letter-spacing:1px}
@@ -51082,7 +51125,7 @@ button.pl81c{cursor:pointer}button.pl81c:hover{border-color:#e2c271}
 .hd81b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 6px;border:1px solid #c9a24a;border-radius:6px;background:#1a120d;color:#e2c271;cursor:pointer}
 .hd81b b{font:700 10px Georgia,serif;letter-spacing:1px}
 .hm81{flex:none}
-@media (prefers-reduced-motion:reduce){.fl81c,.cd81f,.lt81{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.fl81c,.cd81f{animation:none!important}}
 .dp81{margin-top:auto;padding:10px 12px;border:1px solid #c9a24a;border-radius:8px;background:linear-gradient(#2a1c12,#170f0b);min-height:0}
 .dp81 h4{margin:0 0 7px;font:700 12.5px Georgia,serif;letter-spacing:2px;color:#e2c271}
 .db81{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
@@ -52245,9 +52288,6 @@ body.v47 #ch33.in33{transition:transform .4s}
 .view.page .pp102 a{flex:none;white-space:nowrap}
 :is(.view.page,#modal,#dpanel) button:disabled,:is(.view.page,#modal,#dpanel) button[aria-disabled="true"]{opacity:.5!important;filter:grayscale(.9)!important;cursor:not-allowed!important;background:#3a3430!important;border-color:#6b625a!important;color:#c8bdb0!important;box-shadow:none!important;animation:none!important}
 body.v47 .view.page :is(small,.small,.muted):not(.tv26){font-size:max(14px,.92em)!important}
-@media (min-width:1900px){body.ts115 .page{zoom:1.403}body.ts130 .page{zoom:1.586}}
-@media (max-width:1899px){body.ts115 .page{zoom:1.15}body.ts130 .page{zoom:1.3}}
-.ts102c p{display:flex;align-items:center;gap:6px}
 /* end v102 css */
 /* v103: the tabs regrouped — group labels, the switch in the title row, Start here, Menu comfort */
 body.v47 .view.page .lc-header .sec102 .gl103{font:700 10px/1 "Courier New",Courier,monospace;letter-spacing:1px;color:#c9a24a;margin:0 2px 0 10px;white-space:nowrap}
@@ -55616,6 +55656,70 @@ body.rm103 .cd244,body.rm103 .big244,body.rm103 #modal .pop.fl114 .bt114.rd244{a
 .view.page .tt266 td{padding-top:2px!important;padding-bottom:2px!important}
 #v-ops details.dp36{margin-top:3px;margin-bottom:3px}#v-ops details.dp36>summary{padding-top:4px;padding-bottom:4px}#v-ops .dpb36{padding-top:4px;padding-bottom:4px}#v-ops .dpb36 td{padding-top:3px;padding-bottom:3px}#v-ops .dpb36 h4{margin:2px 0 4px}
 /* end v266 css */
+/* v267: 14 px, titles 16, one zoom */
+:where(.page,#modal,#dpanel,#deal72) :where(h1,h2,h3,h4,h5){font-size:16px}
+.zm267{display:inline-flex;align-items:center;flex:none;border:1px solid #80633e;border-radius:8px;background:#1a1210;overflow:hidden;color:#efe2c8;font-size:14px;line-height:1;user-select:none}
+.zm267 button{all:unset;cursor:pointer;width:32px;height:32px;text-align:center;font-size:18px;color:#ffd970}
+.zm267 button:hover{background:#4a1a1a}.zm267 button:disabled{opacity:.35;cursor:default}.zm267 button:focus-visible{box-shadow:inset 0 0 0 2px #ffd970}
+.zm267 b{min-width:48px;text-align:center;cursor:pointer;font-size:14px}
+.lc-header>.zm267{position:absolute;right:14px;top:12px;z-index:3}
+.hd62>.zm267,.head>.zm267{margin-left:auto;margin-right:8px}.hd62>.zm267+.x62{margin-left:0!important}
+.zm267.fl267{position:absolute;right:64px;top:14px;z-index:9}
+body.v47 .view.page{top:120px}
+:where(.page,#modal,#dpanel,#deal72){font-size:14px}
+:is(#modal,.page) :is(.kt104,.rt198>b,.rk62t b,.kp242w>b,.sn35,.r62>b,.nc64>b,.tl239>b,.nb40>b,.net64>b,.cy81>b,.tb76>b,.nil85,.lockbox,.pp242 b,.tot43b,.tk43b h2,.bl46c>b){font-size:16px!important}
+.q267{display:none!important}
+.hl267{display:flex;flex-wrap:wrap;justify-content:inherit;gap:2px 16px;margin-top:4px;font-size:18px;font-weight:700;letter-spacing:0;color:#f1e6cf}.tc94 .hl267,.tg92 .hl267{justify-content:center}
+.bx100{display:flex;align-items:center;gap:10px;min-height:38px;padding:4px 10px}.bx100 .bi100{font-size:18px;width:24px}.bx100 b{flex:1;font-size:14px}.bx100 em{letter-spacing:.04em;font-weight:700}
+.bc100{overflow:auto}.bc100 .bx100{flex:0 1 74px}.bx100 b,.bx100 em{font-size:18px!important}.bx100 .bi100{font-size:26px!important;width:34px}
+.tt94 b{font-size:26px!important}
+.tr94.d1 .rw94{min-height:var(--rh267,0);flex:0 0 auto}.jp94{grid-template-columns:minmax(0,1180px) minmax(0,1fr) 430px}
+:is(#modal,.page) .py242>b{font-size:24px!important}.rw94{align-content:center}.rw94>*{align-self:center}.z267r .rc82{zoom:1.3}.rf82 button{letter-spacing:0!important;font-family:var(--serif,Georgia),serif!important;padding-left:6px!important;padding-right:6px!important}
+#modal .pop.ti267{width:min(2200px,calc(97vw/var(--pz267,1)))!important;max-width:min(2200px,calc(97vw/var(--pz267,1)))!important}#modal .pop.k112.ti267 .art{height:175px!important}
+#modal .pop.ti267 :is(.ka111b,.kk111){display:none!important}
+.pl45 .pulse45{position:static;display:inline-block;margin:0 0 3px}
+#modal th{white-space:normal}
+.zm267.mn267{float:right}
+:where(.page,#modal) button{font-size:14px}
+.tree22 .pc22.jb110 .jl110 .jx110{font-size:calc(14px*1.12)!important}
+#modal .co114 .of62 .who62{flex-direction:column;align-items:stretch;gap:0;line-height:1.2}#modal .co114 .of62 .who62 :is(b,small){flex:none;max-width:100%}
+#modal .pt75{height:calc(100vh/var(--pz267,1) - 150px)!important}
+#v-crew .ml81 *{font-family:var(--serif,Georgia),serif!important;letter-spacing:0!important}
+.ch81w{grid-template-columns:minmax(0,1fr) 560px!important}
+.pws267{--t267:132px;min-width:0;min-height:0;overflow:hidden auto;padding:14px 20px;border:1px solid #6b5a3a;border-radius:10px;background:radial-gradient(60% 40% at 50% 0,#e2a13a2e,transparent 70%),radial-gradient(30% 50% at 0 60%,#2a5fa81f,transparent 70%),radial-gradient(30% 50% at 100% 60%,#b3261e24,transparent 70%),linear-gradient(#1f1410,#120b08)}
+.cn267{display:flex;align-items:center;justify-content:center;gap:16px;padding:2px 0 8px;color:#f0d58a}.cn267 b{font-size:26px!important;text-shadow:0 0 14px #ffb43a}
+.ph267{display:flex;align-items:center;gap:12px;margin:8px 0 10px;padding-bottom:6px;border-bottom:1px solid #6b5a3a;font:700 16px var(--serif,Georgia),serif;letter-spacing:.12em;color:#e2c271}.ph267 u{text-decoration:none;color:#f6eed8;letter-spacing:0;font-size:20px}
+.pg267{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--t267),1fr));gap:12px 10px;margin-bottom:12px}
+.pw267{all:unset;position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center;cursor:pointer}
+.pf267{width:calc(var(--t267)*.62);height:calc(var(--t267)*.72);border:3px solid #c9a24a;border-radius:999px 999px 8px 8px;overflow:hidden;background:#2c1f18;box-shadow:0 4px 12px #000a;transition:transform .15s}.pf267>*{width:100%;height:100%;object-fit:cover;display:block}
+.pw267:hover .pf267{transform:translateY(-3px)}.pw267.lu .pf267{border-color:#7fae4a}.pw267.no .pf267{border-color:#fff}.pw267.hs .pf267{border-color:#c0453c}
+.pw267 b{font:700 14px/1.2 var(--serif,Georgia),serif;color:#f6eed8}.pw267 small{font:14px/1.2 var(--serif,Georgia),serif;color:#cdb991}.eye267{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:1px 8px;border:1px solid #c2463a;border-radius:99px;background:#3a1210;color:#ffb3a8;font:700 14px/1.3 var(--serif,Georgia),serif;text-decoration:none;white-space:nowrap}
+.pw267.fr .pf267{border-color:#c98ab4}.pw267.pa .pf267{border-color:#6fa0c9}.pw267:is(.fr,.pa) small{color:#e9a9c4;font-weight:700}.hf267{display:grid;gap:0 26px}.hf267>div{min-width:0}.mo267{align-self:center;min-height:44px}
+.fh88 .if84{position:static!important;flex:none}.fs88{gap:6px 4px!important;align-content:flex-start}.sc88{--t267:92px;flex-direction:column;align-items:center!important;gap:2px!important;width:84px;padding:4px 0!important;border-radius:8px!important}.sc88 .pf267{width:54px;height:62px;border-width:2px}.sc88.f .pf267{border-color:#c98ab4}.sc88.m .pf267{border-color:#6fa0c9}.sc88 b{max-width:84px;white-space:nowrap;letter-spacing:-.25px;line-height:1.1}.fs88:not(:has(.sc88:nth-child(5))) .pf267{width:70px;height:88px}.fc88:has(.sc88:nth-child(5)) .pf267{height:60px}
+.pv105 .tr105{gap:1px}.pv105 .tr105 .mi105{width:30px;height:33px}.pv105 .tr105 .mf105.me .mi105{width:36px;height:40px}.pv105 .tr105 .vl105{height:4px}.rg82 .pb82{flex:1 0 22px!important;max-height:46px}.rg82 .rc82:has(.pb82) .pb82 u{font-size:16px}
+.pl88g{overflow-y:auto;overflow-x:hidden;align-content:start}
+.fh88 em.lv267{padding:1px 9px;border:1px solid #6b5a3a;border-radius:99px;color:#e4d6b4;font-size:14px;font-weight:700;white-space:nowrap}.fh88 em.lv267.g{border-color:#7fae4a;color:#cfeaa8}.fh88 em.lv267.m{border-color:#c9a24a;color:#f0d58a}.fh88 em.lv267.r{border-color:#c2463a;color:#ffb3a8}
+.fr49{grid-template-columns:122px minmax(0,1fr)!important}.pc49{width:112px!important}.pc49 b{white-space:normal!important;max-width:106px!important;text-align:center;line-height:1.1!important}.fr49 .pc49 small{display:none}
+.sw267{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st267{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:8px 14px;border:1px solid #6b5a3a;border-radius:8px;background:#1a120d;color:#e4d6b4;cursor:pointer}.st267 i{grid-row:1/3;font-style:normal;font-size:24px}.st267 b{font:700 14px var(--serif,Georgia),serif;letter-spacing:.08em}.st267 em{all:unset;font:14px var(--serif,Georgia),serif;color:#cdb991}.st267.on{border-color:#a8d47a;background:linear-gradient(160deg,#3a4614,#22301a)}.st267.on em{color:#d8f0b8}
+.dp81{margin-top:0!important}.dp81 h4+.ml81{margin-top:0}.ds81+h4{margin-top:10px}.ml81{gap:6px!important}button.mr81{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px;align-items:center;padding:6px 10px 8px;border:1px solid #c9a24a;border-radius:6px;background:linear-gradient(#2e2014,#1a110c);overflow:hidden;cursor:pointer}button.mr81:hover{border-color:#f0d58a;background:#3a2816}button.mr81:disabled{opacity:.55;cursor:default}div.mr81{padding:6px 10px 8px}.mr81 b{white-space:normal!important;font-size:14px!important;line-height:1.15}.de81.ok{color:#d8f0b8}
+#modal .co114 .of62{min-height:44px}#modal .co114 .of62 .c62{font-size:calc(14px*1.06)!important}
+#modal .ch46o{width:min(900px,100%)}
+.rg82 .rh82,.rg82.w1 .rh82,.rg82.w2 .rh82{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:start}.rg82 .rh82>.rk82,.rg82 .rh82>.em82{align-self:center}.rg82.w1 .rl82,.rg82 .rl82,.rg82.w2 .rl82{grid-column:4!important;grid-row:1;justify-self:end;align-self:start;font-family:var(--serif,Georgia),serif;letter-spacing:.03em}.pb82 u{font-family:var(--serif,Georgia),serif}
+.pg94 .rr94{grid-template-columns:repeat(3,minmax(0,1fr))}.pg94 .rg94{min-width:0}.pg94 .rg94 span{letter-spacing:.02em}
+.dp267{align-self:flex-end;margin:6px 8px 0}
+.hl267 span{font:inherit!important;letter-spacing:0!important}
+body.v47 #tabs button[data-lb102]::after{font:400 14px/1 var(--serif,Georgia),serif;letter-spacing:0;margin-top:2px;text-transform:none}
+body.v47 #top #info47 .stat>span,#top .stat small,#top .stat i,#top .stat.rep28 b.st102 small,#top .stat.rep28 b.st115 small,#top .stat.heat67 b span,#need64 .nd64.sq98.w102 .nw102,#need64 .aw122 small{font-family:var(--serif,Georgia),serif!important;font-size:12.18px!important;letter-spacing:0!important;text-transform:none!important}
+body.v47 #top #info47 .stat>span{margin-bottom:0;line-height:1.05}
+#ms78{max-height:71px}
+#top .stat>b,#top .stat.rep28 b.st102 em,#top .stat.rep28 b.st115 em{font-size:13.92px!important}
+#need64 .nd64.sq98.w102 .nw102{max-width:72px;font-weight:600}
+#ms78 b{font-size:14px!important;letter-spacing:0;text-transform:none}#ms78 i{font-size:14px}
+#dock47 #date b{font-size:16px}#dock47 #date span{font-size:14px;font-family:var(--serif,Georgia),serif}
+#timectl button,#logbtn,#dock47 .tbtn{font-size:14px}#logbtn i{font-size:14px}
+#legend{zoom:1;font-size:14px}#toast{font-size:14px}
+#tip{font-size:calc(14px*var(--z267,1));max-width:calc(440px*var(--z267,1));line-height:1.45;padding:9px 13px}
+/* end v267 css */
 
 
 
