@@ -964,3 +964,9 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v258 (moved from the handover, Session 122)
 
 **v258 (Session 120; on the work branch, not in `main`) — the threads, part two of the story plan.** Every path card is a cord of three to five knots: pull it with one of ours (a few days, for free), with money or with a favour. The last knot is a scene with two ends, and what it leaves stays: a boat that brings two kilos a month, a house, a friend for good, a trick, a trophy. Eleven pairs of threads can meet. Who dies is followed by a real person. No alert: a candle with a red cord. 📖 THE STORY SO FAR has the leaves 🧵 THREADS and 🎁 WHAT STAYED (`python3 tools/codemap.py v258`).
+
+## Moved from the handover with v262 (Session 123)
+
+**v259 (Session 121) — the missions, the chapters and the cities come back; the story plan is built whole.** What you do not choose in a chapter (80 scenes) or a city step (14) sleeps and returns with a person of its own; left again, a messenger brings it, dearer. A job you skip moves house or a rival has it; one that failed comes back with more guards and a better prize; a contract comes back dearer; whoever you spared or paid well brings the next job himself. A city's next poster is a candle on the maps, no alert. The book has leaves for stories, chapters, cities, jobs (`python3 tools/codemap.py v259`).
+
+**v260 (Session 122) — the last gaps of the plans, and fourteen faults.** The two plans were read against the game line by line: crews with a name and a banner, sets of trophies, bodies and stolen loads in the Crime Book, seven kinds of proof, defectors, the talker's table, cards that turn and burn, a last picture for a perfect job. The worst fault: a small event nobody could pay for held the day for ever; the worst for money: an answer on a poster could work on a copy (`python3 tools/codemap.py v260`).

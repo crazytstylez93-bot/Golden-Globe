@@ -53,7 +53,7 @@ A fight never runs on a clock, asks at most three clicks, and old saves and runn
 | 1 One strength | "ok" | built (v262) |
 | 2 The night in three moments | "no I want to do 1 preparation and then get the outcome" | dropped; golden rule 4 stays: jobs are sent, not played |
 | 3 Storm, flank, hold; 9 The ground | no answer | left out: they need cards during the fight |
-| 4 Only big fights call you | "idk what you mean" | explained again; with idea 2 gone only THEIR attacks on us are left: small ones the leader on the spot answers, big ones ask us [PROPOSED] (v263) |
+| 4 Only big fights call you | "idk what you mean" | explained again; with idea 2 gone only THEIR attacks on us are left: small ones the leader on the spot answers, big ones ask us (his yes, v263) |
 | 5 Every man his card | "should be all ready able in jobs and heists" | it is: roles, job skills (v132), talents (v254); nothing new, the strength counts them |
 | 6 Nerve | next to the success chance, a number that changes; a well-known gang makes our men nervous; as our name grows it goes down; it can turn a success into a loss | built (v262) |
 | 7 Wounds | "ok" | built (v263) |
@@ -71,11 +71,17 @@ A fight never runs on a clock, asks at most three clicks, and old saves and runn
 4. Saved teams: men, roles, gear, vehicles and disguises under a name ("Trap Raid Team"); one click fills the plan; somebody away, hurt or dead is shown and the best free one is offered. GO stays his click.
 5. The three alert kinds in one monthly line.
 6. Measured again with `balance.js`: nerves and +12 together must not choke the small start.
+7. The boat comes in the purity we have made, at a quarter under the market of that purity; La Cattedrale sells to Bone 17 in the purity it really is and he chooses the price when he makes a corner crew (his word, 2026-12-25).
+
+**Built whole in v262 (2026-12-25).**
 
 **Session 2 = v263, after the job.**
 1. When the smoke clears: one card after a job that met people: spare, take one along (he goes to a cell, the prisoners' system), leave a message, lay the scene (v246). A default can be set in the saved team.
 2. Wounds: a graze, hurt, badly hurt (a doctor or a scar), dead; on both sides, after good jobs too, seldom.
 3. The rival's case: one place for every file we pushed onto somebody (tip and false scene), with only what we know: the stage always (it is in the papers), the chance, the judge and the lawyer only through an ear, a paid officer or scouting. Their lawyer: bribe, threaten, or leave alone; each can go wrong and tell them who did it.
-4. Their attacks: small ones the leader answers, big ones ask us (idea 4, waits for his yes).
+4. **Their small attacks (his yes, 2026-12-25: "2 yes but only small ones"):** the man on the spot handles them, but the alert still comes and names the corner, and losses, wins, grudge, reputation and respect count. The lieutenant may let 1 to x attacks stack up and settle it himself, by his traits, his temper and his reputation. If they want that gang hit back, they ask for a sit-down like ours: not with the enemy but with their commander, the made men and the capo of that region.
+5. **Luis stays out of sight:** his vote counts from a distance, he need not sit at that table ("The less he's seen the better"). Only made men, capo, consigliere and underboss of the criminal side know him; the rest goes through the underboss, capo, made men, Bone Crowns and Commanders, and the consiglieres, who are in contact with each other and with the other positions of La Cattedrale.
+
+**After v263, a talk, no building:** how the positions of Bone 17 and La Cattedrale are connected, who stands above whom, and who may know about whom.
 
 **Not in these two:** THE WAR (the long plan).

@@ -48,7 +48,7 @@ r=await p.evaluate(()=>{const T=HSBY92[__T94],P=planOf92(T.id);ui94("r").t=T.id;
 	const m2=$("#modal.on .pl94p");m2.querySelector('[data-og94="plan"]').click();o.open=!!$("#modal.on .pl94p .gi94");$("#modal.on .pl94p").querySelector('[data-sp94="ally"]').click();o.tabA=!!$("#modal.on .pl94p [data-al94]");
 	$("#modal.on .pl94p").querySelector('[data-sp94="frame"]').click();o.tabF=!!$("#modal.on .pl94p [data-fm94]");const md=$("#modal.on .p62")||$("#modal.on .pl94p");const rc=md.getBoundingClientRect();o.fit=rc.bottom<=innerHeight+1&&rc.top>=-1;o.why=why92(T,P);o.ok=[o.crew1,o.esc,o.open,o.tabA,o.tabF,o.fit].join(",");
 	$("#modal.on [data-bk94]").click();o.closed=!$("#modal.on .pl94p");o.page=!!$("#v-missions .jp94");return o;});
-ok(!r.none&&r.steps>=9&&r.ally&&r.frame&&r.rings===7&&r.groups>=3,"PLAN opens the plan window: "+r.steps+" steps (allies and frame among them), 7 rings, the bill in "+r.groups+" groups");
+ok(!r.none&&r.steps>=9&&r.ally&&r.frame&&r.rings===9&&r.groups>=3,"PLAN opens the plan window: "+r.steps+" steps (allies and frame among them), 9 rings (v262: nerves, all in all), the bill in "+r.groups+" groups");
 ok(r.crew0!=="ok"&&r.crew1==="ok"&&r.esc!=="no"&&r.open&&r.tabA&&r.tabF&&r.fit,"⚡ FILL THE REST fills the crew ("+r.crew0+"→"+r.crew1+", rides "+r.rides+", escape "+r.esc+"), a bill group opens, the ally and frame tabs, the window fits ("+r.ok+" "+r.why.join(", ")+")");
 ok(r.closed&&r.page,"◀ BACK closes the window and leaves the Raids page");
 /* 6. a clean raid: the cut, the damage, the spot out of work, THEY KNOW, the frame */
