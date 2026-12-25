@@ -26,7 +26,7 @@
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
-4. **Waits for his word (Session 123):** which numbers of the balance table change, and the go for the combat system (v262).
+4. **Waits for his word (Session 123):** which numbers of the balance table change (the boat, the alerts, the risk of jobs), and the go for the combat system (`docs/COMBAT_PLAN.md`, v262).
 
 **v223–v235 (Session 116):** disputes, Respect and Influence, City Friends, generations, the cathedral's table, the leagues, who they are (`LOOK235`: change a line in `tools/gangs/gangs_*.txt`, run `to_game.py`) — `docs/HANDOVER_ARCHIVE.md` › "v228–v235".
 
@@ -88,7 +88,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 **Always:**
 1. **The game:** the smallest safe change as a new version block (wrap, never rewrite; lazy state, never in `newState`; old saves load by themselves). Every new page has its `TUTOR` ⓘ; new numbers are [PROPOSED] and explained in an ⓘ; map-window actions go through `CMDS`.
-2. **Test (tier 1):** the version's own test `tools/tests/vNN.js` — written with the version, both heights when the layout changed — and the group the change touches (`node run.js <group>`): no page errors, the map window, a month run, an old save. `dup.js` says 0, `reach.js` lists only the five kept names (`CLAUDE.md`). A change that adds people: the old-game comparison (golden rule 25). A painted city: group `city` at both heights (golden rule 24).
+2. **Test (tier 1):** the version's own test `tools/tests/vNN.js` — written with the version, both heights when the layout changed — and the group the change touches (`node run.js <group>`): no page errors, the map window, a month run, an old save. `dup.js` says 0, `reach.js` lists only the six kept names (`CLAUDE.md`). A change that adds people: the old-game comparison (golden rule 25). A painted city: group `city` at both heights (golden rule 24).
 3. **Docs, four files:** `## Session N` in `docs/SESSION_NOTES.md` · the pieces in `docs/BACKLOG.md` · the version's entry at the end of `docs/CODE_MAP.md` · this file ("Where we are", open points, numbers).
 4. **Screenshots** of the changed screens for the owner — taken once, at the end.
 5. **Zip:** `python3 tools/pack.py`, send `dist/GoldenGlobe.zip`.

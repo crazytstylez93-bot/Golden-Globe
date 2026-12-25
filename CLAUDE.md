@@ -38,7 +38,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 ## Keep it cheap
 
 - **Name first, read after.** One task a chat.
-- **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 12 MB, lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
+- **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 12 MB, long lines: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
 - **Check by measuring, not by looking.** Screenshots: only changed screens, at the end. Short reports.
 - **Docs after a version**: the four that are always due and the ones that only sometimes apply stand in `HANDOVER.md` › "After each version".
 
@@ -58,7 +58,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 - **Popups:** `pop62` (it pushes itself — call it directly); any other popup opened from a name goes through `stack32`. Money leaves through the deal sheet (one `DEAL72` row). Map-window actions go through `CMDS` (the main window calls `CMDS[c](...a)` — it spreads the arguments).
 - **Numbers** not in the source files live in the version's `VNN` table, are marked [PROPOSED] in the docs and explained in an ⓘ / `TUTOR["tab|Section"]`.
 - **Names:** grep a new name before using it — two helpers must never share a name. Seeded randomness only (`rng(seed)`, `frac(...)`), never bare `Math.random()`.
-- **Clean:** `dup.js` says 0 (run twice), `reach.js` lists only `KEEP` (`NOREG="under|Deal Book,under|Affiliates,fin|The Plug,fin|Deal Book,fin|Trade Deals,ops|The Flow" KEEP="count51,homeName52,count128,ghost98,setName115"`). **No comments in the game file** (v261): `node tools/strip_comments.js` before a merge; version markers stay.
+- **Clean:** `dup.js` says 0 (run twice), `reach.js` lists only `KEEP` (`NOREG="under|Deal Book,under|Affiliates,fin|The Plug,fin|Deal Book,fin|Trade Deals,ops|The Flow" KEEP="count51,homeName52,count128,ghost98,setName115,savedNow31"`). **No comments in the game file** (v261): `node tools/strip_comments.js` before a merge; version markers stay.
 
 ## The core by name (the rest: `python3 tools/codemap.py <name>`)
 

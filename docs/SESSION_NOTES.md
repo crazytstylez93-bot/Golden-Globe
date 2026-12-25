@@ -4160,3 +4160,28 @@ Merged v236 to v244 into `main` on the owner's word, without the full battery (h
 **Said plainly.** "Ask for another chief" still costs loyalty only. The bank may stand below zero after the monthly bills: an old rule, shown in red. There are twenty coroners; after decades none is left.
 
 **After the report (2026-12-25).** He asked how long the battery took: 2 hours 10 for one battery, 5 hours 15 from the first run to the last with the repairs between (about 11 hours of testing, three side by side). His word: the second height only for tests about the screen, and the merge. `run.js` picks the tests by their own code (`screenTest`, `LIST=1`, `ALLH=1`): 136 of 245 at 1294. My guess of "close to an hour" was right in minutes of testing (58), about 20 minutes of waiting. The docs were read for what is no longer true: `ACTION_PLAN.md` and `JOBS_PLAN.md` still said NOT BUILT, 13 files were missing from `FILES.md`. v245 to v260 merged into `main`; the game file did not change after the last tests.
+
+## Session 123 — v261, gangs with a temper, the rival in court, the year measured
+
+**Asked.** "Do the fixes" to the list of open points (comments, balance year, leaders' files, gang character, rivals in court), "then after this let's go into combat system".
+
+**Built.** Seven tempers for 266 houses (`tools/gangs/tempers.txt`); a tip that can end in the rival's trial; the comments out of the game file (577 KB, `tools/strip_comments.js`, every script proven the same); `balance.js`. The leaders' files: v240 had done them already (597 of 597 agree with their prompts); one sentence of the 18th Street bosses corrected. `docs/COMBAT_PLAN.md`: how fights work now, ten ideas, the long plan; not built.
+
+**The year measured** (`balance.js`, three seeds a size, 365 days, a scripted player who answers everything and pays the gangs; no number was changed):
+
+| Point | Measured | Proposed |
+|---|---|---|
+| Three shops (v247) | they can wash about $124,000 a month; the scripted beginner ended the year with $32,000 dirty and $7,600 clean (one seed; he found no way to buy a front) | keep |
+| The boat (v258) | $17,000 a kilo; the same quality costs $36,000 at the Plug | $26,000 (`V258.boat[1]`) |
+| Wash mix (v252) | middle: 47 to 58 at first, then 30 to 33, one month at 50; big: mostly 48 to 66, over the line of 65 in four of 36 months | keep |
+| Alerts | 24 / 64 / 130 a month (small / middle / big); in a big game's first two months 76 a month were marked important | friends of the family, robbed vans and scouts run off once a month in one line: about 24 fewer a month in a big game |
+| Small events, roads and chapters that return (v255, v257, v259) | 8 and about 6 a year | keep |
+| Questions of prisoners (v251) | not measured: nobody was sentenced in these nine years | play it |
+| Risk of jobs, stars (v260) | average 5 to 6 %; 128 of 135 jobs clean. The stars hardly count, the risk is low before them | base +12 (`V92.sz`): tried, average 10 %, 42 of 46 clean |
+| Back to a failed job (v259) | +7 % risk, +30 % loot: about a fifth more on average (worked out, not played) | keep |
+
+**Limits.** The middle and big empires began with a stock of goods from the set-up, and goods bought later were counted at $17,000 a kilo: their profit is flattered and proves nothing. The scripted player does nothing about cases: a big empire ended with 26 to 31 files.
+
+**Checked.** Groups `jobs` (31) and `look` (84) at 1440, `smoke`; v261, v138, v139 at 1294; v64, v75, v130 again on the last build. `dup.js` 0, `undef.js` only its four known names, `reach.js` only `KEEP`. After those groups only two CSS lines of the move card and two empty comment lines changed. The full battery is due before a merge.
+
+**Tests brought in line.** v138 and v139 measure the plain numbers (`tm261` set aside). `pace_bot.js` reads the new wording of a plan step.

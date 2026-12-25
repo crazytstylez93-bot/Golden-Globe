@@ -78,6 +78,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `tools/tests/run.js` | The quiet runner: one line a test, failed checks only, logs in `tools/tests/shots/`, groups, `BOTH=1`. | Add a new test to the group its subject belongs to. |
 | `docs/HANDOVER_ARCHIVE.md` | The states of earlier sessions, the roads ahead (built), the owner's old lists, the old checklist. | Move the handover's older state here when a new one is written. Search, never read whole. |
 | `docs/OPEN_POINTS.md` | Everything the owner still has to judge in the game, back to v35. | Move the handover's older points here; tick an answered one with a dated line. |
+| `docs/COMBAT_PLAN.md` | How fights work now, ten ideas and the long plan (Session 123). | Proposed; waits for his go. |
 | `docs/FILES.md` | This table. | A row for every new file. |
 | `docs/ACTION_PLAN.md`, `docs/ACTION_SHOWS.md`, `docs/ACTION_TALENTS.md`, `docs/ACTION_EVENTS.md` | The action plan: the marks, the shows second by second, the 190 talent cards, the 250 small events. | All built (v245–v256, v260). Search; the lines are the ones in the game. |
 | `docs/JOBS_PLAN.md` | The jobs in three sessions: prices, difficulty, links. | All built (v242–v244). |
