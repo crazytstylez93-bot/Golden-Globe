@@ -62,7 +62,7 @@ T(r.n>=10&&r.all,"every living box in the tree has a job strip at its bottom ("+
 T(r.luis&&r.luis.k==="c"&&/The Don/.test(r.luis.t)&&/210, 58, 58/.test(r.luis.bc),"Luis: red, The Don");
 const col={c:"210, 58, 58",b:"154, 90, 216",h:"61, 138, 216",n:"107, 90, 68"};
 T(r.job.length&&r.job.every(x=>x.bc.includes(col[x.k])&&x.t.length>2),"a box with a job wears its colour and names the job ("+r.job.map(x=>x.k+": "+x.t.trim()).slice(0,3).join(" · ")+")");
-T(r.none.length&&r.none.every(x=>x.k==="n"&&/No job listed yet/.test(x.t)&&x.bc.includes(col.n)),"an adult without a job: grey, No job listed yet ("+r.none.length+")");
+T(r.none.length&&r.none.every(x=>x.k==="n"&&/No job yet/.test(x.t)&&x.bc.includes(col.n)),"an adult without a job: grey, No job yet ("+r.none.length+")");
 T(!r.kid.length||r.kid.every(x=>x.k==="n"&&/Too young/.test(x.t)),"a child: Too young for a job (Family Firewall; "+r.kid.length+")");
 await p.screenshot({path:'shots/v110_tree.png'});
 r=await p.evaluate(()=>{const hh=G.v44&&G.v44.hh?Object.keys(G.v44.hh)[0]:null;const a=hh?hhTree44(hh):"";return {hh:!hh||/jb110/.test(a)&&/jl110/.test(a)};});

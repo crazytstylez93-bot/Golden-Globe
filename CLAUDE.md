@@ -32,7 +32,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93, v257-v259 | `v260`, `v259`, `v258`, `v257`, `v112`, `v113`, `v93` |
 | **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251, v261–v265 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
-| **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256 | group `look` |
+| **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256, v266 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
 ## Keep it cheap
@@ -62,7 +62,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 - **State and clock:** `G` (a script-level `let`, saved by `save()`), `newState()`, `upgrade()`; `clockStep` → `dayTick(day)` (wrapped by every version; monthly work on `dateOf(day).d===1`).
 - **Pages:** `TABS`, `SUBS[tab]`, `MERGE26` (sub-tab → sections; add with `addSec26` + `extPage26`; regrouped by `M103`), `PAGES` / `PAGE_BIND`, `renderPage(tab)`, `manage(tab,sub)`, `TUTOR`. Helpers `T(head,rows)`, `ii(text)`, `money`, `bigMoney`, `num`, `fmtDate`.
-- **One view:** `fit71`, panels that take the height left `FILL79`, canvases `PAN71`, the toolbar `tool77`, long lists `pages71` / `box78`, the grow pass `grow102`, the skipped fit `MO116`.
+- **One view:** `fit71`, panels that take the height left `FILL79`, canvases `PAN71`, the toolbar `tool77`, long lists `pages71` / `more266`, the grow pass `grow102`, the skipped fit `MO116`.
 - **Map:** levels `G.ui.level` (world → cont → usa → state → city / painted city `"sd"` → region), `drawLevel`, `renderPanel`, `drawSpots`, zoom `Z53`; two windows: `MAPWIN`, `MAP47`, `CMDS`, `PAR75`.
 - **Places:** `PLACE90()`, `cities90()`, `place90`, `districtsOf`; painted cities `PC120` / `pcCity120`; focus `FOC119` / `FOCD119`; city page `cityPop90`; links `ROAD121`, `linksTab121`, `rows128`.
 - **People:** the Registry `reg118()` / `rg118(n)` (job tags `TAG118`), `draw118` + `meet118`, ties `ties118`, organisation trees `trees118b`, the monthly world `month125`, the engine `fill128`; names `nb118`, `LATE126N`, `LATE127`, `LATE129`; gender `gender53`, age `age44`, face `face75`, the file `file119`, the person page `pf40` / `lay49`.
@@ -136,7 +136,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 - **LA RETE** (golden rule 19): every new person goes into an existing location, linked to its organisation, contacts, cargo, missions, deals and family tree; when the owner types LA RETE, run the LA RETE check.
 - **English only.** He types fast: read for intent. Commit and push to the work branch when a version is done; merge only when he asks. A tool fails twice: stop, say so.
 - The 7 Word-file folders are the source of truth for data (`pandoc -t gfm --wrap=none` into the scratchpad, then grep). `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look — never trace it or use the real city seal.
-- Every page: the Bribes & Law pattern (filters, cards, sortable sticky tables, green/red buttons) and one ⓘ (`TUTOR`). No grey small print. Filters and number cards fold into one toolbar line (v77). No list has page numbers: too long = a grid of name boxes on the same view (v78). Since v81 a main tab always opens on its first sub-tab (never store or restore where the player stood inside a tab). Since v82 lists of the same kind share one layout, a deal runs every month until stopped (v243), and a long bar under a list is a chip in the title row.
+- Every page: the Bribes & Law pattern (filters, cards, sortable sticky tables, green/red buttons) and one ⓘ (`TUTOR`). No grey small print. Filters and number cards fold into one toolbar line (v77). A list too long = a search field and "+ more" (`more266`, v266). Since v81 a main tab always opens on its first sub-tab (never store or restore where the player stood inside a tab). Since v82 lists of the same kind share one layout, a deal runs every month until stopped (v243), and a long bar under a list is a chip in the title row.
 - Everything owned has 📍; panels and files link back with `manage()`.
 - Keep numbers as numbers; format money only with `money` / `bigMoney`. Animate only transform, opacity; respect `prefers-reduced-motion`. Wrap localStorage / IndexedDB in try/catch.
 - Target: two 2560×1440 monitors, no phone.

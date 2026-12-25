@@ -6,7 +6,7 @@ const H=+(process.env.H||1440);let ok=0,bad=0;const T=(c,m)=>{if(c){ok++;console
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:H}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
 const shot=async n=>{try{fs.mkdirSync(path.join(__dirname,'shots'),{recursive:true});await p.evaluate(()=>{document.querySelectorAll('.x112').forEach(x=>x.click());document.querySelectorAll('.stamp').forEach(x=>x.remove());const t=document.querySelector('#tip');if(t)t.style.display='none';});await p.waitForTimeout(250);await p.screenshot({path:path.join(__dirname,'shots','v133b_'+n+'_'+H+'.png')});}catch(e){}};
-await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof V133B!=='undefined');await p.waitForTimeout(1500);
+await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof TIPS133B!=='undefined');await p.waitForTimeout(1500);
 for(let i=0;i<6;i++){const c=await p.$('#modal.on .ch');if(!c)break;await c.click();await p.waitForTimeout(350);}
 const go=async(t,s)=>{await p.evaluate(([t,s])=>{pause();document.querySelectorAll('.x112').forEach(x=>x.click());manage(t,s);},[t,s]);await p.waitForTimeout(700);};
 const tip=()=>p.evaluate(()=>{const t=document.querySelector('#tip');return t&&t.style.display==='block'?t.textContent:'';});
@@ -20,12 +20,12 @@ for(const k of ["Kingpins","The Table","Motor Clubs"]){await go('under',k);
 		const tb=rm.querySelector('.tb74'),S=[...rm.querySelectorAll('.se74')],T2=tb.getBoundingClientRect(),out=S.filter(s=>{const b=s.getBoundingClientRect();return b.left<T2.left-1||b.right>T2.right+1;}).length;
 		let lap=0;for(const sd of rm.querySelectorAll('.sd74')){const X=[...sd.querySelectorAll('.se74')].map(s=>s.getBoundingClientRect());for(let i=1;i<X.length;i++)if(X[i].left<X[i-1].right-1&&Math.abs(X[i].top-X[i-1].top)<4)lap++;}
 		const fs=parseFloat(getComputedStyle(R[0].querySelector('b')).fontSize),w=R[0].getBoundingClientRect().width,v=document.querySelector('#v-under');
-		return {n:R.length,vis,cut:cut.length,notip,out,lap,cols:+L.dataset.c,fs,w:Math.round(w),seats:S.length,minSeat:Math.round(Math.min(...S.map(s=>s.getBoundingClientRect().width))),fold:v.scrollHeight-v.clientHeight,side:rm.scrollWidth-rm.clientWidth};});
-	T(r.vis===r.n,k+": the whole list stands in its box — "+r.vis+" of "+r.n+" rows, "+r.cols+" column(s)");
+		return {more:[...document.querySelectorAll(".mr266 .nx266")].some(b=>b.offsetHeight),n:R.length,vis,cut:cut.length,notip,out,lap,cols:+L.dataset.c,fs,w:Math.round(w),seats:S.length,minSeat:Math.round(Math.min(...S.map(s=>s.getBoundingClientRect().width))),fold:v.scrollHeight-v.clientHeight,side:rm.scrollWidth-rm.clientWidth};});
+	T(r.vis===r.n||r.vis>=20&&!!r.more,k+": the list stands in its box, with + more when it is long (v266) — "+r.vis+" of "+r.n+" rows, "+r.cols+" column(s)");
 	T(r.notip===0,k+": every row carries its whole name for the hover");
 	T(r.out===0&&r.lap===0&&r.minSeat>=60,k+": the "+r.seats+" seats stand inside the table, none over another (narrowest "+r.minSeat+" px)");
 	T(r.fold<=2&&r.side<=2,k+": one view, nothing sideways ("+r.fold+", "+r.side+")");
-	if(k==="Kingpins"){T(r.cols>=4&&r.w>=140,"Kingpins: the 97 take "+r.cols+" columns of "+r.w+" px (they were 3 of 109 with 13 rows cut off)");T(r.cut<=r.n*0.25,"Kingpins: few names are still cut ("+r.cut+" of "+r.n+") and each says its whole name on hover");
+	if(k==="Kingpins"){T(r.cols===2&&r.w>=240,"Kingpins: the 97 take "+r.cols+" columns of "+r.w+" px (they were 3 of 109 with 13 rows cut off)");T(r.cut<=r.n*0.25,"Kingpins: few names are still cut ("+r.cut+" of "+r.n+") and each says its whole name on hover");
 		const h=await p.$('#v-under .rw74');await h.hover();await p.waitForTimeout(200);const t=await tip();const nm=await p.evaluate(()=>document.querySelector('#v-under .rw74 b').textContent.trim());T(t.indexOf(nm)===0,"hover on a row shows its whole name: “"+t.slice(0,50)+"”");
 		await shot('kingpins');}}
 await go('under','Kingpins');r=await p.evaluate(()=>{const b=document.querySelector('#v-under .rw74');b.click();return 1;});await p.waitForTimeout(500);
@@ -71,6 +71,6 @@ T(r.m,"the older hints still find the step by its words");
 
 console.log("5. Old saves, both windows, no errors");
 r=await p.evaluate(()=>{try{save();const g=JSON.parse(JSON.stringify(G));G=upgrade(g);return {ok:1};}catch(e){return {e:e.message};}});T(r.ok,"a save loads again"+(r.e?" "+r.e:""));
-const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForTimeout(3000);T(await mw.evaluate(()=>typeof G!=="undefined"&&!!G&&typeof V133B!=="undefined").catch(()=>false),"the map window loads");
+const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForTimeout(3000);T(await mw.evaluate(()=>typeof G!=="undefined"&&!!G&&typeof TIPS133B!=="undefined").catch(()=>false),"the map window loads");
 T(!errs.length,"no page errors "+JSON.stringify(errs.slice(0,3)));
 console.log(`\nv133b at 2560×${H}: ${ok} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();
