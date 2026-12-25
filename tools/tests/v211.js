@@ -46,7 +46,7 @@ r=await p.evaluate(async()=>{const o={};await go211('crew','Recruit');const V=do
 	await go211('crew','By Job');const P=document.querySelector('#v-crew .rol125'),j=P&&P.querySelector('.lg211');o.job=j?(j.hidden?"hidden":j.getBoundingClientRect().bottom<=P.getBoundingClientRect().bottom+1?"in":"out"):"none";o.jov=over211('crew');
 	o.row=legend211("list","row");const hl=ORIG26.pages.crew("The List"),hp=ORIG26.pages.crew("Prison List");o.list=(hl.indexOf('class="sv99"')>=0)===(hl.indexOf('lg211 row')>=0);o.pz=(hp.indexOf('class="sv99"')>=0)===(hp.indexOf('lg211 row')>=0);
 	for(const s of ["The List","Prison List","Poaching"]){await go211('crew',s);o["ov_"+s]=over211('crew').y;}return o;});
-T(r.rows===5&&r.vis&&r.in&&r.clear&&/Combat/.test(r.txt)&&/Loyalty/.test(r.txt)&&r.ov.y<=2,"Recruit: the legend of the five icons stands lower left, clear of the Well box: "+JSON.stringify(r).slice(0,300));
+T(r.rows===6&&r.vis&&r.in&&r.clear&&/Combat/.test(r.txt)&&/Loyalty/.test(r.txt)&&r.ov.y<=2,"Recruit: the legend of the six icons stands lower left, clear of the Well box: "+JSON.stringify(r).slice(0,300));
 T((H>=1440?r.job==="in":r.job!=="out"&&r.job!=="none")&&r.jov.y<=2,"By Job: the legend stands under the jobs when there is room ("+r.job+")");
 T(/💪/.test(r.row)&&/🕶️/.test(r.row)&&/try-out/.test(r.row)&&r.list&&r.pz,"a list with skill chips carries its legend, a list without them none");
 T(r["ov_The List"]<=2&&r["ov_Prison List"]<=2&&r["ov_Poaching"]<=2,"the three lists stay on one view: "+JSON.stringify([r["ov_The List"],r["ov_Prison List"],r["ov_Poaching"]]));
