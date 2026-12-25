@@ -3953,20 +3953,6 @@ openPlanner=function(act,tgt,bonus){_openPlanner(act,tgt);if(PLAN){PLAN.bonus=bo
 const _riskOf=riskOf;
 riskOf=function(act,tgt,team,leader){const R=_riskOf(act,tgt,team,leader);if(PLAN&&PLAN.bonus&&PLAN.act===act){R.lines.push(["Inside tip",-PLAN.bonus]);R.risk=clamp(R.risk-PLAN.bonus,3,95);}return R;};
 
-const GOALS = [
-	["Recruit 3 people into Bone 17",()=>[G.crew.length-1,3],{respect:1}],
-	["Scout a rival spot",()=>[W.locs.filter(L=>G.known[L.id]).length,1],{cred:1}],
-	["Raid a trap or safe house",()=>[G.reports.filter(r=>r.ok&&/Raid/.test(r.title)).length,1],{cred:2}],
-	["Buy your first safe house",()=>[(G.own||[]).filter(o=>o.k==="safe").length,1],{respect:1}],
-	["Buy a trap house",()=>[(G.own||[]).filter(o=>o.k==="trap").length,1],{respect:1}],
-	["Open your first street line",()=>[(G.lines||[]).length,1],{cred:2}],
-	["Reach 10% control of South Los Angeles",()=>[Math.round(control("sla").find(x=>x.f==="bone17").pct),10],{respect:2}],
-	["Buy a front business",()=>[(G.own||[]).filter(o=>o.k==="front").length,1],{image:3}],
-	["Launder $50,000",()=>[Math.round(G.launderedTotal||0),50000],{image:2}],
-	["Make connections on another continent",()=>[Object.values(G.cont||{}).filter(c=>c.open).length,1],{respect:3}],
-	["Found La Cattedrale: buy an HQ",()=>[(G.own||[]).filter(o=>o.k==="hq").length,1],{respect:5}],
-	["Open a second state",()=>[Object.keys(G.states||{}).length,1],{respect:5}]
-];
 function checkGoal(){}
 function renderGoal(){}
 function openGoals(){}
@@ -49568,7 +49554,7 @@ const SC266=":where(.page *,#modal *,#dpanel *,#toast *,#tip *,#deal72 *,#paper 
 function px266(n){return Math.max(n,Math.min(V266.cap,V266.lo+(n-V266.from)*V266.step));}
 function split266(s){const O=[];let d=0,a=0;for(let i=0;i<s.length;i++){const c=s[i];if(c==="("||c==="[")d++;else if(c===")"||c==="]")d--;else if(c===","&&!d){O.push(s.slice(a,i));a=i+1;}}O.push(s.slice(a));return O;}
 function sel266(s){return split266(s).map(x=>{x=x.trim();const m=x.match(/::?(before|after|marker|placeholder|first-letter|first-line|-webkit-[\w-]+)(\([^)]*\))?$/);return m?x.slice(0,m.index)+SC266+m[0]:x+SC266;}).join(",");}
-function read266(){let n=0;const walk=S=>{const R=S.cssRules;for(let i=R.length-1;i>=0;i--){const r=R[i];if(r.cssRules&&r.cssRules.length&&!(r instanceof CSSKeyframesRule)&&!r.selectorText){walk(r);continue;}
+function read266(){let n=0;const walk=S=>{const R=S.cssRules;for(let i=R.length-1;i>=0;i--){const r=R[i];if(r.cssRules&&r.cssRules.length&&!(r instanceof window.CSSKeyframesRule)&&!r.selectorText){walk(r);continue;}
 	if(!r.selectorText||!r.style)continue;let f=r.style.fontSize,v="",m;if(!f&&/var\(/.test(f=r.style.getPropertyValue("font")||(r.style.cssText.match(/(?:^|;)\s*font:([^;]*)/)||[])[1]||"")){m=f.match(/(?:^|\s)([\d.]+(?:px|em|%))/);f=m?m[1]:"";}if(!f)continue;const im=r.style.getPropertyPriority("font-size")||r.style.getPropertyPriority("font")||/font:[^;]*!important/.test(r.style.cssText);
 	if((m=f.match(/^([\d.]+)px$/))){const a=+m[1],b=px266(a);if(a<4||b-a<.05)continue;v=b.toFixed(1)+"px";}
 	else if((m=f.match(/^([\d.]+)(em|rem|%)$/))){const k=m[2]==="%"?+m[1]/100:+m[1];if(k>=1||k<=.3)continue;v="max("+V266.lo+"px,"+f+")";}
