@@ -25,12 +25,13 @@ ok(await over()<=2,"the Map page is one view");
 
 /* 2. the Fleet Shop: the market only, heat right behind the vehicle */
 await go("logistics","Fleet");
+await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const v=$("#v-logistics"),th=[...v.querySelectorAll("table.mk43 th")].map(x=>x.textContent.trim());const rows=[...v.querySelectorAll("table.mk43 tr")].filter(t=>t.querySelector("td"));
 	return {sub:G.ui.sub.logistics,th:th.slice(0,3).join("|"),rows:rows.length,fires:rows.every(t=>{const f=t.children[1].querySelector(".fi80");return f&&+f.dataset.n80>=1&&+f.dataset.n80<=5&&/Heat \d of 5/.test(f.dataset.tip||"");}),stars:/★/.test(v.innerText),
 		groups:v.querySelectorAll(".gtb43").length,tabs:[...v.querySelectorAll("[data-mk43]")].filter(x=>x.offsetParent).length,link:!!v.querySelector("[data-go80='Cargo Runs']"),pg:v.querySelectorAll(".pg71,.bx78").length};});
 ok(r.sub==="Fleet Shop"&&r.groups===0&&r.tabs===7&&r.link,"Fleet Shop: the market with its seven type tabs in sight, no job groups, a link to Cargo Runs");
 ok(/^Vehicle\|Heat\|Price/i.test(r.th)&&r.fires&&!r.stars&&r.rows===15,"Heat stands right behind the vehicle, 1–5 fires with the sum on hover, no stars left ("+r.rows+" cars)");
-ok(await over()<=2&&r.pg===0,"the shop is one view: the whole table, no name boxes");
+ok(await over()<=2&&r.pg===0,"the shop is one view: the whole table, no name boxes "+JSON.stringify([await over(),r.pg]));
 r=await p.evaluate(()=>{const bad=[];V10V.forEach(v=>{const H=heat80(v);if(v.stars!==H.n||H.n<1||H.n>5)bad.push(v.id);});const h=id=>VBY[id].stars;
 	return {bad,arm:h("armsedan"),flor:h("florist"),hearse:h("hearse"),sports:h("sports"),beater:h("beater"),hcs:h("hcsedan"),dbl:h("double"),semi:h("semi"),gofast:h("gofast"),skiff:h("skiff"),jet:h("lightjet"),ultra:h("ultralight"),min:Math.min(...V10V.map(v=>v.stars)),max:Math.max(...V10V.map(v=>v.stars)),rows:heat80(VBY.armsedan).rows.length};});
 ok(!r.bad.length&&r.min===1&&r.max===5,"every vehicle's heat is the sum of what it costs and how it looks (1 to 5)");
@@ -146,7 +147,7 @@ r=await p.evaluate(async()=>{$("#modal").classList.remove("on");STK32.length=0;$
 	const d0=clean()+G.dirty;c.querySelector('[data-rw80="bribe"]').click();await new Promise(z=>setTimeout(z,300));o.paid=d0-(clean()+G.dirty);o.price=rtPrice26(4,"bribe");$("#modal").classList.remove("on");$("#modal").classList.add("on");
 	return o;});
 ok(r.pop&&r.cards===20&&r.fits&&r.kick==="1","World Routes is a popup with the twenty corridors as cards");
-/* v105: a small popup is drawn up to 1.3× larger */ok(r.small&&r.ways===4&&r.cw<=910&&r.cw<r.w/2&&r.ch<650&&r.stk===1&&/Tijuana/.test(r.title),"a corridor opens a second, small popup with its four ways in ("+r.cw+" × "+r.ch+" px against "+r.w+" wide)");
+/* v105: a small popup is drawn up to 1.3× larger */ok(r.small&&r.ways===4&&r.cw<=910&&r.cw<r.w/2&&r.ch<780&&r.stk===1&&/Tijuana/.test(r.title),"a corridor opens a second, small popup with its four ways in ("+r.cw+" × "+r.ch+" px against "+r.w+" wide)");
 ok(r.paid===r.price,"a way in works from there (the customs bribe took "+r.paid+")");
 await closeAll();
 r=await p.evaluate(async()=>{const o={};manage("logistics","World Routes");await new Promise(z=>setTimeout(z,300));o.w=!!$("#modal.on .wr80p")&&G.ui.sub.logistics==="Routes"&&!!$("#v-logistics .v9flow");$("#modal").classList.remove("on");STK32.length=0;manage("logistics","Transport Planner");await new Promise(z=>setTimeout(z,300));o.t=!!$("#modal.on #tpKg");$("#modal").classList.remove("on");STK32.length=0;

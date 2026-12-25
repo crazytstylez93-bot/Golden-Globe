@@ -67,8 +67,8 @@ async function rich(p){await p.evaluate(()=>{G.cash=5e7;G.dirty=5e7;const h=G.ow
 	for(let i=0;i<35;i++){G.t+=1;try{quiet13(()=>dayTick(Math.floor(G.t)));}catch(e){}}});}
 async function boot(H){const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:H}});const p=await ctx.newPage();const errs=[];
 	p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
-	await p.goto('file:///'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
-	for(let i=0;i<4;i++){const c=await p.$('#modal .ch');if(c)await c.click().catch(()=>{});await p.waitForTimeout(250);}
+	await p.goto('file:///'+(process.env.GGF||path.resolve(__dirname,'../../GOLDEN_GLOBE.html')));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
+	for(let i=0;i<4;i++){const c=await p.$('#modal.on .ch');if(c)await c.click({timeout:3000}).catch(()=>{});await p.waitForTimeout(250);}
 	await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};const m=$("#modal");m.classList.remove("on");m.innerHTML="";});return {b,p,errs};}
 module.exports={audit,rich,boot,LIST};
 if(require.main===module)(async()=>{const H=+(process.env.H||1440);const {b,p,errs}=await boot(H);await rich(p);fs.mkdirSync('shots/pops111',{recursive:true});
