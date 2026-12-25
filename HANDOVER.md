@@ -1,24 +1,24 @@
-# Golden Globe — Handover (Session 121; the game is at v259 on the work branch; **`main` holds everything through v244**; the full battery has not run since v235)
+# Golden Globe — Handover (Session 122; the game is at v260 on the work branch; **`main` holds everything through v244**; the full battery ran for v260)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v259 (Session 121, newest; on the work branch, not in `main`) — the missions, the chapters and the cities come back; the story plan is built whole.** What you do not choose in a chapter (80 scenes) or a city step (14) sleeps and returns with a person of its own; left again, a messenger brings it, dearer. A job you skip moves house or a rival has it; one that failed comes back with more guards and a better prize; a contract comes back dearer; whoever you spared or paid well brings the next job himself. A city's next poster is a candle on the maps, no alert. The book has leaves for stories, chapters, cities, jobs (`python3 tools/codemap.py v259`).
+**v260 (Session 122, newest; on the work branch, not in `main`) — the last gaps of the plans, and fourteen faults.** The two plans were read against the game line by line: crews with a name and a banner, sets of trophies, bodies and stolen loads in the Crime Book, seven kinds of proof, defectors, the talker's table, cards that turn and burn, a last picture for a perfect job. The worst fault: a small event nobody could pay for held the day for ever; the worst for money: an answer on a poster could work on a copy (`python3 tools/codemap.py v260`).
 
-**v258 (Session 120; on the work branch, not in `main`) — the threads, part two of the story plan.** Every path card is a cord of three to five knots: pull it with one of ours (a few days, for free), with money or with a favour. The last knot is a scene with two ends, and what it leaves stays: a boat that brings two kilos a month, a house, a friend for good, a trick, a trophy. Eleven pairs of threads can meet. Who dies is followed by a real person. No alert: a candle with a red cord. 📖 THE STORY SO FAR has the leaves 🧵 THREADS and 🎁 WHAT STAYED (`python3 tools/codemap.py v258`).
+**v259 (Session 121; on the work branch, not in `main`) — the missions, the chapters and the cities come back; the story plan is built whole.** What you do not choose in a chapter (80 scenes) or a city step (14) sleeps and returns with a person of its own; left again, a messenger brings it, dearer. A job you skip moves house or a rival has it; one that failed comes back with more guards and a better prize; a contract comes back dearer; whoever you spared or paid well brings the next job himself. A city's next poster is a candle on the maps, no alert. The book has leaves for stories, chapters, cities, jobs (`python3 tools/codemap.py v259`).
 
-**v247 (the family table), v248 (who knows us), v249 (the Crime Book), v250 (the scene board and the coroner), v251 (who sits for it), v252 (where shall it go), v253 (projects that wash; the crime systems plan is built whole) v254 (who they become) v255 (the 250 small events; the action plan is built whole) and v256 (the painted moments) and v257 (the sleeping stories: a road left lying comes back):** `docs/HANDOVER_ARCHIVE.md`; on the work branch too.
+**v247 (the family table), v248 (who knows us), v249 (the Crime Book), v250 (the scene board and the coroner), v251 (who sits for it), v252 (where shall it go), v253 (projects that wash; the crime systems plan is built whole) v254 (who they become) v255 (the 250 small events; the action plan is built whole) and v256 (the painted moments) , v257 (the sleeping stories: a road left lying comes back) and v258 (the threads):** `docs/HANDOVER_ARCHIVE.md`; on the work branch too.
 
 **v245 (the moments and the marks) and v246 (the false scene):** `docs/HANDOVER_ARCHIVE.md`; on the work branch too.
 
-**The full battery is owed.** `main` got v236 to v244 on 2026-12-23 **without** it, on the owner's word ("we will not yet do the battery"). It last ran for v223 to v235 (Session 116; `docs/HANDOVER_ARCHIVE.md` › "The battery of Session 116"). When he says so: `BOTH=1 node run.js full` and `node run.js slow`. What did run for v244: the groups `jobs`, `look`, `money`, `people` at 1440, twenty-one tests at 1294 too.
+**The full battery ran for v236 to v260 (Session 122).** 245 tests at 1294 and 246 at 1440, `audit30` and nine years of `sim30`; every red line was replayed with its seed and repaired. The last small changes were tested with the groups `jobs` and `money` and v245 to v260 at both heights. It is not owed any more; `main` still stands at v244 (merge on his word).
 
 **v237 to v244 (Session 117; in `main`):** the gangs and the table (v243), they come for us (v244), emblems, the branches (profit by place, campaigns, specialities, seasons, one window for every building, the city map and rival brands), raids and heists that pay — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v238` and so on.
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v260**.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v261**.
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
@@ -35,11 +35,12 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v260**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 122**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v261**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 123**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **The full battery** for v236 to v259: on the owner's word only.
+- [ ] **Merge into `main`** (v245 to v260): on the owner's word only.
+- [ ] **v260:** every number of `V260` is [PROPOSED] (three in a row for a name, −2 / −4 / −6 risk, the two sets). Play until a crew has three stars: does the name make jobs too safe?
 - [ ] **v259:** every number of `V259` is [PROPOSED] (25 to 60 days, 8 days between two, +25 % for a prize that moved, +30 % and +7 % risk for a failed job, contracts at half more, the man inside −8 or −14 %). Play half a year: does too much come back at once, and is going back to a failed job worth it?
 - [ ] **v258:** every number of `V258` is [PROPOSED] (6 to 12 days of rest, the sums, 75 days, two kilos for $34,000, what each trick gives). Play half a year: is a knot worth its price, and does the boat make the start too easy?
 - [ ] **v257:** every number of `V257` is [PROPOSED] (18 to 40 days, 45 to 90 days, three at a time, the prices). Play half a year: do the roads come back too fast, and is a last word clear enough before you click it?
@@ -106,11 +107,11 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 122). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v259 on the work branch of Sessions 118 to 121 (`claude/blissful-mayer-4pp3pl`): start from that branch; `main` holds everything through v244. The action plan and the crime systems plan are built whole (v245 to v255), the 24 pictures are in (v256), the story plan too (v257 to v259). The full battery has not run for v236 to v259 (my choice; I say when). Work happens on the session's work branch; merge only on my word. The next version is v260.
+> Golden Globe (Session 123). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v260 on the work branch of Sessions 118 to 122 (`claude/blissful-mayer-4pp3pl`): start from that branch; `main` holds everything through v244. The action plan and the crime systems plan are built whole (v245 to v255), the 24 pictures are in (v256), the story plan too (v257 to v259). The full battery ran for v260. Work happens on the session's work branch; merge only on my word. The next version is v261.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
-> **This chat:** run the full battery for v236 to v259 (`BOTH=1 node run.js full`, then `node run.js slow`), every red line replayed with its seed and repaired, never left; then ask me about the merge into `main`. [Or name another task here.]
+> **This chat:** [name the task here]. If I have not said so yet: ask me about the merge of v245 to v260 into `main`.
 >
 > Working rules that cost time before: a test never leans on a dice roll (fix `rng` or `frac` in the test); a line "passed when run again" is replayed with its seed; never edit the game file while a test run is going; a patch or test script with long game code is written to a file and run, never typed as a shell heredoc; no invented flavour text on a pay button, and a pay button is tested with a real click through the deal sheet.
 >

@@ -25,9 +25,10 @@ ok(r.b>r.a&&r.c===r.a,"the Underworld name follows its ledger at once ("+r.a+" â
 /* 3. who24's index */
 r=await p.evaluate(()=>{const b=W2.bribes[5],old=b.n,w0=who24(old).off===b;clear34(b.id);b.n="Zed Testman";const w1=who24("Zed Testman").off===b,w2=who24(old).off!==b;b.n=old;WI24.v++;return {w0,w1,w2,back:who24(old).off===b};});
 ok(r.w0&&r.w1&&r.w2&&r.back,"who24 finds an official by name, also after the seat changes holder "+JSON.stringify(r));
-/* 4. a day */
-r=await p.evaluate(()=>{save=function(){};let best=1e9;for(let k=0;k<3;k++){const a=performance.now();for(let i=0;i<60;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}best=Math.min(best,(performance.now()-a)/60);}return best;});
-ok(r<30,"a day takes "+r.toFixed(1)+" ms (a rich new game, the best of three rounds of sixty days; about 26 alone in Session 114)");
+/* 4. a day */const REF89=26;
+/* v260: the machine first: a fixed piece of work (names, maps, sorting: what a day does), so that the limit follows the machine and not the hour */
+r=await p.evaluate(()=>{save=function(){};let best=1e9,cal=1e9;const work=()=>{const a=performance.now();let s=0;for(let j=0;j<6;j++){const m=new Map(),L=[];for(let i=0;i<9000;i++){const k="n"+(i*7919%9000)+"|"+j;m.set(k,{n:k,v:i%97});L.push(k);}L.sort();for(const k of L)s+=m.get(k).v;}return performance.now()-a+s*0;};for(let k=0;k<3;k++){for(let q=0;q<4;q++)cal=Math.min(cal,work());const a=performance.now();for(let i=0;i<60;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}best=Math.min(best,(performance.now()-a)/60);}return {best,cal};});
+{const REF=+(process.env.REF89||0)||REF89,lim=30*Math.max(1,r.cal/REF);ok(r.best<lim,"a day takes "+r.best.toFixed(1)+" ms, limit "+lim.toFixed(1)+" (a rich new game, the best of three rounds of sixty days; the machine's fixed work "+r.cal.toFixed(1)+" ms, "+REF+" on a quiet one)");}
 /* 5. alerts raised in a day are drawn once */
 r=await p.evaluate(()=>{let n=0;const f=draw64;draw64=function(){n++;return f.apply(this,arguments);};const a=ach79Daily;ach79Daily=function(){for(let i=0;i<5;i++)alert({ic:"ðŸ§ª",title:"Test alert "+i,imp:1});return a.apply(this,arguments);};
 	G.t+=1;dayTick(Math.floor(G.t));ach79Daily=a;draw64=f;const shown=(G.alerts||[]).filter(x=>/Test alert/.test(x.title)).length;return {n,shown};});

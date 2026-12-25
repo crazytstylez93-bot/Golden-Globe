@@ -52,7 +52,7 @@ ok(r.w>=2&&r.late===r.w&&r.need&&/waits/.test(r.sub||"")&&r.nodate,"unsolved aft
 /* 5. the clipping */
 r=await p.evaluate(()=>{const s=G.proj.stakes[0];let k=0;s.p.born=PMON()-s.p.D-0.1;G.t=Math.ceil(G.t);while(dateOf(Math.floor(G.t)).d!==1&&k<40){G.t+=1;dayTick(Math.floor(G.t));k++;}G.t+=1;dayTick(Math.floor(G.t));
 	for(let i=0;i<35&&!s.opened;i++){G.t+=1;dayTick(Math.floor(G.t));}const c=G.v88.clip;return {op:!!s.opened,c:c.length};});
-await p.waitForTimeout(300);r.pop=await p.evaluate(()=>!!$("#modal .cl88p")||G.v88.clip.some(c=>c.seen));
+/* v260: another popup of the same day may stand first: it is closed and the paper comes the next day */for(let i=0;i<8;i++){await p.waitForTimeout(300);if(await p.evaluate(()=>{if($("#modal .cl88p")||G.v88.clip.some(c=>c.seen))return true;const L=[...document.querySelectorAll("#modal.on .ch:not(.lk112)")];if(L.length)L[L.length-1].click();/* a quest that asks stands first until it is answered */$("#modal").classList.remove("on");G.t+=1;dayTick(Math.floor(G.t));return false;}))break;}r.pop=await p.evaluate(()=>!!$("#modal .cl88p")||G.v88.clip.some(c=>c.seen));
 ok(r.op&&r.c===1&&r.pop,"the doors open: a front-page clipping");await shot("clip");
 /* 6. the parish families */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");const F=fams88();const g1=F.every(f=>f.g1.length===2&&f.g1.every(x=>/Born in /.test(x.her)&&age88(x)>=70));const mixed=F.some(f=>f.g2.some(x=>x.her!=="Italian"))&&F.some(f=>f.g2.some(x=>x.her==="Italian"));

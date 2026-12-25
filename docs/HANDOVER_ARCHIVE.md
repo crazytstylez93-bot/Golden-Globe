@@ -960,3 +960,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v257 (moved from the handover, Session 121)
 
 **v257 (Session 119; on the work branch, not in `main`) — the sleeping stories, part one of the story plan.** A road you leave lying in the opening or a named story falls asleep and comes back in another scene (87 scenes); only a last word ends it, and the text says so with a picture. Side stories raise no alert: a small candle on the map, a number at 📖 Codex, a chip on the person's page. 📖 THE STORY SO FAR is the book; a road can be called back with a table, a man or a favour (`python3 tools/codemap.py v257`).
+
+## v258 (moved from the handover, Session 122)
+
+**v258 (Session 120; on the work branch, not in `main`) — the threads, part two of the story plan.** Every path card is a cord of three to five knots: pull it with one of ours (a few days, for free), with money or with a favour. The last knot is a scene with two ends, and what it leaves stays: a boat that brings two kilos a month, a house, a friend for good, a trick, a trophy. Eleven pairs of threads can meet. Who dies is followed by a real person. No alert: a candle with a red cord. 📖 THE STORY SO FAR has the leaves 🧵 THREADS and 🎁 WHAT STAYED (`python3 tools/codemap.py v258`).

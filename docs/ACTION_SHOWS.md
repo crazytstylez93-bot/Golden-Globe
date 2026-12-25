@@ -1,6 +1,6 @@
 # The shows, second by second (belongs to `docs/ACTION_PLAN.md` › A)
 
-**NOT BUILT. Every time is [PROPOSED].** [OWNER]: a fun thing that happens, moving, with special effects, each kind different, with pictures. The scenes are the side chat's work.
+**BUILT (v245 to v256; the last pictures of a perfect one, the banner and the talker's table: v260). Every time is [PROPOSED].** [OWNER]: a fun thing that happens, moving, with special effects, each kind different, with pictures. The scenes are the side chat's work.
 
 ## What every show has
 

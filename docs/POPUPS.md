@@ -247,4 +247,5 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | The last knot, two threads meet (v258) | `POP257.tend(k)`, `POP257.join(j)` | the story poster (`k112 knot`, `k112 twine`; id `th258`) |
 | Something you left lying (v259) | `POP257.back(id)` / `open259(id)` | the story poster (id `bk259`; IT COMES BACK or 💼 A JOB COMES BACK), with PLAN IT or PICK THE TEAM on the receipt |
 | What sleeps in a chapter or a city, one matter (v259) | `POP257.grp(g)`, `POP257.see(id)` | `rd257p`: the picture, what you said then, the cards; call it back with a table, one of ours or a favour |
+| Crews with a name, one crew (v260) | `POP260.list()`, `POP260.crew(id)` | `p260`: the banner, who they are, what the name does, the last jobs; the player may change the name |
 | Tied for good (v258) | `show245("knot",o)` | two cords tie themselves between the faces, and what it left |
