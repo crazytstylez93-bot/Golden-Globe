@@ -82,6 +82,8 @@ A fight never runs on a clock, asks at most three clicks, and old saves and runn
 4. **Their small attacks (his yes, 2026-12-25: "2 yes but only small ones"):** the man on the spot handles them, but the alert still comes and names the corner, and losses, wins, grudge, reputation and respect count. The lieutenant may let 1 to x attacks stack up and settle it himself, by his traits, his temper and his reputation. If they want that gang hit back, they ask for a sit-down like ours: not with the enemy but with their commander, the made men and the capo of that region.
 5. **Luis stays out of sight:** his vote counts from a distance, he need not sit at that table ("The less he's seen the better"). Only made men, capo, consigliere and underboss of the criminal side know him; the rest goes through the underboss, capo, made men, Bone Crowns and Commanders, and the consiglieres, who are in contact with each other and with the other positions of La Cattedrale.
 
+**Built whole in v263 (2026-12-25).** Left as it was: a dead man in a job stays as he was counted before; nobody dies of a job that went well.
+
 **After v263, a talk, no building:** how the positions of Bone 17 and La Cattedrale are connected, who stands above whom, and who may know about whom.
 
 **Not in these two:** THE WAR (the long plan).

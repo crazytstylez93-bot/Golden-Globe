@@ -4209,3 +4209,17 @@ Merged v236 to v244 into `main` on the owner's word, without the full battery (h
 **Checked.** `v262.js` 34 checks at 1440 and 1294. Groups `jobs` and `money` and fourteen neighbours at 1440 (81 tests; v92 and v94 apart). Four were red and replayed with their seeds: v258 held the boat's old price; v242 put one man in an empty plan, which now stands at the 95 % ceiling; v260 found a true fault (a man in a place without a role broke the strength row, repaired); v161 is a speed limit that failed beside two other runners and passed alone. `dup.js` 0, `undef.js` its four known names, `reach.js` only `KEEP`. **The full battery did not run (his word); it is due for v261 and v262.**
 
 **After the report, his ideas, still v262: hard to scare.** First street wits (who works a corner, scouts, drives for the corners or leads them learns week by week), then hard trades, traits and talents, and it had to show when recruiting. One number, 🧢 0 to 5, with its reasons in the hover, on every recruit card, in the seat picker, the teams and the person page; one button or SORT puts the hardest first. Limits: a man who stands on a corner is busy and brings his street wits to a job only once he is off it; the flown-in specialists do contracts, not raids. Found on the way: the picker's Well tab ignored every SORT since v133 (mended). `v262.js` has 47 checks; `v211.js` counts six icons now.
+
+### v263 — after the job (the same session)
+
+His word: "First do 263 then merge". Session 2 of `docs/COMBAT_PLAN.md` › 4, whole: the smoke card, wounds, their cases, the small attacks of a lieutenant, the table without Luis, who knows Luis.
+
+**How it hangs together.** Nothing old was rewritten: `end92`, `resolveMission` and `resolve138` keep their sums, v263 reads what they decided and grades it. A verdict now follows the chance the page shows (`guilt263`), so a lawyer or a judge of ours really counts. The late scene goes through the same workshop as a scene before the job and is told at once.
+
+**Found on the way.** "Burn it" on the empty house (v242) was squeezed since v260: both used a style called `.burn`. "A file is open" wrote names in small letters (v140). The first draft graded a man released by a cartel as well: the group test v139 caught it; grades are for fights only.
+
+**Checked.** `v263.js` 50 checks at 1440 and 1294. Group `jobs` and seventeen neighbours at 1440, 53 older test files: one red (v139, repaired and replayed with its seed), all others green. `dup.js` 0, `undef.js` its five known names, `reach.js` only `KEEP`. **The full battery did not run (his word); due for v261 to v263.**
+
+**Said plainly.** A heist that nobody saw and nobody was hurt on has no card. THEIR CASES lists only what we pushed onto somebody (tips, scenes, whispers); the police's other work against the gangs is not shown. Merged into `main` with v262 on his word.
+
+**The talk after it (chat):** the chain corner crew → lieutenant → Set Commander → City Crown → made men and capo of the region → underboss and consigliere → Luis; who knows whom, and three questions for him.

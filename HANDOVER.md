@@ -1,16 +1,18 @@
-# Golden Globe — Handover (after Session 123; **`main` holds everything through v261**, merged without the full battery on his word; **v262 waits on the branch `claude/keen-franklin-d5cwje`**; the full battery is still due, "later")
+# Golden Globe — Handover (after Session 123; **`main` holds everything through v263**, merged without the full battery on his word; the full battery is still due, "later")
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v262 (Session 123, newest) — before the job.** One strength for everybody (gear × how well a man fights): two bars in a plan and when a gang comes for a corner. 😰 Nerves beside the chance: a famous gang makes our men nervous, our name, a leader, an old crew, scouting and men who are 🧢 hard to scare (trade, street wits, kills, traits, talents; seen when recruiting) calm them; nerves that break turn a success into an empty-handed walk home. The base risk of jobs is 12 higher, a full preparation still brings it to about 2 %. 👥 TEAMS with a name, ⚡ QUICK PREP on a target. Friends, robbed vans and chased-off scouts come once a month in one line. The boat brings our own purity, corners sell what the stash holds, and he sets what Bone 17 pays (`python3 tools/codemap.py v262`). **Next: v263, after the job** — `docs/COMBAT_PLAN.md` › 4, then the talk about who knows whom.
+**v263 (Session 123, newest) — after the job.** 💨 One card when a job worked and one of theirs still stands: spare, take along (our cell), leave a message, lay the scene (a rule per team). Wounds in grades: a graze, three weeks, badly hurt (a doctor the same night or a scar for life). 📁 THEIR CASES (Finances › Cases): every tip and scene, with only what we know; their lawyer can be paid, frightened or left alone. 👊 The lieutenant answers small attacks (the alert still comes), counts them and settles it by his character, or asks for ⛪ a table: commander, crown, made men, the capo; Luis is never in the room, his word counts two votes. 🕶️ Who knows Luis stands on every man of ours (`python3 tools/codemap.py v263`).
+
+**v262 (Session 123) — before the job.** One strength for everybody, two bars; 😰 nerves beside the chance, 🧢 hard to scare calms them; base risk +12; 👥 TEAMS and ⚡ QUICK PREP; a monthly line for small alerts; the boat's purity and the price inside the house (`python3 tools/codemap.py v262`).
 
 **v261 (Session 123) — gangs with a temper, the rival in court, no comments in the file, a year measured.** Every one of the 266 houses is hot-headed, patient, business first, drilled, cruel, proud or quiet, and moves on us by it (the chip after its name says how); a tip to the police can end in the rival's charge and trial; 577 KB of comments are out (`tools/strip_comments.js`); `tools/tests/balance.js` plays a year of three sizes (`python3 tools/codemap.py v261`). The table of the year and the talk about combat: `docs/SESSION_NOTES.md` › Session 123.
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260 (Session 122); it is due for v261 and v262, when he says so.** Every red line was replayed with its seed and repaired; the numbers stand in `docs/SESSION_NOTES.md`. `sim30` ran nine years without an error and met its 45 minutes; the years after that did not run this time.
+**The full battery ran for v236 to v260 (Session 122); it is due for v261 to v263, when he says so.** Every red line was replayed with its seed and repaired; the numbers stand in `docs/SESSION_NOTES.md`. `sim30` ran nine years without an error and met its 45 minutes; the years after that did not run this time.
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -18,13 +20,13 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v263**.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v264**.
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
-4. **Decided (Session 123):** the combat system in two sessions, v262 (before the job) and v263 (after the job): `docs/COMBAT_PLAN.md` › 4. v262 is built; v263 has his answers on the small attacks and on Luis staying out of sight.
+4. **The combat system in two sessions is complete** (v262, v263; `docs/COMBAT_PLAN.md`). THE WAR is a long plan, not now. The talk on how Bone 17 and La Cattedrale are connected and who may know whom was given in chat (`docs/SESSION_NOTES.md` › Session 123); what he decides there may become a version.
 
 **v223–v235 (Session 116):** disputes, Respect and Influence, City Friends, generations, the cathedral's table, the leagues, who they are (`LOOK235`: change a line in `tools/gangs/gangs_*.txt`, run `to_game.py`) — `docs/HANDOVER_ARCHIVE.md` › "v228–v235".
 
@@ -35,10 +37,11 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v263**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v264**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v263:** every number of `V263` is [PROPOSED]. Do ten raids: is the card after the job worth the click, do too many of ours come home hurt? Let one lieutenant handle a month of small attacks: does he settle it too soon or too late? Follow one of their cases to the verdict.
 - [ ] **v262:** every number of `V262` is [PROPOSED]. Plan three raids on big gangs and three heists: are the nerves too high at the start, and do you see them fall as your name grows? Save two teams and use them. Set one corner to 45 % and one to 65 % and look at the loyalty after a month.
 - [ ] **v261:** every number of `TM261` and `V261` is [PROPOSED]. Look at five gangs near your corners: does the temper fit the house, and do you feel it when they move? Send one tip and see the case through.
 - [ ] **v260:** every number of `V260` is [PROPOSED] (three in a row for a name, −2 / −4 / −6 risk, the two sets). Play until a crew has three stars: does the name make jobs too safe?
@@ -57,8 +60,7 @@
 - [ ] **v236, v238 to v241:** every number is [PROPOSED]: `docs/OPEN_POINTS.md` › "v236–v239", "v240 and v241" and "v237 and v242 (moved from the handover)".
 - [ ] **The 33 second-in-commands (566–598):** their houses' looks (`tools/gangs/syndicates.txt`), origins and one-line lives (`tools/gangs/seniors.txt`) are the session's own [PROPOSED]; what the game already said of a person was kept. They stand in the prompts only, not in the game.
 - [ ] **v223–v231:** every number is [PROPOSED]; the lines stand in `docs/OPEN_POINTS.md` › "Moved from the handover with the merge of Session 116".
-- [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.
-- [ ] **v222:** every number of `V222` is [PROPOSED].
+- [ ] **v222, v232 to v234:** `docs/OPEN_POINTS.md` › "Moved from the handover with v263".
 - [ ] **v176–v222, Group 12, the tab check of Session 114:** `docs/OPEN_POINTS.md` › "Moved from the handover with v246".
 - [ ] **The unsteady tests:** Session 114's battery: `v41b`, `v59`, `v206` leaned on a roll (fixed); `v112` (1294), `v108`, `v181` missed under load only; `v89` reads the best of three rounds. A line "passed when run again" is replayed with its seed. **My call:** money moved ahead of the prosecutor is safe from the letter (v190).
 - [ ] **Cases (v142, v143, v144 — the three parts agreed in Session 82 are built):** open Finances › Cases › a file: ⚖️ THE COURT, THE PRESS, THE RIVALS · ⚖️ THE PROOF · 🕳️ THE GONE, THE GUARDED, THE TALK, and 🧷 the board with its marks. **My calls [PROPOSED]:** v142 — what each step needs, the budgets, the moves and answers, the five natures; v143 — "they see our hand", the clean-up, protection, the 32 reasons; v144 — when a file is ripe (task force, the court's proof, 60), the 28 days, the chances of the verdict, the three kinds of juror and their prices, bail, the deal, what guilty and not guilty do to the file, the three leaks, the tip and what the street does. **Said plainly (v144):** the click that opens the other file is the ↗ chip on the card; the judge is bought in Bribes & Law, the trial reads the ledger; a juror is not picked by hand; a tip turns our file, and since v261 it can put the rival on trial. **Not built:** a trial of a gang soldier. The owner's words: `docs/DECISIONS.md`, Session 82.

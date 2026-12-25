@@ -631,3 +631,8 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [x] **v235:** the leaders' own files still tell their old looks. *Answered 2026-12-25: v240 had already done it; 597 of 597 files were read against their prompts and agree. A gang's character has an effect on play since v261.*
 - [x] **v222, the comments:** *decided 2026-12-25: out (v261, 577 KB). Every number of `V222` stays [PROPOSED].*
 - [x] **v144, the rival charged after a tip:** *built in v261. Still not built: a trial of a gang soldier.*
+
+## Moved from the handover with v263 (Session 123)
+
+- [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.
+- [ ] **v222:** every number of `V222` is [PROPOSED].
