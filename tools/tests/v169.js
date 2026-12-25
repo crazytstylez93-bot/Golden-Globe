@@ -1,7 +1,7 @@
 // v169 (Session 99): the web to Luis. Lazy state G.v169 {tr [tracks {id, n, rk, c, by, brk, w, cid, ev, d, st open|arrested|paper|fall|recant|dead|cold, law, at, fg, end}], q {name|until: day questioned}, fam {talker: paid until}, seq, log, link, luis}.
 // 1. lazy: no G.v169 at start; the numbers stand in V169.
 // 2. the ladder (the owner's words): corner dealer, runner, soldier, lieutenant, commander, made man of the city, capo of the state, consigliere, underboss — and Luis.
-// 3. who knows whom is derived, never stored: a dealer knows his own hustler; only the consigliere and the underboss (and some capos) know Luis; a commander knows one man of La Cattedrale.
+// 3. who knows whom is derived, never stored: a dealer knows his own hustler; since v264 made men, capos, the consigliere and the underboss know Luis and nobody else; a commander knows one man of La Cattedrale.
 // 4. who talks: loyalty, the blood oath (×0.4), a paid family (×0.5) and the memory of v165 decide.
 // 5. an arrest → questioned once → 1–3 names → side tracks in a case (evidence, the man in custody), a Hush post, an alert.
 // 6. he keeps quiet → no track. 7. on the 1st a named man is picked up and questioned in turn: the case branches.
@@ -41,7 +41,7 @@ r=await p.evaluate(()=>{const N=N169,o={},k=n=>knows169(n);o.dealer=k(N[1]).some
 	o.link=[N[7],N[8]].every(n=>k(n).some(x=>x.rk>=5&&x.rk<=6&&/link/.test(x.w)));o.same=JSON.stringify(k(N[5]))===JSON.stringify(k(N[5]));o.stored=!G.v169;
 	o.ex=N.slice(0,9).map(n=>short22(n)+"→"+k(n).map(x=>short22(x.n)+"("+x.rk+")").join("/")).join("; ");return o;});
 T(r.dealer&&r.pro,"3 a corner dealer knows his own hustler as his boss (her boss: the pronoun follows the person)");
-T(r.top&&/^(6,)?7,8$/.test(r.luis),"  only the consigliere and the underboss (and some capos) know Luis: ranks "+r.luis);
+T(r.top&&/^5,5,6,7,8$/.test(r.luis),"  only made men, capos, the consigliere and the underboss know Luis (v264): ranks "+r.luis);
 T(r.link&&r.same&&r.stored,"  a commander knows one man of La Cattedrale; derived the same twice, nothing stored · "+r.ex.slice(0,300));
 /* 4 */
 r=await p.evaluate(()=>{const N=N169,o={},n=N[5];o.base=talk169(n);G.recruits[n].loy=90;o.loyal=talk169(n);G.recruits[n].loy=60;G.made[n]=1;o.oath=talk169(n);delete G.made[n];
@@ -88,7 +88,7 @@ const pk=await p.$(`#modal .wp169[data-wb169$="|${await p.evaluate(()=>FB169)}"]
 await p.evaluate(()=>{const b=[...document.querySelectorAll("button")].find(x=>/DO IT/.test(x.textContent)&&x.offsetParent);if(b)b.click();});await p.waitForTimeout(400);
 r=await p.evaluate(()=>{reset169();const t=G.v169.tr.find(x=>x.id===T169),d=F18().deals.find(x=>x.n===FB169&&x.for169===t.n);close169t();return {x:FBX+" "+FB169+" st:"+t.st+" "+G.v169.log.slice(-2).map(x=>x.t).join(" / "),st:t.st,fg:t.fg,deal:!!d&&d.st==="inside"&&d.case===t.cid,cs:(G.crewState[FB169]||{}).st};});
 T(r.st==="fall"&&r.fg&&r.deal&&r.cs==="in prison","  the deal sheet, then "+r.fg+" takes the fall: the track closes, a v18 prison deal (his family paid monthly)"+(r.fg?"":" "+r.x));
-r=await p.evaluate(()=>{const V=G.v169,o={};const t=V.tr.find(x=>open169(x)&&x.rk<9&&!why169(x,"kill"));if(!t)return {none:1};const who=t.by,n0=C17().cases.length;V169.ans.kill.ch=1;answer169(t.id,"kill");reset169();
+r=await p.evaluate(()=>{const V=G.v169,o={};const F=()=>V.tr.find(x=>open169(x)&&x.rk<9&&!why169(x,"kill"));/* v264: fewer names each, so a new talker when nobody is left */if(!F()){V169.talk.min=V169.talk.max=1;men169.k=null;men169().filter(x=>x.rk<=4&&!held169(x.n)).forEach(x=>{if(!F())ask169(x.n,Math.floor(G.t));});reset169();}const t=F();if(!t)return {none:1};const who=t.by,n0=C17().cases.length;V169.ans.kill.ch=1;answer169(t.id,"kill");reset169();
 	o.dead=crewStatus(who)==="dead"&&!G.crew.includes(who);o.tracks=V.tr.filter(x=>x.by===who).every(x=>!open169(x));o.murder=C17().cases.some(c=>c.kind==="murder"&&c.vict===who);o.who=who;return o;});
 T(r.dead&&r.tracks&&r.murder,"  🗡️ silence the talker: "+r.who+" is dead, every track he opened dies, a murder file opens");
 /* 10 the person's file */

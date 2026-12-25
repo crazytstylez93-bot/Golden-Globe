@@ -4223,3 +4223,11 @@ His word: "First do 263 then merge". Session 2 of `docs/COMBAT_PLAN.md` › 4, w
 **Said plainly.** A heist that nobody saw and nobody was hurt on has no card. THEIR CASES lists only what we pushed onto somebody (tips, scenes, whispers); the police's other work against the gangs is not shown. Merged into `main` with v262 on his word.
 
 **The talk after it (chat):** the chain corner crew → lieutenant → Set Commander → City Crown → made men and capo of the region → underboss and consigliere → Luis; who knows whom, and three questions for him.
+
+### v264 — who knows whom (the same session)
+
+His answers to the three questions: "1. Ok 2. Ok 3. Give the option"; then, on the picture of the first card: no blood oath for somebody who only saw something, first convince or frighten him, and silence must be a choice.
+
+**How it hangs together.** `knows169` answers for everybody by the post he holds. Everything a detective learns goes through it, so a file climbs one rung at a time. Without a way to Luis (`way264`) he is taken off the suspects and the file stays under RICO. The card for somebody who found out has a choice of who speaks for Luis; only people who know him can. Silence opens the planner of v46 with its eight ways, its own hands or a specialist, and its price: no second planner was built.
+
+**Said plainly.** The oath stays possible later in the normal way, and then the matter is closed by itself. A failed silencing is the dearest outcome: he runs to the police and that file knows Luis. A flight or a boat is not needed for the card, but some of the eight ways need a specialist or a boat, as always.

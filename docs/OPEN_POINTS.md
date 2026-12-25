@@ -636,3 +636,10 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 - [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.
 - [ ] **v222:** every number of `V222` is [PROPOSED].
+
+## Moved from the handover with v264 (Session 123)
+
+- [ ] **v260:** every number of `V260` is [PROPOSED] (three in a row for a name, −2 / −4 / −6 risk, the two sets). Play until a crew has three stars: does the name make jobs too safe?
+- [ ] **v259:** every number of `V259` is [PROPOSED] (25 to 60 days, 8 days between two, +25 % for a prize that moved, +30 % and +7 % risk for a failed job, contracts at half more, the man inside −8 or −14 %). Play half a year: does too much come back at once, and is going back to a failed job worth it?
+- [ ] **v258:** every number of `V258` is [PROPOSED] (6 to 12 days of rest, the sums, 75 days, two kilos for $34,000, what each trick gives). Play half a year: is a knot worth its price, and does the boat make the start too easy?
+- [ ] **v257:** every number of `V257` is [PROPOSED] (18 to 40 days, 45 to 90 days, three at a time, the prices). Play half a year: do the roads come back too fast, and is a last word clear enough before you click it?
