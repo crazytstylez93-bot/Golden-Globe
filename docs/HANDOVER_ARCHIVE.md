@@ -991,3 +991,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## Moved from the handover with v270 (Session 123)
 
 **v266 (Session 123) — readable.** No text under 14 px on any page, pop-up or hover card; long lists have a search field and "+ more" (no more name boxes); the Circle = the head, Consigliere, Underboss, capos; a click on a gang in Sit-downs opens it; Raids has a search field per section (`python3 tools/codemap.py v266`).
+
+## Moved from the handover with v272
+
+**v267 (Session 123) — the zoom button and Sunday Mass.** − 100% + on every tab, sub-tab and pop-up (80 to 150 %); words 14, titles 16, numbers fill their box; boxes say a name and a state, explanations stand in a hover of one or two sentences; lists of 10 to 15 rows (golden rules 28 to 31). ⛪ Church Mass: portraits of who went, fixed gifts, and a detective who may see who shares a pew. ♥ Opinion of Luis really runs from −100 to +100 and follows loyalty; parish families have a love of their own; friends of the boss (91+) and such families sit at Mass with us (`python3 tools/codemap.py v267`).

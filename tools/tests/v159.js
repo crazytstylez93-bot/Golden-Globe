@@ -14,8 +14,8 @@ const read=sel=>p.evaluate(sel=>{const v=document.querySelector(sel),C=[...v.que
 		first:C[0]?+C[0].querySelector(".n159").textContent:0,ready:C.filter(c=>/READY/.test(c.querySelector("[data-go159]").textContent)).length,
 		rdcls:C.filter(c=>c.classList.contains("rd")).length,tags:v.querySelectorAll(".nc159").length,lad:G.lad||0,
 		fit:(()=>{const r=v.getBoundingClientRect(),L=C[C.length-1];return L?L.getBoundingClientRect().bottom<=Math.min(innerHeight,r.bottom)+2:false;})()};},sel);
-/* 1 */
-await p.evaluate(()=>showTab("missions"));
+/* 1: since v268 the first trap house is a step of its own; here it is bought before the page opens, so one later step is already met */
+await p.evaluate(()=>{const c=G.cash,d=G.dirty;G.cash=G.dirty=5e6;buyBuilding("tapt","sla");G.own.forEach(o=>{o.ready=0;});G.cash=c;G.dirty=d;document.querySelector("#modal").classList.remove("on");showTab("missions");});
 let r=await read("#v-missions");
 T(r.sub==="Start here"&&r.subs.join()==="Start here,The Path","a new game opens Missions on Start here; The Path is second ("+r.sub+")");
 /* 2 */

@@ -6,7 +6,7 @@ const {chromium}=require('playwright');let ok=0,bad=0;const T=(c,m)=>{if(c){ok++
 const H=+(process.env.H||1440);
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:H}});const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
-await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
+await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);await p.evaluate(()=>{const d=G.dirty;G.dirty=5e6;buyBuilding("tapt","sla");G.own.forEach(o=>{o.ready=0;});G.dirty=d;document.querySelector("#modal").classList.remove("on");renderTop();});/* since v268 day one has no building, so no alert: a trap house without a crew gives one */
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};});
 /* 1. every tab, sub-tab and section: two rows, no group box, the sub-tabs never move */
 let r=await p.evaluate(async()=>{const out={pages:0,noRow:[],group:0,moved:[]};const wait=()=>new Promise(r=>setTimeout(r,30));

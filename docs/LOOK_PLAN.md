@@ -1,4 +1,4 @@
-# The look in two sessions [PROPOSED, 2026-12-26, nothing built]
+# The look in two sessions (session A built as v272, session B open)
 
 He sent design tips of another AI (hierarchy, spacing, cards, type, gold, feedback, design tokens) and asked for an opinion and a split over two sessions. Golden rules 28 to 31 stand above every line here: **no text ever gets smaller than 14 px.** A label steps back by colour, never by size.
 
@@ -12,6 +12,16 @@ He sent design tips of another AI (hierarchy, spacing, cards, type, gold, feedba
 | Space between boxes | 15 kinds | 4 |
 | Round corners | 15 kinds | 3 |
 | Border colours | 61 kinds | about 8 |
+
+## Session A: DONE (v272). Kinds that make 95 of 100, on 132 pages and pop-ups
+
+| What | v271 | v272 |
+|---|---|---|
+| Space inside boxes, all kinds | 30 | 16 (6 make 95 of 100) |
+| Space between boxes, all kinds | 21 | 9 (4 make 95 of 100) |
+| Round corners, all kinds | 27 | 21 (5 make 95 of 100; the rest are arches and round pictures) |
+| Border colours, all kinds | 199 | about 60 (8 make 93 of 100; the rest are ranks, states and gangs) |
+| Backgrounds, all kinds | 373 | 276 (most are painted or say something) |
 
 ## Session A: the base (calm and one family)
 1. One short list of values at the top of the CSS: space 8 / 16 / 24 / 32, three corners, about eight borders, three backgrounds (page, card, card on card).

@@ -35,7 +35,7 @@ T(r.tree,"a click on FAMILY TREE opens the tree");
 r=await p.evaluate(async()=>{manage("ops","Holdings");await new Promise(r=>setTimeout(r,500));const v=$("#v-ops");return {col:v.querySelectorAll(".col45").length,br:v.querySelectorAll(".pl45 .br105").length,lit:v.querySelectorAll(".pl45 .br105 i.on").length,cards:v.querySelectorAll(".pl45").length};});
 T(r.cards>0&&!r.col,"no pillars under the Holdings icons");T(r.br===r.cards&&r.lit>=1,"each card shows its branches, lit when owned ("+r.lit+" lit)");
 /* 4. the files */
-r=await p.evaluate(async()=>{const w=()=>new Promise(r=>setTimeout(r,300));buyBuilding("trap",DISTRICTS[0].id);const o=G.own[G.own.length-1];o.ready=0;bf39b(o.id);await w();const m=$("#modal"),a=!!m.querySelector(".pop.bf39b"),b=!m.querySelector("[data-ba39b^='full|']");
+r=await p.evaluate(async()=>{const w=()=>new Promise(r=>setTimeout(r,300));G.dirty=Math.max(G.dirty,5e6);buyBuilding("tapt",DISTRICTS[0].id);const o=G.own[G.own.length-1];o.ready=0;bf39b(o.id);await w();const m=$("#modal"),a=!!m.querySelector(".pop.bf39b"),b=!m.querySelector("[data-ba39b^='full|']");
 	m.classList.remove("on");m.innerHTML="";frontFile87("piz1");await w();const c=!!m.querySelector(".pop"),d=!m.querySelector("[data-ff87='full']");m.classList.remove("on");m.innerHTML="";return {a,b,c,d};});
 T(r.a&&r.b,"the building file has no 📜 Full file");T(r.c&&r.d,"the pizzerias' file has no 📜 Full file");
 /* 5. the popup pass */

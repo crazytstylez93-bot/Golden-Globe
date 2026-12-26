@@ -50,7 +50,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 ## How the file is built
 
-- **A version is a new block** placed just before `boot();` at the end of the last game script. It **wraps** older functions (`const _x=fn;fn=function(){…_x.apply(this,arguments)…}`) instead of rewriting them; a page registered with `extPage26` must be registered again after wrapping. Its CSS goes at the end of the last game `<style>` as `/* vNN: … */` … `/* end vNN css */`.
+- **A version is a new block** placed just before `boot();` at the end of the last game script. It **wraps** older functions (`const _x=fn;fn=function(){…_x.apply(this,arguments)…}`) instead of rewriting them; a page registered with `extPage26` must be registered again after wrapping. Its CSS goes at the end of the last game `<style>` as `/* vNN: … */` … `/* end vNN css */`. Then `python3 tools/look.py` (spaces, corners, borders from one list, v272).
 - **A change inside older code** is documented as **"In place:"** in the version's code-map entry.
 - **State:** `G.vNN` through a lazy `vNNFix()` — made on first use, **never filled in `newState`** (`upgrade` fills a save's missing fields from it). Derived things (projects, families, locals, trees) come from the seed and are never stored.
 - **Popups:** `pop62` (it pushes itself — call it directly); any other popup opened from a name goes through `stack32`. Money leaves through the deal sheet (one `DEAL72` row). Map-window actions go through `CMDS` (the main window calls `CMDS[c](...a)` — it spreads the arguments).
