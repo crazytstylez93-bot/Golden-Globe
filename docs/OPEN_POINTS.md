@@ -660,3 +660,4 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 - [ ] **v252:** every number of `V252` is [PROPOSED] (what raises and lowers the mix, 65 and 30 as its lines, what a reasonable gift is, how often a bad month comes). Play three months with KEEP IT RUNNING and say whether the mix climbs too fast.
 - [ ] **v251:** every number of `V251` is [PROPOSED] (the years, the chance of an appeal, how often his people ask, what a warning needs, the five ways out). In my trial with a scene of quality 70 every 45 days about four men a year were sentenced and two questions a year came. Play a year with three men who sit; say whether the questions come too often.
+- [ ] **v273, speed:** Underworld › Gangs takes about three times as long to draw as in v265 (0.35 against 0.11 s on the test machine): `FILL79.rk82` of v266 runs twice in one draw, the first time for nothing.
