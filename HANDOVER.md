@@ -1,10 +1,10 @@
-# Golden Globe — Handover (after Session 123; **`main` holds everything through v274, v275 stands on the work branch**; the full battery is due for v261 to v275, "later", when he says so)
+# Golden Globe — Handover (after Session 123; **`main` holds everything through v275**; the full battery is due for v261 to v275, "later", when he says so)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v275 (newest, Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** Not in `main` yet: his word.
+**v275 (newest, Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** In `main`.
 
 **v270 (Session 123) — stand behind them.** 🏛️ Support, a fifth door: a campaign, a promotion, a charity, the press, a board seat in three sums, and the twenty-four ways of City Friends for the city they serve. Clean or dirty money; ⏳ days on every gift and support; several at a time, but 🕵️ the chance to be found out grows with number, size and dirt (also in the ledger); then a case with its charge (`python3 tools/codemap.py v270`). **v271:** each way needs something of ours behind it, the rest is a 🔒 (golden rule 32).
 
@@ -115,7 +115,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v274. The next version is v275. The full battery is due when I say so. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v275. The next version is v276. The full battery is due when I say so. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

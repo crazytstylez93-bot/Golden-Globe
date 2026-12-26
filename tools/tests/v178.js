@@ -29,7 +29,7 @@ T(r.r.G.some(g=>g.n>1)&&r.r.badge.length===r.r.G.filter(g=>g.n>1).length&&r.r.ba
 T(r.r.title.length>10&&r.r.px>=24,"2 the hover text names the thing (“"+r.r.title.slice(0,70)+"”) and the bubble is "+Math.round(r.r.px)+" px");
 // 3. clicks
 let multi=r.r.G.findIndex(g=>g.n>1);await p.evaluate(()=>{selectDistrict("wat",true);});
-let xy=await p.evaluate(i=>at178(i),multi);await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(300);
+let xy=await p.evaluate(i=>at178(i),multi);await p.evaluate(()=>{const e=$("#rc112");if(e)e.remove();});await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(300);
 r=await p.evaluate(()=>({list:!!document.getElementById("bl178"),rows:document.querySelectorAll("#bl178 .br178").length,sel:G.ui.sel,txt:(document.querySelector("#bl178 .br178 b")||{}).textContent||""}));
 T(r.list&&r.rows>1,"3 a click on a bubble with more needs opens the list: "+r.rows+" rows, the first “"+r.txt.slice(0,50)+"”");
 T(r.sel==="wat","3 the click chose no other district (still "+r.sel+")");

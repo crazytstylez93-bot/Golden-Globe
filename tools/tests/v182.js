@@ -23,7 +23,7 @@ T(r.st&&r.st2&&(!r.c.n||!r.c.on),"nothing stored at the start; an alert that is 
 /* 2 */
 await p.evaluate(()=>{alert({ic:"🏆",imp:1,cat:"ops",title:"Best earner: Rico's crew, South Los Angeles",lines:["$12,000 this month. A bonus of $1,200."]});});await p.waitForTimeout(700);
 r=await p.evaluate(card=>({c:eval(card),log:G.v182.log.length,k:G.v182.log[0].k}),card);
-T(r.c.on&&r.c.vis==="visible"&&r.c.w>=700&&r.c.art[1]>=380&&Math.abs(r.c.cx-1280)<4&&r.c.top>60,"a moment: the card is seen, top centre, "+r.c.w+"×"+r.c.h+" "+JSON.stringify(r.c));
+T(r.c.on&&r.c.vis==="visible"&&r.c.w>=700&&r.c.art[1]>=380&&r.c.cx>900&&r.c.cx<1500/* v275: between the panel and the news */&&r.c.top>60,"a moment: the card is seen, top centre, "+r.c.w+"×"+r.c.h+" "+JSON.stringify(r.c));
 T(/^Best earner/.test(r.c.t)&&/bonus/.test(r.c.x)&&r.k==="m_crewmonth"&&r.log===1&&!r.c.img&&!r.c.big,"its title and line; kept in the log; with no painting the drawn scene "+JSON.stringify([r.k,r.log,r.c.img]));
 /* 3 */
 await p.evaluate(()=>{HAVE181.m_crewmonth=1;alert({ic:"🏆",title:"Best earner: Rico's crew, South Los Angeles",lines:["again"]});});await p.waitForTimeout(900);

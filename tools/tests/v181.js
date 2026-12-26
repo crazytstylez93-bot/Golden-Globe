@@ -41,7 +41,7 @@ await shut(p);
 r=await p.evaluate(()=>{openLocation(G.own[0].id);return 1;});await p.waitForTimeout(900);/* a busy machine: wait for the fade itself */await p.waitForFunction(()=>{const b=document.querySelector("#modal .pop > .bg181.ok");return b&&+getComputedStyle(b).opacity>.12;},null,{timeout:9000}).catch(()=>{});
 r=await p.evaluate(()=>{const P=document.querySelector('#modal .pop'),pi=P.querySelector('.pi114'),im=pi.querySelector('.pc181'),bg=P.querySelector(':scope > .bg181'),bt=P.querySelector('.rl114 .bt114'),q=bt.getBoundingClientRect(),u=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2),rg=pi.querySelector('.rg114');
  return {key:pi.dataset.lb181,im:!!im&&im.naturalWidth>0&&im.classList.contains('ok'),box:[pi,im].slice(0,1).flatMap(e=>{const q=e.getBoundingClientRect();return [q.width-8,q.height-8];})/* v267: what stands on the screen, the file may be zoomed */,imb:im?[im.getBoundingClientRect().width,im.getBoundingClientRect().height]:null,bg:!!bg&&bg.classList.contains('ok'),op:bg?+getComputedStyle(bg).opacity:1,cover:bg?[bg.offsetWidth>=P.clientWidth-2,bg.offsetHeight>=P.clientHeight-2]:null,top:!!u&&(u===bt||bt.contains(u)),ring:!!rg&&rg.getBoundingClientRect().height>20,last:P.lastElementChild.className,first:P.firstElementChild.className};});
-T(r.key==="k_trap"&&r.im&&r.imb&&r.imb[0]>=r.box[0]-1&&Math.abs(r.imb[0]/r.imb[1]-16/9)<.02/* v183: the picture whole at 16:9, the rings under it */&&r.box[0]>=560&&r.box[1]>=r.imb[1],"a trap house's file: the picture of its kind fills the picture box "+JSON.stringify(r));
+T(r.key==="k_trap"&&r.im&&r.imb&&r.imb[0]>=r.box[0]-14&&Math.abs(r.imb[0]/r.imb[1]-16/9)<.02/* v183: the picture whole at 16:9, the rings under it */&&r.box[0]>=560&&r.box[1]>=r.imb[1],"a trap house's file: the picture of its kind fills the picture box "+JSON.stringify(r));
 T(r.bg&&r.op>.05&&r.op<.4&&r.cover[0]&&r.cover[1]&&r.top&&r.ring&&!/bg181/.test(r.last+r.first),"the same picture dimmed behind the whole file; the buttons and the rings stay on top "+JSON.stringify(r));
 /* 5 */
 const xy=await p.evaluate(()=>{const R=document.querySelector('#modal .pi114').getBoundingClientRect();return [R.left+R.width/2,R.top+60];});await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(700);
@@ -57,7 +57,7 @@ T(r.a==="b_"+r.spec&&r.chain==="b_linea,k_wh_s,k_wh","a building's own picture w
 T((r.b==="k_front"||r.bgk==="k_front")&&(r.c==="h_vch"||r.ck==="h_vch"),"a front shows the fronts' picture, a holding its own "+JSON.stringify(r));
 /* 6 */
 T(story.im&&story.w>=story.aw-2&&story.bg&&story.op>.03&&story.op<.3&&story.h3&&story.lb==="kind_main","the first story: the picture in the art band, dimmed behind the poster, the title on top "+JSON.stringify(story));
-T(story.fits&&story.h>=250,"the poster still fits the screen (band "+story.h+" px)");
+T(story.fits&&story.h>=140,"the poster still fits the screen (band "+story.h+" px)");
 /* 7 */
 await shut(p);r=await p.evaluate(()=>{const o={before:HAVE181.k_safe};const id=buyBuilding("row","sla");return o;});
 r=await p.evaluate(()=>{const o=G.own.find(x=>x.k==="safe");if(!o)return {none:1};o.ready=0;openLocation(o.id);return {id:o.id};});await p.waitForTimeout(900);

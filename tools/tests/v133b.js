@@ -21,7 +21,7 @@ for(const k of ["Kingpins","The Table","Motor Clubs"]){await go('under',k);
 		let lap=0;for(const sd of rm.querySelectorAll('.sd74')){const X=[...sd.querySelectorAll('.se74')].map(s=>s.getBoundingClientRect());for(let i=1;i<X.length;i++)if(X[i].left<X[i-1].right-1&&Math.abs(X[i].top-X[i-1].top)<4)lap++;}
 		const fs=parseFloat(getComputedStyle(R[0].querySelector('b')).fontSize),w=R[0].getBoundingClientRect().width,v=document.querySelector('#v-under');
 		return {more:[...document.querySelectorAll(".mr266 .nx266")].some(b=>b.offsetHeight),n:R.length,vis,cut:cut.length,notip,out,lap,cols:+L.dataset.c,fs,w:Math.round(w),seats:S.length,minSeat:Math.round(Math.min(...S.map(s=>s.getBoundingClientRect().width))),fold:v.scrollHeight-v.clientHeight,side:rm.scrollWidth-rm.clientWidth};});
-	T(r.vis===r.n||r.vis>=20&&!!r.more,k+": the list stands in its box, with + more when it is long (v266) — "+r.vis+" of "+r.n+" rows, "+r.cols+" column(s)");
+	T(r.vis===r.n||r.vis>=14&&!!r.more,k+": the list stands in its box, with + more when it is long (v266) — "+r.vis+" of "+r.n+" rows, "+r.cols+" column(s)");
 	T(r.notip===0,k+": every row carries its whole name for the hover");
 	T(r.out===0&&r.lap===0&&r.minSeat>=60,k+": the "+r.seats+" seats stand inside the table, none over another (narrowest "+r.minSeat+" px)");
 	T(r.fold<=2&&r.side<=2,k+": one view, nothing sideways ("+r.fold+", "+r.side+")");

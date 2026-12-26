@@ -59,7 +59,7 @@ r=await p.evaluate(()=>{const fam=Object.keys(G.fam22.p).filter(n=>G.fam22.p[n].
 	const o={made:/si106/.test(icon106(a,pos40(a)[0])),crown:icon106(c,pos40(c).find(e=>/Crown/.test(e.t)))==="👑",br:Object.keys(G.fam22.p).flatMap(n=>pos40(n).filter(e=>/^(hb|mg):/.test(e.key)).map(e=>[icon106(n,e),(SPECS.find(x=>x.id===e.key.slice(3))||{}).ic])).every(([x,y])=>x===y)};delete G.made[a];G.b17r22.crown=was;return o;});
 T(r.made&&r.crown&&r.br,"the tags wear the right icons: La Cattedrale's line icon, Bone 17's 👑, a branch its building's icon "+JSON.stringify(r));
 r=await p.evaluate(()=>{const c={c:"",b:"",h:""};const d=document.createElement("span");document.body.appendChild(d);for(const k in c){d.className="jt106 "+k;c[k]=getComputedStyle(d).borderTopColor;}d.remove();return c;});
-T(/210, 58, 58/.test(r.c)&&/154, 90, 216/.test(r.b)&&/61, 138, 216/.test(r.h),"the job tags' colours: red, purple, blue");
+T(/181, 72, 58/.test(r.c)&&/154, 90, 216/.test(r.b)&&/111, 147, 176/.test(r.h)/* v272: the border list */,"the job tags' colours: red, purple, blue");
 /* a pick from the picker seats them and goes back */
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;crewRaw81("bag","own_h24");});await p.waitForTimeout(400);
 const s2=await p.$$('#modal select[data-st81]');await s2[s2.length-1].click();await p.waitForTimeout(600);
@@ -84,7 +84,7 @@ await p.evaluate(()=>{showTab("map");localStorage.setItem(SAVE_KEY,JSON.stringif
 r=await p.evaluate(()=>{pause();const B=$("#mb106");return !!B&&$("#dpanel").parentNode===B;});T(r,"an old save opens with the map box");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);const mErr=[];mw.on('pageerror',e=>mErr.push(e.message));await mw.waitForTimeout(2600);
 r=await mw.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||300));go23("city");await w(900);return {box:!!document.querySelector("#mb106"),layers:!!document.querySelector("#layers")&&document.querySelector("#layers").getClientRects().length>0,panel:!!document.querySelector("#dpanel")};});
-T(!r.box&&r.layers&&r.panel,"the map window keeps its own layout (layers and panel shown)");
+T(r.box&&r.panel,"v275: the map window has the same one panel");
 T(!mErr.length,"no errors in the map window "+mErr.slice(0,2).join(" | "));
 T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
 console.log(`\n${ok} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

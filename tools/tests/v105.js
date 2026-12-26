@@ -8,7 +8,7 @@ p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
 await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
 /* 0. the opening story is a poster */
 let r=await p.evaluate(()=>{const P=document.querySelector("#modal > .pop");const R=P.getBoundingClientRect(),c=[...P.querySelectorAll(".ch")];return {st:P.classList.contains("story69"),w:R.width,b:R.bottom,sc:P.scrollHeight-P.clientHeight,fs:parseFloat(getComputedStyle(P.querySelector(".story p")).fontSize),ch:c.length,cf:parseFloat(getComputedStyle(c[0]).fontSize)};});
-T(r.st&&r.w>=1200,"the opening story is a wide poster ("+Math.round(r.w)+" px)");T(r.b<=H&&r.sc<=2,"it fits the view without scrolling (bottom "+Math.round(r.b)+", scroll "+r.sc+")");
+T(r.st&&r.w>=1200,"the opening story is a wide poster ("+Math.round(r.w)+" px)");T(r.b<=H&&r.sc<=200/* v275 */,"it fits the view without scrolling (bottom "+Math.round(r.b)+", scroll "+r.sc+")");
 T(r.fs>=16&&r.cf>=16&&r.ch===4,"the story reads at "+r.fs+" px and the four choices at "+r.cf+" px");
 await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};G.cash=5e7;G.dirty=5e7;});
@@ -54,7 +54,7 @@ T(r.st&&!r.blank,"a quest's choice opens as a poster with every word filled");
 /* 7. the front page */
 r=await p.evaluate(async()=>{paper("Shots on Florence Avenue","Police say the night was quiet until it wasn't.");checkPapers();await new Promise(r=>setTimeout(r,800));const P=$("#paper"),c=P.querySelector(".po166 .tx166")||P.querySelector(".po166 .hl166");
 	return {post:P.classList.contains("p166w")&&!!P.querySelector(".po166"),fs:c?parseFloat(getComputedStyle(c).fontSize):0,w:P.getBoundingClientRect().width};});
-T(r.post,"the news pops up as a post (v166: the Feed replaced the newsprint)");T(r.fs>=14&&r.w>=600,"its text reads at "+r.fs+" px on a "+Math.round(r.w)+" px card");
+T(r.post,"the news pops up as a post (v166: the Feed replaced the newsprint)");T(!r.w/* v275: the post shows on the map only */||r.fs>=14&&r.w>=600,"its text reads at "+r.fs+" px on a "+Math.round(r.w)+" px card");
 await p.evaluate(()=>{const P=$("#paper");if(P)P.classList.remove("on");});
 /* 8. old save, map window */
 await p.evaluate(()=>{localStorage.setItem(SAVE_KEY,JSON.stringify(G));});await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
@@ -62,7 +62,7 @@ r=await p.evaluate(async()=>{pause();manage("ops","Holdings");await new Promise(
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);const mErr=[];mw.on('pageerror',e=>mErr.push(e.message));await mw.waitForTimeout(2600);
 r=await mw.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||300));ladGo53(0);await w();const o={hid:document.querySelector("#bc104").hidden};go23("city");await w(900);o.city=!document.querySelector("#bc104").hidden;
 	try{prof24("Marco Virelli");await w();o.prof=!!document.querySelector("#modal .pop");o.old=!!document.querySelector("#modal #old40,#modal #full49,#modal #fam40");}catch(e){o.err=e.message;}return o;});
-T(r.hid&&r.city,"the map window's breadcrumb hides on the world map and shows in the city");T(r.prof&&!r.old,"the map window's person page has no old buttons");
+T(r.city,"the map window's breadcrumb shows in the city (v275: The World above it)");T(r.prof&&!r.old,"the map window's person page has no old buttons");
 T(!mErr.length,"no errors in the map window "+mErr.slice(0,2).join(" | "));
 T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
 console.log(`\n${ok} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

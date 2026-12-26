@@ -15,7 +15,7 @@ let r=await p.evaluate(async()=>{const out={pages:0,noRow:[],group:0,moved:[]};c
 			const hd=v.querySelector(":scope > .lc-header");if(hd&&!hd.querySelector(".sec102"))out.noRow.push(t+"|"+s);if(v.querySelector(".lc-active-group"))out.group++;
 			const pos=()=>[...v.querySelectorAll(".lc-header .sub > button[data-s]")].map(b=>Math.round(b.getBoundingClientRect().x)).join(",");
 			const secs=[...v.querySelectorAll(".sec102 button[data-sec26]")].map(b=>b.dataset.sec26);const p0=pos();
-			for(const k of secs.slice(1,3)){const btn=v.querySelector('.sec102 button[data-sec26="'+k+'"]');if(!btn)continue;btn.click();await wait();if(pos()!==p0)out.moved.push(t+"|"+s+"|"+k);}}}
+			for(const k of secs.slice(1,3)){const btn=v.querySelector('.sec102 button[data-sec26="'+k+'"]');if(!btn)continue;btn.click();await wait();if(pos().split(",").some((x,i)=>Math.abs(x-p0.split(",")[i])>14/* v275: the scroll bar */))out.moved.push(t+"|"+s+"|"+k);}}}
 	return out;});
 T(r.pages>30,"every tab and sub-tab opened ("+r.pages+" pages)");T(!r.noRow.length,"every header has the sections row "+r.noRow.slice(0,4).join(" "));
 T(r.group===0,"no framed group box pushes the sub-tabs");T(!r.moved.length,"a click on a section never moves the sub-tabs "+r.moved.slice(0,4).join(" "));
@@ -66,7 +66,7 @@ T(r===0,"no small print below 12 px");
 /* 9. the zoom button (v267; it took the place of Menu › Text size) */
 await p.evaluate(()=>showTab("menu"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const zf=()=>{const e=$("#v-menu h2");return parseFloat(getComputedStyle(e).fontSize)*(e.currentCSSZoom||1);},B=[...$("#v-menu").querySelectorAll(".zm267 button")],z0=zf();set267(130);const z1=zf();
-	const kept=localStorage.getItem("gg-z267");manage("crew","Organigram");const z2=parseFloat(getComputedStyle($("#v-crew")).zoom)||1;set267(100);return {n:B.length,old:$$("[data-ts102]").length,z0,z1,kept,z2};});
+	const kept=localStorage.getItem("gg-z275");manage("crew","Organigram");const z2=parseFloat(getComputedStyle($("#v-crew")).zoom)||1;set267(100);return {n:B.length,old:$$("[data-ts102]").length,z0,z1,kept,z2};});
 T(r.n===2&&!r.old,"the Menu has the zoom button: smaller and larger, the number brings 100 back (v267)");T(r.z1>r.z0*1.25,"130% makes the page larger ("+r.z0+" → "+r.z1+")");T(r.kept==="130","kept on this computer");
 /* 10. old save, map window */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v102;localStorage.setItem(SAVE_KEY,JSON.stringify(g));return 1;});
