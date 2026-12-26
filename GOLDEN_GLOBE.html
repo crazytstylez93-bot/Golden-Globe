@@ -50199,7 +50199,7 @@ function tone273(root){if(!root)return 0;let n=0;const w=document.createTreeWalk
 	for(const x of L){const e=x.parentElement;if(!e||e.closest(".tn273,svg,script,style,option,select,textarea,.lc-header,.zm267,#nm53"))continue;const t=x.data.trim(),m=NUM273.exec(t);
 		if(m){if(e.childNodes.length>1&&[...e.childNodes].some(c=>c!==x&&c.nodeType===3&&c.data.trim()))continue;const l=label273(e,t),r=l&&row273(l);if(!r||!m[3]&&!r[5])continue;const a=parseFloat(m[1].replace("−","-")),b=m[2]!=null?parseFloat(m[2]):a;paint273(e,r,(a+b)/2);n++;continue;}
 		if(e.tagName==="BUTTON"||!INL273.test(x.data)||/flex|grid/.test(getComputedStyle(e).display))continue;
-		const f=document.createDocumentFragment();let s=x.data,q;while((q=INL273.exec(s))){const at=q.index+(q[1]||"").length,num=q[2]||q[3],r=row273(q[1]?clean273(q[1]):/^\s*they/.test(s.slice(at+num.length))?"they say yes":"of the cargo"),b=document.createElement("b");f.append(s.slice(0,at));b.textContent=num;b.className="tn273 "+W273[lvl273(r,parseFloat(num))];b.dataset.tip=say273(r);f.append(b);s=s.slice(at+num.length);n++;}
+		const f=document.createDocumentFragment();let s=x.data,q;while((q=INL273.exec(s))){const at=q.index+(q[1]||"").length,num=q[2]||q[3],r=row273(q[1]?clean273(q[1]):/^\s*they/.test(s.slice(at+num.length))?"they say yes":"of the cargo"),b=document.createElement("tn-273");f.append(s.slice(0,at));b.textContent=num;b.className="tn273 "+W273[lvl273(r,parseFloat(num))];b.dataset.tip=say273(r);f.append(b);s=s.slice(at+num.length);n++;}
 		f.append(s);x.replaceWith(f);}
 	return n;}
 function watch273(){if(typeof MutationObserver==="undefined"||document.body._tn273)return;document.body._tn273=1;tone273(document.body);new MutationObserver(M=>{const S=new Set();for(const m of M){if(m.type==="characterData"){const e=m.target.parentElement;if(e&&e.classList.contains("tn273")){e.classList.remove("tn273","g","y","o","r");S.add(e.parentElement);}else if(e)S.add(e);}else for(const x of m.addedNodes){if(x.nodeType===1){if(!x.classList.contains("tn273"))S.add(x);}else if(x.nodeType===3&&x.parentElement){const e=x.parentElement;if(e.classList.contains("tn273"))e.classList.remove("tn273","g","y","o","r");S.add(e);}}}
@@ -56356,7 +56356,6 @@ body.v47 #paper.p166w{top:140px}
 /* v273: good and bad at a glance */
 :root{--tg:#8ee07c;--ty:#ffe066;--to:#ffa64d;--tr:#ff7b6e}
 .tn273.g:not(#_):not(#_){color:var(--tg)!important}.tn273.y:not(#_):not(#_){color:var(--ty)!important}.tn273.o:not(#_):not(#_){color:var(--to)!important}.tn273.r:not(#_):not(#_){color:var(--tr)!important}
-b.tn273{font-weight:700}
 .pop.st98 .hd131{border:0 solid transparent;border-width:0 1px}
 /* end v273 css */
 
