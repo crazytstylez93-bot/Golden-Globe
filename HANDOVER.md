@@ -1,10 +1,10 @@
-# Golden Globe — Handover (after Session 123; **`main` holds everything through v265**; v266 to v270 stand on the work branch; the full battery is due for v261 to v270, "later", when he says so)
+# Golden Globe — Handover (after Session 123; **`main` holds everything through v265**; v266 to v271 stand on the work branch; the full battery is due for v261 to v271, "later", when he says so)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v270 (Session 123, newest) — stand behind them.** 🏛️ Support, a fifth door: a campaign, a promotion, a charity, the press, a board seat in three sums, and the twenty-four ways of City Friends for the city they serve. Clean or dirty money; ⏳ days on every gift and support; several at a time, but 🕵️ the chance to be found out grows with number, size and dirt (also in the ledger); then a case with its charge (`python3 tools/codemap.py v270`).
+**v270 (Session 123, newest) — stand behind them.** 🏛️ Support, a fifth door: a campaign, a promotion, a charity, the press, a board seat in three sums, and the twenty-four ways of City Friends for the city they serve. Clean or dirty money; ⏳ days on every gift and support; several at a time, but 🕵️ the chance to be found out grows with number, size and dirt (also in the ledger); then a case with its charge (`python3 tools/codemap.py v270`). **v271:** each way needs something of ours behind it, the rest is a 🔒 (golden rule 32).
 
 **v269 (Session 123) — what you get.** 🎁 Fifty gifts and 🍷 six tables, each with ♥ opinion and ⚜️ loyalty on it; what the person likes most is green. High ranks take money only after dinners and a good opinion, or out of fear. Money alone keeps loyalty at 35, gifts at 60, fear at 90; low loyalty talks. Six doors in the social window: talk, dinner, gifts, bribes | threats, blackmail. 🤝 EVERY WAY, 📒 a ledger per person, and a calmer person page and social window (`python3 tools/codemap.py v269`).
 
@@ -16,7 +16,7 @@
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260 (Session 122); it is due for v261 to v270, when he says so.** Every red line was replayed with its seed and repaired; the numbers stand in `docs/SESSION_NOTES.md`. `sim30` ran nine years without an error and met its 45 minutes; the years after that did not run this time.
+**The full battery ran for v236 to v260 (Session 122); it is due for v261 to v271, when he says so.** Every red line was replayed with its seed and repaired; the numbers stand in `docs/SESSION_NOTES.md`. `sim30` ran nine years without an error and met its 45 minutes; the years after that did not run this time.
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -24,9 +24,9 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v271**.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v272**.
 00. **[PROPOSED] The look in two sessions** (one spacing, fewer golds, livelier buttons; no smaller text): `docs/LOOK_PLAN.md`. Wait for his go. The person page is done as the example (v269).
-0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). Nobody is seated; wait for his word (also: raise the uncles' skills or not).
+0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
@@ -43,7 +43,7 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v271**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v272**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
