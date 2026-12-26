@@ -81,6 +81,7 @@ r=await p.evaluate(()=>{const T=HS92.find(t=>t.away&&t.s>=1);const L=lock92;lock
 ok(r.tk&&r.sh&&r.days,"abroad: a ticket for every person, the gear that does not fit in the luggage goes by container (+18 days)");
 ok(r.jet&&r.air&&r.loc&&r.tab,"a charter jet seats eight; air freight is faster; gear bought there is a risk; the Travel tab shows it all");
 /* 10. the fence: click to pick, the cut, cooled goods, product to the stash */
+await p.evaluate(()=>{if((G.own||[]).some(o=>o.k==="trap"))return;const c=G.cash,d=G.dirty;G.cash+=5e6;G.dirty+=5e6;buyBuilding("tapt","sla");G.own[G.own.length-1].ready=0;G.cash=c;G.dirty=d;});
 r=await p.evaluate(()=>{const V=G.v92;V.hold.push({id:"i92_t1",k:"j",v:100000,from:"test",d:Math.floor(G.t)},{id:"i92_t2",k:"j",v:100000,from:"test",d:Math.floor(G.t)-80},{id:"i92_t3",k:"d",prod:"coke",kg:12,v:288000,from:"test",d:Math.floor(G.t)});
 	fence92([]);$('#modal [data-fi92="i92_t1"]').click();const sel=$('#modal [data-fi92="i92_t1"]').classList.contains("on");const d0=G.dirty,x1=sale242(V.hold.filter(i=>i.id==="i92_t1"),fence242(HU242.f)).get;$('#modal [data-fs92="fence"]').click();const a=Math.round(G.dirty-d0);
 	fence92(["i92_t2"]);const d1=G.dirty;$('#modal [data-fs92="fence"]').click();const c=Math.round(G.dirty-d1);

@@ -17,7 +17,7 @@ MAIN = re.compile(r':hover|:focus|:active|checked|aria-(selected|pressed|current
 # painted shows, cards and medals keep their own frames (v112, v181, v182, v245 to v260)
 SHOW = re.compile(r'[a-z](112|113b|181|182|245|246|250|251|254|255|256|257|258|259|260)\b|p-reward')
 # medals, ranks and the best branches: the colour is the medal
-METAL = re.compile(r'md212|mc212|be239|\.bd83\.r')
+METAL = re.compile(r'md212|mc212|be239|\.bd83\.r|\.so110\{?$|\.bt114\.g114\{?$')
 # a border colour set by a second class on the same thing is a state (waiting, vacant, the second rank): it keeps its meaning
 STATE = re.compile(r'\.[\w-]+\.[\w-]+(:[\w-]+(\([^)]*\))?)?$')
 PLAIN = re.compile(r'\.btn\.ghost|\.sfb29\.|^\s*(#modal )?\.pop\.(pf|pr|es|o51)|\.view\.page|\.(tp|ckb|vb|chr)46')
