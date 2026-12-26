@@ -26,5 +26,8 @@ He sent design tips of another AI (hierarchy, spacing, cards, type, gold, feedba
 4. Danger, waiting and good news look different at first sight: red, amber, green, always with a sign beside the colour.
 5. The map view and the painted scenes, words over pictures; everything at 100, 130 and 150 %.
 
+## Done already
+The person page and its social window (v269, on his word): use its values (`--ln --gd --cd --ce --tx --sf`, corners 12, space 12 and 16) for the short list of session A.
+
 ## Not taken over
 Smaller labels; a new letter type (three are in use and fit the style); more shadow on everything (slow on the map); the Xbox accessibility tags (for a shop page, not for this file).

@@ -136,7 +136,7 @@ r=await p.evaluate(async()=>{const W=ms=>new Promise(z=>setTimeout(z,ms)),c0=cap
 ok(r.c1===r.c0+1&&r.is&&r.left,"⬆ CAPO seats the made man as a capo at once");ok(r.word,"my rule first (v129): a man who is not sworn takes a capo seat and is sworn in there");
 
 /* 11. Street Crews by crew type */
-await p.evaluate(()=>{try{v10Buy(V10V[0].id);}catch(e){}});
+await p.evaluate(()=>{try{v10Buy(V10V[0].id);}catch(e){}/* v268: no trap house at the start: buy the first one */const d=DISTRICTS.find(x=>x.id==="sla"),s=SPECS.filter(s=>s.k==="trap"&&s.grp==="b17").sort((a,b)=>specCost(a,d)-specCost(b,d))[0];G.dirty+=2e6;buyBuilding(s.id,"sla");const o=G.own[G.own.length-1];o.ready=0;try{dayTick(Math.floor(G.t));}catch(e){}});
 await go("crew","Street Crews");await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const v=$("#v-crew"),R=[...v.querySelectorAll(".cr81")];return {names:R.map(x=>x.querySelector(".tp81 b").textContent).join("|"),add:v.querySelectorAll(".ad81").length,filt:!!v.querySelector("[data-f37],.fl37,select"),left:R.every(x=>{const a=x.querySelector(".tp81").getBoundingClientRect(),b=x.querySelector(".ad81").getBoundingClientRect(),c=x.querySelector(".ch81").getBoundingClientRect();return a.right<=b.left&&b.right<=c.left;}),cols:new Set(R.map(x=>Math.round(x.getBoundingClientRect().left))).size,bag:CREWT.trap.n,div:Object.values(TUTOR).filter(t=>typeof t==="string"&&/[Dd]ivision crew/.test(t)).length,chips:v.querySelectorAll(".cp81").length};});
 ok(r.names==="Commanders|Lieutenants|Corner crews|Bagging crews|Transport crews|Plantation teams|Cooking crews|Warehouse crews|Security crews|Front staff|Raiding teams|Scouting teams","Street Crews has the twelve crew types in the owner's order");

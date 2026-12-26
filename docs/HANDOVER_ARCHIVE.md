@@ -981,3 +981,9 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## Moved from the handover with v268 (Session 123)
 
 **v263 (Session 123) — after the job.** 💨 One card when a job worked and one of theirs still stands: spare, take along (our cell), leave a message, lay the scene (a rule per team). Wounds in grades: a graze, three weeks, badly hurt (a doctor the same night or a scar for life). 📁 THEIR CASES (Finances › Cases): every tip and scene, with only what we know; their lawyer can be paid, frightened or left alone. 👊 The lieutenant answers small attacks (the alert still comes), counts them and settles it by his character, or asks for ⛪ a table: commander, crown, made men, the capo; Luis is never in the room, his word counts two votes. 🕶️ Who knows Luis stands on every man of ours (`python3 tools/codemap.py v263`).
+
+## Moved from the handover with v269 (Session 123)
+
+**v265 (Session 123) — they were there.** Every killing binds the people of ours who did it: they talk less, more so when they were two or three, and one of them can be told "you were there too" (180 days: stays, asks for nothing, tells nobody; it costs loyalty). They also know where the body lies: a talker shows the police, and there are twelve days to move it. Contracts and silenced witnesses stand in the Dirty Ledger too (`python3 tools/codemap.py v265`).
+
+**v264 (Session 123) — who knows whom.** A man who talks gives up only the people he really knows, so a police file climbs only as far as the people in it reach: corner, hustler, lieutenant, Commander and Crown, made man, capo, High Command, Luis. Without a way to him Luis is no suspect and it never becomes RICO (the strip in Finances › Cases › The web says where the trail stops; 🕶️ WHO KNOWS WHOM on Family & Crew). A City Crown needs no oath and does not know Luis. Somebody below the line may find out: convince, frighten, send away or silence (`python3 tools/codemap.py v264`).

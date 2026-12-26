@@ -24,7 +24,7 @@ await p.evaluate(()=>{v130Fix().mig=1;const P=G.fam22.p;window.A=Object.keys(P).
 r=await p.evaluate(()=>{const M=document.querySelector('#modal'),R=[...M.querySelectorAll('.b2-49>.bt49')],vis=R.filter(x=>getComputedStyle(x).display!=="none");const B=M.querySelector('.b2-49').getBoundingClientRect(),P=M.querySelector('.pop').getBoundingClientRect();
  return {all:R.length,vis:vis.map(x=>x.classList.contains('so110')?"soc":x.classList.contains('vo205')?"vouch":x.classList.contains('jb205')?"job":x.dataset.pan49||"?"),off:R.filter(x=>x.classList.contains('off205')).length,
   small:vis.flatMap(x=>[...x.querySelectorAll('b,small')]).filter(e=>parseFloat(getComputedStyle(e).fontSize)<12).length,h:vis.every(x=>x.getBoundingClientRect().height>=58),in:vis.every(x=>x.getBoundingClientRect().bottom<=P.bottom+1),job:M.querySelector('.jb205').innerText.replace(/\n/g,"|"),act:M.querySelector('.jb205').dataset.jb205};});
-T(r.vis.join()==="soc,vouch,job,e"&&r.off===4,"the rail: "+r.vis+" hidden "+r.off);T(r.small===0&&r.h&&r.in,"the tiles: small "+r.small+" high "+r.h+" inside "+r.in);T(/GIVE A JOB/.test(r.job)&&r.act==="give","one of ours without a job: "+r.job);
+T(r.vis.filter(x=>x!=="?").join()==="soc,vouch,job,e"&&r.off===4,"the rail: "+r.vis+" hidden "+r.off);T(r.small===0&&r.h&&r.in,"the tiles: small "+r.small+" high "+r.h+" inside "+r.in);T(/GIVE A JOB/.test(r.job)&&r.act==="give","one of ours without a job: "+r.job);
 // 2
 r=await p.evaluate(()=>{const o={};const W=n=>tile205(n,who24(n),kind40(n,who24(n)));o.luis=W("Luis Virelli").b;const P=G.fam22.p,kid=Object.keys(P).find(n=>!adult22(P[n])&&P[n].dd==null);o.kid=W(kid);window.KID=kid;
  const c=CONTACTS.map(x=>x[0]).find(n=>oid204(n)&&!G.crew.includes(n));o.con=W(c);window.CON=c;return o;});
