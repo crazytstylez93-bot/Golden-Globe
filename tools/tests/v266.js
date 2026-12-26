@@ -17,23 +17,23 @@ const walk=async(i,money)=>{const p=await open(),out=[];if(money)await p.evaluat
 	for(let k=0;k<L.length;k++){if(k%N!==i)continue;const [t,s]=L[k];await p.evaluate(([t,s])=>{off();s?manage(t,s):showTab(t);},[t,s]);await p.waitForTimeout(260);
 		const Q=`[...document.querySelectorAll('#v-${t} .sec102 button,#v-${t} .sec26 button')].filter(b=>b.offsetParent)`,n=await p.evaluate(Q+'.length');
 		for(let j=0;j<Math.max(1,n);j++){if(j){await p.evaluate(Q+`[${j}]&&`+Q+`[${j}].click()`);await p.waitForTimeout(260);}
-			out.push(await p.evaluate(([t,s])=>{const v=document.querySelector("#v-"+t),c=v.querySelector(".sec102 button.on,.sec26 button.on");return {n:t+"|"+s+"|"+(c?c.textContent:""),bx:v.querySelectorAll(".bx78").length,over:v.scrollHeight-v.clientHeight,wide:v.scrollWidth-v.clientWidth,s:small266(v,13.9),f:[...v.querySelectorAll('input')].filter(e=>e.getClientRects().length&&/find|filter/i.test(e.placeholder||"")).length};},[t,s]));
-			/* the tabs a full page folds into: each of them is looked at too */const B=".bar71 [data-b71]",m=await p.evaluate(([t,B])=>document.querySelectorAll("#v-"+t+" "+B).length,[t,B]);for(let z=0;z<m;z++){const x=await p.evaluate(([t,s,B,z])=>{const v=document.querySelector("#v-"+t),b=v.querySelectorAll(B)[z];if(!b)return null;b.click();return {n:t+"|"+s+"|tab "+b.textContent,bx:v.querySelectorAll(".bx78").length,over:v.scrollHeight-v.clientHeight,wide:v.scrollWidth-v.clientWidth,s:small266(v,13.9),f:0};},[t,s,B,z]);if(x)out.push(x);}}}
+			out.push(await p.evaluate(([t,s])=>{const v=document.querySelector("#v-"+t),c=v.querySelector(".sec102 button.on,.sec26 button.on");return {n:t+"|"+s+"|"+(c?c.textContent:""),bx:v.querySelectorAll(".bx78").length,over:v.scrollHeight-v.clientHeight,wide:v.scrollWidth-v.clientWidth,s:small266(v,18.5),f:[...v.querySelectorAll('input')].filter(e=>e.getClientRects().length&&/find|filter/i.test(e.placeholder||"")).length};},[t,s]));
+			/* the tabs a full page folds into: each of them is looked at too */const B=".bar71 [data-b71]",m=await p.evaluate(([t,B])=>document.querySelectorAll("#v-"+t+" "+B).length,[t,B]);for(let z=0;z<m;z++){const x=await p.evaluate(([t,s,B,z])=>{const v=document.querySelector("#v-"+t),b=v.querySelectorAll(B)[z];if(!b)return null;b.click();return {n:t+"|"+s+"|tab "+b.textContent,bx:v.querySelectorAll(".bx78").length,over:v.scrollHeight-v.clientHeight,wide:v.scrollWidth-v.clientWidth,s:small266(v,18.5),f:0};},[t,s,B,z]);if(x)out.push(x);}}}
 	await p.context().close();return out;};
 const P=(await Promise.all([0,1,2,3].map(i=>walk(i,1)))).flat();console.log("  "+P.length+" pages and sub-pages");
 r=P.filter(x=>x.bx).map(x=>x.n);T(P.length>110&&!r.length,"no page folds a list into little name boxes");
 r=P.filter(x=>x.over>3||x.wide>3).map(x=>[x.n,x.over,x.wide]);T(!r.length,"nothing runs off a page, down or to the right");
-r=P.filter(x=>x.s[0]>1).map(x=>[x.n,x.s]);T(!r.length,"no text under 14 px on the screen on any page");
+r=P.filter(x=>x.s[0]>1).map(x=>[x.n,x.s]);T(!r.length,"no text under 19 px on the screen on any page");
 r=P.filter(x=>x.f>1).map(x=>x.n);T(!r.length,"never two search fields on one page");
 
 /* 2 every pop-up, four windows side by side */
 const pops=async i=>{const {b:b2,p,errs:e2}=await boot(H);await rich(p);await p.evaluate(small);const names=await p.evaluate(([L,L2])=>{window.POPS160=eval(L).concat(eval(L2));return POPS160.map(x=>x[0]);},[LIST,LIST2]),out=[];
-	for(let k=0;k<names.length;k++){if(k%N!==i)continue;await p.evaluate(k=>{try{STK32.length=0;}catch(e){}const m=$("#modal");m.classList.remove("on");m.innerHTML="";document.querySelectorAll("#paper.on,#deal72.on").forEach(e=>e.classList.remove("on"));try{POPS160[k][1]();}catch(e){}},k);await p.waitForTimeout(230);
-		const x=await p.evaluate(()=>{const P=document.querySelector("#modal.on > .pop");if(!P)return null;const R=P.getBoundingClientRect();return {out:Math.round(Math.max(R.bottom-innerHeight,R.right-innerWidth,-R.left,-R.top)),s:small266(P,13.9)};});if(x)out.push({n:names[k],...x});}
+	for(let k=0;k<names.length;k++){if(k%N!==i)continue;await p.evaluate(k=>{try{STK32.length=0;}catch(e){}const m=$("#modal");m.classList.remove("on");m.innerHTML="";document.querySelectorAll("#paper.on,#deal72.on").forEach(e=>e.classList.remove("on"));try{POPS160[k][1]();}catch(e){}},k);await p.waitForTimeout(230);await p.waitForFunction(()=>{const P=document.querySelector("#modal.on > .pop");return !P||P._k267;},null,{timeout:4000}).catch(()=>{});
+		const x=await p.evaluate(()=>{const P=document.querySelector("#modal.on > .pop");if(!P)return null;const R=P.getBoundingClientRect();return {out:Math.round(Math.max(R.bottom-innerHeight,R.right-innerWidth,-R.left,-R.top)),s:small266(P,18.5)};});if(x)out.push({n:names[k],...x});}
 	errs.push(...e2);await b2.close();return out;};
 const W=(await Promise.all([0,1,2,3].map(pops))).flat();console.log("  "+W.length+" pop-ups");
 r=W.filter(x=>x.out>2).map(x=>[x.n,x.out]);T(W.length>110&&!r.length,"every pop-up stands inside the window");
-r=W.filter(x=>x.s[0]>1).map(x=>[x.n,x.s]);T(!r.length,"no text under 14 px in any pop-up");
+r=W.filter(x=>x.s[0]>1).map(x=>[x.n,x.s]);T(!r.length,"no text under 19 px in any pop-up");
 
 /* 3 the Circle */
 const p=await open(),shot=shotOf(p),wait=ms=>p.waitForTimeout(ms),go=async(t,s)=>{await p.evaluate(([t,s])=>{off();manage(t,s);},[t,s]);await wait(500);};

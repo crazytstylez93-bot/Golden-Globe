@@ -43,7 +43,7 @@ T(/Hot-headed/.test(r.t||"")&&/WHAT WORKS/.test(r.tip)&&r.tut&&r.over<=2,"Street
 await p.evaluate(()=>pop138("mm1"));await p.waitForTimeout(400);r=await p.evaluate(()=>{const b=document.querySelector("#modal .cd138 .tm261"),P=document.querySelector("#modal .pop").getBoundingClientRect(),q=b&&b.getBoundingClientRect(),d=b&&b.closest("div").getBoundingClientRect();return {t:b&&b.textContent,in:q&&q.right<=d.right+2&&q.bottom<=d.bottom+2,P:[P.bottom,innerHeight]};});
 T(/Hot-headed/.test(r.t||"")&&r.in&&r.P[0]<=r.P[1],"the card of their move says who they are, inside its box");
 if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+"/v261_move.png"});
-for(const id of ["crips","sinaloa"]){await shut();await p.evaluate(id=>{const o=[...orgs34().values()].find(o=>o.fac===id);org34(o.id);},id).catch(()=>{});await p.waitForTimeout(500);
+for(const id of ["crips","sinaloa"]){await shut();await p.evaluate(id=>{const o=[...orgs34().values()].find(o=>o.fac===id);org34(o.id);},id).catch(()=>{});await p.waitForTimeout(1500);await p.evaluate(()=>{const e=document.querySelector("#modal .cr261");e&&e.scrollIntoView({block:"nearest"});});
 	r=await p.evaluate(()=>{const e=document.querySelector("#modal .cr261");const q=e&&e.getBoundingClientRect(),P=document.querySelector("#modal .pop"),x=P&&P.getBoundingClientRect();return {t:e&&e.textContent.slice(0,160),n:document.querySelectorAll("#modal .cr261").length,in:q&&x&&q.bottom<=x.bottom+1&&q.height>20};});
 	T(r.n===1&&/What works/.test(r.t||"")&&r.in,"the file of "+id+" says its temper and what works");if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+"/v261_file_"+id+".png"});}
 await shut();

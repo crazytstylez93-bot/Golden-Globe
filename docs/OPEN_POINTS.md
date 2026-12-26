@@ -441,6 +441,12 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 
 - [ ] **Moved from `HANDOVER.md` (Session 71, part 4), still open:** To judge after playing (v125 [PROPOSED]): how many people come and go a month (`V125.ncLA`, `ncCity`, `outMo`), what a meeting costs (`V125.meet` $2,000, `meetHi` $6,000), how often a friend introduces someone (`V125.intro` 35%), how fast the parish grows (`V125.birth`, `wed`, `famMax`). To judge after playing (v118b [PROPOSED]): how often the rivals hit (`V118BB.hits` 6 a month), how fast a loose outfit fills a seat (`V118B.delay`), what FIND OUT costs (`V118B.find`).
 
+
+## Moved from the handover with v275
+
+- [ ] **v266:** every number of `V266` is [PROPOSED]. Open ten pages and five pop-ups: is anything still too small, or did something you need disappear?
+- [ ] **v265:** every number of `V265` is [PROPOSED]. Send three men on two killings and one on a third: is it worth it to share the blood? Hold one of them twice: does the price feel right? Do talkers show a body too often (every second one who knows of one)?
+
 ## Moved from HANDOVER.md in Session 81
 
 - [ ] **The 500 of Los Angeles (v135):** open Family & Crew › Recruiting › ⛲ By Job with WHERE = Los Angeles, and Professionals / Specialists / Lawyers. **My split, say if you want it otherwise [PROPOSED]:** 330 normal jobs · 110 for The Well (five a seat, they want in for certain) · 60 experts (30 professionals, 14 specialists, 16 lawyers); Los Angeles' names 42 % Latino, 24 % white, 14 % Asian, 9 % Black, 6 % Armenian / Slavic, 5 % Italian.
