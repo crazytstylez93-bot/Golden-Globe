@@ -1,4 +1,4 @@
-# The look in two sessions (session A built as v272, session B open)
+# The look in two sessions (both built: session A v272, session B v274)
 
 He sent design tips of another AI (hierarchy, spacing, cards, type, gold, feedback, design tokens) and asked for an opinion and a split over two sessions. Golden rules 28 to 31 stand above every line here: **no text ever gets smaller than 14 px.** A label steps back by colour, never by size.
 
@@ -29,7 +29,7 @@ He sent design tips of another AI (hierarchy, spacing, cards, type, gold, feedba
 3. Gold only for: the main button, the number that matters, the tab you are on. Other borders become quiet brown.
 4. A test that counts the kinds, so they do not grow back.
 
-## Session B: the life (what you feel)
+## Session B: the life (what you feel): DONE (v274)
 1. The bar on top: money large, the change beside it green or red, labels in a quieter colour.
 2. One answer for every button: mouse over, pressed, off, and a reason when it is off.
 3. What changed lights up shortly: money, heat, a new rank. Only opacity and movement.
