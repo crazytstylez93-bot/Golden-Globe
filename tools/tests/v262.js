@@ -59,7 +59,7 @@ r=await p.evaluate(()=>{const b=document.querySelector(".view.page.on [data-qp26
 T(/QUICK PREP/.test(r.b||"")&&/TEAMS \(2\)/.test(r.t||"")&&r.in&&r.clip<=1&&r.row===0&&r.over<=2&&r.nv,"the target card has nerves and ⚡ QUICK PREP, OUR JOBS has 👥 TEAMS");await shot("raids");
 await p.click(".view.page.on [data-qp262]");await wait(500);
 r=await p.evaluate(()=>({l:[...document.querySelectorAll("#modal .tl262 i")].map(x=>x.textContent),use:(document.querySelector("#modal [data-tq262='use']")||{}).textContent,off:document.querySelectorAll("#modal .mb262.off").length}));T(r.l.length===2&&r.l.every(x=>/🎯 \d+%.*✅ \d+%/.test(x))&&/USE TRAP RAID TEAM/.test(r.use||"")&&r.off===1,"every team says its chance on this target, a hurt man is marked");await shot("quick");
-await p.click("#modal [data-tq262='use']");await wait(600);
+await p.evaluate(()=>tipX47());await p.click("#modal [data-tq262='use']");await wait(600);
 r=await p.evaluate(()=>{const P=planOf92(RT),t=v262Fix().tm[0],X=HSBY92[RT],ppl=people92(P);return {st:P&&P.st,full:P.crew.every(Boolean)&&P.vd.every(Boolean),hm:ppl.includes(HM),ours:t.m.slice(1).every(x=>P.crew.includes(x[0])),dup:new Set(ppl).size===ppl.length,load:P.load,sil:P.sil,why:why92(X,P),open:!!document.querySelector("#modal .ck94"),seats:seats92(P)>=riders92(P)};});
 T(r.st==="plan"&&r.full&&!r.hm&&r.ours&&r.dup&&r.load===3&&r.sil===1&&r.open&&r.seats,"one click: the team stands in the plan, the hurt man is replaced, GO is still ours to press");
 r=await p.evaluate(()=>{const X=HSBY92[RT],P=planOf92(RT);P.intel=intelN92(X);go92(RT);return {t:(document.querySelector("#modal .gn92")||{textContent:""}).textContent,b:!!document.querySelector("#modal [data-gn92='1']")};});await wait(400);await shot("go");
