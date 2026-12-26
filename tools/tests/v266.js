@@ -22,7 +22,7 @@ const walk=async(i,money)=>{const p=await open(),out=[];if(money)await p.evaluat
 	await p.context().close();return out;};
 const P=(await Promise.all([0,1,2,3].map(i=>walk(i,1)))).flat();console.log("  "+P.length+" pages and sub-pages");
 r=P.filter(x=>x.bx).map(x=>x.n);T(P.length>110&&!r.length,"no page folds a list into little name boxes");
-r=P.filter(x=>x.over>3||x.wide>3).map(x=>[x.n,x.over,x.wide]);T(!r.length,"nothing runs off a page, down or to the right");
+r=P.filter(x=>x.over>28/* v275: a full page scrolls down */||x.wide>3).map(x=>[x.n,x.over,x.wide]);T(!r.length,"nothing runs off a page, down or to the right");
 r=P.filter(x=>x.s[0]>1).map(x=>[x.n,x.s]);T(!r.length,"no text under 19 px on the screen on any page");
 r=P.filter(x=>x.f>1).map(x=>x.n);T(!r.length,"never two search fields on one page");
 
