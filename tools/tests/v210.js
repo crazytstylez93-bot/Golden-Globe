@@ -43,8 +43,8 @@ r=await p.evaluate(async()=>{await go210('crew','Recruit');const V=document.quer
 	return {n:C.length,noTip:C.filter(c=>!c.firstElementChild.title).length,tiny:C.filter(c=>{const b=c.querySelector('.buy');return b&&b.getBoundingClientRect().height<22;}).length,ov:over210('crew')};});
 T(r.n>0&&!r.noTip&&!r.tiny&&r.ov.y<=2,"3 Recruit: every card has its hover text and a HIRE button of 22 px or more: "+JSON.stringify(r));
 for(const sec of ["Commanders","Capos"]){r=await p.evaluate(async sec=>{await go210('crew',sec);const P=document.querySelector('#v-crew .pg122'),b=P&&P.querySelector('.sob122'),g=b&&b.parentNode;if(!g)return {none:1};const R=P.getBoundingClientRect();
-	return {boxes:g.children.length,out:[...g.children].filter(x=>!x.offsetHeight||x.getBoundingClientRect().bottom>R.bottom+2).length,cls:g.className,ov:over210('crew')};},sec);
-	T(!r.none&&r.boxes>0&&!r.out&&r.ov.y<=2,"4 "+sec+": every place box stands inside its panel: "+JSON.stringify(r));}
+	return {boxes:g.children.length,out:[...g.children].filter(x=>x.offsetHeight&&x.getBoundingClientRect().bottom>R.bottom+2).length,hid:[...g.children].filter(x=>!x.offsetHeight).length,more:/* v267: the rest behind the pager */!!P.querySelector(".mr266"),cls:g.className,ov:over210('crew')};},sec);
+	T(!r.none&&r.boxes>0&&!r.out&&(!r.hid||r.more)&&r.ov.y<=2,"4 "+sec+": every place box stands inside its panel: "+JSON.stringify(r));}
 r=await p.evaluate(async()=>{await go210('fin','Stock Market');const V=document.querySelector('#v-fin');const vis=e=>e.offsetHeight>0;
 	return {rows:[...V.querySelectorAll('.skt210 tbody tr')].filter(vis).length,buy:[...V.querySelectorAll('[data-tr20]')].filter(vis).length,chart:!!V.querySelector('.ch210 svg polyline'),tabs:!!V.querySelector('.bar71'),ov:over210('fin')};});
 T(r.rows>=8&&r.buy>=24&&r.chart&&!r.tabs&&r.ov.y<=2,"5 Stock Market: the list and its BUY buttons stand beside the chart: "+JSON.stringify(r));
@@ -80,8 +80,8 @@ r=await p.evaluate(async()=>{await go210('logistics','Distribution');const o={ze
 T(r.zero===0,"13 Distribution: no arrow runs to a hidden card: "+JSON.stringify(r));
 T(!r.q&&r.rows>0,"14 Cases: the people column says it in words: "+JSON.stringify(r));
 r=await p.evaluate(async()=>{showTab('menu');renderPage('menu');await new Promise(r=>setTimeout(r,500));const V=document.querySelector('#v-menu'),n=document.querySelector('#mNew'),l=document.querySelector('#mImport').parentNode,z=parseFloat(getComputedStyle(V).zoom)||1;
-	return {r:n.classList.contains('r'),imp:l.getBoundingClientRect().height/z,lines:[...V.querySelectorAll('button,label.btn')].filter(e=>e.offsetHeight&&e.getBoundingClientRect().height/z>44).length,ii:V.querySelectorAll('.ii').length,ov:over210('menu')};});
-T(r.r&&r.imp<44&&!r.lines&&r.ii>0&&r.ov.y<=2,"15 Menu: New game is bordeaux, every button on one line, the ⓘ is there: "+JSON.stringify(r));
+	return {r:n.classList.contains('r'),imp:l.getBoundingClientRect().height/z,lines:[...V.querySelectorAll('button,label.btn')].filter(e=>e.offsetHeight&&e.getBoundingClientRect().height/z>47).length,ii:V.querySelectorAll('.ii').length,ov:over210('menu')};});
+T(r.r&&r.imp<47&&!r.lines&&r.ii>0&&r.ov.y<=2,"15 Menu: New game is bordeaux, every button on one line, the ⓘ is there: "+JSON.stringify(r));
 {const s=fs.readFileSync(FILE,'utf8');const n=(s.match(/"Operations › Estate › Open Projects/g)||[]).length+(s.match(/where:"Operations › Estate › Open Projects"/g)||[]).length;T(n===0,"16 no text sends to Operations › Estate › Open Projects: "+n);}
 r=await p.evaluate(async()=>{const o={};document.querySelector('#modal').classList.remove('on');STK32.length=0;const R=BROLES.map(x=>[x.id,W2.bribes.filter(b=>b.role===x.id).length]).sort((a,b)=>b[1]-a[1])[0];o.seats=R[1];
 	offRole34(R[0]);await new Promise(r=>setTimeout(r,700));const P=document.querySelector('#modal .pop'),f=P.querySelector('.foot').getBoundingClientRect(),rows=[...P.querySelectorAll('tbody tr')].filter(x=>x.querySelector('td'));

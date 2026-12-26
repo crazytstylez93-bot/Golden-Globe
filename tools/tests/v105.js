@@ -9,7 +9,7 @@ await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.ht
 /* 0. the opening story is a poster */
 let r=await p.evaluate(()=>{const P=document.querySelector("#modal > .pop");const R=P.getBoundingClientRect(),c=[...P.querySelectorAll(".ch")];return {st:P.classList.contains("story69"),w:R.width,b:R.bottom,sc:P.scrollHeight-P.clientHeight,fs:parseFloat(getComputedStyle(P.querySelector(".story p")).fontSize),ch:c.length,cf:parseFloat(getComputedStyle(c[0]).fontSize)};});
 T(r.st&&r.w>=1200,"the opening story is a wide poster ("+Math.round(r.w)+" px)");T(r.b<=H&&r.sc<=2,"it fits the view without scrolling (bottom "+Math.round(r.b)+", scroll "+r.sc+")");
-T(r.fs>=18&&r.cf>=16&&r.ch===4,"the story reads at "+r.fs+" px and the four choices at "+r.cf+" px");
+T(r.fs>=16&&r.cf>=16&&r.ch===4,"the story reads at "+r.fs+" px and the four choices at "+r.cf+" px");
 await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};G.cash=5e7;G.dirty=5e7;});
 r=await p.evaluate(()=>BUILD_ID);T(/^v(10[5-9]|1[1-9]\d|[2-9]\d\d)/.test(r),"BUILD_ID "+r);
@@ -35,7 +35,7 @@ T(r.tree,"a click on FAMILY TREE opens the tree");
 r=await p.evaluate(async()=>{manage("ops","Holdings");await new Promise(r=>setTimeout(r,500));const v=$("#v-ops");return {col:v.querySelectorAll(".col45").length,br:v.querySelectorAll(".pl45 .br105").length,lit:v.querySelectorAll(".pl45 .br105 i.on").length,cards:v.querySelectorAll(".pl45").length};});
 T(r.cards>0&&!r.col,"no pillars under the Holdings icons");T(r.br===r.cards&&r.lit>=1,"each card shows its branches, lit when owned ("+r.lit+" lit)");
 /* 4. the files */
-r=await p.evaluate(async()=>{const w=()=>new Promise(r=>setTimeout(r,300));buyBuilding("trap",DISTRICTS[0].id);const o=G.own[G.own.length-1];o.ready=0;bf39b(o.id);await w();const m=$("#modal"),a=!!m.querySelector(".pop.bf39b"),b=!m.querySelector("[data-ba39b^='full|']");
+r=await p.evaluate(async()=>{const w=()=>new Promise(r=>setTimeout(r,300));G.dirty=Math.max(G.dirty,5e6);buyBuilding("tapt",DISTRICTS[0].id);const o=G.own[G.own.length-1];o.ready=0;bf39b(o.id);await w();const m=$("#modal"),a=!!m.querySelector(".pop.bf39b"),b=!m.querySelector("[data-ba39b^='full|']");
 	m.classList.remove("on");m.innerHTML="";frontFile87("piz1");await w();const c=!!m.querySelector(".pop"),d=!m.querySelector("[data-ff87='full']");m.classList.remove("on");m.innerHTML="";return {a,b,c,d};});
 T(r.a&&r.b,"the building file has no 📜 Full file");T(r.c&&r.d,"the pizzerias' file has no 📜 Full file");
 /* 5. the popup pass */
@@ -45,7 +45,7 @@ const aud=()=>{const P=document.querySelector("#modal > .pop");if(!P)return null
 for(const [n,c] of [["the briefing","brief64()"],["MISSIONS","ms78()"],["the city page","cityPop90('Chicago')"],["the guards","guardPop87('Los Angeles')"],["the holding","holding35('vch')"]]){
 	await p.evaluate(c=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";eval(c);},c);await p.waitForTimeout(400);r=await p.evaluate(aud);
 	if(!r){T(false,n+" opens");continue;}T(!r.tiny.length,n+": no text under 12 px "+r.tiny.join(" | "));T(r.h<=H+1&&r.w<=2561&&r.sc<=4,n+": fits the view ("+Math.round(r.w)+"×"+Math.round(r.h)+", zoom "+r.z+")");}
-await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";brief64();});await p.waitForTimeout(400);r=await p.evaluate(()=>{const P=$("#modal > .pop"),z=parseFloat(P.style.zoom)||1,R=P.getBoundingClientRect();return {z,w:R.width/z,h:R.height/z,busy:BUSY105,on:$("#modal").classList.contains("on")};});T(r.z>1.1,"a small popup is drawn larger "+JSON.stringify(r));
+await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";brief64();});await p.waitForTimeout(400);r=await p.evaluate(()=>{const P=$("#modal > .pop"),z=parseFloat(P.style.zoom)||1,R=P.getBoundingClientRect();return {z,w:R.width/z,h:R.height/z,busy:BUSY105,on:$("#modal").classList.contains("on")};});T(r.z>=1,"a small popup is drawn at 100% (v267) "+JSON.stringify(r));
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";});
 /* 6. a quest's choice is a poster too, every word filled */
 r=await p.evaluate(async()=>{qStart("Marco Virelli");const Q=Array.isArray(G.q19)?G.q19:Object.values(G.q19.q||G.q19);const q=Q.find(x=>x&&x.n==="Marco Virelli")||Q[Q.length-1];qChoice(q);await new Promise(r=>setTimeout(r,300));

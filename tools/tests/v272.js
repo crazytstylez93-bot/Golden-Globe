@@ -1,0 +1,21 @@
+// v272 (Session 123): the look in one list. Counts the kinds of space, corners, borders and backgrounds really drawn on every page and pop-up.
+// Three walks at once (about a minute). OUT=file saves the counts; a kind that grows back fails with the place where it stands.
+const m=require('./pops111.js'),{execFileSync}=require('child_process'),fs=require('fs'),path=require('path');
+const H=+(process.env.H||1331),F=process.env.GGF?'/'+process.env.GGF.replace(/^\//,''):path.resolve(__dirname,'../../GOLDEN_GLOBE.html');let ok=0,bad=0;const T=(c,t,r)=>{if(c){ok++;console.log("  ✔",t);}else{bad++;console.log("  ✘",t,"·",JSON.stringify(r).slice(0,1500));}};
+const M=`window.K272=R=>{const o={pad:{},gap:{},rad:{},bor:{}},add=(k,v,e)=>{const x=o[k][v]=o[k][v]||[0,""];x[0]++;if(!x[1])x[1]=e.tagName+"."+String(e.className.baseVal===undefined?e.className:"").slice(0,30);};const S=["Top","Right","Bottom","Left"];
+ for(const e of R.querySelectorAll("*")){if(e.closest("svg,select,canvas")||e.offsetWidth<24||e.offsetHeight<14)continue;const c=getComputedStyle(e);if(c.visibility==="hidden")continue;const line=s=>c["border"+s+"Style"]!=="none"&&parseFloat(c["border"+s+"Width"])>0;
+ if(line("Top")||c.backgroundImage!=="none"||c.backgroundColor!=="rgba(0, 0, 0, 0)"){S.forEach(s=>{const v=parseFloat(c["padding"+s]);if(v>0)add("pad",v,e);if(line(s)&&!/, 0\\)$/.test(c["border"+s+"Color"]))add("bor",c["border"+s+"Color"],e);});["TopLeft","TopRight","BottomRight","BottomLeft"].forEach(s=>{const v=c["border"+s+"Radius"];if(v!=="0px")add("rad",v.split(" ")[0],e);});}
+ if(/flex|grid/.test(c.display)&&e.childElementCount>1)[c.rowGap,c.columnGap].forEach(v=>{const f=parseFloat(v);if(f>0)add("gap",f,e);});}return o;};`;
+const all={},errs=[];let n=0;const sum=(w,o)=>{for(const k in o)for(const v in o[k]){const x=(all[k]=all[k]||{})[v]=(all[k][v]||[0,o[k][v][1],w]);x[0]+=o[k][v][0];}};
+const walk=async(I,N)=>{const {b,p,errs:e2}=await m.boot(H);await p.setViewportSize({width:2515,height:H});await m.rich(p);await p.evaluate(M);await p.addStyleTag({content:'*{animation:none!important;transition:none!important}'});
+	const L=await p.evaluate(()=>TABS.map(t=>t[0]).filter(t=>!["map","rep","proj","dossier"].includes(t)).flatMap(t=>(SUBS[t]||[""]).map(s=>[t,s])));
+	for(let k=I;k<L.length;k+=N){const [t,s]=L[k];await p.evaluate(([t,s])=>{document.querySelector('#modal').classList.remove('on');s?manage(t,s):showTab(t);},[t,s]);await p.waitForTimeout(240);sum(t+"|"+s,await p.evaluate(t=>K272(document.querySelector("#v-"+t)),t));n++;}
+	const names=await p.evaluate(L=>{window.PP=eval(L);return PP.map(x=>x[0]);},m.LIST);
+	for(let k=I;k<names.length;k+=N){await p.evaluate(k=>{try{STK32.length=0;}catch(e){}const m=$("#modal");m.classList.remove("on");m.innerHTML="";try{PP[k][1]();}catch(e){}},k);await p.waitForTimeout(210);const o=await p.evaluate(()=>{const P=document.querySelector("#modal.on > .pop");return P?K272(P.parentElement):null;});if(o){sum("pop-up "+names[k],o);n++;}}
+	errs.push(...e2);await b.close();};
+(async()=>{let d="";try{d=execFileSync("python3",[path.resolve(__dirname,"../look.py"),F],{env:{...process.env,DRY:"1"}}).toString();}catch(e){d=String(e);}T(/^\{\}/.test(d),"tools/look.py finds nothing left to put on the list (run it when this is red)",d);
+	const g=fs.readFileSync(F,"utf8");T(/\/\* v272: the look in one list \*\/\n:root\{--s0:2px/.test(g),"the list stands at the top of the CSS");
+	await Promise.all([0,1,2].map(i=>walk(i,3)));T(n>120,n+" screens walked",n);if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify(all));
+	const kinds=(k,share)=>{const L=Object.entries(all[k]).sort((a,b)=>b[1][0]-a[1][0]),s=L.reduce((a,x)=>a+x[1][0],0);let c=0,i=0;while(c<share*s)c+=L[i++][1][0];return [i,L.length,L.slice(0,i+3).map(x=>x[0]+" ×"+x[1][0]+" "+x[1][1]+" in "+x[1][2])];};
+	for(const [k,share,max,tot,t] of [["pad",.95,6,20,"space inside boxes"],["gap",.95,5,12,"space between boxes"],["rad",.95,5,24,"round corners"],["bor",.93,9,70,"border colours"]]){const r=kinds(k,share);T(r[0]<=max&&r[1]<=tot,`${t}: ${r[0]} kinds make ${Math.round(share*100)} of 100 (${r[1]} in all)`,r[2]);}
+	T(!errs.length,"no page errors",errs.slice(0,4));console.log(ok+" ok, "+bad+" failed");process.exit(bad?1:0);})();

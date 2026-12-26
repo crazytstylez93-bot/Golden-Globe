@@ -6,7 +6,7 @@ const {chromium}=require('playwright');let ok=0,bad=0;const T=(c,m)=>{if(c){ok++
 const H=+(process.env.H||1440);
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:H}});const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
-await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
+await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);await p.evaluate(()=>{const d=G.dirty;G.dirty=5e6;buyBuilding("tapt","sla");G.own.forEach(o=>{o.ready=0;});G.dirty=d;document.querySelector("#modal").classList.remove("on");renderTop();});/* since v268 day one has no building, so no alert: a trap house without a crew gives one */
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};});
 /* 1. every tab, sub-tab and section: two rows, no group box, the sub-tabs never move */
 let r=await p.evaluate(async()=>{const out={pages:0,noRow:[],group:0,moved:[]};const wait=()=>new Promise(r=>setTimeout(r,30));
@@ -33,7 +33,7 @@ r=await p.evaluate(()=>{const M=chip78();place78();const vis=e=>e&&e.offsetParen
 	return {nums:[...M.querySelectorAll("i,u")].filter(vis).length,q:vis(M.querySelector(".q81b")),seal:ar?getComputedStyle(ar).fontSize:"0px",n:(M.querySelector("i")||{}).textContent,want:msN102().n};});
 T(r.nums<=1&&!r.q,"the MISSIONS chip carries one number ("+r.n+")");T(String(r.want)===String(r.n||0)||(!r.want&&!r.n),"it is rewards + quests and asks ("+r.want+")");T(r.seal==="0px","the Path seal carries no number");
 /* 5. Legal / Underworld */
-r=await p.evaluate(()=>{renderTop();const I=$("#info47");return {unk:/Unknown/.test(I.textContent),bars:I.querySelectorAll(".br102,.br115").length,em:[...I.querySelectorAll(".st102 em")].map(e=>e.textContent).join(" / "),fs:parseFloat(getComputedStyle(I.querySelector(".st102 em")).fontSize)};});
+r=await p.evaluate(()=>{renderTop();const I=$("#info47");return {unk:/Unknown/.test(I.textContent),bars:I.querySelectorAll(".br102,.br115").length,em:[...I.querySelectorAll(".st102 em")].map(e=>e.textContent).join(" / "),fs:parseFloat(getComputedStyle(I.querySelector(".st102 em")).fontSize)*(I.querySelector(".st102 em").currentCSSZoom||1)};});
 T(!r.unk,"the top bar never says Unknown");T(r.bars===2,"two thin bars to the next stage");T(r.fs>=15,"the stage names are big: "+r.em);
 await p.waitForTimeout(200);r=await p.evaluate(()=>{const ms=$("#ms78").getBoundingClientRect(),pa=$("#path59").getBoundingClientRect(),I=$("#info47").getBoundingClientRect();return ms.right<=I.left+1&&pa.right<=I.left+1;});
 T(r,"the MISSIONS chip and the Path seal stay left of the numbers");
@@ -49,8 +49,8 @@ T(r.auto&&r.seal2,"the next Sunday Luis goes by himself");T(r.away,"not while a 
 await p.evaluate(()=>manage("fin","The Plug"));await p.waitForTimeout(600);
 r=await p.evaluate(()=>{const v=$("#v-fin"),pi=v.querySelector(".pi82t");const lk=[...v.querySelectorAll(".pc82.lk [data-ask82]")];const cs=lk[0]&&getComputedStyle(lk[0]);
 	const long=[...v.querySelectorAll("p,.lead")].filter(e=>e.offsetHeight&&!e.closest("table")&&e.textContent.trim().length>90&&e.offsetHeight>parseFloat(getComputedStyle(e).fontSize)*1.35*2.3);
-	return {hid:!!(pi&&pi.querySelector("p.h102")),ii:!!(pi&&pi.querySelector(".pp102 .ii102[data-tip]")),link:!!(pi&&pi.querySelector(".pp102 [data-go82]")),long:long.length,lk:lk.length,dis:lk.every(b=>(b.disabled||(b.classList.contains("dz107")&&b.getAttribute("aria-disabled")==="true"&&b.dataset.how107))&&b.dataset.tip&&/🔒/.test(b.dataset.tip)),grey:cs?cs.filter:"",red:lk.some(b=>b.classList.contains("rd62"))};});
-T(r.hid&&r.ii,"WHAT IS THE PLUG? is one line and an ⓘ");T(r.link,"its Deal Book link stays");T(r.long===0,"no paragraph over two lines on The Plug");
+	return {hid:!!pi&&pi.textContent.length<60,ii:!!v.querySelector("h2 .ii,.lc-header .ii"),link:!!(pi&&pi.querySelector("[data-go82]")),long:long.length,lk:lk.length,dis:lk.every(b=>(b.disabled||(b.classList.contains("dz107")&&b.getAttribute("aria-disabled")==="true"&&b.dataset.how107))&&b.dataset.tip&&/🔒/.test(b.dataset.tip)),grey:cs?cs.filter:"",red:lk.some(b=>b.classList.contains("rd62"))};});
+T(r.hid&&r.ii,"THE PLUG says its name only; the page has its ⓘ (v267)");T(r.link,"its Deal Book link stays");T(r.long===0,"no paragraph over two lines on The Plug");
 T(r.lk>0&&r.dis&&!r.red,"a cartel that will not talk: ASK A DEAL is grey with the reason, a click opens HOW (v107b) ("+r.lk+")");T(/grayscale/.test(r.grey),"grey, not bordeaux");
 r=await p.evaluate(()=>new Promise(res=>{const b=$(".pc82.lk [data-ask82]");const R=b.getBoundingClientRect();b.dispatchEvent(new MouseEvent("mouseover",{bubbles:true,clientX:R.x+5,clientY:R.y+5}));/* v133b: read at once — the tip is written in the same step; at the lower screen the resting mouse of an earlier step hid it again within 400 ms */const t0=$("#tip"),now=!!(t0&&t0.style.display!=="none"&&/🔒/.test(t0.textContent));setTimeout(()=>{const t=$("#tip");res(now||(t&&t.style.display!=="none"&&/🔒/.test(t.textContent)));},400);}));
 T(r,"its lock reason shows on hover");
@@ -63,11 +63,11 @@ r=await p.evaluate(()=>{const v=$("#v-ops"),z=[...v.querySelectorAll("[data-gz10
 T(r.z>1.1||r.used>=.72,"the Catalogue grows into the room (v104: its cards fill it) (zoom "+r.z.toFixed(2)+", uses "+Math.round(r.used*100)+"%)");T(r.over<=2&&r.wide<=2,"and still fits one view, no sideways scroll");
 r=await p.evaluate(()=>{const v=$("#v-ops");return [...v.querySelectorAll(":is(small,.small,.muted)")].filter(e=>e.offsetParent&&!e.closest(".lc-header")).map(e=>parseFloat(getComputedStyle(e).fontSize)).filter(f=>f<12).length;});
 T(r===0,"no small print below 12 px");
-/* 9. Menu › Text size */
+/* 9. the zoom button (v267; it took the place of Menu › Text size) */
 await p.evaluate(()=>showTab("menu"));await p.waitForTimeout(400);
-r=await p.evaluate(()=>{const B=[...$$("[data-ts102]")];const z0=parseFloat(getComputedStyle($("#v-menu")).zoom);B.find(b=>b.dataset.ts102==="130").click();const z1=parseFloat(getComputedStyle($("#v-menu")).zoom);
-	const kept=localStorage.getItem("gg-ts102");manage("crew","Organigram");const z2=parseFloat(getComputedStyle($("#v-crew")).zoom)||1;tsSet102(100);return {n:B.length,z0,z1,kept,cls:document.body.className.includes("ts130"),z2};});
-T(r.n===3,"Menu offers 100 / 115 / 130 %");T(r.z1>r.z0*1.25,"130% makes the page larger ("+r.z0+" → "+r.z1+")");T(r.kept==="130","kept on this computer");
+r=await p.evaluate(()=>{const zf=()=>{const e=$("#v-menu h2");return parseFloat(getComputedStyle(e).fontSize)*(e.currentCSSZoom||1);},B=[...$("#v-menu").querySelectorAll(".zm267 button")],z0=zf();set267(130);const z1=zf();
+	const kept=localStorage.getItem("gg-z267");manage("crew","Organigram");const z2=parseFloat(getComputedStyle($("#v-crew")).zoom)||1;set267(100);return {n:B.length,old:$$("[data-ts102]").length,z0,z1,kept,z2};});
+T(r.n===2&&!r.old,"the Menu has the zoom button: smaller and larger, the number brings 100 back (v267)");T(r.z1>r.z0*1.25,"130% makes the page larger ("+r.z0+" → "+r.z1+")");T(r.kept==="130","kept on this computer");
 /* 10. old save, map window */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v102;localStorage.setItem(SAVE_KEY,JSON.stringify(g));return 1;});
 await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(1200);await p.click('#modal .ch').catch(()=>{});

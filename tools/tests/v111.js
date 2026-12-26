@@ -65,7 +65,7 @@ if(r){r=await p.evaluate(()=>{const P=document.querySelector("#modal .pop"),x=P.
 /* 5. a small popup is really drawn larger, a tall one smaller */
 await p.evaluate(()=>pop60("All numbers",[["Cash",money(G.cash)],["Dirty",money(G.dirty)]]));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const P=document.querySelector("#modal .pop");return {z:getComputedStyle(P).zoom,d:P.dataset.z105,w:P.getBoundingClientRect().width,o:P.offsetWidth};});
-T(parseFloat(r.z)>1.05&&r.w>r.o*1.05,"a small popup is really drawn larger (zoom "+r.z+", "+Math.round(r.w)+" px on screen for "+r.o+")");await shut();
+T(parseFloat(r.z)>=1&&r.w>=r.o*.99,"a small popup is drawn at 100% (v267: the size stands in the letters, the button makes it larger) (zoom "+r.z+", "+Math.round(r.w)+" px on screen for "+r.o+")");await shut();
 await p.evaluate(()=>legend32());await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const P=document.querySelector("#modal .pop"),R=P.getBoundingClientRect();return {z:parseFloat(getComputedStyle(P).zoom),b:R.bottom,t:R.top,vh:innerHeight};});
 T(r.t>=0&&r.b<=r.vh,"the tall icon legend fits the view (zoom "+r.z.toFixed(2)+", "+Math.round(r.t)+"–"+Math.round(r.b)+")");await shut();

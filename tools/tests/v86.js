@@ -8,10 +8,12 @@ const FILE='file:///home/user/Golden-Globe/GOLDEN_GLOBE.html';
 const open=async pg=>{await pg.goto(FILE);await pg.waitForFunction(()=>typeof G!=='undefined'&&G);await pg.waitForTimeout(500);
 	await pg.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};brief64=function(){};paper=function(){};});await pg.waitForTimeout(600);};
 await open(p);
+/* since v268 a new game opens with Luis's row house as an HQ; this test counts bought HQs from an empty page */
+await p.evaluate(()=>{G.v52.own=[];G.v52.home="";delete G.v268;});
 const shot=n=>p.screenshot({path:'shots/v86_'+n+'.png'});
 /* 1. the names */
 r=await p.evaluate(()=>{manage("ops","Real Estate");const v=$("#v-ops"),T=[...v.querySelectorAll("button,.tl26")].map(x=>x.textContent);
-	const em=!!v.querySelector(".em86");manage("ops","HQ Market");const mk=G.ui.sec26["ops|Estate"];manage("ops","HQs");const hq=G.ui.sec26["ops|Estate"];
+	const em=!!v.querySelector(".em86,[data-room198]");manage("ops","HQ Market");const mk=G.ui.sec26["ops|Estate"];manage("ops","HQs");const hq=G.ui.sec26["ops|Estate"];
 	return {hq:T.some(t=>/\bHQs\b/.test(t)),mkt:T.some(t=>/HQ Market/.test(t)),old:T.some(t=>/Real Estate|Estate Market/.test(t)),em,mk,hq2:hq,tut:/HQ/.test(TUTOR["ops|Estate"]||"")};});
 ok(r.hq&&r.mkt&&!r.old,"Operations › Estate reads HQs and HQ Market (no Real Estate / Estate Market left)");
 ok(r.em,"with no HQ the page shows the empty state with a way to the HQ Market");

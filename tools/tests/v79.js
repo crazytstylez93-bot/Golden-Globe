@@ -30,8 +30,8 @@ const human=async(t,s,sel,N)=>{await go(t,s);await p.evaluate(()=>{window.CK79=0
 	for(let i=0;i<N;i++){await closeAll();const q=await p.evaluate(([sel,i])=>{const L=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent&&e.getBoundingClientRect().width>12);const e=L[i%Math.max(1,L.length)];if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];},[sel,i]);if(!q)break;
 		await p.mouse.move(q[0],q[1],{steps:2});await p.waitForTimeout(60);await p.mouse.down();await p.waitForTimeout(150);await p.mouse.up();await p.waitForTimeout(160);n++;}
 	const c=await p.evaluate(()=>window.CK79);await closeAll();return [n,c];};
-r=await human("crew","Contacts",".view.page.on [data-b78],.view.page.on .pc65",12);ok(r[0]>=8&&r[1]===r[0],"People › Contacts: "+r[1]+" of "+r[0]+" slow clicks arrive (it was 4 of 14)");
-r=await human("under","Organisations",".view.page.on [data-b78],.view.page.on [data-o34]",12);ok(r[0]>=8&&r[1]===r[0],"Who's Who › Organisations: "+r[1]+" of "+r[0]+" slow clicks arrive");
+r=await human("crew","Contacts",".view.page.on tbody [data-p24],.view.page.on .pc65,.view.page.on tbody .pn24",12);ok(r[0]>=8&&r[1]===r[0],"People › Contacts: "+r[1]+" of "+r[0]+" slow clicks arrive (it was 4 of 14)");
+r=await human("under","Organisations",".view.page.on [data-o34]",12);ok(r[0]>=8&&r[1]===r[0],"Who's Who › Organisations: "+r[1]+" of "+r[0]+" slow clicks arrive");
 r=await human("missions","Hall of Fame",".view.page.on [data-a79]",10);ok(r[0]>=8&&r[1]===r[0],"Hall of Fame: "+r[1]+" of "+r[0]+" slow clicks arrive");
 
 /* 2. the rail: Map · Missions · The Circle · Operations … and no hover menu on the Map icon */
@@ -71,8 +71,8 @@ r=await p.evaluate(()=>{const v=$("#v-missions"),t0=(v.querySelector(".cc59 b")|
 ok(r.t0&&r.t1&&r.t0!==r.t1&&r.hasBack&&r.t2===r.t0,"a seal shows that chapter (“"+r.t1+"”), BACK TO IT returns to yours (“"+r.t2+"”)");
 /* Chapters: the same look */
 await go("missions","Chapters");
-r=await p.evaluate(()=>{const v=$("#v-missions");const n=v.querySelectorAll(".rd79 [data-ch79]").length,t0=v.querySelector(".cc59")?v.querySelector(".cc59").innerText.slice(0,60):"";v.querySelectorAll(".rd79 [data-ch79]")[1].click();const v2=$("#v-missions");return {n,t0,t1:v2.querySelector(".cc59")?v2.querySelector(".cc59").innerText.slice(0,60):"",sel:G.ui.ch79,rows:v2.querySelectorAll(".cc59 .sr59").length,how:/CHAPTER BOOK/.test(v2.innerText)};});
-ok(r.n===6&&r.sel===1&&r.t0!==r.t1&&r.rows>=1&&r.how,"Chapters: six seals on a road, a click opens that chapter's pages ("+r.rows+" rows) with the HOW box");
+r=await p.evaluate(()=>{const v=$("#v-missions");const n=v.querySelectorAll(".rd79 [data-ch79]").length,t0=v.querySelector(".cc59")?v.querySelector(".cc59").innerText.slice(0,60):"";v.querySelectorAll(".rd79 [data-ch79]")[1].click();const v2=$("#v-missions");return {n,t0,t1:v2.querySelector(".cc59")?v2.querySelector(".cc59").innerText.slice(0,60):"",sel:G.ui.ch79,rows:v2.querySelectorAll(".cc59 .sr59").length,how:[...v2.querySelectorAll(".ii")].some(x=>/pages/.test(x.dataset.tip||""))};});
+ok(r.n===6&&r.sel===1&&r.t0!==r.t1&&r.rows>=1&&r.how,"Chapters: six seals on a road, a click opens that chapter's pages ("+r.rows+" rows) with the HOW behind the ⓘ");
 /* Conquest: a city opens as a popup */
 await go("missions","Conquest");
 r=await p.evaluate(()=>{const v=$("#v-missions"),b=v.querySelector("[data-cq29]");if(!b)return {n:0};const html0=v.innerHTML.length;b.click();const m=$("#modal");return {n:v.querySelectorAll("[data-cq29]").length,pop:m.classList.contains("on")&&!!m.querySelector(".cq79p"),steps:m.querySelectorAll(".wy79 > *, .wy79 li, .wy79 .li62").length,same:Math.abs($("#v-missions").innerHTML.length-html0)<50,cq:G.ui.cq26||""};});

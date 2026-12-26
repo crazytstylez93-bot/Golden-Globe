@@ -970,3 +970,28 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v259 (Session 121) — the missions, the chapters and the cities come back; the story plan is built whole.** What you do not choose in a chapter (80 scenes) or a city step (14) sleeps and returns with a person of its own; left again, a messenger brings it, dearer. A job you skip moves house or a rival has it; one that failed comes back with more guards and a better prize; a contract comes back dearer; whoever you spared or paid well brings the next job himself. A city's next poster is a candle on the maps, no alert. The book has leaves for stories, chapters, cities, jobs (`python3 tools/codemap.py v259`).
 
 **v260 (Session 122) — the last gaps of the plans, and fourteen faults.** The two plans were read against the game line by line: crews with a name and a banner, sets of trophies, bodies and stolen loads in the Crime Book, seven kinds of proof, defectors, the talker's table, cards that turn and burn, a last picture for a perfect job. The worst fault: a small event nobody could pay for held the day for ever; the worst for money: an answer on a poster could work on a copy (`python3 tools/codemap.py v260`).
+## Moved from the handover with v266 (Session 123)
+
+**v261 (Session 123) — gangs with a temper, the rival in court, no comments in the file, a year measured.** Every one of the 266 houses is hot-headed, patient, business first, drilled, cruel, proud or quiet, and moves on us by it (the chip after its name says how); a tip to the police can end in the rival's charge and trial; 577 KB of comments are out (`tools/strip_comments.js`); `tools/tests/balance.js` plays a year of three sizes (`python3 tools/codemap.py v261`). The table of the year and the talk about combat: `docs/SESSION_NOTES.md` › Session 123.
+
+## Moved with v267 (Session 123)
+
+**v262 (Session 123) — before the job.** One strength for everybody, two bars; 😰 nerves beside the chance, 🧢 hard to scare calms them; base risk +12; 👥 TEAMS and ⚡ QUICK PREP; a monthly line for small alerts; the boat's purity and the price inside the house (`python3 tools/codemap.py v262`).
+
+## Moved from the handover with v268 (Session 123)
+
+**v263 (Session 123) — after the job.** 💨 One card when a job worked and one of theirs still stands: spare, take along (our cell), leave a message, lay the scene (a rule per team). Wounds in grades: a graze, three weeks, badly hurt (a doctor the same night or a scar for life). 📁 THEIR CASES (Finances › Cases): every tip and scene, with only what we know; their lawyer can be paid, frightened or left alone. 👊 The lieutenant answers small attacks (the alert still comes), counts them and settles it by his character, or asks for ⛪ a table: commander, crown, made men, the capo; Luis is never in the room, his word counts two votes. 🕶️ Who knows Luis stands on every man of ours (`python3 tools/codemap.py v263`).
+
+## Moved from the handover with v269 (Session 123)
+
+**v265 (Session 123) — they were there.** Every killing binds the people of ours who did it: they talk less, more so when they were two or three, and one of them can be told "you were there too" (180 days: stays, asks for nothing, tells nobody; it costs loyalty). They also know where the body lies: a talker shows the police, and there are twelve days to move it. Contracts and silenced witnesses stand in the Dirty Ledger too (`python3 tools/codemap.py v265`).
+
+**v264 (Session 123) — who knows whom.** A man who talks gives up only the people he really knows, so a police file climbs only as far as the people in it reach: corner, hustler, lieutenant, Commander and Crown, made man, capo, High Command, Luis. Without a way to him Luis is no suspect and it never becomes RICO (the strip in Finances › Cases › The web says where the trail stops; 🕶️ WHO KNOWS WHOM on Family & Crew). A City Crown needs no oath and does not know Luis. Somebody below the line may find out: convince, frighten, send away or silence (`python3 tools/codemap.py v264`).
+
+## Moved from the handover with v270 (Session 123)
+
+**v266 (Session 123) — readable.** No text under 14 px on any page, pop-up or hover card; long lists have a search field and "+ more" (no more name boxes); the Circle = the head, Consigliere, Underboss, capos; a click on a gang in Sit-downs opens it; Raids has a search field per section (`python3 tools/codemap.py v266`).
+
+## Moved from the handover with v272
+
+**v267 (Session 123) — the zoom button and Sunday Mass.** − 100% + on every tab, sub-tab and pop-up (80 to 150 %); words 14, titles 16, numbers fill their box; boxes say a name and a state, explanations stand in a hover of one or two sentences; lists of 10 to 15 rows (golden rules 28 to 31). ⛪ Church Mass: portraits of who went, fixed gifts, and a detective who may see who shares a pew. ♥ Opinion of Luis really runs from −100 to +100 and follows loyalty; parish families have a love of their own; friends of the boss (91+) and such families sit at Mass with us (`python3 tools/codemap.py v267`).

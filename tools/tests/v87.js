@@ -117,7 +117,7 @@ r=await p.evaluate(id=>{openLocation(id);$("#modal [data-ba39b^='fl87']").click(
 ok(r.esc_&&r.dest===0,"a safe house shows ESCAPE CARS instead of routes");ok(r.r2<r.r0,"cars make the hidden harder to find (heat "+r.r0+" → "+r.r2+" a day)");ok(r.a1>r.a0,"cars cut arrests in a raid ("+r.a0+" → "+r.a1+")");
 await p.waitForTimeout(200);await shot("safe");
 /* 13. every file of each kind fits the view */
-r=await p.evaluate(ids=>{const out={};Object.entries(ids).forEach(([k,id])=>{$("#modal").classList.remove("on");openLocation(id);const P=$("#modal .pop.bf39b");const a=P.getBoundingClientRect();
+r=await p.evaluate(ids=>{const out={};Object.entries(ids).forEach(([k,id])=>{$("#modal").classList.remove("on");openLocation(id);pop105();/* v267: the fit of the next frame */const P=$("#modal .pop.bf39b");const a=P.getBoundingClientRect();
 	const rows=[...P.querySelectorAll(".bxr39b")];out[k]={n:rows.length,fit:a.bottom<=innerHeight+1&&a.top>=-1,cut:rows.some(x=>x.getBoundingClientRect().bottom>a.bottom)};});$("#modal").classList.remove("on");return out;},ids);
 ok(Object.values(r).every(x=>x.fit&&!x.cut),"every file fits the view: "+Object.entries(r).map(([k,x])=>k+" "+x.n+" rows").join(", "));
 /* 14. a month runs */

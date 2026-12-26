@@ -15,6 +15,7 @@ await p.evaluate(()=>$("#cc47").click());await p.waitForTimeout(300);r=await p.e
 await p.evaluate(()=>$("#cb47").click());await p.waitForTimeout(300);r=await p.evaluate(()=>({tab:G.ui.tab,s:G.ui.sub.crew,t:($("#v-crew h2")||{}).textContent}));ok(r.tab==="crew","the Bone 17 crest opens the street crews ("+r.s+")");
 await p.evaluate(()=>showTab("map"));await p.waitForTimeout(200);
 /* 2. alerts: the important ones on top, the rest behind ＋ */
+await p.evaluate(()=>{const d=G.dirty;G.dirty=5e6;buyBuilding("tapt","sla");G.own.forEach(o=>{o.ready=0;});G.dirty=d;document.querySelector("#modal").classList.remove("on");renderTop();});/* since v268 day one has no building, so no alert: a trap house without a crew gives one */
 r=await p.evaluate(()=>{G.alerts=[];alert({ic:"🚨",imp:1,cat:"law",title:"A raid on the corner",lines:["x"]});alert({ic:"💰",cat:"money",title:"Earnings",lines:["y"]});alert({ic:"📰",cat:"street",title:"News",lines:["z"]});
 	const vis=$$("#al47 .al").filter(n=>getComputedStyle(n).display!=="none");/* v64: the row is "Needs you" (three cards at most); reports sit behind ＋ */return {imp:vis.length,cards:$$("#need64 .nd64").length,n:($("#plusN47")||{}).textContent};});
 const al=await box("#al47"),pl=await box("#plus47");

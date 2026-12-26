@@ -54,7 +54,7 @@ T(/trust/i.test(r.leg||"")||/friends of the family/i.test(r.leg||""),"the legend
 // 5. earning and losing the tag
 r=await p.evaluate(N=>{const n=N.street,o={};o.a=friend130(n);G.trust[n]=72;scan130(Math.floor(G.t));o.b=friend130(n);o.since=G.v130.fr[n]!=null;o.alert=(G.alerts||[]).some(a=>/friend of the family/i.test(a.title||"")&&(a.title||"").includes(short22(n)));
 	G.trust[n]=60;scan130(Math.floor(G.t));o.c=friend130(n);G.trust[n]=50;scan130(Math.floor(G.t));o.d=friend130(n);o.gone=G.v130.fr[n]==null;
-	G.trust[N.off]=80;scan130(Math.floor(G.t));const L=conL98({id:"x",role:"guard"});const x=L.find(y=>y.n===N.off);o.offFr=friend130(N.off);o.offNo=x&&x.no130;return o;},N);
+	G.trust[N.off]=80;try{setLo269(off269(N.off),80);}catch(e){}scan130(Math.floor(G.t));const L=conL98({id:"x",role:"guard"});const x=L.find(y=>y.n===N.off);o.offFr=friend130(N.off);o.offNo=x&&x.no130;return o;},N);
 T(!r.a&&r.b&&r.since,"trust 72 makes a friend of the family (not before)");T(r.alert,"…with one alert");T(r.c,"at 60 the tag is kept");T(!r.d&&r.gone,"under 55 it is lost");
 T(r.offFr&&r.offNo,"an official can be a friend of the family and still never takes a seat");
 

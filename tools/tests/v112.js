@@ -23,7 +23,7 @@ T(/CHAPTER I/.test(I.cp),'the chapter shows: '+I.cp);
 T(I.seals===I.n&&I.n>=3,'every choice has a seal ('+I.seals+')');
 T(I.chips.every(n=>n>=1),'every choice shows what it gives: '+I.texts.join(' // '));
 T(I.svg&&I.mood.length>=1,'a living poster ('+I.mood+')');
-T(I.storyPx>=19.5&&I.chPx>=18&&I.smallPx>=14.5,'readable: story '+I.storyPx.toFixed(1)+' px, choices '+I.chPx.toFixed(1)+' px, small '+I.smallPx.toFixed(1)+' px');
+T(I.storyPx>=16&&I.chPx>=16&&I.smallPx>=14/* v267, golden rule 29 */,'readable: story '+I.storyPx.toFixed(1)+' px, choices '+I.chPx.toFixed(1)+' px, small '+I.smallPx.toFixed(1)+' px');
 T(I.fits&&I.dIn,'the poster fits and the last choice is fully visible above the foot (bottom '+Math.round(I.bottom)+' / '+H+')');
 T(I.jr,'📖 THE STORY SO FAR in the foot');
 await wait(1200);await p.screenshot({path:'shots/v112_open_'+H+'.png'});

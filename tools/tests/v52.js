@@ -50,7 +50,7 @@ await p.evaluate(()=>{$("#modal").classList.remove("on");manage("ops","Our Homes
 r=await p.evaluate(()=>{const v=$("#v-ops");return {pg:v.querySelectorAll("[data-u52],[data-us52]").length>0||/florence/i.test(v.textContent),flo:/florence/i.test(v.textContent),side:v.scrollWidth<=v.clientWidth+2};});
 ok(r.pg&&r.flo,"Our Homes lists the estates and the way back to Florence");ok(r.side,"Our Homes: no sideways scroll");
 await p.screenshot({path:'shots/v52_homes.png'});
-r=await p.evaluate(()=>{ACT52.florence();return {home:G.v52.home,lvl:G.home19.lvl};});ok(r.home===""&&r.lvl===0,"BACK TO FLORENCE: the old house again");
+r=await p.evaluate(()=>{ACT52.florence();return {home:!!row268()&&G.v52.home===row268().id,lvl:G.home19.lvl};});ok(r.home&&r.lvl===0,"BACK TO FLORENCE: the row house again (v268)");
 /* 5. the upgrades */
 r=await p.evaluate(a=>{const o=own52(a);G.cash=5e9;const fits=UP52.filter(U=>!upFits52(o,U)).map(U=>U[0]);const D=DISTRICTS[0],T={type:"area",dist:D.id,f:(D.pw[0]||[])[0]},tm=(G.crew||[]).slice(0,1),s0=seizePct(),r0=riskOf("meet",T,tm,tm[0]);
 	fits.forEach(u=>ACT52.up(a,u));const started=Object.keys(o.up).length;const d=Math.floor(G.t);for(let x=d+1;x<=d+50;x++){G.t=x;dayTick(x);}

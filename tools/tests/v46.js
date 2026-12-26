@@ -88,8 +88,8 @@ r=await p.evaluate(n=>{G.crew.forEach(c=>{if(G.crewState[c]&&G.crewState[c].st!=
 ok(r.s==="g"&&r.bc&&r.warn&&r.s2==="x","rough-up: done, he is warned, 30 days before again");
 /* 7. the Council */
 r=await p.evaluate(()=>{const id=do46("charge","Joey Bats","skim");G.v46.ch.find(x=>x.id===id).ev=1;council46(id);return id;});await p.waitForTimeout(400);const CH=r;
-r=await p.evaluate(()=>({ch:$$("#modal .chr46").length,lit:$$("#modal .chr46.lit").length,out:$$("#modal .chr46.out").length,pv:$$("#modal [data-pv46]").length}));
-ok(r.ch===12&&r.pv===2,"the chamber: 12 chairs, the Pope votes last ("+r.lit+" lit, "+r.out+" out)");ok(await fits(),"the chamber fits the screen");
+r=await p.evaluate(()=>({ch:$$("#modal .chr46").length,lit:$$("#modal .chr46.lit").length,out:$$("#modal .chr46.out").length,pv:$$("#modal [data-pv46]").length,want:circle266().length}));
+ok(r.ch===r.want&&r.pv===2,"the chamber: the Circle (v266: the head, Underboss, Consigliere, capos), the head votes last ("+r.lit+" lit, "+r.out+" out)");ok(await fits(),"the chamber fits the screen");
 await p.waitForTimeout(1500);await p.screenshot({path:'shots/v46_council.png'});
 await p.evaluate(()=>$('#modal [data-pv46="1"]').click());await p.waitForTimeout(300);
 r=await p.evaluate(()=>$$("#modal [data-vd46]").length);ok(r===7,"guilty: seven sentences to choose from");

@@ -13,6 +13,18 @@
 // 5. A SAVE A TEST WRITES ITSELF (Session 118, v253). The game packs its own save in the background and the packed one wins at the next start: on a
 //    busy machine it lands after the test's save. Here the test's own write takes the packed save away, and that page packs no other over it.
 //    A page.goto that leaves a running game, or a new page after a save the test wrote, lays that store down itself first, for the same reason as in 4.
+// 6. THE OLD FIRST TRAP HOUSE (Session 123, v268). Until v268 a new game owned "own_h24", a trap house on Florence Ave. A test that opens its crews there
+//    (its text names own_h24, house268, a trap house or gangCount) gets that house back in every new game, on the same spot. v268.js plays the real start: Luis alone.
+const HOUSE = (() => { try { const f = process.argv[1] || ""; return !/v(268|133b)\.js$/.test(f) && /own_h24|house268|k===.trap.|k:.trap.|gangCount|G\.own\[0\]|pops111/.test(require("fs").readFileSync(f, "utf8")); } catch (e) { return false; } })();
+const trap268 = () => {
+  let last = null;
+  setInterval(() => { try {
+    if (!G || !G.own || G === last || typeof V268 === "undefined" || !G.v268) return; last = G;
+    if (G.own.some((o) => o.id === "own_h24")) return;
+    const p = randIn("sla", rng(G.seed + "|house24"), 14);
+    G.own.unshift({ id: "own_h24", spec: "trow", k: "trap", grp: "b17", dist: "sla", x: p[0], y: p[1], ic: "💣", pw: .5, name: "Trap house — Luis's rented house, Florence Ave", addr: "Florence Ave", day: 0, cost: 0, rented: 1 }); SC37 = null; CN37 = null;
+  } catch (e) {} }, 5);
+};
 const pw = require("playwright");
 const SEED = process.env.SEED || "";
 const init = (seed) => {
@@ -45,6 +57,7 @@ const dress = async (ctx) => {
   if (ctx.__seed113) return; ctx.__seed113 = 1;
   await ctx.exposeBinding("__seed113", (src, s) => { if (!said.has(s)) { said.add(s); console.log("[seed] " + s); } });
   await ctx.addInitScript(init, SEED);
+  if (HOUSE) await ctx.addInitScript(trap268);
   let nr = 0;
   ctx.on("page", (pg) => {
     const rl = pg.reload.bind(pg);

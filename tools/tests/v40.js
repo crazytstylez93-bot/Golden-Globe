@@ -15,7 +15,7 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 r=await p.evaluate(()=>{prof24("Tony Caruso");const q=s=>$("#modal "+s);return {pop:!!q(".pf40"),stars:$$("#modal .lv40 i").length,lvl:q(".lv40 b").textContent,pic:!!q(".pic40 [data-pic]"),add:!!q("#pp40"),badges:$$("#modal .bd40").length,
 	name:/Tony Caruso/.test(q(".nb40").textContent),title:!!q(".tb40 b").textContent.trim(),sk:$$("#modal .sr40").length,best:q(".bu40").textContent,bs:$$("#modal .bs40").length,acts:$$("#modal [data-a40]").length,
 	boxes:$$("#modal .bx40 h5").map(x=>x.textContent.trim()),bg:q(".bg40 p").textContent.length,w:q(".pf40").offsetWidth,sw:document.documentElement.scrollWidth};});
-console.log(JSON.stringify(r));ok(r.pop&&r.stars===5&&/LVL 2/.test(r.lvl)&&r.pic&&r.add&&r.badges===2&&r.name&&r.title,"picture with ★ level 2, ADD PICTURE, rep and loyalty badges, name and title");
+console.log(JSON.stringify(r));ok(r.pop&&r.stars===5&&/LVL 2/.test(r.lvl)&&r.pic&&r.add&&r.badges===3&&r.name&&r.title,"picture with ★ level 2, ADD PICTURE, rep and loyalty badges, name and title");
 ok(r.sk===13&&/Best|then/.test(r.best)&&r.bs===4,"13 skills with 'best used as' and four boost slots");ok(r.acts>=12&&r.boxes.join("|")==="⚖️ HOLDING|🦴 BONE 17|⛪ LA CATTEDRALE"&&r.bg>100,"12 social actions, the three boxes, the background");
 ok(r.w<=2560&&r.sw<=2560,"fits the screen ("+r.w+" px)");
 await p.waitForTimeout(700);await p.screenshot({path:'shots/v40_ours.png'});
@@ -25,7 +25,7 @@ r=await p.evaluate(()=>{const set=n=>{prof24(n);const L=$$("#modal [data-a40]").
 ok(r.ours.includes("oath")&&r.legal.includes("bribe")&&r.legal.includes("blackmail")&&(r.gang.includes("kill")||r.gang.includes("blood"))&&r.gang.includes("flip")&&!r.ours.includes("kill")&&!r.legal.includes("kill"),"three action sets: ours (oath) · legal (bribe, blackmail) · gangs (flip, kill)");
 const riv=r.riv,off=r.off,kid=r.fam;
 r=await p.evaluate(n=>{prof24(n);return $$("#modal [data-a40]").filter(b=>b.classList.contains("x")).length;},kid);ok(r===8,"a child: 4 family actions, 8 grey (Family Firewall)");
-r=await p.evaluate(n=>{prof24(n);const red=$("#modal .sa40.r");if(!red)return {none:1};red.click();return {t:$("#nt40").textContent,on:$("#nt40").classList.contains("on")};},off);console.log(JSON.stringify(r));ok(r.on&&/—/.test(r.t),"a red action says why and what makes them willing");
+r=await p.evaluate(n=>{prof24(n);const red=$("#modal .sa40.r[data-a40]");if(!red)return {none:1};red.click();return {t:$("#nt40").textContent,on:$("#nt40").classList.contains("on")};},off);console.log(JSON.stringify(r));ok(r.on&&/—/.test(r.t),"a red action says why and what makes them willing");
 await p.evaluate(n=>{$("#modal").classList.remove("on");prof24(n);},riv);await p.waitForTimeout(600);await p.screenshot({path:'shots/v40_gang.png'});
 await p.evaluate(n=>{$("#modal").classList.remove("on");prof24(n);},off);await p.waitForTimeout(600);await p.screenshot({path:'shots/v40_legal.png'});
 /* 3. green actions work */
