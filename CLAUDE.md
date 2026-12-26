@@ -46,7 +46,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 - `docs/reference/vespara/VESPARA_GALAXY_DATA.html`: his other project, a **look reference only**; never edit it.
 - Every task modifies it **in place** with exact-string patches from a script file. No copies.
-- Works offline from `file://`. Pictures live in `images/`, never embedded; player pictures in IndexedDB.
+- Works from `file://`. Pictures live in `images/`, never embedded; player pictures in IndexedDB.
 
 ## How the file is built
 
