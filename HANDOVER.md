@@ -1,22 +1,22 @@
-# Golden Globe — Handover (after Session 123; **`main` holds everything through v265**; v266 to v269 stand on the work branch; the full battery is due for v261 to v269, "later", when he says so)
+# Golden Globe — Handover (after Session 123; **`main` holds everything through v265**; v266 to v270 stand on the work branch; the full battery is due for v261 to v270, "later", when he says so)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v269 (Session 123, newest) — what you get.** 🎁 Fifty gifts and 🍷 six tables, each with ♥ opinion and ⚜️ loyalty on it; what the person likes most is green. High ranks take money only after dinners and a good opinion, or out of fear. Money alone keeps loyalty at 35, gifts at 60, fear at 90; low loyalty talks. Six doors in the social window: talk, dinner, gifts, bribes | threats, blackmail. 🤝 EVERY WAY, 📒 a ledger per person, and a calmer person page and social window (`python3 tools/codemap.py v269`).
+**v270 (Session 123, newest) — stand behind them.** 🏛️ Support, a fifth door: a campaign, a promotion, a charity, the press, a board seat in three sums, and the twenty-four ways of City Friends for the city they serve. Clean or dirty money; ⏳ days on every gift and support; several at a time, but 🕵️ the chance to be found out grows with number, size and dirt (also in the ledger); then a case with its charge (`python3 tools/codemap.py v270`).
+
+**v269 (Session 123) — what you get.** 🎁 Fifty gifts and 🍷 six tables, each with ♥ opinion and ⚜️ loyalty on it; what the person likes most is green. High ranks take money only after dinners and a good opinion, or out of fear. Money alone keeps loyalty at 35, gifts at 60, fear at 90; low loyalty talks. Six doors in the social window: talk, dinner, gifts, bribes | threats, blackmail. 🤝 EVERY WAY, 📒 a ledger per person, and a calmer person page and social window (`python3 tools/codemap.py v269`).
 
 **v268 (Session 123) — the row house.** A new game is Luis alone: no trap house, no crew. His small row house on Florence Ave is his first HQ; he trades it in for a bigger one, or buys first and sells after. Every rental property can become an HQ. "Buy a trap house" is a real first step (`python3 tools/codemap.py v268`).
 
 **v267 (Session 123) — the zoom button and Sunday Mass.** − 100% + on every tab, sub-tab and pop-up (80 to 150 %); words 14, titles 16, numbers fill their box; boxes say a name and a state, explanations stand in a hover of one or two sentences; lists of 10 to 15 rows (golden rules 28 to 31). ⛪ Church Mass: portraits of who went, fixed gifts, and a detective who may see who shares a pew. ♥ Opinion of Luis really runs from −100 to +100 and follows loyalty; parish families have a love of their own; friends of the boss (91+) and such families sit at Mass with us (`python3 tools/codemap.py v267`).
 
-**v266 (Session 123) — readable.** No text under 14 px on any page, pop-up or hover card; long lists have a search field and "+ more" (no more name boxes); the Circle = the head, Consigliere, Underboss, capos; a click on a gang in Sit-downs opens it; Raids has a search field per section (`python3 tools/codemap.py v266`).
-
-**v261 to v265 (Session 123)** — tempers and the rival in court; before the job (strength, nerves, teams); after the job and THEIR CASES (v263); who knows whom (v264); they were there (v265): `docs/HANDOVER_ARCHIVE.md`.
+**v261 to v266 (Session 123)** — tempers and the rival in court; before the job (strength, nerves, teams); after the job and THEIR CASES (v263); who knows whom (v264); they were there (v265); readable (v266): `docs/HANDOVER_ARCHIVE.md`.
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260 (Session 122); it is due for v261 to v269, when he says so.** Every red line was replayed with its seed and repaired; the numbers stand in `docs/SESSION_NOTES.md`. `sim30` ran nine years without an error and met its 45 minutes; the years after that did not run this time.
+**The full battery ran for v236 to v260 (Session 122); it is due for v261 to v270, when he says so.** Every red line was replayed with its seed and repaired; the numbers stand in `docs/SESSION_NOTES.md`. `sim30` ran nine years without an error and met its 45 minutes; the years after that did not run this time.
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -24,7 +24,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v270**.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v271**.
 00. **[PROPOSED] The look in two sessions** (one spacing, fewer golds, livelier buttons; no smaller text): `docs/LOOK_PLAN.md`. Wait for his go. The person page is done as the example (v269).
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). Nobody is seated; wait for his word (also: raise the uncles' skills or not).
 0a. **The story plan is built whole** (v257, v258, v259).
@@ -43,10 +43,11 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v270**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v271**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v270:** every number of `V270` is [PROPOSED]. Back one mayor to the vote with clean money and one with dirty: is being found out too rare or too often (a $100,000 campaign: 1.8 % a month clean, 4.5 % dirty)? Are the sums right for a governor (up to $5,000,000)?
 - [ ] **v269:** every number of `V269` is [PROPOSED]. Win one mayor or chief from nothing: are the dinners and gifts too slow or too fast? Pay ten low ranks for a year: do they talk too often (about 0.5 % a month each)? Is the person page calm enough to be the example for all pages?
 - [ ] **v268:** start a new game: is $85,000 for the row house right, and is a trade-in at 90 % fair? Is the start without a trap house too slow (rent $1,400 a month, two months down)?
 - [ ] **v267:** every number of `V267` and `MASS267` is [PROPOSED]. Browser zoom at 100 % (Ctrl+0), then the button in the game. Is 12 rows a page right, are the numbers large enough? Play half a year with the house at Mass: does a detective link somebody too often or never? Does opinion climb too slowly (about a year to +91 for a man at loyalty 97 to 100)?
@@ -56,8 +57,7 @@
 - [ ] **v263:** every number of `V263` is [PROPOSED]. Do ten raids: is the card after the job worth the click, do too many of ours come home hurt? Let one lieutenant handle a month of small attacks: does he settle it too soon or too late? Follow one of their cases to the verdict.
 - [ ] **v261, v262:** `docs/OPEN_POINTS.md` › "Moved from the handover with v267".
 - [ ] **v253 to v260:** `docs/OPEN_POINTS.md` › "Moved from the handover with v264" and "with v265".
-- [ ] **v252:** every number of `V252` is [PROPOSED] (what raises and lowers the mix, 65 and 30 as its lines, what a reasonable gift is, how often a bad month comes). Play three months with KEEP IT RUNNING and say whether the mix climbs too fast.
-- [ ] **v251:** every number of `V251` is [PROPOSED] (the years, the chance of an appeal, how often his people ask, what a warning needs, the five ways out). In my trial with a scene of quality 70 every 45 days about four men a year were sentenced and two questions a year came. Play a year with three men who sit; say whether the questions come too often.
+- [ ] **v251, v252:** `docs/OPEN_POINTS.md` › "Moved from the handover with v270".
 - [ ] **v247:** play the first three months: do the three shops make the start too easy? Every number of `V247` is [PROPOSED].
 - [ ] **v246, v248, v249, v250:** `docs/OPEN_POINTS.md` › "Moved from the handover with v253" and "with v255".
 - [ ] **v243, v244, v245:** every number is [PROPOSED]; what to play and watch: `docs/OPEN_POINTS.md` › "Moved from the handover with v252".
