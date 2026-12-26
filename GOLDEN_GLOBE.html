@@ -2781,10 +2781,10 @@ under(s){
 fin(s){
 	let h=`<h2>Finances</h2><p class="lead">Dirty money comes from the street; clean money from wages, fronts, rent and investments. Laundering turns one into the other.</p>`+subBar("fin");
 	if(s==="Monthly Overview") h+=`<div class="grid"><div class="card"><h3>Cash now</h3><p>On hand: <b>${money(G.cash)}</b></p><p>South L.A. Credit Union: <b>${money(G.bank)}</b></p><p>Dirty cash: <b>${money(G.dirty)}</b></p></div>
-		<div class="card"><h3>Every 1st of the month</h3>`+T(["Item","Amount"],[["Pizzeria shifts (paid by Uncle Paolo)","+$2,600"],["Your share of the Florence house rent","−$900"],["Car, phone, food","−$250"],["<b>Net</b>","<b>+$1,450</b>"]])+`</div></div>`;
+		<div class="card"><h3>Every 1st of the month</h3>`+T(["Item","Amount"],[["Pizzeria shifts (paid by Uncle Paolo)","+$2,600"],["The house on Florence Ave","−$900"],["Car, phone, food","−$250"],["<b>Net</b>","<b>+$1,450</b>"]])+`</div></div>`;
 	else if(s==="Dirty Cash") h+=lockbox("No dirty money yet. Street lines, raids and deals produce it.");
 	else if(s==="Laundering") h+=lockbox("No front yet. Each front can clean up to its monthly revenue (a pizzeria front: about $55,000 / month).");
-	else if(s==="Real Estate & Investments") h+=T(["Asset","Details","Value"],[["🚗 Car","2009 Honda Civic","$3,200"],["🏠 Home","Florence house — rented, not owned","—"]])+`<h3>Apartment prices by neighbourhood wealth</h3>`+T(["Wealth","Type","Price"],ESTATE_APT.slice(1).map((a,i)=>[WEALTH[i+1],a[2],money(a[0])+" – "+money(a[1])]));
+	else if(s==="Real Estate & Investments") h+=T(["Asset","Details","Value"],[["🚗 Car","2009 Honda Civic","$3,200"],["🏠 Home",esc(homeName52()),own52(G.v52.home)?money(value52(own52(G.v52.home))):"—"]])+`<h3>Apartment prices by neighbourhood wealth</h3>`+T(["Wealth","Type","Price"],ESTATE_APT.slice(1).map((a,i)=>[WEALTH[i+1],a[2],money(a[0])+" – "+money(a[1])]));
 	else{
 		h+=`<p class="muted">Everyone has a price — but you first need a way in. Each contact unlocks by reaching the condition shown.</p><div class="grid">${BRIBES.map(c=>`<div class="card"><h3>${c.ic} ${esc(c.cat)}</h3>${c.list.map(b=>`<div class="bld"><b>${esc(b[0])}</b><span>${money(b[1])}/mo</span><div class="why">${esc(b[2])}<br>🔒 ${esc(b[3])}</div></div>`).join("")}</div>`).join("")}</div>
 		<h3 style="margin-top:16px">Heat by district</h3>`+T(["District","Heat","Who investigates"],DISTRICTS.map(d=>[esc(d.n),`<div class="bar" style="width:120px"><i style="width:${G.heat[d.id]}%"></i></div>`,G.heat[d.id]>60?"Vice / Gang Unit":G.heat[d.id]>30?"LAPD patrols":"Quiet"]));
@@ -4919,16 +4919,16 @@ const STORY = [
 			B_("Accept, small and careful","Catering invoices wash $10,000 a month.",()=>{G.flags=G.flags||{};G.flags.pizzaWash=10000;bump(["Uncle Paolo Virelli"],2);}),
 			C_("Accept, big","$30,000 a month through two pizzerias. People may ask how.",()=>{G.flags=G.flags||{};G.flags.pizzaWash=30000;G.heatSelf+=2;}),
 			D_("Buy the pizzerias from him","He retires rich. You own the family name.",()=>{payAny(150000);G.flags=G.flags||{};G.flags.pizzaWash=50000;bump(["Uncle Paolo Virelli"],-4);G.rep.image+=3;})]},
-	{id:"renta",pri:50,cond:()=>gangCount().t>=1,title:"The Renta Collector",text:()=>{const o=LA_OWN().find(x=>x.k==="trap"),f=rivalIn(o.dist);return [`A man in a pressed shirt stops by your trap house in ${dn37(o.dist)}. He speaks for ${FAC[f].n} and for the people above them. "Everybody pays renta. Ten percent. It keeps the street quiet."`];},
+	{id:"renta",pri:50,cond:()=>gangCount().t>=1,title:"The Renta Collector",text:()=>{const o=LA_OWN().find(x=>x.k==="trap")||LA_OWN()[0]||{dist:"sla"},f=rivalIn(o.dist);return [`A man in a pressed shirt stops by your trap house in ${dn37(o.dist)}. He speaks for ${FAC[f].n} and for the people above them. "Everybody pays renta. Ten percent. It keeps the street quiet."`];},
 		choices:[A_("Pay it","Quiet streets cost money.",()=>{payAny(5000);G.rep.respect-=1;}),
 			B_("Negotiate five percent","He laughs, then thinks about it.",()=>{payAny(2500);G.rep.cred+=1;}),
-			C_("Send him away","Bone 17 pays nobody.",()=>{const o=LA_OWN().find(x=>x.k==="trap");addRel(rivalIn(o.dist),-15);G.rep.fear+=2;G.rep.respect+=2;},["payback",6]),
-			D_("Send him back without his car","The message is the car.",()=>{const o=LA_OWN().find(x=>x.k==="trap"),f=rivalIn(o.dist);addRel(f,-30);G.rep.fear+=4;G.heatSelf+=4;G.dmg[o.dist+"|"+f]=(G.dmg[o.dist+"|"+f]||0)+.3;},["payback",3])]},
+			C_("Send him away","Bone 17 pays nobody.",()=>{const o=LA_OWN().find(x=>x.k==="trap")||LA_OWN()[0]||{dist:"sla"};addRel(rivalIn(o.dist),-15);G.rep.fear+=2;G.rep.respect+=2;},["payback",6]),
+			D_("Send him back without his car","The message is the car.",()=>{const o=LA_OWN().find(x=>x.k==="trap")||LA_OWN()[0]||{dist:"sla"},f=rivalIn(o.dist);addRel(f,-30);G.rep.fear+=4;G.heatSelf+=4;G.dmg[o.dist+"|"+f]=(G.dmg[o.dist+"|"+f]||0)+.3;},["payback",3])]},
 	{id:"payback",pri:70,cond:()=>false,title:"Payback",text:["Two cars roll past your trap house slow, windows down. Nobody shoots. Not this time. Then a third car stops, and a man you have never seen puts a photo of the pizzeria on your door."],
 		choices:[A_("Double the guards","Money in, fear out.",()=>{payAny(8000);G.heatSelf+=1;}),
-			B_("Find their stash","If they hit you, you will know where to hit back.",()=>{const o=LA_OWN().find(x=>x.k==="trap");const L=revealIn(o.dist);G.rep.cred+=2;if(L)toast("New spot revealed: "+L.name);}),
+			B_("Find their stash","If they hit you, you will know where to hit back.",()=>{const o=LA_OWN().find(x=>x.k==="trap")||LA_OWN()[0]||{dist:"sla"};const L=revealIn(o.dist);G.rep.cred+=2;if(L)toast("New spot revealed: "+L.name);}),
 			C_("Ask Adri's people to stand next to you","The Italians lend you their shadow, for a price.",()=>{payAny(15000);G.rep.respect+=2;}),
-			D_("Hit first","Tonight, before the photo means anything.",()=>{const o=LA_OWN().find(x=>x.k==="trap"),f=rivalIn(o.dist);G.dmg[o.dist+"|"+f]=(G.dmg[o.dist+"|"+f]||0)+1;G.rep.fear+=4;G.heatSelf+=7;G.heatFed=(G.heatFed||0)+2;})]},
+			D_("Hit first","Tonight, before the photo means anything.",()=>{const o=LA_OWN().find(x=>x.k==="trap")||LA_OWN()[0]||{dist:"sla"},f=rivalIn(o.dist);G.dmg[o.dist+"|"+f]=(G.dmg[o.dist+"|"+f]||0)+1;G.rep.fear+=4;G.heatSelf+=7;G.heatFed=(G.heatFed||0)+2;})]},
 	{id:"tip",pri:20,once:false,chance:.25,cond:()=>LA_OWN().length>=2,title:"Street Talk",text:()=>{const o=pick(rng("tip"+G.t),LA_OWN());return [`A girl who works the bar near your place in ${dn37(o.dist)} leans over the counter. "Somebody is moving weight two blocks from you. Every Thursday. They think nobody watches."`];},
 		choices:[A_("Tip her well and remember it","Intel in the bank.",()=>{const o=LA_OWN()[0];const L=revealIn(o.dist);payAny(300);if(L)toast("New spot revealed: "+L.name);}),
 			B_("Put her on a retainer","$500 a month for everything she hears.",()=>{G.rep.cred+=1;payAny(500);LA_OWN().forEach(o=>{const L=revealIn(o.dist);});}),
@@ -9895,8 +9895,7 @@ const RANKCUT24 = {lt:.05,cmd:.03}, LVL24=[0,8,26], LVLB24=[0,.15,.3], HANDFEE24
 function v24Fix(o){o.sc24=o.sc24||{crews:[],drv:{},scouts:[],raids:[],lt:{},cmd:{},seq:0,best:[],log:[]};o.dl24=o.dl24||null;o.ln24=o.ln24||{loans:[],seq:0};return o;}
 const _ns24=newState; newState=function(seed){return v24Fix(_ns24(seed));};
 const _up24=upgrade; upgrade=function(o){o=_up24(o);return v24Fix(o);};
-function house24(){if(!G||!G.own||G.house24||!GEO.dist.sla)return;const p=randIn("sla",rng(G.seed+"|house24"),14);
-	G.own.unshift({id:"own_h24",spec:"trow",k:"trap",grp:"b17",dist:"sla",x:p[0],y:p[1],ic:"💣",pw:.5,name:"Trap house — Luis's rented house, Florence Ave",addr:"Florence Ave",day:0,cost:0,rented:1});G.house24=1;}
+function house24(){if(!G||!G.own||G.house24||!GEO.dist.sla)return;G.house24=1;home268();}
 const _st24=start; start=function(){_st24();try{house24();drawSpots();}catch(e){}};
 function corners24(d){const t=new Set(d.t);return 3+(d.pop||1)*2+(t.has("urban-poor")?3:0)+(t.has("nightlife")?2:0);}
 function crewsIn24(dist){return G.sc24.crews.filter(c=>c.dist===dist);}
@@ -10222,7 +10221,7 @@ const _pub25=PAGE_BIND.under; PAGE_BIND.under=function(s){if(_pub25)_pub25(s);if
 CMDS.cancel25=id=>cancel25(id);
 
 (()=>{const e=STORY.find(x=>x.id==="renta");if(!e)return;const c0=e.cond;
-	e.cond=()=>{try{if(!c0())return false;const o=LA_OWN().find(x=>x.k==="trap");if(!o)return false;const top=control(o.dist).filter(x=>x.f!=="bone17")[0];
+	e.cond=()=>{try{if(!c0())return false;const o=LA_OWN().find(x=>x.k==="trap")||LA_OWN()[0]||{dist:"sla"};if(!o)return false;const top=control(o.dist).filter(x=>x.f!=="bone17")[0];
 		return G.t>=45&&!!top&&chain(top.f).includes("eme")&&linesIn(o.dist).length>0&&frac(G.seed,"renta25")<.45;}catch(x){return false;}};})();
 const BUYTIP25 = ["Daniel “Dru” Cabrera","Renzo “Ren” Alvarez","Emilio Rivera","Arturo “Art” Velásquez","Rosaria “Zari” Vitti","Vittorio “Vic” Bellini"];
 function buyerTips25(){return BUYTIP25.filter(n=>G.met[n]||G.crew.includes(n));}
@@ -11821,7 +11820,7 @@ function buyEst29go(type,place,pick,pad){if(!pick)return;if(type==="estate"){con
 	else{const ids=new Set((G.own||[]).map(o=>o.id));buyBuilding(pick,place);const o=(G.own||[]).find(x=>!ids.has(x.id));if(o&&pad)G.v29.pad[o.id]=pad;if(o)celebrate("BOUGHT");}renderAll();}
 function estFile29(id){const p=G.est22.props.find(x=>x.id===id);if(!p)return;const M=padMap29(),s=M.get(id),S=s&&G.est22.mgr.find(x=>x.id===s),m=$("#modal"),d=findPlace(p.dist)||{};m.classList.add("on");
 	m.innerHTML=`<div class="pop lfile lf29"><div class="lfh29"><span class="lfi29">🏘️</span><div><h3>${esc(p.n)}</h3><span class="small">📍 ${esc(d.n||p.dist)} · 🦴 Bone 17 · estate</span></div><span class="pill">${S?"🎩 "+esc(short22(S.n)):"no Padrone"}</span></div>
-	<div class="lfs29">${[["💵","Rent",money(p.rent*(S?1+EST_FX22.rent:1))+"/mo"],["🏷️","Bought for",money(p.price)],["🔧","Renovation",p.reno?money(p.reno):"turnkey"],["📅","Since",fmtDate(p.day,1)]].map(([i,k,v])=>`<div><span>${i} ${k}</span><b>${v}</b></div>`).join("")}</div>
+	<div class="lfs29">${[["💵","Rent a month",money(p.rent*(S?1+EST_FX22.rent:1))],["🏷️","Bought for",money(p.price)],["🔧","Renovation",p.reno?money(p.reno):"turnkey"],["📅","Since",fmtDate(p.day,1)]].map(([i,k,v])=>`<div><span>${i} ${k}</span><b>${v}</b></div>`).join("")}</div>
 	<div class="foot"><span><button class="btn ghost" id="esM" style="color:var(--ink2);border-color:#6b4a26">📍 Show on map</button> <button class="buy r" id="esS">SELL ${money(p.price*EST_SELL22)}</button></span><button class="btn" id="alClose">Close</button></div></div>`;
 	$("#alClose").onclick=()=>m.classList.remove("on");$("#esM").onclick=()=>{m.classList.remove("on");showOnMap(p.dist);};$("#esS").onclick=()=>{m.classList.remove("on");propSell22(id);};}
 const _ol29=openLocation; openLocation=function(id){_ol29(id);try{const o=(G.own||[]).find(x=>x.id===id),m=$("#modal"),pop=m.querySelector(".pop.lfile");if(!o||!pop)return;pop.classList.add("lf29");
@@ -18773,10 +18772,10 @@ const TAB52=[["desc","📜 Description"],["rooms","🚪 Rooms"],["feat","✨ Fea
 function est52(key){const own=key.startsWith("o:")?own52(key.slice(2)):null,L=own?own.L:findL52(key.slice(2));if(!L){toast("That listing has left the market.");return;}
 	const d=det52(L),P=d.P,m=$("#modal"),tab=G.ui.t52&&(G.ui.t52!=="up"||own)?G.ui.t52:"desc",cash=clean()+G.dirty,pl=d.pl,pk="estate52:"+L.id;
 	const nums=[["📐","Inside",num(d.inside)+" sq ft"],["🌳","Outside",(d.out.u==="acres"?d.out.v+" acres":num(d.out.v)+" "+d.out.u)],P.id==="cplx"?["🏢","Units",d.units]:["🛏️","Bedrooms",d.beds||"studio"],["🛁","Bathrooms",d.baths],
-		["🤵","Staff",d.nS?d.nS+(d.head?" · head: "+short22(d.head.n):""):"none"],["🧾","Kept a month",money(Math.round(d.wages+L.price*V52.mnt))],["💵","Rent if let",money(L.rent)+" a month"]];
+		["🤵","Staff",d.nS?d.nS+(d.head?" · head: "+short22(d.head.n):""):"none"],["🧾","Kept a month",money(own&&own.L.id===V268.id?0:Math.round(d.wages+L.price*V52.mnt))],["💵","Rent if let",money(L.rent)+" a month"]];
 	let panel="";
 	if(tab==="desc")panel=`<p class="tx52">${d.desc.map(esc).join(" ")}</p><div class="tex52"><b>Textures ${ii("From the owner's visitation templates ("+({L:"Low",M:"Mid",H:"High & Luxury",U:"Ultra Wealthy"})[d.tg]+").")}</b>${d.tex.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div>
-		<div class="kv52"><div><b>🔑 Turnkey</b><span>Move in the day the money clears — nothing to renovate.</span></div><div><b>🧑‍💼 Neighbours</b><span>${esc(d.nb)}</span></div><div><b>💰 Asking price & terms</b><span>${esc(own?"Bought "+fmtDate(own.bought,1)+" for "+money(own.price)+".":d.terms)}</span></div></div>`;
+		<div class="kv52">${own?"":`<div><b>🔑 Turnkey</b><span>Move in the day the money clears — nothing to renovate.</span></div>`}<div><b>🧑‍💼 Neighbours</b><span>${esc(d.nb)}</span></div><div><b>💰 Asking price & terms</b><span>${esc(own?"Bought "+fmtDate(own.bought,1)+" for "+money(own.price)+".":d.terms)}</span></div></div>`;
 	if(tab==="rooms")panel=`<div class="rm52">${d.rooms.map(r=>`<div><i>${r.ic}</i><b>${esc(r.n)}</b><span>${esc(r.d)}</span></div>`).join("")}</div>`;
 	if(tab==="feat")panel=`<div class="ft52">${d.fe.map(f=>`<div class="t${f[0]}" data-tip="${esc(f[6]||f[3])}${f[4]?esc(" — on a stay: "+(HF43B[f[4]]||f[4])):""}"><i>${f[2]}</i><b>${esc(f[3])}</b>${f[6]?`<span>${esc(f[6])}</span>`:""}</div>`).join("")}</div>`;
 	if(tab==="staff")panel=d.nS?`${d.head?`<div class="hs52"><span class="nl40">HEAD OF STAFF</span><b><a class="pn24" data-p24="${esc(d.head.n)}">${esc(d.head.n)}</a></b><small>${esc(d.head.t)} · runs the household, the keys and the silence</small></div>`:""}
@@ -18794,7 +18793,7 @@ function est52(key){const own=key.startsWith("o:")?own52(key.slice(2)):null,L=ow
 		:`<button class="buy ${lcMarketOpen(L)&&cash>=L.price?"g":"r"}" id="by52" ${lcMarketOpen(L)?"":"disabled"}>${!lcMarketOpen(L)?"🔒 Location locked":cash>=L.price?"BUY · "+money(L.price):"Not enough money · "+money(L.price)}</button>`;
 	m.innerHTML=`<div class="pop alpop es52 t${L.tier}"><div class="hd52"><div class="nb52"><span class="nl40">${own?"OUR ESTATE":"FOR SALE"}</span><b>${P.ic} ${esc(L.n)}</b><small>${esc(L.addr)} · ${esc(placeTxt52(L))}</small></div>
 		<div class="tb52"><span class="nl40">WEALTH</span><b>${stars52(L.tier)}</b><small>${TIERN52[L.tier]} · ${esc(P.n)}</small></div>
-		<div class="pr52"><span class="nl40">${own?"WORTH (SALE)":"ASKING · TURNKEY"}</span><b>${money(own?value52(own):L.price)}</b><small>${own?(own.use==="rent"?"let · +"+money(L.rent)+" a month":"kept · −"+money(keepCost52(own))+" a month")+(G.v52.home===own.id?" · 🏡 home":""):Math.max(0,Math.ceil(L.end-G.t))+" days left on the market"}</small></div></div>
+		<div class="pr52"><span class="nl40">${own?"WORTH (SALE)":"ASKING · TURNKEY"}</span><b>${money(own?value52(own):L.price)}</b><small>${own?(own.use==="rent"?"let · +"+money(L.rent)+" a month":"kept · "+(keepCost52(own)?"−":"")+money(keepCost52(own))+" a month")+(G.v52.home===own.id?" · 🏡 home":""):Math.max(0,Math.ceil(L.end-G.t))+" days left on the market"}</small></div></div>
 		<div class="pg52"><div class="c1-52">${picBox(pk,`<i class="pi52">${P.ic}</i>`,"pic52")}<button class="btn ghost ed52" data-pe52="1">✎ ADD PICTURE</button>
 			<div class="nm52">${nums.map(([i,t,v])=>`<div><span>${i} ${t}</span><b>${esc(String(v))}</b></div>`).join("")}</div></div>
 		<div class="c2-52"><div class="tbs52">${TAB52.filter(t=>t[0]!=="up"||own).map(([k,l])=>`<button class="${tab===k?"on":""}" data-tb52="${k}">${l}${k==="up"&&own?" "+Object.values(own.up).filter(x=>x.done).length+"/"+UP52.length:""}</button>`).join("")}</div><div class="pn52">${panel}</div></div></div>
@@ -21168,7 +21167,7 @@ const HOW70=[
 [/^Recruit/i,"Family & Crew › Recruiting lists people from the neighbourhood. The first ones cost little; three are enough for a crew."],
 [/Scout a rival/i,"Open the map, click a district next to yours and choose Scout in its panel. It costs a man a few days, no money."],
 [/first safe house/i,"A safe house keeps the cash your vans bring in. You do not need the full price: RENT one (the deposit is two months of rent)."],
-[/Buy a trap house/i,"A trap house is where a crew bags and sells. Luis's rented house is your first; RENT a second for the next crew."],
+[/Buy a trap house/i,"A trap house is where a crew bags and sells. RENT or buy the first one; every next crew needs room too."],
 [/^Raid/i,"Scouted rival spots show in Missions › Jobs › Raids. Send three or more; the plan shows the risk before you say yes."],
 [/first street line/i,"Operations › The Flow: a trap house, a product, a crew. A crew sells only what is in the stash, so take a first lot from a telegram (Finances › The Plug › Deal Book)."],
 [/front business/i,"A front turns dirty money into clean. Buy or rent the cheapest one in Operations › Business › Catalogue."],
@@ -21194,9 +21193,9 @@ const BUY70=[[/safe house|safe,/i,"safe"],[/trap house/i,"trap"],[/front busines
 function how70(){const c=cur59();if(!c)return null;const t=c.S.g[0],H=HOW70.find(x=>x[0].test(t));let cost="";
 	try{const B=BUY70.find(x=>x[0].test(t));if(B){const home=(G.own||[]).find(o=>GEO.dist[o.dist]),D=findPlace(home?home.dist:"sla"),S=SPECS.filter(s=>s.k===B[1]&&specFits(s,D)[0]).sort((a,b)=>(specCost(a,D)||9e9)-(specCost(b,D)||9e9))[0];
 		if(S){const p=specCost(S,D),have=Math.round(clean()+G.dirty);let rent=null;try{rent=rentOf45(S,D);}catch(e){}
-			cost=`The cheapest in ${D.n} costs ${money(p)}`+(rent&&rent.dep?`, or ${money(rent.dep)} down and ${money(rent.rent)} a month to rent`:"")+`. You hold ${money(have)}`+(have<(rent&&rent.dep?rent.dep:p)?" — the pizzerias pay on the 1st.":".");}}}catch(e){}
+			cost=`🏷️ Buy ${money(p)}`+(rent&&rent.dep?` · 🔑 Rent ${money(rent.rent)} a month, ${money(rent.dep)} down`:"")+` · 💵 You hold ${money(have)}`;}}}catch(e){}
 	if(!H&&!cost)return null;return {t,how:H?H[1]:"",cost};}
-{const _p=page59;page59=function(){let h=_p.apply(this,arguments);try{const w=how70();if(w){const box=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}${w.cost?` <b>${esc(w.cost)}</b>`:""}</p><button class="buy g" data-how70="1">GO →</button></div>`;const k='<div class="cols59">';h=h.includes(k)?h.replace(k,box+k):h+box;}}catch(e){console.warn("v70",e);}return h;};
+{const _p=page59;page59=function(){let h=_p.apply(this,arguments);try{const w=how70();if(w){const box=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}</p>${w.cost?`<b class="ct268">${esc(w.cost)}</b>`:""}<button class="buy g" data-how70="1">GO →</button></div>`;const k='<div class="cols59">';h=h.includes(k)?h.replace(k,box+k):h+box;}}catch(e){console.warn("v70",e);}return h;};
 const _b=bind59;bind59=function(){const r=_b.apply(this,arguments);try{const b=$("#v-missions [data-how70]");if(b)b.onclick=()=>{const c=cur59();if(c)go59(c.S.g[0]);};}catch(e){}return r;};
 extPage26("missions","The Path",page59,bind59);
 const _pin=pin59;pin59=function(){const r=_pin.apply(this,arguments);try{const b=$("#path59"),w=how70();if(b){if(w)b.dataset.tip="HOW: "+w.how+(w.cost?" "+w.cost:"");else delete b.dataset.tip;}}catch(e){}return r;};}
@@ -22155,7 +22154,7 @@ function pathPage79(){const c=cur59();let ti=G.ui.pt79;if(ti==null||!LADDER[ti])
 	h+=`<h3>🎯 The road ${ii("Twenty chapters: Bone 17 takes the corners and Los Angeles, La Cattedrale takes California and the country, then the world. Every step pays dirty cash and Underworld name [PROPOSED amounts]; the last step of a chapter seals it. Click a chapter on the road to read its steps; the lit one is where you are.")}</h3>`;
 	h+=road59().replace(`data-ch59="${ti}"`,`data-ch59="${ti}" data-sel79="1"`);
 	h+=`<div class="cc59 pc79" data-ti="${ti}" style="--ac:${V59.arc[arc59(ti)]}"><div class="ch59"><span>CHAPTER ${ti+1} · ${esc(T.arc.toUpperCase())}${cur?" · YOU ARE HERE":c&&ti<c.S.ti?" · SEALED":""}</span><b>${esc(T.n)}</b></div>${chap59(ti)}</div>`;
-	if(cur){try{const w=how70();if(w)h+=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}${w.cost?` <b>${esc(w.cost)}</b>`:""}</p><button class="buy g" data-how70="1">GO →</button></div>`;}catch(e){}}
+	if(cur){try{const w=how70();if(w)h+=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}</p>${w.cost?`<b class="ct268">${esc(w.cost)}</b>`:""}<button class="buy g" data-how70="1">GO →</button></div>`;}catch(e){}}
 	else if(c)h+=`<div class="how70"><span>YOU ARE IN CHAPTER ${c.S.ti+1} · ${esc(c.T.n)}</span><p>Next: <b>${esc(c.S.g[0])}</b></p><button class="buy g" data-pt79="${c.S.ti}">BACK TO IT →</button></div>`;
 	return h;}
 function pathBind79(){const v=$("#v-missions");if(!v)return;
@@ -22269,9 +22268,9 @@ function achs79(){const key=Math.floor(G.t)+"|"+(G.own||[]).length+"|"+crews79()
 		O("bcm:"+c,"b17","🗡️","A Set Commander in "+s,c+" has its Set Commander.",2,()=>[cmd43c(c)?1:0,1]);
 		P("pk:"+c,"👑","King of "+s,"The first to wear the City Crown of "+c+".",3,"dirt",()=>crown43c(c));
 		P("pc:"+c,"🗡️","Commander of "+s,"The first Set Commander of "+c+".",2,"intel",()=>cmd43c(c));});
-	H35.forEach(h=>{O("h_open:"+h.id,"hold",h.ic,h.n+" founded",h.what+". Sign the holding (two co-founders) or run a first business under it.",1,()=>{let on=0;try{on=signed35(h.id)?1:0;}catch(e){}if(!on)on=h.specs.some(s=>ownS79(s)>0)?1:0;if(!on&&h.id==="vcn")on=(((G.v52&&G.v52.own)||[]).length||(G.proj.stakes||[]).length)?1:0;return [on,1];});
+	H35.forEach(h=>{O("h_open:"+h.id,"hold",h.ic,h.n+" founded",h.what+". Sign the holding (two co-founders) or run a first business under it.",1,()=>{let on=0;try{on=signed35(h.id)?1:0;}catch(e){}if(!on)on=h.specs.some(s=>ownS79(s)>0)?1:0;if(!on&&h.id==="vcn")on=(est268().length||(G.proj.stakes||[]).length)?1:0;return [on,1];});
 		h.specs.forEach(s=>{const S=SPECS.find(x=>x.id===s);if(!S)return;O("h_br:"+s,"hold",S.ic||h.ic,S.n+" opens","Open a first "+S.n+" — a branch of "+h.n+".",1,()=>[ownS79(s),1]);});});
-	O("h_est","hold","🏡","An estate of our own","Buy a first estate on the market.",1,()=>[((G.v52&&G.v52.own)||[]).length,1]);O("h_est5","hold","🏘️","Five estates","Five estates.",2,()=>[((G.v52&&G.v52.own)||[]).length,5]);
+	O("h_est","hold","🏡","An estate of our own","Buy a first estate on the market.",1,()=>[est268().length,1]);O("h_est5","hold","🏘️","Five estates","Five estates.",2,()=>[est268().length,5]);
 	O("h_prj","hold","🏗️","A stake in the city","Buy into a first project.",1,()=>[(G.proj.stakes||[]).filter(s=>s.st!=="sold").length,1]);O("h_prj5","hold","🏗️","Five stakes","Stakes in five projects.",2,()=>[(G.proj.stakes||[]).filter(s=>s.st!=="sold").length,5]);
 	O("h_head3","hold","🕴️","Three Heads of Board","Three branches have their Head of Board.",1,()=>[Object.values(G.v35.br||{}).filter(b=>b.head).length,3]);O("h_head10","hold","🕴️","Ten Heads of Board","Ten branches have their Head of Board.",2,()=>[Object.values(G.v35.br||{}).filter(b=>b.head).length,10]);
 	O("h_net1","hold","📈","A hundred thousand a month","The holdings net "+money(100000)+" in one month.",1,()=>[holdNet79(),100000]);O("h_net2","hold","📈","A million a month","The holdings net "+money(1e6)+" in one month.",2,()=>[holdNet79(),1e6]);O("h_net3","hold","📈","Ten million a month","The holdings net "+money(1e7)+" in one month.",3,()=>[holdNet79(),1e7]);
@@ -26847,8 +26846,8 @@ function heat93(){try{return Math.round(avgHeat90("Los Angeles"));}catch(e){retu
 	if(k==="heistP")return [hs93(q,h=>(h.ppl||[]).includes(q.n)),v];
 	if(k==="fence")return [((G.v92&&G.v92.fz)||0)-(q.base.fz||0),v];
 	if(k==="own93"){const [ks,n]=String(v).split("|");const K=ks.split(",");return [(G.own||[]).filter(o=>v10Ready(o)&&K.includes(o.k)).length,+n];}
-	if(k==="est")return [((G.v52||{}).own||[]).length,v];
-	if(k==="hq")return [((G.v52||{}).own||[]).filter(o=>o.use!=="rent").length,v];
+	if(k==="est")return [est268().length,v];
+	if(k==="hq")return [est268(1).length,v];
 	if(k==="proj")return [((G.proj||{}).stakes||[]).length,v];
 	if(k==="legal")return [Math.round(repLegal().earned),v];
 	if(k==="under")return [Math.round(repUnder().earned),v];
@@ -26993,7 +26992,7 @@ function newK93(i){const un=unName27(),V=G.v27,L=Object.keys(JK93).filter(k=>JK9
 {let n93=0;const _o=jOffer27;jOffer27=function(k,o){try{if(JB93&&o&&o.quiet&&o.src&&!(JK27[k]||{}).ms){n93++;if(frac(G.seed,"js93",Math.floor(G.t),n93)<.65){const x=newK93(n93);if(x)k=x;}}}catch(e){}return _o.call(this,k,o);};}
 Object.assign(STY32,{
 	heist:{ic:"🎯",t:p=>"Pull a job the papers write about",f:()=>Math.min(100,v93Fix().hs.filter(h=>h.res!=="caught"&&h.s>=1).length*50)},
-	hq:{ic:"🏰",t:p=>"See the family hold a house the city fears",f:()=>Math.min(100,((G.v52||{}).own||[]).filter(o=>o.use!=="rent").length*50)},
+	hq:{ic:"🏰",t:p=>"See the family hold a house the city fears",f:()=>Math.min(100,est268(1).length*50)},
 	mass:{ic:"⛪",t:p=>"Fill the family's pew at San Sepolcro",f:()=>Math.min(100,((G.v33||{}).went||[]).length*10)},
 	wed:{ic:"💒",t:p=>"Dance at a Virelli wedding",f:()=>Math.min(100,((G.v44||{}).wed||[]).length*100)},
 	abroad:{ic:"🌍",t:p=>"See the family open a city far from home",f:()=>Math.min(100,(cities43c().length-1)*50)},
@@ -31286,15 +31285,15 @@ const TAG118=["dealer|💊|Dealer|sells on a corner — a corner crew's hustler 
 	.map(s=>{const [id,ic,n,what,grp,face]=s.split("|");return {id,ic,n,what,grp,face};});
 const TBY118=Object.fromEntries(TAG118.map(t=>[t.id,t]));
 const MISS118=["security","bankmgr","jeweller","curator","armoured","dispatcher","guard","cardealer","agent","builder","union","dock","pilot","captain","banker","accountant","doctor","nurse","chemist","journalist","armsdealer","celebrity","athlete","artdealer","trucker","casino","mechanic","teacher"];
-const RX118=[[/prison|warden|correction/i,"guard"],[/customs|border|port police|coast/i,"customs"],[/fbi|dea|atf|federal|marshal|irs|agent\b/i,"fed"],[/detective|inspector|investigator/i,"detective"],[/judge|magistrate|justice/i,"judge"],
+const RX118=[[/prison|warden|correction/i,"guard"],[/customs|border|port police|coast/i,"customs"],[/set commander|street lieutenant|lieutenant \(/i,"gangster"],[/\bfbi\b|\bdea\b|\batf\b|federal|marshal|\birs\b|agent\b/i,"fed"],[/detective|inspector|investigator/i,"detective"],[/judge|magistrate|justice/i,"judge"],
 	[/prosecut|district attorney|\bda\b|dda|attorney general|procurator/i,"prosecutor"],[/police|sheriff|officer|patrol|trooper|cop\b|captain of police|commander|chief/i,"cop"],[/lawyer|attorney|paralegal|counsel|law office/i,"lawyer"],
 	[/mayor|council|senator|governor|congress|minister|deputy|politic|commissioner|supervisor|assembly/i,"politician"],[/aide|clerk|secretary|staffer|records|stenograph/i,"aide"],[/union|teamster|longshore/i,"union"],
 	[/bank teller|banker|bank\b|loan officer/i,"banker"],[/accountant|bookkeep|auditor|tax/i,"accountant"],[/notary/i,"notary"],[/import|export|broker|shipping agent|freight/i,"broker"],[/casino|card.room|gambl|bookie|bets/i,"casino"],
 	[/mechanic|garage|body shop/i,"mechanic"],[/car dealer|dealership/i,"cardealer"],[/realtor|estate agent|real estate/i,"agent"],[/builder|contractor|construction|architect|engineer|planner|carpenter|electrician/i,"builder"],
-	[/dock|stevedore|port\b|harbo/i,"dock"],[/truck/i,"trucker"],[/pilot|aviat/i,"pilot"],[/captain|skipper|fisherman|boat/i,"captain"],[/bar owner|nightclub|club owner|bartender|sommelier|restaurant|chef|cook at|pizz|deli/i,"barowner"],
+	[/\bdock|stevedore|(?<!trans)port\b|harbo/i,"dock"],[/truck/i,"trucker"],[/pilot|aviat/i,"pilot"],[/captain|skipper|fisherman|boat/i,"captain"],[/bar owner|nightclub|club owner|bartender|sommelier|restaurant|chef|cook at|pizz|deli/i,"barowner"],
 	[/butcher|baker|florist|pawn|shop|grocer|market|tailor|barber/i,"shop"],[/landlord|landlady/i,"landlord"],[/taxi|dispatch/i,"taxi"],[/surgeon|doctor|physician|medic/i,"doctor"],[/nurse|therapist|hygienist|pharmac/i,"nurse"],
 	[/chemist|scientist|lab\b|research/i,"chemist"],[/priest|father |padre|nun|pastor|bishop|chaplain|monsignor/i,"priest"],[/teacher|professor|school/i,"teacher"],[/reporter|journalist|editor|columnist|press/i,"journalist"],
-	[/photograph/i,"photographer"],[/fixer|charmer/i,"charmer"],[/singer|actor|actress|star|tv|film|musician|music/i,"celebrity"],[/boxer|fighter|athlete|player|gym/i,"athlete"],[/art dealer|gallery|curator|museum/i,"artdealer"],
+	[/photograph/i,"photographer"],[/fixer|charmer/i,"charmer"],[/singer|actor|actress|star|tv|film|musician|music/i,"celebrity"],[/boxer|fighter|athlete|player|gym/i,"athlete"],[/art dealer|antique|gallery|curator|museum/i,"artdealer"],
 	[/security|guard|bouncer/i,"security"],[/jewel/i,"jeweller"],[/translator|interpret|consulate|insurance|adjuster|stockbroker|financ/i,"accountant"],[/firefighter/i,"security"],
 	[/dealer|corner|hustler|runner|bagger|presser/i,"dealer"],[/enforcer|muscle|soldier|hitter/i,"muscle"],[/driver/i,"driver"],[/smuggl|cocaine|weapons|transport/i,"smuggler"],[/forg/i,"forger"],[/hack/i,"hacker"],[/locksmith|safe/i,"cracker"]];
 function tagTxt118(t,dflt){t=String(t||"");for(const [rx,id] of RX118)if(rx.test(t))return id;return dflt||"";}
@@ -34387,7 +34386,6 @@ document.addEventListener("mouseover",e=>{try{const x=e.target;if(!x||!x.closest
  document.querySelectorAll("#timectl button[data-sp]").forEach(b=>{if(!b.dataset.tip47)b.dataset.tip47=sp[b.dataset.sp]||("Speed ×"+b.dataset.sp);});
  const p=$("#bplay");if(p&&!p.dataset.tip47){p.dataset.tip47="Play / pause (space)";p.removeAttribute("title");}
  const l=$("#logbtn");if(l&&!l.dataset.tip47)l.dataset.tip47="The log — everything that happened, the newest first. The number counts what you have not read.";}
-try{const s=LADDER113[0].steps[1],t="Buy a trap house — Luis's rented house on Florence Ave counts";if(s&&/^Buy a trap house$/.test(s[0])){s[0]=t;if(s.t113)s.t113=t;}}catch(e){console.warn("v133b",e);}
 {const full=c=>"▼ the trap house is full — sells "+Math.round(c.full31*100)+"% (more space or another house)",is=c=>c&&c.full31!=null&&c.full31<.995,rx=/▼ the trap house is full[^·]*( · )?/;
  const _w=why24;why24=function(c,d){const r=_w.apply(this,arguments);try{if(is(c)&&r&&!rx.test(r[1]||""))return [r[0],[full(c),r[1]].filter(Boolean).join(" · ")];}catch(e){}return r;};
  const _s=supply25;supply25=function(){const r=_s.apply(this,arguments);try{((G.sc24||{}).crews||[]).forEach(c=>{if(is(c)){if(!rx.test(c.why||""))c.why=[full(c),c.why].filter(Boolean).join(" · ");}else if(rx.test(c.why||""))c.why=c.why.replace(rx,"");});}catch(e){}return r;};}
@@ -49798,6 +49796,46 @@ function ring267(n){const v=op267(n);return ring40((v+100)/2,"OPINION",v>=70?"#4
 {const _w=won81;won81=function(){const g=v81Fix(G).don.got,had=Object.keys(g);const r=_w.apply(this,arguments);try{if(!MAPWIN)MS81.filter(m=>m[1]==="t").forEach((m,i)=>{if(g[m[0]]!=null&&!had.includes(m[0]))lovAll267(OP267.gift[i]);});}catch(e){console.warn("v267 love",e);}return r;};}
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G){const d=dateOf(day);if(d.w===0){blood267();sun267();}if(d.d===1)pull267();if(d.w===0||d.d===1)news267();}}catch(e){console.warn("v267 opinion",e);}return r;};}
 /* ===================== end v267 ===================== */
+/* ===================== v268: Luis starts in a small row house, and it is his first HQ ===================== */
+const V268={id:"H268",key:"la:sla",t:"row",tier:1,n:"Luis's row house",price:85000,rent:350,addr:"Florence Ave",xy:[645,962]};
+const row268=()=>((G&&G.v52&&G.v52.own)||[]).find(o=>o.L.id===V268.id)||null;
+const la268=skip=>((G.v52&&G.v52.own)||[]).filter(o=>isLA52(o.L)&&o.use!=="rent"&&o.id!==skip);
+function est268(kept){return ((G.v52&&G.v52.own)||[]).filter(o=>o.L.id!==V268.id&&(!kept||o.use!=="rent"));}
+let SKIP268="";
+function home268(){const V=v52Fix(G).v52;if(G.v268||row268())return;G.v268={d:Math.floor(G.t||0)};const o={id:"e"+(++V.seq),L:{id:V268.id,key:V268.key,t:V268.t,tier:V268.tier,n:V268.n,price:V268.price,rent:V268.rent,addr:V268.addr,q:0},use:"keep",up:{},bought:Math.floor(G.t||0),price:V268.price,dirty:0};V.own.push(o);if(!V.home)V.home=o.id;MK52.k="";spot268();}
+function lv268(o){const L=homeLv52(o);return homeLock(L).length?0:L;}
+function move268(id){const o=own52(id);if(!o)return;const a=G.home19.lvl||0,b=lv268(o);G.v52.home=id;G.home19.lvl=b;G.rep.image=(G.rep.image||0)+(HOMES19[b].img-HOMES19[a].img);spot268();}
+function spot268(){const H=HOME_SPOTS.find(h=>h.id==="house");if(!H)return;H.o268=H.o268||{n:H.n,addr:H.addr,x:H.x,y:H.y,kind:H.kind};const o=G&&G.v268?own52(G.v52.home):null;if(!o||!isLA52(o.L)){Object.assign(H,H.o268);return;}
+	const p=place52(o.L.key)||{},D=GEO.dist[p.dist],mine=o.L.id===V268.id;Object.assign(H,{n:o.L.n,addr:o.L.addr,kind:"hq",x:mine||!D?V268.xy[0]:D.cx,y:mine||!D?V268.xy[1]:D.cy});}
+const last268=o=>!!(G.v268&&o&&isLA52(o.L)&&o.use!=="rent"&&!la268(o.id).length);
+const WHY268="The family lives here: buy the next house first, or trade this one in on the HQ Market.";
+{const _l=homeLv52;homeLv52=function(o){return o&&o.L.id===V268.id?0:_l.apply(this,arguments);};}
+{const _k=keepCost52;keepCost52=function(o){return o&&o.L.id===V268.id?0:_k.apply(this,arguments);};}
+{const _f=ACT52.florence;ACT52.florence=function(){const r=_f.apply(this,arguments);try{if(G.v268){const L=la268(SKIP268),o=L.find(x=>x.L.id===V268.id)||L.sort((a,b)=>lv268(b)-lv268(a))[0];if(o)move268(o.id);spot268();}}catch(e){console.warn("v268 home",e);}return r;};}
+{const _s=ACT52.sell;ACT52.sell=function(id){const o=own52(id);if(last268(o)){toast(WHY268);return;}SKIP268=id;try{return _s.apply(this,arguments);}finally{SKIP268="";spot268();}};}
+{const _u=ACT52.use;ACT52.use=function(id,u){const o=own52(id);if(u==="rent"&&last268(o)){toast(WHY268);return;}SKIP268=id;try{return _u.apply(this,arguments);}finally{SKIP268="";}};}
+{const _h=ACT52.home;ACT52.home=function(){const r=_h.apply(this,arguments);try{spot268();}catch(e){}return r;};}
+function trade268(L){const o=L&&G.v268&&isLA52(L)&&lcMarketOpen(L)?own52(G.v52.home):null;if(!o||o.L.id===L.id)return null;const v=value52(o);return {o,v,pay:Math.max(0,L.price-v),ok:clean()+G.dirty+v>=L.price};}
+ACT52.trade=lid=>{const L=findL52(lid),T=trade268(L);if(!T){toast("That listing is gone.");return;}if(!T.ok){toast("Not enough money: "+money(T.pay)+".");return;}
+	const V=G.v52;V.own=V.own.filter(x=>x!==T.o);G.bank+=T.v;recordIncome36("sale",T.v);MK52.k="";const id=ACT52.buy(lid);if(!id){V.own.unshift(T.o);G.bank-=T.v;return;}
+	move268(id);log52(`🔁 ${T.o.L.n} traded in for ${money(T.v)}: the family lives in ${L.n} now.`);sync52();renderAll();return id;};
+ACT52.hq=pid=>{const E=G.est22,p=(E.props||[]).find(x=>x.id===pid),P=p&&P52(p.t),row=P&&P.rows.find(r=>r[1]===p.n);if(!p||!row)return;const V=G.v52,h=hstr(p.id+G.seed);
+	const o={id:"e"+(++V.seq),L:{id:"P"+p.id,key:"la:"+p.dist,t:p.t,tier:row[0],n:p.n,price:p.price,rent:p.rent,addr:(1+h%9800)+" "+STREETS52[h%STREETS52.length],q:.5},use:"keep",up:{},bought:p.day,price:p.price,dirty:p.dirty||0};
+	E.props=E.props.filter(x=>x!==p);if(G.v29&&G.v29.pad)delete G.v29.pad[pid];V.own.push(o);MK52.k="";log52(`🏰 ${p.n} is an HQ now — ${placeTxt52(o.L)}.`);toast("🏰 "+p.n+" is an HQ now.");sync52();renderAll();return o.id;};
+{const _e=estFile29;estFile29=function(id){const r=_e.apply(this,arguments);try{const s=$("#modal #esS");if(s&&!$("#modal #esH268")){const b=document.createElement("button");b.className="buy g";b.id="esH268";b.textContent="🏰 MAKE IT AN HQ";b.dataset.tip="The rent stops. The house gets the rooms, the security and the upgrades of an HQ.";b.onclick=()=>{if(MAPWIN){do52("hq",id);$("#modal").classList.remove("on");return;}const n=ACT52.hq(id);if(n){G.ui.t52="desc";est52("o:"+n);}};s.before(b," ");}}catch(e){console.warn("v268 file",e);}return r;};}
+{const _e=est52;est52=function(key){const r=_e.apply(this,arguments);try{const P=$("#modal > .pop.es52")||$("#modal .es52");if(!P||!G.v268)return r;const own=String(key).startsWith("o:")?own52(String(key).slice(2)):null;
+	if(own){const f=P.querySelector("[data-fl52b]"),R=row268();if(f&&(!R||R===own))f.remove();if(last268(own))P.querySelectorAll('[data-sl52b],[data-us52="rent"]').forEach(b=>{b.dataset.tip=WHY268;b.classList.add("no268");b.onclick=()=>toast(WHY268);});}
+	else{const L=findL52(String(key).slice(2)),T=trade268(L),by=P.querySelector("#by52");if(T&&by&&!P.querySelector("#tr268")){const b=document.createElement("button");b.id="tr268";b.dataset.l268=L.id;b.className="buy "+(T.ok?"g":"r");b.textContent="🔁 TRADE IN YOUR HOUSE · "+money(T.pay);b.dataset.tip=T.o.L.n+" goes in the deal for "+money(T.v)+". The family moves.";
+		b.onclick=()=>{if(!T.ok){toast("Not enough money: "+money(T.pay)+".");return;}if(MAPWIN){do52("trade",L.id);$("#modal").classList.remove("on");return;}const id=ACT52.trade(L.id);if(id){G.ui.t52="desc";est52("o:"+id);}};by.after(b);}}
+}catch(e){console.warn("v268 popup",e);}return r;};}
+DEAL72.push(["#modal #tr268",b=>{const L=findL52(b.dataset.l268),T=trade268(L);if(!T||!T.ok)return null;return {ic:"🔁",kick:"TRADE IN",title:L.n,who:placeTxt52(L),lines:[["The new house",L.price],[T.o.L.n,-T.v]],pay:T.pay,tiles:[["Upkeep a month","−"+money(keepCost52({L}))],["Wealth","★".repeat(L.tier)],["Yours","for good"]],ok:"TRADE IN"};}]);
+{const _b=bindOh52;bindOh52=function(){const r=_b.apply(this,arguments);try{if(G.v268){const v=$("#v-ops"),R=row268();v.querySelectorAll("[data-fl52]").forEach(b=>{if(!R||G.v52.home===R.id)b.remove();});v.querySelectorAll("[data-sl52]").forEach(b=>{if(last268(own52(b.dataset.sl52))){b.dataset.tip=WHY268;b.classList.add("no268");b.onclick=()=>toast(WHY268);}});}}catch(e){}return r;};}
+{const _m=mk86;mk86=function(o,day,k){if(k==="gang"&&o&&o.L.id===V268.id&&!((G.sc24||{}).crews||[]).length)return null;return _m.apply(this,arguments);};}
+{const _o=openLocation;openLocation=function(id){if(id==="house"&&G&&G.v268&&own52(G.v52.home))return est52("o:"+G.v52.home);return _o.apply(this,arguments);};}
+{const _d=drawSpots;drawSpots=function(){try{spot268();}catch(e){}return _d.apply(this,arguments);};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&G&&G.v268){const o=own52(G.v52.home);if(o&&lv268(o)>(G.home19.lvl||0)){const a=G.rep.image||0;move268(o.id);alert({ic:"🏡",cat:"ops",title:o.L.n+": home level "+G.home19.lvl,lines:["Image +"+((G.rep.image||0)-a)+"."]});}}}catch(e){console.warn("v268 day",e);}return r;};}
+TUTOR["ops|Estate"]+="\nLuis starts in a small row house on Florence Ave: his first HQ. 🔁 TRADE IN on a listing in Los Angeles takes it off the price of a bigger one; or buy first and SELL after. A rental property becomes an HQ too: open its file › 🏰 MAKE IT AN HQ.";
+/* ===================== end v268 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -55820,10 +55858,20 @@ body.v47 #ch33{bottom:2px;max-height:80px;padding:3px 12px 4px}
 #legend{zoom:1;font-size:14px}#toast{font-size:14px}
 #tip{font-size:calc(14px*var(--z267,1));max-width:calc(440px*var(--z267,1));line-height:1.45;padding:9px 13px}
 .ov114 .ob114{overflow-y:auto}
-/* the news card stands beside a moment card, not on it */
 body.v47 #paper.p166w{top:140px}
 @media (min-width:1900px){body:has(#mo182.on) #paper.p166w.on{left:auto;right:calc(50% - 390px - 14px - 640px);transform:none;max-width:640px}}
 /* end v267 css */
+/* v268: the row house */
+#modal .no268{opacity:.55}
+.how70 .ct268{grid-column:1;font-size:16px;color:#fff;font-weight:700}
+#modal .es52 .hd52>div{padding:12px 16px 10px;justify-content:center}
+#modal .es52 .hd52 .nl40{position:static}
+#modal .es52 .hd52 .pr52{padding-right:170px}
+#modal .es52 .hq114{position:static;background:none;padding:4px 0}
+#modal .es52 .chip:not(.on),#deal72 .buy:not(.g):not(.r){background:#211713;color:var(--ink2);border:1px solid #6b4a26}
+#modal .es52 .c3-87 .chip.on{background:#6e2027}
+#modal .lf29 .lfh29{padding-right:62px}
+/* end v268 css */
 
 
 

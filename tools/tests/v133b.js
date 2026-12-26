@@ -65,7 +65,7 @@ await p.hover('#timectl button[data-sp="4"]');await p.waitForTimeout(900);T(/fou
 
 console.log("4. The Path");
 await go('missions','The Path');r=await p.evaluate(()=>{const s=[...document.querySelectorAll('#v-missions .sr59 b')].map(x=>x.textContent);const i=s.findIndex(t=>/^Buy a trap house/.test(t));const row=i>=0?[...document.querySelectorAll('#v-missions .sr59')][i]:null;return {t:s[i]||'',done:row?/✔/.test(row.querySelector('i').textContent):false,own:(G.own||[]).filter(o=>o.k==='trap').map(o=>o.n||'').join(';').slice(0,60)};});
-T(/rented house.*counts/.test(r.t)&&r.done,"day one: “"+r.t+"” — ✔ ("+r.own+")");
+T(/^Buy a trap house$/.test(r.t)&&!r.done&&!r.own,"day one: “"+r.t+"” is still to do (v268)");
 r=await p.evaluate(()=>{const o=[];try{const t=LADDER113[0].steps[1][0];o.push(typeof how70==="function");const H=typeof HOW70!=="undefined"?HOW70:null;return {t,m:/Buy a trap house/i.test(t)&&/trap house/i.test(t)};}catch(e){return {e:e.message};}});
 T(r.m,"the older hints still find the step by its words");
 
