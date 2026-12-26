@@ -50173,6 +50173,39 @@ Object.assign(NEED107,{
 {const _p=parse107;parse107=function(t){t=String(t||"");const m=/^(\d+) (business|people of ours in|loyalty from somebody|trust at City Hall|reporter|non-profit).*first \(now \d+\)/.exec(t);if(!m)return _p.apply(this,arguments);return [{k:{business:"biz271","people of ours in":"crew","loyalty from somebody":"up271","trust at City Hall":"trust271",reporter:"press271","non-profit":"np271"}[m[2]],n:+m[1]}];};}
 TUTOR["fin|Bribes & Law"]+=`\n🔑 SUPPORT needs something of ours behind it: a campaign or a charity our own businesses in that country, a rally our people, a promotion somebody loyal who stands above them, an award the trust of City Hall, good press a reporter on our side, a university hall our non-profits, and a chair on a board a company of ${WAY271.board[1][0]} businesses or more. What we cannot do yet stands behind a 🔒 with what we have and what it needs. [PROPOSED]`;
 /* ===================== end v271 ===================== */
+/* ===================== v273: good and bad at a glance ===================== */
+const TN273=[
+	[/^(?:(?:the |our |best |its )?(?:chance|odds)|chance to win|they say yes|says? yes|escape|getaway|nobody (?:hurt|saw)|perfect|clears the border|stops a strike(?: defence)?|all together(?: to hold.*)?|all in all|extra loot|best fit|fit)$/,1,70,50,30],
+	[/^(?:nerves|they know|cops|cops come|cops in time|their chase|risk|raid risk|seen through|talks in a bar|an audit)$/,0,15,35,60],
+	[/^(?:heat if wrong)$/,0,10,20,30,1],
+	[/^(?:loyalty)$/,1,75,50,30,1],
+	[/^(?:opinion)$/,1,40,10,-20,1],
+	[/^(?:purity|purity tier|we hold)$/,1,75,50,30],
+	[/^(?:border risk|passport risk|trouble|risk now)$/,0,5,10,20],
+	[/^(?:risk (?:a|per) run|loss (?:a|per) run|of the cargo|seized|pulled over)$/,0,3,6,10],
+	[/^(?:interest)$/,0,8,12,15]];
+const NUM273=/^[~≈+]?\s*([−-]?\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*(%?)(?: a year)?$/;
+const INL273=/(\b(?:loyalty\s+(?=\d+\s*(?:[·—,)]|$))|(?:fit|trouble|chance|risk|seen through)\s+(?=\d+%\s*(?:[·—,)]|$))))(\d+%?)|(\d+(?:\.\d+)?%)(?=\s*(?:they say yes|of the cargo\b))/i;
+const W273=["g","y","o","r"];
+function clean273(t){return String(t||"").replace(/[^\p{L}\s%]/gu," ").replace(/\s+/g," ").trim().toLowerCase();}
+function row273(l){return TN273.find(r=>r[0].test(l));}
+function lvl273(r,v){return r[1]?(v>=r[2]?0:v>=r[3]?1:v>=r[4]?2:3):(v<=r[2]?0:v<=r[3]?1:v<=r[4]?2:3);}
+function head273(td){const T=td.closest("table"),R=T&&T.rows[0],c=R&&R!==td.parentElement&&R.cells[td.cellIndex];return c&&c.tagName==="TH"?clean273(c.textContent):td.cellIndex===1&&R&&R.cells[0].tagName==="TD"?clean273(td.parentElement.cells[0].textContent):"";}
+function label273(e,t){const td=e.closest("td");if(td)return td.textContent.trim().length<=t.length+2?head273(td):"";if(e.matches(".c94"))return "chance";let a=e;for(let i=0;i<2;i++){a=a.parentElement;if(!a||a.matches(".page,.pop,body"))return "";let s="";for(const n of a.childNodes)if(!(n.contains&&n.contains(e))&&!(n.nodeType===1&&n.matches(".ii,.ii102,button")))s+=" "+n.textContent;s=clean273(s);if(s)return s.length<=26?s:"";}return "";}
+function say273(r){const u=r[5]&&!/loyalty|opinion/.test(r[0].source)?"":r[5]?"":"%";return r[1]?`High is good: green from ${r[2]}${u}, red under ${r[4]}${u}.`:`Low is good: green up to ${r[2]}${u}, red above ${r[4]}${u}.`;}
+function paint273(e,r,v){const k=W273[lvl273(r,v)];e.classList.remove("g","y","o","r");e.classList.add("tn273",k);const R=e.closest(".r62");if(R)R.style.setProperty("--c",`var(--t${k})`);const h=e.closest("[data-tip]"),s=say273(r);if(!h||h.contains(e.closest(".pop,.page")))e.dataset.tip=s;else if(!h.dataset.tip.includes(s))h.dataset.tip=s+"\n"+h.dataset.tip;return k;}
+function tone273(root){if(!root)return 0;let n=0;const w=document.createTreeWalker(root,4),L=[];while(w.nextNode()){const x=w.currentNode,t=x.data;if(t.length<140&&/\d/.test(t))L.push(x);}
+	for(const x of L){const e=x.parentElement;if(!e||e.closest(".tn273,svg,script,style,option,select,textarea,.lc-header,.zm267,#nm53"))continue;const t=x.data.trim(),m=NUM273.exec(t);
+		if(m){if(e.childNodes.length>1&&[...e.childNodes].some(c=>c!==x&&c.nodeType===3&&c.data.trim()))continue;const l=label273(e,t),r=l&&row273(l);if(!r||!m[3]&&!r[5])continue;const a=parseFloat(m[1].replace("−","-")),b=m[2]!=null?parseFloat(m[2]):a;paint273(e,r,(a+b)/2);n++;continue;}
+		if(e.tagName==="BUTTON"||!INL273.test(x.data)||/flex|grid/.test(getComputedStyle(e).display))continue;
+		const f=document.createDocumentFragment();let s=x.data,q;while((q=INL273.exec(s))){const at=q.index+(q[1]||"").length,num=q[2]||q[3],r=row273(q[1]?clean273(q[1]):/^\s*they/.test(s.slice(at+num.length))?"they say yes":"of the cargo"),b=document.createElement("b");f.append(s.slice(0,at));b.textContent=num;b.className="tn273 "+W273[lvl273(r,parseFloat(num))];b.dataset.tip=say273(r);f.append(b);s=s.slice(at+num.length);n++;}
+		f.append(s);x.replaceWith(f);}
+	return n;}
+function watch273(){if(typeof MutationObserver==="undefined"||document.body._tn273)return;document.body._tn273=1;tone273(document.body);new MutationObserver(M=>{const S=new Set();for(const m of M){if(m.type==="characterData"){const e=m.target.parentElement;if(e&&e.classList.contains("tn273")){e.classList.remove("tn273","g","y","o","r");S.add(e.parentElement);}else if(e)S.add(e);}else for(const x of m.addedNodes){if(x.nodeType===1){if(!x.classList.contains("tn273"))S.add(x);}else if(x.nodeType===3&&x.parentElement){const e=x.parentElement;if(e.classList.contains("tn273"))e.classList.remove("tn273","g","y","o","r");S.add(e);}}}
+	for(const e of S)if(e.isConnected&&![...S].some(o=>o!==e&&o.contains(e)))try{tone273(e);}catch(x){}}).observe(document.body,{childList:true,subtree:true,characterData:true});}
+TUTOR["main|Good and bad"]="Green, yellow, orange, red: from good to bad, whatever the number is. A high chance is green, a high risk is red; hover the number to see from where it turns green.";
+watch273();
+/* ===================== end v273 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -56314,6 +56347,11 @@ body.v47 #paper.p166w{top:140px}
 #modal .pop.k112.rm272 .art{height:var(--ah267)!important}
 .rc77 .v9cand{padding-top:var(--s1)!important;padding-bottom:var(--s1)!important}
 /* end v272 css */
+/* v273: good and bad at a glance */
+:root{--tg:#8ee07c;--ty:#ffe066;--to:#ffa64d;--tr:#ff7b6e}
+.tn273.g:not(#_):not(#_){color:var(--tg)!important}.tn273.y:not(#_):not(#_){color:var(--ty)!important}.tn273.o:not(#_):not(#_){color:var(--to)!important}.tn273.r:not(#_):not(#_){color:var(--tr)!important}
+b.tn273{font-weight:700}
+/* end v273 css */
 
 
 

@@ -33,7 +33,7 @@ He sent design tips of another AI (hierarchy, spacing, cards, type, gold, feedba
 1. The bar on top: money large, the change beside it green or red, labels in a quieter colour.
 2. One answer for every button: mouse over, pressed, off, and a reason when it is off.
 3. What changed lights up shortly: money, heat, a new rank. Only opacity and movement.
-4. Danger, waiting and good news look different at first sight: red, amber, green, always with a sign beside the colour.
+4. Danger, waiting and good news look different at first sight: red, amber, green, always with a sign beside the colour. **The numbers are done (v273).**
 5. The map view and the painted scenes, words over pictures; everything at 100, 130 and 150 %.
 
 ## Done already
