@@ -10,8 +10,8 @@ await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinne
 /* 1. a raid plan: the box column, no tabs, no step chips */
 let r=await p.evaluate(()=>{const T=reg94().find(T=>T.loc&&T.dist&&!lock92(T).length&&org94(T).kind==="gang");G.known[T.loc]=1;open94(T.id);window.__T=T.id;const m=$("#modal");
 	const bx=[...m.querySelectorAll("[data-bx100]")],vis=s=>{const e=m.querySelector(s);return !!(e&&e.offsetParent);};
-	return {n:bx.length,keys:bx.map(x=>x.dataset.bx100),cls:bx.every(x=>/\b(r|o|g)\b/.test(x.className)),pct:bx.every(x=>/%|for /.test(x.querySelector("u").textContent)),tabs:vis(".tk92"),steps:vis(".ck94"),fill:vis(".bc100 [data-fl94]"),ch:!!m.querySelector(".bd92 + .ch92s, .bw100 .ch92s")};});
-T(r.n===9&&r.keys.join(",")==="rides,cover,gear,arms,dis,esc,after,ally,frame","a raid has nine boxes on the right: "+r.keys.join(", "));T(r.cls&&r.pct,"every box is red, orange or green and shows the % or what it is for");
+	return {n:bx.length,keys:bx.map(x=>x.dataset.bx100),cls:bx.every(x=>/\b(r|o|g)\b/.test(x.className)),pct:bx.every(x=>/%|for |None|Half|Ready/.test(x.textContent)),tabs:vis(".tk92"),steps:vis(".ck94"),fill:vis(".bc100 [data-fl94]"),ch:!!m.querySelector(".bd92 + .ch92s, .bw100 .ch92s")};});
+T(r.n===9&&r.keys.join(",")==="rides,cover,gear,arms,dis,esc,after,ally,frame","a raid has nine boxes on the right: "+r.keys.join(", "));T(r.cls&&r.pct,"every box is red, orange or green and shows its state (v267: None, Half, Ready)");
 T(!r.tabs&&!r.steps&&!r.ch&&r.fill,"the bottom tabs and the step chips are gone; ⚡ FILL THE REST sits on top of the column");
 await p.click('#modal [data-bx100="gear"]');await p.waitForTimeout(300);
 r=await p.evaluate(()=>{const m=$("#modal");return {ov:!!m.querySelector(".ov100"),eq:m.querySelectorAll(".ov100 [data-eq92]").length,on:!!m.querySelector('[data-bx100="gear"].on')};});

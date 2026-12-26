@@ -65,7 +65,7 @@ T(r.t&&r.hid,"the locked sources fold into one tile");T(r.open,"the tile opens t
 /* 10. the tree */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||300));showTab("map");await w(100);manage("crew","Family");await w();const zv=$("#v-crew .fy53 .zv53");const o={z:G.ui.fz53};
 	const el=[...zv.querySelectorAll("b,span,div")].find(x=>!x.children.length&&/Luis Virelli/.test(x.textContent));if(el){const R=el.getBoundingClientRect(),Z=zv.getBoundingClientRect();o.dx=Math.abs((R.left+R.width/2)-(Z.left+Z.width/2));o.in=R.top>Z.top&&R.bottom<Z.bottom;}return o;});
-T(r.z===.9,"the tree opens at a readable size ("+r.z+")");T(r.in&&r.dx<200,"centred on Luis (off by "+Math.round(r.dx)+" px)");
+T(r.z>=.9&&r.z<=1/* v267: 100% is the start */,"the tree opens at a readable size ("+r.z+")");T(r.in&&r.dx<200,"centred on Luis (off by "+Math.round(r.dx)+" px)");
 /* 11. Nonna in Needs you */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||150));const P=Object.values(G.fam22.p).filter(x=>x.dd==null&&adult22(x));const V=G.v44;V.mm={st:"open",a:P[1].n,b:P[2].n,fit:72};V.mmBy=matchmaker44();
 	NC64.k="";const L=needsAll64();const o={need:L.some(x=>x.id==="mm104")};manage("crew","Family");await w();o.ban=[...$$("#v-crew .mm44")].every(x=>x.offsetParent===null);

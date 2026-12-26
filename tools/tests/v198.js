@@ -35,7 +35,7 @@ for(const a of R.filter(a=>seen[a[1]]&&seen[a[1]].how)){await open(a);const q=aw
  T(q.on&&q.len>40,a[1]+": HOW DO I GET THERE answers "+JSON.stringify(q));}
 T(R.filter(a=>seen[a[1]]&&seen[a[1]].how).length>=3,"the pages that had a lock keep their HOW");
 // 4
-await shut();let r=await p.evaluate(async()=>{G.dirty=5000;manage("fin","Dirty Cash");await new Promise(z=>setTimeout(z,600));const v=document.querySelector("#v-fin");const n=v.querySelectorAll(".rm198").length;G.dirty=0;return {n,t:/earlier months|Source/.test(v.innerText)};});
+await shut();let r=await p.evaluate(async()=>{G.dirty=5000;manage("fin","Dirty Cash");await new Promise(z=>setTimeout(z,600));const v=document.querySelector("#v-fin");const n=v.querySelectorAll(".rm198").length;G.dirty=0;return {n,t:/Nothing came in yet this month|Source/.test(v.innerText)};});
 T(r.n===0&&r.t,"with dirty money the room is gone "+JSON.stringify(r));
 // 5
 await shut();r=await p.evaluate(async()=>{const k=ROOM198.bribe.pic,was=HAVE181[k];HAVE181[k]=0;manage("fin","Bribe Ledger");await new Promise(z=>setTimeout(z,600));const e=document.querySelector("#v-fin .rm198");const d=e&&e.querySelector(".rd198");const o={img:!!(e&&e.querySelector(".ri198")),drawn:!!d,w:d?Math.round(d.getBoundingClientRect().width):0,ic:d?d.textContent:""};HAVE181[k]=was;return o;});
@@ -46,6 +46,6 @@ r=await p.evaluate(async()=>{const o={};const see=async(tab,sub)=>{manage(tab,su
  HAVE181.room_queen=1;HAVE181.room_fame=1;showTab("map");o.c=await see("codex","Queen's Night");showTab("map");o.d=await see("ops","Street Fame");own.forEach((k,i)=>{if(was[i])HAVE181[k]=was[i];else delete HAVE181[k];});return o;});
 T(r.a==="m_arrest|m_arrest"&&r.b==="room_inside|room_inside"&&r.c==="room_queen|room_queen"&&r.d==="room_fame|room_fame","a room asks for its own painting first and borrows until it is there "+JSON.stringify(r));
 r=await p.evaluate(()=>({rows:Object.keys(ROOM198).length,ok:Object.values(ROOM198).every(x=>x.pic&&x.ic&&x.k&&x.t&&x.l&&x.go.length),none:room198("nope")}));
-T(r.rows===10&&r.ok&&r.none==="","ten rooms (v212: the champions), each whole; an unknown key draws nothing "+JSON.stringify(r));
+T(r.rows===15&&r.ok&&r.none==="","fifteen rooms (v212: the champions; v267: Cases, the Evidence Board, Ears, homes, HQs), each whole; an unknown key draws nothing "+JSON.stringify(r));
 T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
 console.log("v198: "+ok+" ok, "+bad+" failed");await b.close();process.exit(bad?1:0);})();

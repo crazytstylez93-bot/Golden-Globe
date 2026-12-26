@@ -378,7 +378,7 @@ let r=await p2.evaluate(async()=>{const out={v0:!!G.v122,crews:G.sc24.crews.leng
 T(!r.v0&&r.crews>=1&&r.flow>=1&&r.file,"an old save loads: The Flow, the file and the pages draw (no v122 state yet)");T(r.v1>0&&r.b,"the first month's experience makes the state by itself ("+r.v1+" people)");
 T(["The Flow","Lieutenants","Capos","Trade Deals"].every(s=>r[s]<=2),"the four pages fit one view");T(!e2.length,"the old save loads without errors"+(e2.length?": "+e2[0]:""));await p2.close();
 // the map window
-const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForLoadState();await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.ui);await mw.waitForTimeout(1800);
+const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.setViewportSize({width:2560,height:H});/* v267: in a small window the rows page */await mw.waitForLoadState();await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.ui);await mw.waitForTimeout(1800);
 const merr=[];mw.on('pageerror',e=>merr.push(e.message));
 await mw.evaluate(()=>{document.querySelector("#modal").classList.remove("on");bf39b("own_h24");});await mw.waitForTimeout(700);
 r=await mw.evaluate(()=>{const P=document.querySelector("#modal.on .pop.bf39b");return P?{need:!!P.querySelector(".nd122"),ht:!!P.querySelector(".ht122"),pz:P.querySelectorAll(".pz122").length,x:P.querySelectorAll(".x122").length,fit:P.getBoundingClientRect().bottom<=innerHeight+1}:null;});

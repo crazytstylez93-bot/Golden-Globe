@@ -67,7 +67,7 @@ T(r===0,"no small print below 12 px");
 await p.evaluate(()=>showTab("menu"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const zf=()=>{const e=$("#v-menu h2");return parseFloat(getComputedStyle(e).fontSize)*(e.currentCSSZoom||1);},B=[...$("#v-menu").querySelectorAll(".zm267 button")],z0=zf();set267(130);const z1=zf();
 	const kept=localStorage.getItem("gg-z267");manage("crew","Organigram");const z2=parseFloat(getComputedStyle($("#v-crew")).zoom)||1;set267(100);return {n:B.length,old:$$("[data-ts102]").length,z0,z1,kept,z2};});
-T(r.n===3&&!r.old,"the Menu has the zoom button: smaller, back to 100, larger");T(r.z1>r.z0*1.25,"130% makes the page larger ("+r.z0+" → "+r.z1+")");T(r.kept==="130","kept on this computer");
+T(r.n===2&&!r.old,"the Menu has the zoom button: smaller and larger, the number brings 100 back (v267)");T(r.z1>r.z0*1.25,"130% makes the page larger ("+r.z0+" → "+r.z1+")");T(r.kept==="130","kept on this computer");
 /* 10. old save, map window */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v102;localStorage.setItem(SAVE_KEY,JSON.stringify(g));return 1;});
 await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(1200);await p.click('#modal .ch').catch(()=>{});

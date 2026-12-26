@@ -45,7 +45,7 @@ T(r.hit===2&&!r.on,"a card that slides in under a pressed mouse does not eat the
 await p.evaluate(()=>{document.getElementById("t182").remove();});
 /* 5 */
 r=await p.evaluate(card=>{const o={};v130Fix().mig=1;const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};o.n=n;const L0=G.v182.log.length;shut182();
- G.t+=1;dayTick(Math.floor(G.t));o.first=G.v182.log.length-L0;o.rk=!!G.v182.rk;o.r0=rung50(n,"b");
+ G.t+=1;dayTick(Math.floor(G.t));o.first=G.v182.log.slice(L0).filter(x=>/^rank/.test(x.k)).length;/* another moment of that day is no rank card */o.rk=!!G.v182.rk;o.r0=rung50(n,"b");
  G.b17r22=G.b17r22||{};G.b17r22.lt=(G.b17r22.lt||[]).concat([n]);o.r1=rung50(n,"b");G.t+=1;dayTick(Math.floor(G.t));const m=G.v182.log[G.v182.log.length-1];o.m=m;o.c=eval(card);
  G.t+=1;dayTick(Math.floor(G.t));o.again=G.v182.log.filter(x=>x.k===m.k&&x.t===m.t).length;return o;},card);
 T(r.rk&&r.first===0,"the ladders: the first look only takes stock ("+r.first+" cards)");

@@ -12,7 +12,7 @@ let ok=0,bad=0;const T=(c,m)=>{if(c){ok++;console.log('  ✔ '+m);}else{bad++;co
 		for(let i=0;i<30;i++){G.t+=1;try{quiet13(()=>dayTick(Math.floor(G.t)));}catch(e){}}$("#modal").classList.remove("on");});
 	const all=await p.evaluate(()=>{G.ui.sub=G.ui.sub||{};G.ui.sec26=G.ui.sec26||{};const L=[];Object.keys(PAGES).forEach(t=>{if(t==="map")return;(SUBS[t]||[null]).forEach(s=>{const m=merged26(t,s);(m?m[1]:[s]).forEach(sec=>L.push([t,s,sec]));});});return L;});
 	console.log('1. the paragraph pass: the same paragraphs folded as the old one, on all '+all.length+' pages');
-	let R=await p.evaluate(L=>{const old=function(v){if(!v||v.id==="v-map")return;v.querySelectorAll(PARA102).forEach(p=>{if(!p.offsetHeight||p.closest(NOPARA102))return;
+	let R=await p.evaluate(L=>{const old=function(v){if(!v||v.id==="v-map")return;v.querySelectorAll(PARA102).forEach(p=>{if(!p.offsetHeight||p.matches(KEEP267)/* v267: flavour stays whole */||p.closest(NOPARA102))return;
 			const txt=p.textContent.replace(/\s+/g," ").trim();if(txt.length<V102.para||p.querySelector("button,input,select,textarea,table,img,svg,canvas"))return;
 			const cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.35||18;if(p.offsetHeight<lh*V102.lines)return;
 			const first=(txt.match(/^.{20,}?[.!?](?=\s|$)/)||[txt])[0];const w=document.createElement("div");w.className="pp102";w.innerHTML=`<span class="pl102">${esc(first.length>160?first.slice(0,157)+"…":first)}</span><button class="ii102" data-tip="${esc(txt)}">ⓘ</button>`;

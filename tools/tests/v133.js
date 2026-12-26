@@ -84,9 +84,9 @@ T(r5.in&&r5.put&&r5.same,"HIRE · PICK on a local row hires and seats in one cli
 
 console.log("6. Family & Crew › Recruiting › By Job");
 await p.evaluate(()=>{G.ui.w133=null;manage("crew","By Job");});await p.waitForTimeout(1200);
-const page=()=>p.evaluate(()=>{const v=document.querySelector('#v-crew'),P=v.querySelector('.wl133');if(!P)return {no:1};const C=[...v.querySelectorAll('.wc133')].filter(x=>!x.hidden),pr=P.getBoundingClientRect(),tl=[...v.querySelectorAll('[data-wr133]')];
+const page=()=>p.evaluate(()=>{const v=document.querySelector('#v-crew'),P=v.querySelector('.wl133'),tx=e=>[e.innerText,e.dataset.tip||'',...[...e.querySelectorAll('[data-tip]')].map(x=>x.dataset.tip)].join(' ').replace(/\s+/g,' ');if(!P)return {no:1};const C=[...v.querySelectorAll('.wc133')].filter(x=>!x.hidden),pr=P.getBoundingClientRect(),tl=[...v.querySelectorAll('[data-wr133]')];
 	return {tiles:tl.length,names:tl.map(b=>b.querySelector('b').textContent),cut:tl.filter(b=>{const x=b.querySelector('b');return x.scrollWidth>x.clientWidth+1;}).length,gap:tl.filter(b=>b.classList.contains('gap')).length,cards:C.length,first:C[0]?C[0].querySelector('.pn24').dataset.p24:"",hire:C.filter(x=>x.querySelector('[data-hr125]')).length,why:C.filter(x=>x.querySelector('em').textContent.length>3).length,
-		fits:C.map(x=>+x.querySelector('.wf133 b').textContent),in:pr.bottom<=innerHeight+1,low:C.every(x=>x.getBoundingClientRect().bottom<=pr.bottom+1),sw:document.documentElement.scrollHeight<=innerHeight+1,head:v.querySelector('.rh125').innerText.replace(/\s+/g," "),ws:v.querySelector('.ws133').innerText.replace(/\s+/g," "),tool:(v.querySelector('.rt125')||v).innerText.replace(/\s+/g," ").slice(0,220),
+		fits:C.map(x=>+x.querySelector('.wf133 b').textContent),in:pr.bottom<=innerHeight+1,low:C.every(x=>x.getBoundingClientRect().bottom<=pr.bottom+1),sw:document.documentElement.scrollHeight<=innerHeight+1,/* v267: the sentences stand in the hover */head:tx(v.querySelector('.rh125')),ws:tx(v.querySelector('.ws133')),tool:tx(v.querySelector('.rt125')||v).slice(0,400),
 		tile:[...v.querySelectorAll('.tl26')].map(x=>x.innerText.replace(/\s+/g,' ')).join('|'),sel:(v.querySelector('[data-wc133]')||{}).value,ii:!!TUTOR["crew|By Job"]};});
 r=await page();
 T(!r.no&&/By Job/.test(r.tile)&&r.ii,"the page stands beside Recruit, with its ⓘ");
@@ -95,7 +95,7 @@ T(r.gap===0&&/every job stands above its floor/.test(r.tool),"the whole world: n
 T(r.cards>0&&r.cards<=18&&r.hire===r.cards&&r.why===r.cards,"the open job shows its best people as cards with HIRE and the reason ("+r.cards+" cards)");
 T(r.fits.every((f,i)=>!i||r.fits[i-1]>=f)&&/the seat reads/.test(r.head),"the best fit first; the header says what the seat reads: "+r.head.slice(0,110));
 T(r.in&&r.low&&r.sw,"one view: nothing under the fold, no card cut");await shot("byjob");
-const first=r.first;await p.click('#v-crew [data-wn133]');await p.waitForTimeout(700);r=await page();T(r.first&&r.first!==first&&/2 of/.test(r.ws),"▶ NEXT shows the next eighteen ("+r.ws.slice(-40)+")");
+const first=r.first;await p.click('#v-crew [data-wn133]');await p.waitForTimeout(700);r=await page();T(r.first&&r.first!==first&&/2 \/ \d/.test(r.ws),"▶ NEXT shows the next eighteen ("+r.ws.slice(-40)+")");
 await p.click('#v-crew [data-wr133="pilot"]');await p.waitForTimeout(700);r=await page();T(/Pilot/.test(r.head)&&r.cards>0,"a click on a job opens it — Pilot ("+r.cards+" cards)");
 await p.selectOption('#v-crew [data-wc133]','Los Angeles');await p.waitForTimeout(800);r=await page();
 T(r.sel==="Los Angeles"&&r.gap>0&&/from other cities|short in Los Angeles/.test(r.ws+r.tool),"WHERE Los Angeles: the city's own people, and red where the rest come from other cities ("+r.gap+" jobs short; "+r.ws.slice(0,110)+")");await shot("byjob_la");

@@ -29,7 +29,7 @@ T(JSON.stringify(r.have)===JSON.stringify(files),"the game knows the folder at s
 /* 2 */
 const each=()=>p.evaluate(async()=>{const bad=[],seen={};let n=0;const base=G.own[0],keep=[base.spec,base.k];
  for(const S of SPECS){const chain=bChain181({spec:S.id,k:S.k}),want=chain.find(k=>HAVE181[k])||"";base.spec=S.id;base.k=S.k;const why=[];
-  try{openLocation(base.id);await new Promise(r=>setTimeout(r,50));const P=document.querySelector('#modal .pop'),pi=P.querySelector('.pi114'),im=pi.querySelector('.pc181');
+  try{openLocation(base.id);await new Promise(r=>setTimeout(r,180));pop105();const P=document.querySelector('#modal .pop'),pi=P.querySelector('.pi114'),im=pi.querySelector('.pc181');
    if((pi.dataset.lb181||"")!==want)why.push("got "+pi.dataset.lb181);
    if(want){if(!im)why.push("no img");else{if(!im.complete)await new Promise(r=>{im.onload=r;setTimeout(r,4000);});
      const z=+(P.style.zoom||1),R=im.getBoundingClientRect(),rg=pi.querySelector('.rg114').getBoundingClientRect(),cp=P.querySelector('.c1-114 > .cp183'),c2=P.querySelector('.c2-114'),Q=P.getBoundingClientRect(),bt=P.querySelector('.rl114 .bt114');
@@ -38,7 +38,7 @@ const each=()=>p.evaluate(async()=>{const bad=[],seen={};let n=0;const base=G.ow
      if(R.width/z<560)why.push("small "+Math.round(R.width/z));
      if(rg.top<R.bottom-1)why.push("rings on the picture");
      if(!cp)why.push("no text under the picture");else{const q=cp.getBoundingClientRect(),tx=cp.querySelector('p').textContent.trim(),fs=parseFloat(getComputedStyle(cp.querySelector('p')).fontSize);
-      if(tx!==CAP183[S.id])why.push("text "+tx.slice(0,30));if(fs<18)why.push("font "+fs);if(q.top<rg.bottom-1)why.push("text over rings");
+      if(tx!==CAP183[S.id])why.push("text "+tx.slice(0,30));if(fs<16)/* v267: 16 px */why.push("font "+fs);if(q.top<rg.bottom-1)why.push("text over rings");
       const fa=P.querySelector('.fa114');if(fa&&fa.getBoundingClientRect().top<q.bottom-1)why.push("facts over text");}
      if(c2.scrollWidth>c2.clientWidth+1)why.push("middle sideways "+c2.scrollWidth+">"+c2.clientWidth);
      if(Q.bottom>innerHeight+1||Q.top<-1||Q.right>innerWidth+1)why.push("off screen "+Math.round(Q.bottom));
