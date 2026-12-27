@@ -45,6 +45,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v276 (Session 123) — no new section:** ⚖️ IN COURT (Finances › Cases, first button, only while somebody stands trial) opens the court page: every trial a chip, the three people, for our man also the twelve. The file has the card THE COURT and the chip ⚖️ OPEN THE COURT; THEIR CASES has ⚖️ OPEN THE COURT.
 
+**v277 (Session 123) — no new section:** on the court page, under the judge: ⚖️ ANOTHER JUDGE, eight ways with their chance and risk, who works on it and how many days; while it runs ⏳ with the days left. An empty chair has 🪑 WHO TAKES THE CHAIR? with three names. SUSPICION stands on top beside the days left.
+
 **v206 (Session 114) — Finances › Cases › a file:** the part 🌉 THE BRIDGE (only when one of ours in the file holds a legal seat): one row a seat with the four steps, the weekly chance and what moves it, 🚪 OFF THE PAPER and ⚖️ A ROGUE EMPLOYEE. The job card and GIVE A JOB show 🌉 for a person in both worlds.
 
 **v207 (Session 114) — two new sections:** Family & Crew › People › 🤝 Favours (the rat's card when one is caught; They owe you with CALL IN; You owe with PAY / REFUSE; the ledger's last lines) and Underworld › Meeting Rooms › 👂 Ears (our ears, what they gave, the question that is out, ❓ ASK and LET GO). A person's file shows the chips 🤝 OWES YOU and 👂 AN EAR.

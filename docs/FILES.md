@@ -82,7 +82,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `docs/FILES.md` | This table. | A row for every new file. |
 | `docs/ACTION_PLAN.md`, `docs/ACTION_SHOWS.md`, `docs/ACTION_TALENTS.md`, `docs/ACTION_EVENTS.md` | The action plan: the marks, the shows second by second, the 190 talent cards, the 250 small events. | All built (v245–v256, v260). Search; the lines are the ones in the game. |
 | `docs/LOOK_PLAN.md` | The look in two sessions: spacing, corners, gold, buttons (Session 123). | [PROPOSED], nothing built; wait for his go. |
-| `docs/COURT_PLAN.md` | The court in two sessions: his words, what v276 built, what v277 holds (Session 123). | Session 1 built; session 2 on his word. |
+| `docs/COURT_PLAN.md` | The court in two sessions: his words, what v276 and v277 built (Session 123). | Both built. |
 | `docs/JOBS_PLAN.md` | The jobs in three sessions: prices, difficulty, links. | All built (v242–v244). |
 | `docs/PICTURE_PROMPTS_SHOWS.md` | The 24 pictures of the shows, one prompt each. | All in the game (v256); a prompt here makes a replacement. |
 | `tools/pictures.py`, `tools/faces.js`, `tools/emblems.py` | Put new pictures into the game: the list of banners and portraits · where the face is in a portrait · emblems cut round and named. | Run after new files in `images/` (v181, v236, v237). |

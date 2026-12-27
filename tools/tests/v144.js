@@ -64,9 +64,9 @@ r=await p.evaluate(()=>{const o={},c=caseOf(C3),t=c.tr144,O0=odds144(c);o.p0=O0.
 	t.jur.forEach(j=>{j.t="s";j.kn=0;j.st="";});t.jur[0].t="m";t.jur[0].kn=1;let m=cash();jur144(c.id,"buy");o.buy={st:t.jur[0].st,paid:m-cash(),hung:odds144(c).hung,n:odds144(c).n};
 	const a0=c.att,e0=c.ev.length;m=cash();jur144(c.id,"lean");o.lean={told:t.told,att:Math.round(c.att-a0),ev:c.ev.length-e0,txt:c.ev[c.ev.length-1].txt,p:(odds144(c).rows.find(x=>/juror told/.test(x[0]))||[])[1],free:m-cash(),ours:t.jur.filter(j=>j.st).length};
 	m=cash();const k0=t.jur.filter(j=>jkn144(c,j)).length;look144(c.id);o.look={paid:m-cash(),kn:t.jur.filter(j=>jkn144(c,j)).length-k0};
-	m=cash();recuse144(c.id);strike144(W3);o.nolaw={rec:!t.rec,sk:!per(W3).sk144,paid:m-cash()};
+	m=cash();strike144(W3);o.nolaw={rec:!!no277(tr276("o~"+c.id),"mot",{h:{},p:0})/* v277: the motion is one of the eight ways */,sk:!per(W3).sk144,paid:m-cash()};
 	m=cash();bail144(c.id);o.bail={paid:m-cash(),st:crewStatus("Marco Test"),b:t.bail,h:/ON BAIL/.test(strip144(c))};
-	o.deal=["[data-bj144]","[data-lj144]","[data-rc144]","[data-sk144]","[data-bl144]","[data-lk144]","[data-tg144]"].every(s=>DEAL72.some(x=>x[0]===s));
+	o.deal=["[data-bj144]","[data-lj144]","[data-go277]","[data-sk144]","[data-bl144]","[data-lk144]","[data-tg144]"].every(s=>DEAL72.some(x=>x[0]===s));
 	const bt=document.createElement("button");bt.dataset.bj144=c.id+"|buy";const mkr=DEAL72.find(x=>x[0]==="[data-bj144]")[1](bt);o.sheet=mkr&&mkr.pay;return o;});
 T(r.p1===r.base-25&&r.stp&&r.p2===r.base-30&&r.stb,`the judge: on our ledger guilty falls from ${r.p0} to ${r.p1} (stamped BRIBED), with an envelope to ${r.p2} (stamped BLACKMAILED)`);
 T(r.buy.st==="buy"&&r.buy.paid===20000&&r.buy.hung===45&&r.buy.n===1&&r.sheet===20000,"a juror we know takes money is bought for $20,000 through the deal sheet: a hung jury 45 in 100");
