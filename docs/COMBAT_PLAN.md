@@ -35,7 +35,8 @@
 9. **The ground.** Eight kinds of place (corner, alley, club, warehouse, lab, villa, dock, motel), each with one thing to use: the lights, the back door, the crowd, the loading ramp.
 10. **When the smoke clears.** One card: who fell on both sides, what was taken, how long until the police. Then one choice: spare them, take one along, leave a message, or lay the scene (v246).
 
-**The long plan, world size: THE WAR.** A war has fronts and a goal: first the corners, then the supply, then the house, then the table. Each capo leads a front with his own plan; allies send men and want a share; both sides tire, and somebody has to ask for peace, with terms on paper (streets, money, a marriage). Whole cities change colour on the map, and the grandchildren still know who started it. The same engine from a corner in Watts to a cartel in Sinaloa.
+<!-- superseded 2026-12-27: replaced by docs/WAR_PLAN.md -->
+**The long plan, world size: THE WAR (replaced on 2026-12-27 by `docs/WAR_PLAN.md`).** A war has fronts and a goal: first the corners, then the supply, then the house, then the table. Each capo leads a front with his own plan; allies send men and want a share; both sides tire, and somebody has to ask for peace, with terms on paper (streets, money, a marriage). Whole cities change colour on the map, and the grandchildren still know who started it. The same engine from a corner in Watts to a cartel in Sinaloa.
 
 ## 3. Recommendation
 

@@ -29,33 +29,33 @@ await p.evaluate(()=>{document.querySelector("#modal").classList.remove("on");ST
 await p.evaluate(()=>bf39b("own_h24"));await p.waitForTimeout(700);
 let r=await p.evaluate(()=>({stk:STK32.length,x:document.querySelectorAll("#modal .x122").length}));T(r.stk===0&&r.x>=8,"file open "+JSON.stringify(r));
 // ✕ on a bagger: NO
-await p.click('#modal .bxr39b:has(.bxl39b:text("Bagging")) .bx39b .x122');await p.waitForTimeout(400);
+await p.evaluate(l=>open284(document.querySelector("#modal .pop.bf39b"),l),"Bagging crew");await p.click('#modal .bxr39b:has(.bxl39b:text("Bagging")) .bx39b .x122');await p.waitForTimeout(400);
 r=await p.evaluate(()=>({ask:!!document.querySelector("#modal .ask98"),t:(document.querySelector("#modal .ask98")||{}).textContent}));T(r.ask&&/What we lose/.test(r.t),"✕ asks: "+(r.t||"").slice(0,160));
 await p.click('#no122');await p.waitForTimeout(500);
 r=await p.evaluate(()=>({file:!!document.querySelector("#modal.on .pop.bf39b"),bag:baggers37(bfOwn39b("own_h24")).length,stk:STK32.length}));T(r.file&&r.bag===4,"NO brings the file back, nothing changed "+JSON.stringify(r));
 // ✕ on a bagger: YES
-await p.click('#modal .bxr39b:has(.bxl39b:text("Bagging")) .bx39b .x122');await p.waitForTimeout(300);await p.click('#yes122');await p.waitForTimeout(600);
+await p.evaluate(l=>open284(document.querySelector("#modal .pop.bf39b"),l),"Bagging crew");await p.click('#modal .bxr39b:has(.bxl39b:text("Bagging")) .bx39b .x122');await p.waitForTimeout(300);await p.click('#yes122');await p.waitForTimeout(600);
 r=await p.evaluate(()=>({file:!!document.querySelector("#modal.on .pop.bf39b"),bag:baggers37(bfOwn39b("own_h24")).length,stk:STK32.length,need:(document.querySelector("#modal .nd122")||{}).textContent}));T(r.file&&r.bag===3&&/1 bagger/.test(r.need),"YES takes him off, the file is back and the strip says so "+JSON.stringify(r));
 // sell a car
 let n0=await p.evaluate(()=>G.fleet.length);
-await p.click('#modal .pz122[data-pz122="street"] .vh122 .x122');await p.waitForTimeout(300);
+await p.evaluate(l=>open284(document.querySelector("#modal .pop.bf39b"),l),"Parking");await p.click('#modal .pz122[data-pz122="street"] .vh122 .x122');await p.waitForTimeout(300);
 r=await p.evaluate(()=>(document.querySelector("#modal .ask98")||{}).textContent);T(/half/.test(r||""),"selling says what we lose: "+(r||"").slice(0,170));
 await p.click('#yes122');await p.waitForTimeout(600);
 r=await p.evaluate(()=>({n:G.fleet.length,file:!!document.querySelector("#modal.on .pop.bf39b")}));T(r.n===n0-1&&r.file,"the car is sold "+JSON.stringify(r));
 // drag garage -> street
-let fid=await p.evaluate(()=>document.querySelector('#modal .pz122[data-pz122="gar"] .vh122[data-dg122]').dataset.dg122);
+await p.evaluate(l=>open284(document.querySelector("#modal .pop.bf39b"),l),"Parking");let fid=await p.evaluate(()=>document.querySelector('#modal .pz122[data-pz122="gar"] .vh122[data-dg122]').dataset.dg122);
 await p.dragAndDrop(`#modal .vh122[data-dg122="${fid}"]`,'#modal .pz122[data-pz122="street"] .pl122');await p.waitForTimeout(700);
 r=await p.evaluate(f=>({sp:spotOf43(G.fleet.find(x=>x.id===f)),file:!!document.querySelector("#modal.on .pop.bf39b"),inZone:!!document.querySelector(`#modal .pz122[data-pz122="street"] [data-f43="${f}"]`)}),fid);T(r.sp==="street"&&r.inZone,"dragged from the garage to the street "+JSON.stringify(r));
 await p.dragAndDrop(`#modal .vh122[data-dg122="${fid}"]`,'#modal .pz122[data-pz122="gar"] .pl122');await p.waitForTimeout(700);
 r=await p.evaluate(f=>spotOf43(G.fleet.find(x=>x.id===f)),fid);T(r==="gar","and back to the garage "+r);
 // the crew card and tree
-await p.click('#modal .cw122');await p.waitForTimeout(500);
+await p.evaluate(l=>open284(document.querySelector("#modal .pop.bf39b"),l),"Crews");await p.click('#modal .cw122');await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const m=document.querySelector("#modal .cw122p");return m?{t:m.querySelector("h3").textContent,top:m.querySelector(".pc122.top b").textContent,under:m.querySelectorAll(".un122 .pc122").length,face:!!m.querySelector(".pc122.top svg"),fits:m.getBoundingClientRect().bottom<=innerHeight}:null;});T(r&&r.under>=1&&r.fits,"the crew tree "+JSON.stringify(r));
 await shot(p,'crew122');
 await p.evaluate(()=>back110());await p.waitForTimeout(500);
 r=await p.evaluate(()=>!!document.querySelector("#modal.on .pop.bf39b"));T(r,"BACK returns to the file");
 // the missing guard: the picker
-await p.click('#modal .bxr39b .vac122[data-vac122]');await p.waitForTimeout(600);
+await p.evaluate(l=>open284(document.querySelector("#modal .pop.bf39b"),l),"Guards");await p.click('#modal .bxr39b .vac122[data-vac122]');await p.waitForTimeout(600);
 r=await p.evaluate(()=>({pk:!!document.querySelector("#modal [data-pk98]"),n:document.querySelectorAll("#modal [data-pk98]").length,title:(document.querySelector("#modal h3")||{}).textContent}));T(r.pk,"the guard picker opens "+JSON.stringify(r));
 await shot(p,'pick122');
 /* v131: a simple seat opens on The Well when it holds someone for the seat (it depends on the seed) — the family stands under Everyone */
@@ -135,10 +135,10 @@ if(vis.h){await p.click('#v-fin button[data-oc36]');await p.waitForTimeout(400);
  await p.click('#v-fin button[data-of36]');await p.waitForTimeout(500);r=await p.evaluate(()=>!!document.querySelector("#modal.on .ds36"));T(r,"OPEN shows the deal's sheet");await p.evaluate(()=>{CLOSE32=0;document.querySelector("#modal").classList.remove("on");STK32.length=0;});}
 // missions
 r=await p.evaluate(()=>{G.lad=G.lad||0;const V=G.v78;const out={due0:V.due.length,list0:list78().length};return out;});
-r=await p.evaluate(()=>{/* make two path steps wait */const V=G.v78;for(let i=0;i<3;i++){if(!V.pp[i]&&!V.due.some(d=>d.id==="path:"+i))V.due.push({id:"path:"+i,k:"path",d:Math.floor(G.t)});}MC78=null;renderTop();return list78().map(x=>x.id);});
-await p.click('#ms78');await p.waitForTimeout(500);
+r=await p.evaluate(()=>{/* make two path steps wait; v281: the goals of day 1 pay nothing, so they are set back here */GOAL27.forEach(g=>{G.v27.g[g.id]=0;});const V=G.v78;for(let i=0;i<3;i++){if(!V.pp[i]&&!V.due.some(d=>d.id==="path:"+i))V.due.push({id:"path:"+i,k:"path",d:Math.floor(G.t)});}MC78=null;renderTop();return list78().map(x=>x.id);});
+await p.evaluate(()=>ms78());await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const c=document.querySelector("#ms78"),m=document.querySelector("#modal");const x=c.getBoundingClientRect();const top=document.elementFromPoint(x.left+x.width/2,x.top+x.height/2);return {open:!!m.querySelector(".ms78p"),zi:getComputedStyle(c).zIndex,topIsChip:top===c||c.contains(top),n:m.querySelectorAll("[data-c78]").length};});
-T(r.open&&!r.topIsChip,"the MISSIONS chip is behind the open Missions window "+JSON.stringify(r));
+T(r.open&&!r.topIsChip,"the Missions window opens over everything "+JSON.stringify(r));
 await shot(p,'deal1c');
 await p.click('#modal .ms78p [data-c78]:not([data-c78="all"])');await p.waitForTimeout(700);
 r=await p.evaluate(()=>{const m=document.querySelector("#modal");return {on:m.classList.contains("on"),ms:!!m.querySelector(".ms78p"),cls:(m.querySelector(".pop")||{}).className,left:list78().length,MS122};});
@@ -384,7 +384,7 @@ await mw.evaluate(()=>{document.querySelector("#modal").classList.remove("on");b
 r=await mw.evaluate(()=>{const P=document.querySelector("#modal.on .pop.bf39b");return P?{need:!!P.querySelector(".nd122"),ht:!!P.querySelector(".ht122"),pz:P.querySelectorAll(".pz122").length,x:P.querySelectorAll(".x122").length,fit:P.getBoundingClientRect().bottom<=innerHeight+1}:null;});
 T(r&&r.need&&r.ht&&r.pz===2&&r.x>=5&&r.fit,"the map window's file has the needs strip, the heat box, the parking row and the ✕ "+JSON.stringify(r));
 const bag0=await p.evaluate(()=>baggers37(bfOwn39b("own_h24")).length);
-await mw.click('#modal .bxr39b:has(.bxl39b:text("Bagging")) .bx39b .x122');await mw.waitForTimeout(400);await mw.click('#yes122');await mw.waitForTimeout(1500);
+await mw.evaluate(l=>open284(document.querySelector("#modal .pop.bf39b"),l),"Bagging crew");await mw.click('#modal .bxr39b:has(.bxl39b:text("Bagging")) .bx39b .x122');await mw.waitForTimeout(400);await mw.click('#yes122');await mw.waitForTimeout(1500);
 r=await p.evaluate(()=>baggers37(bfOwn39b("own_h24")).length);T(r===bag0-1,"✕ in the map window goes through the main window (baggers "+bag0+" → "+r+")");
 r=await mw.evaluate(()=>!!document.querySelector("#modal.on .pop.bf39b"));T(r,"and the map window's file is back");
 await mw.evaluate(()=>{document.querySelector("#modal").classList.remove("on");prof24("Angelo Virelli");});await mw.waitForTimeout(700);

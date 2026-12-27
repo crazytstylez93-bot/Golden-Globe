@@ -2009,7 +2009,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <div id="tip"></div>
 <script>
 "use strict";
-const BUILD_ID = "v283 (2026-12-27)";
+const BUILD_ID = "v284 (2026-12-27)";
 
 const PRODUCTS = [
 	{id:"coke", n:"Cocaine", unit:"g", tiers:[[24000,90000,90],[36000,140000,140],[52000,200000,200],[78000,300000,300,"Fishscale"]]},
@@ -5698,7 +5698,7 @@ animLines=function(){
 	if(!M.layers.lines||!M.layers.lines.isConnected){M.layers.lines=el("g",{id:"gLines"},M.layers.crews.parentNode);M.lineKey="";}
 	const g=M.layers.lines, key=(G.lines||[]).map(l=>l.id+":"+l.crew.join("/")).join()+"#"+Object.entries(G.staff||{}).map(([k,v])=>k+v.length).join();
 	if(M.lineKey!==key){g.innerHTML="";M.lineNodes=[];M.staffNodes=[];M.lineKey=key;
-		(G.lines||[]).forEach(l=>{const T=(G.own||[]).find(o=>o.id===l.trap);if(!T)return;
+		(G.lines||[]).forEach(l=>{const T=(G.own||[]).find(o=>o.id===l.trap);if(!T||l.cx==null)return;
 			const S=(G.own||[]).find(o=>o.k==="safe"&&o.dist===l.dist)||(G.own||[]).find(o=>o.k==="wh"&&GEO.dist[o.dist])||HOME_SPOTS.find(h=>h.id==="house");
 			const pts=[[S.x,S.y],[T.x,T.y],[l.cx,l.cy]], P=PRODUCTS.find(p=>p.id===l.prod);
 			el("polyline",{points:pts.concat([pts[0]]).map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" "),fill:"none",stroke:"#e6c46c","stroke-width":1.2,"stroke-dasharray":"3 3",opacity:.55},g);
@@ -8950,7 +8950,8 @@ const LEAVE22 = [g=>"joined the "+fn22(g),g=>"joined the "+fn22(g),g=>"went over
 	()=>"enrolled at community college",()=>"was picked up by the LAPD on an old warrant",()=>"went back to Mexico",()=>"signed on with a crew in Long Beach",()=>"settled down — a new baby, a new life",
 	()=>"joined the Army",()=>"stopped waiting when nobody called",()=>"found work on a fishing boat in San Pedro"];
 function fn22(g){return (FAC[g]||{n:"a rival gang"}).n;}
-function b17r22(){return G.b17r22||{crown:"",set:[],lt:[]};}
+function b17r22(){const R=G.b17r22||{},V=G.v37||{},X=G.v43c||{},ok=x=>rk22ok(x),W=(G.v284||{}).w||{};let c="";try{c=cmdOf37();}catch(e){}
+	return {crown:R.crown||"",set:[...new Set([...(R.set||[]),c,...Object.values(X.cmd||{})].filter(ok))],lt:[...new Set([...(R.lt||[]),...Object.values(V.lt||{}),...Object.values((G.sc24||{}).lt||{}),...Object.values(W)].filter(ok))]};}
 function poolCap22(){const own=G.own||[],R=b17r22(),b17d=DISTRICTS.filter(d=>own.some(o=>o.dist===d.id&&o.grp==="b17")).length;
 	return Math.min(150,20+Math.round(Math.max(0,G.rep.cred||0)+Math.max(0,G.rep.respect||0)*.5)+b17d*2+Object.keys(G.states||{}).length*5+(rk22ok(R.crown)?5:0)+R.set.filter(rk22ok).length*4);}
 function rk22ok(n){return !!n&&G.crew.includes(n)&&crewStatus(n)!=="dead";}
@@ -9085,12 +9086,16 @@ function famImport22(k,esc_,to){const I=IMP22[k];if(!I)return;if(clean()+G.dirty
 function famImpDaily22(day){const F=G.fam22;if(!F.imp.length)return;F.imp=F.imp.filter(x=>{if(day<x.day)return true;const r=rng(G.seed+"|imp22|"+x.seq);
 	if(x.k==="wed"){const p=F.p[x.to];if(p&&!p.sp)famWed22(p,r,"from the old country");}else famItaly22(x.k,r,x.esc?"brought by "+x.esc:"through the parish");return false;});}
 
-const B17R22 = [["crown","👑 City Crown","Runs the city's turf","Recruit pool +5, Street Cred +1 a month",1],["set","🏅 Set Commander","Safe houses or trap houses","Recruit pool +4 each",3],["lt","🥈 Lieutenant","Crews and product flow","+1 new recruit a month each",6]];
 function b17Assign22(slot,i,n){const R=G.b17r22,prev=slot==="crown"?R.crown:R[slot][i];
 	if(n){if(R.crown===n)R.crown="";R.set=R.set.map(x=>x===n?"":x);R.lt=R.lt.map(x=>x===n?"":x);}
 	if(slot==="crown")R.crown=n;else R[slot][i]=n;if(n&&n!==prev){log("ops",`🦴 ${n} is now Bone 17 ${slot==="crown"?"City Crown":slot==="set"?"Set Commander":"Lieutenant"}.`);if(fam22Is(n))famOpinion22(n,"rank");}renderPage("crew");}
-function b17Section22(){const R=G.b17r22,cand=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"),sel=(slot,i,cur)=>`<select data-b17r22="${slot}|${i}"><option value="">— vacant —</option>${cand.map(n=>`<option ${cur===n?"selected":""}>${esc(n)}</option>`).join("")}</select>`;
-	return `<h3 style="margin-top:18px">🦴 Bone 17 — street ranks ${ii("Anyone in the crew can hold a street rank; one rank per person. A relative in a rank splits the family (half as much as joining the crew).")}</h3>`+T(["Rank","Role","Effect","Holder"],B17R22.flatMap(([slot,t,role,fx,n])=>Array.from({length:n},(_,i)=>[t+(n>1?" "+(i+1):""),esc(role),`<span class="ok small">${esc(fx)}</span>`,sel(slot,i,slot==="crown"?R.crown:R[slot][i])])));}
+function b17Section22(){const A=rows284(),C=cities43c(),f=C.includes(G.ui.c284)?G.ui.c284:"",L=A.filter(x=>!f||x.c===f||x.k==="old");
+	return `<h3 style="margin-top:18px">🦴 Bone 17 — street ranks ${ii("A crown and a commander for every city we are in, a lieutenant for every trap house. A lieutenant without a house takes over the first one by himself.")}</h3>`
+		+(C.length>1?`<div class="cs284"><select data-c284="1"><option value="">All cities</option>${C.map(c=>`<option ${c===f?"selected":""}>${esc(c)}</option>`).join("")}</select></div>`:"")
+		+T(["City","Rank","House","Holder",""],L.map(x=>{const D=x.k==="old"?RK284[x.s?"cmd":"lt"]:RK284[x.k];return [x.c?"🏙️ "+esc(x.c):"—",`<span data-tip="${esc(D[2])}">${D[0]} ${D[1]}</span>`,
+			x.o?`<a class="lnk" data-ho284="${esc(x.o.id)}">🏚️ ${esc(x.w)}</a>`:x.k==="wait"||x.k==="old"?`<span class="muted">no house yet</span>`:"—",
+			x.n?`<a class="pn24" data-p24="${esc(x.n)}">${esc(x.n)}</a>`:`<span class="bad">vacant</span>`,
+			(x.k==="old"?"":`<button class="btn ${x.n?"ghost":"gold"}" data-r284="${x.k}|${esc(x.id)}">🪑 ${x.n?"CHANGE":"PICK"}</button>`)+(x.n?` <button class="btn ghost" data-f284="${x.k}|${esc(x.id)}" data-tip="Steps down.">✕</button>`:"")];}));}
 
 function famFilt22(p){const F=G.ui.ff22||"all",n=p.n;return F==="all"||(F==="adult"&&adult22(p))||(F==="minor"&&!adult22(p))||(F==="biz"&&inBiz22(n))||(F==="paper"&&onPaper22(n))||(F==="like"&&p.att>0)||(F==="dis"&&p.att<0)||(F==="italy"&&["italy","friend"].includes(p.from));}
 function pcard22(p){const ad=adult22(p),A=att22(p.att),rl=roles22(p.n),ini=short22(p.n).split(" ").map(w=>w[0]).slice(0,2).join("");
@@ -9153,7 +9158,6 @@ const _pb22=PAGE_BIND.crew; PAGE_BIND.crew=function(s){if(_pb22)_pb22(s);
 	$$("[data-ff22]").forEach(b=>b.onclick=()=>{G.ui.ff22=b.dataset.ff22;renderPage("crew");});
 	$$("[data-fam22]").forEach(b=>b.onclick=()=>famOpen22(b.dataset.fam22));
 	$$("[data-go22]").forEach(b=>b.onclick=()=>manage("crew",b.dataset.go22));
-	$$("[data-b17r22]").forEach(x=>x.onchange=()=>{const [slot,i]=x.dataset.b17r22.split("|");b17Assign22(slot,+i,x.value);});
 	const im=$("#imp22");if(im)im.onclick=famImpOpen22;};
 Object.assign(TUTOR,{"crew|Family":"The Virelli family as a tree, from Nonna and Aunt Lucia down to the little ones. Click a grown-up for their file: make them a holding owner on paper, an estate manager or the boss of a company (legal — no family trust cost), or bring them into the crew (that splits the family, and Nonna has her say). Minors are greyed out with 🔒 until they turn 18. The family grows by itself — births, weddings, relatives from Italy — and you can send for more (🇮🇹). Tip: the ring colour shows who likes the life; put those in the crew and the others on paper.",
 	"crew|Recruit":"Where new people come from. The pool shows x of y: y grows with Street Cred, Respect, your Bone 17 districts, open states and the Bone 17 ranks. On the 1st new faces arrive and people who waited too long move on — to a rival gang, a straight job or a new life (Comings and goings below). Pick a source, compare up to three (⚖️), press HIRE. Tip: hire the good ones before the 1st — they do not wait forever."});
@@ -10364,14 +10368,14 @@ const _ro25b=riskOf; riskOf=function(act,tgt,team,leader){const R=_ro25b(act,tgt
 const _sm25=startMission; startMission=function(act,tgt,team,leader,risk){const hw=typeof PLAN!=="undefined"&&PLAN&&PLAN.hw25;_sm25(act,tgt,team,leader,risk);if(hw&&hw.heat){G.heatSelf=(G.heatSelf||0)+hw.heat;log("ops",`${hw.l}: heat +${hw.heat}.`);}};
 appoint24=function(n){const m=$("#modal"),R=G.b17r22,made=(G.made||{})[n],fam=G.fam22.p[n],inCrew=G.crew.includes(n);
 	const seat=(k,l,v,ok,why)=>`<div class="st25 ${v?"":"vac"}"><b>${esc(l)}</b><span class="small">${v?"held by "+esc(short22(v)):"VACANT"}${why&&!ok?" · "+esc(why):""}</span>${ok?`<button class="buy ${v?"r no282":"g"}" data-ap24="${k}">${v===n?"✔ YOURS":v?"REPLACE":"YES"}</button>`:`<button class="buy w129" data-ap24="${k}" data-ok107="1" data-tip="${esc("Not ready: "+why+". Your word comes first — "+short22(n)+" takes the seat anyway"+(why==="made men only"?", sworn in at the seat (no ceremony)":"")+".")}">👑 BY MY WORD</button>`/* v129 (in place) */}</div>`;
-	const b17=seat("crown|0","👑 City Crown",R.crown,inCrew,"crew only")+R.set.map((v,i)=>seat("set|"+i,"🏅 Set Commander "+(i+1),v,inCrew,"crew only")).join("")+R.lt.map((v,i)=>seat("lt|"+i,"🥈 Lieutenant "+(i+1),v,inCrew,"crew only")).join("");
+	const b17=rows284().filter(x=>x.k!=="old").map(x=>seat("b284"+x.k+"|"+esc(x.id),RK284[x.k][0]+" "+RK284[x.k][1]+" · "+(x.w||x.c),x.n,inCrew,"crew only")).join("");
 	const cat=HIGH_COMMAND.filter(([t])=>!t.startsWith("Gino")).map(([t])=>seat("hc|"+t,t,(G.hc||{})[t],!!made,"made men only")).join("");
 	const leg=seat("own|0","⚖️ Holding owner / CEO",G.hold22.owners.some(s=>s.n===n)?n:"",!!(fam||made),"family or made men")+seat("est|0","🏠 Asset landlord (estate)",G.est22.mgr.some(s=>s.n===n)?n:"",true);
 	m.innerHTML=`<div class="pop alpop ap25"><div class="head"><span class="ic">🎖️</span><div><h3>Appoint ${esc(short22(n))}</h3><span class="small" style="font-family:var(--type);color:var(--ink2);">Titles pay every month and keep loyalty up (+2 a month). Glowing seats are vacant.</span></div></div>
 		<div class="apg25"><div class="apc25"><h4>🦴 BONE 17</h4>${b17}</div><div class="apc25"><h4>⛪ LA CATTEDRALE</h4>${cat}</div><div class="apc25"><h4>⚖️ LEGAL HOLDING & ASSET</h4>${leg}</div></div>
 		<div class="foot"><button class="btn ghost" id="apB" style="color:var(--ink2);border-color:#6b4a26">Back</button><button class="btn" id="alClose">Close</button></div></div>`;
 	$("#alClose").onclick=()=>m.classList.remove("on");$("#apB").onclick=()=>prof24(n);
-	$$("#modal [data-ap24]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.ap24.split("|");if(typeof word129==="function"&&k!=="own"&&k!=="est"&&!word129(n,k==="hc"?"made":"crew"))return;if(k==="crown"||k==="set"||k==="lt")b17Assign22(k,+i,n);else if(k==="hc"){Object.keys(G.hc).forEach(x=>{if(G.hc[x]===n)delete G.hc[x];});G.hc[i]=n;log("ops",`⛪ ${n} is now ${i}.`);}else if(k==="own")holdAddOwner22(n);else if(k==="est")estAddMgr22(n);celebrate("APPOINTED");appoint24(n);});};
+	$$("#modal [data-ap24]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.ap24.split("|");if(typeof word129==="function"&&k!=="own"&&k!=="est"&&!word129(n,k==="hc"?"made":"crew"))return;if(k.startsWith("b284"))put284(k.slice(4),i,n);else if(k==="hc"){Object.keys(G.hc).forEach(x=>{if(G.hc[x]===n)delete G.hc[x];});G.hc[i]=n;log("ops",`⛪ ${n} is now ${i}.`);}else if(k==="own")holdAddOwner22(n);else if(k==="est")estAddMgr22(n);celebrate("APPOINTED");appoint24(n);});};
 
 if(!NM.cub)NM.cub=[["Yoandri","Reinaldo","Osniel","Yasiel","Dayron","Lázaro","Maikel","Raidel","Yunieski","Dariel"],["Pérez","Hernández","González","Rodríguez","Fernández","Valdés","Castañeda","Borges","Quesada","Acosta"],["Guajiro","Mulo","Niño","Chispa","Bárbaro"]];
 [{id:"f13c",ic:"🌶️",n:"Florence Ave friends",nm:"lat",where:"Florencia 13's younger cousins, through Diego, El Mago and Art",fee:[800,2000],wage:1800,arrive:1,loy:[55,82],s:[[2,3],[2,4],[1,3],[1,3]],roles:["corner","runner","bagger","enforcer"],buff:.2,
@@ -16409,7 +16413,7 @@ ACT43C.cmd=(c,n)=>{const V=G.v43c;if(n&&!G.crew.includes(n)){toast("Crew only.")
 	if(c==="Los Angeles"){quiet13(()=>setCmd37(n||""));}else{Object.keys(V.cmd).forEach(k=>{if(V.cmd[k]===n)delete V.cmd[k];});if(n)V.cmd[c]=n;else delete V.cmd[c];}
 	V.seq++;if(n)log43c(`🏅 ${n} is the Set Commander of ${c}.`);renderAll();};
 ACT43C.lt=(n)=>{if(!G.crew.includes(n)){toast("Crew only.");return;}const V=G.v37,cnt=setN37();
-	const o=(G.own||[]).filter(x=>x.k==="trap"&&!ltOf37(x)&&(cnt.get(x.id)||0)>0).sort((a,b)=>(cnt.get(b.id)||0)-(cnt.get(a.id)||0))[0];
+	const o=(G.own||[]).filter(x=>x.k==="trap"&&!ltOf37(x)).sort((a,b)=>(cnt.get(b.id)||0)-(cnt.get(a.id)||0))[0];
 	if(o&&V){quiet13(()=>setLt37(o.id,n));log43c(`🥈 ${n}: lieutenant of the set at ${nm29(o)}.`);}
 	else{const R=G.b17r22,i=R.lt.findIndex(x=>!rk22ok(x));if(i>=0)quiet13(()=>b17Assign22("lt",i,n));else{R.lt.push("");quiet13(()=>b17Assign22("lt",R.lt.length-1,n));}log43c(`🥈 ${n} is a Bone 17 lieutenant.`);}
 	G.v43c.seq++;renderAll();};
@@ -20302,9 +20306,9 @@ function riskPop62(key){const P=rkPlaces62().find(x=>x.key===key);if(!P)return;c
 	m.querySelectorAll("[data-pj62]").forEach(e=>e.onclick=()=>prjWindow(e.dataset.pj62));
 	$("#rkOff").onclick=()=>offPop62(key);}
 riskPop62=stack32(riskPop62,k=>"rk62:"+k);
-function offPop62(key){const P=rkPlaces62().find(x=>x.key===key)||{key,n:key.slice(2),dist:key.startsWith("d:")?key.slice(2):null,city:key.startsWith("c:")?key.slice(2):"Los Angeles",state:"California",sub:""};
+function offPop62(key){const P=rkPlaces62().find(x=>x.key===key)||{key,n:dn37(key.slice(2)),dist:key.startsWith("d:")?key.slice(2):null,city:key.startsWith("c:")?key.slice(2):"Los Angeles",state:"California",sub:""};
 	const L=(W2.bribes||[]).filter(b=>(P.dist&&b.scope==="d:"+P.dist)||b.scope==="c:"+P.city||(P.state&&b.scope==="s:"+P.state));
-	const st=b=>onPay(b.id)?chip62("ON THE PAYROLL","calm"):(G.honest||{})[b.id]?chip62("REFUSES","hot"):bribeNeed(b).length?chip62("🔒 "+bribeNeed(b)[0].replace(/^.*?(Lv \d+).*$/i,"$1"),"dim").replace("<span ",`<span data-tip="${esc(bribeNeed(b)[0])}" `):chip62("FROM "+money(bprice(b))+"/MO","gold");
+	const st=b=>onPay(b.id)?chip62("ON THE PAYROLL","calm"):(G.honest||{})[b.id]?chip62("REFUSES","hot"):bribeNeed(b).length?chip62("🔒 "+bribeNeed(b)[0].replace(/^.*?(?:Lv|level) (−?\d+).*$/i,"Level $1"),"dim").replace("<span ",`<span data-tip="${esc(bribeNeed(b)[0])}" `):chip62("FROM "+money(bprice(b))+"/MO","gold");
 	const sc=b=>b.scope.startsWith("d:")?"district":b.scope.startsWith("c:")?"city":"state";
 	const blocks=OFF34.map(a=>{const X=L.filter(b=>a.r.includes(b.role)).sort((x,y)=>y.rk-x.rk||x.n.localeCompare(y.n));if(!X.length)return "";const c=AGC62[a.id]||"#c9a24a";
 		return `<div class="ag62" style="--ac:${c}"><div class="agh62"><span>${a.ic}</span><b>${esc(BL41[a.id]||a.n)}</b><em>${X.filter(b=>onPay(b.id)).length} of ${X.length} on the payroll</em></div>${X.map(b=>`<div class="of62" data-b49="${esc(b.id)}" data-p24="${esc(b.n)}">${av62(b.n,c)}<div class="who62"><b>${esc(b.n)}</b><small>${esc(b.t)}</small></div><span class="rk62s">${"★".repeat(Math.min(6,b.rk))}<u>${"★".repeat(Math.max(0,6-b.rk))}</u></span><span class="pl62">📍 ${esc(b.place)}</span>${st(b)}<span class="gt62">›</span></div>`).join("")}</div>`;}).join("");
@@ -24795,9 +24799,7 @@ function upCol87(o){const g=G.ui.ug86||"def",cash=clean()+G.dirty,L=UP52.filter(
 			${x?x.done?`<em class="good">✔ ready</em>`:`<em>🔨 until ${fmtDate(x.d1,1)}</em>`:no?`<em class="bad">${esc(no)}</em>`:`<button class="buy ${cash>=c?"g":"r no282"}" data-up86="${U[0]}">BUILD · ${money(c)} · ${U[6]}d</button>`}</div>`;}).join("")}</div></div>`;}
 {const _e=est52;est52=function(key){const own=String(key).startsWith("o:");if(own&&G.ui.t52==="up")G.ui.t52="desc";const r=_e.apply(this,arguments);try{if(!own)return r;
 	const o=own52(String(key).slice(2)),pop=$("#modal .es52");if(!o||!pop)return r;pop.classList.add("v87");const u=pop.querySelector('[data-tb52="up"]');if(u)u.remove();
-	const pg=pop.querySelector(".pg52");if(pg&&!pg.querySelector(".c3-87")){pg.insertAdjacentHTML("beforeend",upCol87(o));const c=pg.querySelector(".c3-87"),re=()=>est52(key);
-		c.querySelectorAll("[data-ug86]").forEach(b=>b.onclick=()=>{G.ui.ug86=b.dataset.ug86;re();});
-		c.querySelectorAll("[data-up86]").forEach(b=>b.onclick=()=>{do52("up",o.id,b.dataset.up86);if(!MAPWIN)re();});}
+	const pg=pop.querySelector(".pg52");if(pg&&!pg.querySelector(".ub52"))pg.querySelector(".tbs52").insertAdjacentHTML("beforeend",`<b class="buy g ub52" role="button" tabindex="0" data-up284="${esc(o.id)}">🗝️ UPGRADES ${Object.values(o.up||{}).filter(x=>x.done).length} / ${UP52.length}</b>`);
 }catch(e){console.warn("v87",e);}return r;};}
 {const _h=hqPage86;hqPage86=function(){return _h.apply(this,arguments).replace(/<button class="btn ghost" data-hqx86="Rent86">[\s\S]*?<\/button>/,"").replace(/<button class="btn ghost" data-hqx86="Upgrades">[\s\S]*?<\/button>/,"");};}
 {const _m=manage;manage=function(tab,sub){if(tab==="ops"&&(sub==="Upgrades"||sub==="Building upgrades")){G.ui.lcEstateExtra="";sub="Estate";}return _m.call(this,tab,sub);};}
@@ -32971,7 +32973,6 @@ function xKind122(b,o){const id=o.id;if(b.dataset.cw122)return "crew|"+b.dataset
 function deco122(){const p=$("#modal .pop.bf39b");if(!p)return;const id=fileId122(),o=id&&bfOwn39b(id);if(!o)return;p.classList.add("v122");const R=p.querySelector(".bfr39b");if(!R)return;
 	R.querySelectorAll(".bxr39b").forEach(x=>{const t=(x.querySelector(".bxl39b")||{}).textContent||"";if(/Parking/.test(t))x.classList.add("w87","pk122");else if(o.k==="trap"&&/Bagging/.test(t))x.classList.add("w87");else if(o.k==="trap"&&/Guards|Drivers|Upgrades|Crews/.test(t))x.classList.remove("w87");});
 	R.querySelectorAll(".bx39b").forEach(b=>{if(b.querySelector(".x122"))return;const k=xKind122(b,o);if(k)b.insertAdjacentHTML("beforeend",`<span class="x122" data-x122="${esc(k)}" role="button" aria-label="Remove" data-tip="Remove — you are asked first, and told what we lose">✕</span>`);});
-	p.querySelectorAll(".rl114 .bt114").forEach(b=>{if(/upgrade/i.test(b.textContent))b.classList.add("h122");});
 	if(!p.querySelector(".nd122"))R.insertAdjacentHTML("beforebegin",needHtml122(o));
 	if(!p.querySelector(".ht122")){const rail=p.querySelector(".rl114");(rail||R).insertAdjacentHTML(rail?"beforeend":"afterend",heatBox122(o));}}
 {const _b=bf39b;bf39b=function(id){const r=_b.apply(this,arguments);try{deco122();}catch(e){console.warn("v122 file",e);}try{Promise.resolve().then(()=>{try{deco122();}catch(e){}});requestAnimationFrame(()=>{try{deco122();}catch(e){}});}catch(e){}return r;};}
@@ -49657,7 +49658,7 @@ function quiet267(R){if(!R||MAPWIN&&!R.closest("#modal"))return;R.querySelectorA
 function haul267(T,p){const L=vals92(T),W=worth92(T)||1,r=range92(T,p),ft=p?fit92(T,p):1,D={},O=new Set();L.forEach(x=>{if(x.k==="d"&&x.kg)D[x.prod]=(D[x.prod]||0)+x.kg;else if(x.k!=="x"&&x.k!=="d")O.add(x.k);});
 	const kg=(v,f)=>{const q=v*f*ft;return q<10?Math.round(q*10)/10:Math.round(q);},R=Object.entries(D).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${kg(v,r[0]/W)} – ${kg(v,r[1]/W)} kg ${esc(dn242(k))}</span>`);
 	[...O].forEach(k=>R.push(`<span>${k==="c"?"💵 Cash":FENCE92[k][0]+" "+FENCE92[k][1]}</span>`));return R.length?`<div class="hl267">${R.join("")}</div>`:"";}
-function chop267(R){let n=0;const C=new Map(),box=a=>{if(C.has(a))return C.get(a);const s=getComputedStyle(a),y=s.overflowY,r=a!==R&&y==="hidden"&&!a.matches(".zv53,.pan71")&&s.webkitLineClamp==="none"&&a.offsetHeight<400?a.getBoundingClientRect():/auto|scroll/.test(y)||s.webkitLineClamp!=="none"?1:null;C.set(a,r);return r;},w=document.createTreeWalker(R,4);while(w.nextNode()){const x=w.currentNode;if(!/[A-Za-z0-9$]/.test(x.textContent))continue;const e=x.parentElement;if(!e.getClientRects().length||e.closest("script,style,option,select,svg,canvas"))continue;const g=document.createRange();g.selectNodeContents(x);const r=g.getBoundingClientRect(),h=r.height;if(!h)continue;for(let a=e;a&&a!==R;a=a.parentElement){const q=box(a);if(q===1)break;if(q){const v=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);if(v>2&&v<h*.72){n++;break;}const u=Math.min(r.right,q.right)-Math.max(r.left,q.left),thin=q.width<44*(e.currentCSSZoom||1);if(thin&&u>2&&r.width>2.2*q.width){n++;break;}}}}return n;}
+function chop267(R){let n=0;const C=new Map(),box=a=>{if(C.has(a))return C.get(a);const s=getComputedStyle(a),y=s.overflowY,r=a!==R&&y==="hidden"&&!a.matches(".zv53,.pan71")&&s.webkitLineClamp==="none"&&a.offsetHeight<400?a.getBoundingClientRect():/auto|scroll/.test(y)||s.webkitLineClamp!=="none"?1:null;C.set(a,r);return r;},w=document.createTreeWalker(R,4);while(w.nextNode()){const x=w.currentNode;if(!/[A-Za-z0-9$]/.test(x.textContent))continue;const e=x.parentElement;if(!e.getClientRects().length||e.closest("script,style,option,select,svg,canvas,.sm107"))continue;const g=document.createRange();g.selectNodeContents(x);const r=g.getBoundingClientRect(),h=r.height;if(!h)continue;for(let a=e;a&&a!==R;a=a.parentElement){const q=box(a);if(q===1)break;if(q){const v=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);if(v>2&&v<h*.72){n++;break;}const u=Math.min(r.right,q.right)-Math.max(r.left,q.left),thin=q.width<44*(e.currentCSSZoom||1);if(thin&&u>2&&r.width>2.2*q.width){n++;break;}}}}return n;}
 function hits267(R){const L=[],w=document.createTreeWalker(R,4),C=new Map(),clip=a=>{if(C.has(a))return C.get(a);const s=getComputedStyle(a),r=s.overflowX!=="visible"||s.overflowY!=="visible"?a.getBoundingClientRect():null;C.set(a,a!==R&&+s.opacity<.1&&s.animationName==="none"?0:r);return C.get(a);};while(w.nextNode()){const x=w.currentNode;if(!/[A-Za-z0-9$]/.test(x.textContent))continue;const e=x.parentElement;if(!e.offsetWidth&&!e.getClientRects().length||e.closest("script,style,option,select,svg,.zm267")||e.checkVisibility&&!e.checkVisibility({visibilityProperty:true}))continue;
 	const g=document.createRange();g.selectNodeContents(x);for(const r of [...g.getClientRects()].slice(0,8)){let l=r.left,t=r.top,k=r.right,b=r.bottom;for(let a=e;a&&a!==R.parentElement;a=a.parentElement){const q=clip(a);if(q===0){k=l;break;}if(q){l=Math.max(l,q.left);t=Math.max(t,q.top);k=Math.min(k,q.right);b=Math.min(b,q.bottom);}}if(k-l>3&&b-t>3)L.push([l,t,k,b,e]);}}
 	L.sort((a,b)=>a[1]-b[1]);let n=0;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length&&L[j][1]<L[i][3]-5;j++){const p=L[i],q=L[j];if(p[4]!==q[4]&&Math.min(p[2],q[2])-Math.max(p[0],q[0])>4&&Math.min(p[3],q[3])-Math.max(p[1],q[1])>5)n++;}return n;}
@@ -50710,7 +50711,7 @@ Object.assign(go113,{plug:()=>manage("fin","Deal Book"),lt:()=>manage("crew","St
 	scout:()=>{const h=V281.home(),L=spot281(h);openMap281("",h,L?{view:"loc",dist:h,f:L.fac,id:L.id}:null);},
 	front:()=>{manage("ops","Catalogue");kindPop104("front",V281.home());},hq:()=>{manage("ops","Catalogue");kindPop104("hq",V281.home());},wh:()=>{manage("ops","Catalogue");kindPop104("wh",V281.home());}});
 V281.home=()=>"sla";
-Object.assign(AL103,{"crew|Muscle":"Affiliates","crew|Experts":"Lawyers","ops|HQs":"Estate","ops|HQ Market":"Estate Market","codex|The Feed":"dossier:Front Pages","crew|Our HQs":"rep:Our Estates"});
+Object.assign(AL103,{"crew|Muscle":"Affiliates","crew|Experts":"Lawyers","codex|The Feed":"dossier:Front Pages","crew|Our HQs":"rep:Our Estates"});
 {const M={"Get your first kilo into the drop point":["plug","The first kilo comes on trust: Finances › The Plug › Deal Book, 1 kg, paid at the end of the month."],"Name a lieutenant for a trap house":["lt"],"Two lieutenants on the street":["lt"],
 	"Scout a rival spot":["scout","A rival house in your own district opens on the map: 🔍 Scout it. It costs one person a few days, no money."],"Reach 10% control of South Los Angeles":["home"],"Hold 15% control in 3 districts":["home"],"Reach 40% control of South Los Angeles":["home"],
 	"Open a second state":["usa"],"Open 3 states":["usa"],"Open 6 states":["usa"],"Buy a front business":["front"],"Buy an HQ for La Cattedrale":["hq"],"Own a warehouse":["wh"]};
@@ -50730,7 +50731,7 @@ function fix281(){if(!G||G.v281||!G.v27)return;const V=G.v281={own:0};if(G.t<1&&
 {const _l=list78;list78=function(){try{fix281();}catch(e){console.warn("v281",e);}return _l.apply(this,arguments);};}
 
 function mark281(){if(MAPWIN||!G)return;let p=null;try{const c=cur59();if(c&&c.S.ti<V281.tier)p=PG281[key281(c.S)]||(key281(c.S)==="mp"?["missions","Master Plans"]:null);}catch(e){}
-	const R=p&&p[1]?resolve26(p[0],p[1]):null,on=(e,v)=>{if(e.classList.contains("nx281")!==v)e.classList.toggle("nx281",v);};
+	const k0=G.ui.sec26&&{...G.ui.sec26},R=p&&p[1]?resolve26(p[0],p[1]):null;if(k0)G.ui.sec26=k0;const on=(e,v)=>{if(e.classList.contains("nx281")!==v)e.classList.toggle("nx281",v);};
 	document.querySelectorAll("#tabs button[data-tab]").forEach(b=>on(b,!!p&&b.dataset.tab===p[0]));
 	document.querySelectorAll(".view .sub [data-s],.view [data-sec26]").forEach(b=>on(b,!!R&&!!b.closest("#v-"+p[0])&&(b.dataset.s===R[0]&&!b.dataset.sec26||b.dataset.sec26===R[1])));}
 {const _r=renderPage;renderPage=function(){const r=_r.apply(this,arguments);try{mark281();relight281(300);}catch(e){}return r;};const _t=renderTop;renderTop=function(){const r=_t.apply(this,arguments);try{mark281();}catch(e){}return r;};}
@@ -50848,10 +50849,10 @@ function why282(b,no){const t=b.textContent.trim(),d=b.dataset,c=cash282();if(d.
 	const p=d.p282!=null?+d.p282:(V282.buy.test(t)||no&&/^\$/.test(t))&&!V282.no.test(t)?amt107(t.replace(/\$[\d,.]+[kKmM]?\s*\/\s*(?:mo|week|day).*/,"")):null;if(p&&p>c)return money(Math.ceil(p-c))+" short";if(!no)return "";
 	const tip=[d.tip,b.title,d.how107].filter(Boolean).join(". ").replace(/<[^>]*>/g," ");if(!tip)return "";
 	for(const x of parse107(tip)){const f=V282.need[x.k];if(x.k==="money"){if(x.n&&x.n>c)return money(Math.ceil(x.n-c))+" short";continue;}let ok=false;try{ok=x.n!=null&&NEED107[x.k].ok&&NEED107[x.k].ok(x.n);}catch(e){}if(f&&!ok)return x.n==null&&/^(?:respect|fear|honour|cred|image|level|loy)$/.test(x.k)?"":f(x.n);}
-	const s=tip.replace(/^[🔒\s]+/u,"").split(/[.;]\s|\s—\s/)[0].trim().replace(/\.$/,"");return s.length<=26?s:"";}
+	const s=tip.replace(/^[🔒\s]+/u,"").split(/[.;]\s|\s—\s/)[0].trim().replace(/\.$/,"");return /^“.*is not ready yet$/.test(s)?"🔒 Not yet":s.length<=26?s:"";}
 function state282(R){if(!R||!G||MAPWIN)return;const L=[];R.querySelectorAll(".buy:not([data-s282]),.btn62.no282:not([data-s282]),.btn.gold:not([data-s282])").forEach(b=>{b.dataset.s282=1;if(b.matches(".nt282,.dc72,.r:not(.no282)"))return;
 	const no=b.classList.contains("no282")||b.disabled||b.getAttribute("aria-disabled")==="true",w=why282(b,no);if(!no&&!w)return;b.classList.add("no282");if(!w||b.childElementCount)return;
-	const t=b.textContent.trim(),v=t.split(/\s*[·$(]|\s\d/)[0].trim();if(t.toLowerCase().includes(w.toLowerCase()))return;b.dataset.l282=t;b.textContent=v&&v.length<=14?v+" · "+w:w;L.push([b,w]);if(!b.dataset.tip&&!b.title)b.dataset.tip=t+".";});L.filter(([b])=>b.offsetWidth&&b.scrollWidth>b.clientWidth+2).forEach(([b,w])=>{b.textContent=w;});}
+	const t=b.textContent.trim(),v=t.split(/\s*[·$(]|\s\d/)[0].trim();if(t.toLowerCase().includes(w.toLowerCase()))return;b.dataset.l282=t;b.textContent=v&&v!=="—"&&v.length<=14?v+" · "+w:w;L.push([b,w]);if(!b.dataset.tip&&!b.title)b.dataset.tip=t+".";});L.filter(([b])=>b.offsetWidth&&b.scrollWidth>b.clientWidth+2).forEach(([b,w])=>{b.textContent=w;});}
 {const _f=fit71;fit71=function(t){if(!BUSY71&&!MAPWIN&&G)try{state282(document.querySelector("#v-"+t));}catch(e){console.warn("v282",e);}return _f.apply(this,arguments);};}
 {const _l=locks107;locks107=function(R){const r=_l.apply(this,arguments);try{state282(R);}catch(e){console.warn("v282",e);}return r;};}
 const DO282={
@@ -51153,6 +51154,70 @@ function day283x(day){const V=v283Fix();Object.keys(V.dn).forEach(k=>{const x=V.
 		if(L.length&&tw+td)V.lost[L[0].key]={n:Math.min(4,tw+td),d:day};
 		V.rep.unshift({id:"b"+(++V.n),d:day,by:0,f:m.f,dist:m.dist,at:short22(c.hustler)+"'s corner",w:"",win:lost?0:1,us:Math.round(M.reduce((s,n)=>s+man262(CREWSTATS[n]?n:"",q),0)),th:Math.round(men*man262("",S.q)),L:M,hurt,dead,men,td,tw,boss:"",known:1,cash:0,kg:0,fear:Math.round(((G.rep.fear||0)-fe)*10)/10,heat:0,x:[],u:[u0,pct283(m.dist,"bone17")],t:[t0,pct283(m.dist,m.f)],rel:[rel,Math.round(relOf(m.f))]});if(V.rep.length>40)V.rep.length=40;}}catch(e){console.warn("v283 push",e);}return r;};}
 /* ===================== end v283 ===================== */
+/* ===== v284: the street ranks a city · upgrades and rooms of a building in a pop-up ===== */
+let Z284=null;
+function v284Fix(){if(!G.v284||typeof G.v284!=="object")G.v284={};if(!G.v284.w)G.v284.w={};return G.v284;}
+function traps284(c){const n=setN37();return (G.own||[]).filter(o=>(o.k==="trap"||o.k==="safe"&&((n.get(o.id)||0)>0||ltOf37(o)))&&unit28(o.dist).city===c);}
+function wait284(){const R=G.b17r22||{};return (R.lt||[]).filter(rk22ok);}
+function waitOf284(c){const n=c==="Los Angeles"?wait284()[0]:v284Fix().w[c];return rk22ok(n)?n:"";}
+function link284(){if(!G||!G.v37||!G.b17r22)return;const V=v284Fix(),R=G.b17r22,hust=n=>G.sc24.crews.some(c=>c.hustler===n);
+	cities43c().forEach(c=>{traps284(c).filter(o=>o.k==="trap"&&!ltOf37(o)).forEach(o=>{const n=c==="Los Angeles"?wait284().find(x=>crewStatus(x)==="idle"||hust(x)):rk22ok(V.w[c])&&(crewStatus(V.w[c])==="idle"||hust(V.w[c]))?V.w[c]:"";
+		if(!n)return;quiet13(()=>setLt37(o.id,n));if(ltOf37(o)===n){R.lt=R.lt.map(x=>x===n?"":x);if(V.w[c]===n)delete V.w[c];}});});
+	if(!cmdOf37()){const n=(R.set||[]).find(x=>rk22ok(x)&&(crewStatus(x)==="idle"||hust(x)));if(n){quiet13(()=>setCmd37(n));if(cmdOf37()===n)R.set=R.set.map(x=>x===n?"":x);}}}
+function put284(k,id,n){if(!n)return false;if(!G.crew.includes(n)&&!word129(n,"crew"))return false;const V=v284Fix(),R=G.b17r22;
+	const w=crewStatus(n)!=="idle"&&!G.sc24.crews.some(c=>c.hustler===n)?pull129(n):"";if(w){toast(wait129(n,w));return false;}
+	if(k==="crown"){do43c("crown",id,n);return true;}
+	R.set=R.set.map(x=>x===n?"":x);R.lt=R.lt.map(x=>x===n?"":x);Object.keys(V.w).forEach(c=>{if(V.w[c]===n)delete V.w[c];});
+	if(k==="cmd")do43c("cmd",id,n);
+	else if(k==="lt"){const o=own37(id);if(!o)return false;Object.keys(G.v37.lt).forEach(x=>{if(x!==id&&G.v37.lt[x]===n){const p=own37(x);if(p)quiet13(()=>setLt37(x,""));}});do37("lt",[id,n]);}
+	else if(id==="Los Angeles"){const i=R.lt.findIndex(x=>!rk22ok(x));quiet13(()=>b17Assign22("lt",i<0?R.lt.push("")-1:i,n));link284();}
+	else{V.w[id]=n;link284();}
+	return true;}
+function free284(k,id){const V=v284Fix(),R=G.b17r22;if(k==="crown")do43c("crown",id,"");else if(k==="cmd")do43c("cmd",id,"");else if(k==="lt"){quiet13(()=>setLt37(id,""));}
+	else if(k==="old"){R.set=R.set.map(x=>x===id?"":x);R.lt=R.lt.map(x=>x===id?"":x);}
+	else if(id==="Los Angeles"){const n=waitOf284(id);R.lt=R.lt.map(x=>x===n?"":x);}else delete V.w[id];
+	try{SC37=null;}catch(e){}renderAll();}
+const RK284={crown:["👑","City Crown","Recruit pool +5, Street Cred +1 a month."],cmd:["🏅","Set Commander","Every crew of the city +3%, recruit pool +4."],lt:["🥈","Lieutenant","The crews of the house +5%, one more recruit a month."],wait:["🥈","Lieutenant","Takes over the first trap house here by itself."]};
+function rows284(){const out=[];cities43c().forEach(c=>{out.push({k:"crown",id:c,c,w:"",n:crown43c(c)});out.push({k:"cmd",id:c,c,w:"",n:cmd43c(c)});const T=traps284(c);
+		T.forEach(o=>out.push({k:"lt",id:o.id,c,w:nm29(o),o,n:ltOf37(o)}));const n=waitOf284(c);if(!T.length||n)out.push({k:"wait",id:c,c,w:"",n});});
+	const R=G.b17r22,used=new Set(out.map(x=>x.n).filter(Boolean));[...new Set([...R.set,...R.lt])].filter(n=>rk22ok(n)&&!used.has(n)).forEach(n=>out.push({k:"old",id:n,c:"",w:"",n,s:R.set.includes(n)?1:0}));return out;}
+function pick284(k,id){const o=k==="lt"?own37(id):null,D=RK284[k],back=()=>{const m=$("#modal");m.classList.remove("on");renderAll();};
+	seat98({id:"rk284|"+k+"|"+id,ic:D[0],title:D[1]+" — "+esc(o?nm29(o):id),sub:"Bone 17",role:"lead",put:n=>put284(k,id,n),after:back},"");}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest?e.target:null;if(!t||!G)return;let b;
+	if((b=t.closest("[data-r284]"))){const [k,...a]=b.dataset.r284.split("|");pick284(k,a.join("|"));}
+	else if((b=t.closest("[data-f284]"))){const [k,...a]=b.dataset.f284.split("|"),id=a.join("|"),x=rows284().find(y=>y.k===k&&y.id===id);if(x&&x.n)ask98(short22(x.n)+" steps down?","The seat is empty after this.",()=>free284(k,id),"STEP DOWN");}
+	else if((b=t.closest("[data-ho284]")))openLocation(b.dataset.ho284);
+	else if((b=t.closest("[data-up284]")))ups284(b.dataset.up284);});
+document.addEventListener("change",e=>{const s=e.target;if(s&&s.matches&&s.matches("[data-c284]")){G.ui.c284=s.value;renderPage("crew");}});
+{const _b=buyBuilding;buyBuilding=function(){const n=(G.own||[]).length,r=_b.apply(this,arguments);try{if(!MAPWIN&&(G.own||[]).length>n)link284();}catch(e){console.warn("v284",e);}return r;};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN)link284();}catch(e){console.warn("v284 day",e);}return r;};}
+{const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{if(!out.some(x=>/Bone 17|of /.test(x[1])&&/Commander|Lieutenant/.test(x[1]))){if(cmdOf37()===n)out.push(["🏅","Set Commander of Los Angeles",0]);else{const o=(G.own||[]).find(o=>ltOf37(o)===n);if(o)out.push(["🥈","Lieutenant · "+nm29(o),0]);}}}catch(e){}return out;};}
+function ups284(id,no){const o=own52(id);if(!o)return;const N=UP52.length,n=Object.values(o.up||{}).filter(x=>x.done).length,back=()=>est52("o:"+id);
+	const m=pop62("ups284:"+id,{ic:"🗝️",kick:esc(o.L.n),title:"UPGRADES "+n+" / "+N,w:1640,cls:"up284",body:upCol87(o),foot:null},no),re=()=>ups284(id,1);
+	m.querySelector("#alClose").onclick=back;
+	m.querySelectorAll("[data-ug86]").forEach(b=>b.onclick=()=>{G.ui.ug86=b.dataset.ug86;re();});
+	m.querySelectorAll("[data-up86]").forEach(b=>b.onclick=()=>{do52("up",id,b.dataset.up86);if(!MAPWIN)re();});}
+function open284(p,l){const R=p.querySelector(".bfr39b");if(!R)return;Z284=l?{id:fid284(p),l}:null;R.querySelectorAll(".bxr39b").forEach(x=>x.classList.toggle("op284",!!l&&x.dataset.l284===l));R.classList.toggle("has284",!!l&&!!R.querySelector(".op284"));}
+function fid284(p){const b=p.querySelector('[data-ba39b]'),m=b&&/\|([^|]+)/.exec(b.dataset.ba39b||"");return m?m[1]:"";}
+function small284(p){if(!p||!p.classList.contains("bf39b"))return;const R=p.querySelector(".bfr39b");if(!R)return;R.classList.add("z284");p.classList.add("p284");const rail=p.querySelector(".rl114");
+	const ub=rail&&[...rail.querySelectorAll('.bt114[data-ba39b^="up|"]')][0];
+	R.querySelectorAll(".bxr39b").forEach(x=>{const t=((x.querySelector(".bxl39b")||{}).textContent||"").trim(),l=t.replace(/^\S+\s+/,""),ic=t.split(/\s+/)[0],B=[...x.querySelectorAll(".bx39b,.bx91")];x.dataset.l284=l;
+		if(ub&&/^Upgrades/.test(l)){x.classList.add("hd284");if(!ub.dataset.n284){ub.dataset.n284=1;ub.classList.remove("h122");ub.classList.add("ub284");const o=bfOwn39b(fid284(p)),k=o&&UPG38[o.k];ub.innerHTML="⬆ UPGRADES"+(k?` <b>${B.filter(b=>!b.classList.contains("add")).length} / ${Array.isArray(k)?k.length:Object.keys(k).length}</b>`:"");rail.prepend(ub);}return;}
+		const em=x.querySelector(".em87b");if(em&&rail&&!rail.querySelector(".em284")){const b=document.createElement("button");b.type="button";b.className="bt114 em284"+(em.classList.contains("on")?" on":"");b.innerHTML="🚨 EMERGENCY";b.onclick=()=>em.click();const c=rail.querySelector("#alClose,.sl45239");rail.insertBefore(b,c||null);}
+		let miss=0,n=0;const pz=[...x.querySelectorAll(".pz122")];x.querySelectorAll(".vac122").forEach(b=>{miss+=+(/\d+/.exec(b.textContent)||[1])[0];});
+		if(pz.length)n=pz.reduce((s,z)=>{const m=/(\d+)\s*\/\s*(\d+)/.exec(z.textContent);return [s[0]+(m?+m[1]:0),s[1]+(m?+m[2]:0)];},[0,0]).join(" / ");
+		else n=B.filter(b=>!b.matches(".add,.gc87b,.em87b,.fl87b,.em284")&&!/CONNECT/.test(b.textContent)).length;
+		let z=x.querySelector(".z284");if(!z){z=document.createElement("button");z.type="button";z.className="z284";z.onclick=e=>{e.stopPropagation();open284(p,x.dataset.l284);};x.prepend(z);const c=document.createElement("button");c.type="button";c.className="x284";c.textContent="✕";c.onclick=e=>{e.stopPropagation();open284(p,"");};x.appendChild(c);}
+		z.dataset.z284=l;const h=`<i>${ic}</i><b>${esc(l)}</b><em>${n}</em>${miss?`<u>${miss} missing</u>`:""}`;if(z.innerHTML!==h)z.innerHTML=h;});
+	if(!R.dataset.z284){R.dataset.z284=1;R.addEventListener("click",e=>{if(e.target===R)open284(p,"");});}
+	if(Z284&&Z284.id===fid284(p)&&!R.classList.contains("has284"))open284(p,Z284.l);}
+{const _d=deco122;deco122=function(){const r=_d.apply(this,arguments);try{small284($("#modal .pop.bf39b"));}catch(e){console.warn("v284 file",e);}return r;};}
+{const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);try{small284(P);}catch(e){console.warn("v284 file",e);}return r;};}
+{const _o=openLocation;openLocation=function(){Z284=null;return _o.apply(this,arguments);};}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!Z284)return;const p=$("#modal.on .pop.bf39b");if(p&&p.querySelector(".has284")){e.stopImmediatePropagation();e.preventDefault();open284(p,"");}},true);
+{const _f=find117;find117=function(R){const e=_f.apply(this,arguments);if(e||!R)return e;const p=$("#modal.on .pop.p284");if(!p)return e;
+	for(const s of [].concat(R.sel||[]))if(typeof s==="string"){const x=document.querySelector(s),w=x&&x.closest(".bxr39b");if(w&&w.dataset.l284&&!w.classList.contains("op284")){open284(p,w.dataset.l284);return _f.apply(this,arguments);}}return e;};}
+/* ===================== end v284 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -57858,6 +57923,8 @@ body.v47 #toast:not(#_):not(#_){max-width:var(--tw281)!important;flex-direction:
 .fr188.lk282{display:block}.fr188.lk282 .lockbox{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2)}
 #mapui .kv span,#dpanel .kv span,.wp75 .kv span{color:var(--ink2)}
 .ac82>u:not(#_),.yn83.y:not(#_){background:linear-gradient(#d7b777,#b28c4e);color:#251811;border-color:var(--l4)}.ac82:is(.no,.lk)>u:not(#_){background:linear-gradient(#4b4845,#363432);color:#d9d3c8}
+#modal .co114 .of62 .c62 .hb107:not(#_){width:1.9em;min-width:0;overflow:hidden;white-space:nowrap;text-align:left;letter-spacing:.6em}
+.cc34.more34:not(#_),.pg96 .nx96:not(#_):not(#_){background:var(--card);color:var(--ink2);border-color:var(--l2)}
 /* end v282 css */
 /* v283: the gangs' corner crews — the list in the district, the corner, the attack, the battle report */
 .gc283{border-bottom:1px solid var(--l1)}
@@ -57898,6 +57965,33 @@ body.v47 #toast:not(#_):not(#_){max-width:var(--tw281)!important;flex-direction:
 #wh108{flex-wrap:wrap;justify-content:flex-end;max-width:min(560px,calc(100vw - 40px))!important}
 #wh108 .tx108{flex:1 1 calc(100% - 90px);min-width:0}#wh108 .tx108 span{white-space:normal}
 /* end v283 css */
+/* v284: ranks a city, rooms and upgrades in a pop-up */
+.cs284{margin:0 0 var(--s2)}
+.es52.v87 .pg52{grid-template-columns:420px minmax(0,1fr)}
+.es52 .ub52{margin-left:auto;align-self:center;white-space:nowrap}
+#modal .es52 .hd52{padding-right:230px}#modal .es52 .hd52 .pr52{padding-right:var(--s3)}
+.up284 .c3-87{border:0;background:none;padding:0}.up284 .uh87{display:none}
+.up284 .ul87{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);overflow:visible}
+.up284 .ug87 .chip.on{background:#6e2027}
+.bfr39b.z284{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.bfr39b.z284 .bxr39b:not(.op284){display:block;padding:0;margin:0;width:auto;border:0;background:none;min-height:0;grid-column:auto}
+.bfr39b.z284 .bxr39b:not(.op284)>:not(.z284),.bfr39b.z284 .hd284,.bfr39b .op284>.z284,.bfr39b.z284 .em87b{display:none!important}
+button.z284{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:var(--s2);width:100%;height:100%;min-height:74px;padding:var(--s2) var(--s3);text-align:left;cursor:pointer;color:var(--ink);background:var(--panel2);border:1px solid var(--l2);border-radius:var(--r2);font-family:var(--serif,Georgia),serif}
+button.z284:hover{border-color:var(--l4)}
+button.z284 i{font-style:normal;font-size:calc(22px)}button.z284 b{font-size:calc(19px);line-height:1.1}button.z284 em{white-space:nowrap;font-style:normal;font-weight:700;font-size:calc(24px);color:#e6c65a}
+button.z284 u{grid-column:2/4;text-decoration:none;font-size:calc(17px);color:#ff9d90}
+.bfr39b.has284::before{content:"";position:absolute;inset:0;background:#000b;z-index:40}
+.bfr39b.z284 .op284{position:absolute;left:6%;right:6%;top:8%;z-index:41;display:flex!important;flex-direction:column;align-items:stretch;gap:var(--s3);padding:var(--s4)!important;max-height:84%;overflow:auto;border:1px solid var(--l4)!important;border-radius:var(--r3);background:var(--card)!important}
+.bfr39b.z284 .op284 .bxl39b{font-size:calc(26px)!important;color:#e6c65a}.bfr39b.z284 .op284 .bxs39b{zoom:1.35}
+.x284{position:absolute;right:var(--s3);top:var(--s3);width:46px;height:46px;font-size:calc(20px);cursor:pointer;color:var(--ink);background:var(--b2);border:1px solid var(--l2);border-radius:50%}
+#modal .rl114:not(#_):not(#_) .ub284{display:flex!important;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap;min-height:44px;zoom:1.2!important}#modal .rl114 .ub284 b{display:inline;margin:0 0 0 auto;zoom:1!important;font-size:inherit!important;white-space:nowrap}#modal .rl114 .em284{border-color:var(--l5);color:#ff9d90}
+#modal .up284 .ug87 .chip{font-size:calc(20px)!important;padding:var(--s2) var(--s4)}#modal .up284 .ht62 h3{font-size:calc(26px)!important}
+#modal .pop.p284 .nd122{zoom:1.15!important;margin-bottom:0}#modal .pop.p284 .rg114{display:none}#modal .pop.p284 .air239{height:auto}
+#modal .pop.p284 .mb114{gap:var(--s2)}#modal .pop.p284 .rl114:not(#_):not(#_) .bt114{min-height:36px;padding-top:0;padding-bottom:0}#modal .pop.p284 .rl114:not(#_):not(#_) .bt114[data-s114]{min-height:46px;padding-top:var(--s1);line-height:1.05}#modal .pop.p284 .pi114 .im181{height:290px!important}#modal .pop.p284 .rl114:not(#_):not(#_) .ub284{flex:0 0 auto!important;height:44px!important}#modal .pop.p284 .bfr39b .bxr39b:not(.op284):not(#_){padding:0}#modal .pop.p284 .rl114{gap:var(--s1)}
+#modal .es52 .ub52{font-size:calc(22px);padding:var(--s2) var(--s4);cursor:pointer}
+@media (max-height:1290px){#modal .pop.p284 .pi114 .im181{height:230px!important}#modal .pop.p284 .rl114:not(#_):not(#_) .bt114{min-height:32px}}
+#modal .pop.l266 .of62 .who62 small{white-space:normal}
+/* end v284 css */
 </style>
 </body>
 </html>

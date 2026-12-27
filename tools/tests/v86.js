@@ -45,7 +45,7 @@ ok(r.got===r.n&&r.x===3&&r.after===2,"an HQ holds every class and several teams 
 r=await p.evaluate(()=>{const o=G.v52.own[0];G.ui.t52="up";G.ui.ug86="def";est52("o:"+o.id);const M=$("#modal"),pn=M.querySelector(".pn52");
 	const g=UG86.map(x=>UP52.filter(U=>grp86(U[0])===x[0]).length);const fit=pn.scrollHeight<=pn.clientHeight+2;
 	const d0=st86(o).d;const U=UP52.find(U=>U[0]==="walls");do52("up",o.id,"walls");const run=!!(o.up&&o.up.walls);if(run){o.up.walls.d1=0;o.up.walls.done=1;}const d1=st86(o).d;
-	$('#modal [data-ug86="atk"]')&&$('#modal [data-ug86="atk"]').click();const atk=G.ui.ug86;return {n:UP52.length,g,fit,run,d0,d1,atk};});
+	est52("o:"+o.id);$("#modal [data-up284]").click();$('#modal [data-ug86="atk"]')&&$('#modal [data-ug86="atk"]').click();const atk=G.ui.ug86;return {n:UP52.length,g,fit,run,d0,d1,atk};});
 ok(r.n===42&&r.g.every(x=>x>0),"42 upgrades in four groups: Defence · Attack · Cover · The business ("+r.g.join(",")+")");
 ok(r.fit,"the biggest group fits the tab without scrolling");ok(r.run&&r.d1>r.d0,"Fortified walls raise defence ("+r.d0+" → "+r.d1+")");ok(r.atk==="atk","the group buttons switch");
 await shot("up");
@@ -85,9 +85,9 @@ ok(r.N&&r.go==="hq86","a coming threat is a Needs-you card");ok(r.open&&r.t52===
 /* 10. letting an HQ sends the teams home */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");const o=G.v52.own[3];if(!teams86(o).length){G.cash=Math.max(G.cash,1e6);ACT86.hire(o.id,"door");}const n=teams86(o).length;ACT52.use(o.id,"rent");   /* v138: the HQ may have lost its teams on the way (an unpaid month, a hit) — the check is about letting */const m=teams86(o).length;ACT86.hire(o.id,"door");return {n,m,h:teams86(o).length,isHQ:isHQ86(o)};});
 ok(r.n>0&&r.m===0&&r.h===0&&!r.isHQ,"a let HQ sends its teams home and takes no new ones "+JSON.stringify(r));
-/* 11. a month of play, the page and the Our HQs page */
-r=await p.evaluate(()=>{for(let i=0;i<40;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");manage("ops","HQs");const a=$$("#v-ops .hc86").length;manage("crew","Our HQs");const t=$("#v-crew").textContent;return {a,our:/HQ/.test(t)};});
-ok(r.a===4,"after 40 days the HQ page still shows the four HQs");ok(r.our,"Family & Crew › Social life › Our HQs opens");
+/* 11. a month of play, the page and the Homes abroad page */
+r=await p.evaluate(()=>{for(let i=0;i<40;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");manage("ops","HQs");const a=$$("#v-ops .hc86").length;manage("crew","Homes abroad");const t=$("#v-crew").textContent;return {a,our:/HOMES ABROAD/i.test(t)};});
+ok(r.a===4,"after 40 days the HQ page still shows the four HQs");ok(r.our,"Family & Crew › Social life › Homes abroad opens");
 await p.evaluate(()=>manage("ops","HQs"));await p.waitForTimeout(200);await shot("page");
 /* 12. an old save without v86 */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v86;(g.v52.own||[]).forEach(o=>delete o.hq86);const u=upgrade(g)||g;const keep=G;G=u;let d=0,err="";try{d=st86(G.v52.own[0]).d;manage("ops","HQs");}catch(e){err=e.message;}const c=$$("#v-ops .hc86").length;G=keep;manage("ops","HQs");
