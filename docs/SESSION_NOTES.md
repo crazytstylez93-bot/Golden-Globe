@@ -4290,3 +4290,20 @@ On v266 he answered with pictures: the letters were larger but things lay over e
 - Walked: 137 pages and 143 pop-ups, no page errors. The last pop-up with rows of buttons was the seat picker (6 → 8 people on the screen).
 - Measured: the first court took 2 s to open (the pop-up fitter measured the whole drawing up to ten times); it sets its own size now, 0.2 s. The drawing of twelve faces is the rest.
 - Traps: `.in77` is `display:contents`, so it has no height of its own (ask its children); a click inside a page made it fit itself again, which removed the bar with the open list; a jury test needs `kind="murder"` only at the moment the trial starts (else v251 sends Luis to the death sentence); the pop-up of `dec68raw` can cover a page in a test: stub it; move the mouse away before a click, a hover text can lie over the button.
+
+### v281 — faults and the first hour
+
+His review of v280, version 1 of 2: thirteen faults and nine points of the first hour; what each became stands in `docs/CODE_MAP.md` (v281) and `docs/BACKLOG.md`. A new player can now follow one button from the first hire to the first crew without free money. The pay window is tested for every row of `DEAL72` by building its button, drawing it again behind the window and pressing OK.
+
+### v282 — words, colours and places
+
+His review of v280, version 2 of 2: button colours with the reason on the button, plain words, directions that exist, no empty pages on day 1. A new check in `v282.js` reads every "Tab › Page › Section" in the file and asks for the page.
+
+### v283 — attack a corner crew
+
+A click on a gang's corner in a district opens its crew; three ways to attack, a battle report, answers of the gang. All of it stands on the crews of v39, the strength of v262 and the moves of v138. The full run of v281 was stopped after 44 of 420 results (over an hour, three side by side), a second one after 23 of 267: he finds the checking far too slow. **There was no full run for v281 to v284.**
+
+### v284 — ranks a city, upgrades in a pop-up
+
+Two pictures of his: the fixed list of ten street ranks, and an HQ file with a column that ran off the screen. Ranks now follow the cities and the trap houses; every building file keeps one screen, its rooms and upgrades open as pop-ups. **Tests:** its own (26, at 1440 and 1200) and 55 older ones about what it touches. **Found by them:** four faults of v281 and v282 (see the code map; the worst: a page jumped to another section while the first step waited) and one of v284 itself (the alert's wave could not find a guard seat behind a button). **Trap:** `resolve26` looks like a question but writes. **Still red, as on v280:** v211 (two legends hidden), v66 (the officials' card reaches past the edge at 1440), v48 (overlap counts), v47 (a map sign under the frame at 1440); v78 (the Sunday Mass panel scrolls 17 px); v273 and v32 are about speed and fail under load. **Not run:** the other 210 tests.
+**The war plan** (his Word file) was checked against the code and stands in `docs/WAR_PLAN.md`.

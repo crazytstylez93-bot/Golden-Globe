@@ -17,7 +17,7 @@
 //    (its text names own_h24, house268, a trap house or gangCount) gets that house back in every new game, on the same spot. v268.js plays the real start: Luis alone.
 // 7. A BUTTON IN A DROP-DOWN (Session 123, v280). Filter rows became drop-downs. When a test clicks a button that stands in a closed list, the list is
 //    opened first with a real click on its own button, as a player does; then the test's click goes on as it was.
-const HOUSE = (() => { try { const f = process.argv[1] || ""; return !/v(268|133b)\.js$/.test(f) && /own_h24|house268|k===.trap.|k:.trap.|gangCount|G\.own\[0\]|pops111/.test(require("fs").readFileSync(f, "utf8")); } catch (e) { return false; } })();
+const HOUSE = (() => { try { const f = process.argv[1] || ""; return !/v(268|281|284|133b)\.js$/.test(f) && /own_h24|house268|k===.trap.|k:.trap.|gangCount|G\.own\[0\]|LA_OWN\(\)|pops111/.test(require("fs").readFileSync(f, "utf8")); } catch (e) { return false; } })();
 const trap268 = () => {
   let last = null;
   setInterval(() => { try {

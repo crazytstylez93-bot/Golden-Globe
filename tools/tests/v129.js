@@ -102,7 +102,7 @@ r=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={};c
 	o.gold=C.filter(c=>c.dataset.kc129==="gd").length;return o;});
 T(r.sec==="Lieutenants"&&r.hh.length===3&&/THE LIEUTENANTS/.test(r.hh[0])&&/WHO CAN BE MADE A LIEUTENANT/.test(r.hh[1])&&/SETS THAT NEED/.test(r.hh[2]),"Lieutenants: the three parts — "+r.hh.join(" · "));
 T(r.row3&&r.n>=6,"the candidates stand three a row ("+r.n+" on the view)");T(r.chk&&/^(gd)*g*n*$/.test(r.cls.replace(/gd/g,"G").replace(/G/g,"gd"))&&r.legend,"gold first, then green, then not ready, each coloured by its needs: "+r.cls);
-T(r.col[0]==="rgb(240, 207, 106)"||r.gold===0,"a gold card has a gold edge ("+r.gold+" on the view)");T(r.col[1]==="rgb(127, 174, 76)"&&r.col[2]==="dashed","a green card has a green edge, a card that is not ready a dashed one");
+T(r.col[0]==="rgb(230, 201, 138)"||r.gold===0,"a gold card has a gold edge ("+r.gold+" on the view)");T(r.col[1]==="rgb(111, 174, 85)"&&r.col[2]==="dashed","a green card has a green edge, a card that is not ready a dashed one");
 T(/MAKE LIEUTENANT/.test(r.btn[0]||"")&&r.btn[1]==="👑 BY MY WORD","a ready card says MAKE LIEUTENANT, the other 👑 BY MY WORD");T(r.over<=2&&r.small===0,"one view, no small print (over "+r.over+")");
 await p.mouse.move(1200,1300);await shot("lieutenants");
 r=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={};let v=document.querySelector("#v-crew");
@@ -120,7 +120,7 @@ r=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={};A
 	o.open=[...v.querySelectorAll(".sob122")].map(b=>b.dataset.sob122+":"+b.className.replace(/\s+/g," "));o.seat=!!v.querySelector('[data-sw122="city|Los Angeles"]');
 	const c=C[0],bt=c&&c.querySelector("[data-mk129]"),n=bt&&bt.dataset.mk129.split("|")[1];o.where=bt&&bt.dataset.mk129.split("|")[2];const set=ltSets122().find(x=>x.lt===n);if(bt)bt.click();await W(600);
 	o.cmd=soCmd122("Los Angeles")===n;o.left=!set||ltOf37(set.o)!==n;o.rung=rung50(n,"b");v=document.querySelector("#v-crew");const sc=v.querySelector(".sc129.sob122");o.card=!!sc&&sc.dataset.sob122==="city|Los Angeles";o.lines=sc?sc.querySelectorAll(".sol122").length:0;
-	o.none=[...v.querySelectorAll(".cn129.cut122 .kc129")].every(c=>!c.querySelector("[data-mk129]"))&&/every city has its commander/.test(v.textContent);o.ok=/Every city we work in has its Set Commander/.test(v.textContent);o.over=over71(v);
+	o.none=[...v.querySelectorAll(".cn129.cut122 .kc129")].every(c=>!c.querySelector("[data-mk129]"))&&/every city has its commander/i.test(v.innerHTML);o.ok=/Every city we work in has its Set Commander/.test(v.textContent);o.over=over71(v);
 	sc.querySelector("[data-sob122b]").click();await W(400);const P=document.querySelector("#modal .pop.so122p");o.pop=!!P&&/BY CITY/.test(P.textContent)&&P.querySelectorAll("[data-soo122]").length===3;$("#modal").classList.remove("on");$("#modal").innerHTML="";STK32.length=0;
 	v.querySelector(".sc129 [data-scx122]").click();await W(350);o.ask=/STEP DOWN/.test(document.querySelector("#modal").textContent);o.noPop=!document.querySelector("#modal .pop.so122p");$("#modal").classList.remove("on");$("#modal").innerHTML="";STK32.length=0;return o;});
 T(r.hh.length===3&&/THE SET COMMANDERS/.test(r.hh[0])&&/WHO CAN BE MADE A COMMANDER/.test(r.hh[1])&&/CITIES THAT NEED A COMMANDER/.test(r.hh[2]),"Commanders: the same three parts — "+r.hh.join(" · "));

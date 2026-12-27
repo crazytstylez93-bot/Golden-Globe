@@ -386,7 +386,76 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v280 (Session 123): **a real court and drop-downs** (his four points of 2026-12-27): see `docs/DECISIONS.md`.
 - v279 (Session 123): **no lag under the mouse.** Measured with a real mouse on the map (7 levels), 100 pages and 94 pop-ups, in a new game and in a huge one; the causes were drawing, not thinking: see `docs/SESSION_NOTES.md`.
 
-## Proposed for v281 — the list of a second check (27 Dec 2026, given by the owner; made on v278, not verified here yet)
+## v281 and v282: the review of v280 (the owner, 2026-12-27; replaces every earlier list of this review)
+
+His words: "Two versions, in this order. It comes from a review of v280. Check each point first, then fix it. This replaces all earlier lists of this review." Tests: "the version's own test and its group while working, the full run once at the end of each version."
+
+### VERSION 1 (v281): faults and the first hour
+**A. Faults**
+1. Pay window (deal72): if the day changes while it is open, the button behind it is redrawn and OK does nothing (`if(!b||!document.contains(b))return;`). The purchase must go through, or say why not. Test with the clock running, for every kind of purchase.
+2. Pay window: text 22 px, the price large.
+3. Esc closes every pop-up, except a story choice.
+4. Clock hint: "Press x1 to start time", not the forward arrow.
+5. Deals: "at once" and "first payment" must match the real delivery and payment dates.
+6. Money breakdown: name loans, goal rewards and hires, under the account that paid. A loan is not profit.
+7. Monthly Overview: shows money spent and also "Nothing booked yet this month". Both must read the same books.
+8. Monthly briefing: "San Diego needs you" shows Santiago de los Caballeros.
+9. HQ Market: homes abroad say USA ("Mondello, USA", "Blloku, USA"). Show the real city and country.
+10. Level names: legal levels 1 to 4 are all "Local Businessman". Locks must say "Legal level 1 (you have 0)". Same for Underworld.
+11. Beater compact sedan: $1,650 a month in the Codex, $1,800 in the Fleet Shop. One source.
+12. Cut off: second skill in By Job, last row of buttons in Meeting Rooms, icons and numbers in the Street Crews boxes. Buttons "Theirfile" and "StreetWar" lost their space.
+13. Card "A new continent: North America" at the first trap house: Luis already lives there.
+
+**B. The first hour**
+1. One large NEXT button, always in the same place at the bottom right: the current step or the reward that waits. It replaces the target and the compass in the top bar.
+2. GO opens the right page and lights up the exact button. Step 3 (first kilo) opens the Deal Book, step 7 (scout) opens a rival spot.
+3. Goal rewards show amounts, not only icons. The money help names rewards that are waiting.
+4. Recruit: people you can hire now come first. Words with the skill icons.
+5. Buy a house: choose the district on the city map. House types show price, rent, room and heat. Ask the place once.
+6. The game opens on the Los Angeles map. The World panel never covers Los Angeles. The empty right side gets a list of what we own: houses, crews, deals, with their state. A click opens it.
+7. The Build tab of a district starts with building.
+8. Everything that takes time says when: "Ready 30 Nov", "1 kg arrives 7 Dec".
+9. Picture cards never cover tabs or buttons, and go away by themselves.
+
+### VERSION 2 (v282): words, colours and places — BUILT (2026-12-27)
+**C. Button colours.** Gold = you can do it. Grey = locked or too expensive, with the reason on the button ("Respect 3", "$400 short"). Red = danger only. The "more" bars are neutral. HIRE looks the same on every page.
+
+**D. Wording**
+- Remove from the screen: "(CALIFORNIA file)", the "proposed / file" column, "4 fictional catalog tiers", "since v..." and "[PROPOSED]".
+- "161 in The Well - floor 100" -> "161 available"; "18 more power takes the place" -> "18 power to pass them"; The Bench: "reads Medicine" -> "Skill: Medicine"; "Ports, Borders & Roads10 ranks - top:" -> "Ports, Borders & Roads".
+- The Plug, the ladder: say what the numbers are (kg a month, Underworld name needed).
+- Alert "Needs you" -> name the thing.
+- Grammar: "a Agriculture", "a Ornamental", "1 holding CEOs".
+- One name for one thing: drop point / stash; Evidence Ledger / The Crime Book; Our HQs / Our homes abroad; The Feed / Front Pages.
+- Map panel: the title "Reputation here" is almost invisible.
+
+**E. Directions**
+- The info icon beside a page title says in 1-2 sentences what you do there, not which tabs it has. Worst: Jobs, Quests, Cases, Loans & Stocks, Social life, Bone 17.
+- Old page names in Codex > How to Play, in the map panel ("Underworld > The Plug") and in these TUTOR texts: ops|Production, ops|Catalogue, ops|Business, ops|Research, codex|Vehicles, under|Who's Who, under|Relations, fin|Real Estate & Investments, fin|Loans & Investments, fin|Banks Abroad, logistics|Sea & Air Routes, main|The frame, main|Who sits for it.
+- HOW for Respect points to "Luis - the five traits": that page does not exist.
+- Add a check that every written way "Tab > Sub > Section" is a page that exists.
+
+**F. Places**
+- Crew Progression Tracker: from Drug Prices to People.
+- Almost empty pages on day 1 (Branch League, Rats, Asks & Tasks and others): a picture, one line and one button, like Dirty Cash and The List.
+- Non-Profits: show the same lock once at the top, not six times.
+
+<!-- superseded 2026-12-27 by the list above -->
+
+## v283: a gang's corner crews can be clicked and attacked (the owner, 2026-12-27, Session 123) — BUILT (2026-12-27)
+
+In his words: *"I also want to be able to click these gangs corner crews and get a pop up of each corner crew with their location and strenght statistics and chose to attack them (all pop ups) (we should get rewards from that of course and a battle report) Chose to sneak, drive by or noisy (each ones gets a bonus and the crew skills make the results better, we can get people hurt or lose and of course this has influence, and also the same on our side and their side)"* (screenshot: district panel › Build › "Street crews — open corners 1 / 14": Bloods 4 corners, Florencia 13 3 corners, …).
+
+1. A row of a gang in "Street crews" opens a pop-up: one card a corner crew, with its street, its people and its strength.
+2. On a card: ATTACK → choose who goes and how: sneak, drive-by, noisy. Each way has its own bonus; the skills of the people sent make it better.
+3. People get hurt or are lost on both sides; it moves influence on both sides.
+4. Rewards and a battle report. All of it in pop-ups.
+Builds on what is there (one strength scale `man262`, job results v262–v265); comes after v282.
+
+## SUPERSEDED (2026-12-27): proposed for v281 — the list of a second check (27 Dec 2026, given by the owner; made on v278, not verified here yet)
 **Faults.** (1) Step 3 "first kilo" is a dead end: GO opens The Plug, where every cartel is locked; the kilo is in the Deal Book. (2) $100,000 on day 1: "Collect all" pays three goals for the family's own shops. (3) Monthly Overview contradicts itself (spent $161,114, "Nothing booked yet"; expects $1,450, the books show about $42,000). (4) By Job was cut off — seen whole in v280. (5) Step 7 "scout" opens the world map, not the district. (6) How to Play and some ⓘ texts name old pages. (7) One car, two running costs ($1,650 in the Codex, $1,800 in Fleet Shop).
 **New player.** The top bar says "Nothing needs you" while a first step and rewards wait; the compass has no word on it; GO does not light the button to click; Raids shows a house in Cuba first; all 9 tabs are open from day 1.
 **Doubles.** What to do next (six places) → The Path on the next 15 steps; two sets of chapters → six become "Story" in Codex › Story; Conquest + Master Plans → one page a city; Quests, Contracts, Asks & Tasks → one list with a drop-down; Monthly Overview goes; Codex tables link to the working pages; Roster, Wall, Rolodex, Codex › People → Roster with a view drop-down. Old links keep working.
+
+## The war: War Room, Ongoing Wars, Claimed Turf (the owner, 2026-12-27, Session 123) — PLAN CONFIRMED, NOT BUILT
+The whole plan with his two additions (goals behind a button, green and red; the War Room in a window of its own for the second monitor): **`docs/WAR_PLAN.md`**. Five versions, only on his word. Read its section 0 first.

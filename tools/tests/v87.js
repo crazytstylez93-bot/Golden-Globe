@@ -21,15 +21,15 @@ r=await p.evaluate(()=>{const want={trap:["watts","sla","compton"],safe:["sla","
 	return out;});
 const ids=r;ok(["trap","safe","wh","lab","front"].every(k=>ids[k]),"a trap house, safe house, warehouse, lab and front ("+JSON.stringify(ids)+")");
 /* 1. the HQ popup: the estate's tabs, no Upgrades tab, the upgrades as a column on the right */
-r=await p.evaluate(()=>{const L=market52().filter(l=>isLA52(l)).slice(0,2);L.forEach(l=>ACT52.buy(l.id));$("#modal").classList.remove("on");const o=G.v52.own[0];G.ui.t52="up";est52("o:"+o.id);const M=$("#modal"),P=M.querySelector(".es52");
-	const tabs=[...M.querySelectorAll("[data-tb52]")].map(x=>x.dataset.tb52),col=M.querySelector(".c3-87"),cr=col&&col.getBoundingClientRect(),cards=[...M.querySelectorAll(".uc87")];
-	const cut=cards.some(c=>{const a=c.getBoundingClientRect();return a.bottom>cr.bottom+2||a.right>cr.right+2;});const w=P.getBoundingClientRect().width;
+r=await p.evaluate(()=>{const L=market52().filter(l=>isLA52(l)).slice(0,2);L.forEach(l=>ACT52.buy(l.id));$("#modal").classList.remove("on");const o=G.v52.own[0];G.ui.t52="up";est52("o:"+o.id);const M=$("#modal"),P=M.querySelector(".es52"),noCol=!M.querySelector(".c3-87"),v87=P.classList.contains("v87"),w=P.getBoundingClientRect().width;
+	const tabs=[...M.querySelectorAll("[data-tb52]")].map(x=>x.dataset.tb52);M.querySelector("[data-up284]").click();const col=M.querySelector(".c3-87"),cr=col&&col.getBoundingClientRect(),cards=[...M.querySelectorAll(".uc87")];
+	const cut=cards.some(c=>{const a=c.getBoundingClientRect();return a.bottom>cr.bottom+2||a.right>cr.right+2;});
 	const chips=M.querySelectorAll(".c3-87 [data-ug86]").length;const bt=M.querySelector(".c3-87 [data-up86]");const k=bt&&bt.dataset.up86;if(bt)bt.click();const built=!!(o.up[k]);
 	M.querySelector('.c3-87 [data-ug86="atk"]').click();const atk=G.ui.ug86==="atk"&&$$("#modal .uc87").length===UP52.filter(U=>grp86(U[0])==="atk").length;
-	return {tabs,v87:P.classList.contains("v87"),col:!!col,n:cards.length,cut,w,chips,built,atk,t52:G.ui.t52,sec:tabs.includes("sec")};});
+	return {tabs,v87,col:!!col&&noCol,n:cards.length,cut,w,chips,built,atk,t52:G.ui.t52,sec:tabs.includes("sec")};});
 ok(!r.tabs.includes("up")&&r.sec&&["desc","rooms","feat","staff","area"].every(t=>r.tabs.includes(t)),"the HQ popup keeps Description · Rooms · Features · Staff · Areas · Security and drops Upgrades ("+r.tabs.join(", ")+")");
-ok(r.col&&r.v87&&r.chips===4&&r.n>=10&&!r.cut,"the upgrades sit in a column on the right, grouped, all "+r.n+" cards in view");
-ok(r.w>1700,"the popup is wider ("+Math.round(r.w)+" px)");ok(r.built,"BUILD in the column starts the upgrade");ok(r.atk,"the group chips switch the column");
+ok(r.col&&r.v87&&r.chips===4&&r.n>=10&&!r.cut,"the upgrades sit behind one button, in a pop-up (v284), grouped, all "+r.n+" cards in view");
+ok(r.w>1700,"the popup is wider ("+Math.round(r.w)+" px)");ok(r.built,"BUILD in the pop-up starts the upgrade");ok(r.atk,"the group chips switch the pop-up");
 await p.evaluate(()=>{G.ui.ug86="def";est52("o:"+G.v52.own[0].id);});await p.waitForTimeout(300);await shot("hq");
 /* 2. the HQ page: no Rental properties, no Building upgrades */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");manage("ops","HQs");const v=$("#v-ops");const a=!!v.querySelector('[data-hqx86]');manage("ops","Upgrades");const b=!!$("#v-ops .hq86");return {a,b,tab:G.ui.tab};});
@@ -118,7 +118,7 @@ ok(r.esc_&&r.dest===0,"a safe house shows ESCAPE CARS instead of routes");ok(r.r
 await p.waitForTimeout(200);await shot("safe");
 /* 13. every file of each kind fits the view */
 r=await p.evaluate(ids=>{const out={};Object.entries(ids).forEach(([k,id])=>{$("#modal").classList.remove("on");openLocation(id);pop105();/* v267: the fit of the next frame */const P=$("#modal .pop.bf39b");const a=P.getBoundingClientRect();
-	const rows=[...P.querySelectorAll(".bxr39b")];out[k]={n:rows.length,fit:a.bottom<=innerHeight+1&&a.top>=-1,cut:rows.some(x=>x.getBoundingClientRect().bottom>a.bottom)};});$("#modal").classList.remove("on");return out;},ids);
+	const rows=[...P.querySelectorAll(".bxr39b")];out[k]={n:rows.length,fit:a.bottom<=innerHeight+1&&a.top>=-1,cut:rows.some(x=>x.getBoundingClientRect().bottom>a.bottom)&&![P,...P.querySelectorAll("*")].some(e=>e.scrollHeight>e.clientHeight+40&&/auto|scroll/.test(getComputedStyle(e).overflowY))/* v275: large text, the file scrolls */};});$("#modal").classList.remove("on");return out;},ids);
 ok(Object.values(r).every(x=>x.fit&&!x.cut),"every file fits the view: "+Object.entries(r).map(([k,x])=>k+" "+x.n+" rows").join(", "));
 /* 14. a month runs */
 r=await p.evaluate(()=>{let e="";try{for(let i=0;i<35;i++){G.t+=1;dayTick(Math.floor(G.t));}}catch(x){e=x.message;}$("#modal").classList.remove("on");return e;});ok(!r,"35 days run"+(r?": "+r:""));

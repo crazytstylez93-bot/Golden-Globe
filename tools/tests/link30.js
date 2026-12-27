@@ -28,7 +28,7 @@ await go("ops","Street","Street Lines");const d0=await p.evaluate(()=>{$("#modal
 ok("Open page redrew on a new day",await p.evaluate(d0=>AR30.d!==d0,d0));
 // 4. month end: top bar brackets, top earners, monthly goals
 await p.evaluate(()=>{G.playing=0;const c=G.sc24.crews[0];if(c)c.earnM=5000;let k=0;while(dateOf(Math.floor(G.t)+1).d!==1&&k++<40){G.t+=1;dayTick(Math.floor(G.t));}G.t+=1;dayTick(Math.floor(G.t));renderTop();$('#modal').classList.remove('on');});
-ok("Top bar shows last month",await p.evaluate(()=>/\/mo\)/.test($("#sDirty").textContent)));
+ok("Top bar shows last month",await p.evaluate(()=>document.querySelectorAll("#info47 .pm28").length===2/* v274: the amount; its ▲ ▼ comes from the CSS */));
 ok("Top earner crowned after the month",await p.evaluate(()=>topCrews28().size>0));
 // 5. CEO and Padrone show on the building file
 await p.evaluate(()=>{const s=G.hold22.owners[0];const f=G.own.find(o=>o.k==="front");if(f&&s)holdPut22(f.id,s.id);const id=padNew29("Sal Greco");const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");G.v29.pad[t.id]=id;openLocation(t.id);});
