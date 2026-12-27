@@ -40,7 +40,7 @@ T(r.r.by[B.fr].mo==="🎀"&&r.r.by[B.lab].mo==="📦"&&r.r.by[B.safe].mo==="🚧
 T(r.hq.mo===null&&r.r.by[B.hq].mo===""&&r.r.by[B.fr].ti.length>15,"3 no mark where nothing happened; a mark says what it is (“"+r.r.by[B.fr].ti.slice(0,70)+"”)");
 // 4. clicks
 const ctr=sel=>p.evaluate(sel=>{const e=document.querySelector(sel);if(!e)return null;const q=e.getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2];},sel);
-let xy=await ctr(`#st179 [data-st179="${B.t0}"] .lit179`);await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(600);
+await p.evaluate(()=>{const e=$("#rc112");if(e)e.remove();});let xy=await ctr(`#st179 [data-st179="${B.t0}"] .lit179`);await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(600);
 r=await p.evaluate(()=>{const o={modal:$("#modal").classList.contains("on"),txt:$("#modal").textContent.slice(0,200)};cl179();return o;});
 T(r.modal,"4 a click on a lit building goes through the mark to the pin: its file opens");
 xy=await ctr(`#st179 [data-mo179="${B.fr}"] circle`);await p.evaluate(()=>{const e=$("#rc112");if(e)e.remove();/* v260: the opening story's receipt may still lie over the map */selectDistrict("wat",true);});await p.waitForTimeout(500);xy=await ctr(`#st179 [data-mo179="${B.fr}"] circle`);await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(600);

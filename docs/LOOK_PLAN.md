@@ -1,4 +1,4 @@
-# The look in two sessions (both built: session A v272, session B v274)
+# The look in two sessions (both built: session A v272, session B v274; the sizes below are superseded by v275, 2026-12-26: golden rule 29)
 
 He sent design tips of another AI (hierarchy, spacing, cards, type, gold, feedback, design tokens) and asked for an opinion and a split over two sessions. Golden rules 28 to 31 stand above every line here: **no text ever gets smaller than 14 px.** A label steps back by colour, never by size.
 

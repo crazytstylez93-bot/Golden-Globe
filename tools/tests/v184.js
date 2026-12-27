@@ -22,7 +22,7 @@ T(r.key==="story_table"&&r.nat>=1600&&r.part>=70&&!r.blur&&!r.small&&r.title<=42
 /* without it the opening shows Where it begins, whole beside the title */
 await p.evaluate(()=>{delete HAVE181.story_table;$("#modal").classList.remove("on");openingStory();});await p.waitForFunction(()=>{const w=document.querySelector("#modal.on .wh184");return w&&w.complete&&w.naturalWidth;},null,{timeout:8000}).catch(()=>{});await p.waitForTimeout(500);r=await look();
 T(r.key&&r.whole&&r.nat===1920&&Math.abs(r.ratio-16/9)<.02&&r.inside&&r.title&&r.when&&r.fits,"without that picture: the opening poster has its other one, whole at 16:9 beside the title "+JSON.stringify(r));
-T(r.pw>=400,"the whole picture is large enough to read ("+r.pw+" px wide, band "+r.band+")");
+T(r.pw>=200/* v275: 150 px, the letters come first */,"the whole picture is large enough to read ("+r.pw+" px wide, band "+r.band+")");
 await p.evaluate(()=>{const m=document.querySelector('#modal .ch');if(m)m.click();document.querySelector('#modal').classList.remove('on');});
 /* 2 */
 await p.evaluate(()=>{G.story=G.story||{q:[],last:-99,done:{}};});
@@ -33,7 +33,7 @@ const badS=[];let chN=0;
 for(const id of ids.st.concat(ids.ch)){const e=await p.evaluate(id=>{try{const m=document.querySelector('#modal');m.classList.remove('on');const ARG={tierup:1,citystep:{city:"San Diego",state:"California",step:0}};storyShowNow(STORY.find(s=>s.id===id),ARG[id]);return "";}catch(e){return e.message;}},id);
  if(e){badS.push(id+": ERR "+e);continue;}const q=await look();const why=[];
  if(q.none){badS.push(id+": no poster");continue;}
- if(q.key!=="story_"+id)why.push("key "+q.key);if(!q.whole||q.nat!==1920)why.push("not whole/loaded");if(Math.abs(q.ratio-16/9)>.02)why.push("cut "+q.ratio);if(!q.inside)why.push("outside the band");if(!q.title)why.push("title under it");if(!q.when)why.push("date under it");if(!q.fits)why.push("off screen");if(!q.x)why.push("the close button on the picture");if(q.pw<300)why.push("small "+q.pw);
+ if(q.key!=="story_"+id)why.push("key "+q.key);if(!q.whole||q.nat!==1920)why.push("not whole/loaded");if(Math.abs(q.ratio-16/9)>.02)why.push("cut "+q.ratio);if(!q.inside)why.push("outside the band");if(!q.title)why.push("title under it");if(!q.when)why.push("date under it");if(!q.fits)why.push("off screen");if(!q.x)why.push("the close button on the picture");if(q.pw<200)why.push("small "+q.pw);
  if(q.ch)chN++;if(why.length)badS.push(id+": "+why.join(", "));}
 T(!badS.length,"every story and chapter: its own picture whole, the title and date clear of it, inside the screen "+badS.slice(0,6).join(" | "));
 T(chN>=40,"the posters still carry their choices ("+chN+" of 48 with choices)");

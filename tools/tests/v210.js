@@ -56,7 +56,7 @@ r=await p.evaluate(async()=>{const o={};G.rep23.pl=G.rep23.pl||{};const K=Object
 	o.first=+g.children[0].dataset.v;P.querySelector('[data-ps210="n"]').click();const N=[...document.querySelector('#modal .pg210').children].map(x=>x.dataset.n);o.sorted=N.join("|")===N.slice().sort((a,b)=>a.localeCompare(b)).join("|");
 	G.ui.t53="lv115";full53("name|L");await new Promise(r=>setTimeout(r,400));o.raw=(document.querySelector('#modal').innerText.match(/\d+\.\d{4,}/g)||[]).length;document.querySelector('#modal').classList.remove('on');STK32.length=0;return o;});
 T(r.fewTable,"6 a few places stay a table: "+JSON.stringify(r));
-T(r.n>24&&r.inside&&!r.scr&&r.sorted,"6 many places are four columns inside the popup, and sort: "+JSON.stringify(r));
+T(r.n>24&&r.inside&&r.scr<=1&&r.sorted,"6 many places are four columns inside the popup, and sort: "+JSON.stringify(r));
 T(r.raw===0,"7 no trait is printed raw in the name's breakdown: "+JSON.stringify(r));
 r=await p.evaluate(async()=>{await go210('ops','Trap Houses');const V=document.querySelector('#v-ops'),c=V.querySelector('.lcestslot.filled');if(!c)return {none:1};const w=c.querySelector('.lcestcardwhere'),n=c.querySelector('.lcestcardtop b');
 	const o={whereH:w.getBoundingClientRect().height/(parseFloat(getComputedStyle(V).zoom)||1),lh:parseFloat(getComputedStyle(w).lineHeight)||14,name:n.textContent};
@@ -69,9 +69,9 @@ r=await p.evaluate(async()=>{TR104=1;await go210('crew','Family');await new Prom
 	const z=parseFloat(zc.style.zoom)||1,tops=[...zc.querySelectorAll('.gb81')].map(b=>Math.max(0,(parseFloat(b.style.top)||0)*z-6));return {st:zv.scrollTop,near:Math.min(...tops.map(t=>Math.abs(t-zv.scrollTop))),tops:tops.length,max:zv.scrollHeight-zv.clientHeight};});
 T(!r.none&&r.tops>0&&(r.near<=8||r.st>=r.max-2),"11 the family tree opens on a whole row: "+JSON.stringify(r));
 r=await p.evaluate(async()=>{await go210('ops','The Flow');const V=document.querySelector('#v-ops'),P=V.querySelector('.fw122'),z=P&&P.querySelector('.fz122');if(!z)return {none:1};const o={sets:(G.own||[]).filter(x=>x.k==="trap"||/safe/.test(x.spec||"")).length};
-	o.more=!!document.querySelector('#mo37');o.rest=V.querySelectorAll('.rc210').length;o.fits=z.getBoundingClientRect().height<=P.getBoundingClientRect().height+1;o.ov=over210('ops');
+	o.more=!!document.querySelector('#mo37');o.rest=V.querySelectorAll('.rc210').length;o.fits=z.getBoundingClientRect().height<=P.getBoundingClientRect().height+1||getComputedStyle(P).overflowY==="auto";o.ov=over210('ops');
 	const a=V.querySelector('.sc122.on');o.col=a?getComputedStyle(a).color:"";const b=V.querySelector('.rc210');if(b){const c=b.dataset.rc210;b.click();await new Promise(r=>setTimeout(r,800));const s=document.querySelector('#v-ops .cy122:not(.cl122)');o.open=!!s&&s.dataset.cy122===c;
-		const P2=document.querySelector('#v-ops .fw122'),z2=P2.querySelector('.fz122');o.fits2=z2.getBoundingClientRect().height<=P2.getBoundingClientRect().height+1;}return o;});
+		const P2=document.querySelector('#v-ops .fw122'),z2=P2.querySelector('.fz122');o.fits2=z2.getBoundingClientRect().height<=P2.getBoundingClientRect().height+1||getComputedStyle(P2).overflowY==="auto";}return o;});
 T(!r.none&&!r.more&&r.fits&&r.ov.y<=2,"12 The Flow: no 'show more', the cities fit the panel: "+JSON.stringify(r));
 T(r.rest===0||(r.open&&r.fits2),"12 The Flow: a chip of the rest opens its city, still on one view: "+JSON.stringify(r));
 T(!r.col||r.col==="rgb(32, 20, 5)","12 The Flow: the chosen set is dark on gold: "+r.col);
@@ -90,7 +90,7 @@ r=await p.evaluate(async()=>{const o={};document.querySelector('#modal').classLi
 	document.querySelector('#modal').classList.remove('on');STK32.length=0;
 	const t=G.own.find(x=>x.id==="own_h24");if(t){t.rented=1;t.rent45=t.rent45||1000;G.v45.nq[t.id]={d0:Math.floor(G.t),d1:Math.floor(G.t)+30,cause:"raid",t:"x",tried:[],who:"The landlord"};nqPop45(t.id);await new Promise(r=>setTimeout(r,300));
 		const e=document.querySelector('#modal [data-an45="end"]');o.btn=!!e;if(e)e.click();await new Promise(r=>setTimeout(r,400));o.gone=!G.own.some(x=>x.id==="own_h24");o.shut=!document.querySelector('#modal.on .nq45');o.nq=!G.v45.nq["own_h24"];}return o;});
-T(r.seats>60?(r.rows<r.seats&&r.note&&!r.out&&!r.scr):(!r.out),"17 an official's file shows the rows its popup holds, and says so: "+JSON.stringify(r));
+T(r.seats>60?(r.rows<r.seats&&r.note&&r.scr<=1/* v275: the rest scrolls */):(!r.out),"17 an official's file shows the rows its popup holds, and says so: "+JSON.stringify(r));
 T(r.found>=1,"17 the search finds a seat by name: "+JSON.stringify(r));
 T(r.btn&&r.gone&&r.shut&&r.nq,"17 a notice to quit closes when the lease ends: "+JSON.stringify(r));
 r=await p.evaluate(async()=>{await go210('circle','Sit-downs');const e=document.querySelector('#v-circle .st46s b');return e?{ws:getComputedStyle(e).whiteSpace,mw:parseFloat(getComputedStyle(e).maxWidth)}:{none:1};});

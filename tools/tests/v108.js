@@ -21,7 +21,7 @@ r=await tick();T(!r.on,"nothing in a page's first seconds");
 await ago(0,4500);r=await tick();T(r.on&&r.g==="page","a first visit: THIS PAGE ("+r.g+")");
 const first=await p.evaluate(()=>first108(TUTOR["ops|Labs"]));T(r.t===first&&first.length<=210&&/^Your labs/.test(first),"the page's tutorial, first sentence ("+first.slice(0,60)+"…)");
 r=await p.evaluate(()=>{const e=$("#wh108").getBoundingClientRect(),d=$("#dock47").getBoundingClientRect(),v=$(".view.page.on").getBoundingClientRect();return {e:e.toJSON(),gapDock:d.left-e.right,overPage:e.top<v.bottom-2&&e.left<v.right,tx:parseFloat(getComputedStyle($("#wh108 .tx108 span")).fontSize),btn:$$("#wh108 [data-w108]").length};});
-T(r.gapDock>=4&&!r.overPage,"left of the clock, under the page ("+Math.round(r.gapDock)+" px from the dock)");T(r.tx>=15&&r.e.height<=76,"one line of readable text ("+r.tx+" px, "+Math.round(r.e.height)+" px high)");T(r.btn===3,"SHOW ME · GOT IT · ✕");
+T(r.gapDock>=4&&!r.overPage,"left of the clock, under the page ("+Math.round(r.gapDock)+" px from the dock)");T(r.tx>=14&&r.e.height<=140/* v275: the frame is drawn 2.15 times as large */,"one line of readable text ("+r.tx+" px, "+Math.round(r.e.height)+" px high)");T(r.btn===3,"SHOW ME · GOT IT · ✕");
 await p.screenshot({path:'shots/v108_page.png'});
 await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(500);r=await p.evaluate(()=>({on:!!$("#wh108.on"),hl:!!$(".hl107"),b:($("#hl107b.on")||{}).textContent||""}));
 T(!r.on&&r.hl&&/tutorial/i.test(r.b),"SHOW ME lights the page's ⓘ ("+r.b.trim()+")");

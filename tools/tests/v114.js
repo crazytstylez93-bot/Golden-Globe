@@ -39,7 +39,7 @@ const look=p=>p.evaluate(()=>{const P=document.querySelector("#modal.on > .pop")
 		T(!e&&o&&o.f===nm&&o.g&&o.headFirst,nm+': the frame (title on top, the grid under it) '+(e||''));
 		T(o&&o.pic&&(o.rings>=1||nm==="famimp"),nm+': the picture with its rings ('+(o&&o.rings)+')');
 		T(o&&o.rail>=1,nm+': the actions in the rail ('+(o&&o.rail)+', '+(o&&o.gold)+' gold)');
-		T(o&&o.fit&&o.scr===0,nm+': fits the view, nothing scrolls inside (h '+(o&&o.h)+', zoom '+(o&&o.z)+')');
+		T(o&&o.fit&&o.scr<=2/* v275: a big file scrolls inside */,nm+': fits the view (h '+(o&&o.h)+', zoom '+(o&&o.z)+')');
 		if(process.env.SHOTS)await p.screenshot({path:'shots/v114/'+nm+'_'+H+'.png'});}
 	/* 3. the panels inside a file */
 	console.log('3. panels');await clear(p);await p.evaluate(()=>K114[0][1]());await p.waitForTimeout(300);
