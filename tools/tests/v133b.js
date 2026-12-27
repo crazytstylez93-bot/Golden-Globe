@@ -9,7 +9,7 @@ const shot=async n=>{try{fs.mkdirSync(path.join(__dirname,'shots'),{recursive:tr
 await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof TIPS133B!=='undefined');await p.waitForTimeout(1500);
 for(let i=0;i<6;i++){const c=await p.$('#modal.on .ch');if(!c)break;await c.click();await p.waitForTimeout(350);}
 const go=async(t,s)=>{await p.evaluate(([t,s])=>{pause();document.querySelectorAll('.x112').forEach(x=>x.click());manage(t,s);},[t,s]);await p.waitForTimeout(700);};
-const tip=()=>p.evaluate(()=>{const t=document.querySelector('#tip');return t&&t.style.display==='block'?t.textContent:'';});
+const tip=()=>p.evaluate(()=>{const l=document.querySelector('#tip280:popover-open');if(l)return l.textContent;const t=document.querySelector('#tip');return t&&t.style.display==='block'?t.textContent:'';});
 let r;const names133b=r=>r.all||[];
 
 console.log("1. The meeting rooms");

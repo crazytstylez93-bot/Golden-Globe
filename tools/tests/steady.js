@@ -15,6 +15,8 @@
 //    A page.goto that leaves a running game, or a new page after a save the test wrote, lays that store down itself first, for the same reason as in 4.
 // 6. THE OLD FIRST TRAP HOUSE (Session 123, v268). Until v268 a new game owned "own_h24", a trap house on Florence Ave. A test that opens its crews there
 //    (its text names own_h24, house268, a trap house or gangCount) gets that house back in every new game, on the same spot. v268.js plays the real start: Luis alone.
+// 7. A BUTTON IN A DROP-DOWN (Session 123, v280). Filter rows became drop-downs. When a test clicks a button that stands in a closed list, the list is
+//    opened first with a real click on its own button, as a player does; then the test's click goes on as it was.
 const HOUSE = (() => { try { const f = process.argv[1] || ""; return !/v(268|133b)\.js$/.test(f) && /own_h24|house268|k===.trap.|k:.trap.|gangCount|G\.own\[0\]|pops111/.test(require("fs").readFileSync(f, "utf8")); } catch (e) { return false; } })();
 const trap268 = () => {
   let last = null;
@@ -70,7 +72,7 @@ const dress = async (ctx) => {
       if (all) await pg.addInitScript(([id, o]) => { try { if (sessionStorage.getItem(id)) return; sessionStorage.setItem(id, "1"); localStorage.clear(); Object.keys(o).forEach((k) => localStorage.setItem(k, o[k])); } catch (e) {} }, [id, all]);
       return rl(...x);
     };
-    const gt = pg.goto.bind(pg);
+    const gt = (u, o) => pgo(u, { timeout: 120000, ...(o || {}) }), pgo = pg.goto.bind(pg);/* a page load takes 10 s and more on a busy machine */
     pg.goto = async (...x) => {
       for (const q of ctx.pages()) {
         const all = await q.evaluate(async (me) => { if (!window.__own113) { if (!me || typeof G === "undefined" || !G || (typeof MAPWIN !== "undefined" && MAPWIN)) return null; try { await SQ31; } catch (e) {} try { UNLOAD31 = 1; save(true); } catch (e) {} } const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; }, q === pg).catch(() => null);
@@ -78,6 +80,13 @@ const dress = async (ctx) => {
       }
       return gt(...x);
     };
+    const open280 = async (h) => {
+      const b = await h.evaluateHandle((e) => { const p = e.closest && e.closest(".dp280"); return p && p._h280 && !p.matches(":popover-open") ? p._h280 : null; }).catch(() => null), el = b && b.asElement();
+      if (el) { await el.click(); await pg.evaluate(() => new Promise((q) => setTimeout(q, 120))); }
+    };
+    const one = pg.$.bind(pg), all280 = pg.$$.bind(pg), hand = (h) => { if (h && !h.__o280) { h.__o280 = 1; for (const k of ["click", "hover"]) { const f = h[k].bind(h); h[k] = async (...x) => { await open280(h); return f(...x); }; } } return h; };
+    for (const k of ["click", "hover"]) { const f = pg[k].bind(pg); pg[k] = async (sel, ...x) => { const h = await one(sel).catch(() => null); if (h) { await open280(h); h.dispose().catch(() => {}); } return f(sel, ...x); }; }
+    pg.$ = async (...x) => hand(await one(...x)); pg.$$ = async (...x) => (await all280(...x)).map(hand);
     if (!pg.opener) return;
     let ready = null;
     const wait = () => ready || (ready = pg.opener().then((o) => o ? pg.waitForFunction(() => { try { return !!G; } catch (e) { return false; } }, null, { timeout: 60000 }) : null).catch(() => {}));

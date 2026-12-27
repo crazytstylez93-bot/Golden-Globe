@@ -59,8 +59,8 @@ r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||150));con
 T(r.s&&r.h===0,"STAGES is one drop-down (the chips hidden)");T(r.only&&r.all,"Only X and All stages work");T(r.e>0,"empty stages shrink ("+r.e+")");T(r.four===4,"the four boxes stay");
 /* 9. Recruit */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||150));const o={};manage("crew","Recruit");await w();const t=$("#v-crew [data-rl104]");o.t=!!t;
-	o.hid=$$("#v-crew .st77.lk").length&&$$("#v-crew .st77.lk").every(x=>x.offsetParent===null);if(t){t.click();await w();o.open=$$("#v-crew .st77.lk").some(x=>x.offsetParent!==null);$("#v-crew [data-rl104]").click();await w();}
-	o.first=(()=>{const a=[...$$("#v-crew .rs77 > *")].filter(x=>x.offsetParent);const i=a.findIndex(x=>x.matches("[data-rl104]"));return i>=0&&a.slice(0,i).every(x=>!x.matches(".lk"));})();return o;});
+	o.hid=$$("#v-crew .st77.lk").length&&$$("#v-crew .st77.lk").every(x=>x.offsetParent===null);const dd=$("#v-crew .dd280[data-dd280=src77]");if(dd)dd.click();await w();if(t){t.click();await w();o.open=$$("#v-crew .st77.lk").some(x=>x.getClientRects().length>0);$("#v-crew [data-rl104]").click();await w();}
+	o.first=(()=>{const a=[...$$("#v-crew .rs77 .dp280 > *")].filter(x=>x.getClientRects().length);const i=a.findIndex(x=>x.matches("[data-rl104]"));return i>=0&&a.slice(0,i).every(x=>!x.matches(".lk"));})();return o;});
 T(r.t&&r.hid,"the locked sources fold into one tile");T(r.open,"the tile opens them");T(r.first,"the open sources come first");
 /* 10. the tree */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||300));showTab("map");await w(100);manage("crew","Family");await w();const zv=$("#v-crew .fy53 .zv53");const o={z:G.ui.fz53};
