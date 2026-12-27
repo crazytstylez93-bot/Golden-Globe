@@ -11,6 +11,11 @@ The owner's plan, second edition, 27 December 2026 (his file `WAR_ROOM_PLAN_1.do
 
 **How the second window is built (from what the game has):** the map window does this already (`MAPWIN`, `openMapWindow()`, `MAP47`, `CMDS`, `PAR75`): the main window owns the state and the clock, the second one shows it and sends commands. The war window is a third kind of page on the same road: a button ⧉ on the War Room, every action a row in `CMDS`, every pop-up of the war (targets, planner, goals, letters) opens in the window where he clicks. Closed, the War Room is a normal page again. Both windows are tested, as golden rule 13 asks for the map.
 
+**Two sessions, not five [DECIDED, 27 December 2026: "we will do the war in two session"].** The five versions of section 12 stay as the order of the work:
+
+- **Session 1 (v285):** first measure (does paying beat fighting, how fast comes Respect), then versions 1 and 2: claims, goals, exhaustion, letters, truce, peace; leaders, stars, five clicks, allies; the War Room and its own window.
+- **Session 2 (v286):** versions 3, 4 and 5: the hunt, corner fights, driving a gang out, balance and the book of wars.
+
 **What changed in the game since the plan was written (it names v280):**
 
 - The first war version is the next free number after v284, not v281.

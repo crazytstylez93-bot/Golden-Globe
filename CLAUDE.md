@@ -2,7 +2,7 @@
 
 A single-file HTML game: from a small-time hustler in South Los Angeles to a global cartel. You play Luis Virelli. **Bone 17** is the street arm and **La Cattedrale** is the cartel it answers to; they are separate organisations. **Virelli Cultural Holdings** is the legal face.
 
-**Loaded into every step. Keep it near 20 KB**. A version's code map goes into `docs/CODE_MAP.md`; here only a recipe, a trap or a working rule, one line each.
+**Loaded into every step: keep it short.** A version's code map goes into `docs/CODE_MAP.md`; here only recipes, traps and rules, one line each.
 
 ## First thing every request
 
@@ -30,8 +30,9 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 | The **map** or its frame | 7, 8, 13 | — | v47, v53, v75, v104, v106, v176-v179 | both windows: `v75`, `mw28`, the version's test |
 | **Alerts**, Needs you | §3 an alert names the thing | `docs/ALERTS.md` | v64, v117 | `v117` |
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93, v257-v259 | `v260`, `v259`, `v258`, `v257`, `v112`, `v113`, `v93` |
-| **Jobs** (heists, raids, contracts), **rivals' moves**, the war | 4 | `docs/WAR_PLAN.md` (not built) | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251, v261–v265, v283 | group `jobs` |
+| **Jobs** (heists, raids, contracts), **rivals' moves**, the war | 4 | `docs/WAR_PLAN.md` | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251, v261–v265, v283 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144, v276-7 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
+| **Music** (artists, the label) | — | `docs/MUSIC_PLAN.md` | — | — |
 | **The look** | 11, 21, 28–31 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256, v266, v267, v274, v275, v282 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
@@ -45,7 +46,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 `GOLDEN_GLOBE.html` is the single game file. **Its name never changes.**
 
 - `docs/reference/vespara/VESPARA_GALAXY_DATA.html`: a **look reference only**; never edit it.
-- Every task modifies it **in place** with exact-string patches from a script file. No copies.
+- Every task modifies it **in place** with patches from a script file. No copies.
 - Works from `file://`. Pictures live in `images/`, never embedded; player pictures in IndexedDB.
 
 ## How the file is built
@@ -126,7 +127,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 ## Verification
 
-- Headless Chromium (Playwright is there), open `file:///…/GOLDEN_GLOBE.html` at 2560×1440, click the opening story away (`#modal .ch`), check for page errors on every tab and sub-tab. Wait with `typeof G`, never `window.G`.
+- Headless Chromium (Playwright is there), open `file:///…/GOLDEN_GLOBE.html` at 2560×1440, click the opening story away (`#modal .ch`), check for page errors on every page. Wait with `typeof G`, never `window.G`.
 - A test game: `G.cash`, `G.rep`, `buyBuilding(spec,dist)` (then `o.ready=0`), `startLine`, `v10Buy`, `prjJoin`, then days with `G.t+=1; dayTick(Math.floor(G.t))`.
 - The map window: `openMapWindow()` → `ctx.waitForEvent('page')`. Golden rule 13: check both (`v75.js`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
@@ -136,7 +137,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 ## Standing rules
 
 - **LA RETE** (golden rule 19): every new person goes into an existing location, linked to its organisation, contacts, cargo, missions, deals and family tree; when the owner types LA RETE, run the LA RETE check.
-- **English only.** Read for intent. Commit and push to the work branch; merge only when he asks. A tool fails twice: stop, say so.
+- **English only.** Commit and push to the work branch; merge only when he asks. A tool fails twice: stop, say so.
 - The 7 Word-file folders are the source of truth for data (`pandoc -t gfm --wrap=none` into the scratchpad, then grep). `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look — never trace it or use the real city seal.
 - Every page: the Bribes & Law pattern (filters, cards, sortable sticky tables, green/red buttons) and one ⓘ (`TUTOR`). No grey small print; a box = name + state, explanations in a hover or ⓘ of 1–2 sentences (rules 28–31). Filters and number cards fold into one toolbar line (v77). A long list = a search field and "+ more" (`more266`). A main tab always opens on its first sub-tab. Lists of the same kind share one layout, a deal runs until stopped (v243), a long bar under a list is a chip in the title row.
 - Everything owned has 📍; panels and files link back with `manage()`.
