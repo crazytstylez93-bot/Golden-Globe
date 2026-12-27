@@ -4,11 +4,7 @@
 
 ## Where we are
 
-**v280 (newest, Session 123) — a real court, and drop-downs.** The court fills the screen: the judge on the bench, left the prosecutor and the family of the dead, right our lawyer and the accused, the twelve at the side **only for a murder or the federal trial**; right a panel with the buttons and whoever is clicked. New: pay the family. Filter rows on 30 pages and in pop-ups are drop-downs (`DR280`); the city map of a branch too (`python3 tools/codemap.py v280`). In `main`.
-
-**v279 (Session 123) — nothing lags under the mouse** (`python3 tools/codemap.py v279`).
-
-**v278 (Session 123):** three repairs (Lieutenants, city map names, pin).
+**v280 (newest, Session 123) — a real court, and drop-downs.** The court fills the screen: the judge on the bench, left the prosecutor and the family of the dead, right our lawyer and the accused, the twelve at the side **only for a murder or the federal trial**; right a panel with the buttons and whoever is clicked. New: pay the family. Filter rows on 30 pages and in pop-ups are drop-downs (`DR280`); the city map of a branch too (`python3 tools/codemap.py v280`). In `main`. **v279:** nothing lags under the mouse (`python3 tools/codemap.py v279`).
 
 **v276, v277 (Session 123) — the court.** Real people at every trial, what we can ask of them, eight ways to another judge, suspicion: `docs/COURT_PLAN.md`.
 
@@ -34,7 +30,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v281**. Proposed: the full battery for v261 to v280, on his word.
+**What is next: the music business, v281 to v284** (`docs/MUSIC_PLAN.md`, agreed 2026-12-27: one session a version; build only the session he names, its chapter 16). Later: his ChatGPT pictures; the full battery for v261 on, on his word.
 00. **The uncles' skills:** raise them or not? Asked, not answered.
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
