@@ -19,7 +19,7 @@ await p.evaluate(()=>{v130Fix().mig=1;G.payroll=G.payroll||{};G.v34=G.v34||{};G.
 	window.evd=(c,w,o)=>{const e=Object.assign({id:"e"+(++C17().seq),txt:"A camera saw the car",w:w||20,known:1,d:Math.floor(G.t),st:"open"},o||{});c.ev.push(e);return e;};
 	window.days=n=>{const ss=storyShow;storyShow=function(){};for(let i=0;i<n;i++){G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));}storyShow=ss;document.querySelector("#modal").classList.remove("on");};
 	window.cash=()=>Math.round(clean()+G.dirty);
-	window.trial=(n,o,kind)=>{const who=mk(n,o),c=file(kind||"robbery","sla",2);c.team=[who];delete c.sus42;for(let i=0;i<3;i++)evd(c,20);wit(c,{w:8});wit(c,{w:8,star:1});c.prog=70;c.stall=0;days(1);return c;};
+	window.trial=(n,o,kind)=>{const who=mk(n,o),c=file(kind||"robbery","sla",2);c.team=[who];delete c.sus42;for(let i=0;i<3;i++)evd(c,20);wit(c,{w:8});wit(c,{w:8,star:1});c.prog=70;c.stall=0;/* v280: a jury sits only for a murder */const k0=c.kind;c.kind="murder";days(1);c.kind=k0;return c;};
 	window.force=(p,hold)=>{V144.tr.min=p;V144.tr.max=p;V144.tr.hold=hold||0;};window.unforce=()=>{Object.assign(V144.tr,JSON.parse(JSON.stringify(TR0)));};
 	days(2);});
 
@@ -48,7 +48,7 @@ T(r.pc.join()==="10001,01000,00100,00010"&&r.al,"the cards on the file page and 
 
 console.log("2. a ripe file goes to court against one of ours");
 r=await p.evaluate(()=>{const o={},who=mk("Marco Test"),c=file("robbery","sla",2);window.C3=c.id;c.team=[who];delete c.sus42;const w1=wit(c,{w:8}),w2=wit(c,{w:8,star:1});window.W3=w1.id;c.prog=70;
-	const day=Math.floor(G.t);o.un=ripe144(c,day);o.l0=lvl143(w1,c);for(let i=0;i<3;i++)evd(c,20);o.pf=proof42(c);o.nd=need42(c);o.ripe=ripe144(c,day);o.acc=accused144(c);const al=G.alerts.length;days(1);const t=c.tr144;
+	const day=Math.floor(G.t);o.un=ripe144(c,day);o.l0=lvl143(w1,c);for(let i=0;i<3;i++)evd(c,20);o.pf=proof42(c);o.nd=need42(c);o.ripe=ripe144(c,day);o.acc=accused144(c);const al=G.alerts.length;c.kind="murder";days(1);c.kind="robbery";const t=c.tr144;
 	o.t=t?{who:t.who,fed:t.fed,jur:t.jur.length,due:t.due-t.d0,j:t.jn,jid:t.j}:null;o.st=crewStatus(who);o.tt=tt144(c);o.al=G.alerts.slice(al).some(a=>a.title==="The People v. Marco Test")||G.alerts.some(a=>a.title==="The People v. Marco Test");
 	o.judge=W2.bribes.some(x=>x.id===t.j&&x.role==="judge"&&x.scope==="c:Los Angeles");o.l1=lvl143(w1,c);o.need=needsAll64().filter(x=>x.id==="tr144:"+c.id).length;o.it=items117({id:"tr144:"+c.id}).length;
 	const h=caseDetail17(c);o.h={head:/THE COURT, THE PRESS, THE RIVALS/.test(h),nm:/The People v\. Marco Test/.test(h),jt:(h.match(/class="jt144/g)||[]).length,sk:(h.match(/data-sk144/g)||[]).length,bj:/data-bj144/.test(h),rc:/data-ct276="o~/.test(h),bl:/data-bl144=/.test(h)};
