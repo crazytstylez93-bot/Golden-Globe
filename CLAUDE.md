@@ -10,7 +10,7 @@ A single-file HTML game: from a small-time hustler in South Los Angeles to a glo
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat.
 1. Read **`HANDOVER.md`** (short).
-2. **Wait for the owner to name the task, then read only what that task needs** — the table below says what. Never read whole: `docs/CODE_MAP.md`, `docs/SESSION_NOTES.md`, `docs/DECISIONS.md`, `docs/DESIGN.md`, `docs/TABS_GUIDE.md`, `docs/OPEN_POINTS.md`, `docs/HANDOVER_ARCHIVE.md`.
+2. **Wait for the owner to name the task, then read only what that task needs** — the table below says what. Not whole: `docs/CODE_MAP.md`, `docs/SESSION_NOTES.md`, `docs/DECISIONS.md`, `docs/DESIGN.md`, `docs/TABS_GUIDE.md`, `docs/OPEN_POINTS.md`, `docs/HANDOVER_ARCHIVE.md`.
 3. After the request: the checklist in `HANDOVER.md`. A decided rule is superseded, dated, never silently deleted.
 4. **Golden rule 22:** before the report, check every promise made in the session line by line: done and how checked, or not done and why. The report opens with that list.
 
@@ -37,7 +37,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 ## Keep it cheap
 
-- **Search narrowly**: `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`.
+- **Search**: `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`.
 - **Look at 2515 × 1331.**
 
 ## Master file rule
