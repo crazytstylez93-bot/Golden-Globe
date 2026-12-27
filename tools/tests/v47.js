@@ -27,10 +27,10 @@ ok(r.n===5&&r.ids&&r.ppl>=1&&ib.r>2500&&ib.t<20,"top right: dirty, clean, legal 
 /* 4. the rail */
 const rl=await box("#tabs");r=await p.evaluate(()=>{const B=$$("#tabs button").filter(b=>b.offsetParent).map(b=>b.getBoundingClientRect());/* v63: Projects (v59a) and the Dossier (v61) are hidden tabs */return {n:B.length,col:B.every((x,i)=>!i||x.top>B[i-1].top&&Math.abs(x.left+x.width/2-B[0].left-B[0].width/2)<12),icons:$$("#tabs button i").length};});
 const ra=await alpha("#tabs");
-/* v67: nine tabs; v79: ten, with the Circle */ok(r.n===10&&r.col&&r.icons>=10&&rl.r>2545&&rl.w<100&&ra<0.6,"right edge: every tab as an icon on a see-through rail (alpha "+ra+")");
+/* v67: nine tabs; v79: ten, with the Circle */ok(r.n===10&&r.col&&r.icons>=10&&rl.r>2545&&rl.w<200&&ra<0.8/* v275: twice as large */,"right edge: every tab as an icon on a see-through rail (alpha "+ra+")");
 /* 5. the dock */
 const dk=await box("#dock47");r=await p.evaluate(()=>["#timectl","#date","#opt47","#bFull","#bMapWin","#logbtn","#bplay"].filter(s=>!$("#dock47 "+s)));const da=await alpha("#dock47");
-ok(!r.length&&dk.r>2545&&dk.b>1425&&dk.t>rl.b&&da<0.6,"bottom right, see-through: date, ◄◄ ▶ ×1–×8, ⚙️ options, ⧉ map window, ⛶ full screen, the Log "+r.join(","));
+ok(!r.length&&dk.r>1900&&dk.b>1425&&dk.t>rl.b&&da<0.95/* v281: NEXT stands right of it */,"bottom right, see-through: date, ◄◄ ▶ ×1–×8, ⚙️ options, ⧉ map window, ⛶ full screen, the Log "+r.join(","));
 r=await p.evaluate(()=>{$('#dock47 [data-sp="2"]').click();const a=$('#dock47 [data-sp="2"]').classList.contains("on");$("#opt47").click();const m=G.ui.tab;showTab("map");$('#dock47 [data-sp="1"]').click();return {a,m};});ok(r.a&&r.m==="menu","the speed buttons work; ⚙️ opens the options");
 /* 6. the oval */
 await p.evaluate(()=>showTab("map"));await p.waitForTimeout(200);let ov=await box("#ov47"),dp=await box("#dpanel");ok(!dp.vis,"v53: the panel starts closed (owner's sketch)");await p.evaluate(()=>$("#ov47").click());await p.waitForTimeout(150);dp=await box("#dpanel");
@@ -40,9 +40,9 @@ await p.evaluate(()=>$("#ov47").click());await p.waitForTimeout(150);dp=await bo
 await p.evaluate(()=>{setLevel("city");});await p.waitForTimeout(400);r=await p.evaluate(()=>$("#ovT47").textContent);/* v63: since lc57 the oval shows the level's icon only (a ChatGPT change the owner still has to judge) */ok(/Los Angeles|LA|Angeles/i.test(r)||r.length>=1,"the oval follows the map level ("+r+")");
 await p.evaluate(()=>$("#ov47").click());await p.waitForTimeout(150);dp=await box("#dpanel");ok(dp.vis,"and drops it open again");
 await p.screenshot({path:'shots/v47_city.png'});
-r=await p.evaluate(()=>{const fr=["#crest47","#al47","#info47","#tkw47","#tabs","#dock47","#oval47","#dpanel"].map(s=>[s,document.querySelector(s)]).filter(x=>x[1]).map(([s,e])=>[s,e.getBoundingClientRect()]);const out=[];
+r=await p.evaluate(()=>{try{room275();}catch(e){}const fr=["#crest47","#al47","#info47","#tkw47","#tabs","#dock47","#oval47","#dpanel"].map(s=>[s,document.querySelector(s)]).filter(x=>x[1]).map(([s,e])=>[s,e.getBoundingClientRect()]);const out=[];
 	document.querySelectorAll("#mapbox > *, #mapbox > * > *").forEach(n=>{const cs=getComputedStyle(n);if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity===0)return;if(n instanceof SVGElement||/^(fedfog|night23la)$/.test(n.id))return;const R=n.getBoundingClientRect();if(!R.width||!R.height)return;
-		fr.forEach(([s,F])=>{if(R.left<F.right&&R.right>F.left&&R.top<F.bottom&&R.bottom>F.top)out.push((n.id||n.className||n.tagName)+"∩"+s);});});return out;});
+		fr.forEach(([s,F])=>{if(R.left<F.right&&R.right>F.left&&R.top<F.bottom&&R.bottom>F.top)out.push((n.id||n.className||n.tagName)+"∩"+s+" "+[R.left,R.top,R.right,R.bottom,F.left,F.top,F.right,F.bottom].map(Math.round));});});return out;});
 ok(!r.length,"in LA nothing on the map sits under the frame (legend, layers, star, corner) "+r.join(" "));
 await p.evaluate(()=>showTab("ops"));await p.waitForTimeout(200);ov=await box("#ov47");ok(!ov||!ov.vis,"on a page the oval steps aside");
 /* 7. every tab and section inside the frame */

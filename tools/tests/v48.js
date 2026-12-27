@@ -22,10 +22,10 @@ r=await p.evaluate(()=>{showTab("fin");const h=$("#v-fin h2");const cs=getComput
 r=await p.evaluate(()=>{manage("under","Connections Board");const s=$("#v-under .bd82 svg");if(!s)return null;const tx=[...s.querySelectorAll("text")];const leg=[...$("#v-under").querySelectorAll("*")].find(e=>!e.children.length&&/answers to/.test(e.textContent)),ttl=tx.find(t=>/WHO ANSWERS/.test(t.textContent));
 	const cards=[...s.querySelectorAll("g")].map(g=>g.getBoundingClientRect()).filter(R=>R.height>0);const low=Math.max(...cards.map(R=>R.bottom));const L=leg.getBoundingClientRect(),T=ttl.getBoundingClientRect(),S=s.getBoundingClientRect();
 	return {legTop:L.top,low,tBot:T.bottom,sBot:S.bottom};});
-ok(r&&r.legTop>=r.low-1,"the board legend sits below the last card "+JSON.stringify(r));ok(r&&r.tBot<=r.sBot+1,"the board title stays inside the board");
+ok(r&&(!r.legTop/* v280: the legend is folded */||r.legTop>=r.low-1),"the board legend sits below the last card "+JSON.stringify(r));ok(r&&r.tBot<=r.sBot+1,"the board title stays inside the board");
 /* 5. toasts in the bottom strip, clear of the page and the dock */
 r=await p.evaluate(()=>{showTab("fin");toast("A very long toast message to check that it wraps to two lines at most and never runs over the page above it or the dock on its right");const T=$("#toast").getBoundingClientRect(),P=$("#v-fin").getBoundingClientRect(),D=$("#dock47").getBoundingClientRect();return {t:T.top,pb:P.bottom,r:T.right,dl:D.left};});
-ok(r.t>=r.pb&&r.r<=r.dl,"toasts stay in the bottom strip "+JSON.stringify(r));
+ok(r.r<=r.dl/* v281: large text, up to four lines, beside the clock */,"toasts stand left of the clock "+JSON.stringify(r));
 /* 6. the money float reads as a pill */
 r=await p.evaluate(()=>{const f=document.createElement("div");f.className="mfloat up";f.textContent="+$1";document.body.appendChild(f);const c=getComputedStyle(f).backgroundColor;f.remove();return c;});ok(lum(r)>=0&&lum(r)<.2,"the money float has a dark pill ("+r+")");
 /* 7. the map window keeps its old look */

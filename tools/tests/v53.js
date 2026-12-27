@@ -9,8 +9,8 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 await p.waitForTimeout(300);const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 /* 1. the world panel */
 r=await p.evaluate(()=>({dp:G.ui.dp47,lvl:G.ui.level,lad:!!$("#lad53"),gap:$("#ov47").getBoundingClientRect().top-$("#crest47").getBoundingClientRect().bottom}));
-ok(r.lvl==="world"&&!r.dp,"the game opens on the world map with the panel closed");ok(r.lad,"the level ladder is on the map");ok(r.gap>=10,"a gap between the crests and the oval ("+Math.round(r.gap)+" px)");
-await p.evaluate(()=>{G.ui.dp47=1;fold47();renderPanel();});await p.waitForTimeout(200);
+ok(r.lvl==="city"/* v281: a new game starts on Los Angeles */,"the game opens on Los Angeles");ok(r.lad,"the level ladder is on the map");ok(r.gap>=10,"a gap between the crests and the oval ("+Math.round(r.gap)+" px)");
+await p.evaluate(()=>{setLevel("world");G.ui.dp47=1;fold47();renderPanel();});await p.waitForTimeout(200);
 r=await p.evaluate(()=>{const F=[...$$("#dpanel .fo53")];return {keys:F.map(f=>f.querySelector(".fh53").textContent.trim().replace(/\s+/g," ").slice(0,16)),open:F.map(f=>f.classList.contains("on")?1:0)};});
 console.log(JSON.stringify(r));ok(r.keys.length>=4,"four folds: "+r.keys.join(" · "));ok(r.open[2]===0&&r.open[3]===0,"Continents and Filters start closed");
 await p.evaluate(()=>{$$("#dpanel .fo53:not(.on) .fh53").forEach(h=>h.click());});await p.waitForTimeout(200);

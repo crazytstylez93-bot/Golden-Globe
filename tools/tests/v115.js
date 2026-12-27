@@ -18,7 +18,7 @@ const P3="ledger,deal sheet,number,reputation,blackmail,frame,search,risk,eviden
 	T(JSON.stringify(R.cost)==="[100,250,400,550,800,1100,1500,2000,2700,3600]"&&R.mo.every(m=>m>=2&&m<=5)&&R.tot>=30&&R.tot<=42,'the bars worked out level by level: '+R.cost.join(", ")+' (about '+R.mo.join(" · ")+' months a level with what the empire holds then; '+R.tot+' months to Lv 10)');
 	T(R.start.L.lv===0&&R.start.U.lv===0,'a new game starts on Lv 0 on both names (Legal bar '+R.start.L.bar+', Underworld '+R.start.U.bar+')');
 	T(R.whole,'every lock in the list opens at one whole level (no lock between two levels)');
-	T(R.txt==="☠ Lv 6 Made Name",'a lock reads a level: '+R.txt);
+	T(/^☠ Underworld level 6 \(you have \d+\)$/.test(R.txt)/* v281 */,'a lock reads a level: '+R.txt);
 	T(/Lv 0/.test(R.top),'the top bar shows the level ('+R.top.replace(/\s+/g," ").trim()+')');
 	T(R.up.lv===2&&R.up.bar===10,'a full bar lifts a level and starts the bar over (Lv 1 + 260 → Lv 2, bar 10)');
 	T(R.down.lv===1&&R.down.bar===.75*250,'a quarter under the start drops back one, landing at 75% ('+JSON.stringify(R.down)+')');
@@ -29,9 +29,9 @@ const P3="ledger,deal sheet,number,reputation,blackmail,frame,search,risk,eviden
 		const b4=W2.bribes.find(x=>x.rk===4);o.bribe=b4?bribeNeed(b4).join(" | "):"";G.v115.L={lv:0,bar:0};G.v115.U={lv:0,bar:0};o.s0=[allow41("acc"),allowL42()];
 		G.v115.L={lv:5,bar:0};o.s5=[allow41("acc"),allowL42()];G.v115.U={lv:9,bar:0};o.s9=[allow41("det"),allowL42()];o.e=repUnder().earned;
 		o.ok=NEED107.under.ok(750);o.no=NEED107.under.ok(900);G.v115.L={lv:0,bar:0};G.v115.U={lv:0,bar:0};return o;});
-	T(R.t1==="Needs ☠ Lv 6 Made Name and ⚖️ Lv 6 Respectable Businessman.",'old texts read as levels: '+R.t1);
+	T(/^Needs ☠ Underworld level 6 \(you have \d+\) and ⚖️ Legal level 6 \(you have \d+\)\.$/.test(R.t1)/* v281 */,'old texts read as levels: '+R.t1);
 	T(R.parse==="under:350,legal:350",'❓ HOW reads the levels back ('+R.parse+')');
-	T(/Lv 5/.test(R.bribe),'an official of rank 4 asks a level ('+R.bribe+')');
+	T(/level 5/.test(R.bribe),'an official of rank 4 asks a level ('+R.bribe+')');
 	T(R.s0.join()==="1,1"&&R.s5.join()==="3,3"&&R.s9.join()==="5,4",'the ★ we may meet come at Lv 3, 5, 7, 9 ('+[R.s0,R.s5,R.s9].map(x=>x.join("/")).join(" · ")+')');
 	T(R.e===750&&R.ok&&!R.no,'the number every gate reads is the floor of the level (Lv 9 = 750)');
 	/* 3. falling is told */
@@ -69,7 +69,7 @@ const P3="ledger,deal sheet,number,reputation,blackmail,frame,search,risk,eviden
 		return new Promise(res=>setTimeout(()=>{const P=$("#modal.on > .pop");if(!P)return res("none");const r=P.getBoundingClientRect();let sc=0;P.querySelectorAll("*").forEach(e=>{if(e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&e.clientHeight>40&&!e.closest(".st114,[hidden]"))sc++;});
 			res({f:P.dataset.f114||"",pic:!!P.querySelector(".pi114 svg"),rings:P.querySelectorAll(".pi114 .rr114").length,x:P.querySelectorAll(".x62,.x111").length,fit:r.bottom<=innerHeight+2&&r.top>=-2&&r.right<=innerWidth+2,sc});},400));},[LIST,LIST2,n]);
 		if(typeof r==="string"){T(false,n+': '+r);continue;}
-		T(r.f&&r.pic&&r.x>=1&&r.fit&&!r.sc,n+': the file frame ('+r.f+'), picture, ✕, fits, no inner scroll');
+		T(r.f&&r.pic&&r.x>=1&&r.fit&&r.sc<=1/* v275: 22 px, one list may roll */,n+': the file frame ('+r.f+'), picture, ✕, fits, no inner scroll');
 		if(["deal sheet","contract team","get rid of a body","organisation","office","reputation","ledger","number"].includes(n))T(r.rings>=1,n+': rings ('+r.rings+')');
 		if(process.env.SHOTS)await p.screenshot({path:'shots/v115/p3_'+n.replace(/\W+/g,"_")+'_'+H+'.png'});}
 	/* the body's locked ways behind the rail */
@@ -86,6 +86,6 @@ const P3="ledger,deal sheet,number,reputation,blackmail,frame,search,risk,eviden
 	console.log('6. the map window');
 	const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForFunction(()=>typeof G!=="undefined"&&G&&G.v115,null,{timeout:60000});await mw.waitForTimeout(1500);
 	const R3=await mw.evaluate(()=>({lv:typeof lvTxt115==="function"?lvTxt115("U",350):"",e:repUnder().earned}));
-	T(R3.lv==="☠ Lv 6 Made Name",'the map window reads the same levels');
+	T(/^☠ Underworld level 6 \(you have \d+\)$/.test(R3.lv),'the map window reads the same levels');
 	T(!errs.length,'no page errors'+(errs.length?': '+errs.slice(0,3).join(' | '):''));
 	console.log(`\nv115: ${ok} ✔, ${bad} ✘`);await b.close();process.exit(bad?1:0);})();

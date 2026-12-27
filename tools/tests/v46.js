@@ -29,10 +29,10 @@ r=await p.evaluate(()=>({pp:!!$("#modal .pp46"),st:($("#modal .stamp46")||{}).te
 ok(r.pp&&/ADMITTED/.test(r.st)&&r.line,"the dossier: passport, the LAX stamp, the flight line");ok(await fits(),"the dossier fits the screen");
 await p.screenshot({path:'shots/v46_dossier.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
 
-/* 2. a rival target: the Blood popup */
+/* 2. a rival target: the Blood popup (v269: behind SOCIAL) */
 const TG=await p.evaluate(()=>{const P=W.people.find(x=>x.rank!=="crown"&&!gone(x));G.known[P.id]=1;return P.name;});
 await p.evaluate(n=>prof24(n),TG);await p.waitForTimeout(400);
-r=await p.evaluate(()=>({acts:$$("#modal [data-s40], #modal [data-so40], #modal .sas40 button").map(b=>b.textContent.trim()).join("|")}));
+await p.evaluate(()=>{const b=$("#modal .so110");if(b)b.click();});await p.waitForTimeout(400);r=await p.evaluate(()=>({acts:$$("#modal button").map(b=>b.textContent.trim()).join("|")}));
 ok(/Blood/.test(r.acts)&&/Rough/.test(r.acts),"the gang profile has ⚔️ Blood and 👊 Rough up");
 await p.evaluate(n=>{$("#modal").classList.remove("on");blood46(n,"kill");},TG);await p.waitForTimeout(300);
 r=await p.evaluate(()=>({tp:$$("#modal .tp46").length,g:$$("#modal .tp46.g").length,who:$$("#bw46 option, #modal [data-pc46b], #modal [data-ps46b]").length,go:!!$("#bgo46"),dis:$("#bgo46").disabled,tabs:$$("#modal [data-bt46]").length}));

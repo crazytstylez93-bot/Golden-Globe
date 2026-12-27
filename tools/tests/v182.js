@@ -23,9 +23,11 @@ T(r.st&&r.st2&&(!r.c.n||!r.c.on),"nothing stored at the start; an alert that is 
 /* 2 */
 await p.evaluate(()=>{alert({ic:"🏆",imp:1,cat:"ops",title:"Best earner: Rico's crew, South Los Angeles",lines:["$12,000 this month. A bonus of $1,200."]});});await p.waitForTimeout(700);
 r=await p.evaluate(card=>({c:eval(card),log:G.v182.log.length,k:G.v182.log[0].k}),card);
-T(r.c.on&&r.c.vis==="visible"&&r.c.w>=700&&r.c.art[1]>=380&&r.c.cx>900&&r.c.cx<1500/* v275: between the panel and the news */&&r.c.top>60,"a moment: the card is seen, top centre, "+r.c.w+"×"+r.c.h+" "+JSON.stringify(r.c));
+T(r.c.on&&r.c.vis==="visible"&&r.c.w>=400&&r.c.w<=530&&r.c.art[1]>=90&&r.c.cx>900&&r.c.cx<1500&&r.c.top>60/* v281: a small card above the clock, at the top while the story receipt stands there */,"a moment: the card is seen, small, in the middle, "+r.c.w+"×"+r.c.h+" "+JSON.stringify(r.c));
 T(/^Best earner/.test(r.c.t)&&/bonus/.test(r.c.x)&&r.k==="m_crewmonth"&&r.log===1&&!r.c.img&&!r.c.big,"its title and line; kept in the log; with no painting the drawn scene "+JSON.stringify([r.k,r.log,r.c.img]));
 /* 3 */
+r=await p.evaluate(()=>{const a=document.getElementById("mo182").getBoundingClientRect(),q=document.querySelector("#rc112"),z=q&&q.getBoundingClientRect();return {rc:!!q,over:!!z&&a.top<z.bottom&&a.bottom>z.top&&a.left<z.right&&a.right>z.left};});T(!r.over,"the card never lies on the story receipt "+JSON.stringify(r));
+await p.evaluate(()=>{const q=document.querySelector("#rc112");if(q)q.remove();shut182();});
 await p.evaluate(()=>{HAVE181.m_crewmonth=1;alert({ic:"🏆",title:"Best earner: Rico's crew, South Los Angeles",lines:["again"]});});await p.waitForTimeout(900);
 r=await p.evaluate(card=>{const c=eval(card),im=document.querySelector('#mo182 img.ma182');return {c,nat:im?im.naturalWidth:0};},card);
 T(r.c.on&&r.c.img&&r.nat>0&&r.c.big,"with a painted picture: the picture is in the card "+JSON.stringify(r));
@@ -33,13 +35,13 @@ let xy=await p.evaluate(()=>{const R=document.querySelector('#mo182 [data-mo182=
 r=await p.evaluate(()=>({lb:!!document.querySelector('#modal.on .pop.lb181 .big181'),on:document.getElementById('mo182').classList.contains('on')}));T(r.lb&&!r.on,"🔍 opens the picture large and the card closes "+JSON.stringify(r));
 await p.evaluate(()=>document.querySelector('#modal').classList.remove('on'));
 /* 4 */
-await p.evaluate(()=>{const t=document.createElement("button");t.id="t182";t.textContent="under";t.style.cssText="position:fixed;left:1180px;top:300px;width:200px;height:60px;z-index:3";t.onclick=()=>{window.__hit182=(window.__hit182||0)+1;};document.body.appendChild(t);
+await p.evaluate(()=>{const t=document.createElement("button");t.id="t182";t.textContent="under";t.style.cssText="position:fixed;left:1180px;top:"+(innerHeight-190)+"px;width:200px;height:60px;z-index:3";t.onclick=()=>{window.__hit182=(window.__hit182||0)+1;};document.body.appendChild(t);
  alert({ic:"🏴",title:"Corner taken: 54th and Normandie",lines:["The slot is yours."]});});await p.waitForTimeout(600);
-r=await p.evaluate(()=>{const n=document.getElementById('mo182'),R=n.getBoundingClientRect();return {covered:n.classList.contains('on')&&1280>R.left&&1280<R.right&&330>R.top&&330<R.bottom,through:!n.contains(document.elementFromPoint(1280,330)),k:n.dataset.k182};});
-await p.mouse.click(1280,330);await p.waitForTimeout(400);
+r=await p.evaluate(()=>{const n=document.getElementById('mo182'),R=n.getBoundingClientRect();return {covered:n.classList.contains('on')&&1280>R.left&&1280<R.right&&innerHeight-160>R.top&&innerHeight-160<R.bottom,through:!n.contains(document.elementFromPoint(1280,innerHeight-160)),k:n.dataset.k182};});
+await p.mouse.click(1280,H-160);await p.waitForTimeout(400);
 const r4=await p.evaluate(()=>({hit:window.__hit182||0,on:document.getElementById('mo182').classList.contains('on')}));
 T(r.covered&&r.through&&r.k==="m_district"&&r4.hit===1&&!r4.on,"a click on the card closes it and reaches the button under it "+JSON.stringify([r,r4]));
-await p.mouse.move(1280,330);await p.mouse.down();await p.waitForTimeout(40);await p.evaluate(()=>alert({ic:"🏴",title:"Corner taken: another",lines:["x"]}));await p.waitForTimeout(80);await p.mouse.up();await p.waitForTimeout(400);
+await p.mouse.move(1280,H-160);await p.mouse.down();await p.waitForTimeout(40);await p.evaluate(()=>alert({ic:"🏴",title:"Corner taken: another",lines:["x"]}));await p.waitForTimeout(80);await p.mouse.up();await p.waitForTimeout(400);
 r=await p.evaluate(()=>({hit:window.__hit182||0,on:document.getElementById('mo182').classList.contains('on'),lay:LAY98.n}));
 T(r.hit===2&&!r.on,"a card that slides in under a pressed mouse does not eat the click "+JSON.stringify(r));
 await p.evaluate(()=>{document.getElementById("t182").remove();});

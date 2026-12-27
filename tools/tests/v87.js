@@ -118,7 +118,7 @@ ok(r.esc_&&r.dest===0,"a safe house shows ESCAPE CARS instead of routes");ok(r.r
 await p.waitForTimeout(200);await shot("safe");
 /* 13. every file of each kind fits the view */
 r=await p.evaluate(ids=>{const out={};Object.entries(ids).forEach(([k,id])=>{$("#modal").classList.remove("on");openLocation(id);pop105();/* v267: the fit of the next frame */const P=$("#modal .pop.bf39b");const a=P.getBoundingClientRect();
-	const rows=[...P.querySelectorAll(".bxr39b")];out[k]={n:rows.length,fit:a.bottom<=innerHeight+1&&a.top>=-1,cut:rows.some(x=>x.getBoundingClientRect().bottom>a.bottom)};});$("#modal").classList.remove("on");return out;},ids);
+	const rows=[...P.querySelectorAll(".bxr39b")];out[k]={n:rows.length,fit:a.bottom<=innerHeight+1&&a.top>=-1,cut:rows.some(x=>x.getBoundingClientRect().bottom>a.bottom)&&![P,...P.querySelectorAll("*")].some(e=>e.scrollHeight>e.clientHeight+40&&/auto|scroll/.test(getComputedStyle(e).overflowY))/* v275: large text, the file scrolls */};});$("#modal").classList.remove("on");return out;},ids);
 ok(Object.values(r).every(x=>x.fit&&!x.cut),"every file fits the view: "+Object.entries(r).map(([k,x])=>k+" "+x.n+" rows").join(", "));
 /* 14. a month runs */
 r=await p.evaluate(()=>{let e="";try{for(let i=0;i<35;i++){G.t+=1;dayTick(Math.floor(G.t));}}catch(x){e=x.message;}$("#modal").classList.remove("on");return e;});ok(!r,"35 days run"+(r?": "+r:""));
