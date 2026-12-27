@@ -442,6 +442,12 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 - [ ] **Moved from `HANDOVER.md` (Session 71, part 4), still open:** To judge after playing (v125 [PROPOSED]): how many people come and go a month (`V125.ncLA`, `ncCity`, `outMo`), what a meeting costs (`V125.meet` $2,000, `meetHi` $6,000), how often a friend introduces someone (`V125.intro` 35%), how fast the parish grows (`V125.birth`, `wed`, `famMax`). To judge after playing (v118b [PROPOSED]): how often the rivals hit (`V118BB.hits` 6 a month), how fast a loose outfit fills a seat (`V118B.delay`), what FIND OUT costs (`V118B.find`).
 
 
+## Moved from the handover with v276
+
+- [ ] **v268:** start a new game: is $85,000 for the row house right, and is a trade-in at 90 % fair? Is the start without a trap house too slow (rent $1,400 a month, two months down)?
+- [ ] **v264:** every number of `V264` is [PROPOSED]. Play half a year with thirty people below the line: does somebody find out too often (10 to 25 % a month)? Is a street witness (weight 9, two more a rung) worth silencing? Do too few files reach Luis now?
+- [ ] **v263:** every number of `V263` is [PROPOSED]. Do ten raids: is the card after the job worth the click, do too many of ours come home hurt? Let one lieutenant handle a month of small attacks: does he settle it too soon or too late? Follow one of their cases to the verdict.
+
 ## Moved from the handover with v275
 
 - [ ] **v266:** every number of `V266` is [PROPOSED]. Open ten pages and five pop-ups: is anything still too small, or did something you need disappear?
@@ -668,3 +674,8 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [ ] **v252:** every number of `V252` is [PROPOSED] (what raises and lowers the mix, 65 and 30 as its lines, what a reasonable gift is, how often a bad month comes). Play three months with KEEP IT RUNNING and say whether the mix climbs too fast.
 - [ ] **v251:** every number of `V251` is [PROPOSED] (the years, the chance of an appeal, how often his people ask, what a warning needs, the five ways out). In my trial with a scene of quality 70 every 45 days about four men a year were sentenced and two questions a year came. Play a year with three men who sit; say whether the questions come too often.
 - [ ] **v273, speed:** Underworld › Gangs takes about three times as long to draw as in v265 (0.35 against 0.11 s on the test machine): `FILL79.rk82` of v266 runs twice in one draw, the first time for nothing.
+
+## Moved from the handover with v277
+
+- [ ] **v269:** every number of `V269` is [PROPOSED]. Win one mayor or chief from nothing: are the dinners and gifts too slow or too fast? Pay ten low ranks for a year: do they talk too often (about 0.5 % a month each)? Is the person page calm enough to be the example for all pages?
+- [ ] **v267:** every number of `V267` and `MASS267` is [PROPOSED]. Browser zoom at 100 % (Ctrl+0), then the button in the game. Is 12 rows a page right, are the numbers large enough? Play half a year with the house at Mass: does a detective link somebody too often or never? Does opinion climb too slowly (about a year to +91 for a man at loyalty 97 to 100)?
