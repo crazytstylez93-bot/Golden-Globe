@@ -51,21 +51,21 @@ r=await p.evaluate(()=>{const o={},who=mk("Marco Test"),c=file("robbery","sla",2
 	const day=Math.floor(G.t);o.un=ripe144(c,day);o.l0=lvl143(w1,c);for(let i=0;i<3;i++)evd(c,20);o.pf=proof42(c);o.nd=need42(c);o.ripe=ripe144(c,day);o.acc=accused144(c);const al=G.alerts.length;days(1);const t=c.tr144;
 	o.t=t?{who:t.who,fed:t.fed,jur:t.jur.length,due:t.due-t.d0,j:t.jn,jid:t.j}:null;o.st=crewStatus(who);o.tt=tt144(c);o.al=G.alerts.slice(al).some(a=>a.title==="The People v. Marco Test")||G.alerts.some(a=>a.title==="The People v. Marco Test");
 	o.judge=W2.bribes.some(x=>x.id===t.j&&x.role==="judge"&&x.scope==="c:Los Angeles");o.l1=lvl143(w1,c);o.need=needsAll64().filter(x=>x.id==="tr144:"+c.id).length;o.it=items117({id:"tr144:"+c.id}).length;
-	const h=caseDetail17(c);o.h={head:/THE COURT, THE PRESS, THE RIVALS/.test(h),nm:/The People v\. Marco Test/.test(h),jt:(h.match(/class="jt144/g)||[]).length,sk:(h.match(/data-sk144/g)||[]).length,bj:/data-bj144/.test(h),rc:/data-rc144/.test(h),bl:/data-bl144=/.test(h)};
+	const h=caseDetail17(c);o.h={head:/THE COURT, THE PRESS, THE RIVALS/.test(h),nm:/The People v\. Marco Test/.test(h),jt:(h.match(/class="jt144/g)||[]).length,sk:(h.match(/data-sk144/g)||[]).length,bj:/data-bj144/.test(h),rc:/data-ct276="o~/.test(h),bl:/data-bl144=/.test(h)};
 	o.first=h.indexOf('class="st144"')<h.indexOf('class="st142"');o.other=!!caseOf(C1).tr144;return o;});
 T(!r.un&&r.ripe&&r.acc==="Marco Test"&&r.pf>=r.nd,`a task-force file with the court's proof (${r.pf} of ${r.nd}) and one of ours as a suspect is ripe; without the proof it is not`);
 T(r.t&&r.t.who==="Marco Test"&&!r.t.fed&&r.t.jur===12&&r.t.due===28&&r.st==="in custody"&&r.al&&r.judge,`The People v. Marco Test: he sits in custody, twelve are seated, Judge ${r.t&&r.t.j} of the city's court; the verdict in 28 days`);
 T(r.l1===r.l0+1&&r.need===1&&r.it===1&&!r.other,"during the trial every witness is guarded a level higher; Needs you shows the trial; a file without a suspect of ours stays out of court");
-T(r.h.head&&r.h.nm&&r.h.jt===12&&r.h.sk===2&&r.h.bj&&r.h.rc&&r.h.bl&&r.first,"the file page shows the trial first: the judge, the twelve, the witness list and bail");
+T(r.h.head&&r.h.nm&&r.h.jt===12&&r.h.sk===2&&r.h.bj&&r.h.rc&&r.h.bl&&r.first,"the file page shows the trial first: the way to the court (v276), the twelve, the witness list and bail");
 
 console.log("3. the judge, the twelve, the witness list");
-r=await p.evaluate(()=>{const o={},c=caseOf(C3),t=c.tr144,O0=odds144(c);o.p0=O0.p;o.base=O0.rows[0][1];o.h0=O0.hung;G.payroll[t.j]=1;const O1=odds144(c);o.p1=O1.p;o.stp=/sp144 in br/.test(strip144(c));delete G.payroll[t.j];
+r=await p.evaluate(()=>{const o={},c=caseOf(C3),t=c.tr144,O0=odds144(c);o.p0=O0.p;o.base=O0.rows[0][1]+O0.rows.filter(x=>/^The prosecutor/.test(x[0])).reduce((s,x)=>s+x[1],0);/* v276: the prosecutor has a row */o.h0=O0.hung;G.payroll[t.j]=1;const O1=odds144(c);o.p1=O1.p;o.stp=/sp144 in br/.test(strip144(c));delete G.payroll[t.j];
 	G.v34.bm[t.j]={t:1};G.payroll[t.j]=1;o.p2=odds144(c).p;o.stb=/sp144 in bm/.test(strip144(c));delete G.payroll[t.j];delete G.v34.bm[t.j];
 	t.jur.forEach(j=>{j.t="s";j.kn=0;j.st="";});t.jur[0].t="m";t.jur[0].kn=1;let m=cash();jur144(c.id,"buy");o.buy={st:t.jur[0].st,paid:m-cash(),hung:odds144(c).hung,n:odds144(c).n};
 	const a0=c.att,e0=c.ev.length;m=cash();jur144(c.id,"lean");o.lean={told:t.told,att:Math.round(c.att-a0),ev:c.ev.length-e0,txt:c.ev[c.ev.length-1].txt,p:(odds144(c).rows.find(x=>/juror told/.test(x[0]))||[])[1],free:m-cash(),ours:t.jur.filter(j=>j.st).length};
 	m=cash();const k0=t.jur.filter(j=>jkn144(c,j)).length;look144(c.id);o.look={paid:m-cash(),kn:t.jur.filter(j=>jkn144(c,j)).length-k0};
 	m=cash();recuse144(c.id);strike144(W3);o.nolaw={rec:!t.rec,sk:!per(W3).sk144,paid:m-cash()};
-	m=cash();bail144(c.id);o.bail={paid:m-cash(),st:crewStatus("Marco Test"),b:t.bail,h:/out on bail/.test(strip144(c))};
+	m=cash();bail144(c.id);o.bail={paid:m-cash(),st:crewStatus("Marco Test"),b:t.bail,h:/ON BAIL/.test(strip144(c))};
 	o.deal=["[data-bj144]","[data-lj144]","[data-rc144]","[data-sk144]","[data-bl144]","[data-lk144]","[data-tg144]"].every(s=>DEAL72.some(x=>x[0]===s));
 	const bt=document.createElement("button");bt.dataset.bj144=c.id+"|buy";const mkr=DEAL72.find(x=>x[0]==="[data-bj144]")[1](bt);o.sheet=mkr&&mkr.pay;return o;});
 T(r.p1===r.base-25&&r.stp&&r.p2===r.base-30&&r.stb,`the judge: on our ledger guilty falls from ${r.p0} to ${r.p1} (stamped BRIBED), with an envelope to ${r.p2} (stamped BLACKMAILED)`);
