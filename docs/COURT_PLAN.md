@@ -16,3 +16,8 @@ One page a trial, the same for our people and framed men; a real judge, prosecut
 6. Every way shows its chance and its risk in green to red (`TN273` or `col276`), needs its row in `DEAL72`, and stands on the court page under the judge.
 
 **As built:** all six points. The motion, the clerk, an old link and the illness take the judge off this one trial (the judge keeps the seat); step down and a scandal cost the judge the seat; another city brings our judge of that city at once, without a choice. Everybody who helps is a real person of the game: own people for nothing, specialists for their price a day. After it goes wrong with success the judge is gone all the same, and there is a file on us.
+
+## Session 3 — v280: the courtroom (built 2026-12-27, his words in `docs/DECISIONS.md`)
+
+The room on the whole screen: the judge on the bench with the witnesses beside it, left the prosecutor and the family (or the wife or husband) of the dead, right our lawyer and the accused, at the far side the twelve. On every person a badge: what they do to the verdict. The panel right: other trials as a drop-down, the file, a man in the courthouse, leave it; below, whoever is clicked, with their choices. New: **pay the family** (ours: guilty −6; a framed man: they speak, +8; refused: suspicion +6) [PROPOSED]. A jury sits for a murder and for the federal trial against Luis; elsewhere the judge decides alone.
+
