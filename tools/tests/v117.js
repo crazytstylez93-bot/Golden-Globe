@@ -5,7 +5,7 @@ const {boot}=require('./pops111.js');const fs=require('fs');fs.mkdirSync('shots/
 let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 (async()=>{const H=+(process.env.H||1440);console.log('v117 at 2560×'+H);const {b,p,errs}=await boot(H);const ctx=p.context();const ev=(f,a)=>p.evaluate(f,a);const W=ms=>p.waitForTimeout(ms);
 	/* 1. a new game: squares, a class each, the hover card names the buildings */
-	let r=await ev(()=>{NC64.k="";renderAlerts();const S=[...document.querySelectorAll("#need64 .nd64")];return {n:S.length,cls:S.map(e=>e.dataset.c117),sq:S.every(e=>Math.abs(e.offsetWidth-e.offsetHeight)<20&&e.offsetWidth<110),x:S.every(e=>e.querySelector(".x117")),ids:S.map(e=>e.dataset.k117)};});
+	let r=await ev(()=>{NC64.k="";renderAlerts();const S=[...document.querySelectorAll("#need64 .nd64")];return {n:S.length,cls:S.map(e=>e.dataset.c117),sq:S.every(e=>e.classList.contains("no275")||e.offsetWidth>=e.offsetHeight&&e.offsetWidth<110)/* v275: its name stands under the picture */,x:S.every(e=>e.querySelector(".x117")),ids:S.map(e=>e.dataset.k117)};});
 	ok(r.n>=1&&r.sq&&r.x&&r.cls.every(c=>/^[pin]$/.test(c)),`a new game: ${r.n} squares, each square with ✕ and a class (${r.cls.join(",")})`);
 	const first=await p.$("#need64 .nd64");await first.hover();await W(500);
 	r=await ev(()=>{const h=$("#hc117");return h&&h.offsetWidth?{sp:(h.querySelector(".sp117")||{}).textContent||"",q:(h.querySelector(".qt117,blockquote,q,.vo117")||{textContent:h.innerText.split("\n")[1]||""}).textContent,items:h.querySelectorAll("[data-g117]").length,txt:h.innerText.slice(0,300)}:null;});
@@ -37,7 +37,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 			const V=WV117;if(!V)return {none:1};const e=V.el;return {d:[...e.attributes].map(a=>a.name+"="+a.value).join(" ")+" "+String(e.className)+" «"+e.textContent.trim().slice(0,40)+"»",lab:$("#wl117").textContent,pop:!!document.querySelector("#modal.on"),tab:G.ui.tab,rings:document.querySelectorAll("#wo117 i").length};},x.id);
 		const re=want[k]?new RegExp(want[k]):null;ok(g&&!g.none&&g.rings>=2&&(!re||re.test(g.d)),`GO ${x.id} → ${g?(g.none?"no wave":(g.pop?"popup ":"page "+g.tab+" ")+g.d.slice(0,110)+" · "+g.lab):"gone"}`);}
 	await ev(async()=>{$("#modal").classList.remove("on");STK32.length=0;showTab("map");const X=all117().find(z=>z.id.startsWith("n13:💊"));go117(X.it[0].go);});await W(2000);await p.screenshot({path:'shots/v117/wave_flow.png'});
-	const box=await ev(()=>{const e=WV117&&WV117.el;if(!e)return null;const q=e.getBoundingClientRect();return {x:q.x+q.width/2,y:q.y+q.height/2};});if(box)await p.mouse.click(box.x,box.y);await W(400);
+	const box=await ev(()=>{document.querySelectorAll("#rc112").forEach(x=>x.remove());/* v275: a story message can lie over it */const e=WV117&&WV117.el;if(!e)return null;const q=e.getBoundingClientRect();return {x:q.x+q.width/2,y:q.y+q.height/2};});if(box)await p.mouse.click(box.x,box.y);await W(400);
 	r=await ev(()=>!WV117);ok(box&&r,"a click on the lit thing ends the waves");
 	await ev(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;showTab("map");});
 	/* 4. ✕ → the desk, the ＋ count, BACK TO THE ROW, DISCARD, a new item brings it back */

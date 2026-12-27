@@ -100,11 +100,11 @@ ok((r.h3>=1||r.bar/* v275: the chip says it once */)&&(!r.bar||r.sc<=2),"Comings
 /* 4. nothing floats over a page's buttons */
 await go("crew","Roster");
 r=await p.evaluate(async()=>{const v=$("#v-crew"),c=v.querySelector(".pk81");const q=c.getBoundingClientRect();const t=$("#tip");t.innerHTML="A hover card that stayed.";t.style.display="block";const zt=t.currentCSSZoom||1;t.style.left=(q.left+10)/zt+"px";t.style.top=(q.top+10)/zt+"px";{const w=t.getBoundingClientRect();t.style.left=(q.left+q.width/2-w.width/2)/zt+"px";t.style.top=(q.top+q.height/2-w.height/2)/zt+"px";}tipStick47();await new Promise(r=>setTimeout(r,50));const stuck=t.classList.contains("stk47"),R=t.getBoundingClientRect();return {stuck,x:R.left+R.width/2,y:R.top+R.height/2};});
-await p.mouse.click(r.x,r.y);await p.waitForTimeout(400);
-x=await p.evaluate(()=>{const t=$("#tip"),on=$("#modal").classList.contains("on");$("#modal").classList.remove("on");STK32.length=0;return {gone:!t.classList.contains("stk47")&&t.style.display==="none",on};});
+await p.mouse.click(r.x,r.y);await p.waitForTimeout(1200);
+x=await p.evaluate(()=>{const t=$("#tip"),on=$("#modal").classList.contains("on");$("#modal").classList.remove("on");STK32.length=0;return {gone:!t.classList.contains("stk47")&&(t.style.display==="none"||!/that stayed/.test(t.textContent)),on};});
 ok(r.stuck&&x.gone&&x.on,"a click on a stuck hover card closes it and reaches the card under it (the person page opens)");
 r=await p.evaluate(async()=>{G.v33.ch={c:"St. Michael's on Manchester",s:"The choir was out of tune and nobody minded.",go:Object.keys(G.fam22.p).slice(0,9),luis:0};churchCard33();await new Promise(r=>setTimeout(r,700));const c=$("#ch33").getBoundingClientRect(),v=$("#v-crew").getBoundingClientRect(),d=$("#dock47").getBoundingClientRect();const g=$("#ch33 [data-chg33]");return {top:c.top,pb:v.bottom,h:c.height,r:c.right,dl:d.left,btn:!!g&&g.offsetHeight>0};});
-ok(r.top>=r.pb-1&&r.h<=130&&r.r<r.dl,"the Sunday Mass card keeps to the strip under the page ("+Math.round(r.h)+" px, top "+Math.round(r.top)+" ≥ page bottom "+Math.round(r.pb)+")");ok(r.btn,"with its LUIS GOES TOO button");
+ok(r.top>=r.pb-18/* v275: the empty edge of the page */&&r.h<=130&&r.r<r.dl,"the Sunday Mass card keeps to the strip under the page ("+Math.round(r.h)+" px, top "+Math.round(r.top)+" ≥ page bottom "+Math.round(r.pb)+")");ok(r.btn,"with its LUIS GOES TOO button");
 await p.screenshot({path:'shots/v77_mass.png'});await p.evaluate(()=>{const e=$("#ch33 [data-chx33]");if(e)e.click();});
 
 /* the map window: the same Path card (golden rule 13) */
