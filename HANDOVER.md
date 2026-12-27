@@ -1,12 +1,12 @@
-# Golden Globe — Handover (after Session 123; **`main` holds everything through v277**; the full battery is due for v261 to v277, "later", when he says so)
+# Golden Globe — Handover (after Session 123; **`main` holds everything through v278**; the full battery is due for v261 to v278, "later", when he says so)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v277 (newest, Session 123) — another judge.** On the court page, under the judge: eight ways to get that judge off the trial (motion, clerk, an old link, another city, step down, a scandal, too ill to sit, a killing), each with chance and risk; real people and more days make it safer; three names for the empty chair; suspicion, and a win that can be thrown out (`python3 tools/codemap.py v277`). In `main`.
+**v278 (newest, Session 123) — three repairs.** The Lieutenants page opens at once in a huge game and has a search field and + more; the names on every city map of the branch window are large and never touch; the pin and START HERE leave each other free (`python3 tools/codemap.py v278`). In `main`.
 
-**v276 (Session 123) — the court.** One page a trial, for our people and for framed men: real judge, prosecutor and lawyer, what each does to the verdict and what we can ask; our lawyer in the chair of a framed man; a delay, twice at most. Both sessions of `docs/COURT_PLAN.md` are done. In `main`.
+**v276, v277 (Session 123) — the court.** One page a trial, for our people and for framed men: real judge, prosecutor and lawyer, what we can ask of them, our lawyer in the chair of a framed man, a delay; eight ways to another judge, three names for the empty chair, suspicion and a win thrown out. `docs/COURT_PLAN.md` is done. In `main`.
 
 **v275 (Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** In `main`.
 
@@ -22,7 +22,7 @@
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260 (Session 122); it is due for v261 to v277, when he says so.** Every red line was replayed with its seed and repaired; the numbers stand in `docs/SESSION_NOTES.md`. `sim30` ran nine years without an error and met its 45 minutes; the years after that did not run this time.
+**The full battery ran for v236 to v260 (Session 122); it is due for v261 to v278, when he says so.** Every red line was replayed with its seed and repaired; the numbers stand in `docs/SESSION_NOTES.md`. `sim30` ran nine years without an error and met its 45 minutes; the years after that did not run this time.
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -30,7 +30,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v278**. Proposed: the slow Bone 17 › Lieutenants page in a huge game, the small names on the Los Angeles map, the alert pin over START HERE on the world map.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v279**. Proposed: the full battery for v261 to v278, on his word.
 00. **The uncles' skills:** raise them or not? Asked, not answered.
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
@@ -49,10 +49,12 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v278**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v279**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **Older saves keep the trap house on Florence Ave** (only a new game since v268 starts in the row house): turn it into the row-house HQ in old saves too? Asked.
+- [ ] **v278:** in the city map of a branch: are the names large enough in New York City (35 areas, the smallest 17 px)? Is the blurred poster behind it fine?
 - [ ] **v277:** every number of `V277` is [PROPOSED]. Take a judge off one of our trials and one of a framed man: is a scandal too easy (48 % alone, about 80 % with help), is what comes out too rare (3 to 30 %)? Is killing a judge heavy enough (federal heat +35, a murder file, the hardest judge)? Is 40 % at most for a win thrown out too much?
 - [ ] **v267, v269:** `docs/OPEN_POINTS.md` › "Moved from the handover with v277".
 - [ ] **v276:** every number of `V276` is [PROPOSED]. Follow one of our men and one framed man to the verdict: are the chances with strangers (3 to 20 %) too low, are the prices right (a dropped charge = four monthly envelopes)? Does our lawyer in their chair come out too often (15 to 35 %)?
@@ -118,7 +120,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v277. The next version is v278. The full battery is due when I say so. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v278. The next version is v279. The full battery is due when I say so. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
