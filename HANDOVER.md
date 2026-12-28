@@ -1,10 +1,10 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 is on the work branch**; the full battery is due for v261 to v285)
+# Golden Globe — Handover (after Session 123; **`main` holds v284; v285, v286 are on the work branch**; the full battery is due for v261 to v286)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v285 (newest, Session 123) — the war, session 1.** Claims, goals, exhaustion, letters, peace, leaders, five clicks, allies; Underworld › War; the War Room also in its own window (`docs/WAR_PLAN.md`, `python3 tools/codemap.py v285`). Music pages: six mock-ups wait for his yes (`docs/MUSIC_PLAN.md` 0.7). 70 pictures to come, all set in 2026 (`docs/PICTURE_PROMPTS_WAR_MUSIC_2026.md`).
+**v286 (newest, Session 123) — the war, session 2.** The hunt, empty corners, driving a gang out, the book of wars, claims on the map (`docs/WAR_PLAN.md`, `python3 tools/codemap.py v286`). **v285:** session 1, the War Room. Six music mock-ups wait for his yes (`docs/MUSIC_PLAN.md` 0.7). 70 pictures to come, set in 2026 (`docs/PICTURE_PROMPTS_WAR_MUSIC_2026.md`).
 
 **v284 — ranks a city, upgrades in a pop-up** (`python3 tools/codemap.py v284`).
 
@@ -30,7 +30,7 @@
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260; it is due for v261 to v285, when he says so.** v281 to v284: own tests and those of what changed (`docs/SESSION_NOTES.md`).
+**The full battery ran for v236 to v260; it is due for v261 to v286, when he says so.** v281 to v286: own tests and those of what changed (`docs/SESSION_NOTES.md`).
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -38,7 +38,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the war, session 2 (v286: the hunt, corner fights, driving out, balance; `docs/WAR_PLAN.md`), then the music in four (v287 to v290; `docs/MUSIC_PLAN.md`). **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next:** the music in four (v287 to v290; `docs/MUSIC_PLAN.md`). **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 00. **The uncles' skills:** raise them or not? Asked, not answered.
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
@@ -57,11 +57,11 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v286**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v287**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **v285:** every number of `V285` is [PROPOSED]. Is a first war (18 Respect) too slow to reach? Does a gang hit back hard enough?
+- [ ] **v285, v286:** all numbers are [PROPOSED]. Is a first war (18 Respect) too slow? Is a war of a small player too long?
 - [ ] **v280:** paying the family ($25,000, 50 % and more with a good lawyer, guilty −6 or +8, suspicion +6 when refused) is [PROPOSED]. Is a robbery without a jury right? Is there still a row of buttons he wants as a drop-down?
 - [ ] **v279:** on his own computer: is every hover quick now, on the map, a page and in a pop-up? If one place still lags: its name and what the mouse is on.
 - [ ] **v278:** in the city map of a branch: are the names large enough in New York City (35 areas, the smallest 17 px)? Is the blurred poster behind it fine?
@@ -130,7 +130,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v284. The next version is v286. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v284. The next version is v287. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

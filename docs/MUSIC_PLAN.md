@@ -30,7 +30,7 @@ The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word f
 
 - The **music manager** in the entourage (chapter 8) books events. You set one thing: a budget a month, or OFF. No manager: only by hand.
 - 1 star = one event a month, 5 stars = up to four; a better manager picks the event that fits, takes the next one before the boost ends, and gets a better outcome.
-- One manager looks after as many artists as he has stars.
+- ~~One manager looks after as many artists as he has stars.~~ Superseded 28 December 2026 by the time table of 0.8.
 - Small events only (podcast, video shoot, signing day, club night, magazine cover). A tour, the fest and a film he proposes; you say yes.
 - No pop-up for each event: one gathered line a month and the ledger. Only a flop with trouble or a great night is a message.
 
@@ -42,8 +42,8 @@ The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word f
 ### 0.4 Where it is built
 
 - Session 1 (v287): the holding, six branches, the people, the rival labels, the music map.
-- Session 2 (v288): hunters, scouting, contracts, the Talent tab, the entourage **with the manager's budget**.
-- Session 3 (v289): recording, the two lists, the money, **the small events, the boost, the automatic manager, the money of the socials**.
+- Session 2 (v288): hunters, scouting, contracts, the Talent tab, the entourage **with the manager's budget**, **the ＋ for more bodyguards and Marketing Experts, their time (0.8)**.
+- Session 3 (v289): recording, the two lists, the money, **the small events, the boost, the automatic manager, the money of the socials**, **the four needs of a rank and the ten awards (0.8)**.
 - Session 4 (v290): tours, big events, the street side, rival labels, the conquest; the manager proposes the big ones.
 
 ### 0.6 His second message, 28 December 2026 [DECIDED]
@@ -105,6 +105,62 @@ Mock-ups in `docs/reference/music/` (`label`, `reputation`, `talent`, `clubs`, `
 - **The branch file** keeps the building file of the game (rail left, rooms as buttons), with the picture of the branch on top.
 - **Pop-ups:** the shape of the war (`sh285`): a large picture left with the big word on it (GOLD, FLOP, SIGNED), four number cards right, one gold button. A release shows the cover, the artist, the name with 🎲 another name and ✏️ type your own.
 - **Colours:** green, yellow, orange, red as everywhere; the only new material is the metal of the LPs.
+
+### 0.8 His third message, 28 December 2026 [DECIDED; the numbers are PROPOSED]
+
+His words (with a picture of AROUND THE STAR on the Talent tab): "top right add a plus icon for more bodygaurds and a Marketing Expret (call them like this) adding more stacks popularity boost but cost more and we can place the exprets on multiple artists but the higher ranked the artists the more experts they might need, also bodygaurds but the less we can use them on other artists because they do not have time, same for a manager (depending onp upuylarity rank they can only manage x amount of people) also to rank up artists need to reach in socials (followers), sales, profits on vieuws and get awards (so invent like 10 awadrs of wich 5 small, 3 medium and 2 large ones) and the higher they get the more awars and of everything they need to get)"
+
+**Around the star (session 2).**
+- A **＋** at the top right of the box AROUND THE STAR. It opens a small choice, Bodyguard or **Marketing Expert**, then the normal seat picker. The social media person of chapter 8 is from now on called **Marketing Expert**; one manager and one producer, but as many bodyguards and Marketing Experts as we want to pay.
+- When more than four people stand there, the list shows the kind once with its number ("Bodyguards 3 / 4") and opens as a pop-up, so the box never grows.
+- **They stack.** Every Marketing Expert lifts the popularity, each one a little less than the one before: +8 %, +6 %, +4 %, +3 %, then +2 % each, times their stars / 3. Every one costs a wage, and the wage rises with the rank of the artist. The sum is added to the other boosts, never multiplied (0.5).
+- **What a star needs.** Too few people and the artist stops growing (a yellow or red number says how many are missing); too few bodyguards also makes trouble at shows more likely.
+
+| Rank of the artist | Marketing Experts needed | Bodyguards needed | Time this artist takes from a manager, expert or bodyguard |
+|-|-|-|-|
+| 1 – 2 | 0 | 0 | 1 |
+| 3 | 1 | 1 | 1 |
+| 4 | 1 | 1 | 2 |
+| 5 | 2 | 2 | 3 |
+| 6 | 2 | 3 | 4 |
+| 7 | 3 | 4 | 6 |
+| 8 | 4 | 6 | 8 |
+
+- **One person, several artists.** Everybody has time: a **manager** 2 for each star (5 stars = 10: one Global Superstar and one Rising Star, or ten beginners); a **Marketing Expert** 2 for each star plus 2; a **bodyguard** 1 for each star, because they have to stand beside the artist. The time an artist takes is in the table. The picker shows it in one word: FREE, 6 / 10 or FULL. This replaces "one manager looks after as many artists as he has stars" (0.2).
+- When an artist climbs and their people run out of time, the people stay but work at half; an alert names who is FULL.
+
+**To climb a rank (session 3).** Four needs, all four must be met; the bar to the next rank on the Talent tab shows them as four small bars, green when done.
+
+| To rank | Followers | Sales in total (units, chapter 10) | Profit from views in total | Awards |
+|-|-|-|-|-|
+| 2 Local Name | 5,000 | 500 | $500 | – |
+| 3 Buzzing | 50,000 | 5,000 | $5,000 | 1 small |
+| 4 Rising Star | 250,000 | 50,000 | $50,000 | 2 small |
+| 5 Known Act | 1 million | 250,000 | $250,000 | 3 small, 1 medium |
+| 6 Star | 5 million | 1 million | $1.5 million | 4 small, 2 medium |
+| 7 Superstar | 20 million | 5 million | $8 million | 5 small, 3 medium, 1 large |
+| 8 Global Superstar | 80 million | 20 million | $30 million | 7 small, 5 medium, 3 large |
+
+An award that is won again counts again. Sales, profit from views and awards never go down; only when the followers fall under the line for 60 days does the rank fall back. A new artist from the Talent Pool who already has a rank starts with the needs of that rank done.
+
+**The ten awards** (invented names; none stands in the game yet).
+
+| Size | Award | For | When |
+|-|-|-|-|
+| Small | Fresh Voice | the best first single | every three months |
+| Small | Street Anthem | the most played song in one city | every three months |
+| Small | Two Voices | the best collab | every three months |
+| Small | Hands Up | the best club night | every three months |
+| Small | First Frame | the best video | every three months |
+| Medium | Genre Crown | the best artist of a genre (ten a year) | once a year |
+| Medium | Sold-Out Stage | the best tour | once a year |
+| Medium | The Long Play | the best album | once a year |
+| Large | The Golden Mic | the artist of the year | once a year, at the Golden Mic Awards |
+| Large | The World Ear | the song most played in the world | once a year |
+
+- The rivals' artists win them too. The chance shows in green to red; a dinner, a campaign or a favour can help a little, a bribe is a risk that can come out (scandal, chapter 13).
+- An award gives followers, a boost (small one step of 0.1, medium two, large four), a line in AWARDS on Label Reputation with artist, manager and date, and a pop-up in the shape of the war (`sh285`) for medium and large ones only. Small ones are one gathered line.
+- **Measure in session 3:** eight ranks of needs may be too slow or too fast; the number of large awards for rank 8 keeps the top rare (at most five Global Superstars, chapter 7).
 
 ### 0.5 The check against the game (v284)
 

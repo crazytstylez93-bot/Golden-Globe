@@ -31,7 +31,7 @@ r=await p.evaluate(()=>{const o={};open176();openFilter56("emp",true);o.emp=[...
 	chip176("emp","b17");o.on=G.ui.ov176;o.lit=[...document.querySelectorAll("#fly28 .ovc176.on")].map(x=>x.dataset.ov176).join(",");o.line=(document.querySelector("#fly28 .ovs176")||{}).textContent||"";
 	chip176("emp","catt");o.on2=G.ui.ov176;o.lit2=[...document.querySelectorAll("#fly28 .ovc176.on")].length;o.groups=document.querySelectorAll("#ov176").length;
 	chip176("emp","catt");o.off=G.ui.ov176||null;o.left=document.querySelectorAll(".ova176,#ov176").length;o.rows=document.querySelectorAll("#fly28 .ovr176").length;return o;});
-T(r.emp==="b17,catt"&&r.ii&&r.crew.split(",").length===r.known&&r.crew2==="p:qp,p:gr,p:lg","2 two chips in Empire with an ⓘ; one a known drug in Street Crews ("+r.known+"), the designer drugs first once known");
+T(r.emp==="b17,catt,clm"&&r.ii&&r.crew.split(",").length===r.known&&r.crew2==="p:qp,p:gr,p:lg","2 three chips in Empire (our claims since v286) with an ⓘ; one a known drug in Street Crews ("+r.known+"), the designer drugs first once known");
 T(r.on==="b17"&&r.lit==="b17"&&/Bone 17 in Los Angeles: (<1|\d+)%/.test(r.line)&&r.on2==="catt"&&r.lit2===1&&r.groups===1,"2 a click lights the chip and says the total ("+r.line+"); a second choice replaces the first");
 T(r.off===null&&r.left===0&&r.rows===1,"2 a click on the lit chip switches it off and takes everything off the map");
 /* 3 */
@@ -111,7 +111,7 @@ const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWin
 r=await mw.evaluate(async()=>{const o={};go23("cont:na");go23("usa");go23("state:California");go23("city");await new Promise(z=>setTimeout(z,300));o.lv=G.ui.level;
 	let bx=document.querySelector('#dpanel [data-fb28="emp"]');if(!bx||!bx.getClientRects().length){G.ui.dp47=1;fold47();const f=document.querySelector('#dpanel [data-fo53="filt"] .fh53');if(f)f.click();await new Promise(z=>setTimeout(z,300));bx=document.querySelector('#dpanel [data-fb28="emp"]');}bx.click();o.chips=document.querySelectorAll("#fly28 [data-ov176]").length;o.came=G.ui.ov176||null;G.ui.ov176=null;const c=document.querySelector('#fly28 [data-ov176="b17"]');if(c)c.click();o.ov=G.ui.ov176;
 	const s=document.querySelector("#map");o.n=s.querySelectorAll(".ova176").length;o.lab=s.querySelectorAll("#ov176 .ovl176").length;o.t=[...s.querySelectorAll("#ov176 .ovl176 text")].map(t=>t.textContent).filter(t=>t!=="🦴 0%").join();return o;});
-T(r.lv==="city"&&r.chips===2&&r.ov==="b17"&&r.n===1&&r.lab===24,"9 the map window has the same chips and draws the same colouring ("+r.n+" tint, "+r.lab+" numbers, "+r.t+") "+JSON.stringify(r));
+T(r.lv==="city"&&r.chips===3&&r.ov==="b17"&&r.n===1&&r.lab===24,"9 the map window has the same chips and draws the same colouring ("+r.n+" tint, "+r.lab+" numbers, "+r.t+") "+JSON.stringify(r));
 await mw.close();
 r=await p.evaluate(()=>{const S=JSON.parse(JSON.stringify(G));delete S.v176;if(S.ui)delete S.ui.ov176;try{const U=upgrade(S);return {ok:1,v:!!(U||S).v176};}catch(e){return {ok:0,e:String(e)};}});
 T(r.ok===1&&!r.v,"9 a save from before v176 upgrades by itself and holds no v176 state until a kilo is sold");

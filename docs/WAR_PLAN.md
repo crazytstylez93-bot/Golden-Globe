@@ -1,6 +1,6 @@
 # The war plan (War · War Room · Claimed Turf)
 
-The owner's plan, second edition, 27 December 2026 (his file `WAR_ROOM_PLAN_1.docx`), word for word below. **Built: versions 1 and 2 of section 12 (v285, 28 December 2026). Not built yet: versions 3, 4 and 5 (v286).** It replaces the short idea THE WAR in `docs/COMBAT_PLAN.md`.
+The owner's plan, second edition, 27 December 2026 (his file `WAR_ROOM_PLAN_1.docx`), word for word below. **Built: all five versions of section 12 (v285 and v286, 28 December 2026).** It replaces the short idea THE WAR in `docs/COMBAT_PLAN.md`.
 
 ## 0. What came after the plan (read this first; it wins over the text below)
 
@@ -37,7 +37,24 @@ Golden Globe · the full plan for the chat that builds it · second edition, 27 
 - **Built:** claims and Claimed Turf, Ongoing Wars, the War Room with the two GOALS buttons, declare, goals of both sides, points, exhaustion, the bar, letters, truce, peace with terms, full offer, giving up, the last pop-up, the history, rivals and the year of rest; leaders by themselves, stars, five clicks, the police, name and skill, allies; the War Room in its own window.
 - **Paying against fighting (v284, 240 days, `tools/tests/balance.js`):** paying was nearly always the choice: 12 threats of 12 paid in a middle game, 21 of 26 in a large one, one attack held and two that struck. In a declared war nobody can be paid off: only a letter, a truce or peace ends it.
 - **Respect:** 2.3 a month is slow for a war of 18. So a goal that is done gives some back: corner 0.5, place and lieutenant 1, commander 2, boss 4; a full win 8, a win by peace 4 [PROPOSED].
-- **Not built, still an idea in this plan:** claims as a colouring of the map; a claimed place 5 points harder; a CLAIM button on the file of a place or a person (it stands on the corner, on the gang and on Claimed Turf).
+- **Not built, still an idea in this plan:** a claimed place 5 points harder; a CLAIM button on the file of a place or a person (it stands on the corner, on the gang and on Claimed Turf).
+
+### Built in v286 (session 2), and what was measured
+
+- **Built:** hiding places for our leaders, moving, being found, guards that count; clues for their boss and commanders, HUNT FIRST; empty corners, our crew on one, they take it back, their tries after the war; driving a gang out of a city, a loose crew later; the book of wars; our claims as a map colouring.
+- **New in v286, not in the plan [PROPOSED]:** a second scout on the same man after 45 days (else the hunt on a small gang could stop at two clues); a gang that is 20 or more points behind hits back in 60 % of the time.
+- **Measured with a simple scripted player in the real game** (15 wars, a few of each, not a proof). Day of the first letter or offer:
+
+| War | First offer | How it ended |
+|--|--|--|
+| Big player against a big gang (3 wars) | day 33, 45, 59 | full win after 64 to 120 days |
+| Big player against a cartel (1) | day 74 | full win after 105 days |
+| Middle player against a middle gang (3) | day 88, 113, 118 | one full win after 174 days, two still open after 127 and 216 |
+| Middle player against a big gang (2) | day 63, none | full win after 124 and 205 days |
+| Middle player against a cartel (1) | day 158 | full win after 249 days, 88 exhaustion of ours |
+| Small player, 8 to 11 men, against a small gang (5) | one on day 182, else none | slow: open after 200 days, or they send a demand (one on day 120) |
+
+- **What it says:** close to the rough model for big and middle players. A small player should hire first, or claim a few corners only.
 
 ## 1. For the chat that reads this
 

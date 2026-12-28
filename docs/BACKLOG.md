@@ -457,7 +457,7 @@ Builds on what is there (one strength scale `man262`, job results v262–v265); 
 **New player.** The top bar says "Nothing needs you" while a first step and rewards wait; the compass has no word on it; GO does not light the button to click; Raids shows a house in Cuba first; all 9 tabs are open from day 1.
 **Doubles.** What to do next (six places) → The Path on the next 15 steps; two sets of chapters → six become "Story" in Codex › Story; Conquest + Master Plans → one page a city; Quests, Contracts, Asks & Tasks → one list with a drop-down; Monthly Overview goes; Codex tables link to the working pages; Roster, Wall, Rolodex, Codex › People → Roster with a view drop-down. Old links keep working.
 
-## The war: War Room, Ongoing Wars, Claimed Turf (the owner, 2026-12-27, Session 123) — PLAN CONFIRMED, NOT BUILT
+## The war: War Room, Ongoing Wars, Claimed Turf (the owner, 2026-12-27, Session 123) — BUILT (v285, v286)
 The whole plan with his two additions (goals behind a button, green and red; the War Room in a window of its own for the second monitor): **`docs/WAR_PLAN.md`**. **In two sessions** (v285, v286), before the music. Read its section 0 first.
 
 ## The music business: Santo Nero Record Label (the owner, 2026-12-27, Session 123) — PLAN CONFIRMED, NOT BUILT
@@ -470,5 +470,5 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] Leaders by themselves, stars → actions at once, man → action → target → SEND → pay, allies.
 - [x] The War Room in its own window; the clock runs from it too.
 - [x] New look of the war screens; prompts for 70 pictures; a design with mock-ups for the music pages.
-- [ ] v286: the hunt, corner fights and driving a gang out, balance and the book of wars.
+- [x] v286: the hunt, corner fights and driving a gang out, balance and the book of wars. Ideas left: a claimed place 5 points harder; a CLAIM button on the file of a place or a person.
 - [ ] v287 to v290: the music, after his yes to the mock-ups.
