@@ -86,6 +86,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `docs/JOBS_PLAN.md` | The jobs in three sessions: prices, difficulty, links. | All built (v242–v244). |
 | `docs/PICTURE_PROMPTS_SHOWS.md` | The 24 pictures of the shows, one prompt each. | All in the game (v256); a prompt here makes a replacement. |
 | `docs/PICTURE_PROMPTS_WAR_MUSIC_2026.md` | The 70 pictures of the war and the music, one prompt each, all set in 2026. | Replaces `PICTURE_PROMPTS_WAR_MUSIC`; the model for new prompts. |
+| `docs/ARTIST_PLAN.docx` | The whole artist plan in plain words (33 pages): fame, views, breakout, money, contract, events, brands, companies, all lists. Made from the two plans below; the plans win when they differ. | Not built. |
 | `docs/ARTIST_CONTRACT_PLAN.md`, `tools/mockups/artist_contract.html` | The artist's contract: what we ask by level of fame, the review after five years, the clauses; the clickable mock-up. | Not built; waits for his yes. |
 | `docs/ARTIST_LEDGER_PLAN.md`, `tools/mockups/artist_ledger.html` | Every income and cost of an artist: now, real life, new; the events, 20 for each genre; the breakout; views and followers; extra income; the label's popularity; 100 brands. | Not built; waits for his yes. |
 | `tools/pictures.py`, `tools/faces.js`, `tools/emblems.py` | Put new pictures into the game: the list of banners and portraits · where the face is in a portrait · emblems cut round and named. | Run after new files in `images/` (v181, v236, v237). |
