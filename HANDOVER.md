@@ -38,7 +38,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** v292 the stage, v293 the empire and the street (`docs/ARTIST_PLAN.docx`). **No merge, and no asking for one, before all four are done (his word).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next:** v292 the stage (his tours and stadiums: `docs/MUSIC_PLAN.md` 0.9), v293 the empire and the street (`docs/ARTIST_PLAN.docx`). **No merge, and no asking for one, before all four are done (his word).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 00. **The uncles' skills:** raise them or not? Asked, not answered.
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).

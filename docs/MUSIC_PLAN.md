@@ -231,6 +231,17 @@ An award that is won again counts again. Sales, profit from views and awards nev
 - An award gives followers, a boost (small one step of 0.1, medium two, large four), a line in AWARDS on Label Reputation with artist, manager and date, and a pop-up in the shape of the war (`sh285`) for medium and large ones only. Small ones are one gathered line.
 - **Measure in session 3:** eight ranks of needs may be too slow or too fast; the number of large awards for rank 8 keeps the top rare (at most five Global Superstars, chapter 7).
 
+### 0.9 Tours and stadiums, 28 December 2026 [DECIDED; what is marked PROPOSED is mine] — for v292
+
+**His words:** "When making yours I also went ho be able yo select stadiums that we can fill with people. I was thinking about 2- 5 options per country and depending on the artist game level we CSN select bigger ones but if course during the process it depends how much each stop really brings in.... Also small tours to huge tours should really take time and we cannot make new singles or albums meanwhile and when making a tour we can save the route of later and adjust the saved route and use it / ssvd it as second route for that artist." ("yours" read as "tours")
+
+- **The place of every stop is his choice:** two to five venues in every country, from a small hall to a stadium. The level of the artist opens the bigger ones.
+- **Filling it:** each venue has a number of seats; what a stop brings in depends on how many people really come (followers, hearts in that city, boost, price). A place that is too big stays half empty and can lose money. The plan shows an expected range, the night itself decides.
+- **A tour takes real time**, more for a bigger one. [PROPOSED] small (4 cities) about 3 weeks, medium (8) 6 weeks, large (15) 3 months, world (25) 6 months.
+- **No single and no album during a tour**, ours or by the manager; the studio opens again the day after. The time counts as studio time that was not there (contract, article I) and never against the eighteen months. **[Adds to chapter 12 and to "On tour everything stops".]**
+- **Saved routes:** a route (cities, order, venues) is saved with a name for that artist; a saved route can be opened, changed, used again, or saved as a second route beside the first.
+- **Watch out in v292:** the venues get invented names (no real stadium or brand); the money is the line "Shows and tours", never a second time; a route saved long ago is checked again before it starts (level, venue, city).
+
 ### 0.5 The check against the game (v284)
 
 - **Right:** the 94 cities are exactly the 94 of the game; 23 branches now, 25 after; the holdings and branches it names stand where it says; none of the 20 label names is used by another label or gang.
