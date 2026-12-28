@@ -289,6 +289,71 @@ Real life: Rihanna's fortune of about $1 billion is almost all company shares; J
 
 **Out:** our own arena ("thats a new branch"), the private life of the star ("not my problem, the stars problem": never ask Luis about it), selling a part of the label ("nope").
 
+## 9. The breakout: an artist who jumps levels
+
+**His question, 28 December 2026:** "how do we get early artists to become sudden more populair like rising stars? so we can skip levels (becaus ethats how real life works? )". [PROPOSED, waits for his yes.]
+
+- **Why it is needed:** with the growth of today (`V288.grow` 0.5–4% a month) a three-star Nobody needs about 18 years to reach 250,000 followers, a five-star one 9 (calculated). With the events 9 and 6, with the breakout at average help 5 and 3.
+- **Every new song of an artist up to Rising Star has a chance.** By talent 1 / 2 / 4 / 7 / 11%, plus the points of what helps, at most 35%. The chance shows in red, yellow, green before the release.
+
+| What helps | Points | What it asks |
+|-|-|-|
+| 🎤 A song with a famous artist | +8 | The guest verse |
+| 💸 THE PUSH | +10 | Our money |
+| 🔥 A diss track | +6 | Trouble with a gang |
+| 👻 Ghost streams | +6 | Dirty money, can come out |
+| 🚐 Opening act on a big tour | +6 | – |
+| 🏅 A talent contest on TV | +5 | – |
+| ⭐ A public star we know shares it | +5 | A favour |
+| 💃 A dance with influencers | +5 | Their price |
+| 🎞️ The song in a series or a game | +5 | – |
+| 💎 A song of quality 80 or more | +5 | A good producer |
+| 🎙️ Freestyle on a big podcast | +4 | – |
+| 🧑‍🏫 A mentor | +4 | – |
+| 🪩 Our clubs play it every night | +3 | – |
+| 📈 Boost of 30% or more | +3 | – |
+
+- **THE PUSH** (one song, +3 / +6 / +10): Nobody $2,500 / $10,000 / $40,000; Local Name $5,000 / $20,000 / $80,000; Buzzing $15,000 / $60,000 / $200,000; Rising Star $50,000 / $200,000 / $600,000. It comes back first out of the profit. The manager proposes it when the chance is over 15%.
+- **The jump:** one level 55%, two 30%, three 15%, over 30 to 60 days (never overnight in one step: the followers run up every day). The highest level it can reach by talent: Rising Star / Rising Star / Known Act / Star / Star.
+- **The proof:** 120 days for a second good song (quality 60, or in the list). It holds with 25 / 35 / 45 / 55 / 65% by talent plus the quality. Yes: the level stays. No: ONE-HIT WONDER, back to about half way, and the song keeps paying. Real life: 70% of the artists who reached the American top 40 in 2020 had no second hit there.
+- **The needs of a rank (MUSIC_PLAN 0.8)** are on credit for a year after a breakout: sales, views and awards must follow; the followers alone carry the jump.
+- **Everybody wakes up:** a rival calls, the artist asks for a new contract (clause "The hit"), brands come. A message in the shape of the war: THE SONG IS EVERYWHERE, with POUR IT ON (a push for the follow-up) · BOOK THE STUDIO · LET IT RUN.
+- With twenty artists and average help about two to four breakouts a year: to be measured.
+
+## 10. Extra income, once and ongoing
+
+**His words:** "do you have more plausible things for small and medium and large artists to earn more one time profits or ongoing profits also? maybe trough the existing and adding more events?" [PROPOSED.] Profit each time in nights N (chapter 4), the guest verse in dollars.
+
+| Income | Levels | Kind | Profit | Times a year | Followers | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|
+| 💍 Weddings and birthdays | 1 – 4 | once | 1.5 N | 6 | +0.2% | – | A family of the city |
+| 🛤️ Street show | 1 – 3 | ongoing | 0.5 N | 12 | +1% | – | – |
+| 📺 Song for a shop on the radio | 1 – 4 | once | 3 N | 2 | +0.5% | – | Business owner |
+| 🏅 Talent contest, the prize | 1 – 3 | once | 10 N | 1 | +5% | 2 | TV host |
+| 🚐 Opening act for a bigger artist | 1 – 4 | once | 6 N | 1 | +8% | 1 | One a city |
+| ✍️ A song written for somebody else | 1 – 8 | once | 2 N | 2 | – | 1 | Artist of another label |
+| 🎤 A guest verse | 2 – 8 | once | $250 / $600 / $2,500 / $10,000 / $40,000 / $150,000 / $300,000 / $500,000 | 6 | +1% | 1 | Artist, label boss |
+| 🎟️ VIP tickets, meet the artist | 3 – 8 | ongoing | 0.25 N | 12 | – | – | Rich fan |
+| 🎓 University shows | 3 – 6 | once | 4 N | 2 | +2% | 1 | – |
+| 🎹 Beats and loops for producers | 3 – 6 | once | 2 N | 2 | – | – | Producer |
+| 📡 A concert online | 3 – 8 | once | 2 N | 3 | +1% | 1 | – |
+| 🎄 The Christmas song | 3 – 8 | ongoing | 3 N | 1 | +2% | 2 | – |
+| 🎧 A podcast of their own | 4 – 8 | ongoing | 0.25 N | 12 | +0.5% | 1 | Every guest |
+| 📦 Golden edition, numbered vinyl | 5 – 8 | once | 3 N | 1 | – | 1 | Collector |
+| 🧑‍⚖️ Judge in a TV show | 5 – 7 | ongoing | 1.5 N | 3 | +2% | 4 | TV boss |
+| 🎮 A concert in a video game | 5 – 8 | once | 5 N | 1 | +5% | 3 | Tech boss |
+| 🎰 Las Vegas, 24 nights | 6 – 8 | once | 12 N | 0.5 | +3% | 10 | Casino boss |
+| 🎆 New Year's Eve in the Emirates | 6 – 8 | once | 3 N | 1 | +1% | 3 | Rich family |
+| 🎬 The film of the tour | 6 – 8 | once | 4 N | 0.5 | +3% | 4 | Film star, director |
+| 💿 The Best Of | 6 – 8 | once | 8 N | 0.2 | +2% | 3 | – |
+| 📖 The book of my life | 6 – 8 | once | 3 N | 0.2 | +1% | 3 | Writer |
+
+- **Not everything at once:** a three-star manager takes about six one-time offers a year, and an artist runs at most 1 / 1 / 1 / 2 / 2 / 3 / 3 / 3 ongoing ones by level. That is, a month: Nobody $150 + $50; Local Name $390 + $150; Buzzing $2,400 + $1,000; Rising Star $8,000 + $3,800; Known Act $38,000 + $22,000; Star $300,000 + $220,000; Superstar $670,000 + $530,000; Global Superstar $2,100,000 + $1,500,000: about a third to a half on top of a normal month from Local Name on.
+- The manager takes the small ones by himself; Las Vegas, the Emirates, the film and the video game he proposes. They stop during a tour, except the Christmas song and the VIP tickets, which belong to a tour.
+- They stand on the ledger lines that exist (shows, films, records, socials), never twice. They are NOT in the tables of chapters 1 to 3.
+- **The contract:** its money part counts to 120% at most (was 150%), or the extra income alone would give everybody the star deal.
+- Real life: a guest verse $250–1,000 for a beginner, $15,000–50,000 for a charting artist, $100,000 to over $1 million for the top; Las Vegas about $1–2 million a night for the biggest; a song in a TV show $3,000–75,000. The others have no source: estimates.
+
 ## Sources
 
-Read as search extracts, not as whole pages: [IFPI 2026](https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/) · [payments a play](https://producerhive.com/music-marketing-tips/streaming-royalties-breakdown/) · [Spotify](https://ca.billboard.com/business/streaming/spotify-says-over-13800-artists-generated-100000-on-the-platform-last-year-loud-clear-report) · [Pollstar 2025](https://news.pollstar.com/2025/12/23/year-end-business-analysis-a-return-to-earth-2025-grosses-ticket-sales-drop-averages-increase-beyonce-oasis-coldplay-have-top-tours-venues-stadiums-rock/) · [atVenu, merch](https://www.atvenu.com/post/an-updated-look-at-artist-merch-trends) · [brand contracts](https://influencerfee.com/blog/celebrity-brand-deal-guide/) · [cost of a new artist](https://themusicnetwork.com/news/ifpi-report-shows-typical-cost-labels-spend-breaking-an-artist) · [the team's shares, Berklee](https://berklee.edu/node/2284651) · [bodyguards](https://www.thepricer.org/how-much-does-a-celebrity-security-detail-cost/)
+Read as search extracts, not as whole pages: [IFPI 2026](https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/) · [payments a play](https://producerhive.com/music-marketing-tips/streaming-royalties-breakdown/) · [Spotify](https://ca.billboard.com/business/streaming/spotify-says-over-13800-artists-generated-100000-on-the-platform-last-year-loud-clear-report) · [Pollstar 2025](https://news.pollstar.com/2025/12/23/year-end-business-analysis-a-return-to-earth-2025-grosses-ticket-sales-drop-averages-increase-beyonce-oasis-coldplay-have-top-tours-venues-stadiums-rock/) · [atVenu, merch](https://www.atvenu.com/post/an-updated-look-at-artist-merch-trends) · [brand contracts](https://influencerfee.com/blog/celebrity-brand-deal-guide/) · [cost of a new artist](https://themusicnetwork.com/news/ifpi-report-shows-typical-cost-labels-spend-breaking-an-artist) · [the team's shares, Berklee](https://berklee.edu/node/2284651) · [bodyguards](https://www.thepricer.org/how-much-does-a-celebrity-security-detail-cost/) · [one-hit wonders](https://www.billboard.com/pro/music-on-tiktok-more-one-hit-wonders/) · [guest verses](https://freshlybakedstudios.com/blog/how-much-should-a-feature-verse-cost) · [Las Vegas](https://abmagazine.accaglobal.com/content/abmagazine/global/articles/2025/jan/business/blockbuster-paydays-in-vegas.html) · [songs in TV and film](https://dynamoi.com/learn/statistics/sync-licensing-fee-benchmarks)

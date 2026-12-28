@@ -31,7 +31,7 @@ Every number below is [PROPOSED].
 
 ## 2. The review (thirty days before the last day)
 
-Result out of 100 = work 35% (singles + 3 × albums) + profit 45% + awards 20% (small 1 point, medium 2, large 4, so a large one makes up for two medium ones). Each part counts to 150% at most. A Nobody owes no awards: work 44%, profit 56%.
+Result out of 100 = work 35% (singles + 3 × albums) + profit 45% + awards 20% (small 1 point, medium 2, large 4, so a large one makes up for two medium ones). Work and awards count to 150% at most, money to 120%. A Nobody owes no awards: work 44%, profit 56%.
 
 | Result | Name | The new contract |
 |-|-|-|

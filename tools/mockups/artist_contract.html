@@ -46,7 +46,7 @@ const pts=a=>a[0]+2*a[1]+4*a[2];
 // sample results: how a term went
 const SAMPLE=[{w:.5,m:.35,a:.3},{w:.8,m:.7,a:.6},{w:1,m:1.05,a:1},{w:1.2,m:1.5,a:1.5}];
 function got(T,part){const X=SAMPLE[U.res],k=part||1,f=v=>Math.round(v*k);return {si:Math.max(0,f(T.si*X.w)),al:f(T.al*X.w),pr:T.pr*X.m,aw:T.aw.map(v=>f(v*X.a))};}
-function score(T,H,k){const c=x=>Math.min(1.5,x),w=c((H.si+3*H.al)/((T.si+3*T.al)*k)),m=c(H.pr/T.pr),q=pts(T.aw),a=q?c(pts(H.aw)/(q*k)):null;return Math.round(a==null?(w*WT.work+m*WT.money)/(WT.work+WT.money)*100:w*WT.work+m*WT.money+a*WT.aw);}
+function score(T,H,k){const c=x=>Math.min(1.5,x),w=c((H.si+3*H.al)/((T.si+3*T.al)*k)),m=Math.min(1.2,H.pr/T.pr),q=pts(T.aw),a=q?c(pts(H.aw)/(q*k)):null;return Math.round(a==null?(w*WT.work+m*WT.money)/(WT.work+WT.money)*100:w*WT.work+m*WT.money+a*WT.aw);}
 const SH=[20,20,25,30,35,40,45,50],shr=()=>SH[U.r];
 const OUT=[[0,"UNDER 60","One last year with 10% less for the Artist, or goodbye.","LET GO"],[60,"60 – 89","Two years with 5% less for the Artist, half the bonus.","TRIAL"],[90,"90 – 119","Five years with the share of that rank.","RENEW"],[120,"120 AND MORE","Five years with 5% more, never over half, and a double bonus.","THE STAR DEAL"]];
 const band=s=>s>=120?3:s>=90?2:s>=60?1:0,col=r=>r>=1?"ok":r>=.6?"md":"bad";
