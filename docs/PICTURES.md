@@ -10,7 +10,9 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 
 ## The style (paste this before every picture)
 
-> Wide cinematic painting, 16:9 (1920×1080). Vintage oil-painted film poster look, 1970s crime drama in the mood of The Godfather. Night or dusk, warm lamp light against deep shadow. Colours: dark espresso brown, bordeaux red, antique gold. The main subject in the middle third of the picture, the edges darker. No text, no letters, no logos, no watermark, no real people's faces, no flags.
+> Set in the present day, the year 2026. Paint it as a realistic, finely detailed cinematic oil painting, like a still from an expensive new crime series: crisp modern detail, deep shadow, warm light with a little cold city light, in dark espresso brown, bordeaux red and antique gold. Cars, phones, clothes, haircuts, lamps and buildings are all of 2026; nothing retro, no fedora hats, no sepia, no faded film-poster look. Wide 16:9 format, 1920×1080. Keep the main subject in the middle third, with darker, emptier edges. No text, letters, numbers, logos, watermark or flags; screens show only soft unreadable shapes. No border around the picture, no recognisable real people, adults only, nothing gory.
+
+*(2026-12-28, golden rule 11: this line replaces the old one, which asked for a 1970s film poster.)*
 
 ## Where a picture shows
 

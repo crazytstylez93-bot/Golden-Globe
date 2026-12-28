@@ -1,5 +1,7 @@
 # The shows, second by second (belongs to `docs/ACTION_PLAN.md` › A)
 
+> **Old style line (golden rule 11, 2026-12-28).** The prompts below are the record of pictures already made. Do not copy their "1970s film poster" line into a new prompt: every new picture plays in 2026, the line to copy stands in `docs/PICTURES.md` › "The style".
+
 **BUILT (v245 to v256; the last pictures of a perfect one, the banner and the talker's table: v260). Every time is [PROPOSED].** [OWNER]: a fun thing that happens, moving, with special effects, each kind different, with pictures. The scenes are the side chat's work.
 
 ## What every show has

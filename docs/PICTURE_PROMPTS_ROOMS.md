@@ -1,5 +1,7 @@
 # Golden Globe — the room paintings (v198)
 
+> **Old style line (golden rule 11, 2026-12-28).** The prompts below are the record of pictures already made. Do not copy their "1970s film poster" line into a new prompt: every new picture plays in 2026, the line to copy stands in `docs/PICTURES.md` › "The style".
+
 **5 pictures, one batch.** A page that has nothing on it yet shows a "quiet room": a large painting, one sentence and a GO button. Five rooms borrow a painting that does not quite fit. Each prompt below is six sentences and stands on its own: paste one prompt, get one picture. Sentences 4 to 6 are the same as in every other prompt of the game on purpose.
 
 Save each picture as WebP, 1920×1080, under the file name above its prompt, into `images/banners/`, then run `python3 tools/pictures.py`. The game shows it at once; until then the room keeps the painting it borrows.

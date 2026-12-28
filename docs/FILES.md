@@ -85,6 +85,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `docs/COURT_PLAN.md` | The court in two sessions: his words, what v276 and v277 built (Session 123). | Both built. |
 | `docs/JOBS_PLAN.md` | The jobs in three sessions: prices, difficulty, links. | All built (v242–v244). |
 | `docs/PICTURE_PROMPTS_SHOWS.md` | The 24 pictures of the shows, one prompt each. | All in the game (v256); a prompt here makes a replacement. |
+| `docs/PICTURE_PROMPTS_WAR_MUSIC_2026.md` | The 70 pictures of the war and the music, one prompt each, all set in 2026. | Replaces `PICTURE_PROMPTS_WAR_MUSIC`; the model for new prompts. |
 | `tools/pictures.py`, `tools/faces.js`, `tools/emblems.py` | Put new pictures into the game: the list of banners and portraits · where the face is in a portrait · emblems cut round and named. | Run after new files in `images/` (v181, v236, v237). |
 | `tools/leader_looks.py` | The leaders' looks, from the portrait prompts into the game. | After a changed prompt (v240). |
 | `tools/picture_prompts.js`, `tools/people_prompts.js`, `tools/world_plan.py` | Write the picture prompts, the checklists of the pictures, the table of the world's cities. | Only when their list changes. |

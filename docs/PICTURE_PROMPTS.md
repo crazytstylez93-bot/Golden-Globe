@@ -1,5 +1,7 @@
 # Golden Globe — the picture prompts (v181, v182)
 
+> **Old style line (golden rule 11, 2026-12-28).** The prompts below are the record of pictures already made. Do not copy their "1970s film poster" line into a new prompt: every new picture plays in 2026, the line to copy stands in `docs/PICTURES.md` › "The style".
+
 **Elsewhere:** the 555 gang leaders stand in `docs/gang_prompts/`, the 266 emblems in `docs/emblem_prompts/` (Session 116).
 
 **206 pictures, in 9 main groups and 43 batches of 5.** Each prompt is six sentences and stands on its own: paste one prompt, get one picture. Sentences 1 to 3 say what to paint; sentences 4 to 6 are the same in every prompt on purpose, so all pictures look like one game.

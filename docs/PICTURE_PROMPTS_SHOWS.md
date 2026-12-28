@@ -1,5 +1,7 @@
 # The 24 pictures of the shows: one prompt each (all in the game since v256)
 
+> **Old style line (golden rule 11, 2026-12-28).** The prompts below are the record of pictures already made. Do not copy their "1970s film poster" line into a new prompt: every new picture plays in 2026, the line to copy stands in `docs/PICTURES.md` › "The style".
+
 Every prompt is complete: paste it whole, no style line needed. All pictures are 16:9, 1920×1080.
 
 **All 24 came on 2026-12-24 and are built in. To replace one:** name each picture exactly like the file name above its prompt. PNG and JPG are fine, they are turned into WebP for the game (`images/banners/`). They need not come all at once: every picture works on its own, and until it is there the game draws the scene itself.
