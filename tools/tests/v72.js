@@ -5,6 +5,7 @@ const {chromium}=require('playwright');
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};brief64=function(){};G.cash+=5e6;G.dirty+=2e6;});
+await p.addStyleTag({content:'#fx112{display:none!important}'});/* v297: the receipt of the opening choice waits under the mouse: not part of this test */
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const sheet=()=>p.evaluate(()=>{const f=$("#deal72");if(!f||!f.classList.contains("on"))return null;const B=f.querySelector(".ds72").getBoundingClientRect();return {kick:f.querySelector(".dk72").textContent,title:f.querySelector("h3").textContent,pay:f.querySelector(".dt72 b").textContent,tiles:f.querySelectorAll(".dg72>div").length,btn:f.querySelector(".dc72").textContent,dis:f.querySelector(".dc72").disabled,inside:B.top>=0&&B.bottom<=innerHeight&&B.left>=0&&B.right<=innerWidth};});
 
@@ -36,7 +37,7 @@ const o0=await p.evaluate(()=>G.v36.ord.length);await p.click("#ac36");r=await s
 await p.click("#deal72 .dc72");await p.waitForTimeout(100);r=await p.evaluate(()=>G.v36.ord.length);ok(r===o0+1,"confirmed: the order stands");
 /* not enough money */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");const sv=[G.cash,G.dirty,G.bank];G.cash=0;G.dirty=0;G.bank=0;const f=deal72({ic:"🏛️",kick:"BUY",title:"Test",who:"",lines:[["Price",5000]],pay:5000,tiles:[],ok:"BUY"},null);const d=f.querySelector(".dc72").disabled,t=f.querySelector(".dc72").textContent;dealClose72();[G.cash,G.dirty,G.bank]=sv;return {d,t};});
-ok(r.d&&/Not enough/.test(r.t),"without the money the gold button is closed and says so");
+ok(r.d&&/short$/.test(r.t)/* v282: the button says what is missing */,"without the money the gold button is closed and says so");
 
 /* rank meters + the organisation file */
 r=await p.evaluate(async()=>{const h=meter72("Test",2,9,.6,.4,"60 power","#c33");const d=document.createElement("div");d.innerHTML=h;const pw=laPower(),top=pw.slice().sort((a,b)=>b.p-a.p)[0].f;org34(top);await new Promise(r=>setTimeout(r,150));const L=$("#modal .ls72"),P=$("#modal .pop");

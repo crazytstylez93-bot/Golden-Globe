@@ -75,9 +75,10 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 	ok(r.su.length>=1&&r.su.every(s=>/ (\d+) /.test(s)),"suitors from the Registry: "+r.su.join(" | "));ok(r.al>=1,"a new name raises the alert 'A new name: …'");
 	/* 8. the city page's people */
 	await ev(()=>{cityPop90("Chicago","ppl");});await W(800);
-	r=await ev(()=>{const m=$("#modal"),p0=m.querySelector(".pop");const w=[...m.querySelectorAll(".wf118 [data-p24]")];const R=p0.getBoundingClientRect(),lb=Math.max(...w.map(e=>e.getBoundingClientRect().bottom));return {n:w.length,h:R.height,b:Math.max(R.bottom,lb+12),vh:innerHeight,sc:[...m.querySelectorAll("*")].filter(e=>e.scrollHeight>e.clientHeight+4&&/auto|scroll/.test(getComputedStyle(e).overflowY)).length};});
+	await p.click("#modal .wf118 [data-we297]");await W(700);/* v297: the list stands in a pop-up of its own */
+	r=await ev(()=>{const m=$("#modal"),p0=m.querySelector(".pop");const w=[...m.querySelectorAll(".we297p [data-p24]")];const R=p0.getBoundingClientRect(),lb=Math.max(...w.map(e=>e.getBoundingClientRect().bottom));return {n:w.length,h:R.height,b:Math.max(R.bottom,lb+12),vh:innerHeight,sc:[...m.querySelectorAll("*")].filter(e=>e.scrollHeight>e.clientHeight+4&&/auto|scroll/.test(getComputedStyle(e).overflowY)).length};});
 	ok(r.n>=10&&r.b<=r.vh+2,`the city page's People: 🧰 WHO ELSE WORKS HERE with ${r.n} names, fits the view (${Math.round(r.b)} ≤ ${r.vh})`);await p.screenshot({path:'shots/v118/city.png'});
-	await p.click("#modal .wf118 [data-p24]");await W(800);r=await ev(()=>($("#modal .hd49")||{}).textContent||"");ok(/·/.test(r),"a name there opens the person page: "+r.slice(0,80).replace(/\s+/g," "));
+	await p.click("#modal .we297p [data-p24]");await W(800);r=await ev(()=>($("#modal .hd49")||{}).textContent||"");ok(/·/.test(r),"a name there opens the person page: "+r.slice(0,80).replace(/\s+/g," "));
 	await ev(()=>{$("#modal").classList.remove("on");STK32.length=0;});
 	ok(await ev(()=>!!TUTOR["main|Who knows who"]),"the tutorial: Who knows who");
 	/* 9. the map window */

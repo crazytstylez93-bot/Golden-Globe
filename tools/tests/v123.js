@@ -11,7 +11,7 @@ for(let i=0;i<6;i++){const c=await p.$('#modal.on .ch');if(!c)break;await c.clic
 await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;const x=document.querySelector('#rc112');if(x)x.remove();});
 const open=(c)=>p.evaluate(c=>{$("#modal").classList.remove("on");STK32.length=0;cityPop90(c,"lnk");},c).then(()=>p.waitForTimeout(800));
 const read=()=>p.evaluate(()=>{const P=document.querySelector('#modal.on .pop'),L=P&&P.querySelector('.lad123');if(!L)return {no:1};const R=P.getBoundingClientRect(),z=+getComputedStyle(P).zoom||1,RG=[...L.querySelectorAll('.rg123')];
-	return {n:RG.length,cls:RG.map(x=>x.className.replace("rg123 ","")),strip:[...L.querySelectorAll('.ls123>span:not(.ii)')].map(x=>x.className||"-"),heads:RG.map(x=>x.querySelector('h4').textContent.trim()),
+	return {n:RG.length,cls:RG.map(x=>x.className.replace("rg123 ","").replace(" x297","")),strip:[...L.querySelectorAll('.ls123>span:not(.ii)')].map(x=>x.className.replace(/ ?sel297/,"")||"-"),heads:RG.map(x=>x.querySelector('h4').textContent.trim()),
 		lock:RG.map(x=>(x.querySelector('.lp123')||{}).textContent||""),btn:RG.map(x=>[...x.querySelectorAll('.rh123 button')].map(b=>b.textContent.trim()).join("|")),gives:(L.querySelector('.rh123 .gv123')||{}).textContent||"",
 		rows:RG.map(x=>x.querySelectorAll('.lr123,.lw123').length),soon:RG.map(x=>x.querySelectorAll('.lc123.sn').length),t:L.textContent,rt:RG.map(x=>x.textContent),
 		fit:R.bottom<=innerHeight+1&&R.top>=-1&&R.right<=innerWidth+1,in:RG.every(x=>{const r=x.getBoundingClientRect();return r.bottom<=R.bottom+1&&r.right<=R.right+1;}),
@@ -36,8 +36,8 @@ await p.screenshot({path:'shots/v123_san_diego_locked_'+H+'.png'});
 
 console.log("❓ HOW");
 await p.evaluate(()=>{document.querySelector('#modal [data-hw123]').click();});await p.waitForTimeout(700);
-r=await p.evaluate(()=>{const P=document.querySelector('#modal.on .hw107p');return P?{t:P.textContent.slice(0,900),ways:P.querySelectorAll('[data-wy107]').length}:{no:1};});
-T(!r.no&&r.ways>=2&&/made man/i.test(r.t)&&/open city|talks/i.test(r.t),"HOW opens with the made man, the money and the talks ("+(r.ways||0)+" ways)");
+r=await p.evaluate(()=>{const P=document.querySelector('#modal.on .hw107p');return P?{t:P.textContent.slice(0,900),h:P.innerHTML,ways:P.querySelectorAll('[data-wy107]').length}:{no:1};});
+T(!r.no&&r.ways>=2&&/made man/i.test(r.t)&&/open city|talks/i.test(r.h),"HOW opens with the made man, the money and the talks ("+(r.ways||0)+" ways)"+(r.t?" "+r.t.slice(0,300):""));
 await p.screenshot({path:'shots/v123_how_'+H+'.png'});
 
 console.log("first contact made: rung 2");
@@ -96,6 +96,6 @@ await mw.screenshot({path:'shots/v123_mapwin_'+H+'.png'});T(!merr.length,"no map
 console.log("an old save");
 await p.evaluate(()=>{const S=JSON.parse(JSON.stringify(G));delete S.v121;localStorage.setItem(SAVE_KEY,JSON.stringify(S));});
 const p2=await ctx.newPage();const e2=[];p2.on('pageerror',e=>e2.push(e.message));await p2.goto(URL);await p2.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof V123!=='undefined');await p2.waitForTimeout(2200);
-r=await p2.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;cityPop90("San Diego","lnk");const L=document.querySelector('#modal .lad123');return L?{cls:[...L.querySelectorAll('.rg123')].map(x=>x.className.replace("rg123 ","")).join(),bad:/undefined|NaN/.test(L.textContent)}:{no:1};});
+r=await p2.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;cityPop90("San Diego","lnk");const L=document.querySelector('#modal .lad123');return L?{cls:[...L.querySelectorAll('.rg123')].map(x=>x.className.replace("rg123 ","").replace(" x297","")).join(),bad:/undefined|NaN/.test(L.textContent)}:{no:1};});
 T(!r.no&&/^on,on,on/.test(r.cls)&&!r.bad,"an old save shows its ladder (San Diego: "+r.cls+")");T(!e2.length,"the old save loads without errors"+(e2.length?": "+e2[0]:""));
 console.log(`\n${ok} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

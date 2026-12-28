@@ -7,12 +7,13 @@ const r=await p.evaluate(()=>{pause();storyShow=function(){};storyDaily=function
  G.cont=G.cont||{};["sa","eu","as","af","oc"].forEach(c=>G.cont[c]={open:1,rep:20});
  ["Adriano “Adri” Romano","Vittorio “Vic” Bellini","Emilio Rivera","Daniel “Dru” Cabrera"].forEach(n=>G.met[n]=1);
  const places=[...DISTRICTS.filter(d=>GEO.dist[d.id]).map(d=>d.id),...REGIONS.map(r=>r.id)];let n0=G.own.length;
+ const _ra=renderAll;renderAll=function(){};/* v297: 400 purchases without 400 drawings of the screen */
  for(const S of SPECS){for(const d of places){const D=findPlace(d);if(!D)continue;try{if(!specFits(S,D)[0]||!freeSlots(D,S.k))continue;buyBuilding(S.id,d);}catch(e){}if(G.own.length>=n0+400)break;}if(G.own.length>=n0+400)break;}
  G.own.forEach(o=>o.ready=0);for(let i=0;i<300;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};}
  G.own.filter(o=>CREWT[o.k]).slice(0,150).forEach(o=>{try{quiet13(()=>v10FillCrew(o.id));}catch(e){}});G.stash.coke=800;G.stash.meth=500;for(let i=0;i<10;i++)v10Buy("beater");
  const H=houses25(),LA=DISTRICTS.filter(d=>GEO.dist[d.id]);for(const d of LA){for(let k=0;k<3;k++){const ld=hand24("dealer",d.id);G.crewState[ld]={st:"idle",until:0};try{newCrew25(d.id,{hustler:ld,house:H[k%H.length].id,prod:k%2?"meth":"coke",pur:0,tier:0,arm:2,veh:(freeCars24()[0]||{}).id||""});}catch(e){}}}
  offers24().slice(0,6).forEach(o=>{try{accept24(o.id);}catch(e){}});$('#modal').classList.remove('on');
- for(let i=0;i<90;i++){G.t+=1;dayTick(Math.floor(G.t));$('#modal').classList.remove('on');}
+ renderAll=_ra;for(let i=0;i<90;i++){G.t+=1;dayTick(Math.floor(G.t));$('#modal').classList.remove('on');}
  const t0=performance.now();for(let i=0;i<30;i++){G.t+=1;dayTick(Math.floor(G.t));$('#modal').classList.remove('on');}const msDay=(performance.now()-t0)/30;
  const sv=performance.now();save();const saveMs=performance.now()-sv;G.ui.sec26=G.ui.sec26||{};
  return {own:G.own.length,crews:G.sc24.crews.length,crew:G.crew.length,msDay:+msDay.toFixed(2),saveMs:+saveMs.toFixed(1),saveKB:Math.round(JSON.stringify(G).length/1024)};});

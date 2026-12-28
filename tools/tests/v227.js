@@ -22,9 +22,9 @@ T(r.st&&r.v===Math.max(5,Math.min(100,r.sum))&&r.n===4&&r.up===20&&r.min===-40,"
 T(r.dear&&r.made>r.capo&&r.made<.9,"a light word makes a deal by force dearer; a capo obeys less easily than a made man: "+JSON.stringify(r).slice(-70));
 /* 2. nobody touches him: he obeys */
 await open_(()=>{window.I1=hit("hands",lowC(0),["made",M1]);talk225(I1.id);});r=await fit();T(r.fit&&!r.cut.length,"the table with the word on it fits, nothing cut: "+JSON.stringify(r));
-r=await p.evaluate(()=>{const b=document.querySelector('#modal [data-no227]');window.W0=G.v227?G.v227.w:0;F2.obey227=0;return {t:b.textContent,p:pc227(obey227(M1,I1)),bar:document.querySelector('#modal .dw227 .wb227').textContent,v:String(wt227().v)};});
+r=await p.evaluate(()=>{const b=document.querySelector('#modal [data-no227]');window.WD227=G.v227?G.v227.w:0;F2.obey227=0;return {t:b.textContent,p:pc227(obey227(M1,I1)),bar:document.querySelector('#modal .dw227 .wb227').textContent,v:String(wt227().v)};});
 await p.locator(M+'[data-no227]').click();await p.waitForTimeout(400);
-r=await p.evaluate(o=>{o.st=I1.st+":"+I1.rule;o.df=G.v227.df.length;o.tr=open223().filter(t=>t.why==="made").length;o.w=G.v227.w-W0;o.off=C[0].dealers.includes(I1.off);return o;},r);await shut();
+r=await p.evaluate(o=>{o.st=I1.st+":"+I1.rule;o.df=G.v227.df.length;o.tr=open223().filter(t=>t.why==="made").length;o.w=G.v227.w-WD227;o.off=C[0].dealers.includes(I1.off);return o;},r);await shut();
 T(/NOBODY TOUCHES/.test(r.t)&&r.t.includes(r.p)&&r.bar===r.v&&r.st==="done:imp"&&r.df===0&&r.tr===0&&r.w===-4&&r.off,"NOBODY TOUCHES HIM: the chance stands on the button, he obeys, the man stays, the word pays 4: "+JSON.stringify(r));
 /* 3. he breaks it, and answers for it */
 r=await p.evaluate(()=>{const o={};F2.obey227=.999;const I=window.I2=hit("hands",lowC(1),["capo",K1]);I.no=obey227(K1,I);seal225(I.id);o.df=G.v227.df.length;o.silent=!needsAll64().some(x=>/^(br|tn)22/.test(x.id));G.v227.df[0].due=day();tick227(day()+(dateOf(day()).d===1?1:0));const b=G.v227.br.find(x=>x.st==="open");window.B1=b;o.b=b&&b.k+":"+(b.n===K1)+":"+(b.v===I.off);o.hurt=crewStatus(I.off);const N=needsAll64().find(x=>x.id==="br227:"+b.id);o.need=N&&N.lv+":"+N.u;go64(N);return o;});await p.waitForTimeout(350);Object.assign(r,await fit());

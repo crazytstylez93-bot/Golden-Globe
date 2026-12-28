@@ -478,11 +478,13 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v293 the empire and the street.
 - [x] v293b the Tour Ledger from his four sketches, with the eight extras (`docs/MUSIC_PLAN.md` 0.0g).
 - [x] v296 the sign window, promises, known families, split royalties (`docs/MUSIC_PLAN.md` 0.0j).
-- [ ] Failing before v296 (seen on the v295 file too): `v230` two lines (`fit` of the birthday page), and with `SEED=GG-my7ffzd7` a child gets the name of an official.
+- [x] v297 college with three schools, who pays and in whose name; the older faults (v31, v72, v76, v85, v142, v227, v230).
+- [ ] Failing before v297 (seen on the v296 file too): `v128` with `SEED=GG-my7i7r69` (a job-seeker of Milan changes name after a reload; nobody holds either name, so the first fill met another list of used names), `v36` Drug Prices.
+- [x] Failing before v296 (seen on the v295 file too): `v230` two lines (`fit` of the birthday page), and with `SEED=GG-my7ffzd7` a child gets the name of an official.
 - [x] v295 630 more people of the stage, List 4 in the opening question (`docs/PEOPLE.md` › v295).
 - [x] v294 the stories of a career, 200 pop-ups (`docs/MUSIC_PLAN.md` 0.0h).
 - [x] The 100 story pictures from him are in (28 December 2026, already cut: `st_<genre>_01-20.webp`).
-- [ ] `v31` hangs in its set-up (borrowed from `audit30`), on the file of v294 too: look at it with the full test.
+- [x] (v297) `v31` hangs in its set-up (borrowed from `audit30`), on the file of v294 too: look at it with the full test.
 - [ ] The full test (`BOTH=1 node run.js full`, `audit30`; five known older failures below), then the merge on his word: all sessions are done.
 - [x] The 70 pictures of the war and the music, and the portraits 251 to 350 (v288).
 - [ ] The paper of an artist: `mus_paper`, 1800 × 1200 (`docs/PICTURE_PROMPT_CONTRACT.md`).

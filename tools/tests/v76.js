@@ -60,6 +60,7 @@ ok(r,"the button on the board still does its work (v94: PLAN opens the plan)");
 
 /* Holdings folds */
 await go("ops","Business","Holdings");
+/* the page has tabs since the larger letters (v275): the holding is the second one */await p.evaluate(()=>{const b=[...document.querySelectorAll('#v-ops .bar71 button')].find(x=>/Virelli Cultural/.test(x.textContent));if(b)b.click();});await p.waitForTimeout(400);
 r=await p.evaluate(async()=>{const v=$("#v-ops"),n=v.querySelectorAll(".hf76").length,co=v.querySelector(".lcco45"),vis=e=>e&&e.offsetParent!==null;const a=vis(co);v.querySelector('.hf76.co').click();await new Promise(r=>setTimeout(r,400));const v2=$("#v-ops"),b2=vis(v2.querySelector(".lcco45")),plus=v2.querySelector(".hf76.co").textContent;
 	v2.querySelector('.hf76.br').click();await new Promise(r=>setTimeout(r,400));const v3=$("#v-ops"),br=vis(v3.querySelector(".lcbranchline45"));const saved=Object.keys(G.ui.fd75||{}).filter(k=>k.startsWith("h|")).length;v3.querySelector('.hf76.br').click();await new Promise(r=>setTimeout(r,300));$("#v-ops").querySelector('.hf76.co').click();await new Promise(r=>setTimeout(r,300));
 	return {n,a,b2,plus,br,saved,back:vis($("#v-ops").querySelector(".lcco45"))&&vis($("#v-ops").querySelector(".lcbranchline45")),tree:!!$("#v-ops").querySelector(".lctree45 > .lcco45")};});

@@ -75,7 +75,7 @@ r=await p.evaluate(()=>{const o={},c=caseOf(C3),day=Math.floor(G.t),tw=V142.trai
 	/* a new act in the same file: new places to look */
 	const c2=case17Add("murder","Another shot was fired at the same corner.",5,"sla",{vict:c.vict,title:c.title});o.same=c2===c;o.again=elig142(c).includes("cams");
 	/* the lab needs a badge */
-	c.n142={a:"lab",d0:day,due:day+6,kn:1,ans:0,m:1};const hu=headsUp42({dist:"sla"}),S2=strip142(c);o.lab=hu||(/class="buy r" data-an142/.test(S2)&&(answer142(c.id),c.n142.ans===0));c.n142=null;V142.trait=tw;return o;});
+	c.n142={a:"lab",d0:day,due:day+6,kn:1,ans:0,m:1};const hu=headsUp42({dist:"sla"}),S2=strip142(c);o.lab=hu||(/class="buy r[^"]*" data-an142/.test(S2)&&(answer142(c.id),c.n142.ans===0));c.n142=null;V142.trait=tw;return o;});
 T(r.hid&&r.blind===0&&r.paid===3000&&r.seen,"with nobody near the file we see only that something is planned; FIND OUT ($3,000) names the move, and only then can it be answered");
 T(r.deal&&r.cost===4000&&r.ch0===.36&&r.ch1===.18&&r.once===4000,`the answer goes through the deal sheet and works once: wipe the recordings takes the cameras from ${r.ch0} to ${r.ch1}`);
 T(r.fail&&r.hit,"the move is paid from the file whatever comes of it; when it works the file holds pictures, attention +2, and that way is used up");
