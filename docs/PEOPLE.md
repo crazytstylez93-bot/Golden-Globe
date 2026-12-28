@@ -435,6 +435,8 @@ The ten ideas were all accepted (1 ok · 2 "love it" · 3 "love it" · 4 ok · 5
 
 **List 3 — the Experts' jobs (measured at v132):** professionals 399 — Forensic accountant 50 · Wiretap technician 45 · Photographer 44 · The charmer 41 · Forger 40 · Ex-cop 39 · Private detective 38 · Hacker 37 · Records insider 36 · Journalist 29 (`PK41`). Specialists 268 — Hitman 49 · Cleaner 42 · Sniper 41 · Poisoner 39 · Forger 36 · Interrogator 33 · Kidnapper 28 (`SPK46`). Lawyers 383 (by speciality, `lawyers42`). Poaching: the rivals' own people (315 named, 6,597 in the trees). **Experts about 1,050; people with a normal job about 5,930** (groups trade, care, work, money, fame, inside) — keep that distance.
 
+**List 4 — the stage (since v287, asked in the opening question since v295):** artist 390 (Los Angeles 141) · talent hunter 98 · music manager 78 · producer 40 · podcast host 24 · Marketing Expert 48 · public stars 800 (film 180, influencers 180, writers 180, sport 180, music stars of the rival labels 80). Newcomers come every month on top. More of them: one more table like `BATCH295` with its own page of surnames (`LATE295`); a producer, host or Marketing Expert has a row there the same way.
+
 **Built in v132:** the "should give" column of List 2 is now the game's table `JOBSK132` (a job's value, one up or down; raise only — nobody's skill goes down). Not touched by a job: the crew, the family, children, a recruit of The Well, hand-written people (sources `con`, `new32`, `pre`, `cous`) and the rivals' ranks (`riv`, `tree`). **No skill on purpose:** forger, recruit, curator, dispatcher, family, kitchen chef, baker.
 
 **The 45 new jobs** (group 👷 Everyday work, six of them in Care) — job: skills → the seat or building it suits:
@@ -495,3 +497,9 @@ Source `mu`: 240 artists (90 in Los Angeles), 48 talent hunters, 48 music manage
 ### v288 (Session 123) — 48 Marketing Experts
 
 Source `mu`, job `mktexpert` (skills in `JOBSK132`), 18 of them in Los Angeles, names from two new pages (`LATE287.mk1`, `mk2`), placed before the newcomers. They sit around a star (`docs/MUSIC_PLAN.md` 0.8); no other seat suits them. Hunters, managers and producers of v287 now have their own work. Checked: nobody older changed (`same288.json`).
+
+### v295 (Session 123) — 630 more people of the stage
+
+Source `mu`, ids `mu2875…`: 150 artists (hip-hop 24, trap 22, Spanglish 24, reggaeton 18, Latin 12, corridos 12, R&B 14, afrobeats 10, house 6, pop 8; 51 in Los Angeles), 50 talent hunters (14), 30 music managers (10), 400 public stars (100 film, 100 influencers, 100 writers, 100 sport), over 65 cities that exist. Names from 15 own pages (`LATE295`, surnames that stood nowhere in the file; new: Russian, Chinese, Filipino, Moroccan, Thai). Each has a friend on both sides and ties to people of the city (their own ring, the older ring is untouched). `same25.js` with `same295.json`: 0 of 27,208 rows changed.
+
+**Is every game different?** Measured with three seeds: the music people have other names in every new game (6 % the same by chance); every other person (officials, rivals, family, locals, experts, normal jobs) is the same in every game. An artist's songs, hits, events, moods and surprises come from the game's seed, the name and the day: another game is another career; the same save with the same choices on the same days gives the same result, one other choice changes it.

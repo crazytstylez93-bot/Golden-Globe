@@ -1,12 +1,12 @@
 # Golden Globe: crime empire game
 
-A single-file HTML game: from a small-time hustler in South Los Angeles to a global cartel. You play Luis Virelli. **Bone 17** is the street arm and **La Cattedrale** is the cartel it answers to; they are separate organisations. **Virelli Cultural Holdings** is the legal face.
+A single-file HTML game: from a small-time hustler in South Los Angeles to a global cartel. You play Luis Virelli. **Bone 17** is the street arm and **La Cattedrale** is the cartel it answers to: two organisations. **Virelli Cultural Holdings** is the legal face.
 
-**Loaded into every step: keep it short.** A code map goes into `docs/CODE_MAP.md`; here recipes, traps, rules, one line each.
+**Loaded every step: keep it short.** A code map goes into `docs/CODE_MAP.md`; here recipes, traps, rules, one line each.
 
 ## First thing every request
 
-**The first message of a new chat** opens with the owner's reminder (golden rule 18): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"*.
+**The first message of a new chat** opens with the reminder (golden rule 18): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?"*.
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat.
 1. Read **`HANDOVER.md`**.
@@ -23,7 +23,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 | A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127, v148, v151, v152, v153 | group `city` at both heights + the old-game comparison |
 | A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97, v146, v147 | `place`, `v146`, `v147`, `v90` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
-| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132, v133, v134, v135, v136 | group `people` + `same25.js` |
+| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the job lists) | v118, v118b, v119, v125, v128, v132, v133, v134, v135, v136 | group `people` + `same25.js` |
 | A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v130, v131, v134, v50 | `v134`, `v131`, `v130`, `v129`, `v122`, `v98`, `v106` |
 | A new **page, section or tab** | 9, 21; §3 one toolbar line, first sub-tab | `docs/TABS_GUIDE.md` (grep the tab) | v26, v71, v77, v78, v79, v81, v103 | group `look` |
 | A **popup** or a file | 10; §3 one design language | `docs/POPUPS.md` | v32, v62, v110, v111, v114 | `v111`, `v114`, `v110` |
@@ -32,7 +32,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93, v257-v259 | `v260`, `v259`, `v258`, `v257`, `v112`, `v113`, `v93` |
 | **Jobs** (heists, raids, contracts), **rivals' moves**, the war | 4 | `docs/WAR_PLAN.md` | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251, v261–v265, v283–v286 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144, v276-7 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
-| **Music** (label) | — | `docs/MUSIC_PLAN.md` | v290-v294 | `v294`, `v293` |
+| **Music** (label) | — | `docs/MUSIC_PLAN.md` | v290-v295 | `v295`, `v294` |
 | **The look** | 11, 21, 28–35 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256, v266, v267, v274, v275, v282 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
@@ -84,7 +84,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 
 **People (golden rules 15, 19, 23)**
-- **A pool of people** = one source line in `reg118` (its names in `nb118`, its draw in `PT196`); they then get a face, an age, texts and ties by themselves. **A job** = one `TAG118` row (since v132: a `NEWJ132` row + its skills in `JOBSK132` + the seat it suits in `MATCH131` / `BLD131`; golden rule 27). **People with a normal job** = a `CITY132`-style count a city, written out (source `wk`, `fill132`, names from a page of surnames that stand nowhere else — `LATE132`, abroad `late129`). **A way to meet people** = one `draw118` + `meet118` call. **A source of recruits** = its `RSRC` row + its signature in `SIG133` (+ own seats `SRCX133`); a Well job's floor = `FLOOR133`; who may stand in The Well = `ES133` (v133). **A post of the house** = a `POST134` row + `ROLES`, `FIT98`, `MATCH131` + its case in `fx134`; **a past job** = one `PAST134` row; (v134). **More people in a city** = one appended row in `BATCH135` (a new key; all three lists: n normal jobs, well, pro, sp, law) — never a changed number in an older row; the comparison then runs `SKIP=none NEW="135<key>_"` (v135).
+- **A pool of people** = one source line in `reg118` (its names in `nb118`, its draw in `PT196`); they then get a face, an age, texts and ties by themselves. **A job** = one `TAG118` row (since v132: a `NEWJ132` row + its skills in `JOBSK132` + the seat it suits in `MATCH131` / `BLD131`; golden rule 27). **People with a normal job** = a `CITY132`-style count a city, written out (source `wk`, `fill132`, names from a page of surnames that stand nowhere else — `LATE132`, abroad `late129`). **A way to meet people** = one `draw118` + `meet118` call. **A source of recruits** = its `RSRC` row + its signature in `SIG133` (+ own seats `SRCX133`); a Well job's floor = `FLOOR133`; who may stand in The Well = `ES133` (v133). **A post of the house** = a `POST134` row + `ROLES`, `FIT98`, `MATCH131` + its case in `fx134`; **a past job** = one `PAST134` row; (v134). **More people in a city** = one appended row in `BATCH135` (a new key; the lists: n normal jobs, well, pro, sp, law) — never a changed number in an older row; the comparison then runs `SKIP=none NEW="135<key>_"` (v135).
 - **A picture prompt** plays in 2026, style line and scene (rule 11; the line: `docs/PICTURES.md`).
 - **A portrait** = `images/people/<slug185(name)>.webp` → `tools/faces.js` → `python3 tools/pictures.py` (v236). **An emblem** = `python3 tools/emblems.py <folder>` (v237).
 - Every person: a place (an existing location), a job, a gender, one age, a background, a tie seen from both sides. `text119.js`, `rete.js` and `place.js` must pass. An older fill at work must never see later experts (the hooks return the plain list while a fill is busy).

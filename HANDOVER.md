@@ -1,10 +1,12 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v294 are on the work branch**; the full battery is due for v261 to v294)
+# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v295 are on the work branch**; the full battery is due for v261 to v295)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v294 (newest) — the stories of a career:** 200 pop-ups, picture left, six sentences right; 📖 STORIES on the page of an artist (0.0h). His 100 pictures are to come: `docs/STORY_PICTURE_PROMPTS.md`.
+**v295 (newest) — 630 more people of the stage:** 150 artists, 50 hunters, 30 managers, 400 public stars; the stories in another order every game; List 4 in the opening question.
+
+**v294 — the stories of a career:** 200 pop-ups, picture left, six sentences right; 📖 STORIES on the page of an artist (0.0h). His 100 pictures are in.
 
 **v293b — the Tour Ledger from his sketches:** TOURS / CURRENT, one pop-up for a tour (0.0g).
 
@@ -16,10 +18,6 @@
 
 **v286 — the war, session 2.** The hunt, empty corners, driving a gang out, the book of wars, claims on the map (`docs/WAR_PLAN.md`, `python3 tools/codemap.py v286`). **v285:** session 1, the War Room. The music pages follow six mock-ups (`docs/MUSIC_PLAN.md` 0.7). The 70 pictures of the war and the music are in (v288); one to come: the paper of an artist (`docs/PICTURE_PROMPT_CONTRACT.md`).
 
-**v281, v282:** faults and the first hour; words, colours and places.
-
-**v280:** the court fills the screen; filter rows are drop-downs (`DR280`).
-
 **v278, v279** repairs, no lag. **v276, v277 (Session 123) — the court.** Real people at every trial, what we can ask of them, eight ways to another judge, suspicion: `docs/COURT_PLAN.md`.
 
 **v275 (Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** In `main`.
@@ -30,7 +28,7 @@
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260; it is due for v261 to v294, before the merge.** v281 to v294: own tests and those of what changed (`docs/SESSION_NOTES.md`).
+**The full battery ran for v236 to v260; it is due for v261 to v295, before the merge.** v281 to v295: own tests and those of what changed (`docs/SESSION_NOTES.md`).
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -54,10 +52,10 @@
 
 ## Start here (new chat)
 
-0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
+0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v294**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v296**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
@@ -131,9 +129,9 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Text for the new chat (short — `CLAUDE.md` and this file carry the rest)
 
-> Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
+> Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v284. The next version is v294. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v284. The next version is v296. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

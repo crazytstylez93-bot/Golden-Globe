@@ -1035,3 +1035,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## Moved from the handover with v293b
 
 **v291 — fame and the contract:** four needs, awards, THE REVIEW, the breakout; a claimed target 5 points harder (0.0d).
+
+**v281, v282:** faults and the first hour; words, colours and places.
+
+**v280:** the court fills the screen; filter rows are drop-downs (`DR280`).

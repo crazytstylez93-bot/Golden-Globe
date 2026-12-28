@@ -477,8 +477,10 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v291 fame and the contract · v292 the stage.
 - [x] v293 the empire and the street.
 - [x] v293b the Tour Ledger from his four sketches, with the eight extras (`docs/MUSIC_PLAN.md` 0.0g).
+- [x] v295 630 more people of the stage, List 4 in the opening question (`docs/PEOPLE.md` › v295).
 - [x] v294 the stories of a career, 200 pop-ups (`docs/MUSIC_PLAN.md` 0.0h).
-- [ ] The 100 story pictures from him (`docs/STORY_PICTURE_PROMPTS.md`): cut the 25 sheets, `python3 tools/pictures.py`.
+- [x] The 100 story pictures from him are in (28 December 2026, already cut: `st_<genre>_01-20.webp`).
+- [ ] `v31` hangs in its set-up (borrowed from `audit30`), on the file of v294 too: look at it with the full test.
 - [ ] The full test (`BOTH=1 node run.js full`, `audit30`; five known older failures below), then the merge on his word: all sessions are done.
 - [x] The 70 pictures of the war and the music, and the portraits 251 to 350 (v288).
 - [ ] The paper of an artist: `mus_paper`, 1800 × 1200 (`docs/PICTURE_PROMPT_CONTRACT.md`).
@@ -495,7 +497,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] Operations › Entertainment Business holds the music pages.
 - [x] Partners, companies, mentor, a star at the table, the last tour, the Hall of Fame; rival labels; the street; the clauses; music in a conquest.
 - [x] The 20 label emblems are in the game.
-- [ ] Three pictures would help: `mus_company`, `mus_last`, `mus_ghost` (prompts with v294).
+- [x] `mus_company`, `mus_last`, `mus_ghost` are in (28 December 2026).
 - Dropped: a market for old catalogues, label offices.
 - [ ] For the full run before the merge, already failing on v292: `v72` ("without the money the gold button is closed and says so"), `v76` (the folds of Holdings), `v85` (Open Projects 10 px too tall), `v142` (the lab without a badge on the payroll), `v227` (NOBODY TOUCHES HIM, 51 % against 49).
 
