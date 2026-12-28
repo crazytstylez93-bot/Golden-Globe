@@ -643,7 +643,7 @@ Real life: Rihanna's fortune of about $1 billion is almost all company shares; J
 
 - The result of a video is the quality of the song: flop under 40, fine 40 to 59, good 60 to 79, great 80 and up. Of an event: the outcome of the night.
 - The video of a single has reach 1, a podcast 0.6; every other event has its own in chapters 4, 10 and 11.
-- **Talent sets the limit:** above Rising Star (1 star), Known Act (2 stars), Star (3 stars), Superstar (4 stars) the views are a third. Only five stars go on to Global Superstar at full speed.
+- **Talent sets the limit:** once an artist has reached Rising Star (1 star), Known Act (2 stars), Star (3 stars), Superstar (4 stars) the views are a third. Only five stars go on to Global Superstar at full speed.
 - **The signal, views against normal:** under half COOLING DOWN, half to 2 times NORMAL, 2 to 3 times HOT, 3 times or more READY TO BREAK OUT (+5 points for the next song, chapter 9).
 - The views here are all platforms together, clips included, over 30 days. They earn nothing extra: the money is the line Streaming and the event itself (never twice).
 - Calculated with 600 careers a row, on followers alone: from Nobody to Star 6.8 years with three stars, 4.3 with four, 3.1 with five. The other needs of a rank (sales, awards) slow it down. Not measured in the game.
