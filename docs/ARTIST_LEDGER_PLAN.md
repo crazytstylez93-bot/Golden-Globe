@@ -318,7 +318,7 @@ Real life: Rihanna's fortune of about $1 billion is almost all company shares; J
 - **The proof:** 120 days for a second good song (quality 60, or in the list). It holds with 25 / 35 / 45 / 55 / 65% by talent plus the quality. Yes: the level stays. No: ONE-HIT WONDER, back to about half way, and the song keeps paying. Real life: 70% of the artists who reached the American top 40 in 2020 had no second hit there.
 - **The needs of a rank (MUSIC_PLAN 0.8)** are on credit for a year after a breakout: sales, views and awards must follow; the followers alone carry the jump.
 - **Everybody wakes up:** a rival calls, the artist asks for a new contract (clause "The hit"), brands come. A message in the shape of the war: THE SONG IS EVERYWHERE, with POUR IT ON (a push for the follow-up) · BOOK THE STUDIO · LET IT RUN.
-- With twenty artists and average help about two to four breakouts a year: to be measured.
+- With twenty artists and average help about two to five breakouts a year (estimate): to be measured.
 
 ## 10. Extra income, once and ongoing
 
@@ -348,7 +348,7 @@ Real life: Rihanna's fortune of about $1 billion is almost all company shares; J
 | 💿 The Best Of | 6 – 8 | once | 8 N | 0.2 | +2% | 3 | – |
 | 📖 The book of my life | 6 – 8 | once | 3 N | 0.2 | +1% | 3 | Writer |
 
-- **Not everything at once:** a three-star manager takes about six one-time offers a year, and an artist runs at most 1 / 1 / 1 / 2 / 2 / 3 / 3 / 3 ongoing ones by level. That is, a month: Nobody $150 + $50; Local Name $390 + $150; Buzzing $2,400 + $1,000; Rising Star $8,000 + $3,800; Known Act $38,000 + $22,000; Star $300,000 + $220,000; Superstar $670,000 + $530,000; Global Superstar $2,100,000 + $1,500,000: about a third to a half on top of a normal month from Local Name on.
+- **Not everything at once:** a three-star manager takes about six one-time offers a year, and an artist runs at most 1 / 1 / 1 / 2 / 2 / 3 / 3 / 3 ongoing ones by level. That is, a month: Nobody $150 + $50; Local Name $390 + $150; Buzzing $2,400 + $1,000; Rising Star $8,000 + $3,800; Known Act $38,000 + $22,000; Star $300,000 + $220,000; Superstar $670,000 + $530,000; Global Superstar $2,100,000 + $1,500,000: about a quarter to a half on top of a normal month from Local Name on.
 - The manager takes the small ones by himself; Las Vegas, the Emirates, the film and the video game he proposes. They stop during a tour, except the Christmas song and the VIP tickets, which belong to a tour.
 - They stand on the ledger lines that exist (shows, films, records, socials), never twice. They are NOT in the tables of chapters 1 to 3.
 - **The contract:** its money part counts to 120% at most (was 150%), or the extra income alone would give everybody the star deal.
