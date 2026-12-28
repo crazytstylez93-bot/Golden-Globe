@@ -1,6 +1,6 @@
 # The bought officials: who already works for a cartel, and how we turn them
 
-**Status: his answers of 2026-12-28 are in the last part; confirmed back to him, waiting for his yes and for his answer on protection. Nothing is built yet.** Next versions: v301 and v302.
+**Status: approved on 2026-12-28 ("yes start with 301"); v301 is being built, v302 follows.** Next versions: v301 and v302.
 
 ## His words (2026-12-28, Session 123)
 
@@ -45,3 +45,12 @@
 - **Both ways (7):** detectives on the payroll work without end on our bribe ledger: new blackmail material, their ties to gangs and cartels, whether they talk.
 - **Three sources (8):** no word on it in his answer; asked again.
 - Family Firewall: paying a child's college is help; a child is never threatened or touched.
+
+## His yes (2026-12-28), his words
+
+"1. yes and point three is a one time cost to move them with an envelope to keep their mouuth shut, when 1 and two not seem to work we do three.... (1. a hit can go wrong for the cartel, or 2 a safe house can be attacked but not the person they look for killed so we can do them away) of course if we take these measurements like hiding in our own safe houses and they find out they allready knwo its ours maybe... (im not sure) 2. yes 3. yes start with 301"
+
+- **Protection (v302), in steps:** guards (a hit on them can fail), then one of our safe houses (it can be attacked and the person still gets away), then the move: one sum, once, with an envelope for silence.
+- **Our own safe house:** the other side may know already that the house is ours; then hiding there also tells them that the person is ours [PROPOSED: only when they have found that house, `found138`].
+- **Three contacts in one city** show that organisation's moves some days before: yes.
+- **Two versions:** v301 = who is dirty, the tags, the detectives, the tile on the profile, winning them, the information and its tracker. v302 = found out, the pop-ups, the case, the cover, wrong information, the ambush, protection, three contacts.
