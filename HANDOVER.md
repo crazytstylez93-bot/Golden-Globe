@@ -4,10 +4,11 @@
 
 ## Where we are
 
-**v304 (newest) — the FLIP windows alive:** a moving light behind them, paintings, a scale, sounds, sparks and a wax seal (`python3 tools/codemap.py v304`). **He loves it: v305 brings this look to every tab, pop-up, hover and file, v306 to the music.**
+**v306 (newest) — Entertainment Business on stage:** stage lights, neon, the headliner, bars that play the beat of ten genres, records that turn (`python3 tools/codemap.py v306`).
+**v305 — the living look everywhere:** nine kinds of people with their own portrait and file (La Cattedrale over Bone 17 over a holding, only with a post), paintings on tabs, cards and buttons, light behind every pop-up, clicks that answer (`python3 tools/codemap.py v305`). **Work branch; `main` holds v304 until he says merge.**
+**v304 — the FLIP windows alive:** moving light, paintings, a scale, sounds, a wax seal.
 **v303 — FLIP:** one window for a bought official, drawn by him: four ways, PROTECT · REMIND · LET THEM GO, two fears, chance, list, AGREE, the ledger with OPEN on every line, a contact of ours for more news (`python3 tools/codemap.py v303`).
-**v302 — found out, the lie and the ambush:** covers, threatened / beaten / disappeared / killed, wants out, protection in three steps, a lie that brings them to our ambush on the raids page, three contacts in a city (`docs/DOUBLE_PLAN.md`, `python3 tools/codemap.py v302`).
-**v301 — the bought officials, part one:** who works for which group, the emblems on them, detectives, winning them, what they tell and the tracker (Finances › Law › Sources; `docs/DOUBLE_PLAN.md`).
+**v301, v302 — the bought officials:** `docs/DOUBLE_PLAN.md`, `docs/HANDOVER_ARCHIVE.md`.
 
 **v297 — college:** three schools at real prices, the gift window (purse, name on the paper, AGREE), good name, opinion and loyalty for the family and La Cattedrale, the trail of the money; the older faults.
 **v296 — SIGN a star:** the sign window (label, stars, manager, share, gifts, 20 promises), promises kept or broken, every star's family known, songs of two labels split by fame.
@@ -30,7 +31,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the music (v287 to v296) and the bought officials (v301, v302) are built whole; the owner names the next task. **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next:** the music (v287 to v296) and the bought officials (v301 to v304) are built whole, the new look too (v305, v306); the owner names the next task. **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 00. **The uncles' skills:** raise them or not? Asked, not answered.
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
@@ -49,10 +50,11 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v303**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v307**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v305, v306:** the colours of the nine kinds, the strength of the light and the ten beats are ours: too much, too little? Is a page or window slower on his computer?
 - [ ] **v292, v293:** all numbers are [PROPOSED]. Is a new contract about every fifteen months too often? Is −1 loyalty every ten days for LATER enough?
 - [ ] **v288:** wages, bonuses and growth are [PROPOSED].
 - [ ] **v287:** all numbers are [PROPOSED]. Is a club in a skyscraper or on a rooftop worth its price? The focus genres bring the hunters more of that sound (v288); sales come with session 3.
@@ -125,7 +127,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v284. The next version is v299. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v304. The next version is v307. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

@@ -2,6 +2,11 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## v301, v302 (moved here with v306)
+
+**v302 — found out, the lie and the ambush:** covers, threatened / beaten / disappeared / killed, wants out, protection in three steps, a lie that brings them to our ambush on the raids page, three contacts in a city (`docs/DOUBLE_PLAN.md`, `python3 tools/codemap.py v302`).
+**v301 — the bought officials, part one:** who works for which group, the emblems on them, detectives, winning them, what they tell and the tracker (Finances › Law › Sources; `docs/DOUBLE_PLAN.md`).
+
 ## v228–v235, and the state before the merge of Session 116 (moved here with that merge)
 
 **Merged into `main` at the end of Session 115 (the owner's word, 2026-12-22): v209–v222.** The full battery did **not** run before this merge (the owner runs it overnight, on his word only); every version passed its own test and the tests it touches at both heights; `same25.js` was not run (no people or places were added). **The first thing owed:** `BOTH=1 node run.js full` on `main` when the owner says so, every failure repaired.

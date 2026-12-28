@@ -12,7 +12,7 @@ let r=await p.evaluate(()=>BUILD_ID);T(/^v1(09|[1-9]\d)|^v[2-9]\d\d/.test(r),"BU
 /* 1. the portraits */
 r=await p.evaluate(()=>{const names=["Luis Virelli"].concat(Object.keys(G.fam22.p).slice(0,12),lawyers42().slice(0,6).map(x=>x.n),sp46().slice(0,6).map(x=>x.n),allPros41().slice(0,6).map(x=>x.n),(W.people||[]).slice(0,10).map(x=>x.name));
 	const H=names.map(n=>face75(n));const t0=performance.now();for(let i=0;i<150;i++)face75("Nobody "+i);const ms=performance.now()-t0;
-	return {n:H.length,ink:H.every(h=>/class="fc75 d76" data-ink109="1"/.test(h)),rim:H.some(h=>/4fd0c8|#4fd0c8/i.test(h)),turb:H.some(h=>/feTurbulence|feGaussianBlur/.test(h)),
+	return {n:H.length,ink:H.every(h=>/class="fc75 (kd305 kd-[a-z]+ )?d76" data-ink109="1"/.test(h)),rim:H.some(h=>/4fd0c8|#4fd0c8/i.test(h)),turb:H.some(h=>/feTurbulence|feGaussianBlur/.test(h)),
 		uniq:new Set(H.map(h=>(h.match(/clipPath id="(k[0-9a-z]+_)h"/)||[])[1])).size,stable:names.every(n=>face75(n)===face75(n)),defs:!!document.getElementById("defs109"),ms,
 		luis:face75("Luis Virelli").includes("#7a1022"),same:face75("Luis Virelli")===face75("Luis Virelli")};});
 T(r.ink,"every face is drawn in style D ("+r.n+" faces)");T(!r.rim,"no teal rim light (#4fd0c8) anywhere");T(!r.turb,"no heavy filters (turbulence, blur)");

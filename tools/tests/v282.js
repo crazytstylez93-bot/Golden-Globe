@@ -32,7 +32,7 @@ await go("fin","Loans");r=await p.evaluate(()=>[...document.querySelectorAll("#v
 await p.evaluate(()=>{G.cash=5e6;G.dirty=5e6;});
 const look=async(t,s,q)=>{await go(t,s);return p.evaluate(q=>{const e=[...document.querySelectorAll(q)].find(x=>x.offsetWidth&&!x.classList.contains("no282"));if(!e)return null;const c=getComputedStyle(e);return {t:e.textContent.trim(),bg:c.backgroundImage,col:c.color};},q);};
 r=[await look("crew","Recruit","#v-crew [data-hire]"),await look("crew","By Job","#v-crew [data-hr125]"),await look("crew","Lawyers","#v-crew [data-lh42]"),await look("logistics","Fleet","#v-logistics [data-p282]")];
-T(r.every(x=>x&&x.bg===r[0].bg&&x.col===r[0].col)&&/215, 183, 119/.test(r[0].bg)&&r.slice(0,3).every(x=>/^HIRE \$/.test(x.t)),"HIRE looks the same on every page, and what you can pay is gold");
+T(r.every(x=>x&&x.bg===r[0].bg&&x.col===r[0].col)&&/226, 183, 95/.test(r[0].bg)/* v305: metal buttons */&&r.slice(0,3).every(x=>/^HIRE \$/.test(x.t)),"HIRE looks the same on every page, and what you can pay is gold");
 r=await p.evaluate(()=>{const d=document.createElement("div");d.className="mr266";d.innerHTML='<button class="nx266">more</button>';document.querySelector("#v-logistics").appendChild(d);const g=getComputedStyle(d.firstChild).backgroundImage;d.remove();return g;});T(!/122, 31, 31/.test(r),"the \"more\" bar is neutral");
 
 console.log("4 · places");

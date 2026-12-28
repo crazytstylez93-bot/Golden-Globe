@@ -20,7 +20,7 @@ r=await p.evaluate(()=>{const q=s=>{const e=document.querySelector(s);return e?e
 T(r.v,"the person page carries v110");T(r.pop&&r.pop[0]>=0&&r.pop[1]<=r.vh,"the person page fits the view ("+(r.pop||[]).map(Math.round).join(", ")+")");
 T(r.pic&&r.pic[0]>=480&&r.pic[1]>=560,"the picture is larger ("+(r.pic||[]).map(Math.round).join("×")+"; was 330 wide)");
 T(r.under,"the spouse sits under the picture");T(r.rail&&Math.abs(r.rail[0]-r.rail[3])<3&&Math.abs(r.rail[1]-r.rail[2])<3,"the rail runs the full height, from the skills to the family panel's bottom");
-T(r.first&&r.so&&r.so[1]>=100,"SOCIAL is the first and largest button on the right ("+(r.so?Math.round(r.so[1]):0)+" px)");T(/gold110/.test(r.anim)&&/226, 194, 113/.test(r.col),"SOCIAL is gold and moves ("+r.anim+")");
+T(r.first&&r.so&&r.so[1]>=100,"SOCIAL is the first and largest button on the right ("+(r.so?Math.round(r.so[1]):0)+" px)");T(/gold110/.test(r.anim)&&/226, 194, 113|230, 201, 138/.test(r.col)/* v305: the gold line of the metal buttons */,"SOCIAL is gold and moves ("+r.anim+")");
 await p.screenshot({path:'shots/v110_luis.png'});
 const who=fam[0];await shut();await p.evaluate(n=>prof24(n),who);await p.waitForTimeout(600);
 r=await p.evaluate(()=>(document.querySelector(".so110 small")||{}).textContent||"");T(/\d+ of \d+ open now/.test(r),"SOCIAL counts the actions open now ("+r+")");

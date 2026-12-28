@@ -93,6 +93,10 @@ His words, 28 December 2026: "all stars their family should be known and stars h
 
 **Album:** ten songs with one guest: 1.5 tenths of the split. Six singles: each single with a guest counts for a sixth, up to 1.6 times that for the hit and down to 0.6 for the weak one: 4 to 12 % of the album.
 
+### 0.0k Built in v306 (the stage look)
+
+His words: "go to the full music entertainment section and i know we can make that more glamurous". Stage lights, neon, bulbs around the board, the headliner, bars that play the beat of ten genres, records that turn, a painting on every page; rules and numbers did not change. How: `python3 tools/codemap.py v306`.
+
 ### 0.0i Built in v295 (more people)
 
 His words, 28 December 2026: "now add 50 more hunters, 30 more managers and 150 more artists and 400 more random talented people (like the movie starts etc from before) to the game so they get in the pool". Done: `docs/PEOPLE.md` › v295. The stories of a level (0.0h) now come in another order for every artist and every game.
