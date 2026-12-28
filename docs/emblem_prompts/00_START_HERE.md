@@ -19,7 +19,7 @@ Answer "ready" and wait for the first prompt.
 
 - **The 25 big ones first, one by one:** `ONE_BY_ONE.md`, E001 to E025 (the syndicates, the prison power, the big motorcycle clubs). They are seen most.
 - **The 241 gangs on sheets:** `SHEETS_OF_FOUR.md`, from S07. One prompt gives four emblems: 61 pictures in place of 241. (S01 to S06 are the big ones, for when you want those on sheets too.)
-- **The 20 rival record labels (E267 to E286):** `LABEL_PROMPTS.md`, five sheets of four, S68 to S72.
+- **The 20 rival record labels (E267 to E286):** `LABEL_PROMPTS.md`, five sheets of four, S68 to S72. In the game since 28 December 2026.
 - Save under the name above the block. PNG or WebP, both are fine.
 - Send me the pictures in lots, also half a set. A gang without an emblem keeps its icon.
 - New chat after about fifteen pictures, start text again.

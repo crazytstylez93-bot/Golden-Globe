@@ -1,6 +1,6 @@
 # The music plan (Santo Nero Record Label)
 
-The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Built: v287, v288, and v290, v291, v292, the first three of the artist plan (28 December 2026).** Left: v293 (0.2) and v294 (0.10).
+The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Built: v287, v288, and v290 to v293, the whole artist plan (28 December 2026).** Left: v294 (0.10).
 
 ## 0. What came after the plan (read this first; it wins over the text below)
 
@@ -71,11 +71,28 @@ A three-star artist goes from Nobody to Rising Star in 2.8 to 3.4 years (plan: 2
 
 **[Answered, 28 December 2026: no brake, "the economy advances, showbizz is crazy anyways"; double the songs, and more share for more work: v292.]** Two questions for him: 1. Great talent runs away (v290 alone: $42M in year six, $776M in year nine; now billions): a brake? 2. With a full team every review ends at 133 to 137, because a manager books about seven singles a year and the plan asks 8 to 12 in five years: ask more?
 
+### 0.0f Built in v293 (session 4 of the artist plan, the empire and the street)
+
+How: `python3 tools/codemap.py v293`. **His words, 28 December 2026:** "And we do not have documentaries lol.... I meant tours (in how many stadia they should cover minimum) and rewards". And: "When an artist has all the things completed let a pop up appear where they ask for a contract renewal (so we can level them up to the next one) and do they can start grinding their new contract, if we postpone it their loyalty goes passively down but the still keep grinding, just within that contract off course u till end contract. Agreeing gives a loyalty boost". And: "I think that all the music tabs should be next to holding called Entertainment Business and then all the tabs should be under that."
+
+- **The contract** has no documentaries any more (superseded, 0.0e). It asks **tours with a least number of stadiums** each (4 to 24 by level) and **awards**; both grow when the artist's share goes up. A tour under the number does not count. NEEDS YOU says when a tour is late.
+- **A new contract, a new level.** When the bars to the next level are full, or everything in the contract is done, the artist asks in a pop-up: SIGN · THE PAPER (share against work) · LATER. Signing brings the level, five new years and +24 loyalty in all (12 of it new). LATER, or no answer for ten days: one point of loyalty less every ten days, and the artist works on under the old contract, at the old level. On the last day the review decides, or the contract renews by itself, and brings the level then. **[Supersedes v291: the level came by itself.]** A breakout still jumps by itself and asks for a new contract after it.
+- **Operations › Entertainment Business** beside Business: The Label, Tour Ledger, Talent Pool, Label Reputation. Public Stars stays with People (film, sport and books stand there too).
+- **Partners:** ten markets, 100 real names; the manager signs them by himself, one a market, up to six; two years, renewed by themselves; END and NEVER AGAIN. A scandal or an arrest drives the luxury names away first. No partner ever stands in a crime text.
+- **Companies:** from Rising Star the manager has an idea (NEEDS YOU); company and brand can be typed or rolled. Half the profit is ours, the start money comes back first; a third in the first year, all from the third; SLOW, GOOD or HIT. No sale in the first year, then half of ten years of profit (a sale at once would beat the start money).
+- **Mentor and pupil** by themselves; **a star at the table** (🎤 in a deal, a dispute, a talk with an official or a boss); **the last tour** of 30 cities with an heir, **the Hall of Fame** and the last goals (from Label Reputation).
+- **Rival labels:** BRING OVER a star by buyout, by winning over, by pressure; BUY THE LABEL when it stands below ours: its stars come as far as there is room, its old songs pay every month, it leaves the World List. +100 reputation: hunters hear better.
+- **The street:** diss tracks and beef, hostile cities (guards of three stars together), the booth for one of our own, an arrest and the court, bought plays with dirty money, faces in a video, a song that names a real job, the songs after a death.
+- **The five sleeping clauses** are awake.
+- **A conquest:** a hit that is the sound of the city, a sold-out show there or four hearts stand in for one missing step (🎵), and officials there cost 5 to 15 % less.
+- **Dropped, as announced:** old song catalogues as a market of their own, and label offices in other cities.
+- **Measured** (four artists, five years, every new contract signed at once, companies founded, a tour every eighteen months; profit a year): 3 stars that stay 3: $41,117 · $428,031 · $2.9M · $13.5M · $33.9M; 2.5 that can become 5: $36,262 · $1.9M · $10.9M · $97.1M · $213.7M; 5 stars: $526,581 · $11.6M · $62.2M · $243.1M · $752.3M. About four new contracts an artist in five years, so the five-year review comes only for an artist who stands still.
+
 ### 0.0e Built in v292 (session 3 of the artist plan, the stage)
 
-How: `python3 tools/codemap.py v292`. **His words:** "that's okay, the economy advances, showbizz is crazy anyways" (no brake on the money) and "Ask in the contract for double the songs and when negotiating % the more we give in % the more we ask on effort, like singles or albums or docizks etc etc" ("docizks" read as documentaries), and his two wishes of 0.9.
+How: `python3 tools/codemap.py v292`. **His words:** "that's okay, the economy advances, showbizz is crazy anyways" (no brake on the money) and "Ask in the contract for double the songs and when negotiating % the more we give in % the more we ask on effort, like singles or albums or docizks etc etc" ("docizks" read as documentaries; **wrong, corrected by him the same day: tours and awards, see 0.0f**), and his two wishes of 0.9.
 
-- **The contract** asks double the singles and albums (10 to 24 singles in five years), and tours and documentaries. **SHARE:** five steps of 5 %, 10 to 50 %. Each step up asks a quarter more songs, half a tour and half a documentary more; a step down asks less. A heart marks what the artist wants; under it the mood drops, above it rises. A paper that is signed never changes.
+- **The contract** asks double the singles and albums (10 to 24 singles in five years), and tours and documentaries **[superseded by v293: no documentaries]**. **SHARE:** five steps of 5 %, 10 to 50 %. Each step up asks a quarter more songs, half a tour and half a documentary more; a step down asks less. A heart marks what the artist wants; under it the mood drops, above it rises. A paper that is signed never changes.
 - **56 events for every genre:** 15 for everybody, 20 of the genre, 21 extra incomes. Four chances (flop, fine, good, great) from the talent, the manager, the city, the hearts, the mood and our own club. No event loses money. They bring profit, views, followers, popularity, a name in our book and points for the label.
 - **Popularity night after night:** +10, 18, 25, 31, 36, up to 50 %, for 14 up to 60 days; the same night twice counts half. It lifts views, weekly plays and the money of the next night; on tour it stands still.
 - **The manager** books the small ones inside a budget (OFF to as he likes) and brings the big ones as an alert; every event can be taken away from him. The monthly incomes fill 1 to 3 places.

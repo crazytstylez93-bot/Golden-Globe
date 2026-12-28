@@ -1021,3 +1021,13 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v291 — fame and the contract**, session 2 of 4 of the artist plan: four needs for a level, ten awards and THE JURY, the contract on dark paper with five articles, the score and THE REVIEW, the breakout and its proof, twelve surprises. And the war: a claimed target is 5 points harder, CLAIM stands on the card of a raid and on the file of a boss (`docs/MUSIC_PLAN.md` 0.0d, `python3 tools/codemap.py v291`).
 
 **v290 — making music and the money**, session 1 of 4: booth, studio, singles, albums, guests, Top 50 / Top 100 of the world and of a genre, gold, the ledger, the artist name on the contract; Nonna's Cuts a normal front, the manager's own choice (`docs/MUSIC_PLAN.md` 0.0c, `python3 tools/codemap.py v290`).
+
+## Moved from the handover with v293
+
+**v292 (Session 123) — the stage**, session 3 of the artist plan: double the songs and SHARE against work on the contract, 56 events a genre, popularity night after night, the manager's budget, tours over 221 real stadiums and halls, saved routes, the Tour Ledger, fan cities (`docs/MUSIC_PLAN.md` 0.0e, `python3 tools/codemap.py v292`). **Left before the merge: v293 (0.2) and v294, 200 stories and 100 picture prompts (0.10).**
+
+**v284 — ranks a city, upgrades in a pop-up** (`python3 tools/codemap.py v284`).
+
+**v283 — attack a corner crew** (three ways, a battle report).
+
+- [x] The 20 label emblems: made by him, in the game since 28 December 2026.

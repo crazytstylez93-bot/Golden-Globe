@@ -1,5 +1,7 @@
 # The 20 rival record labels: emblem prompts
 
+**Done: all 20 came on 28 December 2026 and are in the game (`images/emblems/lb287_<i>.webp`).** A better one: the same way again.
+
 The quick way is **part 2**: five prompts, four emblems on each. Send me the pictures as they are, I cut the circles out. Save each one under the name above its block.
 
 ## 1. Start text (send once in every new chat)

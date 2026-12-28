@@ -475,7 +475,8 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v288: finding and signing artists (music session 2).
 - [x] v290: making music and the money (session 1 of the artist plan).
 - [x] v291 fame and the contract · v292 the stage.
-- [ ] v293 the empire and the street · v294 the stories of a career (200 pop-ups, 100 square picture prompts; `docs/MUSIC_PLAN.md` 0.10). The merge only after all of them (his word, 28 December 2026).
+- [x] v293 the empire and the street.
+- [ ] v294 the stories of a career (200 pop-ups, 100 square picture prompts; `docs/MUSIC_PLAN.md` 0.10). The merge only after all of them (his word, 28 December 2026).
 - [x] The 70 pictures of the war and the music, and the portraits 251 to 350 (v288).
 - [ ] The paper of an artist: `mus_paper`, 1800 × 1200 (`docs/PICTURE_PROMPT_CONTRACT.md`).
 
@@ -484,9 +485,20 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] Every page, pop-up, list and map panel looked at with the letters of his screen; branch page, houses panel, flagship.
 - [x] Three ideas, approved and built in v290: COPY TO ALL; the manager starts with his own idea and 📇 MANAGER'S CHOICE puts it back; Nonna's Cuts is a front like the pizzerias.
 
+## v293 (Session 123): the empire and the street
+
+- [x] Tours with a least number of stadiums, and awards, in the contract; no documentaries.
+- [x] All done: the artist asks for a new contract; it brings the next level; LATER costs loyalty.
+- [x] Operations › Entertainment Business holds the music pages.
+- [x] Partners, companies, mentor, a star at the table, the last tour, the Hall of Fame; rival labels; the street; the clauses; music in a conquest.
+- [x] The 20 label emblems are in the game.
+- [ ] Three pictures would help: `mus_company`, `mus_last`, `mus_ghost` (prompts with v294).
+- Dropped: a market for old catalogues, label offices.
+- [ ] For the full run before the merge, already failing on v292: `v72` ("without the money the gold button is closed and says so"), `v76` (the folds of Holdings), `v85` (Open Projects 10 px too tall), `v142` (the lab without a badge on the payroll), `v227` (NOBODY TOUCHES HIM, 51 % against 49).
+
 ## v292 (Session 123): the stage
 
-- [x] Double the songs, tours and documentaries in the contract, SHARE against work.
+- [x] Double the songs, tours and awards in the contract, SHARE against work (the documentaries went with v293).
 - [x] 56 events a genre, popularity night after night, the manager's budget, contacts, monthly incomes.
 - [x] Tours over 221 real stadiums and halls, saved routes, the Tour Ledger, fan cities, kilos in the bus.
 - [ ] Pereira has no hall (closed after the earthquake of August 2026); some capacities have one source only (`docs/VENUES.md`).
@@ -497,7 +509,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] Prompts for the 20 rival labels (`docs/emblem_prompts/LABEL_PROMPTS.md`).
 - [x] Four needs, ten awards, the jury; the contract, the score, the review; the breakout; the surprises.
 - [x] Answered: no brake on great talent; double the songs, more share for more work (v292).
-- [ ] The five sleeping clauses wake in v293.
+- [x] The five sleeping clauses are awake (v293).
 - [x] v292, his wish of 28 December: 2 to 5 real stadiums or halls a country to fill (per cent, people, sold out), THE TOUR LEDGER beside the stars page with every stop, tours that take real time without recording, routes to save, change and use again (`docs/MUSIC_PLAN.md` 0.9).
 
 ## v290 (Session 123): making music and the money
