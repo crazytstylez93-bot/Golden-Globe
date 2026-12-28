@@ -20,6 +20,7 @@ There is no mechanic for brands in v288 (searched). Every number is [PROPOSED]. 
 | Merch | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
 | Partnership contracts | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
 | Films, series and games | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Fan club, online | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
 | **Total** | **$10** | **$64** | **$475** | **$2,160** | **$10,032** | **$45,600** | **$188,800** | **$580,800** |
 
 **Real life**
@@ -34,7 +35,8 @@ There is no mechanic for brands in v288 (searched). Every number is [PROPOSED]. 
 | Merch | $230 | $1,500 | $9,300 | $25,000 | $120,000 | $460,000 | $700,000 | $1,900,000 |
 | Partnership contracts | $0 | $100 | $1,000 | $12,000 | $60,000 | $320,000 | $1,250,000 | $3,600,000 |
 | Films, series and games | $0 | $5 | $64 | $1,000 | $7,600 | $63,000 | $250,000 | $630,000 |
-| **Total** | **$348** | **$2,516** | **$20,094** | **$97,450** | **$474,900** | **$2,778,000** | **$7,930,000** | **$26,510,000** |
+| Fan club, online | $6 | $40 | $280 | $1,300 | $5,500 | $25,000 | $100,000 | $300,000 |
+| **Total** | **$354** | **$2,556** | **$20,374** | **$98,750** | **$480,400** | **$2,803,000** | **$8,030,000** | **$26,810,000** |
 
 **New for the game**
 
@@ -48,7 +50,8 @@ There is no mechanic for brands in v288 (searched). Every number is [PROPOSED]. 
 | Merch | $190 | $1,300 | $7,500 | $20,000 | $100,000 | $260,000 | $560,000 | $1,600,000 |
 | Partnership contracts | $0 | $150 | $1,000 | $8,000 | $45,000 | $240,000 | $800,000 | $2,400,000 |
 | Films, series and games | $0 | $5 | $64 | $1,000 | $6,600 | $38,000 | $150,000 | $430,000 |
-| **Total** | **$314** | **$2,406** | **$18,564** | **$89,700** | **$444,400** | **$2,048,000** | **$6,340,000** | **$17,110,000** |
+| Fan club, online | $6 | $40 | $280 | $1,300 | $5,500 | $25,000 | $100,000 | $300,000 |
+| **Total** | **$320** | **$2,446** | **$18,844** | **$91,000** | **$449,900** | **$2,073,000** | **$6,440,000** | **$17,410,000** |
 
 - **Streaming:** plays a month 2,000 / 40,000 / 500,000 / 4,000,000 / 20,000,000 / 100,000,000 / 400,000,000 / 1,000,000,000, the whole world, at $4.29 for 1,000. Spotify 40% at $0.004, Apple Music 15% at $0.008, YouTube 30% at $0.002, Amazon Music 8% at $0.005, Tidal 1% at $0.013, Deezer and others 6% at $0.006. The payments are middle values of third-party estimates; the shares of the platforms and the plays per level are ours. Check: 80 artists earn over $10 million a year and 13,800 over $100,000 from Spotify alone.
 - **Records 28% of the streaming:** streaming was 69.6% of the world's record income in 2025; what is left after public play (9.1%) and films (2%) is 19.3%. **Radio and songwriting 40%:** 13% public play plus an estimate for the songwriting.
@@ -79,7 +82,7 @@ There is no mechanic for brands in v288 (searched). Every number is [PROPOSED]. 
 
 | | 1 Nobody | 2 Local Name | 3 Buzzing | 4 Rising Star | 5 Known Act | 6 Star | 7 Superstar | 8 Global Superstar |
 |-|-|-|-|-|-|-|-|-|
-| Manager | $52 | $380 | $3,000 | $15,000 | $71,000 | $420,000 | $1,200,000 | $4,000,000 |
+| Manager | $53 | $380 | $3,100 | $15,000 | $72,000 | $420,000 | $1,200,000 | $4,000,000 |
 | Producer | $1 | $11 | $140 | $1,100 | $5,800 | $29,000 | $110,000 | $290,000 |
 | Marketing Experts | $0 | $0 | $3,000 | $5,000 | $12,000 | $16,000 | $36,000 | $60,000 |
 | Bodyguards | $0 | $0 | $500 | $3,000 | $11,000 | $42,000 | $80,000 | $170,000 |
@@ -89,14 +92,14 @@ There is no mechanic for brands in v288 (searched). Every number is [PROPOSED]. 
 | Show costs | $50 | $300 | $3,000 | $15,000 | $70,000 | $600,000 | $1,400,000 | $6,500,000 |
 | Making the merch | $140 | $900 | $5,600 | $15,000 | $72,000 | $280,000 | $420,000 | $1,100,000 |
 | Booking agent | $10 | $60 | $600 | $3,000 | $14,000 | $120,000 | $280,000 | $1,300,000 |
-| Lawyer and bookkeeper | $35 | $250 | $2,000 | $9,700 | $47,000 | $280,000 | $790,000 | $2,700,000 |
-| **Total** | **$438** | **$2,601** | **$22,340** | **$83,800** | **$353,800** | **$2,017,000** | **$5,016,000** | **$18,170,000** |
+| Lawyer and bookkeeper | $35 | $260 | $2,000 | $9,900 | $48,000 | $280,000 | $800,000 | $2,700,000 |
+| **Total** | **$439** | **$2,611** | **$22,440** | **$84,000** | **$355,800** | **$2,017,000** | **$5,026,000** | **$18,170,000** |
 
 **New for the game**
 
 | | 1 Nobody | 2 Local Name | 3 Buzzing | 4 Rising Star | 5 Known Act | 6 Star | 7 Superstar | 8 Global Superstar |
 |-|-|-|-|-|-|-|-|-|
-| Manager | $38 | $290 | $2,200 | $11,000 | $53,000 | $250,000 | $760,000 | $2,100,000 |
+| Manager | $38 | $290 | $2,300 | $11,000 | $54,000 | $250,000 | $770,000 | $2,100,000 |
 | Producer | $1 | $11 | $140 | $1,100 | $5,800 | $29,000 | $110,000 | $290,000 |
 | Marketing Experts | $0 | $0 | $600 | $1,500 | $7,500 | $18,000 | $63,000 | $180,000 |
 | Bodyguards | $0 | $0 | $300 | $750 | $3,750 | $13,500 | $42,000 | $135,000 |
@@ -107,7 +110,7 @@ There is no mechanic for brands in v288 (searched). Every number is [PROPOSED]. 
 | Making the merch | $76 | $520 | $3,000 | $8,000 | $40,000 | $100,000 | $220,000 | $640,000 |
 | Booking agent | $10 | $60 | $600 | $3,000 | $14,000 | $75,000 | $180,000 | $500,000 |
 | Lawyer and bookkeeper | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
-| **Total** | **$245** | **$1,451** | **$11,140** | **$47,850** | **$222,050** | **$965,500** | **$2,595,000** | **$7,245,000** |
+| **Total** | **$245** | **$1,451** | **$11,240** | **$47,850** | **$223,050** | **$965,500** | **$2,605,000** | **$7,245,000** |
 
 - **The manager gets a share, no wage:** 8, 10, 12, 15, 18% of the income for one to five stars. Real: 15–20%. A share can never sink an artist: this repairs the loss of today.
 - **Marketing Experts and bodyguards at half of today's wage.** The producer gets 4% of what the songs bring.
@@ -119,14 +122,14 @@ There is no mechanic for brands in v288 (searched). Every number is [PROPOSED]. 
 
 | Level | Now | Real life | New | New, a year | The contract asks a year |
 |-|-|-|-|-|-|
-| 1 Nobody | –$690 | –$90 | $69 | $830 | $500 |
-| 2 Local Name | –$986 | –$85 | $955 | $11,000 | $6,500 |
-| 3 Buzzing | –$4,125 | –$2,246 | $7,424 | $89,000 | $50,000 |
-| 4 Rising Star | –$9,340 | $13,650 | $41,850 | $500,000 | $300,000 |
-| 5 Known Act | –$29,968 | $121,100 | $222,350 | $2,700,000 | $1,500,000 |
-| 6 Star | –$59,400 | $761,000 | $1,082,500 | $13,000,000 | $7,000,000 |
-| 7 Superstar | –$119,200 | $2,914,000 | $3,745,000 | $45,000,000 | $25,000,000 |
-| 8 Global Superstar | –$259,200 | $8,340,000 | $9,865,000 | $120,000,000 | $65,000,000 |
+| 1 Nobody | –$690 | –$85 | $75 | $900 | $600 |
+| 2 Local Name | –$986 | –$55 | $995 | $12,000 | $8,000 |
+| 3 Buzzing | –$4,125 | –$2,066 | $7,604 | $91,000 | $60,000 |
+| 4 Rising Star | –$9,340 | $14,750 | $43,150 | $520,000 | $350,000 |
+| 5 Known Act | –$29,968 | $124,600 | $226,850 | $2,700,000 | $1,800,000 |
+| 6 Star | –$59,400 | $786,000 | $1,107,500 | $13,000,000 | $8,500,000 |
+| 7 Superstar | –$119,200 | $3,004,000 | $3,835,000 | $46,000,000 | $30,000,000 |
+| 8 Global Superstar | –$259,200 | $8,640,000 | $10,165,000 | $120,000,000 | $80,000,000 |
 
 Before the split. This replaces the earnings a month of MUSIC_PLAN › 7. **A lot of money on purpose [DECIDED, 28 December 2026]:** "This is the reason, i want to focus heavily on this branch also." So the top is not lowered.
 
@@ -136,17 +139,27 @@ Before the split. This replaces the earnings a month of MUSIC_PLAN › 7. **A lo
 
 | Level | The artist's share | For the artist | For us, music | Companies | For us, companies | Label profit now | Label profit new | New, a year |
 |-|-|-|-|-|-|-|-|-|
-| 1 Nobody | 20% | $14 | $55 | – | $0 | –$690 | **$55** | $660 |
-| 2 Local Name | 20% | $191 | $764 | – | $0 | –$986 | **$764** | $9,200 |
-| 3 Buzzing | 25% | $1,856 | $5,568 | – | $0 | –$4,125 | **$5,568** | $67,000 |
-| 4 Rising Star | 30% | $12,555 | $29,295 | 1 | $3,000 | –$9,340 | **$32,295** | $390,000 |
-| 5 Known Act | 35% | $77,823 | $144,527 | 2 | $30,000 | –$29,968 | **$174,527** | $2,100,000 |
-| 6 Star | 40% | $433,000 | $649,500 | 3 | $180,000 | –$59,400 | **$829,500** | $10,000,000 |
-| 7 Superstar | 45% | $1,685,250 | $2,059,750 | 4 | $800,000 | –$119,200 | **$2,859,750** | $34,000,000 |
-| 8 Global Superstar | 50% | $4,932,500 | $4,932,500 | 5 | $3,000,000 | –$259,200 | **$7,932,500** | $95,000,000 |
+| 1 Nobody | 20% | $15 | $60 | – | $0 | –$690 | **$60** | $720 |
+| 2 Local Name | 20% | $199 | $796 | – | $0 | –$986 | **$796** | $9,600 |
+| 3 Buzzing | 25% | $1,901 | $5,703 | – | $0 | –$4,125 | **$5,703** | $68,000 |
+| 4 Rising Star | 30% | $12,945 | $30,205 | 1 | $3,000 | –$9,340 | **$33,205** | $400,000 |
+| 5 Known Act | 35% | $79,398 | $147,452 | 2 | $30,000 | –$29,968 | **$177,452** | $2,100,000 |
+| 6 Star | 40% | $443,000 | $664,500 | 3 | $180,000 | –$59,400 | **$844,500** | $10,000,000 |
+| 7 Superstar | 45% | $1,725,750 | $2,109,250 | 4 | $800,000 | –$119,200 | **$2,909,250** | $35,000,000 |
+| 8 Global Superstar | 50% | $5,082,500 | $5,082,500 | 5 | $3,000,000 | –$259,200 | **$8,082,500** | $97,000,000 |
 
 - The share rises the month after the level rises. It falls only at a review.
 - **The label never loses:** costs come off first; a month with a loss is carried over and paid back out of the next profits before the artist gets a share; the signing bonus and the start of a company come back first too. When a month would end in the red the manager cuts promotion, videos and recording by himself.
+- **What a month really brings.** The table is a normal month: the events and shows of the calendar are in it, the boost and luck are not (his question of 28 December). With both (6,000 months a level calculated; the boost taken as about +18%, 13 surprises, chance of at least one 48% a month):
+
+| Label profit a month | 1 Nobody | 2 Local Name | 3 Buzzing | 4 Rising Star | 5 Known Act | 6 Star | 7 Superstar | 8 Global Superstar |
+|-|-|-|-|-|-|-|-|-|
+| Bad month (1 in 20 is worse) | $23 | $590 | $4,300 | $26,000 | $150,000 | $700,000 | $2,700,000 | $7,600,000 |
+| Normal, without luck | $60 | $796 | $5,703 | $33,205 | $177,452 | $844,500 | $2,909,250 | $8,082,500 |
+| Average | $79 | $950 | $7,000 | $40,000 | $210,000 | $970,000 | $3,300,000 | $9,100,000 |
+| Great month (1 in 20 is better) | $120 | $1,200 | $9,200 | $50,000 | $260,000 | $1,200,000 | $4,000,000 | $11,000,000 |
+
+- **The surprises:** 🎟️ Sold out, one more night 10% (Shows and tours ×1.33, Merch ×1.25); 📲 A video goes around the world 7% (songs ×1.35, Socials ×1.5); 🎞️ A song in a big film 4% (Films, series and games ×4, songs ×1.1); 😤 Words with a rival's artist 5% (songs ×1.2, Socials ×1.3); ⭐ A star shares the song 5% (songs ×1.15); 🤝 A brand pays a bonus 5% (Partnership contracts ×1.5); 💃 A dance everybody copies 4% (songs ×1.4, Merch ×1.1); 🤒 Lost voice 6% (Shows and tours ×0.5, Merch ×0.6); ⛈️ Storm, a night called off 4% (Shows and tours ×0.7, Merch ×0.8); 📰 A scandal 4% (Partnership contracts ×0.5, Merch ×0.8, Socials ×0.8); 🕳️ A song leaks 3% (Records and downloads ×0.6); 🚐 The truck is robbed 2% (cost ×1.3); 😴 Tired, a quiet month 5% (Shows and tours ×0.6, Socials ×0.8, boost ×0).
 - The hunters, trips and the branches of the holding are not in this table; they keep their own books.
 
 **A record over its life** (he agreed, "i like the number change"): single gold $1 million, platinum $2 million, diamond $20 million; album $5 / 10 / 100 million. The units of a single count American plays only, one of three in the world. This income IS the streaming and records above, never paid on top.
@@ -155,29 +168,37 @@ Before the split. This replaces the earnings a month of MUSIC_PLAN › 7. **A lo
 
 The night fee N of a level is $100 / $300 / $2,000 / $7,500 / $35,000 / $250,000 / $600,000 / $2,000,000. Costs and income in nights.
 
-| Event | From level | Booked by | Costs | Income | Followers | Boost steps | Label popularity | Contact |
-|-|-|-|-|-|-|-|-|-|
-| Signing day | 1 | manager | 0.1 | 0.3 | +0.5% | 1 | +1 | Influencer |
-| Podcast | 1 | manager | 0 | 0.05 | +1% | 1 | +1 | Host, the other guest |
-| Listening night | 1 | manager | 0.1 | 0 | +1% | 1 | +1 | Writer |
-| Club night | 1 | manager | 0.35 | 1 | +0.5% | 1 | +1 | DJ, club guest |
-| Video shoot | 2 | manager | 0.8 | 0 | +2% | 1 | +1 | Model, film star |
-| Small tour, 4 cities | 2 | Luis | 1.8 | 4 | +4% | 2 | +3 | One a city |
-| Club residency, 4 nights | 3 | manager | 1.2 | 3 | +1% | 1 | +1 | Club owner, rich guest |
-| Magazine cover | 3 | manager | 0.1 | 0.2 | +2% | 1 | +2 | Writer, model |
-| Brand launch | 3 | manager | 0.1 | 0.8 | +1% | 1 | +2 | Brand director, influencer |
-| Charity night | 3 | manager | 0.6 | 0 | +1% | 1 | +5 | Official, business owner |
-| Medium tour, 8 cities | 3 | Luis | 3.6 | 8 | +7% | 3 | +6 | One a city |
-| Private party | 4 | Luis | 0.3 | 2 | – | – | – | Rich family, official |
-| Golden Mic Awards | 4 | Luis | 1 | 0 | +2% | 2 | +5 | Stars, label bosses |
-| Santo Nero Fest | 4 | Luis | 4 | 6 | +5% | 3 | +25 | Politician, stars, sponsor |
-| Red carpet | 5 | manager | 0.15 | 0 | +2% | 1 | +3 | Film star, director |
-| Show at a big game | 5 | Luis | 0.4 | 0.5 | +3% | 2 | +4 | Sports star, club boss |
-| Film role | 5 | Luis | 0 | 3 | +3% | 2 | +4 | Film star, producer |
-| Large tour, 15 cities | 5 | Luis | 6.75 | 15 | +12% | 4 | +10 | One a city |
-| World tour, 25 cities | 6 | Luis | 11.25 | 25 | +20% | 5 | +20 | One a city, abroad too |
+| Event | From level | Booked by | Costs | Income | Followers | Boost steps | Label popularity | Contact | How often |
+|-|-|-|-|-|-|-|-|-|-|
+| Signing day | 1 | manager | 0.1 | 0.3 | +0.5% | 1 | +1 | Influencer | Every new artist |
+| Podcast | 1 | manager | 0 | 0.05 | +1% | 1 | +1 | Host, the other guest | Every month |
+| Listening night | 1 | manager | 0.1 | 0 | +1% | 1 | +1 | Writer | Every record |
+| Club night | 1 | manager | 0.35 | 1 | +0.5% | 1 | +1 | DJ, club guest | Every month |
+| Fan club night | 2 | manager | 0.1 | 0.3 | +0.5% | 1 | +1 | Influencer, club guest | Every month |
+| Video shoot | 2 | manager | 0.8 | 0 | +2% | 1 | +1 | Model, film star | Every single |
+| Small tour, 4 cities | 2 | Luis | 1.8 | 4 | +4% | 2 | +3 | One a city | Once a year |
+| Club residency, 4 nights | 3 | manager | 1.2 | 3 | +1% | 1 | +1 | Club owner, rich guest | Once a year |
+| Magazine cover | 3 | manager | 0.1 | 0.2 | +2% | 1 | +2 | Writer, model | Twice a year |
+| Brand launch | 3 | manager | 0.1 | 0.8 | +1% | 1 | +2 | Brand director, influencer | Every new brand |
+| Charity night | 3 | manager | 0.6 | 0 | +1% | 1 | +5 | Official, business owner | Every 3 months |
+| Medium tour, 8 cities | 3 | Luis | 3.6 | 8 | +7% | 3 | +6 | One a city | Once a year |
+| Private party | 4 | Luis | 0.3 | 2 | – | – | – | Rich family, official | Every 2 months |
+| Golden Mic Awards | 4 | Luis | 1 | 0 | +2% | 2 | +5 | Stars, label bosses | Once a year |
+| Santo Nero Fest | 4 | Luis | 4 | 6 | +5% | 3 | +25 | Politician, stars, sponsor | Once a year |
+| Red carpet | 5 | manager | 0.15 | 0 | +2% | 1 | +3 | Film star, director | Twice a year |
+| Show at a big game | 5 | Luis | 0.4 | 0.5 | +3% | 2 | +4 | Sports star, club boss | Once a year |
+| Film role | 5 | Luis | 0 | 3 | +3% | 2 | +4 | Film star, producer | Every 2 years |
+| Large tour, 15 cities | 5 | Luis | 6.75 | 15 | +12% | 4 | +10 | One a city | Once a year |
+| World tour, 25 cities | 6 | Luis | 11.25 | 25 | +20% | 5 | +20 | One a city, abroad too | Every 2 years |
+| The last tour, 30 cities | 6 | Luis | 13.5 | 45 | – | 5 | +40 | One a city, abroad too | Once in a life |
 
 New next to his plan: listening night, brand launch, charity night, private party, show at a big game.
+
+**Recurring [DECIDED, 28 December 2026]:** "also make events recurring like monthly and when on tour they get canceled for the time being, fanclubs can also be online".
+
+- Luis switches an event on or off once for an artist; the manager repeats it in its rhythm until it is switched off (as many as his stars allow, 0.2 of the plan). Events booked by Luis are proposed when they fall due.
+- **On tour** everything stops and starts again by itself the day after; the boost stands still meanwhile. Only the online fan club, the Golden Mic Awards and the fest go on.
+- **💌 Fan club:** online, every month, one in 2,000 followers pays $5 (our estimate): a line of its own in the ledger; and a fan club night every month (Drip House, Silk Vice, Club Santo Nero).
 
 - **The table is a GOOD night.** Flop: half the income, no followers, label –3, no contact. Fine: income as in the table, half the followers and label points, no contact. Great: income +30%, followers and label points double, a contact for sure.
 - **Contacts:** a good night has 60% chance of one contact, always in the city of the event: an existing person of the Registry (public stars, hosts, officials, rich families, business owners) by `draw118` + `meet118` (LA RETE). A tour: one chance in every city, better where the hearts are high.
@@ -253,15 +274,20 @@ Open by level: 0 / 16 / 29 / 43 / 58 / 74 / 87 / 100.
 
 Real life: Rihanna's fortune of about $1 billion is almost all company shares; Jay-Z's music is one site's guess of 4% of $2.8 billion.
 
-## 8. More ideas (new, not in MUSIC_PLAN; none decided)
+## 8. His word on the ideas, 28 December 2026
 
-1. **The star at the table.** A famous artist comes along to a dinner with an official, a boss or a rival: a better price or a warmer mood. The more famous, the bigger the door. Once a month, or it is tiring.
-2. **The mentor.** A Star takes a Nobody under the wing: the beginner grows a star faster and starts with a part of the followers.
-3. **Our own arena.** A very large building: our big shows pay no hall, other people's stars pay us. A front with thousands of tickets a night.
-4. **The fan club.** Fans pay every month; steady money when there is no new song.
-5. **The life of a star.** Small choices in the artist's life (a love story, burn-out, a wild night, a family member who wants money) that move mood, followers and the label's name.
-6. **The last tour.** An old star says goodbye: one very big tour, then a place in our Hall of Fame; the songs keep paying.
-7. **Sell a part of the label.** Late in the game: up to 49% for one very large amount, but the buyers look into the books, so dirty money in them becomes dangerous.
+**In [DECIDED; the numbers are PROPOSED]:**
+
+1. **The star at the table.** From Star. In a deal, a dispute or a talk with an official or a boss: 🎤 BRING A STAR. Superstar: 5% better price or one step of mood; Global Superstar 10%, two steps. One evening a month for an artist, never on tour. If it comes out that they sat with a boss: a small chance of the surprise "A scandal".
+2. **The mentor**, "should be automatic by the manager and best fit by genre". The manager of a Star or higher picks the best pupil of the label by himself: same genre first, then the closest genre, level 1 to 3, highest possible talent. The pupil grows half as fast again, gets one boost step, and 5% of what the mentor's fans are worth in new followers over a year. One pupil at a time; it ends when the pupil is a Rising Star. One line on both Talent tabs: MENTOR / PUPIL, with a face.
+3. **The fan club**, "love it, shoudl be in events": chapter 4.
+4. **The last tour**, "love it, it should be suggested when a star has reached a certain point where they feel like giving the toch to a new rising star in thei genre or allready star bu twith still time to go".
+   - **When:** the star is or was a Star or higher, at least ten years with us or older than 45, and there is an heir: our own artist, same genre, Rising Star or Star, under 35. The old pupil comes first.
+   - **How:** the star brings it up through the manager (NEEDS YOU). THE LAST TOUR · ONE MORE YEAR (at most twice; after that the mood falls every month) · no heir yet = no question.
+   - **The tour:** 30 cities, the heir opens every night. The heir gets a boost of five steps and 15% of the star's followers.
+   - **After it:** a place in the HALL OF FAME (Label Reputation), +40 label popularity, no buyout. The songs keep paying, the companies stay half ours, half of the brands move to the heir. The star stays a contact.
+
+**Out:** our own arena ("thats a new branch"), the private life of the star ("not my problem, the stars problem": never ask Luis about it), selling a part of the label ("nope").
 
 ## Sources
 
