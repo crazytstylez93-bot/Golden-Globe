@@ -32,13 +32,13 @@ r=await p.evaluate(()=>{const subs=SUBS.ops.slice(),secs=[].concat(...MERGE26.op
 	const land=[];need.forEach(s=>{manage("ops",s);const sub=G.ui.sub.ops,sec=G.ui.sec26["ops|"+sub];if(G.ui.tab!=="ops"||sec!==s||$("#v-ops").innerHTML.length<400)land.push(s+"→"+sub+"/"+sec);});
 	manage("ops","Holdings");const tiles=$("#v-ops").querySelectorAll(".tl26, [data-sec26]").length;
 	return {subs,miss:need.filter(s=>!secs.includes(s)),land,tut:SUBS.ops.every(s=>!!TUTOR["ops|"+s]),tiles};});
-ok(r.subs.length===5,"Operations has five sub-tabs: "+r.subs.join(" · "));ok(r.miss.length===0&&r.land.length===0,"every old page is still there and opens by its name "+r.miss.concat(r.land).join(","));ok(r.tut,"each has its ⓘ");
+ok(r.subs.length===6/* v294: Entertainment Business */,"Operations has six sub-tabs: "+r.subs.join(" · "));ok(r.miss.length===0&&r.land.length===0,"every old page is still there and opens by its name "+r.miss.concat(r.land).join(","));ok(r.tut,"each has its ⓘ");
 await p.screenshot({path:'shots/v69_ops.png'});
 r=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(G));s.ui.sub.ops="Farms";delete s.v69;const u=upgrade(s);return u.ui.sub.ops+"/"+u.ui.sec26["ops|Farms & Labs"];});
 ok(r==="undefined/undefined","an old save that stood on Farms: since v81 a tab opens on its first sub-tab, nothing is kept ("+r+")");r=await p.evaluate(()=>{manage("ops","Farms");return G.ui.sub.ops+"/"+G.ui.sec26["ops|Farms & Labs"];});ok(r==="Farms & Labs/Farms","the old name still opens Farms & Labs › Farms ("+r+")");
 
 /* the five tabs against the page rules */
-r=await p.evaluate(()=>{const out=[];["ops","logistics","missions","codex"].forEach(t=>{if((SUBS[t].length<3||SUBS[t].length>(t==="codex"?6:5))&&t!=="missions"/* v79: Missions has eight, the owner's order */)out.push(t+": "+SUBS[t].length+" sub-tabs");
+r=await p.evaluate(()=>{const out=[];["ops","logistics","missions","codex"].forEach(t=>{if((SUBS[t].length<3||SUBS[t].length>(t==="codex"||t==="ops"?6:5))&&t!=="missions"/* v79: Missions has eight, the owner's order */)out.push(t+": "+SUBS[t].length+" sub-tabs");
 	MERGE26[t].forEach(m=>m[1].forEach(sec=>{$("#modal").classList.remove("on");manage(t,sec);const v=$("#v-"+t);if(G.ui.tab!==t)return;const vis=e=>e.offsetParent&&e.getBoundingClientRect().height>4;
 		const cards=[...v.querySelectorAll(".v9sum")].filter(vis).flatMap(s=>[...s.children].filter(vis)),rows=new Set(cards.map(c=>Math.round(c.getBoundingClientRect().top/20)));
 		if(!v.querySelector("h2 .ii.tut"))out.push(t+"/"+sec+": no ⓘ");if(rows.size>1||cards.length>6)out.push(t+"/"+sec+": "+cards.length+" cards in "+rows.size+" rows");if(v.scrollWidth>v.clientWidth+1)out.push(t+"/"+sec+": sideways");}));});return out;});

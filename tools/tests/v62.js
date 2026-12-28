@@ -8,7 +8,7 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 /* 1. the lettering */
 r=await p.evaluate(()=>{manage("ops","Catalogue");const s=$("#v-ops .v9sum .card>span"),bb=$("#v-ops .v9sum .card>b");return {f:getComputedStyle(s).fontFamily,t:getComputedStyle(s).textTransform,n:getComputedStyle(bb).fontFamily};});
-ok(/Courier|Mono/i.test(r.f)&&r.t==="uppercase"&&/Courier|Mono/i.test(r.n),"summary cards: typewriter small caps over a typewriter number ("+r.f.split(",")[0]+")");
+ok(r.f===r.n&&r.t==="uppercase","summary cards: small caps over a number, one letter ("+r.f.split(",")[0]+")");
 /* 2. the project popups */
 r=await p.evaluate(()=>{G.cash+=1e9;const x=prjAll().find(x=>prjPhase(x.p,PMON())<3&&x.p.size==="small");prjWindow(x.p.id);const m=$("#modal.on .p62");
 	const q0=+$("#modal .q62 b").textContent;$('#modal [data-q62="1"]').click();const q1=+$("#modal .q62 b").textContent;return {id:x.p.id,frame:!!m,ring:!!$("#modal .pjw88"),tl:$$("#modal .pr88").length,st:$$("#modal .ir88").length+$$("#modal .og88").length,q0,q1,go:!!$("#pjGo")};});

@@ -23,7 +23,7 @@ const first=await p.evaluate(()=>first108(TUTOR["ops|Labs"]));T(r.t===first&&fir
 r=await p.evaluate(()=>{const e=$("#wh108").getBoundingClientRect(),d=$("#dock47").getBoundingClientRect(),v=$(".view.page.on").getBoundingClientRect();return {e:e.toJSON(),gapDock:d.left-e.right,overPage:e.top<v.bottom-2&&e.left<v.right,tx:parseFloat(getComputedStyle($("#wh108 .tx108 span")).fontSize),btn:$$("#wh108 [data-w108]").length};});
 T(r.gapDock>=4&&!r.overPage,"left of the clock, under the page ("+Math.round(r.gapDock)+" px from the dock)");T(r.tx>=14&&r.e.height<=140/* v275: the frame is drawn 2.15 times as large */,"one line of readable text ("+r.tx+" px, "+Math.round(r.e.height)+" px high)");T(r.btn===3,"SHOW ME · GOT IT · ✕");
 await p.screenshot({path:'shots/v108_page.png'});
-await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(500);r=await p.evaluate(()=>({on:!!$("#wh108.on"),hl:!!$(".hl107"),b:($("#hl107b.on")||{}).textContent||""}));
+await p.hover('#wh108');await p.waitForTimeout(250);await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(500);r=await p.evaluate(()=>({on:!!$("#wh108.on"),hl:!!$(".hl107"),b:($("#hl107b.on")||{}).textContent||""}));
 T(!r.on&&r.hl&&/tutorial/i.test(r.b),"SHOW ME lights the page's ⓘ ("+r.b.trim()+")");
 /* 3. limits */
 await p.evaluate(()=>{RT108.last=-1e9;RT108.hr=[];if(SP107)SP107();});await ago(0,6000);r=await tick();T(!r.on,"nothing more on the same visit (one a page visit)");
@@ -35,27 +35,27 @@ await p.evaluate(()=>{$("#modal").classList.remove("on");});r=await tick();T(r.o
 await p.evaluate(()=>{$("#modal").classList.add("on");RT108.t0=Date.now()-2000;tick108();});r=await p.evaluate(()=>!!$("#wh108.on"));T(!r,"a whisper on screen steps aside when a popup opens");await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 4. GOT IT and twice at most */
 await reset();await p.evaluate(()=>{manage("ops","Research");});await p.waitForTimeout(200);await p.evaluate(()=>tick108());await ago(0,5000);r=await tick();T(r.on&&r.id==="page:ops|Research","Research's first words");
-await p.click('#wh108 [data-w108="got"]');await p.waitForTimeout(400);r=await p.evaluate(()=>({on:!!$("#wh108.on"),got:st108().s["page:ops|Research"].got}));T(!r.on&&r.got===1,"GOT IT retires it");
+await p.hover('#wh108');await p.waitForTimeout(250);await p.click('#wh108 [data-w108="got"]');await p.waitForTimeout(400);r=await p.evaluate(()=>({on:!!$("#wh108.on"),got:st108().s["page:ops|Research"].got}));T(!r.on&&r.got===1,"GOT IT retires it");
 await reset();await p.evaluate(()=>{manage("ops","Labs");});await p.waitForTimeout(100);await p.evaluate(()=>{tick108();manage("ops","Research");});await p.waitForTimeout(100);await p.evaluate(()=>tick108());await ago(0,5000);r=await tick();T(!(r.on&&r.id==="page:ops|Research"),"a retired tip never comes back");
 await reset();await p.evaluate(()=>{manage("ops","Labs");});await p.waitForTimeout(100);await p.evaluate(()=>tick108());await ago(0,5000);r=await tick();T(r.on&&r.id==="page:ops|Labs","Labs once more on the next visit (2nd time)");
 await reset();await p.evaluate(()=>{manage("ops","Farms");});await p.waitForTimeout(100);await p.evaluate(()=>{tick108();manage("ops","Labs");});await p.waitForTimeout(100);await p.evaluate(()=>tick108());await ago(0,5000);r=await tick();T(!(r.on&&r.id==="page:ops|Labs"),"…and never a third time ("+r.id+")");
 /* 5. mistakes */
 await reset();await p.evaluate(()=>{G.dirty=2e6;manage("ops","Labs");});await p.waitForTimeout(100);r=await tick();T(r.on&&r.id==="mis:dirty"&&/dirty cash/.test(r.t),"a mistake comes first, at once: dirty cash piling up");
-await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(700);r=await p.evaluate(()=>key108());T(r==="fin|Laundering","GO opens Laundering ("+r+")");
+await p.hover('#wh108');await p.waitForTimeout(250);await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(700);r=await p.evaluate(()=>key108());T(r==="fin|Laundering","GO opens Laundering ("+r+")");
 await reset();r=await tick();T(r.id!=="mis:dirty","no dirty-cash whisper on the Laundering page itself");
 await p.evaluate(()=>{manage("ops","Labs");});await reset();await p.evaluate(()=>{st108().s["mis:dirty"].last=Date.now()-1000;});r=await tick();T(r.id!=="mis:dirty","a mistake waits "+10+" minutes before it speaks again");
 await reset();await p.evaluate(()=>{G.dirty=0;tick108();});r=await p.evaluate(()=>({n:st108().s["mis:dirty"].n,cl:st108().s["mis:dirty"].cl}));T(r.n===0&&r.cl===1,"the trouble gone, the hint may come back the next time it happens");
 await reset();await p.evaluate(()=>{G.dirty=0;G.heat=88;});r=await tick();T(r.id==="mis:heat"&&/88/.test(r.t),"heat: "+r.t.slice(0,60));await p.evaluate(()=>{G.heat=20;});
 await reset();await p.evaluate(()=>{RT108.ps=Date.now()-100000;st108().s["mis:heat"].got=1;});r=await tick();T(r.id==="mis:paused","a clock stopped too long");
-await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(400);r=await p.evaluate(()=>!!$("#timectl.hl107"));T(r,"GO lights the clock");await p.evaluate(()=>{st108().s["mis:paused"].got=1;RT108.ps=0;});
+await p.hover('#wh108');await p.waitForTimeout(250);await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(400);r=await p.evaluate(()=>!!$("#timectl.hl107"));T(r,"GO lights the clock");await p.evaluate(()=>{st108().s["mis:paused"].got=1;RT108.ps=0;});
 /* 6. standing still: the page's main button */
 await reset();await p.evaluate(()=>{manage("ops","Labs");st108().s["page:ops|Labs"].got=1;});await p.waitForTimeout(200);await p.evaluate(()=>tick108());await ago(25000,25000);r=await tick();
 T(r.on&&r.g==="idle"&&/Add lab/i.test(r.t),"standing still: where to start ("+r.t+")");
-await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(400);r=await p.evaluate(()=>{const e=$(".hl107");return e?e.textContent.trim().slice(0,30):"";});T(/Add lab/i.test(r),"SHOW ME lights the button ("+r+")");
+await p.hover('#wh108');await p.waitForTimeout(250);await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(400);r=await p.evaluate(()=>{const e=$(".hl107");return e?e.textContent.trim().slice(0,30):"";});T(/Add lab/i.test(r),"SHOW ME lights the button ("+r+")");
 /* 7. the Path */
 await reset();await p.evaluate(()=>{manage("ops","Farms");});await p.waitForTimeout(200);await p.evaluate(()=>{tick108();st108().s["page:ops|Farms"]={n:9,t:"x",g:"page"};hide108();RT108.last=-1e9;RT108.hr=[];RT108.used=false;RT108.lk=null;});await ago(35000,35000);r=await tick();
 const step=await p.evaluate(()=>cur59().S.g[0]);T(r.on&&r.g==="path"&&r.t.includes(step),"standing still: the Path's next step ("+r.t+") "+await p.evaluate(()=>JSON.stringify({i:cur59().i,lad:G.lad,ks:Object.entries(st108().s).filter(([k])=>/^(path|idle|page:ops)/.test(k)).map(([k,v])=>k+"="+v.n+"/"+(v.got||0)),m:mode108(),RT:{in:Date.now()-RT108.in,last:Date.now()-RT108.last}})));
-await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(700);r=await p.evaluate(()=>key108());T(r!=="ops|Farms","GO follows the Path ("+r+")");
+await p.hover('#wh108');await p.waitForTimeout(250);await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(700);r=await p.evaluate(()=>key108());T(r!=="ops|Farms","GO follows the Path ("+r+")");
 await reset();await p.evaluate(()=>manage("missions","The Path"));await p.waitForTimeout(300);await p.evaluate(()=>{tick108();st108().s["path:"+cur59().i].n=0;st108().s["page:"+key108()]={n:9,t:"x",g:"page"};});await ago(35000,35000);r=await tick();T(r.g!=="path","…but not on Missions ("+(r.id||"none")+" on "+await p.evaluate(()=>key108())+")");
 /* 8. a trick */
 await reset();await p.evaluate(()=>{manage("ops","Farms");});await p.waitForTimeout(200);await p.evaluate(()=>{RT108.in=Date.now();tick108();const c=cur59();st108().s["path:"+c.i]={n:9,t:"x",g:"path"};const v="page:"+key108();st108().s[v]={n:9,t:"x",g:"page"};st108().s["idle:"+key108()]={n:9,t:"x",g:"idle"};hide108();RT108.last=-1e9;RT108.hr=[];RT108.used=false;RT108.lk=null;});

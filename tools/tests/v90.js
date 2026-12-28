@@ -14,12 +14,12 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 	G.cash+=80e6;G.dirty+=20e6;["respect","trust","honor","fear","influence"].forEach(k=>G.rep[k]=60);});await p.waitForTimeout(300);
 /* 2. seats (v162: the governments' seats carry v90 too, with ids of their own g162_…; they are counted by v162.js) */
 r=await p.evaluate(()=>{const A=W2.bribes.map(b=>b.id+"|"+b.n),old=W2.bribes.filter(b=>!b.v90),pos=old.filter(b=>/^b\d+$/.test(b.id)).every((b,i)=>b.id==="b"+i);genBribes();const B=W2.bribes.map(b=>b.id+"|"+b.n);
-	const nw=W2.bribes.filter(b=>b.v90&&!b.g162),ids=new Set(W2.bribes.map(b=>b.id));return {same:A.join()===B.join(),pos,n:nw.length,uniq:ids.size===W2.bribes.length,form:nw.every(b=>/^p90_[a-z0-9_]+_[a-z]+_\d+$/.test(b.id)),
+	const nw=W2.bribes.filter(b=>b.v90&&!b.g162&&!/^x298_/.test(b.id)/* v298: the lower ranks abroad, ids of their own */),ids=new Set(W2.bribes.map(b=>b.id));return {same:A.join()===B.join(),pos,n:nw.length,uniq:ids.size===W2.bribes.length,form:nw.every(b=>/^p90_[a-z0-9_]+_[a-z]+_\d+$/.test(b.id)),
 		tokyo:nw.filter(b=>b.scope==="c:Tokyo").length,sd:nw.filter(b=>b.scope.startsWith("d:sd_")).length,sa:nw.filter(b=>b.scope==="c:"+OC23.city).length};});
 ok(r.same&&r.pos&&r.uniq,"the seats are the same after a second generation, the old ids keep their places, every id is unique");
 ok(r.n>200&&r.form&&r.tokyo>=8&&r.sd>=60&&r.sa>=8,"new seats with stable ids p90_<scope>_<role>_<i>: "+r.n+" (Tokyo "+r.tokyo+", San Diego's districts "+r.sd+", Santa Ana "+r.sa+")");
-r=await p.evaluate(()=>{const nm=W2.bribes.filter(b=>b.scope==="c:Tokyo").map(b=>b.id+b.n).join();const T=W2.bribes.filter(b=>b.scope==="c:Tokyo");W2.bribes=W2.bribes.filter(b=>!b.v90||b.scope==="c:Tokyo");
-	W2.bribes=W2.bribes.filter(b=>b.scope!=="c:Tokyo");seats90();return nm===W2.bribes.filter(b=>b.scope==="c:Tokyo").map(b=>b.id+b.n).join();});
+r=await p.evaluate(()=>{const nm=W2.bribes.filter(b=>b.scope==="c:Tokyo"&&!/^x298_/.test(b.id)).map(b=>b.id+b.n).join();const T=W2.bribes.filter(b=>b.scope==="c:Tokyo");W2.bribes=W2.bribes.filter(b=>!b.v90||b.scope==="c:Tokyo");
+	W2.bribes=W2.bribes.filter(b=>b.scope!=="c:Tokyo");seats90();return nm===W2.bribes.filter(b=>b.scope==="c:Tokyo"&&!/^x298_/.test(b.id)).map(b=>b.id+b.n).join();});
 ok(r,"a city's officials have the same ids and names whatever else is generated (one seeded generator per scope)");
 /* 3. names */
 r=await p.evaluate(()=>({us:REGIONS.filter(x=>x.country==="USA"||x.country==="UAE").length,tj:ORI46.find(x=>x[0]==="Tijuana")[2],sa:CQ29.some(q=>q.c===OC23.city),

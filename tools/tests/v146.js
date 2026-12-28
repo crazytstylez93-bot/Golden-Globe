@@ -37,7 +37,7 @@ r=await p.evaluate(()=>{const o={bad:[],out:[],dup:[],gm:[],n:0};const R=reg118(
 	const seen=new Map();R.rows.forEach(x=>{const sur=String(x.n).split(" ").slice(-1)[0],inZ=Z146.has(x.city),id=String(x.id||(x.ref&&x.ref.id)||"");
 		if(inZ&&own.test(id)&&["loc","wf","pro","sp","law","stay","off"].includes(x.src)){o.n++;if(!Z146.get(x.city).l.includes(sur)&&!(Z146.get(x.city).x||[]).includes(sur)&&!PG.has(sur))o.bad.push(x.src+" "+x.n+" @"+x.city);
 			if(seen.has(x.n))o.dup.push(x.n);seen.set(x.n,1);if(x.g&&gender53(x.n)!==x.g)o.gm.push(x.n+" "+x.g);}
-		else if(all.has(sur)&&!inZ&&!(x.src==="off"&&/^p90_y_/.test(id))&&!["crew","pool","nc"].includes(x.src))o.out.push(x.src+" "+x.n+" @"+x.city);});
+		else if(all.has(sur)&&!inZ&&!(x.src==="off"&&/^p90_y_/.test(id))&&!/135d\d|^x298_/.test(id)/* v298: the people added abroad have name pages of their own */&&!["crew","pool","nc"].includes(x.src))o.out.push(x.src+" "+x.n+" @"+x.city);});
 	const K=[...cities90().keys()],F=fillOrder126();o.last=K.slice(-29).every(c=>Z146.has(c))&&F.slice(-29).every(x=>Z146.has(x[0])&&x[2]&&x[3]);
 	const SC=synCities118b();o.syn=Object.keys(SC).filter(k=>SC[k].some(c=>Z146.has(c)));o.tree=R.rows.filter(x=>(x.src==="tree"||x.src==="kin")&&Z146.has(x.city)&&!/^x147_/.test(x.org||"")/* v147: the town's own outfits are new organisations */&&!(x.src==="kin"&&PC120[x.city])/* v148: a painted late city gets its written family ties (KIN127; golden rule 24, step 9) */).length;
 	const L=seatList90.call?W2.bribes.filter(x=>/^p90_y_/.test(x.id)):[];o.y=[...new Set(L.map(x=>x.scope))].length;return o;});

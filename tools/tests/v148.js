@@ -71,7 +71,7 @@ T(!r.bad.length&&r.n===11,"all eleven outfits of the two cities have home distri
 T(r.other,"the outfits of a farm town without a map have no home district yet");
 
 console.log("4. seats and people");
-r=await p.evaluate(NEW=>{const o={bad:[]};const R=reg118(),all=W2.bribes;o.c=NEW.map(C=>{const P=PC120[C],sl=slug90(C),Z=Z146.get(C),D=all.filter(b=>P.zones.some(z=>b.scope==="d:"+z.id)),hall=all.filter(b=>b.scope==="c:"+C);
+r=await p.evaluate(NEW=>{const o={bad:[]};const R=reg118(),all=W2.bribes;o.c=NEW.map(C=>{const P=PC120[C],sl=slug90(C),Z=Z146.get(C),D=all.filter(b=>P.zones.some(z=>b.scope==="d:"+z.id)),hall=all.filter(b=>b.scope==="c:"+C&&!b.x298/* v298: the lower ranks abroad have name pages of their own */);
 		D.forEach(b=>{const sur=b.n.split(" ").slice(-1)[0];if(!Z.x.includes(sur))o.bad.push(b.id+" "+b.n+" not from the second page");if(R.ix.get(b.n)&&R.ix.get(b.n).id!==b.id&&R.ix.get(b.n).src!=="off")o.bad.push(b.n+" stands twice");});
 		hall.forEach(b=>{const sur=b.n.split(" ").slice(-1)[0];if(!Z.l.includes(sur))o.bad.push(b.id+" "+b.n+" hall not from the first page");});
 		const loc=R.rows.filter(x=>x.src==="loc"&&x.city===C),nl=loc.filter(x=>P.zones.some(z=>z.id===x.unit));nl.forEach(x=>{if(!(ST120[x.unit]||[]).includes(x.street))o.bad.push(x.id+" "+x.street+" not in "+x.unit);});

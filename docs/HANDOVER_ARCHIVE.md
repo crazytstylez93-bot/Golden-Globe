@@ -1060,3 +1060,8 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 
 **v287 — music session 1.** The sixth holding, Santo Nero Record Label: six branches (the Atelier is now Blackwave Streaming, the statue shop Drip House; ids `atel`, `saints` stay), clubs in three places, focus genres, a signature holding, 800 people, Public Stars, 20 rival labels (`docs/MUSIC_PLAN.md` 0.0, `python3 tools/codemap.py v287`).
 
+## Moved from HANDOVER.md with v303 (2026-12-28)
+
+**v298 — 4,914 more people abroad** (Europe 5,000, Asia 3,000, Africa and South America 2,500, Oceania 1,200), 1,481 officials of the lower ranks; city lists and Bribes & Law by country (`docs/PEOPLE.md`).
+
+**v299 — small faults and speed:** pages open two to six times faster; no CSS rule with `:has()` on a general element.

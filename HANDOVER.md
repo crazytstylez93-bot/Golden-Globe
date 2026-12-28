@@ -4,11 +4,10 @@
 
 ## Where we are
 
-**v302 (newest) — found out, the lie and the ambush:** covers, threatened / beaten / disappeared / killed, wants out, protection in three steps, a lie that brings them to our ambush on the raids page, three contacts in a city (`docs/DOUBLE_PLAN.md`, `python3 tools/codemap.py v302`).
+**v303 (newest) — FLIP:** one window for a bought official, drawn by him: four ways, PROTECT · REMIND · LET THEM GO, two fears, chance, list, AGREE, the ledger with OPEN on every line, a contact of ours for more news (`python3 tools/codemap.py v303`).
+**v302 — found out, the lie and the ambush:** covers, threatened / beaten / disappeared / killed, wants out, protection in three steps, a lie that brings them to our ambush on the raids page, three contacts in a city (`docs/DOUBLE_PLAN.md`, `python3 tools/codemap.py v302`).
 **v301 — the bought officials, part one:** who works for which group, the emblems on them, detectives, winning them, what they tell and the tracker (Finances › Law › Sources; `docs/DOUBLE_PLAN.md`).
 **v300 — paying with dirty money:** the deal sheet with the bar clean / dirty, the chance to be found out, nine ways to hide it, the list under Dirty Cash (`python3 tools/codemap.py v300`).
-**v299 — small faults and speed:** pages open two to six times faster; no CSS rule with `:has()` on a general element.
-**v298 — 4,914 more people abroad** (Europe 5,000, Asia 3,000, Africa and South America 2,500, Oceania 1,200), 1,481 officials of the lower ranks; city lists and Bribes & Law by country (`docs/PEOPLE.md`).
 
 **v297 — college:** three schools at real prices, the gift window (purse, name on the paper, AGREE), good name, opinion and loyalty for the family and La Cattedrale, the trail of the money; the older faults.
 **v296 — SIGN a star:** the sign window (label, stars, manager, share, gifts, 20 promises), promises kept or broken, every star's family known, songs of two labels split by fame.

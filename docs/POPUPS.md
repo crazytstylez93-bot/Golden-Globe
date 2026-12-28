@@ -130,12 +130,17 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | The ledger | `ledger36` | AL `.lg36` |
 | The deal sheet (bargaining) | `sheet36` → `sheet82` | AL `.ds36.ng82` stk |
 | Bought with dirty money (v300) | `list300()` | 62 · a row a buy: when, how much dirty, the chance, COVER IT UP |
-| Who owns them / Win them / Our source (v301) | `src301(id)` | 62 · portrait and two bars left to right; before: the detective, START; then six ways, the chance, WORK FOR US; then what they told |
+| FLIP / Our source / Wants out (v301, one window since v303) | `src301(id)` | 62 · his sketch: four ways, PROTECT · REMIND · LET THEM GO, two fears, the chance and AGREE left, the list in the middle, the ledger right |
 | New order (v301) | `newOrd301(kind,scope)` | 62 · one drop-down for the kind, one for the place, the detective, the price a month |
 | A cover (v302) | `cover302(id)` | 62 · three numbers, three ways, who takes the blame |
 | Protect (v302) | `prot302(id)` | 62 · hunted by, days, chance to live; guards, safe house, another city |
 | Send a lie (v302) | `send302(id)` | 62 · trap house, transport, false address, false day; to whom, where; believed, days, traced |
 | Threatened, beaten, hunted, the hit failed, safe house hit, killed, disappeared, nobody came (v302) | `show302(e)` | 62 · picture left (`sh285`), person, one line, the numbers right |
+| Gifts, bribe, threat, blackmail (v303) | `pick303(id,g)` | 62 · cards to tick, green = chosen, green edge = what they like most; gifts with four tabs, search, two drop-downs, + MORE; DONE |
+| Remind (v303) | `rem303(id)` | 62 · three cards, a click does it |
+| Let them go (v303) | `free303(id)` | 62 · what they told us, when we can ask again, yes or no |
+| Their ledger (v303) | `book303(id)` | 62 · numbered lines, OPEN on each, ten a page, GET MORE INFO |
+| Get more info (v303) | `who303(id)` | 62 · portraits of commanders, lieutenants, made men with the days between news |
 | The bar clean / dirty in the deal sheet (v300) | `draw300()` in `deal72` | part of `#deal72`: the bar, the chance, the seller +5 / 10 / 15%, the ways to hide it |
 | The pay sheet | `deal72` | OWN `#deal72` |
 | A number (dirty / clean / heat / people) | `full67` | 62 `f67` |

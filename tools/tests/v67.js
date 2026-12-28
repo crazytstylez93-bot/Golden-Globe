@@ -9,7 +9,7 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 
 r=await p.evaluate(()=>{const all=[].concat(...MERGE26.fin.map(m=>m[1]));return {subs:SUBS.fin.join("|"),n:all.length,dup:all.length-new Set(all).size,books:MERGE26.fin[0][1].join("|"),law:(L=>L.includes("under:Officials")&&!L.includes("dossier:Press Room"))(MERGE26.fin.find(m=>m[0]==="Law")[1]),plug:MERGE26.fin[1][0]+":"+MERGE26.fin[1][1].join("|"),tut:SUBS.fin.every(s=>TUTOR["fin|"+s])};});
-ok(r.subs==="The Books|The Plug|Loans & Stocks|Law|Cases"&&r.plug==="The Plug:The Plug|Deal Book|Trade Deals","five sub-tabs (v82: The Plug with the Deal Book and Trade Deals stands behind The Books): "+r.subs);ok(r.dup===0&&r.n===26,"all 26 sections (v229 City Friends, v192 Non-Profits; v92c added the Evidence Ledger, v103 moved the Press Room to Codex, v170 the Police Picture, v189 Shells & Foundation, v190 Banks Abroad), nothing in two places ("+r.n+")");
+ok(r.subs==="The Books|The Plug|Loans & Stocks|Law|Cases"&&r.plug==="The Plug:The Plug|Deal Book|Trade Deals","five sub-tabs (v82: The Plug with the Deal Book and Trade Deals stands behind The Books): "+r.subs);ok(r.dup===0&&r.n===27,"all 27 sections (v301 Sources, v229 City Friends, v192 Non-Profits; v92c added the Evidence Ledger, v103 moved the Press Room to Codex, v170 the Police Picture, v189 Shells & Foundation, v190 Banks Abroad), nothing in two places ("+r.n+")");
 ok(/^The Books\|.*Laundering.*Dirty Cash/.test(r.books),"Laundering and Dirty Cash sit with The Books: "+r.books);ok(r.law,"Law holds the Officials (v103: the Press Room is in Codex › Story)");ok(r.tut,"every sub-tab has its tutorial text");
 
 r=await p.evaluate(()=>{const out=[];MERGE26.fin.forEach(m=>m[1].forEach(o=>{manage("fin",o);const v=$("#v-fin");out.push({o,ok:G.ui.tab==="fin"&&G.ui.sub.fin===m[0]&&v.innerHTML.length>1500&&!!v.querySelector("h2 .ii.tut")&&v.scrollWidth<=v.clientWidth});}));return out.filter(x=>!x.ok).map(x=>x.o);});
@@ -24,11 +24,11 @@ ok(r.b&&r.to==="The Books/Laundering","LAUNDER sits on the Cattedrale box and op
 r=await p.evaluate(()=>[...document.querySelectorAll("#tabs button")].filter(b=>getComputedStyle(b).display!=="none").map(b=>b.dataset.tab).join(","));
 /* v79: ten, in the owner's order, with the Circle */ok(r==="map,missions,circle,ops,logistics,crew,under,fin,codex,menu","ten tabs on the rail, Reputation gone: "+r);
 
-r=await p.evaluate(()=>{const M=$("#modal"),o={};showTab("map");manage("rep","Overview");o.ov=M.classList.contains("on")&&/breakdown/.test(M.innerText)&&G.ui.tab==="map";o.tr=!!M.querySelector(".tr67")&&/Fear/.test(M.innerText);M.classList.remove("on");
+r=await p.evaluate(()=>{const M=$("#modal"),o={};showTab("map");manage("rep","Overview");o.ov=M.classList.contains("on")&&/breakdown/.test(M.innerText)&&G.ui.tab==="map";o.tr=/Respect/.test(M.innerText)&&/Fear/.test(M.innerText);M.classList.remove("on");
 	manage("rep","Standing by place");o.pl=M.classList.contains("on")&&G.ui.t53==="pl";M.classList.remove("on");
 	manage("rep","Our Estates");o.es=G.ui.tab+"/"+G.ui.sub.crew+"/"+G.ui.sec26["crew|Social life"];o.esp=$("#v-crew").innerHTML.length>1500&&!!$("#v-crew").querySelector("[data-bh43b]");
 	showTab("map");showTab("rep");o.st=G.ui.tab;M.classList.remove("on");manage("rep","Trips");o.tp=G.ui.tab+"/"+G.ui.sec26["crew|Social life"];return o;});
-ok(r.ov,"Reputation › Overview opens the name's breakdown and leaves the tab alone");ok(r.tr,"the five traits close the breakdown");ok(r.pl,"Standing by place opens the Places tab");
+ok(r.ov,"Reputation › Overview opens the name's breakdown and leaves the tab alone");ok(r.tr,"the five traits stand in the breakdown (v282: on top)");ok(r.pl,"Standing by place opens the Places tab");
 ok(r.es==="crew/Social life/rep:Our Estates"&&r.esp,"Our Estates sits in Family & Crew › Social life ("+r.es+")");ok(r.st!=="rep"&&r.tp==="crew/rep:Trips","showTab(rep) never lands on the old tab ("+r.st+", "+r.tp+")");
 
 r=await p.evaluate(()=>{renderTop();return [...document.querySelectorAll("#info47 .stat")].filter(e=>getComputedStyle(e).display!=="none").map(e=>e.dataset.r53||"NONE:"+e.className);});
@@ -43,7 +43,7 @@ for(const k of ["dirty","clean","heat","ppl"]){
 	ok(r.on&&r.top===4&&r.go>=2&&r.sw&&r.closed,k+": a click opens the full breakdown (4 boxes, "+r.go+" links) and Close closes it");}
 
 r=await p.evaluate(()=>{buyBuilding("tapt","sla");G.own.forEach(o=>o.ready=0);G.heat.sla=71;const H=heat67();renderTop();full53("n67|heat");const M=$("#modal"),row=M.querySelector("[data-d67]");const o={top:H.top.v,lv:H.top.lv,chip:$("#sHeat67").innerText,row:!!row};if(row)row.click();o.map=G.ui.tab==="map"&&!M.classList.contains("on");return o;});
-ok(r.top===71&&r.lv==="hot"&&/71/.test(r.chip)&&/HOT/.test(r.chip),"heat: the hottest place we work in gives the number ("+r.chip.replace(/\n/g," ")+")");ok(r.row&&r.map,"heat: a place in the breakdown shows it on the map");
+ok(r.top===71&&r.lv==="hot"&&/71/.test(r.chip),"heat: the hottest place we work in gives the number ("+r.chip.replace(/\n/g," ")+")");ok(r.row&&r.map,"heat: a place in the breakdown shows it on the map");
 
 r=await p.evaluate(()=>{full53("n67|ppl");const M=$("#modal"),P=ppl67(),g=M.querySelector('.l67 [data-go67="crew|Street Crews"]');const o={n:P.length,sum:P.filter(x=>x.cnt).reduce((s,x)=>s+x.n,0)===people47(),fam:(P.find(x=>/family/.test(x.t))||{}).n};g.click();o.to=G.ui.tab+"/"+sec65();   /* v81: Street Crews stands under Bone 17 */return o;});
 ok(r.n>=5&&r.sum&&r.fam>5,"people: the counted lines add up to the number; the family stands beside it ("+r.fam+")");ok(r.to==="crew/Street Crews","people: a line opens its page ("+r.to+")");

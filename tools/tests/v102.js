@@ -43,7 +43,7 @@ r=await p.evaluate(()=>{const L="Luis Virelli";v102Fix(G);G.v102.mass=0;let d=Ma
 	const w=G.v33.went.length;G.t=d+7;church33(d+7);a.auto=G.v33.ch.luis===1&&G.v33.went.length===w+1;a.seal2=el.classList.contains("sl102");
 	G.v43b.trips.push({id:"t102",st:"set",who:[L],d0:d+20,d1:d+30});G.v43b.ver=(G.v43b.ver||0)+1;G.t=d+14;church33(d+14);a.away=!G.v33.ch.luis&&/vacation/.test(G.v33.ch.skip102||"");G.v43b.trips.pop();G.v43b.ver++;
 	G.t=d+15;dayTick(d+15);a.hidden=!el.classList.contains("in33");return a;});
-T(r.card&&/EVERY SUNDAY/.test(r.txt)&&!r.seal0,"the first Sunday asks: "+r.txt);T(r.mass===1&&r.luis===1&&r.seal1,"after the choice Luis went and the card folds to a seal");
+T(r.card&&/LUIS GOES/.test(r.txt)&&!r.seal0,"the first Sunday asks: "+r.txt);T(r.mass===1&&r.luis===1&&r.seal1,"after the choice Luis went and the card folds to a seal");
 T(r.auto&&r.seal2,"the next Sunday Luis goes by himself");T(r.away,"not while a vacation is booked");T(r.hidden,"on a weekday the seal is gone");
 /* 7. long text behind an ⓘ, locked buttons grey */
 await p.evaluate(()=>manage("fin","The Plug"));await p.waitForTimeout(600);

@@ -14,9 +14,9 @@ const shot=async(n,keep)=>{await p.evaluate(k=>{if(!k)$('#modal').classList.remo
 /* 1. the catalogue */
 r=await p.evaluate(()=>{const kinds=Object.keys(UPG38),bad=[];kinds.forEach(k=>UPG38[k].forEach(u=>pfx38(u[4]).forEach(([x])=>{if(!FX38[x])bad.push(k+"."+u[0]+":"+x);})));Object.entries(BUP38).forEach(([s,L])=>L.forEach(u=>pfx38(u[4]).forEach(([x])=>{if(!FX38[x])bad.push(s+"."+u[0]+":"+x);})));
 	const br=SPECS.filter(S=>["front","hq","wh","lab"].includes(S.k)).map(S=>S.id);
-	return {kinds:kinds.join(","),ten:kinds.every(k=>UPG38[k].length===10&&new Set(UPG38[k].map(u=>u[0])).size===10),six:Object.values(BUP38).every(L=>L.length===6&&new Set(L.map(u=>u[0])).size===6),nb:Object.keys(BUP38).length,allBr:br.every(s=>BUP38[s]),bad,
+	return {kinds:kinds.join(","),ten:kinds.every(k=>UPG38[k].length>=10/* v268: the row house brought an eleventh for safe houses */&&new Set(UPG38[k].map(u=>u[0])).size===UPG38[k].length),six:Object.values(BUP38).every(L=>L.length===6&&new Set(L.map(u=>u[0])).size===6),nb:Object.keys(BUP38).length,allBr:br.every(s=>BUP38[s]),bad,
 		sec:merged26("ops","Estate")[1],tut:/ten upgrades/.test(TUTOR["ops|Upgrades"]),v:!!G.v38};});
-console.log(JSON.stringify(r));ok(r.v&&r.ten&&r.kinds==="trap,safe,front,lab,farm,wh,hq","ten upgrades for each of the 7 building types (70)");ok(r.six&&r.nb===23&&r.allBr,"six of its own for each of the 23 holding branches (138)");
+console.log(JSON.stringify(r));ok(r.v&&r.ten&&r.kinds==="trap,safe,front,lab,farm,wh,hq","ten upgrades for each of the 7 building types (70)");ok(r.six&&r.nb>=23&&r.allBr,"six of its own for each of the "+r.nb+" holding branches (v287: the record label)");
 ok(!r.bad.length,"every effect is wired ("+r.bad.join(",")+")");/* v87: the owner — upgrades are built in each building's own file; the separate page is gone and its old link lands on the HQs */
 ok(await p.evaluate(()=>{manage("ops","Upgrades");return !G.ui.lcEstateExtra&&!!$("#v-ops .hq86,#v-ops .em86");})&&r.tut,"the old Upgrades page link lands on the HQs (upgrades live in each file); the tutorial stays");
 /* 2. buying: needs, two work crews, money */
