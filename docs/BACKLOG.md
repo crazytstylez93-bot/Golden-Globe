@@ -482,7 +482,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v297 college with three schools, who pays and in whose name; the older faults (v31, v72, v76, v85, v142, v227, v230).
 - [x] v299 small faults and speed; v300 paying with dirty money.
 - [x] v301 the bought officials, part one (`docs/DOUBLE_PLAN.md`).
-- [ ] v302 part two: found out (threatened, beaten, abducted, killed), the pop-ups, the case on their contacts, "I want out", a cover, wrong information and the ambush, protection in three steps, three contacts in one city, our own officials who talk to them. The mark `u` on used information (v301) gets its consequences.
+- [x] v302 part two: found out (threatened, beaten, abducted, killed), the pop-ups, the case on their contacts, "I want out", a cover, wrong information and the ambush, protection in three steps, three contacts in one city, our own officials who talk to them. The mark `u` on used information (v301) gets its consequences.
 - [ ] The big test (stopped after 18 tests on his word, 15 passed): `v41` (Europe turns red), `v38` (three counts of upgrades), `v47` (a building sign under the clock bar), `v118b` (five trees do not fit one view), `v81` (hover of a template box) to look at; then the merge of v285 and later.
 - [x] (v299) Failing before v298 (seen on the v297 file too): `v131` four lines (the head of the seat picker does not stand over its columns), `v66` (the district card on the map), `v162` the Governments block of the Officials page.
 - [ ] Failing before v297 (seen on the v296 file too): `v128` with `SEED=GG-my7i7r69` (a job-seeker of Milan changes name after a reload; nobody holds either name, so the first fill met another list of used names), `v36` Drug Prices.

@@ -132,6 +132,10 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | Bought with dirty money (v300) | `list300()` | 62 · a row a buy: when, how much dirty, the chance, COVER IT UP |
 | Who owns them / Win them / Our source (v301) | `src301(id)` | 62 · portrait and two bars left to right; before: the detective, START; then six ways, the chance, WORK FOR US; then what they told |
 | New order (v301) | `newOrd301(kind,scope)` | 62 · one drop-down for the kind, one for the place, the detective, the price a month |
+| A cover (v302) | `cover302(id)` | 62 · three numbers, three ways, who takes the blame |
+| Protect (v302) | `prot302(id)` | 62 · hunted by, days, chance to live; guards, safe house, another city |
+| Send a lie (v302) | `send302(id)` | 62 · trap house, transport, false address, false day; to whom, where; believed, days, traced |
+| Threatened, beaten, hunted, the hit failed, safe house hit, killed, disappeared, nobody came (v302) | `show302(e)` | 62 · picture left (`sh285`), person, one line, the numbers right |
 | The bar clean / dirty in the deal sheet (v300) | `draw300()` in `deal72` | part of `#deal72`: the bar, the chance, the seller +5 / 10 / 15%, the ways to hide it |
 | The pay sheet | `deal72` | OWN `#deal72` |
 | A number (dirty / clean / heat / people) | `full67` | 62 `f67` |

@@ -1056,3 +1056,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 
 **v294 — the stories of a career:** 200 pop-ups, picture left, six sentences right; 📖 STORIES on the page of an artist (0.0h). His 100 pictures are in.
 
+## Moved from HANDOVER.md with v302 (2026-12-28)
+
+**v287 — music session 1.** The sixth holding, Santo Nero Record Label: six branches (the Atelier is now Blackwave Streaming, the statue shop Drip House; ids `atel`, `saints` stay), clubs in three places, focus genres, a signature holding, 800 people, Public Stars, 20 rival labels (`docs/MUSIC_PLAN.md` 0.0, `python3 tools/codemap.py v287`).
+

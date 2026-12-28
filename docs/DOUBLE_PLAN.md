@@ -1,6 +1,6 @@
 # The bought officials: who already works for a cartel, and how we turn them
 
-**Status: approved on 2026-12-28 ("yes start with 301"); v301 is being built, v302 follows.** Next versions: v301 and v302.
+**Status: approved on 2026-12-28 ("yes start with 301") and built whole: v301 and v302.** Numbers: `docs/DECISIONS.md`.
 
 ## His words (2026-12-28, Session 123)
 

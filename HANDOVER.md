@@ -4,7 +4,8 @@
 
 ## Where we are
 
-**v301 (newest) — the bought officials, part one:** who works for which group, the emblems on them, detectives, winning them, what they tell and the tracker (Finances › Law › Sources; `docs/DOUBLE_PLAN.md`).
+**v302 (newest) — found out, the lie and the ambush:** covers, threatened / beaten / disappeared / killed, wants out, protection in three steps, a lie that brings them to our ambush on the raids page, three contacts in a city (`docs/DOUBLE_PLAN.md`, `python3 tools/codemap.py v302`).
+**v301 — the bought officials, part one:** who works for which group, the emblems on them, detectives, winning them, what they tell and the tracker (Finances › Law › Sources; `docs/DOUBLE_PLAN.md`).
 **v300 — paying with dirty money:** the deal sheet with the bar clean / dirty, the chance to be found out, nine ways to hide it, the list under Dirty Cash (`python3 tools/codemap.py v300`).
 **v299 — small faults and speed:** pages open two to six times faster; no CSS rule with `:has()` on a general element.
 **v298 — 4,914 more people abroad** (Europe 5,000, Asia 3,000, Africa and South America 2,500, Oceania 1,200), 1,481 officials of the lower ranks; city lists and Bribes & Law by country (`docs/PEOPLE.md`).
@@ -15,8 +16,6 @@
 **v293 (Session 123) — the empire and the street**, session 4 of the artist plan: partners, companies, mentor, a star at the table, the last tour and the Hall of Fame, rival labels (bring over a star, buy the label), beef, hostile cities, bought plays, music in a conquest. **When all is done the artist asks for a new contract, which brings the next level; LATER costs loyalty.** The music pages stand under Operations › **Entertainment Business** (`docs/MUSIC_PLAN.md` 0.0f, `python3 tools/codemap.py v293`).
 
 **v292 — the stage:** SHARE against work, events, tours over 221 real halls, the Tour Ledger, fan cities (0.0e).
-
-**v287 — music session 1.** The sixth holding, Santo Nero Record Label: six branches (the Atelier is now Blackwave Streaming, the statue shop Drip House; ids `atel`, `saints` stay), clubs in three places, focus genres, a signature holding, 800 people, Public Stars, 20 rival labels (`docs/MUSIC_PLAN.md` 0.0, `python3 tools/codemap.py v287`).
 
 **v275 (Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** In `main`.
 
@@ -32,7 +31,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** all music sessions are done: **v302** (`docs/DOUBLE_PLAN.md`, approved): found out, wrong information, the ambush, protection; then the big test and the merge on his word. **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next:** the music (v287 to v296) and the bought officials (v301, v302) are built whole; the owner names the next task. **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 00. **The uncles' skills:** raise them or not? Asked, not answered.
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
@@ -51,7 +50,7 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v301**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v303**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
