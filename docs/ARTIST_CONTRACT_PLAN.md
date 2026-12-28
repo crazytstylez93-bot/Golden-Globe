@@ -21,7 +21,7 @@ Every number below is [PROPOSED].
 
 - **Stars** move only the profit: 1 ★ ×0.8, 2 ★ ×0.9, 3 ★ ×1, 4 ★ ×1.15, 5 ★ ×1.3.
 - **The profit grows over the term:** year 1 50%, year 2 75%, year 3 100%, year 4 125%, year 5 150%; the average is the number of the table. Net profit = income minus costs, before the 80 / 20.
-- **Famous artists owe fewer songs and more money**, as in real life.
+- **Famous artists owe fewer songs and more money**: my choice, not a figure from a source. It also keeps the studio free.
 - **An album made of six singles counts as an album**, and the six stay singles. An album falls due in the last years (whole part of albums × year ÷ 5).
 - New artists reach Known Act at most (the followers of `V288.fo`); ranks 6 to 8 come at a renewal or from a rival label.
 
@@ -54,11 +54,11 @@ Result out of 100 = work 35% (singles + 3 × albums) + profit 45% + awards 20% (
 | The songs | The label owns the masters | Built: we keep earning | 1 |
 | Another label | Buyout | Built: 24 months of profit | 1 |
 | Gold, platinum, diamond | The artist's part steps up at set sales | A premium of $10,000, $25,000, $250,000 a record | 2 |
-| The hit | Artists ask for a new contract after a hit | Two ranks up: he asks; yes = new paper now, no = mood falls | 2 |
-| Good conduct | Conduct clause | After a scandal or an arrest we may stop the pay | 4 |
+| The hit | Our own, after artists who ask for a new contract when they have a hit | Two ranks up: the artist asks; yes = new paper now, no = mood falls | 2 |
+| Good conduct | Our own idea of a conduct clause | After a scandal or an arrest we may stop the pay | 4 |
 | The manager | Key man clause | The manager leaves or dies: the artist may ask to go within 90 days | 6 |
 | The books | The right to audit | Once a year; dirty money in the pot can be found | 6 |
-| The last word | A say in the art | One cover, one song and one city a year can be refused | 7 |
+| The last word | Our own | One cover, one song and one city a year can be refused | 7 |
 
 A beginner signs a short paper, a superstar a long one.
 
