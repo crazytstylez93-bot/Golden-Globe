@@ -1,12 +1,14 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v293b are on the work branch**; the full battery is due for v261 to v293b)
+# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v294 are on the work branch**; the full battery is due for v261 to v294)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v293b (newest) — the Tour Ledger from his sketches:** TOURS / CURRENT, one pop-up for a tour (0.0g). The 100 story prompts are written: `docs/STORY_PICTURE_PROMPTS.md`.
+**v294 (newest) — the stories of a career:** 200 pop-ups, picture left, six sentences right; 📖 STORIES on the page of an artist (0.0h). His 100 pictures are to come: `docs/STORY_PICTURE_PROMPTS.md`.
 
-**v293 (Session 123) — the empire and the street**, session 4 of the artist plan: partners, companies, mentor, a star at the table, the last tour and the Hall of Fame, rival labels (bring over a star, buy the label), beef, hostile cities, bought plays, music in a conquest. **When all is done the artist asks for a new contract, which brings the next level; LATER costs loyalty.** The music pages stand under Operations › **Entertainment Business** (`docs/MUSIC_PLAN.md` 0.0f, `python3 tools/codemap.py v293`). **Left before the merge: v294, 200 stories and 100 picture prompts (0.10).**
+**v293b — the Tour Ledger from his sketches:** TOURS / CURRENT, one pop-up for a tour (0.0g).
+
+**v293 (Session 123) — the empire and the street**, session 4 of the artist plan: partners, companies, mentor, a star at the table, the last tour and the Hall of Fame, rival labels (bring over a star, buy the label), beef, hostile cities, bought plays, music in a conquest. **When all is done the artist asks for a new contract, which brings the next level; LATER costs loyalty.** The music pages stand under Operations › **Entertainment Business** (`docs/MUSIC_PLAN.md` 0.0f, `python3 tools/codemap.py v293`).
 
 **v292 — the stage:** SHARE against work, events, tours over 221 real halls, the Tour Ledger, fan cities (0.0e).
 
@@ -28,7 +30,7 @@
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260; it is due for v261 to v293, before the merge.** v281 to v293: own tests and those of what changed (`docs/SESSION_NOTES.md`).
+**The full battery ran for v236 to v260; it is due for v261 to v294, before the merge.** v281 to v294: own tests and those of what changed (`docs/SESSION_NOTES.md`).
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -36,7 +38,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** v294 the stories of a career (`docs/MUSIC_PLAN.md` 0.10). **No merge, and no asking for one, before all of them are done (his word).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next:** all music sessions are done: the full test (five older failures in `docs/BACKLOG.md`), then the merge on his word. **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 00. **The uncles' skills:** raise them or not? Asked, not answered.
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).

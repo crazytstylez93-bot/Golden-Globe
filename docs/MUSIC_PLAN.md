@@ -1,6 +1,6 @@
 # The music plan (Santo Nero Record Label)
 
-The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Built: v287, v288, and v290 to v293, the whole artist plan (28 December 2026).** Left: v294 (0.10).
+The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Built: v287, v288, and v290 to v294, everything (28 December 2026).** Left: the 100 pictures of the stories.
 
 ## 0. What came after the plan (read this first; it wins over the text below)
 
@@ -80,6 +80,16 @@ How: `python3 tools/codemap.py v293b`. **His words, 28 December 2026:** "Do you 
 - **CURRENT:** a tile a tour with the poster, tonight's city (or in how many days), the bar SHOW 12 OF 30 and the profit so far in big green; the last tile is + PLAN A TOUR (who goes, then the planner).
 - **The pop-up of a tour (1A), the same for a running and an old one:** the name on a concert picture, ROUTE ten a page with NEXT 10 (tonight marked, a stop opens its night), PROFIT, COSTS, PEOPLE, SOLD OUT, and the line TOTAL INCOME · NEW FOLLOWERS (· STILL TO COME). Running: ✋ END THE TOUR. Over: 🔁 GO AGAIN puts the same route on the planner under the next number (Red Road II).
 - [PROPOSED] RESTING is the 14 days after the last night; it only says so and blocks nothing (a new tour starts at the earliest in two weeks). A full book of 40 tours drops the weakest one that is older than a year, no longer simply the oldest.
+
+### 0.0h Built in v294 (the stories of a career)
+
+How: `python3 tools/codemap.py v294`. His words: 0.10.
+
+- 200 stories, each with its own title and six sentences, he or she, with the artist name. Left the square picture, right the text, under it what it brings: followers or loyalty.
+- An artist gets one about once a month, five a level, and starts with the stories of the level they have. After the fifth it is quiet until the next level.
+- **📖 STORIES** beside THE LEVEL on the page of an artist: 40 tiles, eight levels, click one to read it again.
+- [PROPOSED] A week at least between two stories of the label; 3 % more followers (25 at least) or 3 loyalty; no artist lives the story of another within two years; Latin and corridos tell the Spanglish stories, afro, house and pop the R&B ones; none in prison, in hospital or on the last tour; with the big shows off they wait under Needs you.
+- Until his 100 pictures come, the covers of the genres and the music pictures stand there.
 
 ### 0.0f Built in v293 (session 4 of the artist plan, the empire and the street)
 
@@ -300,7 +310,7 @@ An award that is won again counts again. Sales, profit from views and awards nev
 - **A click on a stop still to come:** the date, the stadium, the city, the country, and the same numbers as an expectation (a range, marked with ~).
 - **Watch out in v292:** the money is the line "Shows and tours", never a second time; a route saved long ago is checked again before it starts (level, venue, city).
 
-### 0.10 The stories of a career, 28 December 2026 [DECIDED] — the last session (v294), after v293 and before the merge
+### 0.10 The stories of a career, 28 December 2026 [DECIDED] — built in v294 (0.0h)
 
 **His words:** "Also on the list as last session we will make story pop ups with a picture and a 6 sentence text of flair as an artist advances trough the ranks of a nobody trough a global star (bug they can start anywhere depending on their level of fame of course) I like hip hop/r&b, rap and spanglish and raggeaton so for each make like depending on their level of fame for each level like 5 events that can happen. If we have 8 levels and 5 events each then we have 40 per and that makes 200 events. So I need amongst them 100 small picture square prompts in 2026 depending on the genre the prompt flair. Aldo left side picture, right side Flair text."
 

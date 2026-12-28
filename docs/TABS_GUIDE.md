@@ -401,5 +401,7 @@ The Menu is the housekeeping page. The game saves itself every in-game week, and
 
 **v293b (Session 123):** 🚌 **Tour Ledger** has two buttons, 🏆 TOURS (left twelve artist tiles, right BEST TOURS with medals and SORT; an artist filters the list) and 🚌 CURRENT (a live tile a tour, last + PLAN A TOUR). A tour opens one pop-up: poster, ROUTE ten a page, totals; ✋ END THE TOUR or 🔁 GO AGAIN.
 
+**v294 (Session 123):** the talent page has 📖 STORIES beside THE LEVEL: 40 tiles, five a level; a tile opens the story again (picture left, six sentences right). New ones open by themselves.
+
 **v293 (Session 123):** Operations has a sixth sub-tab, **Entertainment Business**, beside Business: 🎵 The Label · 🚌 Tour Ledger · 🔭 Talent Pool · 🏆 Label Reputation (with 🏛️ HALL OF FAME). Business keeps Catalogue, Holdings, Open Projects, Paper Trail, Branch League. The talent page has BUSINESS (partners, companies, net worth), MENTOR / PUPIL, BEEF and 👻 PLAYS.
 **v289 (Session 123):** a **branch page** (Holdings › a branch) shows the table of its buildings and on the right the level bar, MAP & RIVALS and the flagship. WHAT WE ARE KNOWN FOR, WHAT HAPPENED and MAKE IT KNOWN are gone from it: 📣 ACTIVITIES (This place / The whole city, always the city of that building) and 🏷️ SPECIALITIES stand in the file of each building. **The panel beside the map** lists FRONTS, SAFE HOUSES, TRAP HOUSES, WAREHOUSES & LABS, OTHER, CREWS, DEALS; an empty kind of house is left out; Nonna's Cuts is a front.
