@@ -296,7 +296,7 @@ An award that is won again counts again. Sales, profit from views and awards nev
 
 - **200 stories:** five genres (hip-hop, R&B, rap = Trap and drill, Spanglish, reggaeton: 200 / 40 = 5, my count) × 8 levels × 5. The other five genres of the game have none [PROPOSED: they get the stories of the genre next to them, or none; ask then].
 - **The pop-up:** left a square picture, right six sentences of flair. It comes while an artist stands at that level; whoever starts higher begins with the stories of that level.
-- **100 small square picture prompts**, playing in 2026, in the flair of the genre; two stories share a picture.
+- **100 small square picture prompts**, playing in 2026, in the flair of the genre; two stories share a picture. **Written on 28 December 2026** (his word: "Give me the prompts for the events first"): `docs/STORY_PICTURE_PROMPTS.md` / `.html`, 25 sheets of four or 100 one by one, files `st_<hip|rnb|trap|span|reg>_01`-`20`; the 200 story titles stand there too, picture i carries the stories 2i−1 and 2i, five stories a level. The artist's face is never clear in them: the player's artist differs. With them the three wide ones still missing (`mus_company`, `mus_last`, `mus_ghost`).
 
 ### 0.5 The check against the game (v284)
 
