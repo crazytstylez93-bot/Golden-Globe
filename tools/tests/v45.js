@@ -55,16 +55,14 @@ r=await p.evaluate(()=>{const S=SPECS.find(s=>s.k==="wh");const pl=places35(S)[0
 	return {gone:!G.own.find(x=>x.id===o.id),heat:(G.heat[o.dist]||0)-h0,cases:(C17().cases||[]).length-c0,un:G.v45.sold[0].un};});
 console.log(JSON.stringify(r));ok(r.gone&&r.un&&r.heat>0&&r.cases>=0,"sold unstripped: heat +"+r.heat+" and a case ("+r.cases+" new)");
 /* 6. Nonna's Cuts */
-r=await p.evaluate(()=>{ncFile43();const b=$("#bo43"),t=b&&b.innerText;b.click();const pop=!!$("#modal .nc45"),n=$("#modal").querySelectorAll("[data-nc45]").length;
-	const H=hd35("vch");if(!H.sign)H.sign={d:0,cs:{}};br35("cuts").head="Luis Virelli";const tr0=G.trust[VIN43]||0;do45("nc","full");const o=G.own.find(x=>x.id==="own_nc45");
-	return {t,pop,n,own:!!o,k:o&&o.k,tr:(G.trust[VIN43]||0)-tr0,nc:!!G.v45.nc};});
-console.log(JSON.stringify(r));/* v63: since lc57 Nonna's Cuts is a family company in the Holdings from the start: no buy-out, the button opens its branch */
-ok(/VIEW IN HOLDINGS/.test(r.t)&&!r.pop,"Nonna's Cuts: a family company (lc57) — the file's button opens it in the Holdings");
+r=await p.evaluate(()=>{ncFile43();const m=$("#modal"),t=m.textContent;return {t:/Nonna's Cuts/.test(t)&&/SECURITY/.test(t)&&/SELL/.test(t),bo:!!m.querySelector("#bo43")};});
+console.log(JSON.stringify(r));/* lc57: a family company from the start, no buy-out; v290: a front like the pizzerias */
+ok(r.t&&!r.bo,"Nonna's Cuts: ours from the start, the same file as every front");
 await p.evaluate(()=>{$("#modal").classList.remove("on");G.ui.h45="vch";G.ui.b45={vch:"cuts"};manage("ops","Holdings");});await p.waitForTimeout(300);
 r=await p.evaluate(()=>/Nonna/.test($("#v-ops").innerText)&&!$("#v-ops").querySelector("[data-nc45o]"));ok(r,"the shop is listed in its branch");
 /* 7. map window, save and an old save */
 r=await p.evaluate(()=>{save();return true;});await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
-r=await p.evaluate(()=>({v:!!G.v45,nc:!!G.v45.nc,sold:G.v45.sold.length}));ok(r.v&&r.sold>=2,"the save keeps the sales");
+r=await p.evaluate(()=>({v:!!G.v45,sold:G.v45.sold.length}));ok(r.v&&r.sold>=2,"the save keeps the sales");
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v45;const u=upgrade(g);return {v:!!(u||g).v45};});ok(r.v,"an old save without v45 upgrades by itself");
 ok(errs.length===0,"no page errors"+(errs.length?": "+errs.slice(0,3).join(" | "):""));
 await b.close();})();

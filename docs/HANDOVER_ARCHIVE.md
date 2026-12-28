@@ -1003,3 +1003,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v269 (Session 123) — what you get.** 🎁 Fifty gifts and 🍷 six tables, each with ♥ opinion and ⚜️ loyalty on it; what the person likes most is green. High ranks take money only after dinners and a good opinion, or out of fear. Money alone keeps loyalty at 35, gifts at 60, fear at 90; low loyalty talks. Six doors in the social window: talk, dinner, gifts, bribes | threats, blackmail. 🤝 EVERY WAY, 📒 a ledger per person, and a calmer person page and social window (`python3 tools/codemap.py v269`).
 
 **v268 (Session 123) — the row house.** A new game is Luis alone: no trap house, no crew. His small row house on Florence Ave is his first HQ; he trades it in for a bigger one, or buys first and sells after. Every rental property can become an HQ. "Buy a trap house" is a real first step (`python3 tools/codemap.py v268`).
+
+## Moved from the handover with v290
+
+**v272 (Session 123) — a calmer look.** One short list of spaces, corners, borders and backgrounds at the top of the CSS; `python3 tools/look.py` keeps new CSS on it. Borders quiet brown; gold only for the main button, what is chosen, what is ours. **v273:** every chance and risk is green, yellow, orange or red (golden rule 33, `TN273`). **v274, the life:** large money in the bar with ▲ or ▼, one answer of every button, a glow on what changed, a sign beside every colour (`python3 tools/codemap.py v274`).

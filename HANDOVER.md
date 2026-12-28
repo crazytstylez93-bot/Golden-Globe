@@ -1,10 +1,12 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v289 are on the work branch**; the full battery is due for v261 to v289)
+# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v290 are on the work branch**; the full battery is due for v261 to v290)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v289 (newest, Session 123) — text reads left to right** (golden rule 35): all pages, pop-ups, map panels. The branch page keeps the level bar, Map & Rivals and the flagship; activities and specialities stand in each building; the houses panel by kind (`python3 tools/codemap.py v289`).
+**v290 (newest, Session 123) — making music and the money**, session 1 of 4 of the artist plan: booth, studio, singles, albums, guests, Top 50 / Top 100 of the world and of a genre, gold, the ledger, the artist name on the contract; Nonna's Cuts a normal front, the manager's own choice (`docs/MUSIC_PLAN.md` 0.0c, `python3 tools/codemap.py v290`).
+
+**v289 — text reads left to right** (golden rule 35): all pages, pop-ups, map panels. The branch page keeps the level bar, Map & Rivals and the flagship; activities and specialities stand in each building; the houses panel by kind (`python3 tools/codemap.py v289`).
 
 **v288 — music session 2.** Hunters, trips, the contract, the Talent pop-up, mood, Label Reputation (`docs/MUSIC_PLAN.md` 0.0b).
 
@@ -24,13 +26,13 @@
 
 **v275 (Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** In `main`.
 
-**v272 (Session 123) — a calmer look.** One short list of spaces, corners, borders and backgrounds at the top of the CSS; `python3 tools/look.py` keeps new CSS on it. Borders quiet brown; gold only for the main button, what is chosen, what is ours. **v273:** every chance and risk is green, yellow, orange or red (golden rule 33, `TN273`). **v274, the life:** large money in the bar with ▲ or ▼, one answer of every button, a glow on what changed, a sign beside every colour (`python3 tools/codemap.py v274`).
+**v272 to v274:** a calmer look (`tools/look.py`), chances in four colours, the life of the numbers (`docs/HANDOVER_ARCHIVE.md`).
 
 **v268 to v271 (Session 123)** — the row house (v268), what you get and the ledger (v269), stand behind them (v270, v271); **v261 to v266** — tempers and the rival in court; before the job (strength, nerves, teams); after the job and THEIR CASES (v263); who knows whom (v264); they were there (v265); readable (v266): `docs/HANDOVER_ARCHIVE.md`.
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260; it is due for v261 to v289, when he says so.** v281 to v289: own tests and those of what changed (`docs/SESSION_NOTES.md`).
+**The full battery ran for v236 to v260; it is due for v261 to v290, before the merge.** v281 to v290: own tests and those of what changed (`docs/SESSION_NOTES.md`).
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -38,7 +40,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** music sessions 3 and 4 (v290, v291; `docs/MUSIC_PLAN.md`). **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next:** v291 fame and the contract (dark paper: `tools/mockups/artist_contract.html`), v292 the stage, v293 the empire and the street (`docs/ARTIST_PLAN.docx`). **No merge, and no asking for one, before all four are done (his word).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 00. **The uncles' skills:** raise them or not? Asked, not answered.
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
@@ -57,11 +59,12 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v290**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v291**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **v288:** all numbers are [PROPOSED]: wages, bonuses, growth. Until session 3 an artist earns only from the socials, so a small label costs money.
+- [ ] **v290:** the five years (`docs/MUSIC_PLAN.md` 0.0c): is a middling label ($550,000 in its fifth year) too poor, a label of great talent ($33 million) too rich?
+- [ ] **v288:** wages, bonuses and growth are [PROPOSED].
 - [ ] **v287:** all numbers are [PROPOSED]. Is a club in a skyscraper or on a rooftop worth its price? The focus genres bring the hunters more of that sound (v288); sales come with session 3.
 - [ ] **v285, v286:** all numbers are [PROPOSED]. Is a first war (18 Respect) too slow? Is a war of a small player too long?
 - [ ] **v280:** paying the family ($25,000, 50 % and more with a good lawyer, guilty −6 or +8, suspicion +6 when refused) is [PROPOSED]. Is a robbery without a jury right? Is there still a row of buttons he wants as a drop-down?
@@ -132,7 +135,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v284. The next version is v290. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v284. The next version is v291. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

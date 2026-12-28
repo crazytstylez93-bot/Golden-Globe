@@ -460,7 +460,7 @@ Builds on what is there (one strength scale `man262`, job results v262–v265); 
 ## The war: War Room, Ongoing Wars, Claimed Turf (the owner, 2026-12-27, Session 123) — BUILT (v285, v286)
 The whole plan with his two additions (goals behind a button, green and red; the War Room in a window of its own for the second monitor): **`docs/WAR_PLAN.md`**. **In two sessions** (v285, v286), before the music. Read its section 0 first.
 
-## The music business: Santo Nero Record Label (the owner, 2026-12-27, Session 123) — SESSIONS 1 AND 2 BUILT (v287, v288)
+## The music business: Santo Nero Record Label (the owner, 2026-12-27, Session 123) — v287, v288 AND v290 BUILT
 After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read its section 0 first: the boost by events, the manager who books them himself, money from socials. Also in section 0: clubs in three places, focus genres, collabs, names, the page Label Reputation (28 December 2026).
 
 ## v285 (Session 123): the war, session 1
@@ -473,11 +473,21 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v286: the hunt, corner fights and driving a gang out, balance and the book of wars. Ideas left: a claimed place 5 points harder; a CLAIM button on the file of a place or a person.
 - [x] v287: the label and its people (music session 1).
 - [x] v288: finding and signing artists (music session 2).
-- [ ] v290, v291: making music with the events and the manager's budget; the world and the street.
+- [x] v290: making music and the money (session 1 of the artist plan).
+- [ ] v291 fame and the contract · v292 the stage · v293 the empire and the street. The merge only after all four (his word, 28 December 2026).
 - [x] The 70 pictures of the war and the music, and the portraits 251 to 350 (v288).
 - [ ] The paper of an artist: `mus_paper`, 1800 × 1200 (`docs/PICTURE_PROMPT_CONTRACT.md`).
 
 ## v289 (Session 123): text reads left to right
 
 - [x] Every page, pop-up, list and map panel looked at with the letters of his screen; branch page, houses panel, flagship.
-- [ ] Ideas, not yet approved: COPY TO ALL PIZZERIAS (a speciality of one place to every place of the branch); the manager chooses the best speciality himself; guards for Nonna's Cuts (the guard list does not know her shop).
+- [x] Three ideas, approved and built in v290: COPY TO ALL; the manager starts with his own idea and 📇 MANAGER'S CHOICE puts it back; Nonna's Cuts is a front like the pizzerias.
+
+## v290 (Session 123): making music and the money
+
+- [x] Nonna's Cuts a normal front; the manager's choice; COPY TO ALL.
+- [x] Booth, studio, singles, albums, guests, videos, the signal; the manager books.
+- [x] Top 50 / Top 100 of the world and of every genre, moving every seven days; gold, platinum, diamond.
+- [x] The ledger, the growing share, never a red month; five years measured.
+- [x] The artist name on the contract, sealed for good.
+- [ ] Waiting for him: the numbers of the five years (`docs/MUSIC_PLAN.md` 0.0c).

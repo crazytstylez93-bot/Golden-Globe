@@ -1,12 +1,12 @@
 # The music plan (Santo Nero Record Label)
 
-The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Sessions 1 and 2 are built (v287, v288, 28 December 2026); sessions 3 and 4 wait for his word.**
+The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Built: v287, v288, and v290, the first of the four sessions of the artist plan (28 December 2026).**
 
 ## 0. What came after the plan (read this first; it wins over the text below)
 
 **His words, 27 December 2026 [DECIDED]:** "Also events boost the artsist temporary and the more we keep on doing the events to more and the longer the are boosted (managers do this automatically and the better the manager and artists the better the events outcome in profit and popularity all over sales and socials (also socials should give profits)"
 
-**The order and the version numbers.** The plan says v281 to v284; those exist now. War: v285, v286. Music: session 1 = **v287**, 2 = **v288**, 3 = **v290**, 4 = **v291** (v289 became the text that reads left to right).
+**The order and the version numbers.** The plan says v281 to v284; those exist now. War: v285, v286. Music: session 1 = **v287**, 2 = **v288**, 3 = **v290**, 4 = **v291** (v289 became the text that reads left to right). **[Superseded 28 December 2026, his yes to the artist plan:** four sessions: **v290** making music and the money (built), **v291** fame and the contract, **v292** the stage, **v293** the empire and the street; "we only merge after the full finish".**]**
 
 ### 0.0 Built in v287 (session 1)
 
@@ -22,7 +22,32 @@ Under Operations › Business three pages: **The Label** (our artists), **Talent
 
 **Choices of the session [PROPOSED]:** wages of a hunter $2,000 to $28,000 a month; the pay of the people around a star rises with the rank of the artist; bonus from $1,000 (one star) to $250,000 (five stars) plus the fame; growth a month by stars, times the popularity; a mood under the limit asks, 30 days later a rival calls, 14 days later the artist goes; a favour once a year; 48 Marketing Experts.
 
-**Taken forward from session 3:** the money of the socials (0.3), or an artist would only cost.
+### 0.0c Built in v290 (session 1 of the artist plan)
+
+The plan in plain words: `docs/ARTIST_PLAN.docx`; the numbers: `docs/ARTIST_LEDGER_PLAN.md`; the contract: `docs/ARTIST_CONTRACT_PLAN.md`. How: `python3 tools/codemap.py v290`.
+
+- A closet booth in a safe house ($15,000, one artist, singles only), the studios for two and more; singles, albums of ten songs, six singles as an album; the manager books by himself, what Luis books goes first.
+- A song with another artist, ours or of a rival label (paid through the deal sheet); chemistry grows with every song.
+- Every single has a video: first the views, three weeks long, then the followers. The signal (hot, normal, cold).
+- **His words (28 December 2026):** "Singles or albums can be not even on the top 100 (there should be a top 50 and top 100 list that shifts and adds new numbers and genres)". The world list and one list per genre, new every seven days; a song may stand on none.
+- Gold 500,000, platinum 1,000,000, diamond 10,000,000 sold (150 plays = one single, 1,500 = one album).
+- The full ledger: seven lines in, ten out. Costs first, then the bonus and old losses, then the share: 20 % at the first rank to 50 % at the top. A month of an artist is never red for the label. **[Superseded, 28 December 2026: the fixed 80/20 of v288 and the wage of the manager;** the manager takes 8 to 18 % of the income, the producer 4 %.**]** Artists signed before v290 got the share of their rank.
+- **His words (28 December 2026):** "in the contract add the name and artist name (to be made by me and once the contratc is sealed then its always used". An artist signed earlier can get a name once.
+- Our artists lift the sales of the other branches of the holding, 25 % at most, and 15 % for the branch an artist works for.
+
+**Measured over five years [PROPOSED numbers]** (four artists, managers and producers of the same class; what is left for the label in the twelve months of a year):
+
+| Stars now → can become, team | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Followers at the end |
+|-|-|-|-|-|-|-|
+| 1 → 2, one star, two artists | $1,808 | $1,935 | $2,094 | $2,039 | $1,995 | about 4,800 |
+| 3 → 3, three stars | $6,271 | $35,727 | $61,153 | $244,843 | $553,839 | 168,000 to 338,000 |
+| 2.5 → 5, four stars | $6,680 | $46,565 | $625,032 | $5,565,218 | $33,021,356 | 7 to 11 million |
+
+Not one red month in any of them.
+
+**Simple until session 3 (v292):** shows, merch, partnerships and films are one line a month from the followers; the real events, tours and brands take their place. The monthly growth by the team stays until then, with one per cent of the followers leaving.
+
+**Taken forward from session 3 (v288):** the money of the socials (0.3), or an artist would only cost.
 
 **His pictures (28 December 2026):** all 70 of the war and the music are in the folder. At work now: the 17 of the war, the 15 of the branches, clubs and the holding, and ten of the music pages; the covers, records, outcomes, tour, fest and the booth wait for sessions 3 and 4. **The contract, his words:** "give me a prompt for the contract so we can make a picture and you can use that to put the signatures on, it must be Luis's (Holding Owner), then the Board head and manager, and the artist": the four signatures stand on the paper in that order; the prompt is `docs/PICTURE_PROMPT_CONTRACT.md` (`mus_paper`).
 
