@@ -995,3 +995,11 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## Moved from the handover with v272
 
 **v267 (Session 123) — the zoom button and Sunday Mass.** − 100% + on every tab, sub-tab and pop-up (80 to 150 %); words 14, titles 16, numbers fill their box; boxes say a name and a state, explanations stand in a hover of one or two sentences; lists of 10 to 15 rows (golden rules 28 to 31). ⛪ Church Mass: portraits of who went, fixed gifts, and a detective who may see who shares a pew. ♥ Opinion of Luis really runs from −100 to +100 and follows loyalty; parish families have a love of their own; friends of the boss (91+) and such families sit at Mass with us (`python3 tools/codemap.py v267`).
+
+## v268, v269, v270, v271 (moved here with v287)
+
+**v270 (Session 123) — stand behind them.** 🏛️ Support, a fifth door: a campaign, a promotion, a charity, the press, a board seat in three sums, and the twenty-four ways of City Friends for the city they serve. Clean or dirty money; ⏳ days on every gift and support; several at a time, but 🕵️ the chance to be found out grows with number, size and dirt (also in the ledger); then a case with its charge (`python3 tools/codemap.py v270`). **v271:** each way needs something of ours behind it, the rest is a 🔒 (golden rule 32).
+
+**v269 (Session 123) — what you get.** 🎁 Fifty gifts and 🍷 six tables, each with ♥ opinion and ⚜️ loyalty on it; what the person likes most is green. High ranks take money only after dinners and a good opinion, or out of fear. Money alone keeps loyalty at 35, gifts at 60, fear at 90; low loyalty talks. Six doors in the social window: talk, dinner, gifts, bribes | threats, blackmail. 🤝 EVERY WAY, 📒 a ledger per person, and a calmer person page and social window (`python3 tools/codemap.py v269`).
+
+**v268 (Session 123) — the row house.** A new game is Luis alone: no trap house, no crew. His small row house on Florence Ave is his first HQ; he trades it in for a bigger one, or buys first and sells after. Every rental property can become an HQ. "Buy a trap house" is a real first step (`python3 tools/codemap.py v268`).

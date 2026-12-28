@@ -27,7 +27,7 @@ await shut(p);r=await p.evaluate(()=>{openLocation(G.own[0].id);const P=document
 T(r.svg&&r.im===0&&S.asked.length===0&&S.failed.length===0,"a file with no pictures: the drawn scene, nothing asked for, no failed request "+JSON.stringify([r,S.asked,S.failed]));
 /* 2 */
 r=await p.evaluate(()=>{const R=rows181(),ks=R.map(x=>x.k),C=cat181(),t=text181();return {n:R.length,uniq:new Set(ks).size,bad:R.filter(x=>!x.k||!x.n||!x.d||x.d.length<12||/[^a-z0-9_]/.test(x.k)).map(x=>x.k).slice(0,5),groups:C.map(g=>g.g+":"+g.rows.length),
- specs:SPECS.filter(s=>!ks.includes("b_"+s.id.toLowerCase())).map(s=>s.id),kinds:[...new Set(SPECS.map(s=>s.k))].filter(k=>!ks.includes("k_"+k)),hold:H35.filter(h=>!ks.includes("h_"+h.id)).length,chap:LADDER.filter((x,i)=>!ks.includes("story_c113_"+i)).length,
+ specs:SPECS.filter(s=>!(all287(s)||[["b_"+s.id.toLowerCase()]]).every(x=>ks.includes(x[0]))).map(s=>s.id),kinds:[...new Set(SPECS.map(s=>s.k))].filter(k=>!ks.includes("k_"+k)),hold:H35.filter(h=>!ks.includes("h_"+h.id)).length,chap:LADDER.filter((x,i)=>!ks.includes("story_c113_"+i)).length,
  ranks:Object.keys(LAD50).reduce((a,k)=>a+LAD50[k].r.length,0),rk:ks.filter(k=>/^rank_/.test(k)).length,txt:R.every(x=>t.includes(x.k+".webp"))&&t.includes(STYLE181),tut:!!TUTOR["main|Pictures"]};});
 T(r.n>=180&&r.uniq===r.n&&!r.bad.length,"the list: "+r.n+" pictures, unique file names, each with a name and what to paint "+JSON.stringify(r.bad)+" "+r.groups.join(" "));
 T(!r.specs.length&&!r.kinds.length&&!r.hold&&!r.chap&&r.rk===r.ranks,"every building, kind, holding, chapter and rank has its row "+JSON.stringify(r));

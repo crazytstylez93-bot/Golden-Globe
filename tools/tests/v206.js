@@ -48,7 +48,7 @@ r=await p.evaluate(()=>{const o={},c=caseOf(window.CID),t=G.v206.th[window.TA],s
  o.rows=ch206(t,c).rows.map(x=>x[0]).join("|");return o;});
 T(r.p0&&r.catt&&r.law&&r.left&&r.late&&r.cov&&/Paper Trail/.test(r.rows),"the weekly chance: "+JSON.stringify(r));
 // 5
-r=await p.evaluate(()=>{const o={},c=caseOf(window.CID),[A,B]=window.P,day=Math.floor(G.t);const S=SPECS.filter(s=>s.k==="front"&&s.rev>0&&hold140(s.id)&&!legal22().some(c=>c.spec===s.id)).slice(0,2);o.specs=S.map(s=>s.id);
+r=await p.evaluate(()=>{const o={},c=caseOf(window.CID),[A,B]=window.P,day=Math.floor(G.t);const S=SPECS.filter(s=>s.k==="front"&&s.rev>0&&H35[0].specs.includes(s.id)/* v287: two branches of one holding */&&hold140(s.id)&&!legal22().some(c=>c.spec===s.id)).slice(0,2);o.specs=S.map(s=>s.id);
  const buy=s=>{const n0=G.own.length;buyBuilding(s,"sla");const x=G.own[G.own.length-1];if(G.own.length>n0){x.ready=0;return x;}const y={id:"t206_"+s+G.own.length,spec:s,k:"front",dist:"sla",name:"Test "+s,ready:0,ic:"🏪"};G.own.push(y);return y;};
  const a1=buy(S[0].id),a2=buy(S[0].id),b1=buy(S[1].id);window.O=[a1.id,a2.id,b1.id];const BR=G.v35.br;BR[S[0].id]={head:A,mgr:B};BR.piz.head=window.KEEP.ph||"";BR.piz.mgr=window.KEEP.pm||"";
  G.v206.th={};G.v206.rev++;scan206(day);const tA=Object.values(G.v206.th).find(t=>t.n===A&&t.k==="hb"),tB=Object.values(G.v206.th).find(t=>t.n===B&&t.k==="mg");window.TA=tA.id;window.TB=tB.id;

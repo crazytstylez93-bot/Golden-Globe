@@ -1,10 +1,12 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v284; v285, v286 are on the work branch**; the full battery is due for v261 to v286)
+# Golden Globe — Handover (after Session 123; **`main` holds v284; v285, v286, v287 are on the work branch**; the full battery is due for v261 to v287)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v286 (newest, Session 123) — the war, session 2.** The hunt, empty corners, driving a gang out, the book of wars, claims on the map (`docs/WAR_PLAN.md`, `python3 tools/codemap.py v286`). **v285:** session 1, the War Room. Six music mock-ups wait for his yes (`docs/MUSIC_PLAN.md` 0.7). 70 pictures to come, set in 2026 (`docs/PICTURE_PROMPTS_WAR_MUSIC_2026.md`).
+**v287 (newest, Session 123) — music session 1.** The sixth holding, Santo Nero Record Label: six branches (the Atelier is now Blackwave Streaming, the statue shop Drip House; ids `atel`, `saints` stay), clubs in three places, focus genres, a signature holding, 800 people, Public Stars, 20 rival labels (`docs/MUSIC_PLAN.md` 0.0, `python3 tools/codemap.py v287`).
+
+**v286 — the war, session 2.** The hunt, empty corners, driving a gang out, the book of wars, claims on the map (`docs/WAR_PLAN.md`, `python3 tools/codemap.py v286`). **v285:** session 1, the War Room. The music pages follow six mock-ups (`docs/MUSIC_PLAN.md` 0.7). 70 pictures to come, set in 2026 (`docs/PICTURE_PROMPTS_WAR_MUSIC_2026.md`).
 
 **v284 — ranks a city, upgrades in a pop-up** (`python3 tools/codemap.py v284`).
 
@@ -18,19 +20,13 @@
 
 **v275 (Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** In `main`.
 
-**v270 (Session 123) — stand behind them.** 🏛️ Support, a fifth door: a campaign, a promotion, a charity, the press, a board seat in three sums, and the twenty-four ways of City Friends for the city they serve. Clean or dirty money; ⏳ days on every gift and support; several at a time, but 🕵️ the chance to be found out grows with number, size and dirt (also in the ledger); then a case with its charge (`python3 tools/codemap.py v270`). **v271:** each way needs something of ours behind it, the rest is a 🔒 (golden rule 32).
-
-**v269 (Session 123) — what you get.** 🎁 Fifty gifts and 🍷 six tables, each with ♥ opinion and ⚜️ loyalty on it; what the person likes most is green. High ranks take money only after dinners and a good opinion, or out of fear. Money alone keeps loyalty at 35, gifts at 60, fear at 90; low loyalty talks. Six doors in the social window: talk, dinner, gifts, bribes | threats, blackmail. 🤝 EVERY WAY, 📒 a ledger per person, and a calmer person page and social window (`python3 tools/codemap.py v269`).
-
-**v268 (Session 123) — the row house.** A new game is Luis alone: no trap house, no crew. His small row house on Florence Ave is his first HQ; he trades it in for a bigger one, or buys first and sells after. Every rental property can become an HQ. "Buy a trap house" is a real first step (`python3 tools/codemap.py v268`).
-
 **v272 (Session 123) — a calmer look.** One short list of spaces, corners, borders and backgrounds at the top of the CSS; `python3 tools/look.py` keeps new CSS on it. Borders quiet brown; gold only for the main button, what is chosen, what is ours. **v273:** every chance and risk is green, yellow, orange or red (golden rule 33, `TN273`). **v274, the life:** large money in the bar with ▲ or ▼, one answer of every button, a glow on what changed, a sign beside every colour (`python3 tools/codemap.py v274`).
 
-**v261 to v266 (Session 123)** — tempers and the rival in court; before the job (strength, nerves, teams); after the job and THEIR CASES (v263); who knows whom (v264); they were there (v265); readable (v266): `docs/HANDOVER_ARCHIVE.md`.
+**v268 to v271 (Session 123)** — the row house (v268), what you get and the ledger (v269), stand behind them (v270, v271); **v261 to v266** — tempers and the rival in court; before the job (strength, nerves, teams); after the job and THEIR CASES (v263); who knows whom (v264); they were there (v265); readable (v266): `docs/HANDOVER_ARCHIVE.md`.
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260; it is due for v261 to v286, when he says so.** v281 to v286: own tests and those of what changed (`docs/SESSION_NOTES.md`).
+**The full battery ran for v236 to v260; it is due for v261 to v287, when he says so.** v281 to v287: own tests and those of what changed (`docs/SESSION_NOTES.md`).
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -38,7 +34,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next:** the music in four (v287 to v290; `docs/MUSIC_PLAN.md`). **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next:** music sessions 2 to 4 (v288 to v290; `docs/MUSIC_PLAN.md`). **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 00. **The uncles' skills:** raise them or not? Asked, not answered.
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
@@ -57,10 +53,11 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v287**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v288**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v287:** all numbers are [PROPOSED]. Is a club in a skyscraper or on a rooftop worth its price? The focus genres do nothing until sessions 2 and 3.
 - [ ] **v285, v286:** all numbers are [PROPOSED]. Is a first war (18 Respect) too slow? Is a war of a small player too long?
 - [ ] **v280:** paying the family ($25,000, 50 % and more with a good lawyer, guilty −6 or +8, suspicion +6 when refused) is [PROPOSED]. Is a robbery without a jury right? Is there still a row of buttons he wants as a drop-down?
 - [ ] **v279:** on his own computer: is every hover quick now, on the map, a page and in a pop-up? If one place still lags: its name and what the mouse is on.

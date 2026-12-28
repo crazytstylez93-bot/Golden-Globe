@@ -20,7 +20,7 @@ r=await p.evaluate(()=>{const o={};o.roles=["medic","demo","locksmith","tech"].e
 	o.past=PAST134.length;o.pu=new Set(PASTN134).size;o.pbad=PASTSK134.filter(S=>!Object.keys(S).length||Object.keys(S).some(k=>!"cha,neg,itm,str,mel,sho,drv,snk,loc,hak,chm,med,exp".split(",").includes(k)||S[k]<3||S[k]>9)).length;
 	o.tut=!!TUTOR["crew|The Bench"]&&!!TUTOR["main|Depth"];return o;});
 T(r.roles&&r.post===4,"four new seats — medic, demolition man, locksmith, tech — each with a fit and the trades that suit it");
-T(r.new===55&&r.in&&r.uniq&&r.uname&&r.jobs===166,"55 new jobs, 166 in all (v250: the coroner, v253: the auditor), no id and no name twice ("+r.jobs+")");
+T(r.new===55&&r.in&&r.uniq&&r.uname&&r.jobs===175,"55 new jobs, 175 in all (v250: the coroner, v253: the auditor, v287: the music world), no id and no name twice ("+r.jobs+")");
 T(r.grp===11&&r.craft===19&&r.serve===16&&r.grpOk&&r.hook,"two new groups: Crafts & machines (19) and Service & shops (16) — eleven groups, every job in one");
 T(r.nosk.join()==="printer"&&!r.know.length&&!r.badsk.length,"every new job teaches a skill (the printer none, on purpose) and knows something "+r.nosk.concat(r.know).join(","));
 T(r.noseat.length<=14&&r.pool===55,"most new jobs suit a seat ("+(55-r.noseat.length)+" of 55; without: "+r.noseat.join(", ")+")");
@@ -54,7 +54,7 @@ T(r.cards===4&&r.vac===4&&r.seat===4&&r.down===0&&r.names.join()==="Medic,Demoli
 T(r.eff.every(e=>/VACANT — nothing changes/.test(e)),"a vacant post says that nothing changes");
 T(r.over===0&&r.cut===0&&r.in,"the page fits one view, no text is cut");
 await p.click('#v-crew [data-bs134="medic"]');await p.waitForTimeout(900);
-r=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop.st98');if(!P)return {};const L=[...P.querySelectorAll('.r98')],pr=P.getBoundingClientRect();return {open:1,title:P.innerText.slice(0,200),rows:L.length,in:pr.bottom<=innerHeight+1&&pr.top>=-1,pk:P.querySelectorAll('[data-pk98]').length,jg:[...P.querySelectorAll('[data-jg125]')].filter(x=>x.dataset.jg125).length,jin:[...P.querySelectorAll('[data-jg125]')].every(x=>{const q=x.getBoundingClientRect();return q.right<=pr.right+1&&q.left>=pr.left-1&&q.bottom<=pr.bottom+1;}),tabs:[...P.querySelectorAll('[data-t98]')].map(x=>x.dataset.t98+":"+(x.querySelector('b')||{}).textContent).join(" ")};});
+r=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop.st98');if(!P)return {};const L=[...P.querySelectorAll('.r98')],pr=P.getBoundingClientRect();return {open:1,title:P.innerText.slice(0,200),rows:L.length,in:pr.bottom<=innerHeight+1&&pr.top>=-1,pk:P.querySelectorAll('[data-pk98]').length,jg:[...P.querySelectorAll('[data-jg125]')].filter(x=>x.dataset.jg125).length,jin:[...P.querySelectorAll('[data-jg125]')].every(x=>{if(!x.getClientRects().length)return true;const q=x.getBoundingClientRect();return q.right<=pr.right+1&&q.left>=pr.left-1&&q.bottom<=pr.bottom+1;}),tabs:[...P.querySelectorAll('[data-t98]')].map(x=>x.dataset.t98+":"+(x.querySelector('b')||{}).textContent).join(" ")};});
 T(r.jg===0||(r.jg===11&&r.jin),"the picker's BY JOB row holds the eleven groups inside the popup ("+r.jg+")");
 T(r.open&&/Medic of the house/.test(r.title)&&r.rows>0&&r.in,"🪑 SEAT SOMEONE opens the one seat picker for the medic ("+r.tabs+")");await shot("picker");
 r=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop.st98'),t=P.querySelector('[data-t98="rec"]');if(t&&!t.classList.contains('on'))t.click();return 1;});await p.waitForTimeout(600);

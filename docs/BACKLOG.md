@@ -460,7 +460,7 @@ Builds on what is there (one strength scale `man262`, job results v262–v265); 
 ## The war: War Room, Ongoing Wars, Claimed Turf (the owner, 2026-12-27, Session 123) — BUILT (v285, v286)
 The whole plan with his two additions (goals behind a button, green and red; the War Room in a window of its own for the second monitor): **`docs/WAR_PLAN.md`**. **In two sessions** (v285, v286), before the music. Read its section 0 first.
 
-## The music business: Santo Nero Record Label (the owner, 2026-12-27, Session 123) — PLAN CONFIRMED, NOT BUILT
+## The music business: Santo Nero Record Label (the owner, 2026-12-27, Session 123) — SESSION 1 BUILT (v287)
 After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read its section 0 first: the boost by events, the manager who books them himself, money from socials. Also in section 0: clubs in three places, focus genres, collabs, names, the page Label Reputation (28 December 2026).
 
 ## v285 (Session 123): the war, session 1
@@ -471,4 +471,6 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] The War Room in its own window; the clock runs from it too.
 - [x] New look of the war screens; prompts for 70 pictures; a design with mock-ups for the music pages.
 - [x] v286: the hunt, corner fights and driving a gang out, balance and the book of wars. Ideas left: a claimed place 5 points harder; a CLAIM button on the file of a place or a person.
-- [ ] v287 to v290: the music, after his yes to the mock-ups.
+- [x] v287: the label and its people (music session 1).
+- [ ] v288 to v290: finding and signing artists, making music, the world and the street.
+- [ ] Pictures of the branches and clubs: when his files come, into `images/banners/` under the names in the code map (v287), then `python3 tools/pictures.py`.

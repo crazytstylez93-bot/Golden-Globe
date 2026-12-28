@@ -488,3 +488,7 @@ Bartender: Charisma 6, Negotiation 4 → dealer, hustler, manager, front; a bar 
 - **v250 (Session 118):** the coroners of Los Angeles, source `cor`, job `coroner`: three in office, seventeen who follow one by one (`NM250`, surnames that stand nowhere else). They have work of their own and never take a seat; they are tied to each other by work.
 - **v253 (Session 118):** the auditors, source `aud`, job `auditor`: two in office (the City audit office, the Federal revenue office), ten who follow one by one (`NM253`, surnames that stand nowhere else; their gender in `LG129`). They have work of their own and never take a seat; they are tied to each other by work.
 - **v254 (Session 118):** ranks of work (driver, trucker, pilot, captain, guard, cook, enforcer) and the talents stand on the file beside the perks. Nobody new, nobody renamed.
+
+### v287 (Session 123) — 800 people of the music world
+
+Source `mu`: 240 artists (90 in Los Angeles), 48 talent hunters, 48 music managers, 40 producers, 24 podcast hosts, and 400 public stars (80 each: music, film, influencers, writers, sport). Nine new job rows (`NEWJ287`, skills in `JOBSK132`). Hunters, managers, producers and hosts can take a seat that fits (`MATCH131`); an artist and a public star never. Two new artists arrive every 30 days (160 at most). Names from ten new pages of surnames (`LATE287`). Checked: 0 of 26,360 older people changed.

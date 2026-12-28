@@ -1,12 +1,20 @@
 # The music plan (Santo Nero Record Label)
 
-The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Nothing of it is built.** Four sessions, after the two sessions of the war (`docs/WAR_PLAN.md`), only on his word.
+The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Session 1 is built (v287, 28 December 2026); sessions 2 to 4 wait for his word.**
 
 ## 0. What came after the plan (read this first; it wins over the text below)
 
 **His words, 27 December 2026 [DECIDED]:** "Also events boost the artsist temporary and the more we keep on doing the events to more and the longer the are boosted (managers do this automatically and the better the manager and artists the better the events outcome in profit and popularity all over sales and socials (also socials should give profits)"
 
 **The order and the version numbers.** The plan says v281 to v284; those exist now. War: v285, v286. Music: session 1 = **v287**, 2 = **v288**, 3 = **v289**, 4 = **v290** (or the next free numbers).
+
+### 0.0 Built in v287 (session 1)
+
+The holding with its six branches, two sizes in one branch, the club chooser (six cards), the focus genres on the contract, the signature holding, "＋ more", the old Atelier and statue shop moved over, 800 people, the page Public Stars, the 20 rival labels, the music map as a lookup. How: `python3 tools/codemap.py v287`.
+
+**Choices of the session [PROPOSED]:** ids `atel` and `saints` stay inside the file. Prices (property and set-up): Blackwave M $1,700,000, Sound M $1,700,000 and L $4,800,000, Golden Ear M $1,250,000 and L $2,420,000; a skyscraper costs 1.9 times the ground floor and sells 1.55 times, a rooftop 2.5 and 1.95 times. A skyscraper needs a business district with towers; a rooftop a wealthy one. Signature +15 % on sales, movable once a year. Two new artists a month, 160 at most.
+
+**Prepared, not yet at work:** the focus genres give nothing yet (hunters, quality, popularity come with sessions 2 and 3); hunters, managers, producers and hosts are in the game, their own work comes with session 2; the limit of artists (3, 10, 20) comes with the first signature of an artist (session 2).
 
 ### 0.1 The boost (the numbers are [PROPOSED])
 

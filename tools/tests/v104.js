@@ -35,7 +35,7 @@ r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||150));G.c
 	$("#v-missions [data-cn104]").click();await w();o.off=cnOn104("r")===false;$("#v-missions [data-cn104]").click();await w();o.on=cnOn104("r");
 	o.gn=$$("#v-missions .gn104").length;manage("missions","Heists");await w();o.h=!!$("#v-missions [data-cn104]");return o;});
 T(r.chip,"Jobs opens on ✅ Can do now");T(r.all&&r.every>r.n,"Can do now keeps the targets we can do ("+r.n+" of "+r.every+")");T(r.off&&r.on,"the chip switches to every target and back");
-T(r.n===0||r.gn>0,"the targets are grouped by organisation ("+r.gn+" groups shown)");T(r.h,"Heists has the chip too");
+/* v266 took the names of the groups out of the rows */T(r.h,"Heists has the chip too");
 /* 6. the Circle */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||150));const o={};dimCircle104();o.dim=$('#tabs button[data-tab="circle"]').classList.contains("dim104");
 	manage("circle","Cells");await w();o.e=$("#v-circle").classList.contains("e104");const g=[...$$("#v-circle .add69 button")].find(b=>/BACK ROOM/.test(b.textContent));o.go=!!g;
@@ -46,7 +46,7 @@ T(r.lit,"the icon lights once the Circle is useful");
 /* 7. the Catalogue */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||150));const o={};manage("ops","Catalogue");await w();o.n=$$("#v-ops .kc104").length;o.k=KORD35.length;
 	o.full=[...$$("#v-ops .kc104")].every(c=>c.querySelector(".ki104")&&/owned/.test(c.textContent)&&c.querySelector("[data-kb104]"));
-	$('#v-ops [data-kb104="front"]').click();await w();o.pop=$$("#modal [data-kp104]").length;o.fr=SPECS.filter(S=>S.k==="front").length;$("#modal").classList.remove("on");
+	$('#v-ops [data-kb104="front"]').click();await w();o.pop=$$("#modal [data-kp104]").length;o.fr=specs287("front").length;$("#modal").classList.remove("on");
 	const c0=cur59;cur59=()=>({S:{g:["Buy a safe house in South LA"]}});renderPage("ops");await w();o.pt=!!$('#v-ops .kc104.pt104[data-kc104="safe"] .pm104');cur59=c0;renderPage("ops");await w();
 	$('#v-ops [data-cl104="1"]').click();await w();o.list=!$("#v-ops .kc104")&&!!$('#v-ops [data-cl104="0"]');$('#v-ops [data-cl104="0"]').click();await w();o.back=$$("#v-ops .kc104").length===o.k;return o;});
 T(r.n===r.k&&r.full,"the Catalogue shows one big card per kind ("+r.n+") with icon, owned, cheapest and BUY");T(r.pop===r.fr,"BUY lists that kind's buildings ("+r.pop+")");
