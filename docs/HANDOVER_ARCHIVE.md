@@ -1015,3 +1015,9 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v288 — music session 2.** Hunters, trips, the contract, the Talent pop-up, mood, Label Reputation (`docs/MUSIC_PLAN.md` 0.0b).
 
 - [ ] **v290:** the five years (`docs/MUSIC_PLAN.md` 0.0c): is a middling label ($550,000 in its fifth year) too poor, a label of great talent ($33 million) too rich? (now part of the open point of v291)
+
+## Moved from the handover with v292
+
+**v291 — fame and the contract**, session 2 of 4 of the artist plan: four needs for a level, ten awards and THE JURY, the contract on dark paper with five articles, the score and THE REVIEW, the breakout and its proof, twelve surprises. And the war: a claimed target is 5 points harder, CLAIM stands on the card of a raid and on the file of a boss (`docs/MUSIC_PLAN.md` 0.0d, `python3 tools/codemap.py v291`).
+
+**v290 — making music and the money**, session 1 of 4: booth, studio, singles, albums, guests, Top 50 / Top 100 of the world and of a genre, gold, the ledger, the artist name on the contract; Nonna's Cuts a normal front, the manager's own choice (`docs/MUSIC_PLAN.md` 0.0c, `python3 tools/codemap.py v290`).

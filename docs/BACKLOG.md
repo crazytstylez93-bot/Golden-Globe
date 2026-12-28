@@ -474,7 +474,8 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v287: the label and its people (music session 1).
 - [x] v288: finding and signing artists (music session 2).
 - [x] v290: making music and the money (session 1 of the artist plan).
-- [ ] v291 fame and the contract · v292 the stage · v293 the empire and the street. The merge only after all four (his word, 28 December 2026).
+- [x] v291 fame and the contract · v292 the stage.
+- [ ] v293 the empire and the street · v294 the stories of a career (200 pop-ups, 100 square picture prompts; `docs/MUSIC_PLAN.md` 0.10). The merge only after all of them (his word, 28 December 2026).
 - [x] The 70 pictures of the war and the music, and the portraits 251 to 350 (v288).
 - [ ] The paper of an artist: `mus_paper`, 1800 × 1200 (`docs/PICTURE_PROMPT_CONTRACT.md`).
 
@@ -483,14 +484,21 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] Every page, pop-up, list and map panel looked at with the letters of his screen; branch page, houses panel, flagship.
 - [x] Three ideas, approved and built in v290: COPY TO ALL; the manager starts with his own idea and 📇 MANAGER'S CHOICE puts it back; Nonna's Cuts is a front like the pizzerias.
 
+## v292 (Session 123): the stage
+
+- [x] Double the songs, tours and documentaries in the contract, SHARE against work.
+- [x] 56 events a genre, popularity night after night, the manager's budget, contacts, monthly incomes.
+- [x] Tours over 221 real stadiums and halls, saved routes, the Tour Ledger, fan cities, kilos in the bus.
+- [ ] Pereira has no hall (closed after the earthquake of August 2026); some capacities have one source only (`docs/VENUES.md`).
+
 ## v291 (Session 123): fame and the contract, and two war ideas
 
 - [x] A claimed target 5 points harder; CLAIM on the card of a raid and on the file of a boss.
 - [x] Prompts for the 20 rival labels (`docs/emblem_prompts/LABEL_PROMPTS.md`).
 - [x] Four needs, ten awards, the jury; the contract, the score, the review; the breakout; the surprises.
-- [ ] Waiting for him: a brake on great talent? A contract that asks more songs? (`docs/MUSIC_PLAN.md` 0.0d)
-- [ ] The five sleeping clauses wake in v292 and v293.
-- [ ] v292, his wish of 28 December: 2 to 5 real stadiums or halls a country to fill (per cent, people, sold out), THE TOUR LEDGER beside the stars page with every stop, tours that take real time without recording, routes to save, change and use again (`docs/MUSIC_PLAN.md` 0.9).
+- [x] Answered: no brake on great talent; double the songs, more share for more work (v292).
+- [ ] The five sleeping clauses wake in v293.
+- [x] v292, his wish of 28 December: 2 to 5 real stadiums or halls a country to fill (per cent, people, sold out), THE TOUR LEDGER beside the stars page with every stop, tours that take real time without recording, routes to save, change and use again (`docs/MUSIC_PLAN.md` 0.9).
 
 ## v290 (Session 123): making music and the money
 

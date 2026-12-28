@@ -1,6 +1,6 @@
 # The music plan (Santo Nero Record Label)
 
-The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Built: v287, v288, and v290, the first of the four sessions of the artist plan (28 December 2026).**
+The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Built: v287, v288, and v290, v291, v292, the first three of the artist plan (28 December 2026).** Left: v293 (0.2) and v294 (0.10).
 
 ## 0. What came after the plan (read this first; it wins over the text below)
 
@@ -69,7 +69,31 @@ How: `python3 tools/codemap.py v291`.
 
 A three-star artist goes from Nobody to Rising Star in 2.8 to 3.4 years (plan: 2.8); two or three breakouts a year with eight busy artists.
 
-**Two questions for him:** 1. Great talent runs away (v290 alone: $42M in year six, $776M in year nine; now billions): a brake? 2. With a full team every review ends at 133 to 137, because a manager books about seven singles a year and the plan asks 8 to 12 in five years: ask more?
+**[Answered, 28 December 2026: no brake, "the economy advances, showbizz is crazy anyways"; double the songs, and more share for more work: v292.]** Two questions for him: 1. Great talent runs away (v290 alone: $42M in year six, $776M in year nine; now billions): a brake? 2. With a full team every review ends at 133 to 137, because a manager books about seven singles a year and the plan asks 8 to 12 in five years: ask more?
+
+### 0.0e Built in v292 (session 3 of the artist plan, the stage)
+
+How: `python3 tools/codemap.py v292`. **His words:** "that's okay, the economy advances, showbizz is crazy anyways" (no brake on the money) and "Ask in the contract for double the songs and when negotiating % the more we give in % the more we ask on effort, like singles or albums or docizks etc etc" ("docizks" read as documentaries), and his two wishes of 0.9.
+
+- **The contract** asks double the singles and albums (10 to 24 singles in five years), and tours and documentaries. **SHARE:** five steps of 5 %, 10 to 50 %. Each step up asks a quarter more songs, half a tour and half a documentary more; a step down asks less. A heart marks what the artist wants; under it the mood drops, above it rises. A paper that is signed never changes.
+- **56 events for every genre:** 15 for everybody, 20 of the genre, 21 extra incomes. Four chances (flop, fine, good, great) from the talent, the manager, the city, the hearts, the mood and our own club. No event loses money. They bring profit, views, followers, popularity, a name in our book and points for the label.
+- **Popularity night after night:** +10, 18, 25, 31, 36, up to 50 %, for 14 up to 60 days; the same night twice counts half. It lifts views, weekly plays and the money of the next night; on tour it stands still.
+- **The manager** books the small ones inside a budget (OFF to as he likes) and brings the big ones as an alert; every event can be taken away from him. The monthly incomes fill 1 to 3 places.
+- **Tours:** small 4, medium 8, large 15, world 25 cities; real dates, 5 to 7 days between them; no song until the last night, and none that would run into it. 221 real stadiums and halls in 33 countries (`docs/VENUES.md`), opened by the level. A place that is too big stays half empty and can lose; the ticket price moves people and money. Routes are saved by name, eight for each artist. Prison holds the bus; home early gives half of the open costs back; seven surprises on the road.
+- **The Tour Ledger** beside The Label: every stop with date, stadium, city, country, people, per cent or SOLD OUT, profit; a click on a past night gives everything counted, on a night to come what we expect (~).
+- **Fan cities:** hearts 0 to 5 for a city, they grow with every night there. What they do for a conquest comes in v293.
+- **In the bus:** 4 to 30 kilos from Los Angeles to a city where we can unload, at a risk that is shown (6 % at home, 14 % abroad).
+- **Taken away:** the flat line for shows, the growth by the team (both were a stand-in). A star has 1.5 billion followers at most [PROPOSED]: without it the measuring gave 28 billion, more than there are people.
+
+**Measured [PROPOSED numbers]** (four artists, managers and producers of the same class, a tour each year and a half; what is left for the label in the twelve months of a year):
+
+| Stars now → can become, team | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
+|-|-|-|-|-|-|
+| 3 → 3, three stars | $37,971 | $393,636 | $2.6M | $12.3M | $29.8M |
+| 2.5 → 5, four stars | $54,643 | $5.6M | $31.4M | $128M | $319M |
+| 5 → 5, five stars | $532,468 | $10.1M | $55.2M | $202M | $718M |
+
+About three times v291. A three-star artist reaches Rising Star in 2.8 to 3.3 years (plan: 2.8); one breakout did it in 1.9.
 
 **Taken forward from session 3 (v288):** the money of the socials (0.3), or an artist would only cost.
 
@@ -248,6 +272,14 @@ An award that is won again counts again. Sales, profit from views and awards nev
 - **A click on a stop that is done:** the real people, ticket sales, merch, costs, profit, followers, boost, hearts, contact; with the totals of the tour so far.
 - **A click on a stop still to come:** the date, the stadium, the city, the country, and the same numbers as an expectation (a range, marked with ~).
 - **Watch out in v292:** the money is the line "Shows and tours", never a second time; a route saved long ago is checked again before it starts (level, venue, city).
+
+### 0.10 The stories of a career, 28 December 2026 [DECIDED] — the last session (v294), after v293 and before the merge
+
+**His words:** "Also on the list as last session we will make story pop ups with a picture and a 6 sentence text of flair as an artist advances trough the ranks of a nobody trough a global star (bug they can start anywhere depending on their level of fame of course) I like hip hop/r&b, rap and spanglish and raggeaton so for each make like depending on their level of fame for each level like 5 events that can happen. If we have 8 levels and 5 events each then we have 40 per and that makes 200 events. So I need amongst them 100 small picture square prompts in 2026 depending on the genre the prompt flair. Aldo left side picture, right side Flair text."
+
+- **200 stories:** five genres (hip-hop, R&B, rap = Trap and drill, Spanglish, reggaeton: 200 / 40 = 5, my count) × 8 levels × 5. The other five genres of the game have none [PROPOSED: they get the stories of the genre next to them, or none; ask then].
+- **The pop-up:** left a square picture, right six sentences of flair. It comes while an artist stands at that level; whoever starts higher begins with the stories of that level.
+- **100 small square picture prompts**, playing in 2026, in the flair of the genre; two stories share a picture.
 
 ### 0.5 The check against the game (v284)
 
