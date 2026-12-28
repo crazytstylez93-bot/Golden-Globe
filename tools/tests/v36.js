@@ -71,7 +71,7 @@ ok(r.fn==="undefined"&&!r.sec&&!r.tile&&r.go==="logistics|Distribution","the dem
 /* 7. Drug Prices */
 await p.evaluate(()=>{delete G.flags_qn;});t=await page("ops","Drug Prices");r=await p.evaluate(()=>({folds:$$("#v-ops details.dp36").length,lock:[...$$("#v-ops details.dp36 em")].filter(e=>/Not discovered/.test(e.textContent)).length,tr:/Crew Progression Tracker/.test($("#v-ops").textContent),sn:/Summary snapshot/.test($("#v-ops").textContent),gap:/Buy here, sell there/.test($("#v-ops").textContent),mx:/Profit matrix/.test($("#v-ops").textContent)}));
 /* v63: since lc57 the three house products are listed as locked catalogue rows and the snapshot is gone */
-ok(r.folds-r.lock===5&&r.lock===3&&r.tr&&r.gap&&r.mx,"Drug Prices: 5 products + 3 not discovered before Queen's Night, tiers, buy here / sell there, profit matrix, tracker");
+ok(r.folds-r.lock===5&&r.lock===3&&r.gap&&r.mx,"Drug Prices: 5 products + 3 not discovered before Queen's Night, tiers, buy here / sell there, profit matrix (the tracker is gone since v267)");
 await p.screenshot({path:'shots/v36_prices.png'});
 /* 8. tiles */
 r=await p.evaluate(()=>["fin|The Books","fin|Deal Book","ops|Drug Prices"].map(k=>TILE26[k]()[0]));ok(r.every(x=>x!=null),"tiles: "+r.join(" · "));

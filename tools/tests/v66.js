@@ -9,7 +9,7 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 
 r=await p.evaluate(()=>{const all=[].concat(...MERGE26.under.map(m=>m[1]));return {subs:SUBS.under.join("|"),dup:all.length-new Set(all).size,off:all.includes("Officials"),fin:/* v67: Bribes & Law is a section of Law */MERGE26.fin.find(m=>m[0]==="Law")[1].includes("under:Officials"),tut:SUBS.under.every(s=>TUTOR["under|"+s])};});
-ok(r.subs==="Streets|Meeting Rooms","v82: two sub-tabs (Who's Who and Relations are gone, The Plug is in Finances): "+r.subs);ok(r.dup===0&&!r.off&&r.fin,"nothing in two places; Officials live in Finances › Bribes & Law");ok(r.tut,"every sub-tab has its tutorial text");
+ok(r.subs==="Streets|War|Meeting Rooms","v82, v285: the sub-tabs (Who's Who and Relations are gone, The Plug is in Finances): "+r.subs);ok(r.dup===0&&!r.off&&r.fin,"nothing in two places; Officials live in Finances › Bribes & Law");ok(r.tut,"every sub-tab has its tutorial text");
 
 r=await p.evaluate(()=>{const out=[];MERGE26.under.forEach(m=>m[1].forEach(o=>{manage("under",o);const v=$("#v-under");out.push({o,sub:G.ui.sub.under,want:m[0],sec:G.ui.sec26["under|"+m[0]],len:v.innerHTML.length,ii:!!v.querySelector("h2 .ii.tut"),wide:document.documentElement.scrollWidth>innerWidth});}));return out;});
 ok(r.every(x=>x.sub===x.want&&x.sec===x.o&&x.len>800&&x.ii&&!x.wide),"all "+r.length+" sections draw in their sub-tab with the ⓘ, no sideways scroll "+r.filter(x=>!(x.sub===x.want&&x.sec===x.o&&x.len>800&&x.ii&&!x.wide)).map(x=>x.o).join(","));
@@ -47,7 +47,8 @@ r=await p.evaluate(()=>{manage("crew","Recruit");const v=()=>$("#v-crew");const 
 ok(/^Recruit\b/.test(r.tiles)&&r.box&&/Recruit Well/.test(r.txt),"Recruiting opens on Recruit (v103 regrouped its tiles: "+r.tiles+"); the pool ends with the Recruit Well box ("+r.txt+")");
 ok(r.sec==="Recruit Well"&&r.on==="Recruit"&&r.len>3000&&r.back==="Recruit"&&r.link==="Recruit Well"&&r.hot,"the box opens the Well, Back returns, old links still work, the Recruit tile carries the low-well warning");
 
-/* the district card on the map */
+/* the district card on the map (v299: without a story card over it) */
+await p.evaluate(()=>{const c=$("#rc112");if(c)c.remove();});
 r=await p.evaluate(()=>{showTab("map");setLevel("city");renderLayers();const svg=M.svg,g=svg.querySelector('.dist[data-id="sla"]'),path=g.querySelector("path")||g,bb=path.getBoundingClientRect();/* a free spot of the district: a need bubble or a dot (v178) has a hover of its own */let x=bb.left+bb.width/2,y=bb.top+bb.height/2;const free=(x,y)=>{const e=document.elementFromPoint(x,y);return !!e&&g.contains(e)&&!e.closest("[data-tip],.bi178");};if(!free(x,y)||!free(x+3,y+3))o:for(let i=1;i<20;i++)for(let j=1;j<20;j++){const X=bb.left+bb.width*i/20,Y=bb.top+bb.height*j/20;if(free(X,Y)&&free(X+3,Y+3)){x=X;y=Y;break o;}}return {x,y,btn:!!$("#bOff66")};});
 await p.mouse.move(r.x+3,r.y+3);await p.mouse.move(r.x,r.y);await p.waitForTimeout(450);
 let c=await p.evaluate(()=>{const c=$("#dc66");const R=c.getBoundingClientRect(),B=$("#mapbox").getBoundingClientRect();return {on:c.classList.contains("on"),pin:c.classList.contains("pin"),tx:c.innerText,in:R.left>=B.left&&R.right<=B.right+1&&R.top>=B.top&&R.bottom<=B.bottom+1,pe:getComputedStyle(c).pointerEvents};});
@@ -64,7 +65,7 @@ ok(r.pop&&r.pin,"⚖️ OFFICIALS opens the district's officials list");ok(/^cre
 
 /* the Officials layer */
 r=await p.evaluate(()=>{showTab("map");setLevel("city");G.payroll=G.payroll||{};const B=W2.bribes.filter(x=>x.scope==="d:sla").slice(0,2);B.forEach(x=>G.payroll[x.id]={since:G.t});$("#bOff66").click();const g=M.svg.querySelector("#gOff66");const o={on:$("#bOff66").classList.contains("on"),badges:g?g.querySelectorAll("g").length:0,sla:g?[...g.querySelectorAll("text")].some(t=>/2\//.test(t.textContent)):false};
-	XY66=[1500,600];selectDistrict("sla",true);const c=D66();o.big=c.classList.contains("big")||c.classList.contains("dc106");o.rows=c.querySelectorAll(".do66").length;o.ours=c.querySelectorAll(".do66.on").length;const R=c.getBoundingClientRect(),Bx=$("#mapbox").getBoundingClientRect();o.in=R.bottom<=Math.max(Bx.bottom,innerHeight)+1&&R.right<=Bx.right+1;
+	XY66=[1500,600];selectDistrict("sla",true);const c=D66();o.big=c.classList.contains("big")||c.classList.contains("dc106");o.rows=c.querySelectorAll(".do66").length;o.ours=c.querySelectorAll(".do66.on").length;const R=c.getBoundingClientRect(),Bx=$("#mapbox").getBoundingClientRect();const sc=$("#dpanel");o.in=(R.bottom<=Math.max(Bx.bottom,innerHeight)+1||/auto|scroll/.test(getComputedStyle(sc).overflowY))&&R.right<=Bx.right+1;/* v299: the panel scrolls */
 	$("#bOff66").click();o.off=!M.svg.querySelector("#gOff66");unpin66();B.forEach(x=>delete G.payroll[x.id]);setLevel("world");o.gone=!$("#dc66").classList.contains("on")&&!$("#dpanel .dc106");return o;});
 ok(r.on&&r.badges===24&&r.sla,"the ⚖️ Officials layer puts a badge on every district ("+r.badges+")");ok(r.big&&r.rows>=3&&r.ours===2&&r.in,"with the layer on the card lists the officials ("+JSON.stringify([r.big,r.in])+r.rows+", "+r.ours+" ours)");ok(r.off&&r.gone,"the layer switches off; the card leaves with the LA map");
 await p.evaluate(()=>{showTab("map");setLevel("city");G.payroll=G.payroll||{};W2.bribes.filter(x=>x.scope==="d:sla").slice(0,2).forEach(x=>G.payroll[x.id]={since:G.t});if(!OM66)$("#bOff66").click();XY66=[1500,700];selectDistrict("sla",true);});await p.waitForTimeout(400);await p.screenshot({path:'shots/v66_map.png'});

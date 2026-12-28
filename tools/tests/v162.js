@@ -52,7 +52,7 @@ r=await p.evaluate(()=>{manage("under","Officials");const box=document.querySele
 	cityPop90("Mexico City");const cy=document.querySelector("#modal .gv162y");const cyt=cy?cy.innerText:"";$("#modal").classList.remove("on");
 	const m=W2.bribes.find(b=>b.scope==="y:Mexico"&&b.role==="minister");prof24(m.n);const o=document.querySelector("#modal .gv162o");const ot=o?o.innerText:"";$("#modal").classList.remove("on");
 	const pf=pop?pop.getBoundingClientRect():null;
-	return {box:!!box,ag,rows,links,bl:pop2?pop2.textContent:"",pn,cyt,ot,tut:/Governments \(v162\)/.test(TUTOR["under|Officials"])};});
+	return {box:!!box,ag,rows,links,bl:pop2?pop2.textContent:"",pn,cyt,ot,tut:/Governments: every country/.test(TUTOR["under|Officials"])};});
 T(r.box&&r.ag&&r.tut,"the Officials page has the 🏛️ Governments block and four new agencies (Cabinets, the US cabinet, Blocs, World bodies); the ⓘ tells it");
 T(r.rows>=15&&r.links>=16&&/Organization of American States/.test(r.bl),`a click opens Mexico's government (${r.rows} rows, ${r.links} names that open a person); a bloc link opens the OAS`);
 T(r.pn&&/Mexico/.test(r.cyt)&&/President/.test(r.cyt),"the country panel and the USA panel show the government; the city page names it: "+r.cyt.replace(/\s+/g," ").slice(0,90));
