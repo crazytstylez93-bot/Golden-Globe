@@ -12,7 +12,8 @@ const open=async pg=>{await pg.goto(FILE);await pg.waitForFunction(()=>typeof G!
 await open(p);
 const closeAll=()=>p.evaluate(()=>{$("#modal").classList.remove("on");try{STK32.length=0;}catch(e){}const t=$("#tip");if(t)t.style.display="none";});
 const go=async(t,s)=>{await closeAll();await p.evaluate(([t,s])=>manage(t,s),[t,s]);await p.waitForTimeout(450);};
-const over=()=>p.evaluate(()=>{const v=document.querySelector(".view.page.on");return v?Math.round(v.scrollHeight-v.clientHeight):0;});
+const over0=()=>p.evaluate(()=>{const v=document.querySelector(".view.page.on");return v?Math.round(v.scrollHeight-v.clientHeight):0;});
+const over=async()=>{const x=await over0();if(x<=1)return x;await p.waitForTimeout(700);/* the page settles a moment after a click */return over0();};
 const days=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");try{STK32.length=0;}catch(e){}},n);
 const where=()=>p.evaluate(()=>{const t=G.ui.tab,s=G.ui.sub[t];return t+"|"+s+"|"+((G.ui.sec26||{})[t+"|"+s]||"");});
 await p.evaluate(()=>{G.cash+=5e7;G.dirty+=5e6;G.rep.respect=20;window.alert0=alert;});
