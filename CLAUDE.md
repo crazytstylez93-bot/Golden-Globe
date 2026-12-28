@@ -33,7 +33,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 | **Jobs** (heists, raids, contracts), **rivals' moves**, the war | 4 | `docs/WAR_PLAN.md` | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251, v261–v265, v283–v286 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144, v276-7 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
 | **Music** (artists, the label) | — | `docs/MUSIC_PLAN.md` | v288 | `v288` |
-| **The look** | 11, 21, 28–31 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256, v266, v267, v274, v275, v282 | group `look` |
+| **The look** | 11, 21, 28–35 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256, v266, v267, v274, v275, v282 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
 ## Keep it cheap
@@ -59,7 +59,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 - **Names:** grep a new name before using it. Seeded randomness only (`rng(seed)`, `frac(...)`), never bare `Math.random()`.
 - **Clean:** `dup.js` says 0 (run twice), `reach.js` lists only `KEEP` (`NOREG="under|Deal Book,under|Affiliates,fin|The Plug,fin|Deal Book,fin|Trade Deals,ops|The Flow" KEEP="count51,homeName52,count128,ghost98,setName115,savedNow31"`). **No comments in the game file** (v261): `node tools/strip_comments.js`; version markers stay.
 
-## The core by name (the rest: `python3 tools/codemap.py <name>`)
+## The core by name (rest: `python3 tools/codemap.py <name>`)
 
 - **State and clock:** `G` (a script-level `let`, saved by `save()`), `newState()`, `upgrade()`; `clockStep` → `dayTick(day)` (wrapped by every version; monthly work on `dateOf(day).d===1`).
 - **Pages:** `TABS`, `SUBS[tab]`, `MERGE26` (sub-tab → sections; add with `addSec26` + `extPage26`; regrouped by `M103`), `PAGES` / `PAGE_BIND`, `renderPage(tab)`, `manage(tab,sub)`, `TUTOR`. Helpers `T(head,rows)`, `ii(text)`, `money`, `bigMoney`, `num`, `fmtDate`.
@@ -73,7 +73,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 - **Story and guidance:** `STORY` / `popup` (posters `build112`), the Path `LADDER113`, needs `needsAll64` / `KIND117`, HOW `NEED107` / `parse107`, the whisper `MIS108` / `TRICK108`.
 - **Speed:** memo `memo89` / `scope89` (read-only jobs only), seat index `bIx97`, lazy menus `lazy30`.
 
-## Recipes — "a new X is …" (the full text: `python3 tools/codemap.py --recipes`)
+## Recipes — "a new X is …" (all: `python3 tools/codemap.py --recipes`)
 
 **Places (golden rules 18, 24, 25)**
 - **Painted city** = the poster whole as `images/maps/<city>.webp` → trace with `tools/measure_city.py` and prove every label point sits in its own outline only → one `PC120` row + its zones + eight real streets a district in `ST120` + a focus a district in `FOCD119` (v120) → its links: roads `ROAD121`, sister `SIS121`, real outfits at the END of `OUT121` (+ `GEN121`, `HOMEF121`), a mother chapter `HOME121` (v121). No city by name in code (`pcCity120` / `unit28` / `place90`). In a new state: also the state's page in `LATE127`, a NEW pool key for an outfit of a new culture, a `KIN127` row when no recruit names the city (v127). **Abroad (v148, v151):** `ctry`, `cont` in the row, `country`, `cont` in the zones; a late city: a second surname page `Z146.get(c).x`, `home` of its v147 outfits; an older open city: a `PX151` row; `KIN127` rows with `pg`.
@@ -139,7 +139,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 - **LA RETE** (golden rule 19): every new person goes into an existing location, linked to its organisation, contacts, cargo, missions, deals and family tree; when the owner types LA RETE, run the LA RETE check.
 - **English only.** Commit and push to the work branch; merge only when he asks. A tool fails twice: stop, say so.
 - The 7 Word-file folders are the source of truth for data (`pandoc -t gfm --wrap=none` into the scratchpad, then grep). `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look — never trace it or use the real city seal.
-- Every page: the Bribes & Law pattern (filters, cards, sortable sticky tables, green/red buttons) and one ⓘ (`TUTOR`). No grey small print; a box = name + state, explanations in a hover or ⓘ of 1–2 sentences (rules 28–31). Filters and number cards fold into one toolbar line (v77). A long list = a search field and "+ more" (`more266`). A main tab always opens on its first sub-tab. Lists of the same kind share one layout, a deal runs until stopped (v243), a long bar under a list is a chip in the title row.
+- Every page: the Bribes & Law pattern (filters, cards, sortable sticky tables, green/red buttons) and one ⓘ (`TUTOR`). No grey small print; a box = name + state, explanations in a hover or ⓘ of 1–2 sentences (28–31), text left → right (35). Filters and number cards fold into one toolbar line (v77). A long list = a search field and "+ more" (`more266`). A main tab always opens on its first sub-tab. Lists of the same kind share one layout, a deal runs until stopped (v243), a long bar under a list is a chip in the title row.
 - Everything owned has 📍; panels and files link back with `manage()`.
 - Keep numbers as numbers; format money only with `money` / `bigMoney`. Animate only transform, opacity; respect `prefers-reduced-motion`. Wrap localStorage / IndexedDB in try/catch.
-- Target: two 2560×1440 monitors, no phone.
+- Two 2560×1440 monitors, no phone.

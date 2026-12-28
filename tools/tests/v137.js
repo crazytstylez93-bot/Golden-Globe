@@ -26,14 +26,14 @@ r=await p.evaluate(id=>{G.cash=5e6;sheet36(id);const m=document.querySelector("#
 	const sp=m.querySelector("#sp137").getBoundingClientRect(),nb=m.querySelector(".nb82").getBoundingClientRect();a.in=sp.right<=nb.right+1&&sp.left>=nb.left-1;a.cellsFit=[...m.querySelectorAll("#sp137 .or82>div")].every(d=>d.scrollWidth<=d.clientWidth+1);return a;},OID);
 T(r.min===1&&r.max===10&&!r.dis,"the sheet's kilo bar runs from 1 to 10 — "+r.lab.replace(/\s+/g," ").trim());
 T(/first deal: 1 to 10 kg a month/.test(r.head)&&/no end date/.test(r.pill||"")&&!r.taste,"the sheet calls it a first deal, every month (v243) — the word 'taste' is gone");
-T(r.s1.C.length===6&&/^Each month: 1 /.test(r.s1.tt)&&/^Each month: 7 /.test(r.s7.tt),"the bar moves the sum: "+r.s7.tt.slice(0,60));
+T(r.s1.C.length===6&&/We have/.test(r.s1.tt)/* v289 */&&r.s1.C[0][1]!==r.s7.C[0][1],"the bar moves the sum: "+r.s1.C[0][1]+" → "+r.s7.C[0][1]);
 {const v=r.s7.C.map(c=>c[1]),lab=r.s7.C.map(c=>c[0]).join(" | ");const n=await p.evaluate(v=>v.map(window.$n),v);const cut=isNaN(n[3])?0:n[3];
 T(/YOU PAY/.test(lab)&&/THE STREET PAYS/.test(lab)&&/CREWS KEEP · 45%/.test(lab)&&/LEFT FOR LA CATTEDRALE/.test(lab)&&/LEFT A KILO/.test(lab),"the split names the buying price, the street, the crews' cut and what is left for La Cattedrale — "+lab);
 T(n[0]===-r.S.buy&&n[1]===r.S.street&&n[2]===-r.S.crew&&n[4]===r.S.left&&Math.abs(n[1]+n[2]+cut+n[0]-n[4])<=3,`the cards add up: ${v[1]} ${v[2]} ${v[3]} ${v[0]} = ${v[4]}`);
 /* the street card moves with every bar; "left" can be $0 at 1 and at 7 kg (seed GG-mxz2nyd8) */T(r.s1.C[1][1]!==r.s7.C[1][1]&&(n[4]===0||r.s1.C[4][1]!==r.s7.C[4][1])&&Math.abs(n[5]*7-n[4])<=7,"the split follows the kilo bar (1 kg "+r.s1.C[4][1]+" → 7 kg "+r.s7.C[4][1]+", a kilo "+v[5]+")");
 T(Math.abs(r.S.house-r.S.street*.55)<=2&&r.S.left===r.S.house-r.S.renta-r.S.ranks-r.S.buy,"the house's share is 55% of the street; left = the house's share − renta − ranks − the buying price");}
 T(r.bot<=r.ih&&r.sw<=1&&r.in&&r.cellsFit,`the sheet with the split fits the window (bottom ${r.bot} of ${r.ih})`);
-T(/No corner crew sells .* yet/.test(r.s7.p)&&/THE SPLIT/.test(r.s7.h),"with no crew it says so: "+r.s7.p.slice(0,90));
+T(/Nobody/.test(r.s7.p)/* v289 */&&/THE SPLIT/.test(r.s7.h),"with no crew it says so: "+r.s7.p.slice(0,90));
 r=await p.evaluate(id=>{const n=G.v36.ord.length,o=G.v36.off.find(x=>x.id===id);o.ppk=o.p0;const d=accept36(id,7);document.querySelector("#modal").classList.remove("on");return {more:G.v36.ord.length===n+1,kg:d&&d.kg,term:d&&d.term,note:(G.v36.log[0]||{}).t};},OID);
 T(r.more&&r.kg===7&&!r.term&&/last day of every month, until we stop it/.test(r.note||""),"7 kg taken: every month until we stop it — "+r.note);
 await shut();
@@ -74,13 +74,13 @@ T(r.refused&&r.took&&!r.second,"… taken without cash, 1 kg; while that buy is 
 console.log("4. the split with crews, ranks and renta; fentanyl's kilo");const LV3=await p.evaluate(()=>LVLB24[2]);
 r=await p.evaluate(()=>{const o={};G.lines=G.lines||[];const d=LA_OWN()[0].dist;G.lines.push({id:"L137",prod:"coke",pur:1,tier:0,dist:d,crew:[],earned:0},{id:"F137",prod:"fent",pur:0,tier:0,dist:d,crew:[],earned:0});const S0=G.sc24;S0.crews.push({id:"c137",dist:d,line:"L137",prod:"coke",pur:1,tier:0,hustler:"x",dealers:[]});
 	o.rr=rentaRate(d);const A=split137("coke",0,3,24000,0);o.A=A;S0.crews[S0.crews.length-1].lvl=3;o.L=split137("coke",0,3,24000,0);S0.crews[S0.crews.length-1].lvl=1;const nm=G.crew[0];S0.lt[d]=nm;const B=split137("coke",0,3,24000,0);o.B=B;delete S0.lt[d];
-	o.txt=sp137({side:"buy",prod:"coke",tier:0,taste:1,cities:[]},6,24000).replace(/<[^>]+>/g," ");o.sell=sp137({side:"sell",prod:"qp",tier:0,cities:[]},5,40000).replace(/<[^>]+>/g," ");
+	o.txt=sp137({side:"buy",prod:"coke",tier:0,taste:1,cities:[]},6,24000);o.raw=o.txt;o.txt=o.txt.replace(/<[^>]+>/g," ");o.sell=sp137({side:"sell",prod:"qp",tier:0,cities:[]},5,40000).replace(/<[^>]+>/g," ");
 	o.need=needWk25({line:"F137"});o.pk=[0,1,2,3].map(pillKg137);const F=split137("fent",0,1,20000,0);o.F=F;S0.crews=S0.crews.filter(c=>c.id!=="c137");G.lines=G.lines.filter(l=>l.id!=="L137"&&l.id!=="F137");return o;});
 T(r.A.n===1&&r.A.pur===1&&r.A.cap===3&&r.A.street===3*140000,"the street pays for the cut our crews sell (one crew at the second purity: "+r.A.street+" for 3 kg)");
 T(r.A.renta===Math.round(r.A.house*r.rr)&&r.B.ranks===Math.round(r.B.house*.05)&&r.B.left===r.A.left-r.B.ranks,`renta ${Math.round(r.rr*100)}% of the house's share where La Eme holds the street; a lieutenant takes 5% (${r.B.ranks})`);
 T(r.L.lv===LV3&&r.L.street===Math.round(r.A.street*(1+LV3))&&r.L.left>r.A.left,"a crew at level 3 sells the same kilo for 30% more: the street pays "+r.L.street);
-T(/Your 1 Cocaine crew moves 3 kg a month: 3 kg a month stay in the stash/.test(r.txt)&&/Counted at/.test(r.txt),"a lot of 6 kg: "+r.txt.replace(/\s+/g," ").match(/Your 1 [^.]*\./)[0]);
-T(/No corner crew stands in between/.test(r.sell)&&/200,000/.test(r.sell),"a sale says the whole sum is La Cattedrale's");
+T(/1 crew/.test(r.txt)&&/They move 3 kg a month: 3 kg a month stay in the drop point/.test(r.raw),"a lot of 6 kg: 1 crew sells it, the rest waits (v289: behind the ⓘ)");
+T(/For La Cattedrale/.test(r.sell)&&/200,000/.test(r.sell),"a sale says the whole sum is La Cattedrale's");
 T(r.pk.join()==="250000,500000,750000,1000000"&&Math.abs(r.need-120000/250000*7/30)<1e-9&&r.F.street===250000&&r.F.left>0,"a kilo of fentanyl is the price list's pills (250,000 at $1): a crew needs "+r.need.toFixed(3)+" kg a week and a kilo leaves "+r.F.left);
 
 console.log("5. the story: Adri's polite no, Street Talk");

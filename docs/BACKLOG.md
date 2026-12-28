@@ -473,6 +473,11 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v286: the hunt, corner fights and driving a gang out, balance and the book of wars. Ideas left: a claimed place 5 points harder; a CLAIM button on the file of a place or a person.
 - [x] v287: the label and its people (music session 1).
 - [x] v288: finding and signing artists (music session 2).
-- [ ] v289, v290: making music with the events and the manager's budget; the world and the street.
+- [ ] v290, v291: making music with the events and the manager's budget; the world and the street.
 - [x] The 70 pictures of the war and the music, and the portraits 251 to 350 (v288).
 - [ ] The paper of an artist: `mus_paper`, 1800 × 1200 (`docs/PICTURE_PROMPT_CONTRACT.md`).
+
+## v289 (Session 123): text reads left to right
+
+- [x] Every page, pop-up, list and map panel looked at with the letters of his screen; branch page, houses panel, flagship.
+- [ ] Ideas, not yet approved: COPY TO ALL PIZZERIAS (a speciality of one place to every place of the branch); the manager chooses the best speciality himself; guards for Nonna's Cuts (the guard list does not know her shop).

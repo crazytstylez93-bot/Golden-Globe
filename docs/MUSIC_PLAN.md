@@ -6,7 +6,7 @@ The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word f
 
 **His words, 27 December 2026 [DECIDED]:** "Also events boost the artsist temporary and the more we keep on doing the events to more and the longer the are boosted (managers do this automatically and the better the manager and artists the better the events outcome in profit and popularity all over sales and socials (also socials should give profits)"
 
-**The order and the version numbers.** The plan says v281 to v284; those exist now. War: v285, v286. Music: session 1 = **v287**, 2 = **v288**, 3 = **v289**, 4 = **v290** (or the next free numbers).
+**The order and the version numbers.** The plan says v281 to v284; those exist now. War: v285, v286. Music: session 1 = **v287**, 2 = **v288**, 3 = **v290**, 4 = **v291** (v289 became the text that reads left to right).
 
 ### 0.0 Built in v287 (session 1)
 
