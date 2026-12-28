@@ -490,7 +490,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] Four needs, ten awards, the jury; the contract, the score, the review; the breakout; the surprises.
 - [ ] Waiting for him: a brake on great talent? A contract that asks more songs? (`docs/MUSIC_PLAN.md` 0.0d)
 - [ ] The five sleeping clauses wake in v292 and v293.
-- [ ] v292, his wish of 28 December: 2 to 5 venues a country to fill, tours that take real time without recording, routes to save, change and use again (`docs/MUSIC_PLAN.md` 0.9).
+- [ ] v292, his wish of 28 December: 2 to 5 real stadiums or halls a country to fill (per cent, people, sold out), THE TOUR LEDGER beside the stars page with every stop, tours that take real time without recording, routes to save, change and use again (`docs/MUSIC_PLAN.md` 0.9).
 
 ## v290 (Session 123): making music and the money
 

@@ -240,7 +240,14 @@ An award that is won again counts again. Sales, profit from views and awards nev
 - **A tour takes real time**, more for a bigger one. [PROPOSED] small (4 cities) about 3 weeks, medium (8) 6 weeks, large (15) 3 months, world (25) 6 months.
 - **No single and no album during a tour**, ours or by the manager; the studio opens again the day after. The time counts as studio time that was not there (contract, article I) and never against the eighteen months. **[Adds to chapter 12 and to "On tour everything stops".]**
 - **Saved routes:** a route (cities, order, venues) is saved with a name for that artist; a saved route can be opened, changed, used again, or saved as a second route beside the first.
-- **Watch out in v292:** the venues get invented names (no real stadium or brand); the money is the line "Shows and tours", never a second time; a route saved long ago is checked again before it starts (level, venue, city).
+**His second message, the same day [DECIDED]:** "Use real stadia and real fillibla spaces abd each stadium should give the % and how many get approx filled or sold out of course and per passed one on route we get in the tour ledger when on a tour (we need this somewhere, maybe next to the stars page) and when clicking on that if passed we get the full costs, sales, profits, boosts etc and totals and when not passed yet (so wee see approx and date of the event an stadium name and city it is in and country it is in) we get the approx"
+
+- **Real stadiums and halls** with their real number of seats, two to five a country. The names and seats are looked up and checked when v292 is built, never from memory. **[Supersedes my line of the same day that the venues get invented names.]**
+- **Every venue shows** the per cent and the number of people expected, or SOLD OUT.
+- **THE TOUR LEDGER**, a page of its own next to the stars page [PROPOSED place: a sub-tab beside The Label's stars]: one row a stop, in the order of the route: date, stadium, city, country, people and per cent, profit. The totals stand under it.
+- **A click on a stop that is done:** the real people, ticket sales, merch, costs, profit, followers, boost, hearts, contact; with the totals of the tour so far.
+- **A click on a stop still to come:** the date, the stadium, the city, the country, and the same numbers as an expectation (a range, marked with ~).
+- **Watch out in v292:** the money is the line "Shows and tours", never a second time; a route saved long ago is checked again before it starts (level, venue, city).
 
 ### 0.5 The check against the game (v284)
 
