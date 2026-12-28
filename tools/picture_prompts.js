@@ -20,7 +20,7 @@ const ACT=[["Act I","It is the street years: young men, South Los Angeles corner
  ["Act III","It is the years of spreading out: maps, highways, state lines, politicians and ports.","Show an organisation that has outgrown one city."],
  ["Act IV","It is the years of world power: palaces, ministers, private jets and a globe on the desk.","Show power so large it no longer needs to hide."]];
 const L4="Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air.";
-const L5="Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080).";
+const L5="Set in the present day, the year 2026. Paint it as a realistic, finely detailed cinematic oil painting, like a still from an expensive new crime series: crisp modern detail, deep shadow, warm light with a little cold city light, in dark espresso brown, bordeaux red and antique gold. Cars, phones, clothes, haircuts, lamps and buildings are all of 2026; nothing retro, no fedora hats, no sepia, no faded film-poster look. Wide 16:9 format, 1920×1080.";
 const L6="Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.";
 const up=s=>s.charAt(0).toUpperCase()+s.slice(1);const dot=s=>/[.!?"”]$/.test(s.trim())?s.trim():s.trim()+".";
 function prompt(g,r){const k=r.k;let a,b,c;
