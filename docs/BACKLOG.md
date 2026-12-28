@@ -476,6 +476,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v290: making music and the money (session 1 of the artist plan).
 - [x] v291 fame and the contract · v292 the stage.
 - [x] v293 the empire and the street.
+- [x] v293b the Tour Ledger from his four sketches, with the eight extras (`docs/MUSIC_PLAN.md` 0.0g).
 - [ ] v294 the stories of a career (200 pop-ups, 100 square picture prompts; `docs/MUSIC_PLAN.md` 0.10): prompts and titles written (`docs/STORY_PICTURE_PROMPTS.md`), pop-ups open. The merge only after all of them (his word, 28 December 2026).
 - [x] The 70 pictures of the war and the music, and the portraits 251 to 350 (v288).
 - [ ] The paper of an artist: `mus_paper`, 1800 × 1200 (`docs/PICTURE_PROMPT_CONTRACT.md`).

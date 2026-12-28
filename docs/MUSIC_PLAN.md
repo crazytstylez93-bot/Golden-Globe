@@ -71,6 +71,16 @@ A three-star artist goes from Nobody to Rising Star in 2.8 to 3.4 years (plan: 2
 
 **[Answered, 28 December 2026: no brake, "the economy advances, showbizz is crazy anyways"; double the songs, and more share for more work: v292.]** Two questions for him: 1. Great talent runs away (v290 alone: $42M in year six, $776M in year nine; now billions): a brake? 2. With a full team every review ends at 133 to 137, because a manager books about seven singles a year and the plan asks 8 to 12 in five years: ask more?
 
+### 0.0g Built in v293b (the Tour Ledger from his sketches)
+
+How: `python3 tools/codemap.py v293b`. **His words, 28 December 2026:** "Do you understand this? I try to make it easy, simple nut fun and clickable.... Any suggestions to make them better?" (four hand sketches: Tours / Current; Artists + Best Tours; the pop-up 1A with route and totals; the Current tiles). Then: "Yes make them all 8 and in the open space under the artists comes nothing because 12 artists will fill that box".
+
+- **Two buttons on top:** 🏆 TOURS and 🚌 CURRENT.
+- **TOURS:** left ARTISTS, twelve tiles (face, name, state in colour: on tour, free, resting, away, too unknown) that fill the box; ‹ › above twelve. Right BEST TOURS, numbered, 🥇🥈🥉 for three, SORT by profit, followers or sold-out shows. A click on an artist shows only their tours, a second click everybody's; a tour on the road is in the list with 🚌.
+- **CURRENT:** a tile a tour with the poster, tonight's city (or in how many days), the bar SHOW 12 OF 30 and the profit so far in big green; the last tile is + PLAN A TOUR (who goes, then the planner).
+- **The pop-up of a tour (1A), the same for a running and an old one:** the name on a concert picture, ROUTE ten a page with NEXT 10 (tonight marked, a stop opens its night), PROFIT, COSTS, PEOPLE, SOLD OUT, and the line TOTAL INCOME · NEW FOLLOWERS (· STILL TO COME). Running: ✋ END THE TOUR. Over: 🔁 GO AGAIN puts the same route on the planner under the next number (Red Road II).
+- [PROPOSED] RESTING is the 14 days after the last night; it only says so and blocks nothing (a new tour starts at the earliest in two weeks). A full book of 40 tours drops the weakest one that is older than a year, no longer simply the oldest.
+
 ### 0.0f Built in v293 (session 4 of the artist plan, the empire and the street)
 
 How: `python3 tools/codemap.py v293`. **His words, 28 December 2026:** "And we do not have documentaries lol.... I meant tours (in how many stadia they should cover minimum) and rewards". And: "When an artist has all the things completed let a pop up appear where they ask for a contract renewal (so we can level them up to the next one) and do they can start grinding their new contract, if we postpone it their loyalty goes passively down but the still keep grinding, just within that contract off course u till end contract. Agreeing gives a loyalty boost". And: "I think that all the music tabs should be next to holding called Entertainment Business and then all the tabs should be under that."

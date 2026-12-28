@@ -1031,3 +1031,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v283 — attack a corner crew** (three ways, a battle report).
 
 - [x] The 20 label emblems: made by him, in the game since 28 December 2026.
+
+## Moved from the handover with v293b
+
+**v291 — fame and the contract:** four needs, awards, THE REVIEW, the breakout; a claimed target 5 points harder (0.0d).

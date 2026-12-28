@@ -1,14 +1,14 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v293 are on the work branch**; the full battery is due for v261 to v293)
+# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v293b are on the work branch**; the full battery is due for v261 to v293b)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v293 (newest, Session 123) — the empire and the street**, session 4 of the artist plan: partners, companies, mentor, a star at the table, the last tour and the Hall of Fame, rival labels (bring over a star, buy the label), beef, hostile cities, bought plays, music in a conquest. **When all is done the artist asks for a new contract, which brings the next level; LATER costs loyalty.** The music pages stand under Operations › **Entertainment Business** (`docs/MUSIC_PLAN.md` 0.0f, `python3 tools/codemap.py v293`). **Left before the merge: v294, 200 stories and 100 picture prompts (0.10).**
+**v293b (newest) — the Tour Ledger from his sketches:** TOURS / CURRENT, one pop-up for a tour (0.0g). The 100 story prompts are written: `docs/STORY_PICTURE_PROMPTS.md`.
+
+**v293 (Session 123) — the empire and the street**, session 4 of the artist plan: partners, companies, mentor, a star at the table, the last tour and the Hall of Fame, rival labels (bring over a star, buy the label), beef, hostile cities, bought plays, music in a conquest. **When all is done the artist asks for a new contract, which brings the next level; LATER costs loyalty.** The music pages stand under Operations › **Entertainment Business** (`docs/MUSIC_PLAN.md` 0.0f, `python3 tools/codemap.py v293`). **Left before the merge: v294, 200 stories and 100 picture prompts (0.10).**
 
 **v292 — the stage:** SHARE against work, events, tours over 221 real halls, the Tour Ledger, fan cities (0.0e).
-
-**v291 — fame and the contract:** four needs, awards, THE REVIEW, the breakout; a claimed target 5 points harder (0.0d).
 
 **v287 — music session 1.** The sixth holding, Santo Nero Record Label: six branches (the Atelier is now Blackwave Streaming, the statue shop Drip House; ids `atel`, `saints` stay), clubs in three places, focus genres, a signature holding, 800 people, Public Stars, 20 rival labels (`docs/MUSIC_PLAN.md` 0.0, `python3 tools/codemap.py v287`).
 
