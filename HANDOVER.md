@@ -1,10 +1,12 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v297 are on the work branch**; the full battery is due for v261 to v297)
+# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v298 are on the work branch**; the full battery is due for v261 to v298)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v297 (newest) — college:** three schools at real prices, the gift window (purse, name on the paper, AGREE), good name, opinion and loyalty for the family and La Cattedrale, the trail of the money; the older faults.
+**v298 (newest) — 4,914 more people abroad** (Europe 5,000, Asia 3,000, Africa and South America 2,500, Oceania 1,200), 1,481 officials of the lower ranks; city lists and Bribes & Law by country (`docs/PEOPLE.md`).
+
+**v297 — college:** three schools at real prices, the gift window (purse, name on the paper, AGREE), good name, opinion and loyalty for the family and La Cattedrale, the trail of the money; the older faults.
 **v296 — SIGN a star:** the sign window (label, stars, manager, share, gifts, 20 promises), promises kept or broken, every star's family known, songs of two labels split by fame.
 
 **v295 — 630 more people of the stage:** 150 artists, 50 hunters, 30 managers, 400 public stars; the stories in another order every game; List 4 in the opening question.
@@ -23,13 +25,11 @@
 
 **v275 (Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** In `main`.
 
-**v272 to v274:** a calmer look (`tools/look.py`), chances in four colours, the life of the numbers (`docs/HANDOVER_ARCHIVE.md`).
-
 **v268 to v271 (Session 123)** — the row house (v268), what you get and the ledger (v269), stand behind them (v270, v271); **v261 to v266** — tempers and the rival in court; before the job (strength, nerves, teams); after the job and THEIR CASES (v263); who knows whom (v264); they were there (v265); readable (v266): `docs/HANDOVER_ARCHIVE.md`.
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260; it is due for v261 to v297, before the merge.** v281 to v297: own tests and those of what changed (`docs/SESSION_NOTES.md`).
+**The full battery ran for v236 to v260; it is due for v261 to v298, before the merge.** v281 to v298: own tests and those of what changed (`docs/SESSION_NOTES.md`).
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -132,7 +132,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v284. The next version is v298. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v284. The next version is v299. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

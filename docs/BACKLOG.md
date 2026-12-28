@@ -478,6 +478,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v293 the empire and the street.
 - [x] v293b the Tour Ledger from his four sketches, with the eight extras (`docs/MUSIC_PLAN.md` 0.0g).
 - [x] v296 the sign window, promises, known families, split royalties (`docs/MUSIC_PLAN.md` 0.0j).
+- [x] v298 4,914 more people abroad, 12 lower ranks, Bribes & Law by country.
 - [x] v297 college with three schools, who pays and in whose name; the older faults (v31, v72, v76, v85, v142, v227, v230).
 - [ ] Failing before v297 (seen on the v296 file too): `v128` with `SEED=GG-my7i7r69` (a job-seeker of Milan changes name after a reload; nobody holds either name, so the first fill met another list of used names), `v36` Drug Prices.
 - [x] Failing before v296 (seen on the v295 file too): `v230` two lines (`fit` of the birthday page), and with `SEED=GG-my7ffzd7` a child gets the name of an official.

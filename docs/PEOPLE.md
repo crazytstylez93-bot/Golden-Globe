@@ -507,3 +507,11 @@ Source `mu`, ids `mu2875…`: 150 artists (hip-hop 24, trap 22, Spanglish 24, re
 ## v297: forty jobs that need a study, and 120 people
 
 `NEWJ297` (group `study`, "Higher studies"): architect to university professor, each with its years, skills and what it knows. `BATCH135` key `c`: three people for each of the forty in Los Angeles (120), so every job has somebody. Every child of our people has a godparent of age (`god297`: at most three children each), tied from both sides. Check: `same25.js` with `SKIP=none NEW="135c_"`: 0 changed.
+
+## v298: 4,914 people outside North America
+
+The order stands in `ORD298`. Per continent after it (a new game, each name once): North America 18,650, Europe 5,000, Asia 3,000, Africa 2,500, South America 2,500, Oceania 1,200. New per country: Italy 937, United Kingdom 170, Russia 175, Spain 160, Netherlands 90, Albania 30 · Nigeria 720, South Africa 480, Morocco 260, Guinea-Bissau 68 · Brazil 200, Argentina 90, Peru 80, Bolivia 67, Colombia 60, Paraguay 55 · China 250, Philippines 110, Japan 90, Thailand 90, Myanmar 80, Malaysia 70, United Arab Emirates 50 · Australia 310, Papua New Guinea 112, New Zealand 110. Of them 1,481 officials of ranks 1 to 3, 2,930 with a normal job (587 of those want into The Well), 503 experts.
+
+**The 12 new ranks:** municipal police officer, police radio operator, prison guard, court clerk, port police officer, customs officer, passport officer, coast guard petty officer, tax inspector, building inspector, health inspector, mayor's secretary.
+
+More later: a number in a new order (a new `BATCH135` key and new ids), never a changed number in an old one. Check: `same25.js` with `SKIP=none NEW="135d[0-9]|x298_"`: 0 changed.
