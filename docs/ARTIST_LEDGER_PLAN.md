@@ -171,23 +171,23 @@ The night fee N of a level is $100 / $300 / $2,000 / $7,500 / $35,000 / $250,000
 | Event | From level | Booked by | Costs | Income | Followers | Boost steps | Label popularity | Contact | How often |
 |-|-|-|-|-|-|-|-|-|-|
 | Signing day | 1 | manager | 0.1 | 0.3 | +0.5% | 1 | +1 | Influencer | Every new artist |
-| Podcast | 1 | manager | 0 | 0.05 | +1% | 1 | +1 | Host, the other guest | Every month |
-| Listening night | 1 | manager | 0.1 | 0 | +1% | 1 | +1 | Writer | Every record |
+| Podcast | 1 | manager | 0.02 | 0.08 | +1% | 1 | +1 | Host, the other guest | Every month |
+| Listening night | 1 | manager | 0.1 | 0.2 | +1% | 1 | +1 | Writer | Every record |
 | Club night | 1 | manager | 0.35 | 1 | +0.5% | 1 | +1 | DJ, club guest | Every month |
 | Fan club night | 2 | manager | 0.1 | 0.3 | +0.5% | 1 | +1 | Influencer, club guest | Every month |
-| Video shoot | 2 | manager | 0.8 | 0 | +2% | 1 | +1 | Model, film star | Every single |
+| Video shoot | 2 | manager | 0.8 | 1 | +2% | 1 | +1 | Model, film star | Every single |
 | Small tour, 4 cities | 2 | Luis | 1.8 | 4 | +4% | 2 | +3 | One a city | Once a year |
 | Club residency, 4 nights | 3 | manager | 1.2 | 3 | +1% | 1 | +1 | Club owner, rich guest | Once a year |
 | Magazine cover | 3 | manager | 0.1 | 0.2 | +2% | 1 | +2 | Writer, model | Twice a year |
 | Brand launch | 3 | manager | 0.1 | 0.8 | +1% | 1 | +2 | Brand director, influencer | Every new brand |
-| Charity night | 3 | manager | 0.6 | 0 | +1% | 1 | +5 | Official, business owner | Every 3 months |
+| Charity night | 3 | manager | 0.6 | 0.8 | +1% | 1 | +5 | Official, business owner | Every 3 months |
 | Medium tour, 8 cities | 3 | Luis | 3.6 | 8 | +7% | 3 | +6 | One a city | Once a year |
 | Private party | 4 | Luis | 0.3 | 2 | – | – | – | Rich family, official | Every 2 months |
-| Golden Mic Awards | 4 | Luis | 1 | 0 | +2% | 2 | +5 | Stars, label bosses | Once a year |
+| Golden Mic Awards | 4 | Luis | 1 | 1.4 | +2% | 2 | +5 | Stars, label bosses | Once a year |
 | Santo Nero Fest | 4 | Luis | 4 | 6 | +5% | 3 | +25 | Politician, stars, sponsor | Once a year |
-| Red carpet | 5 | manager | 0.15 | 0 | +2% | 1 | +3 | Film star, director | Twice a year |
+| Red carpet | 5 | manager | 0.15 | 0.3 | +2% | 1 | +3 | Film star, director | Twice a year |
 | Show at a big game | 5 | Luis | 0.4 | 0.5 | +3% | 2 | +4 | Sports star, club boss | Once a year |
-| Film role | 5 | Luis | 0 | 3 | +3% | 2 | +4 | Film star, producer | Every 2 years |
+| Film role | 5 | Luis | 0.6 | 3.6 | +3% | 2 | +4 | Film star, producer | Every 2 years |
 | Large tour, 15 cities | 5 | Luis | 6.75 | 15 | +12% | 4 | +10 | One a city | Once a year |
 | World tour, 25 cities | 6 | Luis | 11.25 | 25 | +20% | 5 | +20 | One a city, abroad too | Every 2 years |
 | The last tour, 30 cities | 6 | Luis | 13.5 | 45 | – | 5 | +40 | One a city, abroad too | Once in a life |
@@ -291,7 +291,7 @@ Real life: Rihanna's fortune of about $1 billion is almost all company shares; J
 
 ## 9. The breakout: an artist who jumps levels
 
-**His question, 28 December 2026:** "how do we get early artists to become sudden more populair like rising stars? so we can skip levels (becaus ethats how real life works? )". [PROPOSED, waits for his yes.]
+**His question, 28 December 2026:** "how do we get early artists to become sudden more populair like rising stars? so we can skip levels (becaus ethats how real life works? )". [Accepted 28 December 2026: "Good love this"; the numbers PROPOSED.]
 
 - **Why it is needed:** with the growth of today (`V288.grow` 0.5–4% a month) a three-star Nobody needs about 18 years to reach 250,000 followers, a five-star one 9 (calculated). With the events 9 and 6, with the breakout at average help 5 and 3.
 - **Every new song of an artist up to Rising Star has a chance.** By talent 1 / 2 / 4 / 7 / 11%, plus the points of what helps, at most 35%. The chance shows in red, yellow, green before the release.
@@ -322,7 +322,7 @@ Real life: Rihanna's fortune of about $1 billion is almost all company shares; J
 
 ## 10. Extra income, once and ongoing
 
-**His words:** "do you have more plausible things for small and medium and large artists to earn more one time profits or ongoing profits also? maybe trough the existing and adding more events?" [PROPOSED.] Profit each time in nights N (chapter 4), the guest verse in dollars.
+**His words:** "do you have more plausible things for small and medium and large artists to earn more one time profits or ongoing profits also? maybe trough the existing and adding more events?" [Accepted 28 December 2026: "Good love this"; the numbers PROPOSED.] Profit each time in nights N (chapter 4), the guest verse in dollars.
 
 | Income | Levels | Kind | Profit | Times a year | Followers | Label popularity | Contact |
 |-|-|-|-|-|-|-|-|
@@ -353,6 +353,267 @@ Real life: Rihanna's fortune of about $1 billion is almost all company shares; J
 - They stand on the ledger lines that exist (shows, films, records, socials), never twice. They are NOT in the tables of chapters 1 to 3.
 - **The contract:** its money part counts to 120% at most (was 150%), or the extra income alone would give everybody the star deal.
 - Real life: a guest verse $250–1,000 for a beginner, $15,000–50,000 for a charting artist, $100,000 to over $1 million for the top; Las Vegas about $1–2 million a night for the biggest; a song in a TV show $3,000–75,000. The others have no source: estimates.
+
+## 11. Twenty events for each genre
+
+**His words, 28 December 2026:** "i would also per genre have 20 from small to large events that bring popularity to the artist/label and combined (or) profit ... things should have costs and profits (always) but the profits win of course". [DECIDED: every event has costs and income, and on a normal night the income is higher.] Names and numbers [PROPOSED].
+
+- Three kinds: **Popularity** (many followers, small profit), **Money** (big profit, few followers), **Both**.
+- Eight small, six medium, six large in each genre. An artist sees the ones of the own genre and level.
+- The amounts below are for an artist at the first level of the event. One level higher they grow with the fee, then they stop: a corner cypher never pays a star's fee.
+- The manager books the small ones by himself and proposes the medium and large ones. They use his 1 to 4 events a month: they come in place of an event of chapter 4, not on top. Each one at most once a year for an artist.
+- The surprises of a month (chapter 3) can still make one night lose; the average always wins.
+- The contacts come from the existing Registry (LA RETE), never a new kind of person.
+
+### 🎤 Hip-hop
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Corner cypher | small | 1 – 4 | popularity | $39 | $47 | $8 | +2.8% | 2 | 2 | Local DJ |
+| Block party on our street | small | 1 – 4 | both | $92 | $150 | $58 | +1.6% | 1 | 1 | Family of the block |
+| Barbershop session | small | 1 – 4 | popularity | $51 | $67 | $16 | +3.5% | 2 | 3 | Barber who hears everything |
+| Mixtape hand-out at the swap meet | small | 1 – 4 | both | $110 | $200 | $90 | +1.9% | 1 | 2 | Stall owner |
+| Open mic battle | small | 2 – 5 | popularity | $160 | $200 | $40 | +3.1% | 2 | 3 | Battle host |
+| Lowrider Sunday show | small | 2 – 5 | both | $390 | $660 | $270 | +2% | 1 | 2 | Car club boss |
+| Sneaker store concert | small | 3 – 6 | money | $3,100 | $7,300 | $4,200 | +0.6% | 1 | 1 | Store owner |
+| Freestyle on night radio | small | 3 – 6 | popularity | $1,600 | $2,000 | $400 | +4.3% | 2 | 5 | Radio host |
+| Old school versus new school night | medium | 4 – 7 | both | $12,000 | $20,000 | $8,000 | +2.2% | 2 | 3 | Legend of the old days |
+| Beat battle of the producers | medium | 4 – 7 | both | $12,000 | $20,000 | $8,000 | +2.1% | 2 | 3 | Producer |
+| Basketball court show | medium | 4 – 7 | popularity | $6,400 | $7,700 | $1,300 | +4% | 2 | 5 | Sports star |
+| Album first listen in a warehouse | medium | 5 – 8 | both | $68,000 | $120,000 | $52,000 | +2.6% | 2 | 4 | Writer |
+| Boxing night, the walk-in song | medium | 5 – 8 | money | $66,000 | $160,000 | $94,000 | +0.6% | 1 | 2 | Boxing promoter |
+| Rap contest of the West Coast | medium | 5 – 8 | both | $79,000 | $130,000 | $51,000 | +2.8% | 2 | 5 | Judge of the contest |
+| Tour with three friends of the mic | large | 6 – 8 | money | $510,000 | $1,200,000 | $690,000 | +0.6% | 2 | 2 | One a city |
+| Live with a full orchestra | large | 6 – 8 | popularity | $330,000 | $430,000 | $100,000 | +6% | 3 | 8 | Conductor |
+| Hood to the arena, the home show | large | 7 – 8 | both | $1,400,000 | $2,400,000 | $1,000,000 | +2.9% | 3 | 5 | Mayor's office |
+| All of hip-hop, the big night | large | 7 – 8 | both | $1,800,000 | $3,100,000 | $1,300,000 | +3.7% | 3 | 7 | Label bosses |
+| Stadium cypher, ten stars | large | 8 | money | $5,100,000 | $12,000,000 | $6,900,000 | +0.8% | 2 | 3 | Global star |
+| The Crown of Rap, world final | large | 8 | both | $6,100,000 | $11,000,000 | $4,900,000 | +3.8% | 3 | 16 | Everybody who counts |
+
+### 🔥 Trap and drill
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Basement show, phones up | small | 1 – 4 | popularity | $44 | $53 | $9 | +3.2% | 2 | 2 | Local DJ |
+| One-take street video | small | 1 – 4 | popularity | $40 | $52 | $12 | +2.9% | 2 | 2 | Video director |
+| Studio night live online | small | 1 – 4 | both | $94 | $170 | $76 | +1.7% | 1 | 2 | Producer |
+| After-hours club set | small | 1 – 4 | money | $98 | $240 | $142 | +0.4% | 1 | – | Club owner |
+| Drill dance challenge | small | 2 – 5 | popularity | $190 | $230 | $40 | +3.6% | 2 | 3 | Influencer |
+| Car meet with a stage | small | 2 – 5 | both | $430 | $710 | $280 | +2.1% | 1 | 3 | Car club boss |
+| Strip mall sneaker drop | small | 3 – 6 | money | $2,800 | $6,500 | $3,700 | +0.5% | 1 | 1 | Store owner |
+| Masked surprise show | small | 3 – 6 | popularity | $1,500 | $1,800 | $300 | +3.9% | 2 | 4 | Writer |
+| 808 night, the loudest room | medium | 4 – 7 | both | $12,000 | $21,000 | $9,000 | +2.2% | 2 | 3 | Sound engineer |
+| Trap brunch with bottles | medium | 4 – 7 | money | $11,000 | $26,000 | $15,000 | +0.5% | 1 | 1 | Club boss |
+| Midnight mall takeover | medium | 4 – 7 | popularity | $6,700 | $8,000 | $1,300 | +4.2% | 2 | 5 | Mall owner |
+| Atlanta to Los Angeles, two cities one night | medium | 5 – 8 | both | $71,000 | $120,000 | $49,000 | +2.8% | 2 | 5 | Rival label's artist |
+| Video game tournament with a show | medium | 5 – 8 | money | $66,000 | $160,000 | $94,000 | +0.6% | 1 | 2 | Tech boss |
+| Haunted house trap night | medium | 5 – 8 | both | $80,000 | $140,000 | $60,000 | +3.1% | 2 | 5 | Film director |
+| Trap and strings, the black tie show | large | 6 – 8 | popularity | $290,000 | $350,000 | $60,000 | +5% | 3 | 7 | Rich family |
+| Festival main stage at midnight | large | 6 – 8 | money | $500,000 | $1,200,000 | $700,000 | +0.6% | 2 | 2 | Festival boss |
+| Fashion week runway show | large | 7 – 8 | both | $1,500,000 | $2,600,000 | $1,100,000 | +3.1% | 3 | 6 | Fashion designer |
+| Arena with fire and ice | large | 7 – 8 | money | $1,700,000 | $4,200,000 | $2,500,000 | +0.9% | 2 | 3 | Arena director |
+| Trap world tour opening night | large | 8 | both | $6,200,000 | $11,000,000 | $4,800,000 | +3.8% | 3 | 8 | One a city, abroad too |
+| A day named after the artist | large | 8 | popularity | $2,500,000 | $3,200,000 | $700,000 | +5.3% | 3 | 16 | Mayor |
+
+### 🌶️ Spanglish rap
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Taco truck concert | small | 1 – 4 | both | $72 | $120 | $48 | +1.4% | 1 | 1 | Cook who feeds the block |
+| Mural day with a live set | small | 1 – 4 | popularity | $42 | $55 | $13 | +3.1% | 2 | 2 | Painter |
+| Two languages, one mic | small | 1 – 4 | popularity | $52 | $62 | $10 | +3.2% | 2 | 3 | Local DJ |
+| Backyard party with the whole family | small | 1 – 4 | money | $110 | $250 | $140 | +0.4% | 1 | – | Family of the city |
+| Border radio visit | small | 2 – 5 | popularity | $180 | $230 | $50 | +3.6% | 2 | 3 | Radio host |
+| Lowrider parade in East LA | small | 2 – 5 | both | $410 | $740 | $330 | +2.2% | 1 | 3 | Car club boss |
+| Swap meet Sunday | small | 3 – 6 | money | $2,700 | $6,300 | $3,600 | +0.5% | 1 | 1 | Stall owner |
+| Night of the Dead, painted faces | small | 3 – 6 | both | $3,100 | $5,400 | $2,300 | +2.3% | 1 | 3 | Theatre director |
+| Lucha night with a live set | medium | 4 – 7 | money | $12,000 | $29,000 | $17,000 | +0.6% | 1 | 1 | Wrestling promoter |
+| Cinco de Mayo street stage | medium | 4 – 7 | both | $12,000 | $20,000 | $8,000 | +2.1% | 2 | 3 | City official |
+| Boyle Heights to Tijuana, two shows | medium | 4 – 7 | money | $12,000 | $29,000 | $17,000 | +0.5% | 1 | 1 | Promoter across the border |
+| Song for the football derby | medium | 5 – 8 | popularity | $35,000 | $43,000 | $8,000 | +4.6% | 2 | 6 | Sports star |
+| Remix with a corridos star | medium | 5 – 8 | both | $73,000 | $120,000 | $47,000 | +2.6% | 2 | 5 | Artist of another label |
+| Live from a rooftop, two cities at once | medium | 5 – 8 | popularity | $36,000 | $44,000 | $8,000 | +4.6% | 2 | 6 | TV host |
+| Barrio to Broadway, one week | large | 6 – 8 | both | $530,000 | $890,000 | $360,000 | +2.6% | 3 | 5 | Theatre owner |
+| Latin music week in Miami | large | 6 – 8 | popularity | $340,000 | $420,000 | $80,000 | +5.8% | 3 | 8 | Label boss |
+| Independence night on the great square | large | 7 – 8 | money | $1,500,000 | $3,700,000 | $2,200,000 | +0.8% | 2 | 3 | Mayor abroad |
+| Song of the football cup | large | 7 – 8 | both | $1,700,000 | $2,700,000 | $1,000,000 | +3.2% | 3 | 6 | Football boss |
+| Two flags stadium night | large | 8 | money | $5,000,000 | $12,000,000 | $7,000,000 | +0.7% | 2 | 3 | Governor |
+| The biggest Spanglish show on earth | large | 8 | both | $6,400,000 | $11,000,000 | $4,600,000 | +3.8% | 3 | 16 | Head of a TV network |
+
+### 🍑 Reggaeton and dembow
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Perreo night in a small club | small | 1 – 4 | money | $86 | $210 | $124 | +0.4% | 1 | – | Club owner |
+| Dembow on the corner, big speakers | small | 1 – 4 | popularity | $53 | $64 | $11 | +3.5% | 2 | 3 | Local DJ |
+| Dance class with the artist | small | 1 – 4 | both | $90 | $150 | $60 | +1.5% | 1 | 1 | Dance teacher |
+| Boat party | small | 1 – 4 | money | $100 | $240 | $140 | +0.4% | 1 | – | Boat owner |
+| Scooter ride and street set | small | 2 – 5 | popularity | $180 | $220 | $40 | +3.5% | 2 | 3 | Influencer |
+| Pool party with a stage | small | 2 – 5 | both | $350 | $610 | $260 | +1.8% | 1 | 2 | Hotel boss |
+| Carnival truck | small | 3 – 6 | popularity | $1,300 | $1,700 | $400 | +3.6% | 2 | 4 | Carnival boss |
+| Beach sunset set | small | 3 – 6 | both | $3,100 | $5,200 | $2,100 | +2.2% | 1 | 3 | Beach bar owner |
+| Old reggaeton night, only classics | medium | 4 – 7 | money | $12,000 | $28,000 | $16,000 | +0.6% | 1 | 1 | Legend of the old days |
+| Santo Domingo street week | medium | 4 – 7 | popularity | $6,900 | $8,600 | $1,700 | +4.5% | 2 | 5 | Promoter abroad |
+| Dance contest with a big prize | medium | 4 – 7 | both | $17,000 | $28,000 | $11,000 | +2.9% | 2 | 5 | TV host |
+| Yacht week | medium | 5 – 8 | money | $64,000 | $150,000 | $86,000 | +0.6% | 1 | 2 | Rich family |
+| San Juan homecoming | medium | 5 – 8 | both | $81,000 | $130,000 | $49,000 | +2.9% | 2 | 5 | Mayor abroad |
+| Summer song contest | medium | 5 – 8 | popularity | $44,000 | $55,000 | $11,000 | +5.7% | 2 | 8 | Radio boss |
+| Spring break beach stage | large | 6 – 8 | money | $580,000 | $1,400,000 | $820,000 | +0.7% | 2 | 2 | Hotel chain boss |
+| Medellín flower week show | large | 6 – 8 | both | $700,000 | $1,200,000 | $500,000 | +3.4% | 3 | 6 | Label boss |
+| Ibiza summer, eight nights | large | 7 – 8 | money | $1,400,000 | $3,500,000 | $2,100,000 | +0.7% | 2 | 3 | Club king of the island |
+| Latin awards, the opening song | large | 7 – 8 | popularity | $750,000 | $930,000 | $180,000 | +5.3% | 3 | 8 | TV boss |
+| Three nights in the home stadium | large | 8 | money | $5,400,000 | $13,000,000 | $7,600,000 | +0.8% | 2 | 3 | Governor |
+| Caribbean cruise with ten stars | large | 8 | both | $6,600,000 | $11,000,000 | $4,400,000 | +3.8% | 3 | 16 | Shipping boss |
+
+### 💃 Latin
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Salsa night at the corner restaurant | small | 1 – 4 | both | $80 | $130 | $50 | +1.5% | 1 | 1 | Restaurant owner |
+| Serenade at the window | small | 1 – 4 | money | $110 | $240 | $130 | +0.5% | 1 | – | Family of the city |
+| Bachata under the lights | small | 1 – 4 | popularity | $52 | $67 | $15 | +3.5% | 2 | 3 | Dance teacher |
+| Golden wedding ball | small | 1 – 4 | money | $120 | $310 | $190 | +0.5% | 1 | 1 | Rich uncle |
+| Patio concert with candles | small | 2 – 5 | both | $350 | $600 | $250 | +1.9% | 1 | 2 | Writer |
+| Bolero and wine evening | small | 2 – 5 | money | $390 | $980 | $590 | +0.5% | 1 | 1 | Vineyard owner |
+| Dance social on the square | small | 3 – 6 | popularity | $1,400 | $1,800 | $400 | +3.8% | 2 | 4 | City official |
+| Carnival queen's ball | small | 3 – 6 | both | $3,000 | $4,900 | $1,900 | +2.1% | 1 | 3 | Carnival boss |
+| Latin jazz dinner | medium | 4 – 7 | money | $11,000 | $26,000 | $15,000 | +0.5% | 1 | 1 | Business owner |
+| Telenovela title song | medium | 4 – 7 | both | $15,000 | $25,000 | $10,000 | +2.7% | 2 | 4 | TV producer |
+| Salsa congress weekend | medium | 4 – 7 | money | $14,000 | $34,000 | $20,000 | +0.6% | 1 | 2 | Dance star |
+| Duet with a legend | medium | 5 – 8 | popularity | $30,000 | $38,000 | $8,000 | +4.1% | 2 | 5 | Legend of the old days |
+| Havana night with a big band | medium | 5 – 8 | both | $74,000 | $130,000 | $56,000 | +2.7% | 2 | 5 | Hotel boss |
+| Love songs, Valentine's tour | medium | 5 – 8 | money | $72,000 | $170,000 | $98,000 | +0.6% | 1 | 2 | One a city |
+| Christmas concert on television | large | 6 – 8 | popularity | $250,000 | $320,000 | $70,000 | +4.6% | 3 | 6 | TV boss |
+| Opera house, one night in white | large | 6 – 8 | both | $560,000 | $940,000 | $380,000 | +2.7% | 3 | 5 | Opera director |
+| Buenos Aires to Madrid, six theatres | large | 7 – 8 | money | $1,600,000 | $3,900,000 | $2,300,000 | +0.8% | 2 | 3 | Theatre owner abroad |
+| Song for a royal wedding | large | 7 – 8 | popularity | $730,000 | $920,000 | $190,000 | +5.2% | 3 | 8 | Royal house |
+| Carnival of a million people | large | 8 | both | $5,800,000 | $10,000,000 | $4,200,000 | +3.7% | 3 | 7 | Mayor abroad |
+| The great Latin gala | large | 8 | money | $5,300,000 | $13,000,000 | $7,700,000 | +0.8% | 2 | 3 | Head of a TV network |
+
+### 🤠 Corridos
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Backyard with a tuba and a grill | small | 1 – 4 | money | $73 | $180 | $107 | +0.4% | 1 | – | Family of the city |
+| Ranch birthday | small | 1 – 4 | money | $93 | $210 | $117 | +0.4% | 1 | – | Ranch owner |
+| Street band through the market | small | 1 – 4 | popularity | $55 | $65 | $10 | +3.4% | 2 | 3 | Stall owner |
+| Song for a hard-working father | small | 1 – 4 | popularity | $64 | $77 | $13 | +3.8% | 2 | 3 | Radio host |
+| Horse dance show | small | 2 – 5 | both | $370 | $640 | $270 | +2% | 1 | 2 | Horse trainer |
+| Cantina night | small | 2 – 5 | money | $460 | $1,000 | $540 | +0.6% | 1 | 1 | Cantina owner |
+| Truckers' stop concert | small | 3 – 6 | both | $2,900 | $4,900 | $2,000 | +2.1% | 1 | 3 | Trucking boss |
+| Rodeo Friday | small | 3 – 6 | both | $2,800 | $4,800 | $2,000 | +2% | 1 | 3 | Rodeo boss |
+| Boots and hats fair | medium | 4 – 7 | money | $11,000 | $27,000 | $16,000 | +0.5% | 1 | 1 | Hat maker |
+| Harvest festival | medium | 4 – 7 | popularity | $7,400 | $8,900 | $1,500 | +4.7% | 2 | 6 | Farm boss |
+| Brass band battle | medium | 4 – 7 | both | $14,000 | $25,000 | $11,000 | +2.6% | 2 | 4 | Band leader |
+| Old bullring, acoustic night | medium | 5 – 8 | popularity | $29,000 | $37,000 | $8,000 | +4% | 2 | 5 | Writer |
+| Three states in three nights | medium | 5 – 8 | money | $73,000 | $180,000 | $107,000 | +0.7% | 1 | 2 | One a city |
+| Hundred trumpets on the square | medium | 5 – 8 | both | $82,000 | $140,000 | $58,000 | +3.1% | 2 | 6 | City official |
+| Desert festival by the fire | large | 6 – 8 | both | $530,000 | $920,000 | $390,000 | +2.7% | 3 | 5 | Festival boss |
+| Great rodeo of Houston, the main act | large | 6 – 8 | money | $580,000 | $1,400,000 | $820,000 | +0.7% | 2 | 2 | Oil family |
+| Guadalajara fair, opening night | large | 7 – 8 | both | $1,700,000 | $3,000,000 | $1,300,000 | +3.7% | 3 | 7 | Governor abroad |
+| Corridos in the football stadium | large | 7 – 8 | money | $1,300,000 | $3,300,000 | $2,000,000 | +0.7% | 2 | 2 | Football boss |
+| Border bridge concert, both sides | large | 8 | popularity | $2,900,000 | $3,600,000 | $700,000 | +6.1% | 3 | 9 | Minister |
+| From the ranch to the world, live film | large | 8 | both | $6,300,000 | $11,000,000 | $4,700,000 | +3.8% | 3 | 16 | Film director |
+
+### 🎷 R&B, soul and jazz
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Living room concert | small | 1 – 4 | both | $84 | $140 | $56 | +1.7% | 1 | 1 | Family of the city |
+| Sunday soul brunch | small | 1 – 4 | money | $100 | $240 | $140 | +0.5% | 1 | – | Restaurant owner |
+| Church choir evening | small | 1 – 4 | popularity | $48 | $62 | $14 | +3.2% | 2 | 3 | Priest |
+| Jazz cellar, late set | small | 1 – 4 | money | $120 | $290 | $170 | +0.5% | 1 | 1 | Cellar owner |
+| Slow jam radio night | small | 2 – 5 | popularity | $190 | $240 | $50 | +3.8% | 2 | 4 | Radio host |
+| Candlelight on a rooftop | small | 2 – 5 | both | $470 | $780 | $310 | +2.3% | 1 | 3 | Hotel boss |
+| Vinyl and wine | small | 3 – 6 | money | $2,700 | $6,200 | $3,500 | +0.5% | 1 | 1 | Collector |
+| Roller skate soul party | small | 3 – 6 | both | $3,100 | $5,500 | $2,400 | +2.3% | 1 | 3 | Rink owner |
+| Valentine's dinner show | medium | 4 – 7 | money | $13,000 | $32,000 | $19,000 | +0.6% | 1 | 1 | Business owner |
+| Acoustic in a museum | medium | 4 – 7 | popularity | $6,600 | $8,300 | $1,700 | +4.4% | 2 | 5 | Museum director |
+| Soul on the river boat | medium | 4 – 7 | both | $14,000 | $24,000 | $10,000 | +2.5% | 2 | 4 | Boat owner |
+| Jazz week in New Orleans | medium | 5 – 8 | popularity | $32,000 | $39,000 | $7,000 | +4.2% | 2 | 5 | Festival boss |
+| Song for a love film | medium | 5 – 8 | money | $74,000 | $180,000 | $106,000 | +0.7% | 1 | 2 | Film director |
+| Ladies' night in a theatre | medium | 5 – 8 | both | $71,000 | $120,000 | $49,000 | +2.5% | 2 | 4 | Writer |
+| Symphony and soul | large | 6 – 8 | popularity | $330,000 | $410,000 | $80,000 | +5.9% | 3 | 8 | Conductor |
+| Supper club residency | large | 6 – 8 | money | $630,000 | $1,500,000 | $870,000 | +0.8% | 2 | 3 | Club boss |
+| Jazz by the Swiss lake | large | 7 – 8 | both | $1,600,000 | $2,800,000 | $1,200,000 | +3.3% | 3 | 6 | Rich family abroad |
+| Tribute to a legend on television | large | 7 – 8 | popularity | $770,000 | $1,000,000 | $230,000 | +5.7% | 3 | 8 | TV boss |
+| White House dinner song | large | 8 | popularity | $2,500,000 | $3,100,000 | $600,000 | +5.1% | 3 | 8 | Senator |
+| One voice, one stadium | large | 8 | money | $5,100,000 | $12,000,000 | $6,900,000 | +0.7% | 2 | 3 | Global star |
+
+### 🌴 Afrobeats and dancehall
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Backyard sound system | small | 1 – 4 | popularity | $39 | $50 | $11 | +3% | 2 | 2 | Local DJ |
+| Jollof and music night | small | 1 – 4 | both | $88 | $160 | $72 | +1.7% | 1 | 1 | Restaurant owner |
+| Dancehall Wednesday | small | 1 – 4 | money | $100 | $230 | $130 | +0.4% | 1 | – | Club owner |
+| Braid shop session | small | 1 – 4 | popularity | $61 | $79 | $18 | +3.9% | 2 | 3 | Shop owner |
+| Beach bonfire set | small | 2 – 5 | both | $370 | $660 | $290 | +2% | 1 | 2 | Beach bar owner |
+| Wedding of the whole street | small | 2 – 5 | money | $440 | $1,000 | $560 | +0.5% | 1 | 1 | Family of the city |
+| Dance crew battle | small | 3 – 6 | popularity | $1,400 | $1,700 | $300 | +3.7% | 2 | 4 | Dance star |
+| Sound clash, two crews | small | 3 – 6 | both | $2,900 | $5,200 | $2,300 | +2.2% | 1 | 3 | Sound system boss |
+| Afro brunch on a roof | medium | 4 – 7 | money | $12,000 | $27,000 | $15,000 | +0.5% | 1 | 1 | Hotel boss |
+| Kingston street week | medium | 4 – 7 | popularity | $6,600 | $8,200 | $1,600 | +4.3% | 2 | 5 | Promoter abroad |
+| Lagos on the water, boat show | medium | 4 – 7 | money | $13,000 | $30,000 | $17,000 | +0.6% | 1 | 1 | Oil family |
+| Football star's birthday | medium | 5 – 8 | money | $63,000 | $140,000 | $77,000 | +0.6% | 1 | 2 | Sports star |
+| Caribbean day parade truck | medium | 5 – 8 | both | $76,000 | $140,000 | $64,000 | +2.9% | 2 | 5 | City official |
+| Accra December week | medium | 5 – 8 | both | $77,000 | $140,000 | $63,000 | +3% | 2 | 5 | Minister abroad |
+| Fashion show in London | large | 6 – 8 | popularity | $310,000 | $410,000 | $100,000 | +5.9% | 3 | 8 | Fashion designer |
+| Africa Cup opening song | large | 6 – 8 | popularity | $310,000 | $370,000 | $60,000 | +5.2% | 3 | 7 | Football boss |
+| Reggae sun festival, main night | large | 7 – 8 | both | $1,400,000 | $2,400,000 | $1,000,000 | +2.9% | 3 | 5 | Festival boss |
+| Detty December, five nights | large | 7 – 8 | money | $1,800,000 | $4,100,000 | $2,300,000 | +0.9% | 2 | 3 | Rich family abroad |
+| Three continents in one week | large | 8 | both | $4,600,000 | $8,300,000 | $3,700,000 | +2.9% | 3 | 6 | Label boss |
+| Ocean festival, 80,000 people | large | 8 | money | $5,100,000 | $12,000,000 | $6,900,000 | +0.7% | 2 | 3 | Governor abroad |
+
+### 🎛️ House and electronic
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Bedroom set live online | small | 1 – 4 | popularity | $40 | $49 | $9 | +2.9% | 2 | 2 | Influencer |
+| Record shop afternoon | small | 1 – 4 | both | $79 | $140 | $61 | +1.5% | 1 | 1 | Shop owner |
+| Warehouse night | small | 1 – 4 | money | $87 | $210 | $123 | +0.4% | 1 | – | Warehouse owner |
+| Sunrise yoga set | small | 1 – 4 | both | $110 | $200 | $90 | +1.9% | 1 | 2 | Studio owner |
+| Silent disco in the park | small | 2 – 5 | both | $410 | $690 | $280 | +2.1% | 1 | 3 | City official |
+| Gallery opening set | small | 2 – 5 | popularity | $220 | $280 | $60 | +4.2% | 2 | 4 | Gallery owner |
+| After-party until noon | small | 3 – 6 | money | $2,800 | $7,000 | $4,200 | +0.5% | 1 | 1 | Club owner |
+| Rooftop sundown | small | 3 – 6 | money | $3,000 | $7,400 | $4,400 | +0.6% | 1 | 1 | Hotel boss |
+| Train rave between two cities | medium | 4 – 7 | popularity | $7,000 | $8,900 | $1,900 | +4.8% | 2 | 6 | Railway boss |
+| Desert set at dawn | medium | 4 – 7 | popularity | $6,800 | $8,700 | $1,900 | +4.6% | 2 | 6 | Festival boss |
+| Laser night in a factory | medium | 4 – 7 | both | $13,000 | $24,000 | $11,000 | +2.5% | 2 | 4 | Factory owner |
+| Car launch set | medium | 5 – 8 | money | $75,000 | $170,000 | $95,000 | +0.7% | 1 | 2 | Car boss |
+| Label night in Berlin | medium | 5 – 8 | popularity | $31,000 | $41,000 | $10,000 | +4.3% | 2 | 6 | Club king abroad |
+| Ski week, music on the snow | medium | 5 – 8 | both | $77,000 | $130,000 | $53,000 | +2.8% | 2 | 5 | Rich family |
+| Las Vegas pool season | large | 6 – 8 | money | $610,000 | $1,500,000 | $890,000 | +0.8% | 2 | 2 | Casino boss |
+| Ibiza closing party | large | 6 – 8 | money | $520,000 | $1,200,000 | $680,000 | +0.6% | 2 | 2 | Club king of the island |
+| Castle festival, three days | large | 7 – 8 | both | $1,400,000 | $2,300,000 | $900,000 | +2.8% | 3 | 5 | Noble family |
+| New Year around the clock | large | 7 – 8 | both | $1,700,000 | $2,900,000 | $1,200,000 | +3.5% | 3 | 7 | TV boss |
+| Drone and light show over the bay | large | 8 | popularity | $2,800,000 | $3,600,000 | $800,000 | +6.1% | 3 | 9 | Tech boss |
+| The biggest rave in the world | large | 8 | money | $5,000,000 | $12,000,000 | $7,000,000 | +0.8% | 2 | 3 | Festival king |
+
+### 🎸 Pop, rock and country
+
+| Event | Size | Levels | Brings | Costs | Income | Profit | Followers | Boost | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|-|-|
+| Coffee house songs | small | 1 – 4 | popularity | $35 | $45 | $10 | +2.7% | 2 | 2 | Writer |
+| Busking on the pier | small | 1 – 4 | both | $78 | $140 | $62 | +1.5% | 1 | 1 | Local DJ |
+| Garage gig | small | 1 – 4 | popularity | $57 | $68 | $11 | +3.5% | 2 | 3 | Guitar maker |
+| Honky-tonk Thursday | small | 1 – 4 | money | $130 | $300 | $170 | +0.5% | 1 | 1 | Bar owner |
+| County fair stage | small | 2 – 5 | money | $410 | $960 | $550 | +0.5% | 1 | 1 | Fair boss |
+| Campfire songs with fans | small | 2 – 5 | both | $390 | $660 | $270 | +2% | 1 | 3 | Camp owner |
+| School reunion band | small | 3 – 6 | money | $3,100 | $7,100 | $4,000 | +0.5% | 1 | 1 | Business owner |
+| Morning television song | small | 3 – 6 | popularity | $1,600 | $1,900 | $300 | +4.1% | 2 | 5 | TV host |
+| Tractor and truck show | medium | 4 – 7 | money | $11,000 | $28,000 | $17,000 | +0.5% | 1 | 1 | Trucking boss |
+| Unplugged in a church | medium | 4 – 7 | popularity | $6,500 | $8,300 | $1,800 | +4.4% | 2 | 5 | Priest |
+| Summer pop beach day | medium | 4 – 7 | both | $16,000 | $27,000 | $11,000 | +2.8% | 2 | 5 | Hotel boss |
+| Nashville songwriter week | medium | 5 – 8 | popularity | $38,000 | $48,000 | $10,000 | +5.2% | 2 | 7 | Songwriter |
+| Battle of the bands, the final | medium | 5 – 8 | both | $69,000 | $120,000 | $51,000 | +2.6% | 2 | 5 | Judge of the contest |
+| Ice rink Christmas show | medium | 5 – 8 | money | $75,000 | $170,000 | $95,000 | +0.6% | 1 | 2 | Rink owner |
+| Musical, one season as the star | large | 6 – 8 | both | $640,000 | $1,100,000 | $460,000 | +3.2% | 3 | 6 | Theatre owner |
+| Rock on the lake, two days | large | 6 – 8 | both | $550,000 | $920,000 | $370,000 | +2.7% | 3 | 5 | Festival boss |
+| Baseball stadium summer night | large | 7 – 8 | money | $1,300,000 | $3,200,000 | $1,900,000 | +0.7% | 2 | 2 | Club boss |
+| Song for the summer games | large | 7 – 8 | popularity | $920,000 | $1,100,000 | $180,000 | +6.3% | 3 | 9 | Minister of sport |
+| Halftime of the great final | large | 8 | popularity | $2,700,000 | $3,400,000 | $700,000 | +5.8% | 3 | 9 | Head of a TV network |
+| Free concert, a million people | large | 8 | both | $7,000,000 | $11,000,000 | $4,000,000 | +4% | 3 | 16 | Mayor |
 
 ## Sources
 
