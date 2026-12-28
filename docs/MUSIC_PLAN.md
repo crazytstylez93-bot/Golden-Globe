@@ -46,11 +46,58 @@ The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word f
 - Session 3 (v289): recording, the two lists, the money, **the small events, the boost, the automatic manager, the money of the socials**.
 - Session 4 (v290): tours, big events, the street side, rival labels, the conquest; the manager proposes the big ones.
 
+### 0.6 His second message, 28 December 2026 [DECIDED]
+
+His words: "Yes that's good, also for the clubs, I want like medium and large to be able floor, in skyscraper and also wealthy rooftop so I can chose between them (each one should focus on multiple but better kind of people and so suit better then) also the label when signing the label holding contract should chose up to three focus genres that can be combined and when chosing the first the other genres should highlight the the ones that fit. If we do collars with artists of fitting genres they get boosts and their singles (and if like 6 singles then an album) and albums get more popularity. Make sure you gave s good system for this. Aldo make dure you gave enough good track and album names per genre and when an artist releases a new single then give a small nicely made pop up to confirm or edit the name of the dingle or album. Also when hitting rewards they stay on the talent of the person profile and also before singles or albums if they hit gold, okay or diamond they get gold, plat or diamond LP or diamond before them so we can instantly see. Next to the stars/talent hunter tab we should have a label reputation tab with a reputation bar from -500 to +500 in knowledge and our outists and rewards and gold, plat or diamonds give us reputation. Wich brings us up in the global list and also here we have each gold, plat and Diamond one in a box with a colored by what is has gotten LP and the name of the artist and then the name of the track or album. Then under that listed rewards and then the rewards left and name of person and then manager and right side the date."
+
+**The number of artists** ("Yes that's good"): 3 without a Golden Ear building, 10 with a medium one, 20 with a large one.
+
+**Clubs (session 1).** Medium and large, each in three places; every place draws several kinds of guests, and those who suit it best spend more [PROPOSED]:
+
+| Place | Guests who suit it | Sounds that suit it |
+|-|-|-|
+| Ground floor | the street, students, tourists, dancers | hip-hop, trap and drill, Spanglish rap, reggaeton and dembow, corridos |
+| In a skyscraper | business people, politicians, lawyers, models | R&B, soul and jazz, house and electronic, pop, Latin |
+| Rooftop, wealthy districts only | film and sports stars, old money, influencers, investors | house and electronic, Afrobeats and dancehall, R&B, Latin |
+
+The place is chosen in the buy window (six cards: size × place), stands on the building and is never changed. A skyscraper needs a district with towers, a rooftop a wealthy one; the price rises with the place.
+
+**Focus genres of the label (session 1).** On the contract page of the holding: one to three of the ten genres. After the first choice the genres that fit it light up green; another one may be chosen all the same. The pairs that fit [PROPOSED] (both ways):
+
+| Genre | Fits |
+|-|-|
+| Hip-hop | trap and drill · Spanglish rap · R&B, soul and jazz · Afrobeats and dancehall |
+| Trap and drill | hip-hop · Spanglish rap · reggaeton and dembow · corridos |
+| Spanglish rap | hip-hop · trap and drill · reggaeton and dembow · corridos · Latin |
+| Reggaeton and dembow | Spanglish rap · Latin · trap and drill · Afrobeats and dancehall · house and electronic |
+| Latin | reggaeton and dembow · Spanglish rap · corridos · pop, rock and country |
+| Corridos | Spanglish rap · Latin · trap and drill · pop, rock and country |
+| R&B, soul and jazz | hip-hop · Afrobeats and dancehall · pop, rock and country · house and electronic |
+| Afrobeats and dancehall | R&B, soul and jazz · hip-hop · reggaeton and dembow · house and electronic |
+| House and electronic | Afrobeats and dancehall · reggaeton and dembow · R&B, soul and jazz · pop, rock and country |
+| Pop, rock and country | house and electronic · R&B, soul and jazz · Latin · corridos |
+
+An artist of a focus genre: a better chance for the hunters, quality +5, popularity +10 %. Three focus genres that all fit one another: +5 % on top. The focus can be changed when the contract is renewed.
+
+**Collabs, singles and albums (session 3).**
+- A collab of two artists whose genres fit: both get the boost of 0.1 (one step), the single +15 % popularity; the same genre +10 %; genres that do not fit 0 and a real chance to flop.
+- **Six singles make an album.** With six unreleased-as-album singles of one artist the button ALBUM lights up; the album takes the plays of its singles along, gets a new peak and +5 % for every collab on it with a fitting genre (at most +20 %). An album recorded whole stays possible.
+- Every song of the same pair makes the next better (chemistry, chapter 9).
+
+**Names (session 3).** For each of the ten genres at least 60 track names and 25 album names written out, plus parts that combine; a name is used once a game. They sound like the genre (Spanglish mixes the languages). When a song or an album is ready, a small, well made pop-up shows the cover, the artist and the proposed name: **RELEASE**, **another name**, or type your own.
+
+**Gold, platinum, diamond (session 3).** Before the name of a single or an album, in every list, stands its sign: a gold LP, a platinum LP or a diamond. Awards and records stay for good on the Talent tab of the person.
+
+**The page Label Reputation (session 2 the page, session 3 the records),** next to Talent Pool:
+- A bar from −500 to +500 at the top. It rises with artists signed, their rank, awards, gold (+), platinum (++) and diamond (+++); it falls with flops, artists who leave, a scandal, false streams found out. It decides our place in the world list of labels.
+- **The wall:** one box for every gold, platinum and diamond record: the LP in its colour, under it the artist and the name of the track or album.
+- **Under it the awards** as a list: the award on the left, the artist, the manager, the date on the right.
+
 ### 0.5 The check against the game (v284)
 
 - **Right:** the 94 cities are exactly the 94 of the game; 23 branches now, 25 after; the holdings and branches it names stand where it says; none of the 20 label names is used by another label or gang.
 - **The Path** has a chapter "Found all five holdings": keep it at any five, the sixth is a choice.
-- **Missing in the plan: how many artists the label can have.** Without a limit forty good ones would earn more than the rest of the game. [PROPOSED]: 3 without a Golden Ear building, 10 with a medium one, 20 with a large one. Asked; not answered yet.
+- **Missing in the plan: how many artists the label can have.** Without a limit forty good ones would earn more than the rest of the game. [PROPOSED]: 3 without a Golden Ear building, 10 with a medium one, 20 with a large one. **He agreed, 28 December 2026.**
 - **Everything that lifts at the same time** (signature holding +15%, the roster +25%, the artist at work +15%, the boost +50%): add them up, do not multiply, and measure before the numbers are fixed.
 - **Speed:** the Registry holds 26,000 people already; the 800 new ones come from a new late page of names, rule 25.
 

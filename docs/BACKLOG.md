@@ -461,4 +461,4 @@ Builds on what is there (one strength scale `man262`, job results v262–v265); 
 The whole plan with his two additions (goals behind a button, green and red; the War Room in a window of its own for the second monitor): **`docs/WAR_PLAN.md`**. **In two sessions** (v285, v286), before the music. Read its section 0 first.
 
 ## The music business: Santo Nero Record Label (the owner, 2026-12-27, Session 123) — PLAN CONFIRMED, NOT BUILT
-After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read its section 0 first: the boost by events, the manager who books them himself, money from socials. One question open: how many artists the label may have.
+After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read its section 0 first: the boost by events, the manager who books them himself, money from socials. Also in section 0: clubs in three places, focus genres, collabs, names, the page Label Reputation (28 December 2026).
