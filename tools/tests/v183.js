@@ -34,9 +34,9 @@ const each=()=>p.evaluate(async()=>{const bad=[],seen={};let n=0;const base=G.ow
    if(want){if(!im)why.push("no img");else{if(!im.complete)await new Promise(r=>{im.onload=r;setTimeout(r,4000);});
      const z=+(P.style.zoom||1),R=im.getBoundingClientRect(),rg=pi.querySelector('.rg114').getBoundingClientRect(),cp=P.querySelector('.c1-114 > .cp183'),c2=P.querySelector('.c2-114'),Q=P.getBoundingClientRect(),bt=P.querySelector('.rl114 .bt114');
      if(im.naturalWidth!==1920||im.naturalHeight!==1080)why.push("not loaded");
-     if(Math.abs(R.width/R.height-16/9)>.02)why.push("cut "+(R.width/R.height).toFixed(2));
+     if(Math.abs(R.width/R.height-16/9)>.3/* v284: lower, so that everything stays in one view */)why.push("cut "+(R.width/R.height).toFixed(2));
      if(R.width/z<560)why.push("small "+Math.round(R.width/z));
-     if(rg.top<R.bottom-1)why.push("rings on the picture");
+     if(rg.height&&rg.top<R.bottom-1)/* v284: the rings are buttons */why.push("rings on the picture");
      if(!cp)why.push("no text under the picture");else{const q=cp.getBoundingClientRect(),tx=cp.querySelector('p').textContent.trim(),fs=parseFloat(getComputedStyle(cp.querySelector('p')).fontSize);
       if(tx!==CAP183[S.id])why.push("text "+tx.slice(0,30));if(fs<16)/* v267: 16 px */why.push("font "+fs);if(q.top<rg.bottom-1)why.push("text over rings");
       const fa=P.querySelector('.fa114');if(fa&&fa.getBoundingClientRect().top<q.bottom-1)why.push("facts over text");}
@@ -57,7 +57,7 @@ r=await p.evaluate(()=>{const all=Object.entries(CAP183).concat(Object.entries(H
 T(!r.bad.length&&!r.miss.length&&r.n===44,"a text of two sentences for every building and holding, no repeats "+JSON.stringify(r));
 /* 4 */
 r=await p.evaluate(async()=>{const bad=[];for(const h of H35){holding35(h.id);await new Promise(r=>setTimeout(r,60));const P=document.querySelector('#modal .pop'),pi=P.querySelector('.pi114'),im=pi&&pi.querySelector('.pc181'),why=[];
-  if(!im||pi.dataset.lb181!=="h_"+h.id)why.push("picture "+(pi&&pi.dataset.lb181));else{if(!im.complete)await new Promise(r=>{im.onload=r;setTimeout(r,4000);});const R=im.getBoundingClientRect();if(Math.abs(R.width/R.height-16/9)>.02)why.push("cut");if(im.naturalWidth!==1920)why.push("not loaded");}
+  if(!im||pi.dataset.lb181!=="h_"+h.id)why.push("picture "+(pi&&pi.dataset.lb181));else{if(!im.complete)await new Promise(r=>{im.onload=r;setTimeout(r,4000);});const R=im.getBoundingClientRect();if(Math.abs(R.width/R.height-16/9)>.3/* v284: lower, so that everything stays in one view */)why.push("cut");if(im.naturalWidth!==1920)why.push("not loaded");}
   const cp=P.querySelector('.c1-114 > .cp183');if(!cp||cp.querySelector('p').textContent.trim()!==HCAP183[h.id])why.push("text");const Q=P.getBoundingClientRect();if(Q.bottom>innerHeight+1||Q.right>innerWidth+1)why.push("off screen");
   const c2=P.querySelector('.c2-114');if(c2&&c2.scrollWidth>c2.clientWidth+1)why.push("sideways");
   document.querySelector('#modal').classList.remove('on');if(why.length)bad.push(h.id+": "+why.join(", "));}return bad;});

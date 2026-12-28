@@ -462,3 +462,13 @@ The whole plan with his two additions (goals behind a button, green and red; the
 
 ## The music business: Santo Nero Record Label (the owner, 2026-12-27, Session 123) — PLAN CONFIRMED, NOT BUILT
 After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read its section 0 first: the boost by events, the manager who books them himself, money from socials. Also in section 0: clubs in three places, focus genres, collabs, names, the page Label Reputation (28 December 2026).
+
+## v285 (Session 123): the war, session 1
+
+- [x] Claims with Respect, Claimed Turf by gang, motor club and cartel.
+- [x] Declare war, goals of both sides behind a GOALS button (green done, red taken from us), exhaustion, the bar, letters, truce, peace, giving up, the last pop-up, history, rivals.
+- [x] Leaders by themselves, stars → actions at once, man → action → target → SEND → pay, allies.
+- [x] The War Room in its own window; the clock runs from it too.
+- [x] New look of the war screens; prompts for 70 pictures; a design with mock-ups for the music pages.
+- [ ] v286: the hunt, corner fights and driving a gang out, balance and the book of wars.
+- [ ] v287 to v290: the music, after his yes to the mock-ups.

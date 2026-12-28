@@ -93,6 +93,19 @@ An artist of a focus genre: a better chance for the hunters, quality +5, popular
 - **The wall:** one box for every gold, platinum and diamond record: the LP in its colour, under it the artist and the name of the track or album.
 - **Under it the awards** as a list: the award on the left, the artist, the manager, the date on the right.
 
+### 0.7 The new layout (his word, 28 December 2026: "the new music business panels you need a layout relook") [PROPOSED, waits for his yes]
+
+Mock-ups in `docs/reference/music/` (`label`, `reputation`, `talent`, `clubs`, `release`, `outcome_gold`), drawn at 2315 × 1331 with pictures the game already has. The names and sums in them are examples. The final pictures come from `docs/PICTURE_PROMPTS_WAR_MUSIC_2026.md` (groups C to F).
+
+- **One shape for every music page:** the tabs, then one wide picture banner with the name and at most three large numbers, then one toolbar line (drop-downs and a search field), then the lists. Name and state only; the rest in a hover or the ⓘ.
+- **The Label:** left THE ARTISTS (rank, face, name, genre and level, stars, money a month, ▲ ▼), right THE HITS (place, sign, name, artist, streams, money, ▲ ▼). OURS / EVERYONE on the toolbar.
+- **Label Reputation:** the bar −500 to +500 in the banner; THE WALL with a large LP a record (gold, platinum, diamond), the artist and the name; AWARDS as a list with the artist, the manager and the date.
+- **The Talent tab of a person:** the banner holds the face, the stars, the LPs and the boost with ⏳ days; under it RECORD, COLLAB, TOUR, CLUB NIGHT, EVENTS ▾; three columns: the money, songs and albums, around the star (entourage and fan cities).
+- **Club chooser:** six photo cards (medium and large × ground floor, skyscraper, rooftop) with price, guests, genres and the money a month; a district drop-down; a place that does not exist in that district is grey with its reason on the button.
+- **The branch file** keeps the building file of the game (rail left, rooms as buttons), with the picture of the branch on top.
+- **Pop-ups:** the shape of the war (`sh285`): a large picture left with the big word on it (GOLD, FLOP, SIGNED), four number cards right, one gold button. A release shows the cover, the artist, the name with 🎲 another name and ✏️ type your own.
+- **Colours:** green, yellow, orange, red as everywhere; the only new material is the metal of the LPs.
+
 ### 0.5 The check against the game (v284)
 
 - **Right:** the 94 cities are exactly the 94 of the game; 23 branches now, 25 after; the holdings and branches it names stand where it says; none of the 20 label names is used by another label or gang.

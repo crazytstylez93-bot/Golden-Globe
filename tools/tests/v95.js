@@ -42,7 +42,7 @@ ok(r.row&&r.card&&r.i>=1&&r.gone,"the lead shows ✨ in the list and on the card
 /* 5. raids in the war */
 r=await p.evaluate(()=>{const T=reg94().find(T=>T.dist&&!T.away&&org94(T).kind==="gang"&&!lock92(T).length&&!planOf92(T.id));const o=org94(T);addRel82(o,-200);const key=T.dist+"|"+T.org,d0=G.dmg[key]||0,L=[];
 	end92({id:"x95r",t:T.id,crew:[],vd:[],rl:[]},T,"ok",1000,L);const d1=G.dmg[key]||0;const L2=[],T2=reg94().find(x=>x.dist&&!x.away&&x.org!==T.org&&org94(x).kind==="gang"&&!foe95(org94(x)));const k2=T2.dist+"|"+T2.org,e0=G.dmg[k2]||0;
-	end92({id:"x95s",t:T2.id,crew:[],vd:[],rl:[]},T2,"ok",1000,L2);const e1=G.dmg[k2]||0;manage("under","Street War");const s=$("#v-under .rd95s"),b=s&&s.querySelector("[data-rd95]");const o2={foe:foe95(o),dd:d1-d0,line:L.some(x=>/at war/i.test(x)),other:L2.some(x=>/at war/i.test(x)),strip:!!s,btn:!!b};
+	end92({id:"x95s",t:T2.id,crew:[],vd:[],rl:[]},T2,"ok",1000,L2);const e1=G.dmg[k2]||0;manage("under","Street War");const s=$("#v-under .rd95s"),b=s&&s.querySelector("[data-rd95]");const o2={foe:foe95(o),dd:d1-d0,line:L.some(x=>/are our enemies/i.test(x)),other:L2.some(x=>/are our enemies/i.test(x)),strip:!!s,btn:!!b};
 	if(b){const id=b.dataset.rd95;b.click();o2.open=!!$("#modal.on .pl94p");o2.tab=G.ui.tab;o2.same=HSBY92[id]&&HSBY92[id].raid&&foe95(org94(HSBY92[id]));$("#modal").classList.toggle("on",false);}return o2;});
 console.log(JSON.stringify(r));ok(r.foe&&r.dd>=1.5&&r.line&&!r.other,"a raid on an enemy costs them their grip on the district (damage +"+r.dd+"); a raid on a gang we are not at war with does not");
 ok(r.strip&&r.btn&&r.open&&r.tab==="missions"&&r.same,"Underworld › Street War: 🗡️ RAID OUR ENEMIES opens the plan of an enemy's place");

@@ -1,6 +1,6 @@
 # The war plan (War · War Room · Claimed Turf)
 
-The owner's plan, second edition, 27 December 2026 (his file `WAR_ROOM_PLAN_1.docx`), word for word below. **Nothing of it is built.** It is built only on his word, in the five versions of its section 12. It replaces the short idea THE WAR in `docs/COMBAT_PLAN.md`.
+The owner's plan, second edition, 27 December 2026 (his file `WAR_ROOM_PLAN_1.docx`), word for word below. **Built: versions 1 and 2 of section 12 (v285, 28 December 2026). Not built yet: versions 3, 4 and 5 (v286).** It replaces the short idea THE WAR in `docs/COMBAT_PLAN.md`.
 
 ## 0. What came after the plan (read this first; it wins over the text below)
 
@@ -31,6 +31,13 @@ The owner's plan, second edition, 27 December 2026 (his file `WAR_ROOM_PLAN_1.do
 ---
 
 Golden Globe · the full plan for the chat that builds it · second edition, 27 December 2026
+
+### Built in v285 (session 1), and what was measured
+
+- **Built:** claims and Claimed Turf, Ongoing Wars, the War Room with the two GOALS buttons, declare, goals of both sides, points, exhaustion, the bar, letters, truce, peace with terms, full offer, giving up, the last pop-up, the history, rivals and the year of rest; leaders by themselves, stars, five clicks, the police, name and skill, allies; the War Room in its own window.
+- **Paying against fighting (v284, 240 days, `tools/tests/balance.js`):** paying was nearly always the choice: 12 threats of 12 paid in a middle game, 21 of 26 in a large one, one attack held and two that struck. In a declared war nobody can be paid off: only a letter, a truce or peace ends it.
+- **Respect:** 2.3 a month is slow for a war of 18. So a goal that is done gives some back: corner 0.5, place and lieutenant 1, commander 2, boss 4; a full win 8, a win by peace 4 [PROPOSED].
+- **Not built, still an idea in this plan:** claims as a colouring of the map; a claimed place 5 points harder; a CLAIM button on the file of a place or a person (it stands on the corner, on the gang and on Claimed Turf).
 
 ## 1. For the chat that reads this
 

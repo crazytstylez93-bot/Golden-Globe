@@ -20,7 +20,7 @@ await p.evaluate(()=>{G.cash+=5e7;G.dirty+=5e6;G.rep.respect=20;window.alert0=al
 /* 1. the tabs and the old names */
 r=await p.evaluate(()=>({u:MERGE26.under.map(m=>m[0]+":"+m[1].join(",")).join(" / "),f:SUBS.fin.join("|"),pl:(MERGE26.fin.find(m=>m[0]==="The Plug")||[0,[]])[1].join(","),fam:MERGE26.crew.find(m=>m[0]==="Family")[1].join(","),rec:MERGE26.crew.find(m=>m[0]==="Recruiting")[1].join(","),
 	tut:["under|Streets","under|Meeting Rooms","fin|The Plug","crew|Recruiting","crew|People"].every(k=>!!TUTOR[k])}));
-ok(r.u==="Streets:Criminal Organisation Ranking,Street Gang Rankings,Motor Club Rankings,Street War,Connections Board / Meeting Rooms:The Table,Kingpins,Motor Clubs,Ears","Underworld = Streets (three rankings, Street War, Connections Board) · Meeting Rooms (v207: Ears) — "+r.u);
+ok(r.u==="Streets:Criminal Organisation Ranking,Street Gang Rankings,Motor Club Rankings,Street War,Connections Board / War:Ongoing Wars,War Room,Claimed Turf / Meeting Rooms:The Table,Kingpins,Motor Clubs,Ears","Underworld = Streets (three rankings, Street War, Connections Board) · Meeting Rooms (v207: Ears) — "+r.u);
 ok(r.f.split("|")[1]==="The Plug"&&r.pl==="The Plug,Deal Book,Trade Deals","Finances › The Plug = The Plug · Deal Book · Trade Deals, right after The Books — "+r.f);
 ok(/Hearts,Ambitious(,Parish Families)?(,Next Generation)?$/.test(r.fam),"Ambitious stands behind Hearts in Family (v88: Parish Families, v230: Next Generation last) — "+r.fam);
 ok(/^Recruit,The List,Prison List,By Job,Recruit Well,Affiliates,Gang Crews,Lawyers,Specialists,Professionals,Poaching$/.test(r.rec),"Recruiting = Recruit (v103: The List · Prison List chips, the Well folded in) · By Job (v133) · Affiliates · Gang Crews · Lawyers · Specialists · Professionals — "+r.rec);ok(r.tut,"every moved page has its tutorial");
@@ -155,7 +155,7 @@ ok(r.v&&r.ord===nOrd&&r.end,"an old save loads by itself: v82 state made, runnin
 await p.evaluate(()=>showTab("under"));await p.waitForTimeout(400);r=await where();ok(r.startsWith("under|Streets"),"… and a save that stood on Who's Who opens on Streets — "+r);
 for(let i=0;i<3;i++)await days(10);ok(true,"30 more days run on the old save");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);mw.on('pageerror',e=>errs.push("MAPWIN "+e.message));await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&document.querySelector("#tabs button"));await mw.waitForTimeout(1800);
-r=await mw.evaluate(()=>({u:SUBS.under.join("|"),cmd:typeof CMDS.act82,v:!!G.v82}));ok(r.u==="Streets|Meeting Rooms"&&r.v,"the map window knows the new tabs");
+r=await mw.evaluate(()=>({u:SUBS.under.join("|"),cmd:typeof CMDS.act82,v:!!G.v82}));ok(r.u==="Streets|War|Meeting Rooms"&&r.v,"the map window knows the new tabs");
 await mw.evaluate(()=>manage("under","Affiliates"));await p.waitForTimeout(900);r=await where();ok(r==="crew|Recruiting|Affiliates","an old link from the map window opens Recruiting › Affiliates on the main screen — "+r);
 r=await p.evaluate(()=>typeof CMDS.act82);ok(r==="function","map-window actions go through CMDS.act82");
 console.log(errs.length?"PAGE ERRORS "+errs.slice(0,5).join(" || "):"no page errors");
