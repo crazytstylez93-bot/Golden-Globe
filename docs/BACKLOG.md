@@ -482,6 +482,10 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v297 college with three schools, who pays and in whose name; the older faults (v31, v72, v76, v85, v142, v227, v230).
 - [x] v299 small faults and speed; v300 paying with dirty money.
 - [x] v301 the bought officials, part one (`docs/DOUBLE_PLAN.md`).
+- [x] v304 the FLIP windows alive: light, paintings, sounds, the seal.
+- [ ] v305 this look over the whole game: tabs, sub-tabs, pop-ups, hovers, buttons, the file of a person (gang, cartel, normal, law, politician, star each a little different) and of a place.
+- [ ] v306 Entertainment Business more glamorous.
+- [ ] Older tests that fail in the same lines on v284 (out of date or a small fault, to look at one by one): v161, v164, v165, v191, v192, v194, v235, v71.
 - [x] v303 FLIP: one window from his four sketches, REMIND in three ways, LET THEM GO asks first, the ledger with OPEN on every line, a contact of ours for more news.
 - [x] v302 part two: found out (threatened, beaten, abducted, killed), the pop-ups, the case on their contacts, "I want out", a cover, wrong information and the ambush, protection in three steps, three contacts in one city, our own officials who talk to them. The mark `u` on used information (v301) gets its consequences.
 - [ ] The big test (stopped after 18 tests on his word, 15 passed): `v41` (Europe turns red), `v38` (three counts of upgrades), `v47` (a building sign under the clock bar), `v118b` (five trees do not fit one view), `v81` (hover of a template box) to look at; then the merge of v285 and later.

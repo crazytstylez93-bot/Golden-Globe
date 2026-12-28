@@ -1065,3 +1065,5 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v298 — 4,914 more people abroad** (Europe 5,000, Asia 3,000, Africa and South America 2,500, Oceania 1,200), 1,481 officials of the lower ranks; city lists and Bribes & Law by country (`docs/PEOPLE.md`).
 
 **v299 — small faults and speed:** pages open two to six times faster; no CSS rule with `:has()` on a general element.
+
+**v300 — paying with dirty money:** the deal sheet with the bar clean / dirty, the chance to be found out, nine ways to hide it, the list under Dirty Cash (`python3 tools/codemap.py v300`).
