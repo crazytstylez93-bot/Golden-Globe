@@ -13,14 +13,14 @@ const shut=()=>p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.in
 /* 1. the Organigram */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));manage("crew","Organigram");await w(700);const L=$("#v-crew .lr107");if(!L)return {no:1};
 	const heads=[...L.querySelectorAll(":scope>.lc107>.lh107,:scope>.lc107 .lh107")].map(x=>x.textContent.trim().toUpperCase());
-	const capos=L.querySelectorAll(".cp107 .hn26").length,cap=[...L.querySelectorAll(".cp107 .hn26")].map(x=>x.textContent).join("|");
+	const capos=L.querySelectorAll(".tr308 .cc308>.hn26:not(.add43c)").length,cap=[...L.querySelectorAll(".tr308 .cc308>.hn26:not(.add43c)")].map(x=>x.textContent).join("|");
 	const tg=L.querySelectorAll("[data-tg107]").length,br=L.querySelectorAll(".br107 .bc107").length;
-	const b=L.querySelector(".cp107 .hn26>b"),cs=b&&getComputedStyle(b);const wrap=b?b.scrollWidth<=b.clientWidth+1:false;
+	const b=L.querySelector(".tr308 .cc308 .hn26>b"),cs=b&&getComputedStyle(b);const wrap=b?b.scrollWidth<=b.clientWidth+1:false;
 	return {heads,capos,cap,tg,br,seats:G.v43c.capo.length,c0:G.v43c.capo[0].c,wrap};});
 T(!r.no,"the Organigram draws the v107 tiers");
-T(r.heads&&/POPE/.test(r.heads[0])&&/COUNCIL/.test(r.heads[1])&&/CAPO/.test(r.heads[2])&&/MADE/.test(r.heads[3])&&/BRANCH/.test(r.heads[4]),"the order: Pope · Council · Capos · Made men · Branches ("+(r.heads||[]).join(" · ")+")");
+T(r.heads&&/POPE/.test(r.heads[0])&&/COUNCIL/.test(r.heads[1])&&r.heads.some(h=>/BRANCH/.test(h)),"the order: Pope · Council · the tree · the Branches ("+(r.heads||[]).join(" · ")+")");
 T(r.seats===1&&r.c0==="California","one capo seat: California ("+r.seats+", "+r.c0+")");T(/California/i.test(r.cap),"its card reads Capo California");T(r.wrap,"the capo's title is not cut off");
-T(r.tg>=4,"− / ＋ sit between the tiers ("+r.tg+")");T(r.br>=4,"the branches stand in columns ("+r.br+")");
+T(r.tg>=3,"− / ＋ sit between the tiers ("+r.tg+")");T(r.br>=4,"the branches stand in columns ("+r.br+")");
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));const t=$('#v-crew [data-tg107]');const n0=$$("#v-crew .lr107 .hn26").length;t.click();await w(500);
 	const n1=$$("#v-crew .lr107 .hn26").length;const t2=$('#v-crew [data-tg107]');t2.click();await w(500);return {n0,n1,n2:$$("#v-crew .lr107 .hn26").length};});
 T(r.n1<r.n0&&r.n2===r.n0,"− folds the tiers after it and ＋ opens them again ("+r.n0+" → "+r.n1+" → "+r.n2+")");

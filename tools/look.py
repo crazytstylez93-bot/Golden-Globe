@@ -15,7 +15,7 @@ MARK = '/* v272: the look in one list */'
 # gold stays gold here: chosen, hovered, the button that acts
 MAIN = re.compile(r':hover|:focus|:active|checked|aria-(selected|pressed|current)|\.(on|sel|cur|act|active|me|now|gold|gold\d+|gd|gd\d+|g|buy|fav|best|pick|picked|hl\d+|open|run|ask|won|main|go|yes|top|top1|don|boss|luis|pt104|mine|us|own|ours|lit|nx|star|won|crest47|tl)\b|#path59|#tabs|#crest')
 # painted shows, cards and medals keep their own frames (v112, v181, v182, v245 to v260)
-SHOW = re.compile(r'[a-z](112|113b|181|182|245|246|250|251|254|255|256|257|258|259|260|304|305|306|307)\b|p-reward')
+SHOW = re.compile(r'[a-z](112|113b|181|182|245|246|250|251|254|255|256|257|258|259|260|304|305|306|307|308)\b|p-reward')
 # medals, ranks and the best branches: the colour is the medal
 METAL = re.compile(r'md212|mc212|be239|\.bd83\.r|\.so110\{?$|\.bt114\.g114\{?$')
 # a border colour set by a second class on the same thing is a state (waiting, vacant, the second rank): it keeps its meaning

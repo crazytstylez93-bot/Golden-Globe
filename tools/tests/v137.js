@@ -73,7 +73,7 @@ T(r.refused&&r.took&&!r.second,"… taken without cash, 1 kg; while that buy is 
 
 console.log("4. the split with crews, ranks and renta; fentanyl's kilo");const LV3=await p.evaluate(()=>LVLB24[2]);
 r=await p.evaluate(()=>{const o={};G.lines=G.lines||[];const d=LA_OWN()[0].dist;G.lines.push({id:"L137",prod:"coke",pur:1,tier:0,dist:d,crew:[],earned:0},{id:"F137",prod:"fent",pur:0,tier:0,dist:d,crew:[],earned:0});const S0=G.sc24;S0.crews.push({id:"c137",dist:d,line:"L137",prod:"coke",pur:1,tier:0,hustler:"x",dealers:[]});
-	o.rr=rentaRate(d);const A=split137("coke",0,3,24000,0);o.A=A;S0.crews[S0.crews.length-1].lvl=3;o.L=split137("coke",0,3,24000,0);S0.crews[S0.crews.length-1].lvl=1;const nm=G.crew[0];S0.lt[d]=nm;const B=split137("coke",0,3,24000,0);o.B=B;delete S0.lt[d];
+	o.rr=rentaRate(d);const A=split137("coke",0,3,24000,0);o.A=A;S0.crews[S0.crews.length-1].lvl=3;o.L=split137("coke",0,3,24000,0);S0.crews[S0.crews.length-1].lvl=1;const nm=G.crew.find(n=>n!=="Luis Virelli"&&!Object.values(S0.lt||{}).includes(n))||"Tony Russo";if(!G.crew.includes(nm))G.crew.push(nm);S0.lt[d]=nm;const B=split137("coke",0,3,24000,0);o.B=B;delete S0.lt[d];
 	o.txt=sp137({side:"buy",prod:"coke",tier:0,taste:1,cities:[]},6,24000);o.raw=o.txt;o.txt=o.txt.replace(/<[^>]+>/g," ");o.sell=sp137({side:"sell",prod:"qp",tier:0,cities:[]},5,40000).replace(/<[^>]+>/g," ");
 	o.need=needWk25({line:"F137"});o.pk=[0,1,2,3].map(pillKg137);const F=split137("fent",0,1,20000,0);o.F=F;S0.crews=S0.crews.filter(c=>c.id!=="c137");G.lines=G.lines.filter(l=>l.id!=="L137"&&l.id!=="F137");return o;});
 T(r.A.n===1&&r.A.pur===1&&r.A.cap===3&&r.A.street===3*140000,"the street pays for the cut our crews sell (one crew at the second purity: "+r.A.street+" for 3 kg)");

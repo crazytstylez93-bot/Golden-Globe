@@ -125,15 +125,11 @@ ok(r.sub==="Social life"&&r.grid>=28&&r.months===12&&r.up,"Social life › Calen
 
 /* 10. the Organigram: made men */
 await go("crew","Organigram");await p.waitForTimeout(400);
-r=await p.evaluate(()=>{const v=$("#v-crew"),o=v.querySelector(".ops26");return {t:o.querySelector(".opl26").innerText.replace(/\s+/g," "),men:o.querySelectorAll(".mm81").length,not:o.querySelectorAll(".hn26.op").length,btn:o.querySelectorAll("[data-capo81]").length,made:Object.keys(G.made).filter(n=>G.crew.includes(n)).length,pa:v.querySelector(".pa26").getBoundingClientRect().bottom,vb:v.getBoundingClientRect().bottom};});
-ok(/MADE MEN/.test(r.t)&&!/SOLDIERS/.test(r.t)&&r.not===0,"the bottom row reads MADE MEN: no soldiers, nobody who is not sworn ("+r.t+")");ok(r.men===r.made&&r.btn===r.men&&r.men>0,"every sworn man without a seat stands there with ⬆ CAPO ("+r.men+")");ok(await over()<=2&&r.vb-r.pa<90,"the Organigram is one view and the parchment runs down to the bottom");
-r=await p.evaluate(async()=>{const W=ms=>new Promise(z=>setTimeout(z,ms));$("#v-crew [data-mm81]").click();await W(450);const c=$("#v-crew .opr26").hidden,b1=$("#v-crew [data-mm81]").textContent;$("#v-crew [data-mm81]").click();await W(450);return {c,b1,o:!$("#v-crew .opr26").hidden,b2:$("#v-crew [data-mm81]").textContent};});
-ok(r.c&&r.b1==="＋"&&r.o&&r.b2==="−","the − beside MADE MEN closes the row and ＋ opens it again");
-r=await p.evaluate(async()=>{const W=ms=>new Promise(z=>setTimeout(z,ms)),c0=capos43c().length,b=$("#v-crew [data-capo81]"),n=b.dataset.capo81;b.click();await W(600);const c1=capos43c().length,is=capos43c().some(s=>s.n===n),left=!$('#v-crew [data-capo81="'+n.replace(/"/g,'\\"')+'"]');
-	/* v129, golden rule 26: a man who is not sworn is sworn in at the seat; then the seat is taken away again */
-	const not=G.crew.find(x=>x!=="Luis Virelli"&&!G.made[x]&&!(G.crewState[x]&&G.crewState[x].st!=="idle"));G.v43c.capo.push({n:"",c:""});const i=G.v43c.capo.length-1;ACT43C.capo(i,not);const word=G.v43c.capo[i].n===not&&!!G.made[not];G.v43c.capo.splice(i,1);delete G.made[not];
-	return {c0,c1,is,left,word};});
-ok(r.c1===r.c0+1&&r.is&&r.left,"⬆ CAPO seats the made man as a capo at once");ok(r.word,"my rule first (v129): a man who is not sworn takes a capo seat and is sworn in there");
+/* v308: the made men stand in the tree under their capo, or wait below it */
+r=await p.evaluate(()=>{const v=$("#v-crew"),made=Object.keys(G.made).filter(n=>G.crew.includes(n)&&n!=="Luis Virelli"),t=v.textContent;return {made:made.length,see:made.filter(n=>t.includes(short22(n))).length,old:v.querySelectorAll(".ops26,[data-capo81]").length,pa:v.querySelector(".pa26").getBoundingClientRect().bottom,vb:v.getBoundingClientRect().bottom};});
+ok(r.made>0&&r.see===r.made&&!r.old,"every sworn man stands on the tree page ("+r.see+" of "+r.made+")");ok(await over()<=2&&r.vb-r.pa<90,"the Organigram is one view and the parchment runs down to the bottom");
+r=await p.evaluate(()=>{const not=G.crew.find(x=>x!=="Luis Virelli"&&!G.made[x]&&!(G.crewState[x]&&G.crewState[x].st!=="idle"));G.v43c.capo.push({n:"",c:""});const i=G.v43c.capo.length-1;ACT43C.capo(i,not);const word=G.v43c.capo[i].n===not&&!!G.made[not];G.v43c.capo.splice(i,1);delete G.made[not];return {word};});
+ok(r.word,"my rule first (v129): a man who is not sworn takes a capo seat and is sworn in there");
 
 /* 11. Street Crews by crew type */
 await p.evaluate(()=>{try{v10Buy(V10V[0].id);}catch(e){}/* v268: no trap house at the start: buy the first one */const d=DISTRICTS.find(x=>x.id==="sla"),s=SPECS.filter(s=>s.k==="trap"&&s.grp==="b17").sort((a,b)=>specCost(a,d)-specCost(b,d))[0];G.dirty+=2e6;buyBuilding(s.id,"sla");const o=G.own[G.own.length-1];o.ready=0;try{dayTick(Math.floor(G.t));}catch(e){}});

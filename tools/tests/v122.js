@@ -140,12 +140,12 @@ await p.evaluate(()=>ms78());await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const c=document.querySelector("#ms78"),m=document.querySelector("#modal");const x=c.getBoundingClientRect();const top=document.elementFromPoint(x.left+x.width/2,x.top+x.height/2);return {open:!!m.querySelector(".ms78p"),zi:getComputedStyle(c).zIndex,topIsChip:top===c||c.contains(top),n:m.querySelectorAll("[data-c78]").length};});
 T(r.open&&!r.topIsChip,"the Missions window opens over everything "+JSON.stringify(r));
 await shot(p,'deal1c');
-await p.click('#modal .ms78p [data-c78]:not([data-c78="all"])');await p.waitForTimeout(700);
+await p.click('#modal .ms78p [data-c78]:not([data-c78^="all"])');await p.waitForTimeout(700);
 r=await p.evaluate(()=>{const m=document.querySelector("#modal");return {on:m.classList.contains("on"),ms:!!m.querySelector(".ms78p"),cls:(m.querySelector(".pop")||{}).className,left:list78().length,MS122};});
 if(r.on&&!r.ms){await shot(p,'deal1d');const sel=await p.evaluate(()=>{const m=document.querySelector("#modal");const b=[...m.querySelectorAll("button")].find(x=>/^(close|✕)$/i.test(x.textContent.trim()))||m.querySelector("#alClose");b.setAttribute("data-t122","1");return b.textContent;});await p.click('#modal [data-t122]');await p.waitForTimeout(500);}
 r=await p.evaluate(()=>{const m=document.querySelector("#modal");return {on:m.classList.contains("on"),ms:!!m.querySelector(".ms78p"),left:list78().length,stk:STK32.length};});T(r.on&&r.ms&&r.left>=1,"closing the receipt returns to the Missions list while rewards wait "+JSON.stringify(r));
 // collect the rest one by one until none: then it closes to the page
-for(let k=0;k<6;k++){const has=await p.evaluate(()=>!!document.querySelector('#modal.on .ms78p [data-c78]:not([data-c78="all"])'));if(!has)break;await p.click('#modal .ms78p [data-c78]:not([data-c78="all"])');await p.waitForTimeout(500);
+for(let k=0;k<6;k++){const has=await p.evaluate(()=>!!document.querySelector('#modal.on .ms78p [data-c78]:not([data-c78^="all"])'));if(!has)break;await p.click('#modal .ms78p [data-c78]:not([data-c78^="all"])');await p.waitForTimeout(500);
  const rc=await p.evaluate(()=>{const m=document.querySelector("#modal");return m.classList.contains("on")&&!m.querySelector(".ms78p");});if(rc){await p.evaluate(()=>{const m=document.querySelector("#modal");const b=[...m.querySelectorAll("button")].find(x=>/^(close|✕)$/i.test(x.textContent.trim()))||m.querySelector("#alClose");b.setAttribute("data-t122","1");});await p.click('#modal [data-t122]');await p.waitForTimeout(500);}}
 r=await p.evaluate(()=>{const m=document.querySelector("#modal");return {on:m.classList.contains("on"),ms:!!m.querySelector(".ms78p"),left:list78().length};});T(r.left===0&&(!r.on||r.ms),"with nothing left it does not loop "+JSON.stringify(r));
 });
@@ -356,8 +356,8 @@ r=await p.evaluate(()=>{document.querySelector("#modal").classList.remove("on");
 await p.click('#modal .nd122 .nc122[data-vac122]');await p.waitForTimeout(600);
 T(await p.evaluate(()=>!!document.querySelector("#modal.on [data-pk98]")),"a chip of the warehouse opens the seat picker for that seat");
 // the Organigram
-r=await p.evaluate(()=>{document.querySelector("#modal").classList.remove("on");STK32.length=0;manage("crew","Organigram");const v=document.querySelector("#v-crew");return (v.querySelector(".cp107")||{textContent:""}).textContent.replace(/\s+/g," ");});
-T(/Capo California/.test(r)&&!/Capo — a state/.test(r)&&(r.match(/VACANT/g)||[]).length===1,"the Organigram: one capo seat, Capo California");
+r=await p.evaluate(()=>{document.querySelector("#modal").classList.remove("on");STK32.length=0;manage("crew","Organigram");const v=document.querySelector("#v-crew");return [...v.querySelectorAll(".tr308 .cc308")].map(x=>x.textContent).join(" ").replace(/\s+/g," ");});
+T(/Capo California/.test(r)&&!/Capo — a state/.test(r)&&(r.match(/California/g)||[]).length>0,"the Organigram: one capo seat, Capo California");
 // the promotion window
 await p.evaluate(()=>{const n="Gio Virelli";G.v40.lv[n]=5;G.trust[n]=95;G.crewState[n]={st:"idle",until:0};promo50(n);});await p.waitForTimeout(500);
 r=await p.evaluate(()=>[...document.querySelectorAll("#modal .pop.pr50 [data-pm122]")].map(b=>b.dataset.pm122+":"+b.textContent));

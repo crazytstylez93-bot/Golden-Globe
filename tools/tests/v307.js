@@ -43,7 +43,7 @@ const { chromium } = require('playwright');
   t('every corner crew is a row that opens; SCOUT opens the plan with its own name', g.rows && g.pop && g.plan, g);
   t('scouts bring what you asked for: people, houses, or watched corners for 30 days', g.ppl && g.ppl[0] >= 1 && g.ppl[1] === 0 && g.loc[0] === 0 && g.loc[1] >= 1 && g.cor >= 1 && g.later === false && g.txt, g);
   const c = await p.evaluate(async () => {
-    const W = m => new Promise(r => setTimeout(r, m)), o = {}, cs = pcAll120().slice(0, 3); G.brief = { m: "Nov", items: cs.map(c => ({ ic: "🏙️", k: "need", t: c + " · Appoint a City Crown.", b: ["Appoint", "sd", "appoint", c] })) }; NC64.k = ""; renderAll();
+    const W = m => new Promise(r => setTimeout(r, m)), o = {}, cs = pcAll120().slice(0, 3); cs.forEach((c, i) => G.own.push(Object.assign({}, G.own[0], { id: "t307" + i, dist: city90(c).units[0] }))); G.brief = { m: "Nov", items: cs.map(c => ({ ic: "🏙️", k: "need", t: c + " · Appoint a City Crown.", b: ["Appoint", "sd", "appoint", c] })) }; NC64.k = ""; renderAll();
     const L = needsAll64(), x = L.filter(x => /🏙️/.test(x.id)); o.n = x.length; o.t = x[0] && x[0].t; o.it = items117(x[0]).map(i => i.t || i.n || JSON.stringify(i).slice(0, 80)); const ids = L.map(x => x.id); o.dup = ids.length - new Set(ids).size; go117(items117(x[0])[1].go); await W(300); o.pop = $("#modal .st98") ? $("#modal .hd62").textContent.replace(/\s+/g, " ") : ""; o.c = cs[1]; $("#modal").classList.remove("on"); return o; });
   t('three cities without a crown are one alert with three rows, each to its own picker', c.n === 1 && c.t === "3 cities have no City Crown" && c.it.length === 3 && !c.dup && c.pop.includes("City Crown — " + c.c), c);
   const m = await p.evaluate(async () => {

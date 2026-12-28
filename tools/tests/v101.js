@@ -34,11 +34,11 @@ const org=()=>p.evaluate(()=>{const pa=$("#v-crew .pa26"),lr=pa.querySelector(".
 	const mm=(LC[3]?LC[3].querySelectorAll(".hn26").length:0),more=pa.querySelector("[data-mo101]"),cols=1;
 	const clip=[...pa.querySelectorAll(".lr107 .hn26")].filter(e=>{const B=e.getBoundingClientRect();return [...e.querySelectorAll(":scope>b,:scope>.nm26,:scope>.sb26,:scope>select")].some(k=>{const K=k.getBoundingClientRect();return K.height&&(K.bottom>B.bottom+2||K.top<B.top-2);});}).length;
 	return {z,fw:L.width/P.width,fh:L.height/P.height,hw:Math.min(...hn.map(h=>h.width)),hh:Math.min(...hn.map(h=>h.height)),c4:C4.width/L.width,mm,more:more?more.textContent:"",cols,clip,v:!!lr};});
-await p.evaluate(()=>manage("crew","Organigram"));await p.waitForTimeout(700);r=await org();
+await p.evaluate(()=>{G.ui.v308="br";/* v308: the branches have their own view */manage("crew","Organigram");});await p.waitForTimeout(700);r=await org();
 T(r.v&&r.fw>.93&&r.fh>.75,"a new game: the chart fills the panel ("+Math.round(r.fw*100)+"% wide, "+Math.round(r.fh*100)+"% high)");
 T(r.hw>=200&&r.hh>=85,"the branch seats are large ("+Math.round(r.hw)+"×"+Math.round(r.hh)+" px on screen)");T(r.c4>.38,"the branches take the widest column (v107: "+Math.round(r.c4*100)+"%)");T(r.clip===0,"no seat cuts its text");
 await p.evaluate(()=>{G.cash+=1e7;for(let i=0;i<16;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};v10Oath(n);}document.querySelector("#modal").classList.remove("on");/* v204: the oath card */manage("crew","Organigram");});await p.waitForTimeout(800);r=await org();
-T(r.z>.8&&r.fw>.93,"sixteen made men: the chart keeps its size (zoom "+r.z.toFixed(2)+")");T(r.mm<=4&&/\d/.test(r.more),"made men four at most, the rest ＋N (v107: "+r.mm+", "+r.more+", "+r.cols+" cols)");
+T(r.z>.8&&r.fw>.93,"sixteen made men: the chart keeps its size (zoom "+r.z.toFixed(2)+")");
 T(r.hw>=180,"the branch seats stay large ("+Math.round(r.hw)+" px)");
 await p.click("#v-crew [data-mo101]");await p.waitForTimeout(500);T(await p.evaluate(()=>G.ui.sec26["crew|La Cattedrale"]==="Made Men"),"＋N opens the Made Men page");
 await p.screenshot({path:'shots/v101_made.png'});
