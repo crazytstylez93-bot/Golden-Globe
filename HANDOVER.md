@@ -1,4 +1,4 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v284; v285 to v301 are on the work branch**; the full battery is due for v261 to v301)
+# Golden Globe — Handover (after Session 123; **`main` holds v304**; the large battery ran for v261 to v301 only in part, see `docs/SESSION_NOTES.md`)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -22,7 +22,7 @@
 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
-**The full battery ran for v236 to v260; it is due for v261 to v301, before the merge.** v281 to v301: own tests and those of what changed (`docs/SESSION_NOTES.md`).
+**The full battery ran for v236 to v260;** for v301 it ran 190 of 287 tests (stopped: he finds checking too slow). Since v281: own tests and those of what changed.
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
