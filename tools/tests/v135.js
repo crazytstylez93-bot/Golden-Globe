@@ -13,7 +13,7 @@ await shut();let r;
 await p.evaluate(()=>{window.own135=k=>{const F0=fill135(),f=L=>L.filter(x=>x.id.includes("135"+k+"_"));return {ok:F0.ok,list:f(F0.list),pro:f(F0.pro),sp:f(F0.sp),law:f(F0.law),byCity:F0.byCity};};});
 
 console.log("1. the tables");
-r=await p.evaluate(()=>{const o={},K=Object.keys(LATE135),L=[].concat(...K.map(k=>LATE135[k].l));o.cult=K.length;o.sur=L.length;o.uniq=new Set(L).size;
+r=await p.evaluate(()=>{const o={},K=Object.keys(LATE135).filter(k=>!LATE135[k].lg)/* v298 brought pages of its own */,L=[].concat(...K.map(k=>LATE135[k].l));o.cult=K.length;o.sur=L.length;o.uniq=new Set(L).size;
 	o.first=K.every(k=>LATE135[k].m.length===20&&LATE135[k].f.length===20&&LATE135[k].fx.length>=5&&LATE135[k].fx.every(n=>LATE135[k].f.includes(n)));
 	o.fx=K.every(k=>LATE135[k].fx.every(n=>gender53(n+" Zz")==="f")&&LATE135[k].m.every(n=>gender53(n+" Zz")==="m"));
 	o.roles=WELL135.length===22&&WELL135.join()===Object.keys(ROLES).join();o.wj=WELL135.filter(k=>!WJ135[k]||WJ135[k].length<3||WJ135[k].some(t=>!TBY118[t]||!JOBSK132[t]||!(MATCH131[k]||[]).includes(t)));

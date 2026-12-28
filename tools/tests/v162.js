@@ -16,7 +16,7 @@ await p.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click(
 let r=await p.evaluate(()=>{const S=W2.bribes.filter(b=>b.g162),R=reg118(),old=W2.bribes.filter(b=>!b.g162);const F=document.documentElement.outerHTML;
 	const sur=[...new Set(S.map(b=>b.n.split(" ").slice(1).join(" ")))];
 	const by={};S.forEach(b=>{const k=b.gov.split(":")[0];by[k]=(by[k]||0)+1;});const ages=S.map(b=>age44(b.n));
-	return {n:S.length,by,last:W2.bribes.slice(-S.length).every(b=>b.g162),reg:S.filter(b=>{const x=R.ix.get(b.n);return x&&x.src==="off";}).length,
+	return {n:S.length,by,last:W2.bribes.filter(b=>!b.x298).slice(-S.length).every(b=>b.g162),reg:S.filter(b=>{const x=R.ix.get(b.n);return x&&x.src==="off";}).length,
 		uniq:S.filter(b=>W2.bribes.filter(x=>x.n===b.n).length===1&&R.rows.filter(x=>x.n===b.n).length===1).length,sur:sur.length,
 		oldSur:sur.filter(s=>old.some(o=>o.n.endsWith(" "+s))||R.rows.some(x=>!(x.ref&&x.ref.g162)&&x.n.endsWith(" "+s))).length,
 		age:[Math.min(...ages),Math.max(...ages)],ages2:S.every(b=>age44(b.n)===age44(b.n)),
