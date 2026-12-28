@@ -27,16 +27,18 @@ Every number below is [PROPOSED].
 
 **Why these numbers.** Studio: a full roster (ten artists on two places, twenty on four) leaves each artist about 73 days a year, 365 in a term; a single takes about 22 days, so the table needs 110 to 310 days when albums are made of singles. Money (changed 28 December 2026 after the whole ledger, `docs/ARTIST_LEDGER_PLAN.md`): 54 to 60% of the profit of a normal year at that level, before the 20%. Awards: the world gives about 100 small, 60 medium and 10 large ones in five years, rivals included, so nobody owes more than one large one. **Before session 3 (songs, awards, streams) the contract cannot be met: build both together, then measure five years.**
 
+**The share of the artist [DECIDED 28 December 2026: it grows with the fame, never over 50 / 50, the label never loses]:** 20, 20, 25, 30, 35, 40, 45, 50% for ranks 1 to 8 (the steps are [PROPOSED]). The bonus and a loss come back first out of the profit. From Rising Star the artist may have companies of their own, half for the label: `docs/ARTIST_LEDGER_PLAN.md` › 3 and 7.
+
 ## 2. The review (thirty days before the last day)
 
 Result out of 100 = work 35% (singles + 3 × albums) + profit 45% + awards 20% (small 1 point, medium 2, large 4, so a large one makes up for two medium ones). Each part counts to 150% at most. A Nobody owes no awards: work 44%, profit 56%.
 
 | Result | Name | The new contract |
 |-|-|-|
-| under 60 | LET GO | One last year at 90 / 10 without a bonus, or goodbye |
-| 60 – 89 | TRIAL | Two years at 85 / 15, half the bonus |
-| 90 – 119 | RENEW | Five years at 80 / 20, full bonus |
-| 120 and more | THE STAR DEAL | Five years at 75 / 25, double bonus; say no and a rival calls |
+| under 60 | LET GO | One last year with 10% less for the artist, no bonus, or goodbye |
+| 60 – 89 | TRIAL | Two years with 5% less, half the bonus |
+| 90 – 119 | RENEW | Five years with the share of the rank, full bonus |
+| 120 and more | THE STAR DEAL | Five years with 5% more, never over half, double bonus; say no and a rival calls |
 
 - What is asked next follows the rank **of that day**, so a Nobody who became a Star signs a Star's paper.
 - Golden rule 26: the result colours the buttons, Luis can still choose any of the four. No answer = RENEW.
@@ -78,7 +80,7 @@ A beginner signs a short paper, a superstar a long one.
 
 1. The dark or the cream paper.
 2. The table of chapter 1.
-3. May the split change at a review (75 / 25 for a star, 85 / 15 on trial)? It touches his 80 / 20 [DECIDED].
+3. ~~May the split change?~~ Yes, 28 December 2026: it grows with the fame, never over half.
 4. Who builds it: the chat that builds the music, together with session 3.
 
 ## Sources

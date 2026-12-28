@@ -128,7 +128,26 @@ There is no mechanic for brands in v288 (searched). Every number is [PROPOSED]. 
 | 7 Superstar | –$119,200 | $2,914,000 | $3,745,000 | $45,000,000 | $25,000,000 |
 | 8 Global Superstar | –$259,200 | $8,340,000 | $9,865,000 | $120,000,000 | $65,000,000 |
 
-Before the artist's 20%. This replaces the earnings a month of MUSIC_PLAN › 7 (its top was $8 million). **Risk:** at most five Global Superstars bring about $50 million a month before the 20%. Measure it against the other holdings when session 3 is built, and lower the top if music outruns the rest.
+Before the split. This replaces the earnings a month of MUSIC_PLAN › 7. **A lot of money on purpose [DECIDED, 28 December 2026]:** "This is the reason, i want to focus heavily on this branch also." So the top is not lowered.
+
+### The split and the label's profit
+
+**His words [DECIDED]:** "artists as they grown earn more % (does not have to be their songs but overall the % shifts but never below 50/50 because we take care of the costs also and we should never lose money)". This supersedes the fixed 80 / 20 of MUSIC_PLAN › 6 and 11. The songs stay ours.
+
+| Level | The artist's share | For the artist | For us, music | Companies | For us, companies | Label profit now | Label profit new | New, a year |
+|-|-|-|-|-|-|-|-|-|
+| 1 Nobody | 20% | $14 | $55 | – | $0 | –$690 | **$55** | $660 |
+| 2 Local Name | 20% | $191 | $764 | – | $0 | –$986 | **$764** | $9,200 |
+| 3 Buzzing | 25% | $1,856 | $5,568 | – | $0 | –$4,125 | **$5,568** | $67,000 |
+| 4 Rising Star | 30% | $12,555 | $29,295 | 1 | $3,000 | –$9,340 | **$32,295** | $390,000 |
+| 5 Known Act | 35% | $77,823 | $144,527 | 2 | $30,000 | –$29,968 | **$174,527** | $2,100,000 |
+| 6 Star | 40% | $433,000 | $649,500 | 3 | $180,000 | –$59,400 | **$829,500** | $10,000,000 |
+| 7 Superstar | 45% | $1,685,250 | $2,059,750 | 4 | $800,000 | –$119,200 | **$2,859,750** | $34,000,000 |
+| 8 Global Superstar | 50% | $4,932,500 | $4,932,500 | 5 | $3,000,000 | –$259,200 | **$7,932,500** | $95,000,000 |
+
+- The share rises the month after the level rises. It falls only at a review.
+- **The label never loses:** costs come off first; a month with a loss is carried over and paid back out of the next profits before the artist gets a share; the signing bonus and the start of a company come back first too. When a month would end in the red the manager cuts promotion, videos and recording by himself.
+- The hunters, trips and the branches of the holding are not in this table; they keep their own books.
 
 **A record over its life** (he agreed, "i like the number change"): single gold $1 million, platinum $2 million, diamond $20 million; album $5 / 10 / 100 million. The units of a single count American plays only, one of three in the world. This income IS the streaming and records above, never paid on top.
 
@@ -195,6 +214,54 @@ The bar of −500 to +500 exists; today it only moves with signings and ranks, a
 | 🥤 Drinks, food and cars | Monster Energy 3, Sprite 4, Red Bull 4, Hennessy 5, Dodge 5, Moët & Chandon 6, McDonald's 6, Pepsi 7, Coca-Cola 8, Mercedes-Benz 8 |
 
 Open by level: 0 / 16 / 29 / 43 / 58 / 74 / 87 / 100.
+
+## 7. Companies of the artist
+
+**His words [DECIDED]:** "at a certain stage like lets say rising star we let them make a company (on their legder Companies and then teh companies they have) suggested by the manager and in one of the partnership brand markets (like parfume) so the brand gets also a name or company and wich brand it stands for (new brand) so they can have like multiple (and it growns with their popularity) as they go to global star".
+
+- **From Rising Star, the manager suggests one**; a yes or no for Luis (NEEDS YOU, never a pop-up by itself). A 1-star manager about once in two years, a 5-star one twice a year.
+- **Market:** one of the ten of chapter 6, best one where the artist had a partner before. An own company ends the partnership of that market (nobody sells two perfumes); one own company a market.
+- **Two names:** the company (surname + word of the market, "Chadbourne Fragrances") and its new brand ("Nera Vox"). 🎲 another name, ✏️ type your own.
+- **At the same time:** 0 / 0 / 0 / 1 / 2 / 3 / 4 / 5 by level.
+
+| Level | Start, paid by the label | Profit of one, a month | Our half | Worth (ten years of profit) |
+|-|-|-|-|-|
+| 4 Rising Star | $60,000 | $6,000 | $3,000 | $720,000 |
+| 5 Known Act | $300,000 | $30,000 | $15,000 | $3,600,000 |
+| 6 Star | $1,200,000 | $120,000 | $60,000 | $14,400,000 |
+| 7 Superstar | $4,500,000 | $400,000 | $200,000 | $48,000,000 |
+| 8 Global Superstar | $15,000,000 | $1,200,000 | $600,000 | $144,000,000 |
+
+- **It grows with the level of today**, all companies together. A new one makes 30% in its first year, 60% in the second, 100% from the third.
+- **How it does:** SLOW ×0.5, GOOD ×1, HIT ×2; by the manager's stars, the market and the boost; may change once a year. A scandal costs a step.
+- **Half and half, always.** The start money comes back first. The profit is after its own costs; no share for the manager.
+- **Sell it:** its worth, half for us. A closed one gives back what is left of the start.
+- **Linked:** clothing and merchandise also sell in Drip House, drinks in Silk Vice and Club Santo Nero (+10%).
+- **On the screen:** ledger line 🏢 Companies; on the Talent tab COMPANIES 2 / 3, a click opens the list (company, brand, market, a month, worth, SELL). A line NET WORTH: what the artist earned plus half of the companies.
+- **The names (invented; none stands in the game; not checked against real trademarks):**
+
+  - Jewelry (… Jewels): Oro Vivo, Noir Carat, Sixth Karat, Luma Stone, Velvet Carat, Casa Brillo, Ice Chapel, Golden Hush, Aurelle Nine, Santa Gema
+  - Watches (… Timepieces): Midnight Caliber, Tempo Nero, Hora Real, Slow Second, Quartz Avenue, Old Minute, Eleven Past, Kingsdial, Ritmo Lento, Lunetta Nove
+  - Clothing (… Apparel): Southbound Cloth, Corner Thread, Barrio Stitch, Loud Cotton, Nightshift Supply, Block & Loom, Hoodline Goods, Late Bus Wear, Seventh Street Goods, Soft Riot
+  - Luxury fashion (… Couture): Maison Notte, Velour & Vice, Casa Verano, Atelier Dusk, Rue Santa, Nobile Nove, Black Magnolia, Altamora, Silk Verdict, House of Ember
+  - Shoes and sport (… Footwear): Stride Nine, Tarmac Kings, High Curb, Runaway Sole, Court Blanco, Zapa Loca, Concrete Air, First Lap, Low Tide Kicks, Stoop Runner
+  - Perfume (… Fragrances): Nera Vox, Encore Eau, Backstage Rose, Fumo Dolce, Sal y Luna, After Midnight Oud, Velvet Smoke, Last Dance, Piel de Oro, Amber Riot
+  - Beauty (… Beauty): Glossline, Cara Mia Glow, Stage Skin, Bare Encore, Lip Verse, Morena Glow, Cocoa Halo, Spotlight Skin, Dew Theory, Luz Cosmetics
+  - Merchandise (… Goods): Fan House Goods, Tour Bus Toys, Poster Boy Supply, Encore Market, Cap & Chorus, Front Row Goods, Collector's Crate, Mixtape Market, Big Kid Union, Signed & Sealed
+  - Music and tech (… Audio): Subwave Audio, Louder Labs, Echo Nine, Bassline Works, Closet Booth Audio, Room Tone, Decibel House, Lowcut, Treble & Son, Voz Alta
+  - Drinks, food and cars (… Ventures): Santo Agave, Black Lime Soda, Kings' Reserve, Gold Rush Energy, Abuela's Table, Fuego Wings, Night Tonic, Palmera Rum, Chrome Garage, Sugar Cane Cola
+
+Real life: Rihanna's fortune of about $1 billion is almost all company shares; Jay-Z's music is one site's guess of 4% of $2.8 billion.
+
+## 8. More ideas (new, not in MUSIC_PLAN; none decided)
+
+1. **The star at the table.** A famous artist comes along to a dinner with an official, a boss or a rival: a better price or a warmer mood. The more famous, the bigger the door. Once a month, or it is tiring.
+2. **The mentor.** A Star takes a Nobody under the wing: the beginner grows a star faster and starts with a part of the followers.
+3. **Our own arena.** A very large building: our big shows pay no hall, other people's stars pay us. A front with thousands of tickets a night.
+4. **The fan club.** Fans pay every month; steady money when there is no new song.
+5. **The life of a star.** Small choices in the artist's life (a love story, burn-out, a wild night, a family member who wants money) that move mood, followers and the label's name.
+6. **The last tour.** An old star says goodbye: one very big tour, then a place in our Hall of Fame; the songs keep paying.
+7. **Sell a part of the label.** Late in the game: up to 49% for one very large amount, but the buyers look into the books, so dirty money in them becomes dangerous.
 
 ## Sources
 
