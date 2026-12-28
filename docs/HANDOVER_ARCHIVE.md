@@ -1007,3 +1007,11 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## Moved from the handover with v290
 
 **v272 (Session 123) — a calmer look.** One short list of spaces, corners, borders and backgrounds at the top of the CSS; `python3 tools/look.py` keeps new CSS on it. Borders quiet brown; gold only for the main button, what is chosen, what is ours. **v273:** every chance and risk is green, yellow, orange or red (golden rule 33, `TN273`). **v274, the life:** large money in the bar with ▲ or ▼, one answer of every button, a glow on what changed, a sign beside every colour (`python3 tools/codemap.py v274`).
+
+## Moved from the handover with v291
+
+**v289 — text reads left to right** (golden rule 35): all pages, pop-ups, map panels. The branch page keeps the level bar, Map & Rivals and the flagship; activities and specialities stand in each building; the houses panel by kind (`python3 tools/codemap.py v289`).
+
+**v288 — music session 2.** Hunters, trips, the contract, the Talent pop-up, mood, Label Reputation (`docs/MUSIC_PLAN.md` 0.0b).
+
+- [ ] **v290:** the five years (`docs/MUSIC_PLAN.md` 0.0c): is a middling label ($550,000 in its fifth year) too poor, a label of great talent ($33 million) too rich? (now part of the open point of v291)

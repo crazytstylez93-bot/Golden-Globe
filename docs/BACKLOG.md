@@ -483,6 +483,14 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] Every page, pop-up, list and map panel looked at with the letters of his screen; branch page, houses panel, flagship.
 - [x] Three ideas, approved and built in v290: COPY TO ALL; the manager starts with his own idea and 📇 MANAGER'S CHOICE puts it back; Nonna's Cuts is a front like the pizzerias.
 
+## v291 (Session 123): fame and the contract, and two war ideas
+
+- [x] A claimed target 5 points harder; CLAIM on the card of a raid and on the file of a boss.
+- [x] Prompts for the 20 rival labels (`docs/emblem_prompts/LABEL_PROMPTS.md`).
+- [x] Four needs, ten awards, the jury; the contract, the score, the review; the breakout; the surprises.
+- [ ] Waiting for him: a brake on great talent? A contract that asks more songs? (`docs/MUSIC_PLAN.md` 0.0d)
+- [ ] The five sleeping clauses wake in v292 and v293.
+
 ## v290 (Session 123): making music and the money
 
 - [x] Nonna's Cuts a normal front; the manager's choice; COPY TO ALL.

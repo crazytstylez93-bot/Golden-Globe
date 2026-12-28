@@ -37,7 +37,7 @@ Golden Globe · the full plan for the chat that builds it · second edition, 27 
 - **Built:** claims and Claimed Turf, Ongoing Wars, the War Room with the two GOALS buttons, declare, goals of both sides, points, exhaustion, the bar, letters, truce, peace with terms, full offer, giving up, the last pop-up, the history, rivals and the year of rest; leaders by themselves, stars, five clicks, the police, name and skill, allies; the War Room in its own window.
 - **Paying against fighting (v284, 240 days, `tools/tests/balance.js`):** paying was nearly always the choice: 12 threats of 12 paid in a middle game, 21 of 26 in a large one, one attack held and two that struck. In a declared war nobody can be paid off: only a letter, a truce or peace ends it.
 - **Respect:** 2.3 a month is slow for a war of 18. So a goal that is done gives some back: corner 0.5, place and lieutenant 1, commander 2, boss 4; a full win 8, a win by peace 4 [PROPOSED].
-- **Not built, still an idea in this plan:** a claimed place 5 points harder; a CLAIM button on the file of a place or a person (it stands on the corner, on the gang and on Claimed Turf).
+- **Built in v291** (28 December 2026, his word: "Do the small war idea's"): a claimed place, corner or boss is 5 points harder, also after the war has started; a CLAIM button on the card of a raid and on the file of a boss, a commander or a lieutenant we know.
 
 ### Built in v286 (session 2), and what was measured
 

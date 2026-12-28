@@ -47,6 +47,30 @@ Not one red month in any of them.
 
 **Simple until session 3 (v292):** shows, merch, partnerships and films are one line a month from the followers; the real events, tours and brands take their place. The monthly growth by the team stays until then, with one per cent of the followers leaving.
 
+### 0.0d Built in v291 (session 2 of the artist plan)
+
+How: `python3 tools/codemap.py v291`.
+
+- **Four needs for a level:** followers, sales, profit from views, awards. An artist climbs when all four are full and falls after sixty days under the followers. **[Superseded, 28 December 2026: the level from the followers alone (v288).]**
+- **Ten awards**, small, medium and large; the jury names three to five nominees, the result comes 31 days later. A dinner, a campaign, a favour or a bribe helps; a bribe can come out.
+- **The contract** on dark paper: the deal, five articles, four signatures. A score card runs from the first day (singles, albums, profit, awards); 100 = everything asked. Thirty days before the end THE REVIEW: one last year, a trial of two years, renew, the star deal, or goodbye. His word always wins; no answer = renew.
+- **The clauses at work:** eighteen months without a song and the artist may go (a warning at sixteen); two levels higher = new paper; prison stops the clock; gold, platinum and diamond pay a premium.
+- **The breakout:** 1 to 11 per cent by talent, more with a push, a star guest or a hot signal, 35 at most, never from the fifth level, once in two years. One to three levels higher in two months; the other needs on credit for a year; a second good song within 120 days keeps it.
+- **Twelve surprises** of the month, good and bad, on the Talent pop-up and in the ledger.
+- **Asleep:** Good conduct, The books, The old songs, Silence, The last word (v292, v293). Hands Up and Sold-Out Stage have a stand-in until the events are there (v292).
+
+**Measured [PROPOSED numbers]** (what is left for the label in the twelve months of a year):
+
+| Stars now → can become, artists | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
+|-|-|-|-|-|-|
+| 3 → 3, four | $4,718 | $57,743 | $345,484 | $2.2M | $8.2M |
+| 2.5 → 5, four | $4,185 | $56,431 | $885,284 | $19.0M | $141M |
+| 2 → 3, eight | $15,279 | $93,355 | $720,000 | $2.27M | $6.86M |
+
+A three-star artist goes from Nobody to Rising Star in 2.8 to 3.4 years (plan: 2.8); two or three breakouts a year with eight busy artists.
+
+**Two questions for him:** 1. Great talent runs away (v290 alone: $42M in year six, $776M in year nine; now billions): a brake? 2. With a full team every review ends at 133 to 137, because a manager books about seven singles a year and the plan asks 8 to 12 in five years: ask more?
+
 **Taken forward from session 3 (v288):** the money of the socials (0.3), or an artist would only cost.
 
 **His pictures (28 December 2026):** all 70 of the war and the music are in the folder. At work now: the 17 of the war, the 15 of the branches, clubs and the holding, and ten of the music pages; the covers, records, outcomes, tour, fest and the booth wait for sessions 3 and 4. **The contract, his words:** "give me a prompt for the contract so we can make a picture and you can use that to put the signatures on, it must be Luis's (Holding Owner), then the Board head and manager, and the artist": the four signatures stand on the paper in that order; the prompt is `docs/PICTURE_PROMPT_CONTRACT.md` (`mus_paper`).
