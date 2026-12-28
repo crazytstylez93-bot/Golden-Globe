@@ -1,0 +1,201 @@
+# The artist's ledger: every income and cost, the events and the 100 brands
+
+**Not built. Waits for the owner's yes.** 28 December 2026, against v288. Clickable: `tools/mockups/artist_ledger.html`. Belongs to `docs/ARTIST_CONTRACT_PLAN.md` and `docs/MUSIC_PLAN.md` › 0.1–0.3, 0.8, 11, 12.
+
+**His words [DECIDED]:** "compare to global streaming and on mulitple platform income also and merch income (also compared to real life) and branding contracts that managers sign (if not a mechanic yet the manager should automatically do contracts with brands (make 100 brands from juwelry to clothing to mechandise do clothing to parfume to beaty products (real brands) as possible partners and they are reachable from a certain fame level and they grow with each level so they can add to the profit (needs to be in legder under partnership contracts and so also i the artist profile talent part) ... go in dept about all current earnings and costs on the ledger" · "also what events bring in as popularity/pforits or both and contacts in the world of course" · "and not only popularity to the artist but also label".
+
+There is no mechanic for brands in v288 (searched). Every number is [PROPOSED]. All amounts are a month, for an example artist (followers 2,500 / 16,000 / 110,000 / 500,000 / 2,200,000 / 10,000,000 / 40,000,000 / 120,000,000) with a full three-star team, averaged over a year.
+
+## 1. Income
+
+**In the game now (v288)**
+
+| | 1 Nobody | 2 Local Name | 3 Buzzing | 4 Rising Star | 5 Known Act | 6 Star | 7 Superstar | 8 Global Superstar |
+|-|-|-|-|-|-|-|-|-|
+| Streaming | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Records and downloads | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Radio and songwriting | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Socials | $10 | $64 | $475 | $2,160 | $10,032 | $45,600 | $188,800 | $580,800 |
+| Shows and tours | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Merch | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Partnership contracts | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Films, series and games | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| **Total** | **$10** | **$64** | **$475** | **$2,160** | **$10,032** | **$45,600** | **$188,800** | **$580,800** |
+
+**Real life**
+
+| | 1 Nobody | 2 Local Name | 3 Buzzing | 4 Rising Star | 5 Known Act | 6 Star | 7 Superstar | 8 Global Superstar |
+|-|-|-|-|-|-|-|-|-|
+| Streaming | $9 | $170 | $2,100 | $17,000 | $86,000 | $430,000 | $1,700,000 | $4,300,000 |
+| Records and downloads | $2 | $48 | $600 | $4,800 | $24,000 | $120,000 | $480,000 | $1,200,000 |
+| Radio and songwriting | $3 | $69 | $860 | $6,900 | $34,000 | $170,000 | $690,000 | $1,700,000 |
+| Socials | $4 | $24 | $170 | $750 | $3,300 | $15,000 | $60,000 | $180,000 |
+| Shows and tours | $100 | $600 | $6,000 | $30,000 | $140,000 | $1,200,000 | $2,800,000 | $13,000,000 |
+| Merch | $230 | $1,500 | $9,300 | $25,000 | $120,000 | $460,000 | $700,000 | $1,900,000 |
+| Partnership contracts | $0 | $100 | $1,000 | $12,000 | $60,000 | $320,000 | $1,250,000 | $3,600,000 |
+| Films, series and games | $0 | $5 | $64 | $1,000 | $7,600 | $63,000 | $250,000 | $630,000 |
+| **Total** | **$348** | **$2,516** | **$20,094** | **$97,450** | **$474,900** | **$2,778,000** | **$7,930,000** | **$26,510,000** |
+
+**New for the game**
+
+| | 1 Nobody | 2 Local Name | 3 Buzzing | 4 Rising Star | 5 Known Act | 6 Star | 7 Superstar | 8 Global Superstar |
+|-|-|-|-|-|-|-|-|-|
+| Streaming | $9 | $170 | $2,100 | $17,000 | $86,000 | $430,000 | $1,700,000 | $4,300,000 |
+| Records and downloads | $2 | $48 | $600 | $4,800 | $24,000 | $120,000 | $480,000 | $1,200,000 |
+| Radio and songwriting | $3 | $69 | $860 | $6,900 | $34,000 | $170,000 | $690,000 | $1,700,000 |
+| Socials | $10 | $64 | $440 | $2,000 | $8,800 | $40,000 | $160,000 | $480,000 |
+| Shows and tours | $100 | $600 | $6,000 | $30,000 | $140,000 | $750,000 | $1,800,000 | $5,000,000 |
+| Merch | $190 | $1,300 | $7,500 | $20,000 | $100,000 | $260,000 | $560,000 | $1,600,000 |
+| Partnership contracts | $0 | $150 | $1,000 | $8,000 | $45,000 | $240,000 | $800,000 | $2,400,000 |
+| Films, series and games | $0 | $5 | $64 | $1,000 | $6,600 | $38,000 | $150,000 | $430,000 |
+| **Total** | **$314** | **$2,406** | **$18,564** | **$89,700** | **$444,400** | **$2,048,000** | **$6,340,000** | **$17,110,000** |
+
+- **Streaming:** plays a month 2,000 / 40,000 / 500,000 / 4,000,000 / 20,000,000 / 100,000,000 / 400,000,000 / 1,000,000,000, the whole world, at $4.29 for 1,000. Spotify 40% at $0.004, Apple Music 15% at $0.008, YouTube 30% at $0.002, Amazon Music 8% at $0.005, Tidal 1% at $0.013, Deezer and others 6% at $0.006. The payments are middle values of third-party estimates; the shares of the platforms and the plays per level are ours. Check: 80 artists earn over $10 million a year and 13,800 over $100,000 from Spotify alone.
+- **Records 28% of the streaming:** streaming was 69.6% of the world's record income in 2025; what is left after public play (9.1%) and films (2%) is 19.3%. **Radio and songwriting 40%:** 13% public play plus an estimate for the songwriting.
+- **Shows:** evenings a month 1 / 2 / 3 / 4 / 4 / 3 / 3 / 2.5. Real gross an evening: small club $10,600, large arena $1.32 million, stadium $7.11 million; the artist's 70% is an estimate. New for the game: $100 / $300 / $2,000 / $7,500 / $35,000 / $250,000 / $600,000 / $2,000,000 an evening.
+- **Merch:** $10.30 a visitor in real life (2025), plus half for online (estimate).
+- **Socials** stay at $4 for 1,000 followers. Advertising posts belong to the partnerships, never here.
+
+## 2. Costs
+
+**In the game now (v288)**
+
+| | 1 Nobody | 2 Local Name | 3 Buzzing | 4 Rising Star | 5 Known Act | 6 Star | 7 Superstar | 8 Global Superstar |
+|-|-|-|-|-|-|-|-|-|
+| Manager | $400 | $600 | $1,600 | $4,000 | $10,000 | $24,000 | $56,000 | $120,000 |
+| Producer | $300 | $450 | $1,200 | $3,000 | $7,500 | $18,000 | $42,000 | $90,000 |
+| Marketing Experts | $0 | $0 | $1,200 | $3,000 | $15,000 | $36,000 | $126,000 | $360,000 |
+| Bodyguards | $0 | $0 | $600 | $1,500 | $7,500 | $27,000 | $84,000 | $270,000 |
+| Recording | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Videos and covers | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Promotion | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Show costs | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Making the merch | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Booking agent | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| Lawyer and bookkeeper | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| **Total** | **$700** | **$1,050** | **$4,600** | **$11,500** | **$40,000** | **$105,000** | **$308,000** | **$840,000** |
+
+**Real life**
+
+| | 1 Nobody | 2 Local Name | 3 Buzzing | 4 Rising Star | 5 Known Act | 6 Star | 7 Superstar | 8 Global Superstar |
+|-|-|-|-|-|-|-|-|-|
+| Manager | $52 | $380 | $3,000 | $15,000 | $71,000 | $420,000 | $1,200,000 | $4,000,000 |
+| Producer | $1 | $11 | $140 | $1,100 | $5,800 | $29,000 | $110,000 | $290,000 |
+| Marketing Experts | $0 | $0 | $3,000 | $5,000 | $12,000 | $16,000 | $36,000 | $60,000 |
+| Bodyguards | $0 | $0 | $500 | $3,000 | $11,000 | $42,000 | $80,000 | $170,000 |
+| Recording | $100 | $300 | $1,500 | $5,000 | $17,000 | $40,000 | $100,000 | $250,000 |
+| Videos and covers | $0 | $100 | $1,000 | $4,000 | $9,000 | $40,000 | $100,000 | $300,000 |
+| Promotion | $50 | $300 | $2,000 | $8,000 | $25,000 | $150,000 | $500,000 | $1,500,000 |
+| Show costs | $50 | $300 | $3,000 | $15,000 | $70,000 | $600,000 | $1,400,000 | $6,500,000 |
+| Making the merch | $140 | $900 | $5,600 | $15,000 | $72,000 | $280,000 | $420,000 | $1,100,000 |
+| Booking agent | $10 | $60 | $600 | $3,000 | $14,000 | $120,000 | $280,000 | $1,300,000 |
+| Lawyer and bookkeeper | $35 | $250 | $2,000 | $9,700 | $47,000 | $280,000 | $790,000 | $2,700,000 |
+| **Total** | **$438** | **$2,601** | **$22,340** | **$83,800** | **$353,800** | **$2,017,000** | **$5,016,000** | **$18,170,000** |
+
+**New for the game**
+
+| | 1 Nobody | 2 Local Name | 3 Buzzing | 4 Rising Star | 5 Known Act | 6 Star | 7 Superstar | 8 Global Superstar |
+|-|-|-|-|-|-|-|-|-|
+| Manager | $38 | $290 | $2,200 | $11,000 | $53,000 | $250,000 | $760,000 | $2,100,000 |
+| Producer | $1 | $11 | $140 | $1,100 | $5,800 | $29,000 | $110,000 | $290,000 |
+| Marketing Experts | $0 | $0 | $600 | $1,500 | $7,500 | $18,000 | $63,000 | $180,000 |
+| Bodyguards | $0 | $0 | $300 | $750 | $3,750 | $13,500 | $42,000 | $135,000 |
+| Recording | $50 | $150 | $500 | $2,500 | $9,000 | $30,000 | $80,000 | $200,000 |
+| Videos and covers | $0 | $50 | $400 | $2,000 | $8,000 | $30,000 | $80,000 | $200,000 |
+| Promotion | $25 | $100 | $700 | $4,000 | $18,000 | $80,000 | $250,000 | $700,000 |
+| Show costs | $45 | $270 | $2,700 | $14,000 | $63,000 | $340,000 | $810,000 | $2,300,000 |
+| Making the merch | $76 | $520 | $3,000 | $8,000 | $40,000 | $100,000 | $220,000 | $640,000 |
+| Booking agent | $10 | $60 | $600 | $3,000 | $14,000 | $75,000 | $180,000 | $500,000 |
+| Lawyer and bookkeeper | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
+| **Total** | **$245** | **$1,451** | **$11,140** | **$47,850** | **$222,050** | **$965,500** | **$2,595,000** | **$7,245,000** |
+
+- **The manager gets a share, no wage:** 8, 10, 12, 15, 18% of the income for one to five stars. Real: 15–20%. A share can never sink an artist: this repairs the loss of today.
+- **Marketing Experts and bodyguards at half of today's wage.** The producer gets 4% of what the songs bring.
+- Real: booking agent 10% of the shows, bookkeeper 5% and lawyer 5% of everything. In the game our own lawyers and accountants do it: $0.
+- Recording, videos, promotion: from a report on what a big new signing costs (recording $150,000–500,000, video $25,000–300,000, in total $500,000–2 million); the split over the months and levels is an estimate.
+- **The label itself:** hunters ($2,000–28,000), trips ($5,000 / 25,000 / 100,000) and the signing bonus stay.
+
+## 3. Profit
+
+| Level | Now | Real life | New | New, a year | The contract asks a year |
+|-|-|-|-|-|-|
+| 1 Nobody | –$690 | –$90 | $69 | $830 | $500 |
+| 2 Local Name | –$986 | –$85 | $955 | $11,000 | $6,500 |
+| 3 Buzzing | –$4,125 | –$2,246 | $7,424 | $89,000 | $50,000 |
+| 4 Rising Star | –$9,340 | $13,650 | $41,850 | $500,000 | $300,000 |
+| 5 Known Act | –$29,968 | $121,100 | $222,350 | $2,700,000 | $1,500,000 |
+| 6 Star | –$59,400 | $761,000 | $1,082,500 | $13,000,000 | $7,000,000 |
+| 7 Superstar | –$119,200 | $2,914,000 | $3,745,000 | $45,000,000 | $25,000,000 |
+| 8 Global Superstar | –$259,200 | $8,340,000 | $9,865,000 | $120,000,000 | $65,000,000 |
+
+Before the artist's 20%. This replaces the earnings a month of MUSIC_PLAN › 7 (its top was $8 million). **Risk:** at most five Global Superstars bring about $50 million a month before the 20%. Measure it against the other holdings when session 3 is built, and lower the top if music outruns the rest.
+
+**A record over its life** (he agreed, "i like the number change"): single gold $1 million, platinum $2 million, diamond $20 million; album $5 / 10 / 100 million. The units of a single count American plays only, one of three in the world. This income IS the streaming and records above, never paid on top.
+
+## 4. Events
+
+The night fee N of a level is $100 / $300 / $2,000 / $7,500 / $35,000 / $250,000 / $600,000 / $2,000,000. Costs and income in nights.
+
+| Event | From level | Booked by | Costs | Income | Followers | Boost steps | Label popularity | Contact |
+|-|-|-|-|-|-|-|-|-|
+| Signing day | 1 | manager | 0.1 | 0.3 | +0.5% | 1 | +1 | Influencer |
+| Podcast | 1 | manager | 0 | 0.05 | +1% | 1 | +1 | Host, the other guest |
+| Listening night | 1 | manager | 0.1 | 0 | +1% | 1 | +1 | Writer |
+| Club night | 1 | manager | 0.35 | 1 | +0.5% | 1 | +1 | DJ, club guest |
+| Video shoot | 2 | manager | 0.8 | 0 | +2% | 1 | +1 | Model, film star |
+| Small tour, 4 cities | 2 | Luis | 1.8 | 4 | +4% | 2 | +3 | One a city |
+| Club residency, 4 nights | 3 | manager | 1.2 | 3 | +1% | 1 | +1 | Club owner, rich guest |
+| Magazine cover | 3 | manager | 0.1 | 0.2 | +2% | 1 | +2 | Writer, model |
+| Brand launch | 3 | manager | 0.1 | 0.8 | +1% | 1 | +2 | Brand director, influencer |
+| Charity night | 3 | manager | 0.6 | 0 | +1% | 1 | +5 | Official, business owner |
+| Medium tour, 8 cities | 3 | Luis | 3.6 | 8 | +7% | 3 | +6 | One a city |
+| Private party | 4 | Luis | 0.3 | 2 | – | – | – | Rich family, official |
+| Golden Mic Awards | 4 | Luis | 1 | 0 | +2% | 2 | +5 | Stars, label bosses |
+| Santo Nero Fest | 4 | Luis | 4 | 6 | +5% | 3 | +25 | Politician, stars, sponsor |
+| Red carpet | 5 | manager | 0.15 | 0 | +2% | 1 | +3 | Film star, director |
+| Show at a big game | 5 | Luis | 0.4 | 0.5 | +3% | 2 | +4 | Sports star, club boss |
+| Film role | 5 | Luis | 0 | 3 | +3% | 2 | +4 | Film star, producer |
+| Large tour, 15 cities | 5 | Luis | 6.75 | 15 | +12% | 4 | +10 | One a city |
+| World tour, 25 cities | 6 | Luis | 11.25 | 25 | +20% | 5 | +20 | One a city, abroad too |
+
+New next to his plan: listening night, brand launch, charity night, private party, show at a big game.
+
+- **The table is a GOOD night.** Flop: half the income, no followers, label –3, no contact. Fine: income as in the table, half the followers and label points, no contact. Great: income +30%, followers and label points double, a contact for sure.
+- **Contacts:** a good night has 60% chance of one contact, always in the city of the event: an existing person of the Registry (public stars, hosts, officials, rich families, business owners) by `draw118` + `meet118` (LA RETE). A tour: one chance in every city, better where the hearts are high.
+- **Never twice:** the money of the events IS the line "Shows and tours" (podcast, cover: "Socials"; film role: "Films"). The costs go under Show costs, Videos or Promotion.
+
+## 5. Label popularity
+
+The bar of −500 to +500 exists; today it only moves with signings and ranks, and only makes the bonus up to 20% cheaper. New:
+
+- It moves with every event (table), every brand signed (+1, +2, +4, +8 by its level), records and awards; down with a flop, a scandal, a brand that walks out (double).
+- From +100 hunters hear one star more often; from +300 brands open one level earlier; under −100 the luxury houses refuse; every 100 points make rival calls a little rarer.
+
+## 6. Partnership contracts
+
+- **The manager signs by himself.** No manager, no brands. He needs about 90 days for one contract with one star, 30 with five, and takes the best paying brand that is open. One gathered line a month, no pop-up. You can end a contract or forbid a brand.
+- **Contracts at the same time:** 0 / 1 / 1 / 2 / 3 / 4 / 5 / 6 by level. One brand of a kind at a time (exclusive, as in real life). Two years, renews itself.
+- **A month for one contract:** $0 / $150 / $1,000 / $4,000 / $15,000 / $60,000 / $160,000 / $400,000 by the level of the artist **today**: it grows with each level. A brand of the artist's own level ×1.2, one lower ×1, two lower ×0.85, older ×0.7. The manager's stars ×0.8 to ×1.2.
+- Real life, a year: small names $75,000–400,000, middle $500,000–2 million, top $2–15 million and more.
+- **They can walk out:** after an arrest or a scandal luxury goes first (level 7, 8), then the rest.
+- **On the screen:** ledger line 🤝 Partnership contracts; on the Talent tab a line PARTNERS 3 / 4 with the amount, a click opens the list (brand, a month, until when, END).
+- **Real names, his wish.** This is an exception to "every brand in the game has an invented name". No logos, only names, and no brand is ever part of a crime text. If the game is ever published: change the names in this one table.
+
+| Kind | Brands, with the level from which they can be reached |
+|-|-|
+| 💎 Jewelry | Kay Jewelers 2, Mejuri 2, Pandora 3, Swarovski 4, David Yurman 5, Messika 5, Bvlgari 6, Chopard 7, Tiffany & Co. 8, Cartier 8 |
+| ⌚ Watches | G-Shock 2, Swatch 2, Fossil 3, Tissot 4, TAG Heuer 5, Tudor 6, Breitling 6, Omega 7, Hublot 7, Audemars Piguet 8 |
+| 👕 Clothing | Dickies 2, Champion 2, Carhartt WIP 3, Stüssy 3, Fashion Nova 3, Levi's 4, H&M 4, Tommy Hilfiger 5, Calvin Klein 6, Ralph Lauren 7 |
+| 👑 Luxury fashion | Diesel 4, Coach 5, Hugo Boss 5, Moncler 6, Balenciaga 6, Versace 7, Gucci 7, Dior 8, Louis Vuitton 8, Chanel 8 |
+| 👟 Shoes and sport | Vans 2, Converse 3, Reebok 3, Crocs 4, New Balance 4, Puma 5, Timberland 5, Adidas 6, Jordan Brand 7, Nike 8 |
+| 🌸 Perfume | Axe 2, Bath & Body Works 2, Montblanc 4, Rabanne 5, Jean Paul Gaultier 5, Carolina Herrera 6, Dolce & Gabbana 6, Creed 7, Yves Saint Laurent 7, Tom Ford 8 |
+| 💄 Beauty | e.l.f. 2, NYX 2, CeraVe 3, Maybelline 3, Olaplex 4, MAC 5, Fenty Beauty 6, L'Oréal Paris 6, Estée Lauder 7, Lancôme 8 |
+| 🧢 Merchandise | Hot Topic 2, Spencer's 2, Zumiez 2, Urban Outfitters 3, Funko 4, New Era 4, Foot Locker 5, Target 6, Walmart 7, LEGO 8 |
+| 🎧 Music and tech | Skullcandy 2, Audio-Technica 2, JBL 3, Shure 3, Fender 4, Bose 5, Beats 6, Sony 6, Samsung 7, Apple 8 |
+| 🥤 Drinks, food and cars | Monster Energy 3, Sprite 4, Red Bull 4, Hennessy 5, Dodge 5, Moët & Chandon 6, McDonald's 6, Pepsi 7, Coca-Cola 8, Mercedes-Benz 8 |
+
+Open by level: 0 / 16 / 29 / 43 / 58 / 74 / 87 / 100.
+
+## Sources
+
+Read as search extracts, not as whole pages: [IFPI 2026](https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/) · [payments a play](https://producerhive.com/music-marketing-tips/streaming-royalties-breakdown/) · [Spotify](https://ca.billboard.com/business/streaming/spotify-says-over-13800-artists-generated-100000-on-the-platform-last-year-loud-clear-report) · [Pollstar 2025](https://news.pollstar.com/2025/12/23/year-end-business-analysis-a-return-to-earth-2025-grosses-ticket-sales-drop-averages-increase-beyonce-oasis-coldplay-have-top-tours-venues-stadiums-rock/) · [atVenu, merch](https://www.atvenu.com/post/an-updated-look-at-artist-merch-trends) · [brand contracts](https://influencerfee.com/blog/celebrity-brand-deal-guide/) · [cost of a new artist](https://themusicnetwork.com/news/ifpi-report-shows-typical-cost-labels-spend-breaking-an-artist) · [the team's shares, Berklee](https://berklee.edu/node/2284651) · [bodyguards](https://www.thepricer.org/how-much-does-a-celebrity-security-detail-cost/)

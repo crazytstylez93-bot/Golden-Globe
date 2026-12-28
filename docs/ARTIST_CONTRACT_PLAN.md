@@ -10,14 +10,14 @@ Every number below is [PROPOSED].
 
 | Rank on the day of signing | Singles | Albums | Net profit a year | Small awards | Medium | Large |
 |-|-|-|-|-|-|-|
-| 1 Nobody | 5 | – | $2,500 | – | – | – |
-| 2 Local Name | 8 | 1 | $20,000 | 1 | – | – |
-| 3 Buzzing | 10 | 1 | $75,000 | 1 | – | – |
+| 1 Nobody | 5 | – | $500 | – | – | – |
+| 2 Local Name | 8 | 1 | $6,500 | 1 | – | – |
+| 3 Buzzing | 10 | 1 | $50,000 | 1 | – | – |
 | 4 Rising Star | 12 | 2 | $300,000 | 2 | – | – |
-| 5 Known Act | 12 | 2 | $800,000 | 2 | 1 | – |
-| 6 Star | 10 | 2 | $3,000,000 | 3 | 1 | – |
-| 7 Superstar | 8 | 2 | $6,000,000 | 3 | 2 | 1 |
-| 8 Global Superstar | 6 | 1 | $18,000,000 | 4 | 3 | 1 |
+| 5 Known Act | 12 | 2 | $1,500,000 | 2 | 1 | – |
+| 6 Star | 10 | 2 | $7,000,000 | 3 | 1 | – |
+| 7 Superstar | 8 | 2 | $25,000,000 | 3 | 2 | 1 |
+| 8 Global Superstar | 6 | 1 | $65,000,000 | 4 | 3 | 1 |
 
 - **Stars** move only the profit: 1 ★ ×0.8, 2 ★ ×0.9, 3 ★ ×1, 4 ★ ×1.15, 5 ★ ×1.3.
 - **The profit grows over the term:** year 1 50%, year 2 75%, year 3 100%, year 4 125%, year 5 150%; the average is the number of the table. Net profit = income minus costs, before the 80 / 20.
@@ -25,7 +25,7 @@ Every number below is [PROPOSED].
 - **An album made of six singles counts as an album**, and the six stay singles. An album falls due in the last years (whole part of albums × year ÷ 5).
 - New artists reach Known Act at most (the followers of `V288.fo`); ranks 6 to 8 come at a renewal or from a rival label.
 
-**Why these numbers.** Studio: a full roster (ten artists on two places, twenty on four) leaves each artist about 73 days a year, 365 in a term; a single takes about 22 days, so the table needs 110 to 310 days when albums are made of singles. Money: 50 to 67% of the middle of the monthly earnings of MUSIC_PLAN › 7, minus the people around the star. Awards: the world gives about 100 small, 60 medium and 10 large ones in five years, rivals included, so nobody owes more than one large one. **Before session 3 (songs, awards, streams) the contract cannot be met: build both together, then measure five years.**
+**Why these numbers.** Studio: a full roster (ten artists on two places, twenty on four) leaves each artist about 73 days a year, 365 in a term; a single takes about 22 days, so the table needs 110 to 310 days when albums are made of singles. Money (changed 28 December 2026 after the whole ledger, `docs/ARTIST_LEDGER_PLAN.md`): 54 to 60% of the profit of a normal year at that level, before the 20%. Awards: the world gives about 100 small, 60 medium and 10 large ones in five years, rivals included, so nobody owes more than one large one. **Before session 3 (songs, awards, streams) the contract cannot be met: build both together, then measure five years.**
 
 ## 2. The review (thirty days before the last day)
 

@@ -24,14 +24,14 @@ table{width:100%;border-collapse:collapse;font-size:32px}th{text-align:right;fon
 // one source for the numbers: the plan's tables, the check and the mock-up all read it
 const RK=["Nobody","Local Name","Buzzing","Rising Star","Known Act","Star","Superstar","Global Superstar"];
 //          singles albums profit/yr   small medium large
-const ASK=[[5,0,2500,      0,0,0],
-           [8,1,20000,     1,0,0],
-           [10,1,75000,    1,0,0],
+const ASK=[[5,0,500,      0,0,0],
+           [8,1,6500,     1,0,0],
+           [10,1,50000,    1,0,0],
            [12,2,300000,   2,0,0],
-           [12,2,800000,   2,1,0],
-           [10,2,3000000,  3,1,0],
-           [8,2,6000000,   3,2,1],
-           [6,1,18000000,  4,3,1]];
+           [12,2,1500000,   2,1,0],
+           [10,2,7000000,  3,1,0],
+           [8,2,25000000,   3,2,1],
+           [6,1,65000000,  4,3,1]];
 const STAR=[0,.8,.9,1,1.15,1.3], YEAR=[.5,.75,1,1.25,1.5], WT={work:35,money:45,aw:20};
 const EX=[[1,2500],[2,16000],[3,110000],[3,500000],[4,2200000],[4,10000000],[5,40000000],[5,120000000]];
 
@@ -64,7 +64,7 @@ function deal(){const T=terms(),n=["Small","Medium","Large"];
 const cl=L=>L.filter(x=>U.r>=(x[2]||0)).map(x=>`<div class="c"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
 const PG=[
  ["Article I — The work",()=>{const T=terms(),S=yrs(T.si),A=yrs(T.al,Math.floor);return `<table><tr><th>Year</th><th>Singles</th><th>Albums</th><th>Net profit asked</th></tr>${YEAR.map((y,i)=>`<tr><td>Year ${i+1}</td><td>${S[i]||"–"}</td><td>${A[i]||"–"}</td><td>${money(T.pr*y)}</td></tr>`).join("")}<tr class="t"><td>Five years</td><td>${T.si}</td><td>${T.al||"–"}</td><td>${money(T.pr*5)}</td></tr></table><div style="height:22px"></div>`+cl([["An album","Six singles made into an album count as an album, and stay singles too."],["The pace","A late year is no breach. Only the total after five years counts."],["Studio time","The Label books the studio. A song the Label never booked is not held against the Artist."]]);}],
- ["Article II — The money",()=>cl([["The split","Income minus costs is the profit. 80% goes to the Label, 20% to the Artist, every month."],["A bad month","In a month with a loss the Artist gets nothing and owes nothing."],["Everything counts","Streams, sales, merch, shows, films and brands go into the same pot."],["Signing bonus",`${money(bonus())}, paid once. The Artist never pays it back.`],["Gold, platinum, diamond","A premium for every record: $10,000, $25,000 or $250,000.",1],["The books","Once a year the Artist's accountant may read the books. Dirty money in this pot can be found.",5]])],
+ ["Article II — The money",()=>cl([["The split","Income minus costs is the profit. 80% goes to the Label, 20% to the Artist, every month."],["A bad month","In a month with a loss the Artist gets nothing and owes nothing."],["Everything counts","Streams, sales, merch, shows, films and brands go into the same pot."],["Partnerships","The manager signs contracts with brands for the Artist. One brand of a kind at a time.",1],["Signing bonus",`${money(bonus())}, paid once. The Artist never pays it back.`],["Gold, platinum, diamond","A premium for every record: $10,000, $25,000 or $250,000.",1],["The books","Once a year the Artist's accountant may read the books. Dirty money in this pot can be found.",5]])],
  ["Article III — Awards and the review",()=>{const T=terms();return `<table><tr><th>What counts</th><th>Asked</th><th>Weight</th></tr><tr><td>Singles, and albums (an album counts as three)</td><td>${T.si+3*T.al}</td><td>${pts(T.aw)?35:44}%</td></tr><tr><td>Net profit a year, on average</td><td>${money(T.pr)}</td><td>${pts(T.aw)?45:56}%</td></tr>${pts(T.aw)?`<tr><td>Award points: small 1, medium 2, large 4</td><td>${pts(T.aw)}</td><td>20%</td></tr>`:""}</table><div style="height:20px"></div>`+OUT.slice().reverse().map(o=>`<div class="c"><b>${o[1]}</b><span>${o[2]}</span></div>`).join("");}],
  ["Article IV — While it runs",()=>cl([["Only for us","The Artist sings for no other label. A song with somebody else needs our yes."],["Our promise","One release a year. Without it the Artist may leave after eighteen months, free."],["The clock stops","Prison, hospital or a long absence does not count. The contract ends that much later."],["Silence","The Artist never names the family or its business, in a song, an interview or a court."],["Good conduct","After a scandal or an arrest the Label may stop the pay until it is over.",3],["The hit","Two ranks higher than on the day of signing: the Artist may ask for a new contract.",1],["The manager","If Rashad Twyman leaves or dies, the Artist may ask to go within ninety days.",5],["The last word","The Artist may refuse one cover, one song and one city a year.",6]])],
  ["Article V — When it ends",()=>cl([["The songs","The masters belong to the Label, also after a departure or a death."],["Another label","Whoever wants the Artist before the last day pays the Label 24 months of profit."],["The old songs","The Artist may not record them again for five years."],["Silence stays","The promise of silence has no end."],["Renewal","Thirty days before the last day the Label holds the review. No answer means five more years at 80 / 20."]])]];

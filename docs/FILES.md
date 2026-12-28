@@ -87,6 +87,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `docs/PICTURE_PROMPTS_SHOWS.md` | The 24 pictures of the shows, one prompt each. | All in the game (v256); a prompt here makes a replacement. |
 | `docs/PICTURE_PROMPTS_WAR_MUSIC_2026.md` | The 70 pictures of the war and the music, one prompt each, all set in 2026. | Replaces `PICTURE_PROMPTS_WAR_MUSIC`; the model for new prompts. |
 | `docs/ARTIST_CONTRACT_PLAN.md`, `tools/mockups/artist_contract.html` | The artist's contract: what we ask by level of fame, the review after five years, the clauses; the clickable mock-up. | Not built; waits for his yes. |
+| `docs/ARTIST_LEDGER_PLAN.md`, `tools/mockups/artist_ledger.html` | Every income and cost of an artist: now, real life, new; the events; the label's popularity; 100 brands. | Not built; waits for his yes. |
 | `tools/pictures.py`, `tools/faces.js`, `tools/emblems.py` | Put new pictures into the game: the list of banners and portraits · where the face is in a portrait · emblems cut round and named. | Run after new files in `images/` (v181, v236, v237). |
 | `tools/leader_looks.py` | The leaders' looks, from the portrait prompts into the game. | After a changed prompt (v240). |
 | `tools/picture_prompts.js`, `tools/people_prompts.js`, `tools/world_plan.py` | Write the picture prompts, the checklists of the pictures, the table of the world's cities. | Only when their list changes. |
