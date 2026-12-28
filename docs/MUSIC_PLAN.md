@@ -1,6 +1,6 @@
 # The music plan (Santo Nero Record Label)
 
-The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Session 1 is built (v287, 28 December 2026); sessions 2 to 4 wait for his word.**
+The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word from "The music business of Golden Globe" on. **Sessions 1 and 2 are built (v287, v288, 28 December 2026); sessions 3 and 4 wait for his word.**
 
 ## 0. What came after the plan (read this first; it wins over the text below)
 
@@ -15,6 +15,18 @@ The holding with its six branches, two sizes in one branch, the club chooser (si
 **Choices of the session [PROPOSED]:** ids `atel` and `saints` stay inside the file. Prices (property and set-up): Blackwave M $1,700,000, Sound M $1,700,000 and L $4,800,000, Golden Ear M $1,250,000 and L $2,420,000; a skyscraper costs 1.9 times the ground floor and sells 1.55 times, a rooftop 2.5 and 1.95 times. A skyscraper needs a business district with towers; a rooftop a wealthy one. Signature +15 % on sales, movable once a year. Two new artists a month, 160 at most.
 
 **Prepared, not yet at work:** the focus genres give nothing yet (hunters, quality, popularity come with sessions 2 and 3); hunters, managers, producers and hosts are in the game, their own work comes with session 2; the limit of artists (3, 10, 20) comes with the first signature of an artist (session 2).
+
+### 0.0b Built in v288 (session 2)
+
+Under Operations › Business three pages: **The Label** (our artists), **Talent Pool** (our hunters, artists heard, hunters to hire), **Label Reputation** (the bar, the world list, what they say). Hunters with wages and finds of the month, the trip with the sum of chapter 5, the report, one or two contacts, the contract with a real paper, the Talent pop-up (money, level, around the star, the cities), the ＋ of 0.8, time a person has (FREE, 6 / 10, FULL), what a rank needs, mood, a rival's call with four answers, the renewal after five years. How: `python3 tools/codemap.py v288`.
+
+**Choices of the session [PROPOSED]:** wages of a hunter $2,000 to $28,000 a month; the pay of the people around a star rises with the rank of the artist; bonus from $1,000 (one star) to $250,000 (five stars) plus the fame; growth a month by stars, times the popularity; a mood under the limit asks, 30 days later a rival calls, 14 days later the artist goes; a favour once a year; 48 Marketing Experts.
+
+**Taken forward from session 3:** the money of the socials (0.3), or an artist would only cost.
+
+**His pictures (28 December 2026):** all 70 of the war and the music are in the folder. At work now: the 17 of the war, the 15 of the branches, clubs and the holding, and ten of the music pages; the covers, records, outcomes, tour, fest and the booth wait for sessions 3 and 4. **The contract, his words:** "give me a prompt for the contract so we can make a picture and you can use that to put the signatures on, it must be Luis's (Holding Owner), then the Board head and manager, and the artist": the four signatures stand on the paper in that order; the prompt is `docs/PICTURE_PROMPT_CONTRACT.md` (`mus_paper`).
+
+**Not yet at work:** songs, plays, awards, gold records, clubs, collabs, tours, events, **and so the manager's budget a month (0.4 put it in session 2: he has nothing to spend it on before the events of session 3)**. The stars of an artist grow only by recording (session 3). What a rank asks in sales and awards (0.8) comes with them: until then the rank follows the followers.
 
 ### 0.1 The boost (the numbers are [PROPOSED])
 
