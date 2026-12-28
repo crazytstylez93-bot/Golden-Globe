@@ -1,6 +1,6 @@
 # The bought officials: who already works for a cartel, and how we turn them
 
-**Status: confirmed back to the owner on 2026-12-28, waiting for his yes. Nothing is built yet.** Next version: v301.
+**Status: his answers of 2026-12-28 are in the last part; confirmed back to him, waiting for his yes and for his answer on protection. Nothing is built yet.** Next versions: v301 and v302.
 
 ## His words (2026-12-28, Session 123)
 
@@ -28,3 +28,20 @@
 - The other side does the same to us: one of our own bought officials may talk to them; the detective can check ours.
 - A net of three in one city shows their moves some days before.
 - Family Firewall: children only in words, never acted on.
+
+## His answers (2026-12-28), his words
+
+"How I understand it. 4. These people should also know things about gangs so we can put tags on them with the emblems of whome they are affiliated with (they are dity and take money, drug to resell and evidence and help them, so not only cartels but also gangs, mc's in their state/city but of course the higher up in ranking the higher their connections instead of low ranking people (example, simple cop knows more one cartel connect and then nlower to middle ranking and maybe on higherranking gang connects and their trap houses some of them and maybe a local warehouse where they have met the cartel connect , you get the idea? while higher ranking know city crowns whome they do not directly talk to but they know many safe houses, trap locations and from older cases warehouses, hq's and labs of the cartels and also higher ranking people (but of course they knwo some middle ranking from cases) like how it works in real life. My ideas 1. ok 2. okay but this should be on the right side in the profile "give a job" should be flip and there we get the options like we discussed an the two bars. ours does not have to be higher then theirs but it helps a lot. (sometimes people can fear other cartels mopre but we just have the right bribing stuff, info or blackmail things, or like a son that wants to go to college but they cannot pay it, we pay fopr it, if their loyalty and liking becomes high then they might like us more then they fear the cartel they work with)3. love it, put also the person of the lead and date how long it has passed with chanche to discorver so i can track everything. 4. ok 5. yes trough them add an action with wrong info like locations of a trap house or traveling cargo like we do (link these mechanics) and then we can prepare wrong stuff and we can ambush them there on those locations (this needs to be able to work like the raiding and heists (ambush, so this pops up when we prepare this in the actions of framing trough the peron profile tab) 6. idk what you mean 7. yup good, this gives a way to let a detective non stop on our bribing legder for checking out blackmail stuff about the legder and also checking their connections (gangs and cartel) and also checking if they rat.... this keeps our detectives on the payroll busy (it all needs to be ongoing) Okay good. confirm this first"
+
+### What that changes
+
+- **Whose they are:** cartels, gangs and motorcycle clubs of their own city or state, one or more; the emblem of each stands on the person as a tag, once we know it. They take money, take drugs to resell, make evidence go away.
+- **What they know, by rank:** low (a simple cop) = one cartel contact, low and middle gang people, now and then a higher one, some trap houses, perhaps the warehouse where they met the contact. High = the city crown (known, never spoken to), many safe houses and trap houses, from old cases warehouses, HQs and labs, higher people and some middle ones.
+- **The profile:** the tile GIVE A JOB on the right becomes the tile of this for an official: the two fear bars and every way to win them. Our fear need not be the higher one: the right bribe, information, blackmail or help (a child's college, v297) can win; high loyalty and opinion of us can beat their fear.
+- **The tracker:** every piece of information: who gave it, about whom, the date, how long ago, the chance to be traced now.
+- **A cover (4):** yes.
+- **False information (5):** through them we send a wrong trap house or a wrong transport (link to the false address and day of v249); it is started in the framing actions of the profile; the plan opens like a raid or a heist, as an AMBUSH on that spot.
+- **Protection (6):** not clear to him; explained again, waits for his answer.
+- **Both ways (7):** detectives on the payroll work without end on our bribe ledger: new blackmail material, their ties to gangs and cartels, whether they talk.
+- **Three sources (8):** no word on it in his answer; asked again.
+- Family Firewall: paying a child's college is help; a child is never threatened or touched.
