@@ -1050,3 +1050,9 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 
 **v278, v279** repairs, no lag. **v276, v277 (Session 123) — the court.** Real people at every trial, what we can ask of them, eight ways to another judge, suspicion: `docs/COURT_PLAN.md`.
 
+## Moved from HANDOVER.md with v301 (2026-12-28)
+
+**v295 — 630 more people of the stage:** 150 artists, 50 hunters, 30 managers, 400 public stars; the stories in another order every game; List 4 in the opening question.
+
+**v294 — the stories of a career:** 200 pop-ups, picture left, six sentences right; 📖 STORIES on the page of an artist (0.0h). His 100 pictures are in.
+
