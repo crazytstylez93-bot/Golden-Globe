@@ -1043,3 +1043,10 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v286 — the war, session 2.** The hunt, empty corners, driving a gang out, the book of wars, claims on the map (`docs/WAR_PLAN.md`, `python3 tools/codemap.py v286`). **v285:** session 1, the War Room. The music pages follow six mock-ups (`docs/MUSIC_PLAN.md` 0.7). The 70 pictures of the war and the music are in (v288); one to come: the paper of an artist (`docs/PICTURE_PROMPT_CONTRACT.md`).
 
 **v272 to v274:** a calmer look (`tools/look.py`), chances in four colours, the life of the numbers (`docs/HANDOVER_ARCHIVE.md`).
+
+## Moved from HANDOVER.md with v300 (2026-12-28)
+
+**v293b — the Tour Ledger from his sketches:** TOURS / CURRENT, one pop-up for a tour (0.0g).
+
+**v278, v279** repairs, no lag. **v276, v277 (Session 123) — the court.** Real people at every trial, what we can ask of them, eight ways to another judge, suspicion: `docs/COURT_PLAN.md`.
+

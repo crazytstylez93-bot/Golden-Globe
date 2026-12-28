@@ -3552,8 +3552,8 @@ function buyBuilding(specId,dist){
 	if(!ok||cost==null){toast("It does not fit here: "+why);return;}
 	if(!freeSlots(d,S.k)){toast("No free "+BKIND[S.k].n.toLowerCase()+" slot left in "+d.n+".");return;}
 	if(clean()+G.dirty<cost){toast("Not enough money: "+money(cost)+" needed.");return;}
-	let need=cost; const fromClean=Math.min(need,clean()); payClean(fromClean); need-=fromClean;
-	if(need>0){G.dirty-=need;G.heat[dist]=clamp(G.heat[dist]+6,0,100);G.heatSelf+=3;}
+	let need=cost; const fromClean=Math.min(MIX300?cl300(need):need,clean()); payClean(fromClean); need-=fromClean;
+	if(need>0){G.dirty-=need;if(!MIX300)G.heat[dist]=clamp(G.heat[dist]+6,0,100);if(!MIX300)G.heatSelf+=3;}
 	const r=rng(G.seed+"|own|"+(G.own.length)+"|"+dist), p=randIn(dist,r,14);
 	const st=pick(r,STREETS[dist]||STREETS._), no=100+Math.floor(r()*8800);
 	const o={id:"own"+(G.oseq=(G.oseq||0)+1),spec:S.id,k:S.k,grp:S.grp,dist,x:p[0],y:p[1],ic:S.ic,pw:specPower(S),
@@ -4177,8 +4177,8 @@ buyBuilding=function(specId,placeId){
 	if(!ok||cost==null){toast("It does not fit here: "+why);return;}
 	if(!freeSlots(d,S.k)){toast("No free "+BKIND[S.k].n.toLowerCase()+" slot left in "+d.n+".");return;}
 	if(clean()+G.dirty<cost){toast("Not enough money: "+money(cost)+" needed.");return;}
-	let need=cost; const fromClean=Math.min(need,clean()); payClean(fromClean); need-=fromClean;
-	if(need>0){G.dirty-=need;if(G.heat[placeId]!=null)G.heat[placeId]=clamp(G.heat[placeId]+6,0,100);G.heatSelf+=3;}
+	let need=cost; const fromClean=Math.min(MIX300?cl300(need):need,clean()); payClean(fromClean); need-=fromClean;
+	if(need>0){G.dirty-=need;if(!MIX300&&G.heat[placeId]!=null)G.heat[placeId]=clamp(G.heat[placeId]+6,0,100);if(!MIX300)G.heatSelf+=3;}
 	const r=rng(G.seed+"|own|"+G.own.length+"|"+placeId);
 	let x,y,addr;
 	if(mapArea55(placeId)){const p=randIn(placeId,r,14);x=p[0];y=p[1];const st=pick(r,STREETS[placeId]||st127(placeId)||STREETS._);addr=(100+Math.floor(r()*8800))+" "+st;}
@@ -5891,7 +5891,7 @@ PAGES.fin=function(s){
 		const src=[["💊 Street lines",ms.lines],["🏙️ Expansion cities",ms.cities],["💥 Raids (after crew cut)",ms.raids],["🧥 Fence sales",ms.fence],["🪢 Ransoms",ms.ransom]].filter(x=>x[1]);
 		return head+`<div class="v9sum">${card("💰","Dirty cash now",money(G.dirty),"bad")}${card("📥","Dirty in this month so far",money(src.reduce((s,x)=>s+x[1],0)))}${card("📈","Expected dirty a month",money(din))}${card("🧼","Can still be washed this month",money(M9.wash))}</div>`
 			+(src.length?T(["Source (this month)","Amount"],src.map(([a,b])=>[a,money(b)])):G.dirty>0?`<div data-keep267>${lockbox("Nothing came in yet this month.")}</div>`:/* v198 (in place): the quiet room */room198("dirty",{how:"No dirty money yet. Street lines, raids and deals produce it."}))
-			+`<p>${/* v252 (in place) */btn252} <button class="btn gold" data-go="fin|Laundering">🧼 Wash it — Laundering</button> ${ii("Dirty cash pays for street things (lines, bribes, wages) but raises heat when it buys buildings. Fronts wash up to their monthly revenue at a 10% fee (7% with a front manager).")}</p>`;
+			+`<p>${/* v252 (in place) */btn252} ${/* v300 (in place) */btn300()} <button class="btn gold" data-go="fin|Laundering">🧼 Wash it — Laundering</button> ${ii("Dirty cash pays for street things (lines, bribes, wages) but raises heat when it buys buildings. Fronts wash up to their monthly revenue at a 10% fee (7% with a front manager).")}</p>`;
 	}
 	return head+mon281();
 };
@@ -6066,7 +6066,7 @@ function v10Buy(vid,gid){
 	const sp=v10Space(V.c), g=gid?sp.free.find(x=>x.id===gid):sp.free[0];
 	if(!g){toast(`No free ${VCLS[V.c][1].toLowerCase()} space. It needs ${GARAGE_TXT[V.c]}.`);return;}
 	if(clean()+G.dirty<V.price){toast("Not enough money: "+money(V.price)+" needed.");return;}
-	let need=V.price;const a=Math.min(need,clean());payClean(a);need-=a;if(need>0){G.dirty-=need;G.heatSelf+=V.stars*.3;}
+	let need=V.price;const a=Math.min(MIX300?cl300(need):need,clean());payClean(a);need-=a;if(need>0){G.dirty-=need;if(!MIX300)G.heatSelf+=V.stars*.3;}
 	G.fleet.push({id:"f"+(G.fseq=(G.fseq||0)+1),v:vid,g:g.id,crew:[],day:Math.floor(G.t)});
 	alert({ic:V.ic,cat:"ops",title:"Bought: "+V.n,lines:[`${money(V.price)} · parked at ${v10GName(g.id)}. Needs ${V.crew} ${VCLS[V.c][2]}${V.crew>1?"s":""}: hired automatically (in the monthly cost) until you put your own people in.`]});
 	celebrate("ACQUIRED"); v10SyncDel(); renderAll();
@@ -14048,7 +14048,7 @@ if(typeof CMDS!=="undefined")CMDS.act38=(a,x)=>{const f=ACT38[a];if(f){f(x);rend
 upBtn29=function(o){if(!o||!UPG38[o.k])return "";const g=grade38(o),J=(o.up38&&o.up38.job)||[];return `<button class="up29 ${J.length?"busy":""}" data-up29="${esc(o.id)}" title="Upgrades — ${levels38(o)} of ${max38(o)} levels${J.length?" · "+J.length+" being built":""}">⬆ ${stars38(g)}${J.length?" 🔨":""}</button>`;};
 function card38(o,u){const l=lv38(o,u[0]),J=(o.up38&&o.up38.job)||[],job=J.find(j=>j.u===u[0]),w=why38(o,u);let btn;
 	if(l>=3)btn=`<span class="full38">★★★ full</span>`;else if(job)btn=`<span class="busy38">🔨 level ${job.l} · ready ${fmtDate(job.ready,1)}</span>`;
-	else{const c=cost38(o,u,l+1),can=!w&&clean()+G.dirty>=c;btn=`<button class="buy ${can?"g":"r no282"}" data-ub38="${esc(u[0])}" title="${esc(w||(can?"Start the work":"Not enough money"))}">${w&&/Needs/.test(w)?"🔒 ":""}LEVEL ${l+1} · ${money(c)} · ${days38(u,l+1)} d</button>`;}
+	else{const c=cost38(o,u,l+1),can=!w&&clean()+G.dirty>=c;btn=`<button class="buy ${can?"g":"r no282"}" data-ub38="${esc(u[0])}" data-l300="${esc(o.id)}" title="${esc(w||(can?"Start the work":"Not enough money"))}">${w&&/Needs/.test(w)?"🔒 ":""}LEVEL ${l+1} · ${money(c)} · ${days38(u,l+1)} d</button>`;}
 	return `<div class="uc38 ${l>=3?"max":""} ${job?"busy":""}" data-g38="${grp38(u)}"><div class="h38"><span class="i38">${u[1]}</span><b>${esc(u[2])}</b><span class="s38">${stars38(l)}</span></div><i>${esc(u[3])}</i>
 		<span class="fx38">${l?`<b>Now:</b> ${esc(fxTxt38(u,l))}`:`<b>Level 1:</b> ${esc(fxTxt38(u,1))}`}</span>${l&&l<3?`<span class="fx38 nx">Level ${l+1}: ${esc(fxTxt38(u,l+1))}</span>`:""}${u[6]&&lv38(o,u[6])<1?`<span class="fx38 rq">Needs ${esc((up38(o,u[6])||[])[2]||"")} ★</span>`:""}${btn}</div>`;}
 upg29=function(id){const o=own38(id);if(!o||!UPG38[o.k])return;const m=$("#modal"),S=sp287(o)||{},A=ups38(o),g=G.ui.g38||"All",J=(o.up38&&o.up38.job)||[];
@@ -15806,7 +15806,7 @@ function fleetPop43(key,pre){pre=pre||{};const own=key.startsWith("f:"),f=own?(G
 		if(own){h+=`<div class="cw43">${f.crew.map(n=>`<span class="pill ok"><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b> 🚗${drvSk43(n)} <a data-us43="${esc(n)}">✕</a></span>`).join("")}${V.crew-f.crew.length>0?`<span class="pill">${V.crew-f.crew.length} hired</span>`:""}</div>`;
 			if(f.crew.length<V.crew){idle=idle||cand43(V).slice(0,60);h+=`<p><select id="se43"><option value="">＋ one of ours…</option>${idle.map(n=>`<option value="${esc(n)}">${esc(short22(n))} · 🚗 ${drvSk43(n)}</option>`).join("")}</select></p><p><button class="btn" id="au43b">⚙️ Fill automatically</button></p>`;}}
 		else h+=`<label class="ck43"><input type="checkbox" id="au43" ${S.auto?"checked":""}> ⚙️ Automatic crew</label><div class="cw43">${S.auto?CAND.map(n=>`<span class="pill ok">${esc(short22(n))} 🚗${drvSk43(n)}</span>`).join(""):""}${V.crew-seated>0?`<span class="pill">${V.crew-seated} hired</span>`:""}</div>`;
-		h+=`</div></div>${why?`<p class="no43">✘ ${esc(why)}</p>`:""}</div><div class="foot"><span class="tot43">${own?"Upkeep "+money(up)+" a month":`${money(V.price)} now · then ${money(up)} a month`}</span><span class="bt43"><button class="btn" id="alClose">Close</button>${own?`<button class="buy r nt282" id="sl43">SELL · ${money(V.price*.5)}</button>`:""}<button class="buy ${why?"r no282":"g"}" id="go43">${own?"✔ SAVE":"＋ BUY · "+money(V.price)}</button></span></div></div>`;
+		h+=`</div></div>${why?`<p class="no43">✘ ${esc(why)}</p>`:""}</div><div class="foot"><span class="tot43">${own?"Upkeep "+money(up)+" a month":`${money(V.price)} now · then ${money(up)} a month`}</span><span class="bt43"><button class="btn" id="alClose">Close</button>${own?`<button class="buy r nt282" id="sl43">SELL · ${money(V.price*.5)}</button>`:""}<button class="buy ${why?"r no282":"g"}" id="go43" data-v300="${esc(V.id)}">${own?"✔ SAVE":"＋ BUY · "+money(V.price)}</button></span></div></div>`;
 		m.innerHTML=h;const q=s=>m.querySelector(s);
 		q("#alClose").onclick=()=>m.classList.remove("on");
 		const gs=q("#g43");if(gs)gs.onchange=()=>{S.g=gs.value;S.sp="";draw();};
@@ -18682,8 +18682,8 @@ function placeTxt52(L){const p=place52(L.key);return p?(p.la?p.n+", Los Angeles"
 const ACT52 = {};
 function do52(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act52",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT52[k];if(f)return f(...a);}
 CMDS.act52=(k,...a)=>do52(k,...a);
-function pay52(n,what,dist){let need=n;const a=Math.min(need,clean());payClean(a);need-=a;if(need>0){G.dirty-=need;G.heatSelf=(G.heatSelf||0)+need/V52.heatPer;
-	if(need>=V52.caseAt&&typeof case17Add==="function")try{case17Add("money",`A ${money(need)} cash share in the purchase of ${what}.`,need>1e6?12:6,dist||"sla",{});}catch(e){}}return need;}
+function pay52(n,what,dist){let need=n;const a=Math.min(MIX300?cl300(need):need,clean());payClean(a);need-=a;if(need>0){G.dirty-=need;if(!MIX300)G.heatSelf=(G.heatSelf||0)+need/V52.heatPer;
+	if(!MIX300&&need>=V52.caseAt&&typeof case17Add==="function")try{case17Add("money",`A ${money(need)} cash share in the purchase of ${what}.`,need>1e6?12:6,dist||"sla",{});}catch(e){}}return need;}
 ACT52.buy=(lid)=>{const L=findL52(lid);if(!L){toast("That listing is gone.");return;}if(!lcMarketOpen(L)){toast("Unlock this location before buying an estate.");return;}if(clean()+G.dirty<L.price){toast("Not enough money: "+money(L.price)+".");return;}
 	const pl=place52(L.key),dirty=pay52(L.price,L.n.toLowerCase(),pl&&pl.dist);book14("build",L.price);const V=G.v52,o={id:"e"+(++V.seq),L:Object.assign({},L),use:"keep",up:{},bought:Math.floor(G.t),price:L.price,dirty};delete o.L.end;delete o.L.fresh;V.own.push(o);MK52.k="";
 	log52(`🏡 Bought ${L.n} — ${placeTxt52(L)} — for ${money(L.price)}.`);alert({ic:P52(L.t).ic,cat:"money",title:"Bought: "+L.n,lines:[`${placeTxt52(L)} · ${money(L.price)}, turnkey.${dirty>0?" "+money(dirty)+" of it was cash — heat went up"+(dirty>=V52.caseAt?" and a money case noticed":"")+".":" Paid clean."}`,"Operations › Estate › HQs: keep it, rent it out, make it home, add the upgrades."]});
@@ -18802,7 +18802,7 @@ function est52(key){const own=key.startsWith("o:")?own52(key.slice(2)):null,L=ow
 	const acts=own?`${isLA52(L)?(G.v52.home===own.id?`<button class="buy r nt282" data-fl52b="1">🏠 BACK TO FLORENCE</button>`:`<button class="buy ${hw?"r no282":"g"}" data-hm52="1" ${hw?`data-tip="${esc(hw)}"`:""}>🏡 MAKE IT HOME</button>`):""}
 			${h43?`<button class="buy g" data-st52="${h43.id}">🧳 PLAN A STAY</button>`:""}<button class="chip ${own.use!=="rent"?"on":""}" data-us52="keep">🔑 Keep</button><button class="chip ${own.use==="rent"?"on":""}" data-us52="rent">💵 Rent out · ${money(L.rent)}</button>
 			<button class="buy r nt282" data-sl52b="1">SELL · ${money(value52(own))}</button>`
-		:`<button class="buy ${lcMarketOpen(L)&&cash>=L.price?"g":"r no282"}" id="by52" ${lcMarketOpen(L)?"":"disabled"}>${!lcMarketOpen(L)?"🔒 Location locked":cash>=L.price?"BUY · "+money(L.price):"Not enough money · "+money(L.price)}</button>`;
+		:`<button class="buy ${lcMarketOpen(L)&&cash>=L.price?"g":"r no282"}" id="by52" data-l300="${esc(L.id)}" ${lcMarketOpen(L)?"":"disabled"}>${!lcMarketOpen(L)?"🔒 Location locked":cash>=L.price?"BUY · "+money(L.price):"Not enough money · "+money(L.price)}</button>`;
 	m.innerHTML=`<div class="pop alpop es52 t${L.tier}"><div class="hd52"><div class="nb52"><span class="nl40">${own?"OUR ESTATE":"FOR SALE"}</span><b>${P.ic} ${esc(L.n)}</b><small>${esc(L.addr)} · ${esc(placeTxt52(L))}</small></div>
 		<div class="tb52"><span class="nl40">WEALTH</span><b>${stars52(L.tier)}</b><small>${TIERN52[L.tier]} · ${esc(P.n)}</small></div>
 		<div class="pr52"><span class="nl40">${own?"WORTH (SALE)":"ASKING · TURNKEY"}</span><b>${money(own?value52(own):L.price)}</b><small>${own?(own.use==="rent"?"let · +"+money(L.rent)+" a month":"kept · "+(keepCost52(own)?"−":"")+money(keepCost52(own))+" a month")+(G.v52.home===own.id?" · 🏡 home":""):Math.max(0,Math.ceil(L.end-G.t))+" days left on the market"}</small></div></div>
@@ -38942,7 +38942,7 @@ function page188(){const V=v188Fix(),day=Math.floor(G.t),F=wo247().filter(o=>lau
 	let h=head10("fin","Finances","Fronts wash dirty cash up to their monthly revenue — but only what the books can explain is safe. Fee 10%; less with a front manager, Il Notaio and hackers.");
 	h+=sum10([card10("💰","Dirty cash",money(G.dirty),"bad"),card10("📒","The books explain (left)",money(room)),card10("🧼","Can still wash this month",money(left)),card10("✅","Washed so far",money(G.launderedTotal||0)),card10("🧾","Case risk",R.w,R.c),card10("🕯️","Given to the parish",money(V.given))/* v252 (in place): the mix, the one window, the shop */,card252()]);
 	h+=`<p>${btn252} <button class="buy g" ${a253("list")}>🏗️ OUR PROJECTS</button> <button class="buy g" id="wb188" data-tip="Every front washes up to what its books can explain this month. Nothing is marked.">🧼 WASH WHAT THE BOOKS EXPLAIN ${money(Math.min(room,G.dirty))}</button> <button class="buy r nt282" id="wa188" data-tip="Every front washes up to its full revenue. What goes over the believable volume marks the books.">🧼 WASH ALL ${money(Math.min(left,G.dirty))}</button> ${ii(HOW188)}</p>`;
-	h+=F.length?T(["Front","District","The shop","Revenue / month","The books explain","Washed this month","The books","Fee","Wash","Charity plate"],F.map(o=>{const fee=Math.max(0,10-(v9Fill(o)?3*v9Fill(o):0)-v10FeeCut(o)*100),w=(G.laund||{})[o.id]||0,bel=bel188(o),safe=Math.min(launderLeft(o),Math.floor(G.dirty),Math.max(0,bel-w));
+	h+=F.length?T(["Front","District","The shop","A month","Explained","Washed","The books","Fee","Wash","Charity plate"],F.map(o=>{const fee=Math.max(0,10-(v9Fill(o)?3*v9Fill(o):0)-v10FeeCut(o)*100),w=(G.laund||{})[o.id]||0,bel=bel188(o),safe=Math.min(launderLeft(o),Math.floor(G.dirty),Math.max(0,bel-w));
 		return [`${o.ic} ${esc(o.name)} <button class="lnk" data-pin188="${o.id}" data-tip="Open the file">📍</button>`,esc((findPlace(o.dist)||{}).n||""),shop252(o),money(launderCap(o)),`<span data-tip="${Math.round(share188(o)*100)}% of the revenue: 60% by itself${V.plate[o.id]?", +15% the charity plate":""}${B?", +25% "+esc(B[3]):""} — and the manager and the paper trail.">${money(bel)}</span>`,`<b class="${w>bel?"bad":""}">${money(w)}</b>`,meter188(o),fee.toFixed(0)+"%",
 			shut188(o)?`<span class="pill">🚪 closed for the visit</span>`:v10Ready(o)?`<input type="number" min="0" step="1000" value="${safe}" data-wamt="${o.id}" style="width:120px"> <button class="btn gold" data-w188="${o.id}">Wash</button>`:v10Status(o),
 			`<button class="buy ${V.plate[o.id]?"r no282":"g"}" data-pl188="${o.id}" data-tip="A collection for the parish at the till: the books explain 15% more, and 5% of what this front washes goes to the parish from the clean money (image +1 in a month with ${money(V188.giveImg)} given).">${V.plate[o.id]?"🕯️ ON — take it away":"🕯️ START A PLATE"}</button>`];})):lockbox("No front yet. Buy one from the map or Operations.");
@@ -53837,6 +53837,92 @@ function keep299(u){const V=G.v299;if(MAPWIN||V&&V.s===G.seed)return;G.v299={s:G
 TUTOR["under|War"]="Our wars: what we claim, how tired each side is, and the letters they send. The War Room is where a war is led.";
 {const _p=pop105;pop105=function(){const r=_p.apply(this,arguments);try{const P=$("#modal.on > .pop.st98"),h=P&&P.querySelector(".hh131>.hd131"),l=P&&[...P.querySelectorAll(".r98")].find(e=>e.offsetWidth);if(h&&l){const z=(l.currentCSSZoom||1)/(h.parentElement.currentCSSZoom||1),q=Math.abs(z-1)<.01?"":z.toFixed(3);if(h.style.zoom!==q)h.style.zoom=q;}}catch(e){}return r;};}
 /* ===================== end v299 ===================== */
+/* ===================== v300: paying with dirty money ===================== */
+const V300={base:{home:.3,build:.22,deal:.12,car:.14,gear:.06,serv:.05,ppl:.02,street:.005},low:10000,min:500,cap:.95,floor:.005,legal:60000,days:365,keep:200,exp:.85,
+	kn:{home:"PROPERTY",build:"BUILDING",deal:"CONTRACT",car:"VEHICLE",gear:"GEAR",serv:"SERVICE",ppl:"PEOPLE",street:"STREET"},
+	first:{home:30,build:30,deal:30,car:50,gear:80,serv:80,ppl:100,street:100},more:[5,10,15],moreF:[.75,.6,.5],parts:90000,loy:70,biz:5,cover:.05,coverF:.5,news:.02};
+const OWN300=/data-(?:fs188|fs189|ff189|ao190|pb190|nw192|gw192|pb193|lb194|gv81|gf208|gf220|ac229|gv269|dv269|su270|p252|p253|py233)\b/;
+const KD300=[[/by52|tr268|rn45|ho242/,"home"],[/bxG|tk241|cg238|lo238|cb287|v293\^=blab|ub38/,"build"],[/sg288|cs288|rv291|go296|sl293|qa293|eg292|tg292/,"deal"],[/vbuy|go43/,"car"],[/an291|id291|go290|hi288|fly131|bp180|pg181|au232|py234|m276/,"serv"],[/data-hire|hh25|hr125|lh42|sa46|hu168/,"ppl"],[/ac36|fl30|sc39/,"gear"]];
+let MIX300=null,S300=null;
+function v300Fix(){if(!G.v300||typeof G.v300!=="object")G.v300={};const V=G.v300;[["q",[]],["sp",[]],["sh",{}],["op",{}]].forEach(([k,d])=>{if(V[k]==null||typeof V[k]!=="object")V[k]=d;});V.seq=V.seq||0;return V;}
+const cl300=n=>Math.min(Math.round(n),Math.max(0,Math.round(n)-Math.min(Math.floor(G.dirty),Math.round(n*(MIX300?MIX300.s:0)))));
+{const _p=payAny;payAny=function(n){if(!MIX300)return _p.apply(this,arguments);n=Math.max(0,Math.min(n,clean()+G.dirty));let c=Math.min(clean(),cl300(n));const d=Math.min(G.dirty,n-c);c=n-d;G.dirty-=d;payClean(c);};}
+function kind300(sel,b){const t=sel+" "+(b?b.id+" "+Object.keys(b.dataset).join(" "):"");if(OWN300.test(sel))return "";for(const [r,k] of KD300)if(r.test(sel))return k==="build"&&/bxG/.test(sel)&&(()=>{const P=b.closest(".by35"),S=P&&sp287((P.dataset.who32||"").replace("b35:",""));return S&&S.estate;})()?"home":k;return t?"street":"";}
+function legal300(){const E=((G.v36&&G.v36.led)||[]).slice(-3),n=E.map(e=>(e.hold||[]).reduce((s,h)=>s+Math.max(0,h.net||0),0)+((e.inc||{}).rent52||0)+((e.inc||{}).rent22||0));return Math.max(V300.legal,n.length?12*n.reduce((s,v)=>s+v,0)/n.length:0);}
+function spent300(){const d=Math.floor(G.t)-V300.days,V=G.v300;return V&&V.sp?V.sp.filter(x=>x[0]>d).reduce((s,x)=>s+x[1],0):0;}
+function till300(){return fronts188().filter(o=>v10Ready(o)&&!o.rented).map(o=>[o,launderCap(o)]).sort((a,b)=>b[1]-a[1]);}
+function friend300(){const P=(G.fam22&&G.fam22.p)||{},o=(G.crewState||{});let b=null;const see=n=>{if(n==="Luis Virelli"||b&&b.n===n)return;const s=(o[n]||{}).st;if(/dead|prison|custody|held/.test(s||""))return;if(P[n]&&(P[n].dd!=null||!adult22(P[n])))return;const l=loy98(n);if(l>=V300.loy&&(!b||l>b.l))b={n,l};};G.crew.forEach(see);Object.values(P).forEach(p=>{if(p&&p.dd==null&&p.from!=="friend"&&adult22(p))see(p.n);});return b;}
+function banks300(){const A=v190Fix().acc;return Object.keys(A).filter(c=>{try{return !frozen190(c);}catch(e){return false;}});}
+function office300(){return W2.bribes.find(b=>/tax (?:inspector|office)|recorder|notary/i.test(b.t)&&onPay(b.id));}
+function lim300(){const F=till300(),B=F.length,H=hops189(),A=banks300();return {front:F.length?3*F[0][1]:0,fn:F.length?F[0][0]:null,biz:B,hold:B>=V300.biz?6*F.reduce((s,x)=>s+x[1],0):0,shell:H.length*400000,sn:H.length,bank:A.length*1e6,bn:A[0]||"",law:Object.keys((G.v42&&G.v42.law)||{})[0]||"",friend:friend300(),off:office300()};}
+const BIG300="home build deal car gear",up300=(v,n)=>v?"up to "+bigMoney(v)+" dirty":n;
+const O300=[
+	["parts","🧩","SMALL PAYMENTS",.7,d=>0,(d,L)=>d>V300.parts?up300(V300.parts):"","home build deal car gear serv ppl street","Many payments, each under $10,000, over weeks. Works for small sums only: a large one takes too many envelopes."],
+	["name","🤝","IN A FRIEND'S NAME",.65,d=>.03*d,(d,L)=>L.friend?"":"loyalty "+V300.loy,"home build car","Somebody we trust signs instead of Luis. When it comes out, the paper names them first."],
+	["front","🧾","THROUGH A FRONT",.55,d=>.08*d,(d,L)=>!L.front?"a front that is open":d>L.front?up300(L.front):"",BIG300+" serv ppl","A front pays it as its own cost. It can carry three times what it takes in a month."],
+	["loan","⚖️","A LOAN ON PAPER",.6,d=>2500+.01*d,(d,L)=>L.law?"":"a lawyer on retainer","home build deal car","Our lawyer writes a loan, so the money has a story. The loan is paid back to ourselves."],
+	["shell","🏢","A SHELL COMPANY",.45,d=>.04*d,(d,L)=>!L.sn?"a shell company":d>L.shell?up300(L.shell):"",BIG300,"A company with a stranger's name buys it. Every shell we own hides $400,000."],
+	["hold","🕴️","OUR HOLDINGS",.5,d=>.02*d,(d,L)=>L.biz<V300.biz?V300.biz+" businesses":d>L.hold?up300(L.hold):"","home build deal car gear serv","Virelli Cultural Holdings buy it between their own bills. The more the businesses take in, the more fits; with a shell in between, the name stays out."],
+	["bank","🏦","A BANK ABROAD",.5,d=>.03*d,(d,L)=>!L.bn?"an account abroad":d>L.bank?up300(L.bank):"","home build deal car","The money leaves and comes back as a foreign investment. Every open account carries $1 million."],
+	["off","🏛️","OUR TAX OFFICIAL",.7,d=>Math.max(1000,.01*d),(d,L)=>L.off?"":"one on the payroll",BIG300,"Our tax official files the paper at the bottom of the pile."]];
+const OX300=id=>O300.find(o=>o[0]===id);
+function size300(d){return clamp(Math.log10(Math.max(1000,d)/1000)/3,.15,1.6);}
+function risk300(k,d,share,ids,more){if(!(d>0))return 0;const r=(spent300()+d)/legal300();let p=V300.base[k]*size300(d)*(.4+.6*share)*clamp(.6+.5*Math.log2(1+r),.6,2.2)*(1+.8*clamp(G.heatSelf||0,0,100)/100)*(d<V300.low?.25:1);
+	const F=ids.map(i=>OX300(i)[3]);if(more)F.push(V300.moreF[V300.more.indexOf(more)]);F.sort((a,b)=>a-b).forEach((f,i)=>p*=Math.pow(f,Math.pow(V300.exp,i)));return clamp(p,V300.floor*Math.min(1,d/V300.low),V300.cap);}
+const pc300=p=>{const v=100*p;return v<=0?"0%":v<1?(v<.1?"0.1%":v.toFixed(1)+"%"):Math.round(v)+"%";};
+function opts300(k){return O300.filter(o=>(" "+o[6]+" ").includes(" "+k+" "));}
+function plan300(S){const X=S.D.pay,D=Math.floor(Math.max(0,G.dirty)),C=Math.max(0,clean()),lo=Math.max(0,X-C),d=clamp(Math.round(X*S.s/100),Math.min(lo,D),Math.min(X,D)),sh=X?d/X:0,L=S.L=S.L||lim300(),T=opts300(S.k),st={};T.forEach(o=>st[o[0]]=o[5](d,L));
+	const ids=d>0?S.o.filter(i=>st[i]===""):[],mo=d>0&&S.m&&BIG300.includes(S.k)?S.m:0,co=Math.round(ids.reduce((s,i)=>s+OX300(i)[4](d),0)+X*mo/100);
+	return {X,d,c:X-d,sh,st,ids,mo,co,tot:X+co,p:risk300(S.k,d,sh,ids,mo),p0:risk300(S.k,d,sh,[],0),have:C+D};}
+function draw300(){const S=S300,f=document.getElementById("deal72"),R=f&&f.querySelector(".hd300");if(!S||!R)return;const P=S.P=plan300(S),q=s=>R.querySelector(s),v=100*P.p,g=v<=5?"g":v<=15?"y":v<=35?"o":"r";
+	const n=q(".n300");n.textContent=pc300(P.p);n.className="n300 "+g;const r=q("input");if(document.activeElement!==r||S.set)r.value=Math.round(100*P.sh);S.set=0;r.style.setProperty("--v",Math.round(100*P.sh)+"%");
+	q(".cl300 b").textContent=money(P.c);q(".dt300 b").textContent=money(P.d);q(".cl300 i").textContent=100-Math.round(100*P.sh)+"%";q(".dt300 i").textContent=Math.round(100*P.sh)+"%";
+	R.querySelectorAll("[data-o300]").forEach(b=>{const i=b.dataset.o300,o=OX300(i),w=P.st[i],on=P.ids.includes(i);b.classList.toggle("on",on);b.classList.toggle("no",!!w||!P.d);b.lastElementChild.textContent=w?"🔒 "+w:P.d?"−"+Math.round(100-100*o[3])+"% · "+(o[4](P.d)?money(Math.round(o[4](P.d))):"free"):"—";b.setAttribute("aria-pressed",on);});
+	R.querySelectorAll("[data-m300]").forEach(b=>{b.classList.toggle("on",P.mo===+b.dataset.m300);b.classList.toggle("no",!P.d);b.lastElementChild.textContent=money(Math.round(P.X*b.dataset.m300/100));});
+	const T=f.querySelector(".dl72 .dt72 b"),x=f.querySelector(".x300");if(T)T.textContent=money(P.tot);if(x){x.hidden=!P.co;x.lastElementChild.textContent=money(P.co);}
+	const m=f.querySelector(".dm72"),ok=f.querySelector(".dc72"),can=P.have>=P.tot;if(m)m.innerHTML=`You hold <b>${money(P.have)}</b> → <b class="${can?"":"bad"}">${money(P.have-P.tot)}</b>`;if(ok){ok.disabled=!can;ok.classList.toggle("g",can);["r","no282","lk282"].forEach(c=>ok.classList.toggle(c,!can));ok.textContent=can?"✔ "+S.D.ok+" · "+money(P.tot):money(P.tot-P.have)+" short";}}
+function safe300(S,on){const P=plan300(Object.assign({},S,{o:[],m:0}));if(!on){S.o=[];S.m=0;return;}S.o=Object.keys(P.st).filter(i=>P.st[i]==="");S.m=BIG300.includes(S.k)?15:0;let Q=plan300(S);while(Q.tot>Q.have&&(S.m||S.o.length)){if(S.m)S.m=0;else S.o.sort((a,b)=>OX300(b)[4](Q.d)-OX300(a)[4](Q.d)).shift();Q=plan300(S);}}
+{const _d=deal72;deal72=function(D,b){S300=null;const f=_d.apply(this,arguments);try{f.querySelector(".ds72").classList.remove("w300");if(!D||!(D.pay>=V300.min)||D.get||!(G.dirty>=1)||MAPWIN||!b)return f;
+	const r=DEAL72.find(r=>{try{return b.matches(r[0]);}catch(e){return false;}}),k=r?kind300(r[0],b):"";if(!k)return f;const V=v300Fix(),S=S300={D,k,s:V.sh[k]!=null?V.sh[k]:V300.first[k],o:(V.op[k]||[]).filter(i=>i!=="more").slice(),m:+(V.op[k+"m"]||0)};
+	const T=opts300(k),big=BIG300.includes(k),box=document.createElement("div");box.className="hd300 nogrow267";box.innerHTML=`<div class="hp300"><span>FOUND OUT IN A YEAR ${ii("The chance that somebody finds the dirty money in this buy within a year and opens a money case. The sum, its dirty share, what we spent dirty this year against our legal income, and the heat on Luis raise it.")}</span><b class="n300"></b></div>
+		<div class="br300"><div class="cl300"><span>🏦 CLEAN</span><i></i><b></b></div><input type="range" min="0" max="100" step="1" aria-label="The dirty share"><div class="dt300"><span>💵 DIRTY</span><i></i><b></b></div></div>
+		${big?`<div class="hs300"><span data-tip="${esc("The seller gets more and stays quiet about how it was paid.")}">🤫 PAY THE SELLER MORE</span>${V300.more.map(m=>`<button data-m300="${m}"><b>+${m}%</b><span></span></button>`).join("")}</div>`:""}
+		<div class="ho300">${T.map(o=>`<button data-o300="${o[0]}" data-tip="${esc(o[7])}"><b>${o[1]} ${o[2]}</b><span></span></button>`).join("")}</div>
+		<div class="hb300"><button class="btn62" data-s300="1">🛡️ SAFEST</button><button class="btn62" data-s300="0">NOTHING</button></div>`;
+	const B=f.querySelector(".ds72"),L=B.querySelector(".dl72 .dt72"),x=document.createElement("div");x.className="x300";x.hidden=true;x.innerHTML="<span>To hide it</span><b></b>";if(L)L.before(x);const wr=document.createElement("div");wr.className="wr300";const l=document.createElement("div");l.className="lf300";[".dl72",".dg72"].forEach(s=>{const e=B.querySelector(s);if(e)l.append(e);});wr.append(l,box);B.insertBefore(wr,B.querySelector(".df72"));B.classList.add("w300");
+	box.querySelector("input").addEventListener("input",e=>{S.s=+e.target.value;draw300();const P=S.P,n=Math.round(100*P.sh);if(n!==S.s){S.s=n;e.target.value=n;}});
+	box.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;if(d.o300){const w=S.P.st[d.o300];if(w||!S.P.d){toast(w?"🔒 "+w.charAt(0).toUpperCase()+w.slice(1)+".":"Nothing to hide: all clean.");return;}const i=S.o.indexOf(d.o300);if(i<0)S.o.push(d.o300);else S.o.splice(i,1);}else if(d.m300)S.m=S.m===+d.m300?0:+d.m300;else if(d.s300!=null)safe300(S,+d.s300);S.set=1;draw300();});
+	S.set=1;draw300();const ok=f.querySelector(".dc72");if(ok&&!ok.disabled)ok.focus();}catch(e){S300=null;console.warn("v300 sheet",e);}return f;};}
+{const _o=dealOk72;dealOk72=function(){const S=S300;S300=null;if(!S||!G)return _o.apply(this,arguments);const P=plan300(S);if(P.tot>P.have){toast(money(P.tot-P.have)+" short.");return;}const k0=G.bank,b0=clean(),d0=G.dirty,n0=((G.v52&&G.v52.own)||[]).length;MIX300={s:P.sh};let r;try{r=_o.apply(this,arguments);}finally{MIX300=null;}
+	const T=Math.round(b0+d0-clean()-G.dirty);if(!(T>0))return r;try{settle300(S,P,T,b0,d0,k0,n0);}catch(e){console.warn("v300 settle",e);}return r;};}
+{const _c=dealClose72;dealClose72=function(){const r=_c.apply(this,arguments);if(!MIX300)setTimeout(()=>{const f=document.getElementById("deal72");if(f&&!f.classList.contains("on"))S300=null;},0);return r;};}
+function settle300(S,P,T,b0,d0,k0,n0){const V=v300Fix(),day=Math.floor(G.t),want=Math.min(Math.floor(d0),Math.round(T*P.sh));let x=want-Math.round(d0-G.dirty);if(x>0){x=Math.min(x,G.dirty);G.dirty-=x;const b=Math.max(0,Math.min(x,k0-G.bank));G.bank+=b;G.cash+=x-b;}else if(x<0){x=Math.min(-x,clean());payClean(x);G.dirty+=x;}
+	if(P.co>0&&want>0){const c=Math.min(P.co,clean()+G.dirty);payAny(c);book14("hide300",c);}V.sh[S.k]=Math.round(100*P.sh);V.op[S.k]=S.o.slice();V.op[S.k+"m"]=S.m;
+	const O=(G.v52&&G.v52.own)||[];if(O.length>n0)O[O.length-1].dirty=want;
+	if(want>0){V.sp=V.sp.filter(e=>e[0]>day-V300.days);const p=risk300(S.k,want,P.sh,P.ids,P.mo);V.sp.push([day,want]);if(p>=.003&&want>=1000){const L=S.L;V.q.unshift({id:"h"+(++V.seq),d:day,k:S.k,t:String(S.D.title).slice(0,60),ic:S.D.ic,x:want,p:Math.round(p*1e4)/1e4,o:P.ids.concat(P.mo?["more"]:[]),n:P.ids.includes("name")&&L.friend?L.friend.n:""});if(V.q.length>V300.keep)V.q.length=V300.keep;}}
+	try{renderTop();}catch(e){}}
+const live300=()=>v300Fix().q.filter(q=>!q.f&&Math.floor(G.t)-q.d<V300.days),left300=q=>1-Math.pow(1-q.p,clamp((V300.days-(Math.floor(G.t)-q.d))/V300.days,0,1)),all300=()=>1-live300().reduce((s,q)=>s*(1-left300(q)),1);
+function month300(day){const V=G.v300;if(!V||!V.q||!V.q.length)return;V.q=V.q.filter(q=>day-q.d<V300.days||q.f&&day-q.d<2*V300.days);
+	V.q.filter(q=>!q.f&&day>q.d).forEach(q=>{if(frac(G.seed,"v300",q.id,day)>=1-Math.pow(1-q.p,1/12))return;q.f=day;const far=q.o.some(i=>i==="shell"||i==="hold"||i==="bank"),w=Math.round(clamp(5+2.6*Math.log10(Math.max(1,q.x/10000)),4,14)*(far?.6:1));let c=null;try{c=case17Add("money",`${money(q.x)} of dirty money in one buy: ${q.t}.`,w,"dtla",{});}catch(e){console.warn("v300 case",e);}G.heatSelf=clamp((G.heatSelf||0)+2+w/3,0,100);if(q.n)try{addTrust32(q.n,-8);}catch(e){}
+		alert({ic:"🕵️",imp:1,cat:"law",title:"They found the money behind "+q.t,lines:[money(q.x)+" dirty."+(c?` “${c.title}” is open.`:""),q.n?`The paper names ${short22(q.n)}.`:far?"The paper stops at a company.":"The paper names Luis."]});});}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);if(!MAPWIN&&G&&dateOf(day).d===1)try{month300(day);}catch(e){console.warn("v300 month",e);}return r;};}
+OUT14.hide300="🕶️ Hiding dirty money";
+function cov300(q){return Math.max(1000,Math.round(q.x*V300.cover/100)*100);}
+function list300(noPush){const V=v300Fix(),L=V.q.slice().sort((a,b)=>(a.f?1:0)-(b.f?1:0)||left300(b)-left300(a)),o=i=>i==="more"?"🤫":OX300(i)?OX300(i)[1]:"";
+	pop62("dirty300",{ic:"🕵️",kick:"DIRTY MONEY",title:"Bought with dirty money",w:1500,cls:"p300",right:ii("Every buy with dirty money can be found for a year. COVER IT UP makes papers afterwards: it costs 5% of the dirty sum and halves what is left of the chance, once."),
+		body:L.length?`<table class="tb300"><tr><th>What</th><th>Dirty</th><th>Hidden by</th><th>Bought</th><th>Found out</th><th></th></tr>${L.map(q=>`<tr><td><b>${q.ic} ${esc(q.t)}</b></td><td>${money(q.x)}</td><td>${q.o.map(o).join(" ")||"—"}</td><td>${fmtDate(q.d,1)}</td><td>${q.f?`<b class="bad">FOUND</b>`:pc300(left300(q))}</td><td>${q.f||q.cv?q.cv&&!q.f?"✔ covered":"":`<button class="buy ${clean()+G.dirty>=cov300(q)?"g":"r no282"}" data-cv300="${q.id}" data-p282="${cov300(q)}">🕶️ COVER IT UP · ${money(cov300(q))}</button>`}</td></tr>`).join("")}</table>`:`<p>Nothing was bought with dirty money.</p>`},noPush);}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-cv300],[data-go300]");if(!t||!G||MAPWIN)return;if(t.dataset.go300!=null)return list300();const q=v300Fix().q.find(x=>x.id===t.dataset.cv300);if(!q||q.f||q.cv)return;const c=cov300(q);if(clean()+G.dirty<c){toast("Not enough money: "+money(c)+" needed.");return;}payAny(c);book14("hide300",c);q.cv=1;q.p=Math.round(q.p*V300.coverF*1e4)/1e4;try{renderTop();}catch(x){}list300(true);});
+function btn300(){const L=live300();return `<button class="btn ghost" data-go300="1" data-tip="What we bought with dirty money, and the chance that any of it is found out.">🕵️ BOUGHT DIRTY <b>${L.length}${L.length?" · "+pc300(all300()):""}</b></button>`;}
+DEAL72.push(["#modal #by52",b=>{const L=findL52(b.dataset.l300);if(!L||clean()+G.dirty<L.price)return null;return {ic:P52(L.t).ic,kick:"BUY",title:L.n,who:placeTxt52(L),lines:[["Price",L.price]],pay:L.price,tiles:[["Upkeep a month","−"+money(keepCost52({L}))],["Wealth","★".repeat(L.tier)],["Yours","for good"]],ok:"BUY"};}],
+	["[data-ub38]",b=>{const o=own38(b.dataset.l300),u=o&&up38(o,b.dataset.ub38);if(!u||why38(o,u))return null;const l=lv38(o,u[0])+1,c=cost38(o,u,l);if(clean()+G.dirty<c)return null;return {ic:u[1],kick:"UPGRADE",title:u[2],who:nm29(o),lines:[["Level "+l,c]],pay:c,tiles:[["Level",l+" of 3"]],ok:"BUILD"};}],
+	["[data-vbuy],#modal #go43",b=>{const V=VBY[b.dataset.vbuy||b.dataset.v300];if(!V||b.classList.contains("r")||b.classList.contains("no282")||/SAVE/.test(b.textContent)||clean()+G.dirty<V.price)return null;return {ic:V.ic,kick:"BUY",title:V.n,who:"",lines:[["Price",V.price]],pay:V.price,tiles:[["Crew",V.crew]],ok:"BUY"};}],
+	["[data-hh25]",b=>{const s=W25.sci.find(x=>x.n===b.dataset.hh25);return !s||clean()+G.dirty<s.fee?null:{ic:"🔬",kick:"HIRE",title:s.n,who:"",lines:[["Signing fee",s.fee]],pay:s.fee,tiles:[],ok:"HIRE"};}],
+	["[data-hr125]",b=>{const c=findRec125(b.dataset.hr125);return !c||clean()+G.dirty<c.fee?null:{ic:"🤝",kick:"HIRE",title:c.n,who:"",lines:[["Signing fee",c.fee]],pay:c.fee,tiles:[["Wage a month","−"+money(c.wage)]],ok:"HIRE"};}],
+	["[data-lh42]",b=>{const x=law42(b.dataset.lh42);return !x||clean()+G.dirty<x.ret?null:{ic:"⚖️",kick:"HIRE",title:x.n,who:"",lines:[["The retainer",x.ret]],pay:x.ret,tiles:[["Every month","−"+money(x.ret)]],ok:"HIRE"};}],
+	["[data-sa46^='hire|']",b=>{const s=sp46().find(x=>x.id===b.dataset.sa46.split("|")[1]),c=s&&hireCost46(s);return !c||clean()+G.dirty<c?null:{ic:"✈️",kick:"FLY IN",title:s.n,who:"",lines:[["Retainer",s.ret],["Flight",s.flight],["Passport",s.idc]].filter(l=>l[1]),pay:c,tiles:[],ok:"HIRE"};}],
+	["[data-fl30$='|buy'],[data-sc39$='|buy']",b=>{const v=b.dataset.fl30||b.dataset.sc39,c=+b.dataset.p282;return !c||clean()+G.dirty<c?null:{ic:"🤝",kick:"PAY THEM",title:(b.closest("tr,.card,.r62")||b).querySelector("b,h3,a")?(b.closest("tr,.card,.r62")||b).querySelector("b,h3,a").textContent.trim():v,who:"",lines:[["The offer",c]],pay:c,tiles:[],ok:"PAY"};}]);
+TUTOR["main|The deal sheet"]+="\n🕵️ FOUND OUT: when dirty money pays, the sheet shows the chance that somebody finds it within a year. The bar sets how much is clean and how much is dirty; the buttons hide it and work together, each next one a little less. A lock says what opens it: a front, a lawyer, a shell company, five businesses, a bank abroad, a tax official. What we bought dirty stands under Finances › The Books › Dirty Cash, where it can still be covered up.";
+/* ===================== end v300 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -61008,6 +61094,32 @@ em.fx289:not(#_):not(#_){display:grid;grid-template-columns:repeat(auto-fit,minm
 .w1298{display:flex;gap:var(--s4);align-items:center;font-size:calc(26px);color:#ffe3a3;margin-bottom:var(--s3)}.w1298 .btn{font-size:calc(22px)}.wn298{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s1) var(--s4)}.wn298 a:not(#_){font-size:calc(22px);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .mw298{align-self:flex-start;margin-top:auto;padding:0;border:0;background:none;color:#f2c96a;font:700 calc(20px) Georgia,serif;cursor:pointer}
 /* end v298 css */
+/* v300: paying with dirty money */
+#deal72 .ds72.w300:not(#_){width:min(2000px,94vw)}
+.wr300{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:var(--s5);align-items:start}
+.lf300 .dg72:not(#_){grid-template-columns:1fr}.lf300 .dg72>div:not(#_){display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
+.x300[hidden]{display:none!important}
+.hd300{border-left:1px solid var(--l1);padding:var(--s3) 0 0 var(--s5);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);min-width:0}
+.hp300{display:flex;justify-content:space-between;align-items:center;gap:var(--s4)}
+#deal72 .hp300>span:not(#_){font:700 calc(24px)/1.2 Georgia,serif;letter-spacing:.06em;color:#e2c271}
+#deal72 .n300:not(#_){font:700 calc(76px)/1 Georgia,serif;font-variant-numeric:tabular-nums}
+.n300.g{color:var(--tg)}.n300.y{color:var(--ty)}.n300.o{color:var(--to)}.n300.r{color:var(--tr)}
+.br300{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) var(--s4);align-items:center}.br300 input{grid-column:1/-1;grid-row:2;width:100%;height:34px;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:none}
+.br300 input::-webkit-slider-runnable-track{height:16px;border-radius:var(--r3);border:1px solid var(--l2);background:linear-gradient(90deg,#b5483c 0,#b5483c var(--v,0%),#4f8f62 var(--v,0%))}
+.br300 input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:34px;margin-top:calc(-1*var(--s2));border-radius:var(--r2);background:linear-gradient(#f2dca4,#b28c4e);border:1px solid var(--l0)}
+.br300 .dt300{grid-column:1;grid-row:1}.br300 .cl300{grid-column:2;grid-row:1}.br300>div{display:flex;align-items:baseline;gap:var(--s2)}.br300 .cl300{justify-content:flex-end}
+#deal72 .br300>div>:is(span,i):not(#_){font:700 calc(22px)/1.2 Georgia,serif;letter-spacing:0;color:#e8dabb}#deal72 .br300 b:not(#_){font:700 calc(30px)/1.2 Georgia,serif;color:#fff}
+.hs300{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:var(--s2);align-items:center}#deal72 .hs300>span:not(#_){font:700 calc(20px)/1.2 Georgia,serif;letter-spacing:0;color:#e8dabb}
+.ho300{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+#deal72 :is(.ho300,.hs300)>button:not(#_){display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);padding:var(--s3);border:1px solid var(--l1);border-radius:var(--r2);background:var(--b3);color:#efe2c8;cursor:pointer;text-align:left;white-space:nowrap}
+#deal72 :is(.ho300,.hs300)>button.on:not(#_){background:#234a2c;border-color:var(--l6)}#deal72 :is(.ho300,.hs300)>button.no:not(#_){opacity:.62}
+#deal72 .ho300>button b:not(#_),#deal72 .hs300>button b:not(#_){font:700 calc(20px)/1.25 Georgia,serif;color:#f6e7c1}#deal72 :is(.ho300,.hs300)>button span:not(#_){font:400 calc(20px)/1.25 Georgia,serif;letter-spacing:0;color:#e8dabb}
+.hb300{display:flex;gap:var(--s2);justify-content:flex-end}#deal72 .hb300 .btn62:not(#_){font-size:calc(20px)}
+.tb300{width:100%;border-collapse:collapse}.tb300 :is(td,th){padding:var(--s2) var(--s3);text-align:left;border-bottom:1px solid var(--l1)}.tb300 td:last-child{text-align:right}
+.sh159 .nc159:not(#_){font-size:calc(13px)}
+#tip:not(#_){z-index:9400}
+.st98 .tb98>:is(select,input,.dd280):not(#_){min-width:0;flex-shrink:1}
+/* end v300 css */
 </style>
 </body>
 </html>

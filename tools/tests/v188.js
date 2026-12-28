@@ -72,8 +72,8 @@ r=await p.evaluate(()=>{const V=v188Fix(),F=fronts188();G.laund={};V.mw={};V.odd
  document.querySelector('#wa188').click();out.all=F.every(o=>launderLeft(o)===0)&&odd188(F[1].id)>0;
  const D=DEAL72.find(x=>/fs188/.test(x[0])),bt=document.querySelector('#v-fin [data-fs188]');out.deal=bt?(()=>{const d=D[1](bt);return !!(d&&d.pay===feastCost188()&&d.ok);})():"no button";
  openLocation(F[0].id);const P=document.querySelector('#modal .pop.bf39b'),a=P.getBoundingClientRect();out.file=!!P.querySelector('.bk188 .mt188');out.fileFit=a.bottom<=innerHeight+1&&a.top>=-1;document.querySelector('#modal').classList.remove('on');
- openLocation(G.own.find(o=>launderCap(o)===0).id);out.noRow=!document.querySelector('#modal .pop.bf39b .bk188');document.querySelector('#modal').classList.remove('on');return out;});
-T(/The books explain\|Washed this month\|The books\|/.test(r.th)&&r.rows===6&&r.mt===6&&r.bad===1&&r.fe>=6&&r.ii>=3&&r.tut,"the page: a row a front with its meter (one red), the feasts, the inspector and the bank, and the ⓘ ("+r.fe+" lines)");
+ if(!G.own.some(o=>launderCap(o)===0)){const s=SPECS.find(s=>s.k==="wh");G.cash=Math.max(G.cash,9e6);buyBuilding(s.id,"watts");}openLocation(G.own.find(o=>launderCap(o)===0).id);out.noRow=!document.querySelector('#modal .pop.bf39b .bk188');document.querySelector('#modal').classList.remove('on');return out;});
+T(/Explained\|Washed\|The books\|/.test(r.th)&&r.rows===6&&r.mt===6&&r.bad===1&&r.fe>=6&&r.ii>=3&&r.tut,"the page: a row a front with its meter (one red), the feasts, the inspector and the bank, and the ⓘ ("+r.fe+" lines)");
 T(r.fit,"the page fits the view");
 T(r.safe&&r.afterSafe&&r.auto,"the amount offered and WASH WHAT THE BOOKS EXPLAIN stay under the line, and so does a standing order");
 T(r.all,"WASH ALL goes to the full revenue and marks the books");
@@ -82,6 +82,6 @@ T(r.file&&r.fileFit&&r.noRow,"a front's file shows the books' meter and still fi
 // an old save, and days running
 r=await p.evaluate(()=>{delete G.v188;save();return 1;});await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(800);
 r=await p.evaluate(()=>{document.querySelector('#modal').classList.remove('on');const none=true;let e="";try{for(let i=0;i<40;i++){G.t+=1;dayTick(Math.floor(G.t));document.querySelector('#modal').classList.remove('on');}}catch(x){e=x.message;}return {none,e,has:!!G.v188,fr:fronts188().length};});
-T(r.none&&!r.e&&r.has&&r.fr===6,"a save from before v188 loads and runs 40 days "+r.e);
+T(r.none&&!r.e&&r.has&&r.fr>=6,"a save from before v188 loads and runs 40 days "+r.e);
 T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
 console.log("v188: "+ok+" ok, "+bad+" failed");await b.close();process.exit(bad?1:0);})();

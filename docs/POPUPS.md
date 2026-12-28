@@ -129,6 +129,8 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 |---|---|---|
 | The ledger | `ledger36` | AL `.lg36` |
 | The deal sheet (bargaining) | `sheet36` → `sheet82` | AL `.ds36.ng82` stk |
+| Bought with dirty money (v300) | `list300()` | 62 · a row a buy: when, how much dirty, the chance, COVER IT UP |
+| The bar clean / dirty in the deal sheet (v300) | `draw300()` in `deal72` | part of `#deal72`: the bar, the chance, the seller +5 / 10 / 15%, the ways to hide it |
 | The pay sheet | `deal72` | OWN `#deal72` |
 | A number (dirty / clean / heat / people) | `full67` | 62 `f67` |
 | A reputation breakdown | `full53` | AL `.r53` stk |
