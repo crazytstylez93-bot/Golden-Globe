@@ -2,6 +2,12 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## v303, v304 (moved here with v307)
+
+**v304 — the FLIP windows alive:** moving light, paintings, a scale, sounds, a wax seal.
+**v303 — FLIP:** one window for a bought official, drawn by him: four ways, PROTECT · REMIND · LET THEM GO, two fears, chance, list, AGREE, the ledger with OPEN on every line, a contact of ours for more news (`python3 tools/codemap.py v303`).
+**v301, v302 — the bought officials:** `docs/DOUBLE_PLAN.md`, `docs/HANDOVER_ARCHIVE.md`.
+
 ## v301, v302 (moved here with v306)
 
 **v302 — found out, the lie and the ambush:** covers, threatened / beaten / disappeared / killed, wants out, protection in three steps, a lie that brings them to our ambush on the raids page, three contacts in a city (`docs/DOUBLE_PLAN.md`, `python3 tools/codemap.py v302`).

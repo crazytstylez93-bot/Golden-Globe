@@ -485,6 +485,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v304 the FLIP windows alive: light, paintings, sounds, the seal.
 - [x] v305 this look over the whole game: tabs, sub-tabs, pop-ups, hovers, buttons, the file of a person (gang, cartel, normal, law, politician, star each a little different) and of a place.
 - [x] v306 Entertainment Business more glamorous.
+- [x] v307 map views, district panel, City Crown alert, meeting, sound board, clickable names, the oath and the seat by pop-up.
 - [ ] Older tests that fail in the same lines on v284 (out of date or a small fault, to look at one by one): v161, v164, v165, v191, v192, v194, v235, v71. Also on v303, before the new look: v154 (count of Albania), v181 (the picture box is not 16:9), v275 (three 18 px labels on Raids), v280 (People, the SHOW list), v293 (two lines about the new contract).
 - [x] v303 FLIP: one window from his four sketches, REMIND in three ways, LET THEM GO asks first, the ledger with OPEN on every line, a contact of ours for more news.
 - [x] v302 part two: found out (threatened, beaten, abducted, killed), the pop-ups, the case on their contacts, "I want out", a cover, wrong information and the ambush, protection in three steps, three contacts in one city, our own officials who talk to them. The mark `u` on used information (v301) gets its consequences.

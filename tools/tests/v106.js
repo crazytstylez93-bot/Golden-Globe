@@ -14,7 +14,7 @@ r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||200));sho
 	o.in=["#oval47","#layers","#dpanel"].every(q=>{const x=$(q);return x&&x.parentNode===B;});o.world=/The World/.test($("#bc104").textContent)&&!$("#bc104").hidden;
 	const R=B.getBoundingClientRect();o.r=[Math.round(R.left),Math.round(R.top),Math.round(R.width),Math.round(R.bottom)];
 	go23("city");await w(1200);o.city=/Los Angeles/.test($("#bc104").textContent);const R2=B.getBoundingClientRect();o.fit=R2.bottom<=innerHeight;
-	o.ic=["#bPlan","#bWar16","#bOff66"].filter(q=>$(q)).every(q=>$(q).classList.contains("i106")&&$(q).dataset.tip);
+	o.ic=["#bPlan","#bWar16","#bOff66"].filter(q=>$(q)).every(q=>/[A-Za-z]{4}/.test($(q).textContent))/* v307: a name, no icon */;
 	const id=DISTRICTS[0].id;selectDistrict(id);await w(300);pin66(id);await w(300);o.card=!!$("#dpanel .dc106");const d=$("#dc66");o.float=!!d&&d.getClientRects().length>0&&getComputedStyle(d).display!=="none"&&getComputedStyle(d).visibility!=="hidden"&&+getComputedStyle(d).opacity>0.1;
 	unpin66();await w(200);o.gone=!$("#dpanel .dc106");return o;});
 T(r.box&&r.in,"the place row, the view row and the panel sit in one box "+JSON.stringify(r.r));T(r.world,"on the world map the box reads 🌍 The World");T(r.city,"in the city it reads the path to Los Angeles");

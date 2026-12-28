@@ -2351,7 +2351,7 @@ function newState(seed){
 		alerts:[], mstat:{}, own:[], hist:{}, cont:{}, states:{}, deals:{}, ships:[], offerCd:{},
 		missions:[], reports:[], known:{}, intel:{}, locState:{}, ppl:{}, rel:{}, prisoners:[], stash:{}, dmg:{}, mseq:0,
 		paths:[], journal:[], ledger:[], log:[], unread:0, seenStory:{},
-		ui:{tab:"map",sub:{},sel:"sla",dsub:"ctl",pv:null,level:"city",selCont:null,selState:null,fill:"art",filt:{b17:1,safe:1,trap:1,front:1,catt:1,hq:1,wh:1,lab:1,farm:1,teams:1,transport:1},filtOpen:0,legendMin:true,logFilter:"all"}
+		ui:{tab:"map",sub:{},sel:"sla",dsub:"info",pv:null,level:"city",selCont:null,selState:null,fill:"art",filt:{b17:1,safe:1,trap:1,front:1,catt:1,hq:1,wh:1,lab:1,farm:1,teams:1,transport:1},filtOpen:0,legendMin:true,logFilter:"all"}
 	};
 }
 function save(quiet){
@@ -2555,15 +2555,9 @@ function drawSpots(){
 }
 function zoomK(){return M.full.w/M.vb.w;}
 function applyFill(){
-	const mode=G.ui.fill;
-	DISTRICTS.forEach(d=>{
-		let c=null;
-		if(mode==="control"){const top=control(d.id)[0]; c=top&&top.p>.1?shade(FAC[top.f].c,-.25):"#333";}
-		else if(mode==="heat"){c=mix("#2a2420","#c0281c",G.heat[d.id]/100);}
-		else if(mode==="wealth"){c=mix("#26231b","#d4aa4a",(d.w-1)/4);}
-		else if(mode==="b17"){c=mix("#1d1a17","#e6c46c",(G.b17share[d.id]||0)/100);}
-		const f=M.nodes.dist[d.id].f; f.style.fill=c||"#000"; f.style.fillOpacity=c?.55:0;
-	});
+	const k=view307(),V=vals307(k);
+	DISTRICTS.forEach(d=>{const c=k==="art"?null:V[d.id].c,f=M.nodes.dist[d.id].f;f.style.fill=c||"#000";f.style.fillOpacity=c?V307.op:0;});
+	draw307(V);
 }
 function hex(c){c=c.replace("#","");if(c.length===3)c=c.split("").map(x=>x+x).join("");return [0,2,4].map(i=>parseInt(c.substr(i,2),16));}
 function mix(a,b,t){const A=hex(a),B=hex(b);return "rgb("+A.map((v,i)=>Math.round(lerp(v,B[i],clamp(t,0,1)))).join(",")+")";}
@@ -2618,7 +2612,7 @@ function bindMap(){
 		const loc=tgt&&tgt.closest&&tgt.closest(".loc");
 		if(loc){$("#tip").style.display="none";openLocation(loc.dataset.home);return;}
 		const dg=tgt&&tgt.closest&&tgt.closest(".dist");
-		if(dg) selectDistrict(dg.dataset.id,true);
+		if(dg){if(G.ui.sel!==dg.dataset.id)G.ui.pv=null;selectDistrict(dg.dataset.id,true);}
 	});
 	svg.addEventListener("pointercancel",up);
 	svg.addEventListener("pointerleave",()=>{$("#tip").style.display="none";});
@@ -3192,7 +3186,7 @@ function renderPanel(){
 	if(!d){P.innerHTML=`<div class="db"><p class="muted">Click a district.</p></div>`;return;}
 	const pv=G.ui.pv&&G.ui.pv.dist===d.id?G.ui.pv:{view:"dist",dist:d.id};
 	G.ui.pv=pv;
-	const tab=["ctl","bd","info"].includes(G.ui.dsub)?G.ui.dsub:"ctl";
+	const tab=["ctl","bd","info"].includes(G.ui.dsub)?G.ui.dsub:"info";
 	let b="";
 	if(tab==="ctl"){
 		if(pv.view==="gang") b=gangView(d,pv.f);
@@ -3212,7 +3206,7 @@ function renderPanel(){
 		<span>Demand</span><div>${dem.map(([k,v])=>`${esc(PRODUCTS.find(p=>p.id===k).n)} <b>${num(v)}</b> kg`).join("<br>")}</div></div>${d.note?`<p class="small muted">${esc(d.note)}</p>`:""}<p><button class="btn gold" id="pZoom">🔍 Zoom into ${esc(d.n)}</button></p>`;
 	}
 	P.innerHTML=`<div class="dh"><h2>${esc(d.n)}</h2><button class="x" id="pClose">✕</button><div class="tags">${d.home?`<span class="pill gold">🏠 Home</span>`:""}${d.t.map(x=>`<span class="pill">${RTYPE[x]}</span>`).join("")}</div>${actionBar(d)}</div>
-	<div class="dsub">${[["ctl","Control"],["bd","Build"],["info","Info"]].map(([k,l])=>`<button data-k="${k}" class="${tab===k?"on":""}">${l}</button>`).join("")}</div><div class="db">${b}</div>`;
+	<div class="dsub">${[["info","Info"],["ctl","Control"],["bd","Build"]].map(([k,l])=>`<button data-k="${k}" class="${tab===k?"on":""}">${l}</button>`).join("")}</div><div class="db">${b}</div>`;
 	$$("#dpanel .dsub button").forEach(x=>x.onclick=()=>{G.ui.dsub=x.dataset.k;if(x.dataset.k==="ctl")G.ui.pv={view:"dist",dist:d.id};renderPanel();});
 	$("#pClose").onclick=()=>P.classList.remove("open");
 	const z=$("#pZoom"); if(z) z.onclick=()=>{zoomTo(d.id);P.classList.remove("open");};
@@ -3231,18 +3225,18 @@ function gangView(d,f){
 	const ppl=W.peopleBy[d.id+"|"+f]||[], locs=locsOf(d.id,f), pct=(control(d.id).find(x=>x.f===f)||{pct:0}).pct;
 	let h=`<p><a href="#" data-back="dist">← ${esc(d.n)}</a></p><h3 style="margin:2px 0;color:var(--gold2)">${esc(FAC[f].em+" "+FAC[f].n)} — ${pct.toFixed(0)}%</h3>
 	<div class="chain">Answers to: ${chainTxt(f)}</div><div class="kv"><span>Intel</span><div><div class="bar g"><i style="width:${intelOf(d.id,f)}%"></i></div></div><span>Respect towards us</span><div>${relOf(f)}</div></div>
-	<h4 class="ph">Hierarchy</h4>`;
+	${head307("Hierarchy",ppl.filter(P=>G.known[P.id]).length,ppl.length,scout307(d.id,f,"ppl",ppl.filter(P=>!G.known[P.id]&&(G.ppl[P.id]||"free")==="free").length,"You know everybody here."))}`;
 	h+=ppl.map(P=>{const k=G.known[P.id],st=G.ppl[P.id]||"free";return `<div class="tg click" data-person="${P.id}"><span>${RANK[P.rank].ic} ${RANK[P.rank].n}</span><b>${k?esc(P.name):"????"}</b>${statusPill(st)}</div>`;}).join("");
-	h+=`<h4 class="ph">Locations</h4>`+locs.map(L=>{const k=G.known[L.id],o=locOut(L);return `<div class="tg click" data-loc="${L.id}"><span>${BKIND[L.kind].ic} ${BKIND[L.kind].n}</span><b>${k?esc(L.name):"???? — not scouted"}</b>${o?`<span class="pill lock">out of work till ${fmtDate(G.locState[L.id].out,1)}</span>`:""}</div>`;}).join("");
-	const unknown=locs.filter(L=>!G.known[L.id]).length;
-	h+=`<p style="margin-top:10px"><button class="btn" data-act="area" data-tgt='${JSON.stringify({type:"area",dist:d.id,f})}' ${unknown?"":"disabled"}>🔍 Scout the area${unknown?" ("+unknown+" spots unknown)":" — all spots known"}</button></p>`;
+	h+=head307("Locations",locs.filter(L=>G.known[L.id]).length,locs.length,scout307(d.id,f,"loc",locs.filter(L=>!G.known[L.id]).length,"You know every house here."))+locs.map(L=>{const k=G.known[L.id],o=locOut(L);return `<div class="tg click" data-loc="${L.id}"><span>${BKIND[L.kind].ic} ${BKIND[L.kind].n}</span><b>${k?esc(L.name):"???? — not scouted"}</b>${o?`<span class="pill lock">out of work till ${fmtDate(G.locState[L.id].out,1)}</span>`:""}</div>`;}).join("");
+	const C=cors307(d.id,f),n=C.filter(c=>seen307(c.key)).length;
+	if(C.length)h+=head307("Corner crews",n,C.length,scout307(d.id,f,"cor",C.length-n,"Every corner is watched."))+C.map(c=>`<button class="cc283" data-c283="${esc(c.key)}"><b>${esc(spot283(c.key).t)}</b><span${seen307(c.key)?` class="sn307" data-tip="Watched: +${V307.add}%"`:""}>${seen307(c.key)?"👁️":"⚔️"} ${stat283(c).str}</span></button>`).join("");
 	return h;
 }
 function personView(d,id){
 	const P=W.people.find(x=>x.id===id), k=G.known[id], st=G.ppl[id]||"free", tgt=JSON.stringify({type:"person",dist:d.id,f:P.fac,id});
 	let h=`<p><a href="#" data-back="gang">← ${esc(FAC[P.fac].n)}</a></p><h3 style="margin:2px 0;color:var(--gold2)">${RANK[P.rank].ic} ${k?esc(P.name):"????"}</h3><p class="small muted">${RANK[P.rank].n} · ${esc(FAC[P.fac].n)} · ${esc(d.n)} ${statusPill(st)}</p>`;
 	if(st!=="free") return h+`<p class="muted">Nothing more to do here.</p>`;
-	if(!k) return h+`<div class="lockbox">You don't know who this is yet. Scout their spots, sit down with the people above or below them, or question a prisoner.</div>`;
+	if(!k) return h+`<div class="lockbox">You don't know who this is yet.</div><p><button class="btn gold" data-act="area" data-tgt='${JSON.stringify({type:"area",dist:d.id,f:P.fac,w:"ppl",pid:id})}'>🔍 Find out who</button></p>`;
 	h+=`<p class="small">Taking out ${an282(RANK[P.rank].n)} costs ${esc(FAC[P.fac].n)} ${RANK[P.rank].pw}⚡ here.</p>`;
 	["meet","kidnap","kill"].forEach(a=>h+=`<p><button class="btn ${a==="meet"?"gold":""}" data-act="${a}" data-tgt='${tgt}'>${ACTS[a].ic} ${ACTS[a].n}</button></p>`);
 	return h;
@@ -3269,7 +3263,7 @@ function openPlanner(act,tgt){
 }
 function targetName(tgt){
 	if(tgt.type==="cont") return GEO_WU.world.continents.find(x=>x.id===tgt.cont).name;
-	if(tgt.type==="area") return FAC[tgt.f].n+" turf in "+DISTRICTS.find(x=>x.id===tgt.dist).n;
+	if(tgt.type==="area") return FAC[tgt.f].n+({ppl:"’ people in ",loc:"’ houses in ",cor:"’ corners in "}[tgt.w]||" turf in ")+DISTRICTS.find(x=>x.id===tgt.dist).n;
 	if(tgt.type==="loc"){const L=W.locs.find(x=>x.id===tgt.id);return G.known[L.id]?L.name:"an unknown "+BKIND[L.kind].n.toLowerCase();}
 	const P=W.people.find(x=>x.id===tgt.id);return P.name+" ("+RANK[P.rank].n+", "+FAC[P.fac].n+")";
 }
@@ -3279,7 +3273,7 @@ function renderPlanner(){
 	const R=riskOf(PLAN.act,PLAN.tgt,PLAN.team,PLAN.leader), col=R.risk<30?"#5e9e4a":R.risk<55?"#d09a2a":"#c0281c";
 	const xy=tgtXY(PLAN.tgt), days=travelDays(xy[0],xy[1])*2+A.dur;
 	m.classList.add("on");
-	m.innerHTML=`<div class="pop plan"><div class="art">${posterSVG("plan"+PLAN.act)}<h3>${A.ic} ${esc(A.n)}</h3><span class="when">${esc(targetName(PLAN.tgt))}</span></div>
+	m.innerHTML=`<div class="pop plan"><div class="art">${posterSVG("plan"+PLAN.act)}<h3>${A.ic} ${esc({ppl:"Find out who they are",loc:"Find their houses",cor:"Watch their corners"}[PLAN.tgt.w]||A.n)}</h3><span class="when">${esc(targetName(PLAN.tgt))}</span></div>
 	<div class="body"><div><h4 class="ph2">PICK THE TEAM (${A.min}–${A.max})</h4>
 	${idle.map(n=>{const s=cs(n),on=PLAN.team.includes(n);return `<label class="crw ${on?"on":""}"><input type="checkbox" data-n="${esc(n)}" ${on?"checked":""}><span><b>${esc(n)}</b> <span class="lv">⭐${lvlOf(n)}</span><br><span class="sk">⚔️${s[0]} 🥷${s[1]} 🚗${s[2]} 🗣️${s[3]}</span>${s[4]?`<br><i>${esc(s[4][0])}</i>`:""}</span>${on?`<button class="ldr ${PLAN.leader===n?"on":""}" data-l="${esc(n)}">${PLAN.leader===n?"★ Leader":"Make leader"}</button>`:""}</label>`;}).join("")}
 	${G.crew.length>idle.length?`<p class="small" style="color:var(--ink2);">${G.crew.length-idle.length} busy or hurt.</p>`:""}</div>
@@ -3319,11 +3313,15 @@ function resolveMission(m){
 	G.heat[d.id]=clamp(G.heat[d.id]+A.heat*(ok?1:1.3),0,100); G.heatSelf+=A.heat*.5;
 	if(ok){
 		if(m.act==="area"||m.act==="scout"){
-			let L=m.act==="scout"?W.locs.find(x=>x.id===m.tgt.id):pick(r,locsOf(d.id,f).filter(x=>!G.known[x.id]).concat([null]).filter(Boolean));
+			const w=m.tgt.w,ho=()=>(W.peopleBy[d.id+"|"+f]||[]).filter(P=>!G.known[P.id]).sort((a,b)=>(b.id===m.tgt.pid)-(a.id===m.tgt.pid)||RANK[a.rank].pw-RANK[b.rank].pw);
+			if(w==="cor"){const C=watch307(d.id,f);lines.push(C.length?`They watched ${C.map(c=>spot283(c.key).t).join(", ")}. An attack there goes ${V307.add}% better until ${fmtDate(G.t+V307.seen)}.`:"Nobody new stood on the corners.");}
+			if(w==="ppl")ho().slice(0,r()<V307.two?2:1).forEach(P=>{G.known[P.id]=1;lines.push(`They put a name to a face: ${P.name}, ${RANK[P.rank].n}.`);});
+			let L=w==="ppl"||w==="cor"?null:m.act==="scout"?W.locs.find(x=>x.id===m.tgt.id):pick(r,locsOf(d.id,f).filter(x=>!G.known[x.id]).concat([null]).filter(Boolean));
 			if(L){G.known[L.id]=1;lines.push(`They found ${L.name}: ${an282(BKIND[L.kind].n.toLowerCase())} with ${"🚨".repeat(guardLevel(L))} guards.`);}
 			addIntel(d.id,f,m.act==="area"?15:20);
 			const hid=(W.peopleBy[d.id+"|"+f]||[]).filter(P=>!G.known[P.id]).sort((a,b)=>RANK[a.rank].pw-RANK[b.rank].pw);
-			if(hid.length&&r()<.6){G.known[hid[0].id]=1;lines.push(`They put a name to a face: ${hid[0].name}, ${RANK[hid[0].rank].n}.`);}
+			if(w==="loc"&&r()<V307.two){const x=locsOf(d.id,f).find(x=>!G.known[x.id]);if(x){G.known[x.id]=1;lines.push(`They found a second one: ${x.name}.`);}}
+			if(!w&&hid.length&&r()<.6){G.known[hid[0].id]=1;lines.push(`They put a name to a face: ${hid[0].name}, ${RANK[hid[0].rank].n}.`);}
 			lines.push(`Intel on ${FAC[f].n} in ${d.n} is now ${intelOf(d.id,f)}%.`);
 		}else if(m.act==="raid"){
 			const L=W.locs.find(x=>x.id===m.tgt.id), lt=LOOT[L.kind], ice=m.team.includes("Isandro “Ice” Mena")?1.15:1;
@@ -3927,16 +3925,9 @@ function animLines(){}
 function togglePlan(){
 	G.ui.plan=!G.ui.plan;
 	if(G.ui.plan){pause();G.ui.fill="plan";}else if(G.ui.fill==="plan")G.ui.fill="art";
-	applyFill(); drawPlan(); renderLayers();
+	applyFill(); renderLayers();
 }
-const _applyFill=applyFill;
-applyFill=function(){
-	_applyFill();
-	if(G.ui.fill!=="plan") return;
-	DISTRICTS.forEach(d=>{const r=planRisk(d),f=M.nodes.dist[d.id].f;f.style.fill=mix("#3e7a32","#a8261d",r/100);f.style.fillOpacity=.5;});
-};
 function planRisk(d){const top=control(d.id).filter(x=>x.f!=="bone17")[0];return clamp(Math.round(30+(top?top.p*4:0)+G.heat[d.id]*.35-b17Power(d.id)*4),5,95);}
-function drawPlan(){}
 
 function launderCap(o){const S=sp287(o);return S&&S.rev?S.rev:0;}
 function launderLeft(o){return Math.max(0,launderCap(o)-((G.laund||{})[o.id]||0));}
@@ -3986,7 +3977,7 @@ function showOnMap(dist,pv){
 	if(!MAPWIN&&mapOpen()){post(MAPREF,{gg:"focus",dist,pv});toast("Shown on the map screen.");return;}
 	if(!MAPWIN) showTab("map");
 	if(pcCity120(dist))return enterSD55(dist);
-	setLevel("city"); G.ui.dsub="ctl"; G.ui.pv=pv||{view:"dist",dist}; selectDistrict(dist,true); zoomTo(dist);
+	setLevel("city"); G.ui.dsub=pv&&pv.view!=="dist"?"ctl":"info"; G.ui.pv=pv||{view:"dist",dist}; selectDistrict(dist,true); zoomTo(dist);
 }
 addEventListener("message",e=>{const d=e.data;if(typeof MAPWIN!=="undefined"&&MAPWIN&&d&&d.gg==="focus"&&G)showOnMap(d.dist,d.pv);});
 function manage(tab,sub){if(MAPWIN){post(window.opener,{gg:"cmd",c:"tab",a:[tab,sub]});toast("Opened on the management screen.");return;}if(sub)G.ui.sub[tab]=sub;showTab(tab);}
@@ -4094,7 +4085,7 @@ function dailyV3(day){
 	if(dateOf(day).d===1) G.laund={};
 }
 const _animate=animate;
-animate=function(){_animate();animLines();if(G.ui.plan&&M.layers.plan&&!M.layers.plan.childNodes.length)drawPlan();};
+animate=function(){_animate();animLines();};
 const _renderTop=renderTop;
 renderTop=function(){_renderTop();if(G){checkGoal();renderGoal();}};
 </script>
@@ -6558,13 +6549,6 @@ PAGES.codex=function(s){
 };
 const _cdxB10=PAGE_BIND.codex;PAGE_BIND.codex=function(s){if(_cdxB10)_cdxB10(s);const q=$("#cdxQ");if(!q)return;const run=()=>{const t=(G.ui.cq||"").toLowerCase();$$("#v-codex .card, #v-codex table.t tr").forEach(e=>{if(e.querySelector&&e.querySelector("th"))return;e.style.display=!t||e.innerText.toLowerCase().includes(t)?"":"none";});};q.oninput=()=>{G.ui.cq=q.value;run();};run();};
 
-drawPlan=function(){
-	if(!M.layers.plan||!M.layers.plan.isConnected) M.layers.plan=el("g",{id:"gPlan","pointer-events":"none"},M.svg);
-	const g=M.layers.plan; g.innerHTML=""; if(!G.ui.plan) return;
-	DISTRICTS.forEach(d=>{const c=GEO.dist[d.id],fr=["safe","trap","front"].reduce((s,k)=>s+freeSlots(d,k),0),rk=planRisk(d),col=rk<35?"#3e7a32":rk<60?"#b07a1a":"#a8261b";
-		const b=el("g",{transform:`translate(${c.lx},${c.ly+40})`},g);el("rect",{x:-46,y:-15,width:92,height:28,rx:14,fill:col,stroke:"#120c08","stroke-width":2,opacity:.92},b);
-		const t=el("text",{"text-anchor":"middle",y:6,"font-size":15,"font-weight":"bold","font-family":"Georgia",fill:"#fff3cf"},b);t.textContent=`⚠${rk}% 🏗${fr}`;});
-};
 const _al10=animLines;
 animLines=function(){_al10();const g=M.layers.lines;if(!g)return;const key=(G.own||[]).filter(o=>!v10Ready(o)&&GEO.dist[o.dist]).map(o=>o.id).join();
 	if(M.b10!==key||!g.querySelector(".b10")){g.querySelectorAll(".b10").forEach(x=>x.remove());M.b10=key;(G.own||[]).filter(o=>!v10Ready(o)&&GEO.dist[o.dist]).forEach(o=>{const t=el("text",{x:o.x+7,y:o.y-7,"font-size":11,class:"b10"},g);t.textContent="🏗️";el("title",{},t).textContent=o.name+" — ready "+fmtDate(o.ready,1);});}};
@@ -7208,7 +7192,7 @@ PAGES.crew=function(s){if(s!=="Lieutenants")return _crew13(s);
 	return h;};
 const _crewB13=PAGE_BIND.crew;
 PAGE_BIND.crew=function(s){if(_crewB13)_crewB13(s);if(s!=="Lieutenants")return;
-	$$("[data-ln13]").forEach(x=>x.onchange=()=>{const k=x.dataset.ln13;if(x.value&&!(G.made||{})[x.value]){toast(x.value.split(" ")[0]+" is not a made man yet. Only a made man can run a system.");renderPage("crew");return;}Object.keys(G.lt).forEach(j=>{if(j!==k&&G.lt[j].n===x.value)G.lt[j].n="";});G.lt[k].n=x.value;toast(x.value?x.value.split(" ")[0]+" now runs "+LT_SYS[k].n+".":LT_SYS[k].n+" has no lieutenant.");if(x.value)log("ops",`${LT_SYS[k].ic} ${x.value} took over ${LT_SYS[k].n}.`);renderPage("crew");});
+	$$("[data-ln13]").forEach(x=>x.onchange=()=>{const k=x.dataset.ln13;if(x.value&&!(G.made||{})[x.value]){const v=x.value;if(ask307(v,LT_SYS[k].n,()=>{x.value=v;x.onchange();}))return;toast(x.value.split(" ")[0]+" is not a made man yet. Only a made man can run a system.");renderPage("crew");return;}Object.keys(G.lt).forEach(j=>{if(j!==k&&G.lt[j].n===x.value)G.lt[j].n="";});G.lt[k].n=x.value;toast(x.value?x.value.split(" ")[0]+" now runs "+LT_SYS[k].n+".":LT_SYS[k].n+" has no lieutenant.");if(x.value)log("ops",`${LT_SYS[k].ic} ${x.value} took over ${LT_SYS[k].n}.`);renderPage("crew");});
 	$$("[data-lx13]").forEach(x=>x.onchange=()=>{const [k,f]=x.dataset.lx13.split("|");G.lt[k][f]=x.type==="number"?Math.max(0,Math.round(+x.value||0)):x.value;toast("Order updated.");renderPage("crew");});
 	$$("[data-lo13]").forEach(b=>b.onclick=()=>{const k=b.dataset.lo13;G.lt[k].on=G.lt[k].on?0:1;renderPage("crew");});
 	$$("[data-lf13]").forEach(b=>b.onclick=()=>{G.ui.lf13=b.dataset.lf13;renderPage("crew");});
@@ -7784,8 +7768,8 @@ function war16Draw(){if(!M.svg||!G.ai16)return;let g=document.getElementById("gW
 	const on=G.ui.war16&&(G.ui.level==="city"||!G.ui.level),wars=G.ai16.wars.filter(w=>!w.end),key=on+"|"+wars.map(w=>w.id+":"+Math.round(w.score/10)).join();if(M.war16Key===key)return;M.war16Key=key;g.innerHTML="";if(!on)return;
 	let defs=M.svg.querySelector("defs#d16");if(!defs){defs=el("defs",{id:"d16"},M.svg);}defs.innerHTML="";
 	wars.forEach(w=>{const pid="p16"+w.id,p=el("pattern",{id:pid,width:14,height:14,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);el("rect",{width:7,height:14,fill:FAC[w.a].c},p);el("rect",{x:7,width:7,height:14,fill:FAC[w.b].c},p);
-		const pa=Math.round(50+w.score/2);w.d.forEach(d=>{const G_=GEO.dist[d];if(!G_)return;el("path",{d:G_.d,fill:`url(#${pid})`,opacity:.42,"pointer-events":"none",stroke:"#c0392b","stroke-width":3},g);
-			const s=el("text",{x:G_.lx,y:G_.ly-26,"text-anchor":"middle","font-size":30,class:"sw16"},g);s.textContent="⚔️";
+		const pa=Math.round(50+w.score/2);w.d.forEach(d=>{const G_=GEO.dist[d];if(!G_)return;el("path",{d:G_.d,fill:`url(#${pid})`,opacity:.92,"pointer-events":"none",stroke:"#ffd98a","stroke-width":3},g);
+			const s=el("text",{x:G_.lx,y:G_.ly-34,"text-anchor":"middle","font-size":30,class:"sw16"},g);s.textContent="⚔️";
 			s.setAttribute("data-tip",`${fn16(w.a)} vs ${fn16(w.b)} in ${dn16(d)}\nSince ${fmtDate(w.start,1)} · week ${w.weeks}\nCasualties: ${w.cas[0]} ${fn16(w.a)} · ${w.cas[1]} ${fn16(w.b)}\nWinning: ${fn16(w.a)} ${pa}% · ${fn16(w.b)} ${100-pa}%`);});});}
 const _rl16=renderLayers; renderLayers=function(){_rl16();const L=$("#layers");if(!L||L.querySelector("#bWar16"))return;const b=document.createElement("button");b.id="bWar16";b.className=G.ui.war16?"on":"";b.dataset.tip="War overlay: districts where gangs are at war, hatched in both colours. Hover ⚔️ for who, since when and who is winning.";b.textContent="⚔️ Wars";
 	b.onclick=()=>{G.ui.war16=G.ui.war16?0:1;M.war16Key="";war16Draw();renderLayers();};const plan=L.querySelector("#bPlan");if(plan)plan.after(b);else L.appendChild(b);b.classList.toggle("on",!!G.ui.war16);};
@@ -19577,9 +19561,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{const z=e.target.closest?.("path[data-zone55]");if(z&&["Enter"," "].includes(e.key)){e.preventDefault();selectSD55(z.dataset.zone55);}});
 function appointment55(SD55){
     SD55=pcCity120(SD55)||pcCur120();
-    const m=pop37("👑","City Crown · "+SD55,"Choose who represents the city.",lzSel43c("data-c55",SD55,crown43c(SD55),"crew")+' <button class="btn gold" id="appoint55">Appoint</button>');
-    const sel=m.querySelector("[data-c55]");lzFill43c(sel);
-    m.querySelector("#appoint55").onclick=()=>{do43c("crown",SD55,sel.value);m.classList.remove("on");renderPanel();};
+    crown307(SD55);
 }
 function ledgerSD55(city){
     city=pcCity120(city)||pcCur120();
@@ -20492,7 +20474,7 @@ function needsAll64(){const day=Math.floor(G.t),out=[],add=x=>out.push(x),both=(
 	try{(G.alerts||[]).filter(a=>a.story).forEach(a=>add({id:"st:"+a.id,ic:a.ic||"🕯️",lv:"gold",u:80,t:a.title,s:(a.lines&&a.lines[0])||"A story is waiting for your answer.",go:["alert",a.id]}));}catch(e){}
 	try{(G.req20||[]).filter(q=>q.st==="open").forEach(q=>{const left=Math.round((q.exp||day)-day);add({id:"rq:"+q.id,ic:"🏛️",lv:left<=3?"hot":"wat",u:70+(left<=3?16:0),t:"The council asks: "+(q.n||"a request"),s:`${left>0?left+" day"+(left>1?"s":"")+" to answer":"The answer is due today"}. Open the sit-down to hear it.`,go:["rq",q.id]});});}catch(e){}
 	try{quiet13(()=>needs13()).forEach((x,i)=>{if(x.k==="threat"||(x.ic==="🗳️"&&out.some(y=>y.id.startsWith("rq:"))))return;add({id:"n13:"+x.ic,ic:x.ic,lv:"wat",u:50-i*3,t:N13T64[x.ic]||short282(x.t),s:x.t,go:x.b?["b13",x.b]:null});});}catch(e){}
-	try{const B=G.brief;if(B&&B.items)B.items.filter(x=>x.ic==="🏙️"&&x.k==="need").forEach(x=>add({id:"n13:🏙️",ic:"🏙️",lv:"wat",u:44,t:x.b[3]+" has no City Crown",s:x.t,go:["b13",x.b]}));}catch(e){}
+	try{const B=G.brief;if(B&&B.items){const C=[...new Set(B.items.filter(x=>x.ic==="🏙️"&&x.k==="need").map(x=>x.b[3]))].filter(c=>!crown43c(c));if(C.length)add({id:"n13:🏙️",ic:"🏙️",lv:"wat",u:44,t:C.length>1?C.length+" cities have no City Crown":C[0]+" has no City Crown",s:C.join(" · "),cs:C,go:["crown307",C[0]]});}}catch(e){}
 	try{const c=cur59();if(c)add({id:"path:"+c.i,ic:"🎯",lv:"gold",u:10,path:1,t:c.S.g[0],s:`The Path · ${c.T.n} · step ${c.si+1} of ${c.ns}${c.n>1?" · "+(c.n>=1000?money(c.v)+" / "+money(c.n):Math.min(c.v,c.n)+" / "+c.n):""}. Reward: ${rewTxt59(rew59(c.S))}.`,go:["path",c.S.g[0]]});}catch(e){}
 	return out.sort((a,b)=>b.u-a.u);}
 function needs64(){const day=Math.floor(G.t),k=day+"|"+Math.floor(Date.now()/2500)+"|"+(G.alerts||[]).length;if(NC64.k!==k){const S=(G.v64||{}).snz||{};NC64={k,L:needsAll64().filter(x=>!(S[x.id]>day))};}return NC64.L;}
@@ -20797,11 +20779,7 @@ const ACT66={off:id=>offPop62("d:"+id),risk:id=>riskPop62("d:"+id),streets:id=>{
 function do66(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act66",a:[k,...a]});toast("Opened on the management screen.");return;}const f=ACT66[k];if(f)return f(...a);}
 CMDS.act66=(k,...a)=>{const f=ACT66[k];if(f)return f(...a);};
 
-function offDraw66(){try{const svg=M&&M.svg;if(!svg)return;let g=svg.querySelector("#gOff66");if(!OM66||!onCity66()){if(g)g.remove();return;}
-	const by={};(W2.bribes||[]).forEach(b=>{if(!b.scope||!b.scope.startsWith("d:"))return;const k=b.scope.slice(2),x=by[k]||(by[k]=[0,0]);x[1]++;if(onPay(b.id))x[0]++;});
-	const key=JSON.stringify(by);if(g&&g.dataset.k===key)return;if(g)g.remove();g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("id","gOff66");g.dataset.k=key;g.setAttribute("pointer-events","none");
-	g.innerHTML=dists66().map(d=>{const G_=GEO.dist[d.id],x=by[d.id]||[0,0],c=x[0]?"#6fbf8a":"#b9a57a";return `<g transform="translate(${Math.round(G_.lx!=null?G_.lx:G_.cx)},${Math.round((G_.ly!=null?G_.ly:G_.cy)+66)})"><rect x="-44" y="-17" width="88" height="34" rx="17" fill="#120b0a" fill-opacity=".9" stroke="${c}" stroke-width="2.5"/><text text-anchor="middle" y="7" font-size="20" font-weight="700" fill="${c}" font-family="Georgia,serif">⚖ ${x[0]}/${x[1]}</text></g>`;}).join("");
-	svg.appendChild(g);}catch(e){console.warn("v66 off",e);}}
+function offDraw66(){try{applyFill();}catch(e){}}
 {const _rl=renderLayers;renderLayers=function(){const r=_rl.apply(this,arguments);try{const L=$("#layers");if(L&&!L.querySelector("#bOff66")){const b=document.createElement("button");b.id="bOff66";b.className=OM66?"on":"";b.dataset.tip="Officials layer: every district shows how many of its officials are on our payroll. Hover a district for the names; click it to pin the card and open the full list.";b.textContent="⚖️ Officials";
 	b.onclick=()=>{OM66=OM66?0:1;b.classList.toggle("on",!!OM66);offDraw66();if(PIN66)dShow66(PIN66,true);};L.appendChild(b);}dInit66();}catch(e){console.warn("v66 layers",e);}return r;};
 const _ds=drawSpots;drawSpots=function(){const r=_ds.apply(this,arguments);if(OM66)offDraw66();return r;};}
@@ -27788,7 +27766,7 @@ function pick98(S,kind,x){let n=x.n;if(kind==="rec"){if(!hire98(x))return;}else 
 	try{renderAll();}catch(e){}if(S.after){try{S.after(n);}catch(e){console.warn("v98",e);$("#modal").classList.remove("on");}}}
 function row98(x,kind,i){const tag={g:"🟢",o:"🟠",r:"🔴"}[x.c]||"⚪",fee=kind==="rec"?` · ${money(x.c.fee||0)} fee · ${money(x.c.wage||0)}/mo`:"",
 	extra=kind==="con"?`<span class="wn98" data-tip="How much ${esc(short22(x.n))} wants a seat with us: ambition ${x.am}/5 and what ${esc(short22(x.n))} thinks of Luis.">want ${x.want}</span>`:"";
-	return `<div class="r98 ${x.c||""}"><span class="tg98">${tag}</span>${picBox("person:"+x.n,"","pk98")}<span class="nm98"><b class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</b><small>${esc(kind==="rec"?(RSRC.find(s=>s.id===x.c.src)||{n:x.c.src}).n+fee:x.why)}</small></span>
+	return `<div class="r98 ${x.c||""}"><span class="tg98">${tag}</span>${pic307(x.n)}<span class="nm98"><b class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</b><small>${esc(kind==="rec"?(RSRC.find(s=>s.id===x.c.src)||{n:x.c.src}).n+fee:x.why)}</small></span>
 		<span class="ft98" data-tip="How well ${esc(short22(x.n))} fits this seat, 10–100, from the skills it needs"><i style="transform:scaleX(${(x.fit/100).toFixed(2)})"></i><b>${x.fit}</b></span><span class="sk98">${esc(top98(x.n,(G.ui.s98||{}).role))}</span>
 		<span class="ly98" data-tip="Loyalty (crew) or opinion of Luis (others)">⚜️ ${x.loy}</span>${extra}
 		${kind==="rec"?`<button class="btn62" data-rf98="${esc(x.c.id)}" data-tip="Another face for this place: the next best recruit">🔄</button>`:""}<button class="btn62 ${x.c==="r"?"r no282":"g"}" data-pk98="${kind}|${i}">${x.c==="r"?"WON'T":kind==="rec"?"HIRE · PICK":"PICK"}</button></div>`;}
@@ -28674,20 +28652,19 @@ let PIN106=null;
 function box106(){if(typeof MAP47!=="function"||!MAP47())return;const ov=$("#oval47"),ly=$("#layers"),dp=$("#dpanel");if(!ov||!ly||!dp)return;let B=$("#mb106");
 	if(!B){B=document.createElement("div");B.id="mb106";document.body.appendChild(B);}
 	if(ov.parentNode!==B)B.appendChild(ov);if(ly.parentNode!==B)B.appendChild(ly);if(dp.parentNode!==B)B.appendChild(dp);document.body.classList.add("mb106");}
-function card106(){const P=$("#dpanel");if(!P||!$("#mb106"))return;P.querySelectorAll(".dc106").forEach(x=>x.remove());const id=PIN106;
-	if(!id||G.ui.sel!==id||!onCity66())return;let h="";try{h=dcard66(id,true);}catch(e){}if(!h)return;
-	const db=P.querySelector(".db")||P,at=db.querySelector(".tabs,.tb23,.ptabs")||null,d=document.createElement("div");d.className="dc106";d.innerHTML=h;
+function card106(){const P=$("#dpanel");if(!P||!$("#mb106"))return;P.querySelectorAll(".dc106").forEach(x=>x.remove());const id=G.ui.sel;
+	if(!id||G.ui.dsub!=="info"||G.ui.level==="sd"||!onCity66())return;let h="";try{h=dcard66(id,true);}catch(e){}if(!h)return;
+	const db=P.querySelector(".db")||P,at=db.querySelector(".tabs,.tb23,.ptabs")||null,d=document.createElement("div");d.className="dc106";d.innerHTML=h;d.querySelectorAll(".dx66,[data-dc66='x']").forEach(x=>x.remove());
 	if(at&&at.parentNode===db)at.after(d);else db.prepend(d);
-	d.addEventListener("click",e=>{const b=e.target.closest("[data-dc66]");if(!b)return;e.stopPropagation();const k=b.dataset.dc66;if(k==="x"){unpin66();return;}if(PIN106)do66(k,PIN106);});}
+	d.addEventListener("click",e=>{const b=e.target.closest("[data-dc66]");if(!b)return;e.stopPropagation();const k=b.dataset.dc66;do66(k,id);});}
 {const _p=pin66;pin66=function(id){if(!MAPWIN&&$("#mb106")){PIN106=id;try{dHide66(true);}catch(e){}PIN66=id;G.ui.dp47=1;try{fold47();}catch(e){}card106();return;}return _p.apply(this,arguments);};
  const _u=unpin66;unpin66=function(){PIN106=null;$$("#dpanel .dc106").forEach(x=>x.remove());return _u.apply(this,arguments);};}
 {const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{box106();card106();}catch(e){console.warn("v106",e);}return r;};}
 {const _c=crumb104;crumb104=function(){const r=_c.apply(this,arguments);try{const b=$("#bc104");if(!b)return r;b.hidden=false;if(G.ui.level==="world")b.innerHTML=`<span class="w106">🌍</span><b>The World</b>`;}catch(e){console.warn("v106",e);}return r;};}
 {const _f=fold47;fold47=function(){const r=_f.apply(this,arguments);try{const o=$("#ov47");if(o&&$("#mb106"))o.dataset.tip=G.ui.dp47!==0?"Fold the panel away":"Open the panel: control, build, filters";}catch(e){}return r;};}
-function ic106(){if(!$("#mb106"))return;["#bPlan","#bWar16","#bOff66"].forEach(q=>{const x=$("#layers "+q);if(!x||x.dataset.ic106)return;const t=x.textContent.trim(),i=t.split(/\s+/)[0];x.dataset.ic106="1";x.dataset.tip=(x.dataset.tip?t+" — "+x.dataset.tip:t);x.removeAttribute("title");x.textContent=i;x.classList.add("i106");});}
-{const _l=renderLayers;renderLayers=function(){const r=_l.apply(this,arguments);try{box106();ic106();}catch(e){}return r;};}
+{const _l=renderLayers;renderLayers=function(){const r=_l.apply(this,arguments);try{box106();}catch(e){}return r;};}
 {const _s=showTab;showTab=function(){const r=_s.apply(this,arguments);try{box106();}catch(e){}return r;};}
-setTimeout(()=>{try{box106();crumb104();ic106();}catch(e){}},0);
+setTimeout(()=>{try{box106();crumb104();}catch(e){}},0);
 {const _f=positionFilter56;positionFilter56=function(){const r=_f.apply(this,arguments);try{const f=$("#fly28"),B=$("#mb106");if(f&&B&&f.classList.contains("on")&&B.getClientRects().length){const z=parseFloat(getComputedStyle(f).zoom)||1,R=B.getBoundingClientRect(),x=f.getBoundingClientRect();if(x.left<R.right+8)f.style.left=((R.right+10)/z).toFixed(0)+"px";}}catch(e){}return r;};}
 function emp106(){const m=$("#modal");if(!m||!m.classList.contains("on")||m.firstElementChild)return;
 	if(STK32.length){const x=STK32.pop();m.appendChild(x.f);m.className=x.cls.replace(/\bstk32\b/,"")+(STK32.length?" stk32":"");m.classList.add("on");
@@ -29037,7 +29014,7 @@ function meter107(D,x,o){let h=null;try{h=D.have?D.have(o):null;}catch(e){}if(h=
 function card107(x,j,o){const D=NEED107[x.k];let h=null;try{h=D.have?D.have(o):null;}catch(e){}const f=D.fmt||(v=>num(Math.round(v)));
 	const head=Array.isArray(x.n)?`meet <b>${x.n.map(n=>esc(short22(n))).join("</b> or <b>")}</b>`:x.n!=null?(h!=null?`you have <b>${f(h)}</b> — you need <b>${f(x.n)}</b>`:`you need <b>${f(x.n)}</b>`):"";
 	return `<div class="nd107"><div class="nh107"><span class="ni107">${D.ic}</span><div><b>${esc(D.n)}</b><small>${head}</small></div><em>📍 ${esc(x.where||D.where)}</em></div>${meter107(D,x,o)}
-		<div class="ws107">${(x.w||D.ways).map((w,i)=>`<div class="wy107" style="--d:${(i*0.07).toFixed(2)}s"><i>${w[0]}</i><b>${esc(w[1])}</b><p>${esc(w[2])}</p>${w[3]?`<small>📍 ${esc(ttl107(w[3],w[4]))}</small>`:""}${w[6]?`<u>${esc(w[6])}</u>`:""}<button class="btn62 g" data-wy107="${j}|${i}">GO ➜</button></div>`).join("")}</div></div>`;}
+		<div class="ws107">${(h!=null&&typeof x.n==="number"&&h>=x.n?[]:x.w||D.ways).map((w,i)=>`<div class="wy107" style="--d:${(i*0.07).toFixed(2)}s"><i>${w[0]}</i><b ${w[2]?`data-tip="${esc(w[2])}"`:""}>${esc(w[1])}</b>${w[3]?`<small>📍 ${esc(ttl107(w[3],w[4]))}</small>`:""}${w[6]?`<u>${esc(w[6])}</u>`:""}<button class="btn62 g" data-wy107="${j}|${i}">GO ➜</button></div>`).join("")}</div></div>`;}
 function ttl107(t,s){const T={ops:"Operations",missions:"Missions",fin:"Finances",crew:"Family & Crew",under:"Underworld",logistics:"Logistics",map:"The map",circle:"The Circle",codex:"Codex"}[t]||t;let g="";try{const r=resolve26(t,s);if(r&&r[0]&&r[0]!==s)g=r[0]+" › ";}catch(e){}return T+(s?" › "+g+s:"");}
 function how107(reason,o){o=o||{};if(MAPWIN||!G)return false;let N=o.N||parse107(String(reason||"")+" "+(o.fix||""));if(o.who===ADRI107)N=N.filter(x=>x.k!=="intro");if(!N.length&&!o.strict){const w=look107(reason);if(w.length)N=[{k:"look",n:null,w,where:w.where}];}if(!N.length)return false;
 	N.forEach(x=>{if(x.k==="wait"&&o.d0==null)o.d0=Math.floor(G.t);});HW107={reason,o,N};LASTHW107=performance.now();
@@ -29051,7 +29028,7 @@ function how107(reason,o){o=o||{};if(MAPWIN||!G)return false;let N=o.N||parse107
 	const tk=m.querySelector("[data-tk107]");if(tk)tk.onclick=()=>{track107();tk.disabled=true;tk.textContent="🎯 TRACKED";};
 	return true;}
 function go107(x,i,o){const D=NEED107[x.k],w=D&&(x.w||D.ways)[i];if(!w)return;
-	const keep=String(w[7]||"").indexOf("back107")>=0;if(!keep){STK32.length=0;$("#modal").classList.remove("on");}
+	const keep=w[8]||String(w[7]||"").indexOf("back107")>=0;if(!keep){STK32.length=0;$("#modal").classList.remove("on");}
 	if(w[7]){const f=w[7](o,x);if(typeof f==="function"){f();}return;}
 	if(w[3]==="map"){try{showTab("map");}catch(e){}spot107("#mb106,#oval47","Pick a place here");return;}
 	manage(w[3],w[4]);spot107(w[5]||".view.page.on h2",w[1]);}
@@ -33567,7 +33544,7 @@ function howBox125(x){const W=ways125(x);return `<div class="hw125" data-ok107="
 	${W.map(w=>`<button class="wy125 ${w.ok?"g":w.note?"n":"r"}" ${w.k&&w.ok?`data-wy125="${esc(w.k+"|"+x.n+"|"+(w.f||""))}"`:"disabled"} data-tip="${esc(w.ok?w.s:w.s+" "+w.why)}"><i>${w.ic}</i><u>${esc(w.t)}</u><small>${esc(w.ok||w.note?w.s:w.why)}</small></button>`).join("")}</div>`;}
 function jobRow125(S,r){const x=r.x,T=TBY118[x.tag]||{ic:"👤",n:""},w=r.met&&!r.ours?want125(r.n):100,wont=r.met&&!r.ours&&w<V98.want,U=G.ui.s98||{};
 	const btn=!r.met?`<button class="btn62" data-hw125="${esc(r.n)}">❓ HOW</button>`:r.ours&&!r.free?`<button class="btn62" disabled data-tip="${esc(crewStatus(r.n))}">BUSY</button>`:`<button class="btn62 ${wont?"r no282":"g"}" data-pj125="${esc(r.n)}">${wont?"WON'T":"PICK"}</button>`;
-	return `<div class="r98 r125 ${r.met?(r.ours?"":"g"):"un"}"><span class="tg98">${r.ours?"⚪":r.met?"🟢":"❔"}</span>${picBox("person:"+r.n,"","pk98")}<span class="nm98"><b class="pn24" data-p24="${esc(r.n)}">${esc(short22(r.n))}</b><small>${esc(jobOf118(x)+" · "+(x.city||"")+(r.ours?" · ours":r.fam?" · family":r.met?" · we know "+(x.g==="f"?"her":"him"):" · not met"))}</small></span>
+	return `<div class="r98 r125 ${r.met?(r.ours?"":"g"):"un"}"><span class="tg98">${r.ours?"⚪":r.met?"🟢":"❔"}</span>${pic307(r.n)}<span class="nm98"><b class="pn24" data-p24="${esc(r.n)}">${esc(short22(r.n))}</b><small>${esc(jobOf118(x)+" · "+(x.city||"")+(r.ours?" · ours":r.fam?" · family":r.met?" · we know "+(x.g==="f"?"her":"him"):" · not met"))}</small></span>
 		<span class="ft98" data-tip="How well ${esc(short22(r.n))} fits this seat"><i style="transform:scaleX(${(r.fit/100).toFixed(2)})"></i><b>${r.fit}</b></span><span class="sk98">${esc(top98(r.n,U.role))}</span><span class="ly98">⚜️ ${r.met?r.loy:"?"}</span>${btn}</div>${U.h125===r.n&&!r.met?howBox125(x):""}`;}
 function jobBar125(S){const U=G.ui.s98||{},R=reg118(),g=U.g125||"",tags=g?TAG118.filter(t=>t.grp===g):[];
 	return `<div class="jc125"><span class="lb125" data-tip="Filter by job: everyone the family knows of with that job — ours first, then the people we have met, then the ones we have not. A stranger has ❓ HOW: the ways to meet. Numbers.">BY JOB</span>${GRP125.map(([k,ic,l])=>`<button class="btn62 jg125 ${g===k?"on":""}" data-jg125="${k}">${ic} ${l}</button>`).join("")}
@@ -33932,7 +33909,7 @@ let BYW129=0;
 {const _s=setLt37;setLt37=function(oid,n){if(n){if(!word129(n,"crew"))return;const w=pull129(n);if(w){toast(wait129(n,w));return;}}return _s.apply(this,arguments);};}
 capoPick122=function(R){return seat98({id:"cp122|"+R,ic:"🎩",title:"Capo "+esc(R),sub:"the buildings in his cities earn "+Math.round(V43C.capoBoost*100)+"% more — a man who is not made yet is sworn in at the seat, by your word",role:"made",
 	put:n=>{let j=G.v43c.capo.findIndex(s=>s.c===R);if(j<0){G.v43c.capo.push({n:"",c:R,d:-1e4});j=G.v43c.capo.length-1;}do43c("capo",j,n);try{capoClean122(G);}catch(e){}return true;}});};
-document.addEventListener("change",e=>{const x=e.target;if(!x||!x.matches||!x.matches("select[data-hc]")||!x.value)return;try{if(!(G.made||{})[x.value]&&!word129(x.value,"made")){x.value="";e.stopImmediatePropagation();}}catch(er){}},true);
+document.addEventListener("change",e=>{const x=e.target;if(!x||!x.matches||!x.matches("select[data-hc]")||!x.value)return;try{const v=x.value;if(ask307(v,x.dataset.hc,()=>{x.value=v;x.onchange&&x.onchange();})||!(G.made||{})[v]&&!word129(v,"made")){x.value="";e.stopImmediatePropagation();}}catch(er){}},true);
 
 Object.assign(V129,{amb:3});
 function book129(n,o,to){try{const L=LAD50[o].r[to];addLy50(n,o,V50.promoLoy);try{xp40(n,V50.promoXp);}catch(e){}G.v50.hist.unshift({d:Math.floor(G.t),n,o,to:L[1]});G.v50.hist=G.v50.hist.slice(0,200);log50(`${LAD50[o].ic} ${n} → ${L[0]} ${L[1]}.`);passed50(n,o,to);keepAmb50(n);G.v50.seq++;}catch(e){}}
@@ -41389,13 +41366,13 @@ function word225(b){return b>=V225.clean?"wants this peace":b>=V225.hold?"shakes
 function deal225(I){const P=part225(I),B=bars225(I),o=ofr225(I),A=after225(I,B),lo=Math.min(...B),v=cost225(I),win=I.k==="crew"&&lead225(I);
 	return `<div class="dl225" data-dl225="${esc(I.id)}"><div class="al225"><span>${lo>=V225.clean?"🕊️ A clean peace":lo>=V225.hold?"🤝 They shake hands":"The one who agrees least decides"}</span>${bar225(lo)}</div>
 		${win?`<div class="hs225"><b>THE CORNER GOES TO</b>${P.map(p=>`<button class="dm225${o.win===p.i?" on":""}" data-wn225="${p.i}" data-tip="${esc("+"+V225.win+" for "+short22(p.n)+", −"+V225.lose+" for the others. The crew sells "+Math.round(V225.corner*100)+"% more for good.")}">📍 ${esc(short22(p.n))}</button>`).join("")}</div>`:""}
-		${ban226(I)}<div class="cs225 n${P.length}">${P.map((p,i)=>{const L=list225(I,p),w=WANT225[want225(I,p.n)];return `<div class="cl225"><div class="hd225"><span class="tf217" data-p24="${esc(p.n)}">${face75(p.n)}</span><span class="nm225"><b data-p24="${esc(p.n)}">${esc(short22(p.n))}</b><small>${esc(p.r)}${!p.l&&p.c?" · speaks for "+ppl214(p.c).length+" people":""} · wants <em>${w[0]} ${w[1]}</em> most</small></span><span class="sy225" style="color:${B[i]>=V225.hold?"#cfe3a8":B[i]>=50?"#e0bd6a":"#f0b3a6"}">${word225(B[i])}</span></div>${bar225(B[i])}<div class="py225${A[i].g?" bad":""}">${esc(pay225(A[i],B[i],!p.l&&p.c))}</div>
+		${ban226(I)}<div class="cs225 n${P.length}">${P.map((p,i)=>{const L=list225(I,p),w=WANT225[want225(I,p.n)];return `<div class="cl225"><div class="hd225"><span class="tf217" data-p24="${esc(p.n)}">${face75(p.n)}</span><span class="nm225"><b data-p24="${esc(p.n)}">${esc(short22(p.n))}</b><small>${esc(p.r)}${!p.l&&p.c?" · speaks for "+ppl214(p.c).length+" people":""}${lead225(I)?"":` · wants <em>${w[0]} ${w[1]}</em> most`}</small></span><span class="sy225" style="color:${B[i]>=V225.hold?"#cfe3a8":B[i]>=50?"#e0bd6a":"#f0b3a6"}">${word225(B[i])}</span></div>${want307(I,p)}${bar225(B[i])}<div class="py225${A[i].g?" bad":""}">${esc(pay225(A[i],B[i],!p.l&&p.c))}</div>
 			<div class="gv225">${esc(short22(p.n)).toUpperCase()} GIVES</div><div class="gd225">${L.map(k=>{const D=DEM225[k],no=no225(I,p,k),on=!no&&has225(I,p.i,k);return `<button class="dm225 k-${D[2]}${on?" on":""}${no?" no225":""}${rq226(I,p,k)?" rq226c":""}" data-dm225="${p.i}|${k}"${no?` aria-disabled="true"`:""} data-tip="${esc((no?no+" ":"")+D[6]+" Counts as "+WANT225[D[2]][1]+": the others about +"+Math.round(D[3]*V225.other)+" to +"+Math.round(D[3]*V225.want)+", the giver −"+Math.round(D[4]*V225.cother)+" to −"+Math.round(D[4]*V225.cwant)+".")}">${D[0]} ${esc(lab226(I,p,k))}</button>`;}).join("")}</div></div>`;}).join("")}</div>
 		<div class="hs225"><b>I GIVE</b>${Object.keys(HOUSE225).map(k=>{const D=HOUSE225[k],c=k==="purse"?V225.purse*P.length:V225.guard;return `<button class="dm225${o.h.includes(k)?" on":""}" data-hm225="${k}" data-tip="${esc("Everybody +"+D[2]+(k==="guard"?"; the peace holds two months longer.":"."))}">${D[0]} ${esc(D[1])} ${k==="purse"?money(V225.purse)+" each":money(c)}</button>`;}).join("")}
 			${starB293("peace",I.id,o.sv)}<span class="sp225"></span><button class="btn62 ${lo>=V225.hold?"gd62":"rd62 no282"}" data-sl225="${esc(I.id)}" data-tip="${esc(lo>=V225.hold?"Everybody stands at "+V225.hold+"% or more: it holds.":"Not everybody agrees: it holds on your word only. The lower a bar, the more it costs: the columns show it.")}">${lo>=V225.hold?"🤝 SHAKE HANDS":"👑 IMPOSE IT BY MY WORD"+(I.hi?" · "+pc227(obey227(P[B.indexOf(lo)].n,I)):"")}${v?" "+money(v):""}</button></div></div>`;}
 function paint225(I){const e=document.querySelector(`#modal [data-dl225="${I.id}"]`);if(!e)return;const d=document.createElement("div");d.innerHTML=deal225(I);const n=d.firstElementChild;e.replaceWith(n);try{prof24Scan&&prof24Scan(n);}catch(x){}}
 function talk225(id){const I=dis225(id);if(!I||I.st!=="open")return;const hv=heavy223(I),n=who225(I).length;
-	pop62("tb217:"+id,{ic:hv?"⛪":"🤝",kick:(hv?"LA CATTEDRALE'S TABLE · ":"A MEETING · ")+String(I.city).toUpperCase(),title:esc(KL225[I.k][1]),w:1900,cls:"tb217p",body:`${paint238(hv)/* v238 (in place) */}<p class="ex78p">${esc(I.P.map(short22).join(", "))}: ${esc(what225(I))}. ${ii(I.bd?HOW228:I.hi?HOW227:I.up?HOW226+"\n\n"+HOW227:HOW225)} <span class="rk223${hv?" hv":""}">${hv?`⚠ <b>The table is a risk.</b> ${n} people hear it; each can trade it when arrested within a year, and ${Math.round(V223.tab.watch*100)} times in 100 the detectives watch who comes in.`:`<b>A meeting.</b> Only ${n} people hear it, nobody watches.`}</span></p>${hist223(I)}${deal225(I)}`,
+	pop62("tb217:"+id,{ic:hv?"⛪":"🤝",kick:(hv?"LA CATTEDRALE'S TABLE · ":"A MEETING · ")+String(I.city).toUpperCase(),title:esc(KL225[I.k][1]),w:1900,cls:"tb217p wy-307",body:`${paint238(hv)/* v238 (in place) */}${strip307(I)}<p class="ex78p">${esc(I.P.map(short22).join(", "))}: ${esc(what225(I))}. ${ii(I.bd?HOW228:I.hi?HOW227:I.up?HOW226+"\n\n"+HOW227:HOW225)} <span class="rk223${hv?" hv":""}">${hv?`⚠ <b>The table is a risk.</b> ${n} people hear it; each can trade it when arrested within a year, and ${Math.round(V223.tab.watch*100)} times in 100 the detectives watch who comes in.`:`<b>A meeting.</b> Only ${n} people hear it, nobody watches.`}</span></p>${hist223(I)}${deal225(I)}`,
 		foot:(hv||I.bd?`<span></span>`:btn62("⛪ TAKE IT TO THE TABLE","","",`data-tt223="${esc(id)}" data-tip="${esc("Leaving the city can be asked only there. More people hear it, and the detectives may watch.")}"`))+`<button class="btn62" id="alClose">Not now</button>`});const b=document.querySelector("#modal .ft62 #alClose");if(b)b.onclick=()=>$("#modal").classList.remove("on");}
 function line225(city){return openL225().filter(I=>I.city===city||(I.k==="road"&&I.P.some(n=>cs225(n).some(c=>city79(c.dist)===city)))).map(I=>`<div class="il217${boss226(I)||I.hi?" up226":""}"><span>${KL225[I.k][0]} <b>${esc(KL225[I.k][1])}</b> — ${I.P.map((n,i)=>`<u data-p24="${esc(n)}">${esc(short22(n))}</u> <small>${esc(ROLE225[I.R[i]]||"")}</small>`).join(" · ")} · on ${fmtDate(I.due,1)} ${G.v223&&G.v223.auto&&!I.up&&!I.hi?"the underboss settles it":esc(next225(I))}</span><button class="buy g" data-tl225="${esc(I.id)}">${hold223(I)}</button></div>`).join("");}
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-dm225],[data-hm225],[data-wn225],[data-sl225],[data-tl225],[data-tb225]");if(!t||t.disabled||t.classList.contains("no225"))return;const d=t.dataset;
@@ -51018,7 +50995,7 @@ function fill283(){const [k,id]=String(U283.src).split(":"),w=U283.w,q=U283.q;le
 	else L=G.crew.filter(n=>crewStatus(n)==="idle");
 	L=[...new Set(L)].filter(ok283);if(k!=="own")L.sort((a,b)=>one283(b,w,q)-one283(a,w,q));return L.slice(0,WAY283[w].max);}
 function calc283(c,w,q,L){const S=stat283(c),W=WAY283[w],us=Math.round(L.reduce((s,n)=>s+one283(n,w,q),0)),R=[["Our strength "+us+" against "+S.str,us>0?clamp(Math.round(V283.k*Math.log2(us/Math.max(1,S.str))),-60,45):-60]];
-	if(W.add)R.push([w==="snk"?"They do not see us come":"Fast in, fast out",W.add]);if(S.weak===w)R.push([WK283[w][1],V283.weak]);const e=S.eyes*V283.eye[w];if(e)R.push(["Their lookout",-e]);
+	if(seen307(c.key))R.push(["We watched this corner",V307.add]);if(W.add)R.push([w==="snk"?"They do not see us come":"Fast in, fast out",W.add]);if(S.weak===w)R.push([WK283[w][1],V283.weak]);const e=S.eyes*V283.eye[w];if(e)R.push(["Their lookout",-e]);
 	if(L.length){const h=Math.round(L.reduce((s,n)=>s+hard262(n),0)/L.length*V283.nerve);if(h)R.push(["Our people are hard to scare",h]);}
 	const v=L.length?clamp(Math.round(V283.base+R.reduce((s,x)=>s+x[1],0)),3,95):0;return {S,us,R,v,cost:V283.gear[q]+(w==="drv"?V283.car:0)};}
 function dots283(n,m){return "●".repeat(n)+"○".repeat(Math.max(0,m-n));}
@@ -54275,8 +54252,8 @@ const PF304={id:"",T:null,U:null,pc:null,ls:null,g:""};
 const snd304on=()=>{try{return localStorage.getItem(V304.key)!=="0";}catch(e){return true;}};
 const AU304={c:null,o:null,t:0};
 function au304(){if(!snd304on()||MAPWIN)return null;try{if(!AU304.c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AU304.c=new C();AU304.o=AU304.c.createGain();AU304.o.gain.value=V304.vol;const q=AU304.c.createDynamicsCompressor();AU304.o.connect(q);q.connect(AU304.c.destination);}if(AU304.c.state==="suspended")AU304.c.resume();return AU304.c;}catch(e){return null;}}
-function tone304(f,at,d,g,ty,to){const c=AU304.c,t=c.currentTime+at,o=c.createOscillator(),a=c.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(AU304.o);o.start(t);o.stop(t+d+.03);}
-function hiss304(at,d,g,f0,f1){const c=AU304.c,n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0),R=rng("hiss304");for(let i=0;i<n;i++)x[i]=(R()*2-1)*Math.sin(Math.PI*i/n);const s=c.createBufferSource(),q=c.createBiquadFilter(),a=c.createGain(),t=c.currentTime+at;s.buffer=b;q.type="bandpass";q.Q.value=.9;q.frequency.setValueAtTime(f0,t);q.frequency.exponentialRampToValueAtTime(f1,t+d);a.gain.value=g;s.connect(q);q.connect(a);a.connect(AU304.o);s.start(t);}
+function tone304(f,at,d,g,ty,to){const c=AU304.c,t=c.currentTime+at,o=c.createOscillator(),a=c.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g*gain307(),t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(AU304.o);o.start(t);o.stop(t+d+.03);}
+function hiss304(at,d,g,f0,f1){const c=AU304.c,n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0),R=rng("hiss304");for(let i=0;i<n;i++)x[i]=(R()*2-1)*Math.sin(Math.PI*i/n);const s=c.createBufferSource(),q=c.createBiquadFilter(),a=c.createGain(),t=c.currentTime+at;s.buffer=b;q.type="bandpass";q.Q.value=.9;q.frequency.setValueAtTime(f0,t);q.frequency.exponentialRampToValueAtTime(f1,t+d);a.gain.value=g*gain307();s.connect(q);q.connect(a);a.connect(AU304.o);s.start(t);}
 const bell304=(f,at,g)=>{tone304(f,at,.9,g);tone304(f*2.76,at,.35,g*.35);tone304(f*5.4,at,.12,g*.16);};
 function snd304(k,n){if(!au304())return;const N=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51];try{
 	if(k==="pick")bell304(N[clamp(n||0,0,7)],0,.5);
@@ -54432,6 +54409,246 @@ if(!MAPWIN)document.addEventListener("click",e=>{if(!e.isTrusted)return;const t=
 {const _p=poolPage288;poolPage288=function(){return _p.apply(this,arguments).replace(/<td>(<b class="pn24" data-p24="([^"]*)">[^<]*<\/b>)<\/td>/g,(m,b)=>{const n=(b.match(/>([^<]*)<\/b>/)||[])[1]||"",d=document.createElement("i");d.innerHTML=n;return `<td><div class="pf306"><span class="sf288">${face75(d.textContent)}</span>${b}</div></td>`;});};}
 Object.assign(DO282,{"fin|Sources":"See which officials work for another group and who they tell. NEW ORDER sends a detective, a click on a name opens their window."});
 /* ===================== end v306 ===================== */
+/* ===== v307: the map speaks, Info first, scouts by name, why they quarrel, the sound board ===== */
+const V307={hand:1200,idle:2500,rest:10,rows:8,find:9,op:.9,seen:30,add:10,crews:3,two:.5,key:"gg-snd307",vol:[["QUIET",.45],["NORMAL",1],["LOUD",1.7],["VERY LOUD",2.6]],
+	heat:[[0,"Cold","#2f8f5b"],[20,"Warm","#d8b01c"],[45,"Hot","#e8701a"],[70,"Burning","#d3211f"]],
+	wealth:["#6e4b3c","#b5652c","#2a8f86","#7b52d6","#f0bf2c"],
+	b17:[[0,"None","#3b3a40"],[1,"Under 25%","#8a4420"],[25,"25%","#c8741c"],[50,"50%","#e9ab22"],[75,"75%","#ffe27a"]],
+	plan:[[0,"Safe","#2f8f4b"],[35,"Risky","#d99a1c"],[60,"Dangerous","#c9241f"]],
+	off:[["None","#3b3a40"],["Some","#d99a1c"],["Half or more","#2f9e58"]]};
+const VW307={art:["Map"],control:["Control","WHO HOLDS IT","The strongest gang of each district and its share of the power there."],heat:["Heat","POLICE HEAT","How closely the police watch each district, from 0 to 100."],wealth:["Wealth","HOW RICH IT IS","Rich districts pay more in fronts and clubs; poor ones buy more on the corners."],
+	b17:["Bone 17","OUR SHARE","How much of the power in each district belongs to Bone 17."],plan:["Plan","RISK · FREE LOTS","The clock stands still. The chance that a move there goes wrong, and how many buildings still fit."],
+	war:["Wars","GANGS AT WAR","Where two gangs fight, in both their colours, and who is winning."],off:["Officials","ON OUR PAYROLL","How many officials of each district take our money, out of all of them."]};
+const step307=(L,v)=>L.reduce((a,x)=>v>=x[0]?x:a,L[0]);
+function view307(){if(!G||!G.ui||G.ui.ov176)return "art";if(G.ui.plan)return "plan";if(OM66)return "off";if(G.ui.war16)return "war";const k=G.ui.fill;return VW307[k]&&k!=="plan"?k:"art";}
+function set307(k){if(k===view307())k="art";if((k==="plan")!==!!G.ui.plan)togglePlan();try{const F=F28();if(F.heat.on&&k!=="heat"){F.heat.on=0;G.ui.pf28=null;}}catch(e){}
+	G.ui.war16=k==="war"?1:0;OM66=k==="off"?1:0;G.ui.fill=k==="war"||k==="off"?"art":k;if(G.ui.ov176){G.ui.ov176=null;draw176(1);}M.war16Key="";war16Draw();applyFill();renderLayers();if(PIN66)try{dShow66(PIN66,true);}catch(e){}}
+function vals307(k){const out={};if(k==="art")return out;let by=null,wars=null;if(k==="off"){by={};(W2.bribes||[]).forEach(b=>{if(!b.scope||!b.scope.startsWith("d:"))return;const x=by[b.scope.slice(2)]||(by[b.scope.slice(2)]=[0,0]);x[1]++;if(onPay(b.id))x[0]++;});}
+	if(k==="war")wars=((G.ai16||{}).wars||[]).filter(w=>!w.end);
+	DISTRICTS.forEach(d=>{let c,t;
+		if(k==="control"){const x=control(d.id).filter(x=>x.p>.1)[0];c=x?FAC[x.f].c:"#3b3a40";if(x){const L=hex(c);if(L[0]*.3+L[1]*.59+L[2]*.11<62)c=shade(c,.2);}t=x?FAC[x.f].n+" · "+Math.round(x.pct)+"%":"Nobody";}
+		else if(k==="heat"){const h=Math.round(G.heat[d.id]||0),s=step307(V307.heat,h);c=s[2];t=s[1]+" "+h;}
+		else if(k==="wealth"){c=V307.wealth[clamp(d.w,1,5)-1];t=WEALTH[d.w];}
+		else if(k==="b17"){const v=Math.round(G.b17share[d.id]||0);c=step307(V307.b17,v)[2];t=v+"%";}
+		else if(k==="plan"){const v=planRisk(d),n=["safe","trap","front"].reduce((s,q)=>s+freeSlots(d,q),0);c=step307(V307.plan,v)[2];t=v+"% · "+n+(n===1?" lot":" lots");}
+		else if(k==="off"){const x=by[d.id]||[0,0];c=V307.off[!x[0]?0:x[0]*2>=x[1]?2:1][1];t=x[0]+" of "+x[1];}
+		else{const w=wars.find(w=>w.d.includes(d.id));c=w?null:"#2b2a2f";t=w?fn16(w.a)+" "+Math.round(50+w.score/2)+" – "+(100-Math.round(50+w.score/2))+" "+fn16(w.b):"";}
+		out[d.id]={c,t};});return out;}
+const cx307=()=>cx307.c||(cx307.c=document.createElement("canvas").getContext("2d"));
+function wide307(t,px,b){const c=cx307();c.font=(b?"700 ":"600 ")+px+"px Georgia,serif";return c.measureText(t).width;}
+function draw307(V){if(!M||!M.svg)return;let g=M.svg.querySelector("#gVal307");const k=view307();M.svg.classList.toggle("vw307",k!=="art");if(k==="art"){if(g)g.remove();return;}
+	V=V||vals307(k);const z=Math.pow(Math.max(1,zoomK()),.8),s=1/z,key=k+z.toFixed(2)+DISTRICTS.map(d=>V[d.id].t+V[d.id].c).join();if(g&&g.dataset.k===key){if(g.nextSibling)M.svg.appendChild(g);return;}if(g)g.remove();
+	const B=DISTRICTS.map(d=>{const G_=GEO.dist[d.id],t=V[d.id].t,n=d.n.replace(" / Harbor",""),w=Math.max(wide307(n,20,1)+6,t?wide307(t,26,1)+24:0)*s,h=(t?62:24)*s;return {d,n,t,c:V[d.id].c||"#e0473a",x:G_.lx,y:G_.ly,w,h};});
+	for(let i=0;i<40;i++){let hit=0;for(let a=0;a<B.length;a++)for(let b=a+1;b<B.length;b++){const p=B[a],q=B[b],ox=(p.w+q.w)/2-Math.abs(p.x-q.x)+3*s,oy=(p.h+q.h)/2-Math.abs(p.y-q.y)+3*s;if(ox<=0||oy<=0)continue;hit=1;if(oy<=ox){const m=oy/2*(p.y<=q.y?1:-1);p.y-=m;q.y+=m;}else{const m=ox/2*(p.x<=q.x?1:-1);p.x-=m;q.x+=m;}}if(!hit)break;}
+	g=document.createElementNS(NS,"g");g.id="gVal307";g.dataset.k=key;g.dataset.v=k;g.setAttribute("pointer-events","none");
+	g.innerHTML=B.map(b=>{const w=b.t?wide307(b.t,26,1)+24:0;return `<g data-v307="${b.d.id}" transform="translate(${b.x.toFixed(1)},${b.y.toFixed(1)}) scale(${s.toFixed(3)})"><text class="n307" y="${b.t?-10:7}">${esc(b.n)}</text>${b.t?`<rect x="${(-w/2).toFixed(1)}" y="-3" width="${w.toFixed(1)}" height="34" rx="8" stroke="${b.c}"/><text class="t307" y="23">${esc(b.t)}</text>`:""}</g>`;}).join("");
+	M.svg.appendChild(g);}
+function key307(){const k=view307();if(k==="art")return "";const v=VW307[k],chip=(c,t)=>`<span><i style="background:${c}"></i>${esc(t)}</span>`;let h="";
+	if(k==="heat"||k==="b17"||k==="plan")h=V307[k].map(x=>chip(x[2],x[1])).join("");else if(k==="wealth")h=V307.wealth.map((c,i)=>chip(c,WEALTH[i+1])).join("");else if(k==="off")h=V307.off.map(x=>chip(x[1],x[0])).join("");
+	else if(k==="control"){const n={};Object.values(vals307(k)).forEach(x=>{const m=/^(.*) · \d+%$/.exec(x.t);if(m)n[m[1]]=[(n[m[1]]||[0])[0]+1,x.c];});h=Object.entries(n).sort((a,b)=>b[1][0]-a[1][0]).slice(0,6).map(([t,x])=>chip(x[1],t+" · "+x[0])).join("");}
+	else{const W=((G.ai16||{}).wars||[]).filter(w=>!w.end);h=W.length?W.slice(0,4).map(w=>`<span><i style="background:linear-gradient(90deg,${FAC[w.a].c} 50%,${FAC[w.b].c} 50%)"></i>${esc(fn16(w.a)+" – "+fn16(w.b))}</span>`).join(""):"<span>No gang is at war today</span>";}
+	return `<b>${v[1]} ${ii(v[2])}</b><div>${h}</div>`;}
+{const _l=renderLayers;renderLayers=function(){const r=_l.apply(this,arguments);try{const L=$("#layers"),now=view307();if(!L)return r;L.classList.add("ly307");
+	[...["art","control","heat","wealth","b17"].map(k=>[k,L.querySelector('[data-f="'+k+'"]')]),["plan",L.querySelector("#bPlan")],["war",L.querySelector("#bWar16")],["off",L.querySelector("#bOff66")]].forEach(([k,b])=>{if(!b)return;b.textContent=VW307[k][0];b.classList.toggle("on",k===now);b.removeAttribute("title");if(VW307[k][2])b.dataset.tip=VW307[k][2];b.onclick=()=>set307(k);});
+	let q=L.querySelector(".ky307");const h=key307();if(!h){if(q)q.remove();}else{if(!q){q=document.createElement("div");q.className="ky307";}q.innerHTML=h;L.appendChild(q);}}catch(e){console.warn("v307 layers",e);}return r;};}
+{const _s=drawSpots;drawSpots=function(){const r=_s.apply(this,arguments);try{draw307();}catch(e){}return r;};}
+{const _d=draw176;draw176=function(){const o=G&&G.ui&&G.ui.ov176||"",r=_d.apply(this,arguments);if(draw176.o307!==undefined&&draw176.o307!==o)try{applyFill();renderLayers();}catch(e){}draw176.o307=o;return r;};}
+
+function tidy307(){if(!G||!G.ui||(G.ui.level||"city")!=="city")return;const db=document.querySelector("#dpanel .db");if(!db)return;const at=q=>[...db.querySelectorAll(":scope > "+q)];
+	if(G.ui.dsub!=="info"){[".fb119",".dc106",".pl180",".pl191",".fo53"].forEach(q=>at(q).forEach(e=>e.remove()));return;}
+	[".pl191",".pl180",".dc106",".fb119"].forEach(q=>at(q).reverse().forEach(e=>db.prepend(e)));at(".fo53").forEach(e=>db.appendChild(e));}
+{const _c=card106;card106=function(){const r=_c.apply(this,arguments);try{tidy307();}catch(e){}return r;};
+const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{tidy307();}catch(e){}return r;};
+const _s=selectDistrict;selectDistrict=function(id){if(G&&G.ui&&G.ui.sel!==id&&!(G.ui.pv&&G.ui.pv.dist===id&&G.ui.pv.view!=="dist"))G.ui.dsub="info";return _s.apply(this,arguments);};}
+
+function v307Fix(){if(!G.v307)G.v307={cor:{}};if(!G.v307.cor)G.v307.cor={};return G.v307;}
+function seen307(key){const d=((G.v307||{}).cor||{})[key];return d!=null&&G.t-d<V307.seen;}
+function cors307(d,f){const C=FAC[f];return C&&(C.kind==="gang"||C.kind==="biker")?streetCrews39().filter(c=>c.dist===d&&c.f===f):[];}
+function watch307(d,f){const V=v307Fix(),L=cors307(d,f).filter(c=>!seen307(c.key)).slice(0,V307.crews);L.forEach(c=>V.cor[c.key]=Math.floor(G.t));Object.keys(V.cor).forEach(k=>{if(!seen307(k))delete V.cor[k];});return L;}
+function scout307(d,f,w,left,done){return `<button class="btn sc307${left?"":" dn307"}" data-act="area" data-tgt='${JSON.stringify({type:"area",dist:d,f,w})}' ${left?"":"disabled"} data-tip="${esc(left?{ppl:"Send people to find out who they are.",loc:"Send people to find their houses.",cor:"Watch their corners: an attack goes "+V307.add+"% better for "+V307.seen+" days."}[w]:done)}">${left?"🔍 SCOUT":"✓ DONE"}</button>`;}
+function head307(t,a,b,btn){return `<div class="hd307"><h4 class="ph">${t} <small>${a} / ${b}</small></h4>${btn}</div>`;}
+
+const WHY307={
+	crew:(a,b,p)=>[`A corner came free in ${p.d}. Only one of them can have it.`,...p.P.map(()=>"That corner for the own crew")],
+	border:(a,b,p)=>[`Both sell on the same blocks of ${p.d}. Each says the other crossed the line.`,"Every corner up to "+p.s1,"Every corner up to "+p.s2],
+	order:(a,b,p)=>[`${b} gives the orders in ${p.c}. ${a} does not follow them.`,"To run the own crews without asking","To be obeyed"],
+	count:(a,b,p)=>[`The money of ${p.c} passes through both, and the count does not match.`,"To hold the count alone","To see every count first"],
+	road:(a,b,p)=>["One shipment is coming. Two cities want it first.","The load first for "+(p.c0||"the own city"),"The load first for "+(p.c1||"the own city")],
+	cut:(a,b)=>[`${b} keeps a large part of the count. The crew of ${a} says it is too much.`,"A larger share for the crew","To keep the cut as it is"],
+	bon:(a,b)=>[`The bonuses went to friends of ${b}. The crew of ${a} got nothing.`,"The same bonus for the crew","To choose who gets a bonus"],
+	hands:(a,b,p)=>[`${p.off||a} laid hands on ${b}. Nobody touches a sworn man.`,"To settle it without blood","The one who did it punished"],
+	mouth:(a,b,p)=>[`${p.off||a} insulted ${b} before others.`,"No punishment for a word","An apology before everyone"],
+	env:(a,b)=>[`The envelope from ${a} to ${b} came short, three months running.`,"To pay less upstairs","The missing money"],
+	street:(a,b,p)=>[`The people of ${a} sell on ${p.s1}, where the people of ${b} work.`,"To keep selling there","That street back"],
+	pride:(a,b)=>[`${b} hit one of the people of ${a}, for no reason.`,"An apology and a gift","To say sorry to nobody"],
+	earn:()=>["One crew earns for both. Each calls the money his own.","All the money of that crew","All the money of that crew"],
+	post:(a,b,p)=>[`Both look after ${p.c}. One city has one boss.`,p.c+" alone",p.c+" alone"],
+	old:(a,b)=>[`${b} never paid ${a} an old debt.`,"The debt paid","The debt forgotten"],
+	bud:(a,b,p)=>["The Holdings can pay for one plan next year, not for two.","The money for "+p.o0,"The money for "+p.o1],
+	cli:(a,b)=>[`${b} took a client that ${a} had worked on for a year.`,"The client back","To keep the client"],
+	bla:(a,b,p)=>[`${p.o0} earned less than was promised. Each blames the other.`,"The manager to take the blame","The board to take the blame"],
+	cha:(a,b,p)=>["Both want the last word when the papers are signed.","The last word on every paper","To run "+p.o1+" without asking"]};
+function why307(I){if(!I||!I.P||!WHY307[I.k])return null;const P=part225(I),n=P.map(p=>short22(p.n)),S=sts208(I.dist),i=Math.floor(frac(G.seed,"why307",I.id)*S.length),ct=j=>{const c=cs225(I.P[j])[0];return c?city79(c.dist):"";};
+	const o=I.bd?P.map(p=>seat228(I,p)):[],L=WHY307[I.k](n[0],n[1],{P,d:dn16(I.dist),c:I.city,s1:S[i]||"the main street",s2:S[(i+1)%S.length]||"the main street",c0:ct(0)||I.city,c1:ct(1),off:off226(I)?short22(off226(I)):"",o0:o[0]||"",o1:o[1]||""});
+	if(I.lx)L[0]="The story was a lie. Everybody at the table heard it fall apart.";return {w:L[0],a:P.map((p,j)=>L[j+1]||L[1])};}
+function cold307(I){let t=next225(I);if(I.bd&&(I.sp||0)<2)try{t="it costs the branches "+money(loss228(I,V228.bd.cold[I.sp||0]));}catch(e){}return fmtDate(I.due,1)+": "+t;}
+function strip307(I){const W=why307(I);if(!W)return "";return `<div class="wy307"><div><b>WHY</b><span>${esc(W.w)}</span></div><div><b>IF YOU DO NOTHING</b><span>${esc(cold307(I))}</span></div></div>`;}
+function want307(I,p){const W=why307(I),w=WANT225[want225(I,p.n)];return W?`<div class="wn307"><b>WANTS</b><span>${esc(W.a[p.i])}</span><em data-tip="${esc("A demand of this kind counts "+Math.round((V225.want-1)*100)+"% more.")}">${w[0]} ${w[1]}</em></div>`:"";}
+{const _n=needsAll64;needsAll64=function(){const L=_n.apply(this,arguments);L.forEach(x=>{const k=x.go&&x.go[0];if(k!=="bd228"&&k!=="ld225")return;const I=dis225(x.go[1]),W=why307(I);if(!W)return;x.t=KL225[I.k][1]+" — "+(I.bd?"the Holdings":I.city);x.w307=W.w;x.c307=cold307(I);});return L;};
+const _i=items117;items117=function(x){const L=_i.apply(this,arguments);try{const k=kOf117(x);if(k==="bd228"||k==="ld225"){const W=why307(dis225(String(x.id).slice(6)));if(W)L.forEach((it,j)=>{it.s="Wants: "+W.a[j].charAt(0).toLowerCase()+W.a[j].slice(1);});}
+	else if(k==="n13:🏙️"&&x.cs)return x.cs.map(c=>it117("cr307:"+c,"👑",c,"No City Crown",{go:{x:{id:x.id,go:["crown307",c]},sel:["#modal .st98 [data-pk98]"],txt:"Click: who speaks for "+c+"?"}}));}catch(e){}return L;};
+const _w=word102;word102=function(x){if(x&&x.w307&&x.go){const I=dis225(x.go[1]);if(I)return I.k==="bud"?"One budget":"Quarrel";}return _w.apply(this,arguments);};
+const _h=hcHtml117;hcHtml117=function(x){const h=_h.apply(this,arguments);return x&&x.w307?h.replace('<div class="its117">',()=>`<p class="hw307">${esc(x.w307)}</p><div class="its117">`).replace('<p class="ft117">',()=>`<p class="hw307 no">⏳ ${esc(x.c307)}</p><p class="ft117">`):h;};
+const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="crown307")return crown307(x.go[1]);return _g.apply(this,arguments);};}
+function crown307(city){if(MAPWIN){post(window.opener,{gg:"cmd",c:"crown307",a:[city]});toast("Opened on the management screen.");return;}pick284("crown",city);}
+CMDS.crown307=city=>crown307(city);
+KIND117["n13:🏙️"].v=["Every city needs a face, {L}. Who wears the crown?","{a} has houses of ours and nobody to speak for them, {L}."];
+
+function pic307(n){return picBox("person:"+n,"","pk98").replace("<div ",()=>`<div data-p24="${esc(n)}" `);}
+{const _s=seat98;seat98=function(){const r=_s.apply(this,arguments);try{const P=$("#modal .pop.st98");if(P)P.classList.toggle("d307",!!P.querySelector(".dl100"));}catch(e){}return r;};}
+
+const NT307=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51];
+const SN307={
+	tab:["👆","Click","Every tab and plain button",[["TICK"],["WOOD",()=>{tone304(310,0,.05,.4,"triangle",180);hiss304(0,.03,.3,1800,900);}],["DROP",()=>tone304(980,0,.12,.22,"sine",420)]]],
+	open:["📂","Open","A window or a file opens",[["PAPER"],["DOOR",()=>{tone304(90,0,.28,.55,"triangle",60);hiss304(.04,.16,.35,420,200);}],["CHIME",()=>{bell304(659.25,0,.24);bell304(987.77,.08,.22);}]]],
+	back:["↩️","Close","✕ and back",[["PAPER"],["DOOR",()=>{hiss304(0,.12,.3,500,220);tone304(120,.07,.2,.6,"sine",58);}],["LOW",()=>tone304(392,0,.16,.24,"triangle",262)]]],
+	pick:["✨","Choose","You pick something; every next one sounds higher",[["BELLS"],["GLASS",n=>{tone304(NT307[clamp(n||0,0,7)]*2,0,.5,.3);tone304(NT307[clamp(n||0,0,7)]*4.1,0,.2,.1);}],["GUITAR",n=>{const f=NT307[clamp(n||0,0,7)]/2;tone304(f,0,.5,.4,"triangle");tone304(f*2,0,.25,.14,"sawtooth");}]]],
+	off:["➖","Take back","You undo a choice",[["DROP"],["KNOCK",()=>{tone304(210,0,.07,.5,"triangle",140);tone304(190,.09,.07,.4,"triangle",120);}]]],
+	coin:["💰","Money","You pay or get paid",[["COINS"],["CASH REGISTER",()=>{hiss304(0,.07,.5,2600,1500);bell304(2093,.09,.34);bell304(2637,.13,.26);}],["BANKNOTES",()=>{for(let i=0;i<6;i++)hiss304(i*.055,.05,.42,3200,1700);}]]],
+	no:["🚫","Not possible","A button that cannot work now",[["THUD"],["BUZZER",()=>{tone304(110,0,.22,.3,"square",104);tone304(116,0,.22,.25,"square",110);}],["KNOCK",()=>{tone304(170,0,.09,.6,"triangle",90);tone304(170,.13,.09,.6,"triangle",90);}]]],
+	seal:["📜","Deal closed","A contract or a purchase is sealed",[["STAMP"],["GAVEL",()=>{tone304(240,0,.1,.9,"triangle",110);hiss304(0,.05,.6,1500,500);tone304(240,.26,.12,.7,"triangle",110);}],["PEN",()=>{for(let i=0;i<5;i++)hiss304(i*.07,.06,.3,5200,3400);tone304(523.25,.4,.2,.2,"sine",659.25);}]]],
+	yes:["🎉","Great success","Somebody comes over to our side",[["FANFARE"],["CHURCH BELLS",()=>{[196,246.94,293.66].forEach((f,i)=>{bell304(f*2,i*.28,.5);bell304(f,i*.28,.3);});}],["ORGAN",()=>{[130.81,196,261.63,329.63,392].forEach(f=>{tone304(f,0,1.5,.2,"triangle");tone304(f*2,0,1.5,.07,"sawtooth");});}]]],
+	fear:["😨","Threat","You frighten somebody",[["GROWL"],["HEARTBEAT",()=>{[0,.18,.72,.9].forEach((t,i)=>tone304(i%2?58:70,t,.16,.95,"sine",38));}],["BLADE",()=>{hiss304(0,.35,.55,1800,7800);tone304(2900,.12,.5,.12,"sine",3300);}]]],
+	beat:["🎧","Artist's beat","The bars beside a star or a song",[["FULL"],["SOFT"]]]};
+let PL307=0;
+const st307=()=>{if(!st307.c){st307.c={v:1};try{Object.assign(st307.c,JSON.parse(localStorage.getItem(V307.key)||"{}"));}catch(e){}}return st307.c;};
+const gain307=()=>(V307.vol[st307().v]||V307.vol[1])[1]*(PL307===2?.4:1);
+const pk307=k=>{const v=st307()[k];return v==null?0:v;};
+{const _s=snd304;snd304=function(k,n){const v=pk307(k);if(v<0)return;const S=SN307[k]&&SN307[k][3][v];if(!S||!S[1])return _s.apply(this,arguments);if(au304())try{S[1](n);}catch(e){}};
+const _b=beat306;beat306=function(){const v=pk307("beat");if(v<0)return 0;PL307=v===1?2:0;try{return _b.apply(this,arguments);}finally{PL307=0;}};}
+function play307(k){if(k==="beat"){PL306.t=0;beat306("hip");}else if(k==="pick")[0,2,4].forEach((n,i)=>setTimeout(()=>snd304("pick",n),i*170));else snd304(k,2);}
+function board307(re){const S=st307();pop62("snd307",{ic:"🔊",kick:"MENU",title:"Sounds",w:1500,cls:"sb307",right:ii("Pick a sound for each moment, or OFF. ▶ plays it."),
+	body:`<div class="vl307"><b>VOLUME</b>${V307.vol.map((x,i)=>`<button class="btn62 ${S.v===i?"on":""}" data-vl307="${i}">${x[0]}</button>`).join("")}</div>${Object.entries(SN307).map(([k,x])=>{const v=pk307(k);return `<div class="sr307${v<0?" off":""}"><i>${x[0]}</i><span><b>${x[1]}</b><small>${x[2]}</small></span><div>${x[3].map((y,i)=>`<button class="btn62 ${v===i?"on":""}" data-sv307="${k}|${i}">${y[0]}</button>`).join("")}<button class="btn62 of307 ${v<0?"on":""}" data-sv307="${k}|-1">OFF</button></div><button class="btn62 py307" data-py307="${k}" data-tip="Play it" ${v<0?"disabled":""}>▶</button></div>`;}).join("")}`,
+	foot:btn62("↺ AS IT WAS","","",`data-rs307="1"`)+`<span style="flex:1"></span>`+btn62("DONE","gd62","dn307")},re);const b=$("#dn307");if(b)b.onclick=()=>$("#alClose").click();}
+if(!MAPWIN)document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-ad307],[data-sv307],[data-vl307],[data-py307],[data-rs307]");if(!t||t.disabled)return;const d=t.dataset,S=st307();
+	if(d.ad307)return board307();let p="";if(d.sv307){const [k,v]=d.sv307.split("|");S[k]=+v;if(+v>=0)p=k;}else if(d.vl307){S.v=+d.vl307;p="pick";}else if(d.py307)p=d.py307;else if(d.rs307)st307.c={v:1};
+	try{localStorage.setItem(V307.key,JSON.stringify(st307()));if(!d.py307&&!d.rs307&&!snd304on())localStorage.setItem(V304.key,"1");}catch(x){}
+	if(!d.py307){const b=$("#modal .bd62"),y=b?b.scrollTop:0;board307(1);const n=$("#modal .bd62");if(n)n.scrollTop=y;}if(p)play307(p);});
+{const _p=PAGES.menu;PAGES.menu=function(){return _p.apply(this,arguments).replace(/(data-sm304="0">OFF<\/button>)/,'$1 <button class="btn" data-ad307="1">⚙️ ADVANCED</button>');};}
+try{TUTOR["map|Filters"]+="\n🗺️ The eight views above the panel show one thing at a time: a colour and a value on every district. Click the lit one to go back to the plain map.";}catch(e){}
+/* v307: names and pictures open the person, everywhere */
+const NX307={m:null,s:"",r:null,d:0,k:"",x:new Map(),ask:0};
+const NW307="[\\p{Lu}][\\p{L}’'.-]*",NR307=new RegExp(NW307+"(?: (?:“[^”]{1,40}”|(?:de|di|da|del|della|la|le|van|von|der|den|bin|ibn|al|el|y|dos|das|do|du|ter|ten)(?= )|"+NW307+"))+","gu"),NT307B=/“[^”]*”|[^ ]+/g;
+const NO307="[data-p24],[data-fam22],n-p,a,select,option,script,style,textarea,svg,#tip,[contenteditable],.lk76,.btn62,.btn,.buy,.nn307,[data-wy107]";
+function nmap307(){if(!G||!G.fam22||!G.crew)return null;const N=NX307,R=RG118&&String(RG118.k||"").startsWith(G.seed+"|")?RG118:null;
+	if(!N.m||N.s!==G.seed||R&&(!N.r||R!==N.r&&Math.abs(G.t-N.d)>30)){N.m=new Map();N.s=G.seed;N.r=R;N.d=G.t;N.k="";if(R)for(const n of R.ix.keys()){if(!n.includes(" "))continue;const s=short22(n);if(!N.m.has(n))N.m.set(n,n);if(s!==n)N.m.set(s,N.m.has(s)&&N.m.get(s)!==n?"":n);}}
+	if(!R&&!N.ask){N.ask=1;setTimeout(()=>{const f=()=>{try{reg118();see307(document.body);}catch(e){}};window.requestIdleCallback?requestIdleCallback(f,{timeout:9000}):f();},V307.idle);}
+	const k=[G.crew.length,G.crew[G.crew.length-1],W2.bribes.length,Object.keys(G.fam22.p).length,((G.pool22&&G.pool22.list)||[]).length,(((G.pool22&&G.pool22.list)||[])[0]||{}).n,Object.keys(G.known||{}).length].join("|");
+	if(k!==N.k){N.k=k;const add=n=>{if(!n)return;n=String(n);if(n.includes(" ")){N.m.set(n,n);N.m.set(short22(n),n);}};((G.pool22&&G.pool22.list)||[]).forEach(c=>add(c.n));names24().forEach(add);}
+	return N.m;}
+function cut307(t,M){const out=[];let m;NR307.lastIndex=0;while((m=NR307.exec(t))){const W=[];let q;NT307B.lastIndex=0;while((q=NT307B.exec(m[0])))W.push([q.index,q.index+q[0].length]);
+	for(let i=0;i<W.length;i++)for(let j=Math.min(W.length-1,i+6);j>i;j--){let s=m[0].slice(W[i][0],W[j][1]),n=M.get(s);if(!n){s=s.replace(/(?:['’]s|[.,'’])$/,"");n=M.get(s);}if(n){out.push([m.index+W[i][0],m.index+W[i][0]+s.length,n]);i=j;break;}}}
+	return out;}
+const only307=(e,n)=>{let b=e;if(getComputedStyle(e).cursor!=="pointer")return false;while(b.parentElement&&b.parentElement!==document.body&&getComputedStyle(b.parentElement).cursor==="pointer")b=b.parentElement;return (b.textContent||"").replace(/\s+/g," ").trim().length-n<V307.rest;};
+function see307(root){const M=nmap307();if(!M||!root||!root.isConnected)return 0;const H=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+	while((n=w.nextNode())){const t=n.nodeValue;if(t.length<5||t.length>4000)continue;const L=cut307(t,M);if(!L.length)continue;const P=n.parentElement;if(!P||P.closest(NO307))continue;
+		const pf=P.closest("[data-n40]"),me=pf&&pf.dataset.n40,K=L.filter(x=>x[2]!==me);if(!K.length||only307(P,K[0][1]-K[0][0]))continue;H.push([n,K,/flex|grid/.test(getComputedStyle(P).display)&&t.trim().length>K[0][1]-K[0][0]]);}
+	const B=[];root.querySelectorAll('[data-pic^="person:"]:not([data-q307])').forEach(b=>{const v=b.dataset.pic.slice(7);if(!v.includes(" ")&&!M.has(v)||b.closest("[data-p24],[data-fam22],.pic40,.pe12,label.btn"))return;const pf=b.closest("[data-n40]");if(pf&&pf.dataset.n40===v||only307(b,0))return;B.push([b,v]);});
+	H.forEach(([n,L,fl])=>{const t=n.nodeValue,f=document.createDocumentFragment();let p=0;L.forEach(([a,b,v])=>{if(a>p)f.append(t.slice(p,a));const e=document.createElement("n-p");e.dataset.q307=v;e.textContent=t.slice(a,b);f.append(e);p=b;});if(p<t.length)f.append(t.slice(p));if(fl){const o=document.createElement("n-t");o.append(f);n.replaceWith(o);}else n.replaceWith(f);});
+	B.forEach(([b,v])=>{b.dataset.q307=v;});return H.length+B.length;}
+{const P=new Set();let on=0;const run=()=>{on=0;const L=[...P];P.clear();L.forEach(e=>{if(e.isConnected&&!L.some(o=>o!==e&&o.contains(e)))try{see307(e);}catch(x){console.warn("v307 names",x);}});};
+	const O=new MutationObserver(R=>{for(const r of R)for(const a of r.addedNodes){const e=a.nodeType===1?a:a.nodeType===3?r.target:null;if(!e||e.nodeName==="N-P"||e.nodeName==="N-T"||!e.closest||e.closest("#tip,n-p,svg"))continue;P.add(e);}if(P.size&&!on){on=1;requestAnimationFrame(run);}});
+	O.observe(document.body,{childList:true,subtree:true});}
+window.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-q307]");if(!t||e.button||typeof G==="undefined"||!G)return;e.stopPropagation();e.preventDefault();prof24(t.dataset.q307);},true);
+
+/* v307: not a made man yet: swear in, then the seat */
+const hand307=()=>!MAPWIN&&(!!(window.event&&window.event.isTrusted)||performance.now()-DOWN107<V307.hand);
+const made307=n=>n==="Luis Virelli"||!!(G.made||{})[n];
+const bare307=t=>{const d=document.createElement("i");d.innerHTML=String(t||"");return d.textContent.trim();};
+const up307=t=>bare307(t).replace(/^[^\p{L}]+/u,"").toUpperCase();
+let QP307=0,SW307=null;
+{const _p=prof24;prof24=function(){if(QP307)return;return _p.apply(this,arguments);};const _r=refPop46b;refPop46b=function(){if(QP307)return;return _r.apply(this,arguments);};}
+function ask307(n,seat,go){if(!n||made307(n)||!hand307())return false;try{const f=G.fam22.p[n];if(f&&!adult22(f))return false;}catch(e){}setTimeout(()=>swear307(n,{seat,go}),0);return true;}
+const out307=()=>{if(STK32.length)try{back110();return;}catch(e){}$("#modal").classList.remove("on");},end307=()=>{$("#modal").classList.remove("on");STK32.length=0;};
+const face307=n=>`<div class="fc307">${pic307(n).replace("pk98","pk98 bg307")}<b class="pn24" data-p24="${esc(n)}">${esc(n)}</b></div>`;
+const tl307=(l,v,c)=>`<div class="tl307 ${c||""}"><span>${l}</span><b>${v}</b></div>`;
+function swear307(n,o,re){if(!G.crew.includes(n)&&!word129(n,"crew"))return;SW307=Object.assign({n},o);const s=st40(n,"oath",who24(n),kind40(n)),l=Math.round(v10LoyOf(n)),ok=s[0]==="g",say=Math.round((1-refP46b(n,"oath"))*100);
+	pop62("sw307",{ic:"🩸",kick:o.seat?"FIRST THE OATH, THEN THE SEAT":"THE BLOOD OATH",title:"Make "+esc(short22(n))+" a made man",w:1100,cls:"sw307",
+		body:`<div class="sb7">${face307(n)}<div class="ts307">${tl307("LOYALTY",l+(l<75?" of 75":""),l<75?"bad":"ok")}${ok?tl307("SAYS YES",say+"%","ok"):""}${tl307("PRICE",money(10000),clean()+G.dirty<10000?"bad":"")}${o.seat?tl307("THEN",up307(o.seat)):""}</div></div>`,
+		foot:btn62("👑 BY MY WORD","gd62","",`data-sx307="word" data-tip="Free and at once, without the ceremony: no gift of loyalty."`)+btn62("🩸 SWEAR IN "+money(10000),ok?"g":"no282","",ok?`data-sw307="1"`:`data-n282="${esc(s[1])}" data-tip="${esc(s[1])}" aria-disabled="true"`)+btn62("Not now","","",`data-sx307="no"`)},re);
+	try{picFill($("#modal"));}catch(e){}}
+function seat307(n,o){if(!o||!o.seat||!o.go)return;SW307=Object.assign({n},o);pop62("se307",{ic:"🪑",kick:"NOW THE SEAT",title:esc(short22(n))+" is a made man",w:900,cls:"sw307",body:`<div class="sb7">${face307(n)}<div class="ts307">${tl307("THE SEAT",up307(o.seat))}</div></div>`,
+		foot:btn62("🪑 GIVE "+him53(n).toUpperCase()+" THE SEAT","g","",`data-sx307="seat"`)+btn62("Not now","","",`data-sx307="no"`)},1);try{picFill($("#modal"));}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#modal [data-sw307],#modal [data-sx307]");if(!b||!SW307||b.disabled)return;const o=SW307,n=o.n,m=$("#modal");
+	if(b.dataset.sx307==="no"){out307();return;}
+	if(b.dataset.sx307==="word"){if(word129(n,"made")){renderAll();o.seat?seat307(n,o):end307();}return;}
+	if(b.dataset.sx307==="seat"){m.classList.remove("on");STK32.length=0;o.go();try{celebrate("SEATED");}catch(x){}renderAll();return;}
+	QP307=1;try{S40.oath.go(n,who24(n),kind40(n));}finally{QP307=0;}try{save();}catch(x){}
+	if(made307(n)){if(o.seat)seat307(n,o);else{end307();toast("🩸 "+short22(n)+" is a made man.");}}else{end307();setTimeout(()=>refPop46b(n),0);}});
+DEAL72.push(["#modal .sw307 [data-sw307]",()=>{const n=SW307&&SW307.n;if(!n||st40(n,"oath",who24(n),kind40(n))[0]!=="g")return null;return {ic:"🩸",kick:"THE BLOOD OATH",title:n,who:"",lines:[["The ceremony",10000]],pay:10000,tiles:[["Says yes",Math.round((1-refP46b(n,"oath"))*100)+"%"],["Loyalty","+20"]],ok:"SWEAR IN"};}]);
+{const _q=put98;put98=function(S,n){if(S&&S.role==="made"&&!made307(n)&&ask307(n,S.title,()=>{if(_q(S,n)&&S.after)try{S.after(n);}catch(e){}}))return false;return _q.apply(this,arguments);};}
+{const _c=ACT43C.capo;ACT43C.capo=function(i,n){if(n&&ask307(n,"Capo"+(((G.v43c.capo||[])[i]||{}).c?" "+G.v43c.capo[i].c:""),()=>_c.call(this,i,n)))return;return _c.apply(this,arguments);};}
+{const _c=ACT129.capo;ACT129.capo=function(n,R){if(ask307(n,"Capo"+(R?" "+R:""),()=>_c.call(this,n,R)))return;return _c.apply(this,arguments);};}
+{const _p=ACT50.promote;ACT50.promote=function(n,o,to){if(o==="c"&&!made307(n)&&G.crew.includes(n)){const r=rung50(n,o),t=to==null||!(+to>r+1)?r+1:+to,go=()=>_p.call(this,n,o,to),L=LAD50.c.r[t];if(ask307(n,t>=2&&L?L[1]:"",t>=2?go:null))return;}return _p.apply(this,arguments);};}
+
+/* v307: every GO of the HOW window opens the thing itself */
+if(typeof V111.noz==="string")V111.noz+=",.ls307";
+function list307(o,re){const R=o.rows||[],q=norm98(o.q||""),L=q?R.filter(r=>norm98(r.n).includes(q)):R,top=o.all?L.length:V307.rows,c=Math.max(0,...R.map(r=>(r.v||[]).length));
+	pop62("ls307:"+o.id,{ic:o.ic,kick:"PICK ONE",title:o.t,w:1500,cls:"ls307",body:`${R.length>V307.find?`<input class="q98 q307" placeholder="🔎 search" value="${esc(o.q||"")}">`:""}<div class="lb307" style="--c:${c}">${L.slice(0,top).map(r=>`<div class="lr307">${r.p?pic307(r.p):`<i class="ic307">${r.ic||o.ic}</i>`}<b ${r.p?`class="pn24" data-p24="${esc(r.p)}"`:""}>${esc(r.n)}</b>${Array.from({length:c},(_,i)=>`<span>${(r.v||[])[i]||""}</span>`).join("")}<button class="buy ${r.no?"r no282":"g"}" data-ls307="${R.indexOf(r)}" ${r.at||""} ${r.no?`data-n282="${esc(r.no)}" data-tip="${esc(r.no)}" aria-disabled="true"`:""}>${r.b||o.b||"OPEN"}</button></div>`).join("")||`<p class="em98">${esc(o.none||"Nobody and nothing here yet.")}</p>`}${L.length>top?`<button class="btn62 mo307">+ ${num(L.length-top)} more</button>`:""}</div>`,foot:o.foot||""},re);
+	const m=$("#modal"),i=m.querySelector(".q307");if(i)i.oninput=()=>{o.q=i.value;list307(o,1);const x=$("#modal .q307");if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length);}};
+	const mo=m.querySelector(".mo307");if(mo)mo.onclick=()=>{o.all=1;list307(o,1);};
+	m.querySelectorAll("[data-ls307]").forEach(b=>b.onclick=()=>{const r=R[+b.dataset.ls307];if(!r||r.no)return;r.go();});try{picFill(m);}catch(e){}}
+const who307=n=>()=>prof24(n);
+const ours307=()=>G.crew.filter(n=>n!=="Luis Virelli"&&!["dead","in prison","in custody"].includes(crewStatus(n)));
+const LS307={
+	made:()=>({ic:"🩸",t:"Who takes the blood oath?",b:"🩸 SWEAR IN",none:"Nobody of ours yet.",rows:ours307().filter(n=>!made307(n)).sort((a,b)=>v10LoyOf(b)-v10LoyOf(a)).map(n=>({p:n,n,v:["⚜️ "+Math.round(v10LoyOf(n)),"★ "+lv40(n)],go:()=>swear307(n,{})})),foot:btn62("👥 SOMEBODY NEW","","",`data-hr307="rec"`)}),
+	loy:()=>({ic:"⚜️",t:"Whose loyalty?",b:"🎁 GIFT",rows:ours307().sort((a,b)=>v10LoyOf(a)-v10LoyOf(b)).map(n=>({p:n,n,v:["⚜️ "+Math.round(v10LoyOf(n))],go:()=>gift269(n)}))}),
+	busy:()=>({ic:"🔓",t:"Who comes free?",b:"FREE",rows:ours307().filter(n=>crewStatus(n)!=="idle").map(n=>({p:n,n,v:[esc(crewStatus(n))],no:away129(n)?wait129(n,away129(n)):"",go:()=>{const w=pull129(n);toast(w?wait129(n,w):"🔓 "+short22(n)+" is free.");renderAll();list307(Object.assign(LS307.busy(),{id:"busy"}),1);}}))}),
+	r:()=>jobs307("r","Which place do we raid?"),h:()=>jobs307("h","Which job do we pull?"),
+	ct:()=>({ic:"📋",t:"Contracts on the table",none:"No contract on the table today: the street brings new ones every week.",rows:offs96().off.map(j=>({ic:JK27[j.k].ic,n:JK27[j.k].n,v:[esc(rew95(j))],go:()=>ct307(j.id)}))}),
+	act:()=>acts307(""),actL:()=>acts307("L"),actU:()=>acts307("U"),
+	riv:()=>({ic:"👊",t:"Which rival?",none:"No rival known yet: scout a place or a corner first.",rows:W.people.filter(p=>G.known[p.id]&&!gone(p)).map(p=>({p:p.name,n:p.name,v:[esc((FAC[p.fac]||{}).n||""),esc(dn37(p.dist))],go:who307(p.name)}))}),
+	car:()=>({ic:"🚗",t:"Which vehicle?",b:"BUY",rows:V10V.filter(v=>!v.hidden&&(v.c==="car"||v.c==="truck")).sort((a,b)=>a.price-b.price).map(v=>({ic:v.ic,n:v.n,v:[money(v.price),"📦 "+v.cap],at:`data-vb43="${v.id}||"`,no:clean()+G.dirty<v.price?money(v.price-clean()-G.dirty)+" short":"",go:()=>{}}))}),
+	law:()=>({ic:"⚖️",t:"Which lawyer?",rows:metLaw42().filter(x=>!G.v42.law[x.id]).sort((a,b)=>b.st-a.st).map(x=>({p:x.n,n:x.n,v:["★".repeat(x.st),LSP42[x.sp][0]+" "+LSP42[x.sp][1],x.win+"% won"],b:"HIRE "+money(x.ret),at:`data-lh42="${x.id}"`,no:clean()+G.dirty<x.ret?money(x.ret-clean()-G.dirty)+" short":"",go:()=>{do42("hire",x.id);list307(Object.assign(LS307.law(),{id:"law"}),1);}}))}),
+	sp:()=>({ic:"🧠",t:"Which specialist?",rows:sp46().slice().sort((a,b)=>b.st-a.st).map(s=>({p:s.n,n:s.n,v:["★".repeat(s.st),esc((SPK46.find(x=>x[0]===s.k)||[])[2]||s.k),money(s.fee)],go:who307(s.n)}))}),
+	pro:()=>({ic:"🎓",t:"Which professional?",none:"You have met no professional yet: a night out brings names.",rows:allPros41().filter(p=>met41(p.id)).sort((a,b)=>b.st-a.st).map(p=>({p:p.n,n:p.n,ic:p.ic,v:["★".repeat(p.st),esc(p.kl)],go:who307(p.n)}))}),
+	off:()=>({ic:"💼",t:"Whom do we pay?",b:"📂 OPEN",rows:W2.bribes.filter(b=>!onPay(b.id)&&!bribeNeed(b).length).sort((a,b)=>bprice(a)-bprice(b)).map(b=>({p:b.n,n:b.n,v:[esc(b.t.replace(/ \(.*\)$/,"")),esc(b.place||""),money(bprice(b))],go:who307(b.n)}))}),
+	org:()=>({ic:"🕊️",t:"With whom?",rows:Object.keys(FAC).filter(f=>FAC[f].kind&&org34o(f)).sort((a,b)=>relOf(b)-relOf(a)).map(f=>({ic:FAC[f].em||"🏴",n:FAC[f].n,v:[(relOf(f)>0?"+":"")+Math.round(relOf(f))],go:()=>org34(f)}))}),
+	deal:()=>({ic:"📒",t:"Which offer?",none:"No offer on the table: new ones come every month.",rows:offers36().map(o=>({ic:o.em||"📒",n:o.on,v:[(o.side==="buy"?"We buy ":"We sell ")+esc(pn36(o.prod)),num(o.min)+"–"+num(o.scale)+" "+un36(o.prod),money(o.ppk)],go:()=>sheet36(o.id)}))}),
+	cor:()=>({ic:"🚦",t:"Which corner do we take?",b:"⚔️ ATTACK",rows:streetCrews39().slice().sort((a,b)=>(a.dist==="sla"?0:1)-(b.dist==="sla"?0:1)||a.men-b.men).map(c=>({ic:(FAC[c.f]||{}).em||"🏴",n:spot283(c.key).t,v:[esc((FAC[c.f]||{}).n||""),esc(c.dn),"👥 "+c.men],go:()=>open283(c.key)}))}),
+	city:()=>({ic:"🗺️",t:"Which city?",rows:[...cities90().keys()].filter(c=>!open90(c)).map(c=>({ic:"🏙️",n:c,v:[esc(city90(c).ctry||"")],go:()=>cityPop90(c)}))}),
+	own:()=>({ic:"⬆️",t:"Which building?",rows:(G.own||[]).map(o=>({ic:(SPECS.find(s=>s.id===o.spec||s.k===o.k)||{}).ic||"🏠",n:nm29(o),v:[esc(dn37(o.dist))],go:()=>openLocation(o.id)}))}),
+	skill:()=>({ic:"🎓",t:"Who is good at what?",rows:ours307().map(n=>{const s=sk32(n)||{},T=Object.entries(s).filter(x=>typeof x[1]==="number").sort((a,b)=>b[1]-a[1]).slice(0,3);return {p:n,n,w:(T[0]||[0,0])[1],v:T.map(x=>esc((SK32.find(y=>y[0]===x[0])||[])[2]||x[0])+" "+x[1]),go:who307(n)};}).sort((a,b)=>b.w-a.w)})
+};
+function jobs307(k,t){return {ic:k==="r"?"🗡️":"💎",t,rows:pool94(k).map(T=>[T,stat94(T)]).filter(x=>!x[1].lk.length).sort((a,b)=>b[1].ch-a[1].ch).map(([T,S])=>({ic:T.ic,n:T.n.replace(/^\?+ — a/,"A"),v:[esc(T.dist?dn37(T.dist):T.city),S.ch+"%",money(S.lo)+" – "+money(S.hi)],go:()=>open94(T.id)}))};}
+function acts307(x){return {ic:"🎉",t:"Which night?",b:"PLAN",rows:actList().filter(a=>!actLock(a).length&&(!x||(a.cat==="fun")===(x==="L"))).map(a=>[a,actPrice(a,1)]).sort((a,b)=>a[1]-b[1]).map(([a,p])=>({ic:ACAT[a.cat][0],n:a.n,v:[SCOPE[a.sc][1],money(p)],no:clean()+G.dirty<p?money(p-clean()-G.dirty)+" short":"",go:()=>openActPlan(a.id)}))};}
+function ct307(id){const j=offs96().off.find(x=>x.id===id);if(!j)return;pop62("ct307",{ic:"📋",kick:"A CONTRACT",title:JK27[j.k].n,w:1100,cls:"ct307",body:ctDetail96(j)});}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#modal .ct307 [data-ab95]:not(:disabled)");if(b)setTimeout(()=>{const x=$("#modal .ct307 ~ *, #modal .ct307");if(x&&$("#alClose"))$("#alClose").click();},60);},true);
+function open307(k){if(MAPWIN)return;const f=LS307[k];if(f)list307(Object.assign(f(),{id:k}));}
+function hire307(tab){seat98({id:"hire307",ic:"👥",title:"Somebody for the crew",sub:"",role:"any",put:()=>true},tab||"rec");}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#modal [data-hr307]");if(b)hire307(b.dataset.hr307);});
+{const W=(ic,t,k,tag,tx)=>[ic,t,tx||"",null,null,null,tag||"",typeof k==="function"?k:()=>open307(k),1],K=(ic,t,k,tag)=>W(ic,t,()=>kindPop104(k),tag),N=NEED107,set=(k,L)=>{if(!N[k])return;const w=N[k].ways;w.splice(0,w.length,...L);},keep=(k,i)=>N[k].ways[i];
+	const RAID=W("🗡️","A raid","r","+1 – +3"),HEIST=W("💎","A heist","h","$"),CT=W("📋","A contract","ct","cash + name"),ACT=W("🎉","A night out","act","+1 – +3"),PATH=W("🧭","The Path's step",()=>{let c=null;try{c=cur59();}catch(e){}if(c&&c.S)go59(c.S.t||c.S.n||"");},"the road");
+	set("money",[W("🛣️","A corner crew",()=>add81("corner"),"+$ every day"),HEIST,CT,W("📒","An offer","deal","kilos"),keep("money",3),keep("money",4)]);
+	set("respect",[ACT,CT,PATH,keep("respect",3)]);set("fear",[RAID,ACT,W("👊","Rough someone up","riv","+1")]);set("honour",[ACT,CT]);set("cred",[ACT,RAID]);
+	set("image",[ACT,K("🏛️","A legal business","front","+name")]);set("legal",[W("🎉","A legal night","actL","+1 – +30"),K("🏛️","A legal front","front","+name"),keep("legal",2)]);
+	set("under",[RAID,HEIST,CT,W("🎉","An underworld night","actU","+1 – +30")]);set("made",[W("🩸","Swear somebody in","made","$10,000")]);
+	set("loy",[W("🎁","A gift",o=>o&&o.who?gift269(o.who):open307("loy"),"+3 – +8"),W("🍷","A dinner",o=>o&&o.who?dine269(o.who):open307("loy"),"♥ ⚜️")]);
+	set("crew",[W("👥","Recruit",()=>hire307("rec"),"new faces"),W("👪","Ask the family",()=>hire307("fam"),"blood"),W("🔓","Free someone","busy","free hands")]);
+	set("trap",[K("🏚️","A trap house","trap","buy or rent")]);set("safe",[K("🏠","A safe house","safe","hide")]);set("ware",[K("🏭","A warehouse","wh","store")]);set("lab",[K("⚗️","A lab","lab","cook")]);set("farm",[K("🌾","Land abroad","farm","the land")]);set("front",[K("🕴️","A front","front","clean money")]);
+	set("space",[K("🏭","A warehouse","wh","room"),W("⬆️","An upgrade","own","+space")]);set("car",[W("🚗","A vehicle","car","wheels")]);
+	set("lawyer",[W("⚖️","A lawyer","law","court")]);set("spec",[W("🧠","A specialist","sp","skills"),W("🎓","A professional","pro","met")]);
+	set("heat",[W("💼","Somebody on the payroll","off","−heat"),W("⚖️","A lawyer","law","court")]);set("pay",[W("💼","Somebody on the payroll","off","the inside")]);
+	set("level",[RAID,HEIST,CT]);set("intel",[W("🔎","A place to scout","r","intel"),W("🕊️","The people behind it","org","faces")]);set("rel",[W("🕊️","Their file","org","+respect")]);
+	set("chairs",[keep("chairs",0),W("⚖️","A Consigliere",()=>seatKey98("h|Consigliere"),"by right")]);set("meet",[keep("meet",0),W("🎉","A night out","act","guests")]);set("metp",[W("🎉","A night out","act","guests")]);
+	set("prod",[W("📒","An offer","deal","kilos"),keep("prod",0),K("⚗️","A lab","lab","your own")]);set("deal",[W("📒","An offer","deal","one deal")]);
+	set("corner",[W("⚔️","Take a corner","cor","a corner"),keep("corner",2)]);set("skill",[W("🎓","Our people","skill","who has it"),W("💎","A professional","pro","hire"),W("🧠","A specialist","sp","hire")]);
+	set("line",[W("💊","A corner crew",()=>add81("corner"),"dirty cash"),K("🏚️","A trap house","trap","the base"),W("📒","An offer","deal","kilos")]);set("city",[W("🗺️","Open a city","city","the talks")]);
+	set("design",[keep("design",0),K("⚗️","A lab","lab","the lab")]);set("war",[RAID,W("🧊","Turn cold","org","cold")]);set("news",[RAID,HEIST,keep("news",1)]);
+	set("path",[PATH]);set("join",[keep("join",0),W("👥","Our own people","skill","our own")]);set("fall",[W("⚖️","A lawyer","law","court"),keep("fall",0)]);set("rsch",[keep("rsch",0),K("🏗️","Another lab","lab","twice as fast")]);
+	set("hold",[keep("hold",0),K("🛒","The first company","front","the start")]);if(N.biz271)set("biz271",[K("🕴️","A front","front","+1")]);}
+{const _h=how107;how107=function(reason,o){try{const N=(o&&o.N)||parse107(String(reason||"")+" "+((o&&o.fix)||""));if(N.length===1&&!(o&&(o.strict||o.N))&&hand307()&&N[0].k==="made"){LASTHW107=performance.now();o&&o.who&&!made307(o.who)&&G.crew.includes(o.who)?swear307(o.who,{}):open307("made");return true;}}catch(e){console.warn("v307 how",e);}return _h.apply(this,arguments);};}
+/* ===================== end v307 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -60445,7 +60662,7 @@ body.v47 #top #info47 .stat>span{margin-bottom:0;line-height:1.05}
 #v-fin .pg189 .fr188{grid-template-columns:minmax(min-content,1fr) auto auto}#v-fin .pg189 .fr188 > span:first-child{white-space:normal;line-height:1.15}
 body.v47 #ch33{bottom:2px;max-height:80px;padding:var(--s1) var(--s3) var(--s1)}
 .bk80p .pk80{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s2)}
-.pop.st98 .bd62{container:st98c/inline-size}@container st98c (max-width:1920px){.pop.st98 .ls98{grid-template-columns:1fr!important}.pop.st98 .hh131{grid-template-columns:1fr!important}.pop.st98 .hh131>.hd131:nth-child(2) span{display:none}.pop.st98 .hh131>.hd131:nth-child(2){position:absolute;right:20px}}
+.pop.st98 .bd62{container:st98c/inline-size}@container st98c (max-width:2720px){.pop.st98 .ls98{grid-template-columns:1fr!important}.pop.st98 .hh131{grid-template-columns:1fr!important}.pop.st98 .hh131>.hd131:nth-child(2) span{display:none}.pop.st98 .hh131>.hd131:nth-child(2){position:absolute;right:20px}}
 #modal .pop.pr25{padding-top:58px!important}
 .stk47:not(#tip)>.x47+*{padding-right:var(--s5)}
 #cal81 :is(small,u,i,em){font-size:14px}#cal81 :is(small,u){letter-spacing:2px;margin-right:calc(-1*var(--s0))}#plusN47{font-size:14px!important}.bd257{font-size:14px}#lgT{font-size:14px}#cb47 text{font-size:16px}#bb178 .bm178{font-size:14px}body.v47.map47.wr299 #tkw47{right:var(--inf267,990px)}#nm53 small{font-size:16px}#tick16 span b,#tick16 span em{font-size:14px;letter-spacing:.5px}#info47>#tick16{font-size:14px}#info47>#tick16 .tl16,#tick16 .tl16{font-size:14px;letter-spacing:.5px}#fx112 small{font-size:14px!important}body.v47 #ch33 :is(p,button){font-size:14px!important}body.v47 #ch33.sl102 i{font-size:14px}
@@ -61413,7 +61630,7 @@ button.z284 u{grid-column:2/4;text-decoration:none;font-size:calc(17px);color:#f
 .z284:not(#_) b{white-space:nowrap;letter-spacing:0}
 .mt72:not(#_) .ml72{letter-spacing:0;white-space:nowrap}.lf137:not(#_)>span,.sp137:not(#_) span{letter-spacing:0}
 .vl87:not(#_)>p{grid-column:1/-1}
-.pop.st98:not(#_) .hd131,.pop.st98:not(#_) .r98{grid-template-columns:20px 50px minmax(0,1fr) 106px 330px 76px 144px 68px 34px 108px}
+.pop.st98:not(#_) .hd131,.pop.st98:not(#_) .r98{grid-template-columns:20px 50px minmax(200px,1fr) 106px minmax(0,330px) 84px 160px 84px 34px 108px}
 .st25:not(#_) b{white-space:normal}.apc25 .st25:not(#_):not(#_){grid-template-columns:minmax(0,1fr) auto!important}.apc25 .st25:not(#_):not(#_)>b{grid-column:1/-1;grid-row:1}.apc25 .st25:not(#_):not(#_)>.small{grid-column:1;grid-row:2}.apc25 .st25:not(#_):not(#_)>:is(.buy,.pill){grid-column:2;grid-row:2;white-space:nowrap}
 .apc25 .st25:not(#_):not(#_):has(.w129)>.buy{grid-column:1/-1;grid-row:3}
 .nh289:not(#_) th,.nw289:not(#_),.nw289:not(#_) *{white-space:nowrap}
@@ -61861,6 +62078,56 @@ body.l305 #v-ops.mus306:is([data-s306="Talent Pool"]){--b305:url("images/banners
 body.still239 :is(#v-ops.mus306,.st306)::before,body.still239 :is(#v-ops.mus306,.st306)::after,body.still239 :is(.eq306 i,.st306 .bt288>b,.cv290,.dc291){animation:none!important}
 @media (prefers-reduced-motion:reduce){#v-ops.mus306::before,#v-ops.mus306::after,.st306::before,.st306::after,.eq306 i,.st306 .bt288>b,.cv290,.dc291,.at293>em.tour{animation:none!important}}
 /* end v306 css */
+/* v307: the map speaks */
+#layers.ly307:not(#_){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)!important}
+#layers.ly307:not(#_)>span,#layers.ly307:not(#_)>[data-g],#layers.ly307:not(#_)>#fbtn{display:none}
+#layers.ly307:not(#_)>button{padding:var(--s1) 0!important;margin:0!important;text-align:center;letter-spacing:0;white-space:nowrap}
+#layers.ly307:not(#_)>button.on{background:linear-gradient(180deg,#e2b552,#a87722);color:#1d0f05;border-color:#ffe3a0;font-weight:700}
+.ky307{grid-column:1/-1;padding:var(--s2) var(--s2) 0;border-top:1px solid var(--l1)}
+.ky307>b{display:flex;align-items:center;gap:var(--s2);font:700 14px Georgia,serif;letter-spacing:.04em;color:#f3dc9f}
+.ky307>div{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-top:var(--s1)}
+.ky307>div>span{display:inline-flex;align-items:center;gap:var(--s1);font:13px Georgia,serif;color:#f1e3c0;white-space:nowrap}
+.ky307 i[style]{width:13px;height:13px;border-radius:var(--r1);box-shadow:0 0 0 1px #0009,inset 0 1px 0 #fff5}
+#gVal307 text{text-anchor:middle;font-family:Georgia,serif;font-weight:700;paint-order:stroke;stroke:#0c0604;stroke-linejoin:round}
+#gVal307 .n307{font-size:20px;fill:#fff3d6;stroke-width:5px}
+#map.vw307 .dist.sel .selfill:not(#_){opacity:0}#map.vw307~#mapFx30{opacity:0}#gVal307 .t307{font-size:26px;fill:#fff8e6;stroke-width:0}
+#gVal307 rect{fill:#120a07;fill-opacity:.93;stroke-width:3}
+.hd307{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:var(--s3) 0 var(--s1);border-bottom:1px solid var(--l2);padding-bottom:var(--s1)}
+#dpanel .hd307 .ph:not(#_){margin:0;letter-spacing:.03em}.hd307 small{color:#f1e3c0;font-size:.85em}
+.hd307 .sc307{padding:var(--s1) var(--s3);white-space:nowrap}.hd307 .dn307{opacity:.75;filter:grayscale(.5)}
+#dpanel .tg.click:not(#_){cursor:pointer}#dpanel .tg.click:hover{background:#e6c98a1c}
+#dpanel .cc283 .sn307{color:#9fe08a}
+.wy307{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s3);margin:0 0 var(--s3)}
+.wy307>div{border:1px solid var(--l3);border-radius:var(--r3);padding:var(--s2) var(--s4);background:linear-gradient(180deg,#3a2413,#22150c)}
+.wy307>div+div{border-color:var(--l5);background:linear-gradient(180deg,#3d1712,#220d0a)}
+.wy307 b,.wn307 b{display:block;font:700 15px Georgia,serif;letter-spacing:.06em;color:#f0cf7a}
+.wy307 span{display:block;font:22px/1.3 Georgia,serif;color:#fff0d0}
+.wn307{display:flex;align-items:center;gap:var(--s3);margin:0 0 var(--s2);padding:var(--s2) var(--s3);border-left:4px solid var(--l3);background:#e6c98a1f;border-radius:var(--r1)}
+.wn307 span{flex:1;font:700 20px/1.25 Georgia,serif;color:#fff0d0}.wn307 em{font:16px Georgia,serif;color:#f0cf7a;white-space:nowrap}
+#modal .tb217p.wy-307 .pb238{display:none}
+.hw307{margin:var(--s2) 0;font:20px/1.35 Georgia,serif;color:#fff0d0}.hw307.no{color:#ffb9a6}
+.pop.st98.d307:not(#_):not(#_) :is(.hd131,.r98){grid-template-columns:20px 50px minmax(200px,1fr) 106px minmax(0,280px) 84px 150px 88px 140px 40px 118px}
+.pop.st98.d307:not(#_) .r98>.dl100{grid-column:9;justify-self:start}.pop.st98.d307:not(#_) .r98>.btn62[data-rf98]{grid-column:10}.pop.st98.d307:not(#_) .r98>:is(.btn62:last-child,.no130){grid-column:11}
+.pop.st98.d307 .hd131>span:nth-child(9){grid-column:10}.pop.st98.d307 .hd131>span:nth-child(10){grid-column:11;justify-self:end}
+.pop.st98.d307 .ly98{white-space:nowrap}
+.vl307,.sr307{display:flex;align-items:center;gap:var(--s2)}.vl307{margin-bottom:var(--s3)}.vl307 b{font:700 18px Georgia,serif;color:#f0cf7a;margin-right:var(--s2)}
+.sr307{padding:var(--s2) var(--s3);border-top:1px solid var(--l1)}.sr307:hover{background:#e6c98a14}
+.sr307>i{font:26px/1 serif;width:36px;text-align:center}.sr307>span{flex:1;min-width:0;display:flex;align-items:baseline;gap:var(--s3)}
+.sr307 span b{font:700 22px Georgia,serif;color:#f4e2b4;white-space:nowrap}.sr307 span small{font:18px Georgia,serif;color:#d6c4a2}
+.sr307>div{display:flex;gap:var(--s2)}.sr307.off>i,.sr307.off>span{opacity:.5}
+.sb307 .btn62.on:not(#_){background:linear-gradient(180deg,#e2b552,#a87722);color:#1d0f05;border-color:#ffe3a0}.sb307 .of307.on:not(#_){background:#7a221a;color:#ffe3d8;border-color:#d98476}
+#v-crew .pa26 .lr107 .bc107:not(#_):not(#_){gap:var(--s4);padding:var(--s1) var(--s2) var(--s2)}
+#v-crew .pa26 .lr107 .br107:not(#_){gap:var(--s4)}
+#v-crew .pa26 .lr107 :is(.cn107,.cp107):not(#_):not(#_){gap:var(--s4)}
+#v-crew .pa26 .lr107:not(#_) .hn26:not(#_)>.bd45b{left:-9px!important;right:auto!important;top:-11px!important;margin:0!important;z-index:3}
+#v-crew .pa26 .lr107 .k-br .hn26:not(#_):not(#_) :is(button,select){margin-right:var(--s2)!important;min-width:max-content}
+#v-crew .pa26 .lr107 .k-br .hn26:not(#_):not(#_) button{padding-left:var(--s3)!important;padding-right:var(--s2)!important}
+.st98 .pic12[data-p24]{cursor:pointer}.st98 .pic12[data-p24]:hover{box-shadow:0 0 0 2px #f0cf6a}
+n-p{cursor:pointer;text-decoration:underline dotted #8a6d2c;text-underline-offset:3px}n-p:hover{color:#ffd76a}[data-pic][data-q307]{cursor:pointer}[data-pic][data-q307]:hover{box-shadow:0 0 0 2px #f0cf6a}
+.sb7{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:var(--s5);align-items:center;padding:var(--s3) var(--s2)}.fc307{display:flex;flex-direction:column;gap:var(--s3);align-items:center;text-align:center}.fc307 b{font:700 calc(28px) Georgia,serif;color:#ffe9b0}.fc307 .pic12.bg307{width:260px;height:300px;border-radius:var(--r3);border:2px solid #b88a3a}
+.ts307{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}.tl307{border:1px solid #6b4a26;border-radius:var(--r3);background:linear-gradient(180deg,#2b1c12,#1b110b);padding:var(--s4) var(--s4);display:grid;gap:var(--s2)}.tl307 span{font-size:calc(20px);color:#d9b878}.tl307 b{font:700 calc(34px) Georgia,serif;color:#fff0cc;overflow-wrap:anywhere}.tl307.ok b{color:#8fd98a}.tl307.bad b{color:#ff9a86}.ts307 .tl307:last-child:nth-child(odd){grid-column:1/-1}
+.ls307 .q307{width:min(560px,100%);margin-bottom:var(--s3);padding:var(--s3) var(--s3);font:calc(22px) Georgia,serif;color:#ffe9c8;background:#120b07;border:1px solid #8a6330;border-radius:var(--r3)}.lb307{display:grid;gap:var(--s2)}.lr307{display:grid;grid-template-columns:64px minmax(240px,1.3fr) repeat(var(--c),minmax(0,1fr)) minmax(170px,auto);gap:var(--s3);align-items:center;padding:var(--s2) var(--s3);border:1px solid #5a3f22;border-radius:var(--r3);background:linear-gradient(180deg,#281a11,#1a100a);font-size:calc(22px)}.lr307:hover{border-color:#c9963f}.lr307 b{font:700 calc(24px) Georgia,serif;color:#ffe9b0;overflow-wrap:anywhere}.lr307 span{color:#e8d3a6;overflow-wrap:anywhere}.lr307 .pic12.pk98{width:60px;height:60px;border-radius:var(--r3)}.lr307 .ic307{font-size:calc(34px);text-align:center;font-style:normal}.mo307{justify-self:center}
+/* end v307 css */
 </style>
 </body>
 </html>

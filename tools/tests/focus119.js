@@ -7,7 +7,7 @@ const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
 let ok=0,bad=0;const T=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL "+m);}};const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 await p.evaluate(()=>{const m=document.querySelector('#modal .ch');if(m)m.click();});
-const see=`(()=>{const a=document.querySelectorAll('#dpanel .fb119'),e=a[0];if(!e)return {n:0};const r=e.getClientRects()[0],c=document.querySelector('#dpanel .dc106');return {n:a.length,t:e.textContent,vis:!!r&&r.height>10&&r.width>50,chips:e.querySelectorAll('.fc119').length,under:!c||!!(c.compareDocumentPosition(e)&4)};})()`;
+const see=`(()=>{const a=document.querySelectorAll('#dpanel .fb119'),e=a[0];if(!e)return {n:0};const r=e.getClientRects()[0],c=document.querySelector('#dpanel .dc106');return {n:a.length,t:e.textContent,vis:!!r&&r.height>10&&r.width>50,chips:e.querySelectorAll('.fc119').length,under:!c||!!(c.compareDocumentPosition(e)&2)/* v307: the focus stands above the card */};})()`;
 let r=await p.evaluate(see=>{showTab("map");setLevel("city");G.ui.dp47=1;fold47();selectDistrict("sla",true);renderPanel();renderPanel();const a=eval(see);selectDistrict("dtla",true);renderPanel();return {a,b:eval(see)};},see);
 T(r.a.n===1&&r.a.vis&&r.a.chips>0&&r.a.under,"Los Angeles: the chips are seen once, under the district card "+JSON.stringify(r.a));
 T(r.b.n===1&&r.b.vis&&r.b.t!==r.a.t,"another district shows its own focus "+JSON.stringify(r.b));
