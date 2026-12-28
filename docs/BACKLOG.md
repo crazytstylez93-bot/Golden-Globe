@@ -477,6 +477,8 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v291 fame and the contract · v292 the stage.
 - [x] v293 the empire and the street.
 - [x] v293b the Tour Ledger from his four sketches, with the eight extras (`docs/MUSIC_PLAN.md` 0.0g).
+- [x] v296 the sign window, promises, known families, split royalties (`docs/MUSIC_PLAN.md` 0.0j).
+- [ ] Failing before v296 (seen on the v295 file too): `v230` two lines (`fit` of the birthday page), and with `SEED=GG-my7ffzd7` a child gets the name of an official.
 - [x] v295 630 more people of the stage, List 4 in the opening question (`docs/PEOPLE.md` › v295).
 - [x] v294 the stories of a career, 200 pop-ups (`docs/MUSIC_PLAN.md` 0.0h).
 - [x] The 100 story pictures from him are in (28 December 2026, already cut: `st_<genre>_01-20.webp`).
