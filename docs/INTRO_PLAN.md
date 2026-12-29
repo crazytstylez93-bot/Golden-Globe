@@ -89,6 +89,8 @@ Change needed there: today it signs Virelli Cultural Holdings that night. Nonna 
 ## 6. The six picture prompts, ready to copy
 Save each as WebP, 1920x1080, in `images/banners/`. The game shows it by itself.
 
+*The six pictures are in the game since v324.*
+
 **`intro_1.webp` · The First Score**
 
 ```

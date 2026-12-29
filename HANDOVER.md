@@ -1,10 +1,12 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v313; v314 to v323 on the work branch**)
+# Golden Globe — Handover (after Session 123; **`main` holds v313; v314 to v324 on the work branch**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v323 (newest): cases, how we fight them:** 🧰 WORK ON THE FILE (every witness, paper, phone, detective, judge: three ways with chance, price, what a miss costs), a plea sends somebody inside, winning people brings Respect, Image, Fear, Legal name and turns round when it comes out, the trail of the payroll in our books, a warning before somebody talks, old files lost, quiet months.
+**v324 (newest):** his new music engine (name 60 s, icon 15 s), the six intro pictures.
+
+**v323: cases, how we fight them:** 🧰 WORK ON THE FILE (every witness, paper, phone, detective, judge: three ways with chance, price, what a miss costs), a plea sends somebody inside, winning people brings Respect, Image, Fear, Legal name and turns round when it comes out, the trail of the payroll in our books, a warning before somebody talks, old files lost, quiet months.
 
 **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
 
@@ -23,7 +25,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next: the big test overnight and the merge of v314 to v323 (his word: after the last session); `v201.js` first (its count of seat files is old).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next: the big test overnight and the merge of v314 to v324 (his word: after the last session); `v201.js` first (its count of seat files is old).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
@@ -47,8 +49,8 @@
 
 - [ ] **v323:** all numbers are [PROPOSED]: the ways and their prices, the plea, the trail of the payroll, old files.
 - [ ] **v322:** all numbers are [PROPOSED]: who hears how much, the prices of protection, how many files stay away.
-- [ ] **v321c:** he has to listen: do the styles sound right? A quality bonus for a song on the artist's own theme: yes or no?
-- [ ] **v321b:** six pictures `images/banners/intro_1.webp` to `intro_6.webp` come from him (prompts: `docs/INTRO_PLAN.md` › 6); after the chair the shops can still be sold for more than it cost: right?
+- [ ] **v324:** he has to listen: do the styles sound right? A quality bonus for a song on the artist's own theme: yes or no?
+- [ ] **v321b:** after the chair the shops can still be sold for more than it cost: right?
 - [ ] **v321:** Nonna's late husband is Calogero Virelli (our name); Rocco is 57 and Nonna 72; Paolo, 54, is the "eldest son": right?
 - [ ] **v318 to v320:** numbers [PROPOSED]: the price of old records, the chance of a feud, how often a story comes.
 - [ ] **v305, v306:** the colours of the nine kinds, the strength of the light and the ten beats are ours: too much, too little?
@@ -124,7 +126,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the three reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27) and "Shall we make a new church with a new family in an open city? Which city?" (golden rule 36; the open cities stand in `docs/CHURCHES.md`)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v313. The next version is v324. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v313. The next version is v325. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

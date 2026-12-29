@@ -115,7 +115,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98`.
 - A Path step is renamed in its template too (`step.t113`): `relabel113` writes every name from it. `dup.js` counts a function assigned a second time whole as a superseded body — change the old body in place instead.
 - The HOW system turns `disabled` into `aria-disabled` (v107): a click handler asks for both (v269).
 - A test that pushes a bare name into `G.crew` sets `v130Fix().mig=1` first (else `mig130` sends a namesake of an official "back to the office"); a new section of a sub-tab brings `v65.js` and `v81.js` in line.
-- Never change the music engine (v321c), never print `#ggs321c` (7 MB).
+- Never change the music engine (v324), never print `#ggs321c` (7 MB).
 - No general CSS rule on `:has()`: every change restyles the page (v299).
 
 ## Invariants
