@@ -1,5 +1,5 @@
 // v201 (Session 114): a seat's own portrait (Group 13, the 142 priority portraits).
-// 1. The folder: every listed picture is a file; 89 seat files (oc_<org>_p<nnn>_<slug>) over the 15 trees; the 16 retired names are gone from list and folder.
+// 1. The folder: every listed picture is a file; the seat files, 106 since v321 (oc_<org>_p<nnn>_<slug>) over the 15 trees; of the 16 retired names a plain file is there again only for a man whose name is his alone (his portraits of v321).
 // 2. Every seat file: the tree card shows it; the same name anywhere else does not; the file's seat number is the person's place in the tree.
 // 3. Leaders whose name is theirs alone show their plain file on the card; no two people of the trees share a picture file.
 // 4. A click on a tree card: the outfit's man opens with the seat's face; a leader whose name is an official's opens his SEAT (face, age, outfit) with a
@@ -17,8 +17,8 @@ console.log("seed "+await p.evaluate(()=>G.seed));
 const keys=await p.evaluate(()=>Object.keys(HAVEP185).filter(k=>HAVEP185[k]===1));
 const files=fs.readdirSync(path.join(ROOT,'images/people')).filter(f=>/\.webp$/.test(f)).map(f=>f.replace(/\.webp$/,''));
 T(keys.length===files.length&&keys.every(k=>files.includes(k)),"the list and the folder differ: "+keys.length+" / "+files.length);
-const oc=keys.filter(k=>/^oc_/.test(k));T(oc.length===89,"seat files: "+oc.length);
-T(GONE.every(k=>!keys.includes(k)&&!files.includes(k)),"a retired picture is still there");
+const oc=keys.filter(k=>/^oc_/.test(k));T(oc.length>=106,"seat files: "+oc.length);
+{const x=await p.evaluate(L=>{const T=trees118b(),by={};for(const id in T.o)T.o[id].ppl.forEach(P=>{if(P&&P.n){const k=slug185(P.n);by[k]=(by[k]||0)+1;}});const src={};reg118();L.forEach(k=>{for(const id in T.o)T.o[id].ppl.forEach(P=>{if(P&&P.n&&slug185(P.n)===k)src[k]=(rg118(P.n)||{}).src;});});return L.filter(k=>HAVEP185[k]===1&&(by[k]!==1||src[k]!=="tree"));},GONE);T(!x.length,"a plain picture of a name that is not one man's alone: "+x.join());}
 T(await p.evaluate(()=>BUILD_ID.startsWith("v2")&&+BUILD_ID.slice(1,4)>=201),"build");
 // 2 + 3
 const R=await p.evaluate(()=>{const T=trees118b();const o={n:0,card:0,else_:0,seat:0,orgs:{},plain:0,plainOk:0,share:0,miss:[]};const used={};
@@ -28,9 +28,9 @@ const R=await p.evaluate(()=>{const T=trees118b();const o={n:0,card:0,else_:0,se
    if(/^oc_/.test(f)){o.n++;o.orgs[id]=1;if(h.includes('data-oc201k="'+f+'"')&&h.includes(f+".webp"))o.card++;else o.miss.push(f);if(!face75(P.n).includes(f))o.else_++;if(+/_p(\d{3})_/.exec(f)[1]===k)o.seat++;}
    else{o.plain++;o.orgs[id]=1;if(h.includes(f+".webp")&&h.includes('data-oc201="'+id+'"'))o.plainOk++;}}}
  o.orgs=Object.keys(o.orgs).length;return o;});
-T(R.n===89&&R.card===89,"a tree card without its seat's picture: "+R.card+"/"+R.n+" "+R.miss.slice(0,3));
-T(R.else_===89,"a seat's picture is drawn for the bare name: "+R.else_);
-T(R.seat===89,"a seat file's number is not its person's place: "+R.seat);
+T(R.n===oc.length&&R.card===R.n,"a tree card without its seat's picture: "+R.card+"/"+R.n+" "+R.miss.slice(0,3));
+T(R.else_===R.n,"a seat's picture is drawn for the bare name: "+R.else_);
+T(R.seat===R.n,"a seat file's number is not its person's place: "+R.seat);
 T(R.plain>=53&&R.plainOk===R.plain,"plain files on the cards: "+R.plainOk+"/"+R.plain);
 T(R.share===0,"two people share a picture: "+R.share);
 T(R.orgs>=15,"trees with a painted leader: "+R.orgs);
