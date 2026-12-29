@@ -1,6 +1,6 @@
 # The 190 talent cards (belongs to `docs/ACTION_PLAN.md` › E)
 
-**BUILT as v254 (Session 118); the texts below are the ones in the game. Every number is [PROPOSED].** [OWNER]: many cards, made for each step in rank, also for drivers, next to the perks, for life. The names and effects are the side chat's work; he may strike or change any. Reworded while building, so that the text says exactly what is done: 17, 32, 34, 37, 46, 48, 54, 59, 75, 100, 109, 110, 112, 113, 122, 123, 128, 133, 142, 154, 171, 176, 179, 190.
+**v313: who skips a rank gets the cards of every rank in between, at once, also by your word.** **BUILT as v254 (Session 118); the texts below are the ones in the game. Every number is [PROPOSED].** [OWNER]: many cards, made for each step in rank, also for drivers, next to the perks, for life. The names and effects are the side chat's work; he may strike or change any. Reworded while building, so that the text says exactly what is done: 17, 32, 34, 37, 46, 48, 54, 59, 75, 100, 109, 110, 112, 113, 122, 123, 128, 133, 142, 154, 171, 176, 179, 190.
 
 **How to read a line:** name — what it does. **(s)** = drawn by his strongest skill · **(l)** = only when he LIVED it (then it is a gold card; since v254 it lies in the draw whenever he lived it) · **(w)** = wild, anybody can draw it. Every draw is one s, one l when he has one (else a second s), one w; never two with the same effect.
 

@@ -1,12 +1,12 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v304**; the large battery ran for v261 to v301 only in part, see `docs/SESSION_NOTES.md`)
+# Golden Globe — Handover (after Session 123; **`main` holds v313**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v311 (newest) — the job report, real prices, a crew keeps its things, jobs bring jobs** (`codemap.py v311`). v310: churches, 60 gifts. v309: cheap and medium extras for a job. v308: the Family tree, pay by share, WANTS as a button, COLLECT ALL. v307: map views with a name.
+**v313 (newest; next is v314) — ❤️ SEDUCE, a timer on every gift, talents of skipped ranks** (`codemap.py v313`). **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
 **v306 — Entertainment Business on stage:** stage lights, neon, the headliner, bars that play the beat of ten genres, records that turn (`python3 tools/codemap.py v306`).
-**v305 — the living look everywhere:** nine kinds of people with their own portrait and file (La Cattedrale over Bone 17 over a holding, only with a post), paintings on tabs, cards and buttons, light behind every pop-up, clicks that answer (`python3 tools/codemap.py v305`). **Work branch; `main` holds v304 until he says merge.**
+**v305 — the living look everywhere:** nine kinds of people with their own portrait and file (La Cattedrale over Bone 17 over a holding, only with a post), paintings on tabs, cards and buttons, light behind every pop-up, clicks that answer (`python3 tools/codemap.py v305`).
 **v301 to v304 — the bought officials and FLIP:** `docs/DOUBLE_PLAN.md`, `docs/HANDOVER_ARCHIVE.md`.
 
 **v297 — college:** three schools at real prices, the gift window (purse, name on the paper, AGREE), good name, opinion and loyalty for the family and La Cattedrale, the trail of the money; the older faults.
