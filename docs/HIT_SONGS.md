@@ -112,3 +112,11 @@ Round 2, out of 5: pop rap 3, Chicano rap 2, the other five 1. "They all start w
 What that points to: pop rap and the bilingual anthem have nearly the same chords and form, but pop rap has a short plucked lead and the anthem a flute. The five 1s had sampled winds, a whistle or a trumpet in front. So good numbers for the melody are not enough; the sound counts.
 
 Round 3: plucked and struck voices in front (a synth pluck, a bell-piano, clean and nylon guitar), winds only as colour; five kinds of opening (`open` in each style, picked by the seed). Pop rap kept its sound, to compare against.
+
+Round 3, out of 5: boom bap 3, G-funk 2, pop rap 2, Chicano rap 3 at the start and 2 after that, Miami 2, anthem 1, corrido not scored. What scored best leans on sampled real instruments; the Chicano song lost a point when the drums and the band came in; pop rap lost one with only its opening changed.
+
+Next, a listening test (2026-12-29): one song of 50 seconds in four versions, one thing changed at a time. A all computer, B a real drummer, C also a real guitarist behind the tune, D also a real guitar solo in place of our tune. A against B judges the drums, B against C the backing, C against D our tunes.
+
+Real playing that may be used with a credit (both CC BY 4.0), read file by file out of the zip, not in the repository:
+- Drums: Groove MIDI Dataset (Google Magenta), `storage.googleapis.com/magentadata/datasets/groove/groove-v1.0.0.zip`: hip-hop 87-100, soul, funk, reggaeton 90, joropo 80. Sound and notes line up within 3 ms.
+- Guitar: GuitarSet (Zenodo 3371780): six players, backing and solo, tempo and chords written down. `Rock2-85-F` sits on a straight grid, `SS2-88-F` does not; measured about 12 cents sharp.
