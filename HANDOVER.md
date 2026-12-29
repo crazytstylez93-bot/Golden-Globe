@@ -4,7 +4,7 @@
 
 ## Where we are
 
-**v310 (newest) — the churches, their clergy, 60 gifts** (`codemap.py v310`). v309: cheap and medium extras for a job. v308: the Family tree, pay by share, WANTS as a button, COLLECT ALL. v307: map views with a name.
+**v311 (newest) — the job report, real prices, a crew keeps its things, jobs bring jobs** (`codemap.py v311`). v310: churches, 60 gifts. v309: cheap and medium extras for a job. v308: the Family tree, pay by share, WANTS as a button, COLLECT ALL. v307: map views with a name.
 **v306 — Entertainment Business on stage:** stage lights, neon, the headliner, bars that play the beat of ten genres, records that turn (`python3 tools/codemap.py v306`).
 **v305 — the living look everywhere:** nine kinds of people with their own portrait and file (La Cattedrale over Bone 17 over a holding, only with a post), paintings on tabs, cards and buttons, light behind every pop-up, clicks that answer (`python3 tools/codemap.py v305`). **Work branch; `main` holds v304 until he says merge.**
 **v301 to v304 — the bought officials and FLIP:** `docs/DOUBLE_PLAN.md`, `docs/HANDOVER_ARCHIVE.md`.
@@ -49,7 +49,7 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v311** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v312** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
@@ -126,7 +126,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v304. The next version is v311. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v304. The next version is v312. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

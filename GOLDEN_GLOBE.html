@@ -26157,31 +26157,31 @@ cartel:{n:"Cartel treasuries",intel:[["Find the house","Where the money really s
 const FENCE92={j:["💎","Jewels","the stone fence",.55],a:["🖼️","Art","the art broker",.70],g:["🥇","Gold","the melter",.30],o:["📦","Goods","the warehouse fence",.40],b:["📜","Bonds","the bond man",.50],w:["🔫","Guns","the arms broker",.45],p:["🌿","Plants","the grower in Oxnard",.45],d:["❄️","Product","a wholesale buyer",.15]};
 
 /* ===== v92: the heists, rebuilt (Session 42). The owner: "from minimum 15,000-ish to a 325 million-ish bank robbery that is really complicated and */
-const V92={sz:[{n:"Street",ic:"🥄",un:-1000,base:38,jobs:2,tool:2350,intelC:1150,intelD:1,jobC:1900,jobD:1,setup:1,prison:45,talk:0,nIn:1},
-	{n:"Small",ic:"🔑",un:100,base:46,jobs:3,tool:11800,intelC:6300,intelD:2,jobC:8700,jobD:2,setup:3,prison:150,talk:0,nIn:2},
-	{n:"Medium",ic:"🗝️",un:350,base:56,jobs:4,tool:86400,intelC:38700,intelD:5,jobC:61200,jobD:6,setup:12,prison:400,talk:7,nIn:3},
-	{n:"Large",ic:"👑",un:650,base:68,jobs:6,tool:1370000,intelC:412000,intelD:9,jobC:690000,jobD:14,setup:40,prison:1100,talk:15,nIn:5}],
-	cut:.25,board:3,cool:300,hot:60,cooled:.10,escBase:35,part:{run:.5,fight:.65},fee:.04,auto:3,drvC:[0,9850,24600,57300,118000],tmod:{stash:4,cartel:8,bank:4,casino:3,museum:-2,shop:-2,game:0,office:-1,jewel:2,trans:3,mansion:-1,port:2,air:3,ware:0,vault:3}};
+const V92={sz:[{n:"Street",ic:"🥄",un:-1000,base:38,jobs:2,tool:180,intelC:120,intelD:1,jobC:250,jobD:1,setup:1,prison:45,talk:0,nIn:1},
+	{n:"Small",ic:"🔑",un:100,base:46,jobs:3,tool:1400,intelC:900,intelD:2,jobC:1500,jobD:2,setup:3,prison:150,talk:0,nIn:2},
+	{n:"Medium",ic:"🗝️",un:350,base:56,jobs:4,tool:12000,intelC:7500,intelD:5,jobC:14000,jobD:6,setup:12,prison:400,talk:7,nIn:3},
+	{n:"Large",ic:"👑",un:650,base:68,jobs:6,tool:165000,intelC:85000,intelD:9,jobC:160000,jobD:14,setup:40,prison:1100,talk:15,nIn:5}],
+	cut:.25,board:3,cool:300,hot:60,cooled:.10,escBase:35,part:{run:.5,fight:.65},fee:.04,auto:3,drvC:[0,1450,4200,9800,24500],night:[150,500,2000,15000],tmod:{stash:4,cartel:8,bank:4,casino:3,museum:-2,shop:-2,game:0,office:-1,jewel:2,trans:3,mansion:-1,port:2,air:3,ware:0,vault:3}};
 HROLE.safe={n:"Safecracker",ic:"🔓",sk:1,why:"Stealth"};
 const RL92={d:"driver",m:"muscle",l:"lookout",i:"inside",h:"hacker",s:"safe"};
-const LOAD92=[["none","✋","Bare hands",0,4,0,"Nobody is armed: a fight is hopeless, a case is light."],["light","🔫","Pistols",1850,0,8,"A pistol each: enough to be taken seriously."],
-	["medium","🔫","Submachine guns",6400,-4,16,"The guards do not argue. In a chase, people get hurt."],["heavy","💥","Rifles and vests",14700,-8,24,"A small army. Fight and someone may die."]];
-const DIS92=[["mask","🎭","Masks",340,-2,"Faces stay unknown to the witnesses."],["hivis","🦺","Hi-vis and hard hats",260,-2,"Workers nobody looks at twice."],["secu","🛡️","Security uniforms",1150,-3,"The guards take you for the relief shift."],
-	["cop","👮","Police uniforms",3900,-4,"Doors open fast — caught, it adds a third to the sentence."],["suit","🕴️","Suits, wigs and make-up",2450,-3,"Walk out like customers."],["glove","🧤","Gloves and overalls",180,0,"No prints, no hair: a case is a third lighter."]];
-const ESC92=[["swap","🔁","Switch cars",18700,8,"","A clean second car three blocks away."],["scan","📻","A police scanner",6450,5,"","Hear the dispatcher before the cars come."],["bike","🏍️","Motorbikes",23900,6,"","Two bikes for the narrow streets."],
-	["drop","🧳","Drop houses",41300,7,"","Stash the bags, walk away clean."],["boat","🚤","A fast boat",186000,10,"coast","For targets near the water."],["heli","🚁","A helicopter and a pilot",1240000,15,"big","Medium and large jobs only."],["docs","🪪","Fake passports",58800,8,"away","Abroad: the crew flies home under other names."]];
+const LOAD92=[["none","✋","Bare hands",0,4,0,"Nobody is armed: a fight is hopeless, a case is light."],["light","🔫","Pistols",450,0,8,"A pistol each: enough to be taken seriously."],
+	["medium","🔫","Submachine guns",2800,-4,16,"The guards do not argue. In a chase, people get hurt."],["heavy","💥","Rifles and vests",3900,-8,24,"A small army. Fight and someone may die."]];
+const DIS92=[["mask","🎭","Masks",15,-2,"Faces stay unknown to the witnesses."],["hivis","🦺","Hi-vis and hard hats",35,-2,"Workers nobody looks at twice."],["secu","🛡️","Security uniforms",140,-3,"The guards take you for the relief shift."],
+	["cop","👮","Police uniforms",650,-4,"Doors open fast — caught, it adds a third to the sentence."],["suit","🕴️","Suits, wigs and make-up",450,-3,"Walk out like customers."],["glove","🧤","Gloves and overalls",12,0,"No prints, no hair: a case is a third lighter."]];
+const ESC92=[["swap","🔁","Switch cars",4500,8,"","A clean second car three blocks away."],["scan","📻","A police scanner",480,5,"","Hear the dispatcher before the cars come."],["bike","🏍️","Motorbikes",7800,6,"","Two bikes for the narrow streets."],
+	["drop","🧳","Drop houses",9600,7,"","Stash the bags, walk away clean."],["boat","🚤","A fast boat",64000,10,"coast","For targets near the water."],["heli","🚁","A helicopter and a pilot",420000,15,"big","Medium and large jobs only."],["docs","🪪","Fake passports",24000,8,"away","Abroad: the crew flies home under other names."]];
 /* v92b (Session 42, the owner): "it should depend how many people we can take with us … equipment for different parts of the job that need to fit */
-const VEH92=[["sedan","🚗","Sedans",4,1,1450,0,1,"Four seats, a trunk for a few bags; fast in traffic."],["suv","🚙","SUVs",6,3,2900,0,0,"Six seats and room behind them."],
-	["van","🚐","Vans",5,8,3850,1,-1,"Five seats and the back for gear and the haul; slower in a chase."],["truck","🚚","Box trucks",3,28,9600,2,-3,"Three seats and a box for the heavy hauls; seen, and slow."]];
+const VEH92=[["sedan","🚗","Sedans",4,1,300,0,1,"Four seats, a trunk for a few bags; fast in traffic."],["suv","🚙","SUVs",6,3,600,0,0,"Six seats and room behind them."],
+	["van","🚐","Vans",5,8,700,1,-1,"Five seats and the back for gear and the haul; slower in a chase."],["truck","🚚","Box trucks",3,28,1800,2,-3,"Three seats and a box for the heavy hauls; seen, and slow."]];
 const XTRA92={muscle:4,lookout:2,hacker:1,safe:1,inside:1};
 const TRV92=[["air","✈️","Airline tickets","t",1,.5,1350,0,"A seat each and a suitcase."],["sea","⛴️","Passage on a freighter","t",1,1,680,6,"Cheap and slow: six days at sea, a trunk each."],
 	["jet","🛩️","A charter jet","c",8,20,88000,0,"Eight seats and a hold; no customs queue."],["yacht","🛥️","A charter yacht","c",10,30,36500,5,"Ten berths and a hold; five days at sea."]];
 const SHIP92=[["sea","🚢","By container",6400,90,18,0,"Cheap, eighteen days."],["air","📦","By air freight",14800,420,4,0,"Fast, dear by the crate."],["local","🛒","Buy it there",0,0,2,3,"Nothing to ship; the gear costs 60% more and a stranger knows."]];
-const EQ92=[["entry","🚪","Getting in",[["bar","🪛","Crowbars and gloves",90,.2,0,0,"",""],["ram","🔨","Bolt cutters and a ram",640,1,-1,0,"",""],["torch","🔥","A cutting torch",3850,2,-2,1,"",""],["lance","☄️","A thermic lance",18400,4,-4,2,"",""],["core","🛠️","A core-drill rig",96000,8,-6,3,"safe",""]]],
-	["safe","🔐","The safe or the vault",[["picks","🩺","Stethoscope and picks",260,.2,-1,0,"",""],["drill","🔩","A drill kit",2900,1,-2,0,"",""],["charge","💣","Shaped charges",27500,2,-4,2,"","loud: heat +6 in the district"],["jack","🏗️","A hydraulic jack rig",64000,6,-5,2,"safe",""]]],
-	["alarm","📡","Alarms and cameras",[["cut","✂️","Cable cutters",150,.2,-1,0,"",""],["jam","📵","A phone jammer",4300,1,-3,1,"",""],["loop","💻","A camera-loop laptop",12500,.5,-3,1,"hacker",""],["spoof","🛰️","A signal spoofer",38000,1,-5,2,"hacker",""]]],
-	["guards","🧍","The guards and the crowd",[["ties","🪢","Zip ties and tape",60,.1,-1,0,"",""],["taser","⚡","Tasers and pepper spray",1900,.5,-2,0,"",""],["smoke","💨","Smoke grenades",6800,1,-2,1,"","escape +4; a move in a chase"],["gas","😶‍🌫️","Knock-out gas",22600,2,-4,2,"",""]]],
-	["carry","🧳","Carrying it out",[["duffel","👜","Duffel bags",240,0,0,0,"",""],["dolly","🛒","Dollies and a pallet jack",2700,1,0,1,"","the haul packs 20% tighter"],["crates","📦","Padded crates",4100,2,0,1,"","packs 15% tighter; art comes home unhurt"],["lift","🚜","A forklift and a ramp",31000,6,0,2,"","the haul packs 40% tighter"]]]];
+const EQ92=[["entry","🚪","Getting in",[["bar","🪛","Crowbars and gloves",35,.2,0,0,"",""],["ram","🔨","Bolt cutters and a ram",280,1,-1,0,"",""],["torch","🔥","A cutting torch",450,2,-2,1,"",""],["lance","☄️","A thermic lance",2600,4,-4,2,"",""],["core","🛠️","A core-drill rig",8500,8,-6,3,"safe",""]]],
+	["safe","🔐","The safe or the vault",[["picks","🩺","Stethoscope and picks",120,.2,-1,0,"",""],["drill","🔩","A drill kit",650,1,-2,0,"",""],["charge","💣","Shaped charges",6000,2,-4,2,"","loud: heat +6 in the district"],["jack","🏗️","A hydraulic jack rig",9800,6,-5,2,"safe",""]]],
+	["alarm","📡","Alarms and cameras",[["cut","✂️","Cable cutters",30,.2,-1,0,"",""],["jam","📵","A phone jammer",380,1,-3,1,"",""],["loop","💻","A camera-loop laptop",2400,.5,-3,1,"hacker",""],["spoof","🛰️","A signal spoofer",9500,1,-5,2,"hacker",""]]],
+	["guards","🧍","The guards and the crowd",[["ties","🪢","Zip ties and tape",12,.1,-1,0,"",""],["taser","⚡","Tasers and pepper spray",420,.5,-2,0,"",""],["smoke","💨","Smoke grenades",240,1,-2,1,"","escape +4; a move in a chase"],["gas","😶‍🌫️","Knock-out gas",3200,2,-4,2,"",""]]],
+	["carry","🧳","Carrying it out",[["duffel","👜","Duffel bags",60,0,0,0,"",""],["dolly","🛒","Dollies and a pallet jack",380,1,0,1,"","the haul packs 20% tighter"],["crates","📦","Padded crates",900,2,0,1,"","packs 15% tighter; art comes home unhurt"],["lift","🚜","A forklift and a ramp",4800,6,0,2,"","the haul packs 40% tighter"]]]];
 const PACK92={duffel:1,dolly:.8,crates:.85,lift:.6},VOL92={c:10e6,j:50e6,g:6e6,b:100e6,o:6e4,w:4e4,p:1.5e4};
 /* v92c (Session 42, the owner): "cars should depend on the job — a diamond exchange with armoured trucks we bought for the heist (we leave them there), */
 const INT92C={
@@ -26218,32 +26218,32 @@ ware:["kit|The alarm code|The panel stays green.|3200|4|","kit|A forklift key|We
 vault:["kit|The wall's thickness|Measured from the box we rented.|5600|4|","kit|A core drill and water|Quiet enough for a long weekend.|14800|5|safe","id|A building engineer's papers|The building lets us into the basement.|2400|3|","id|Air-conditioning repairmen|We came to fix the cold.|1600|2|","rt|The old tunnel under the street|Built in 1931, forgotten in 1962.|0|7|","rt|A shop with a back door, rented for a year|We leave through a florist.|4400|4|","ev|A box holder's papers|A name from one of the boxes: a man with a reason to be there.|0||","ev|A rival's tools|A drill with someone else's initials.|1200||","bm|The boxes' owners|Some of these boxes belong to people who cannot report what was in them.|9400||","kit|The holiday rota|Four days nobody looks.|3800|4|"],
 cartel:["kit|A money counter of theirs|He leaves the count-room door open.|16000|6|","kit|Their radio codes|We hear their soldiers.|11200|4|hacker","id|Their rivals' colours|They will blame the Gulf, not us.|6400|5|","id|Federal jackets|For one hour we are a raid.|8800|4|","rt|The road they do not watch|A ranch track to the highway.|0|6|","rt|A plane on a dirt strip|Up before they reach the hill.|38000|8|","ev|A rival cartel's weapons|Guns they bought, left at the scene.|9200||","ev|Their accountant's ledger page|A page that names their own men.|0||","bm|The governor's share|Who in the state takes their money, on paper.|18400||","kit|A war between their rivals|Half their soldiers are somewhere else.|22000|5|"]};
 const CSC92=[.08,.3,1,5.5];
-const VEH92C=[["armor","🚛","Armoured trucks",4,10,68500,0,-2,"The security company's livery: the guards open the gate for their own truck.","jewel bank casino trans vault","guard",4],
-	["elec","🔌","Electric utility vans",3,6,21800,0,1,"The power company's van, silent on its batteries: nobody hears it come or go.","office mansion museum bank vault","utility",0],
-	["clean","🧽","Cleaning vans",4,6,14200,0,0,"A cleaning crew after hours, with carts big enough for anything.","office museum casino bank jewel","janitor",0],
-	["parcel","📦","Delivery vans",2,7,12900,0,0,"A parcel van on a street full of parcel vans.","shop ware office mansion air","courier",0],
-	["cater","🍽️","Catering vans",3,6,13600,0,0,"A party needs food, and the food needs a van at the service door.","casino mansion museum game","waiter",0],
-	["tow","🛻","Tow trucks",2,12,24500,0,0,"A truck that tows a truck away is not a robbery; it is a breakdown.","trans ware port","hivis",1],
-	["ambu","🚑","An ambulance",4,3,46000,1,3,"Lights and a siren: the traffic parts for us. A stolen one is a federal matter.","*","medic",6],
-	["fpol","🚓","Police cruisers (fakes)",4,1,31000,0,4,"A raid nobody ordered: doors open fast. Caught, it is the longest sentence there is.","stash game cartel","cop",12]];
-const DIS92C=[["guard","💂","Armoured-car guard uniforms",1650,-2,"The cameras see the security company.","jewel bank casino trans vault","guard",0],
-	["utility","🔧","Power-company overalls",420,-1,"A man with a meter and a clipboard goes anywhere.","office mansion museum bank vault","utility",0],
-	["janitor","🧹","Cleaners' uniforms",310,-1,"Nobody looks at the people who empty the bins.","office museum casino bank jewel","janitor",0],
-	["courier","📮","Courier jackets",280,-1,"A parcel needs a signature, and the door opens.","shop ware office mansion air","courier",0],
-	["waiter","🤵","Waiters' whites",520,-1,"A tray of glasses is a pass to every room.","casino mansion museum game","waiter",0],
-	["medic","⚕️","Paramedic uniforms",1400,-2,"Everybody steps aside for a stretcher.","*","medic",3],
-	["fire","🚒","Firefighter turnouts",2200,-3,"An alarm, a fire crew, an empty building.","ware port museum bank","fire",6],
-	["face","🎭","Latex faces (another man's)",4800,-2,"The witnesses describe someone else: a face we can hand the police later.","*","",0]];
+const VEH92C=[["armor","🚛","Armoured trucks",4,10,38000,0,-2,"The security company's livery: the guards open the gate for their own truck.","jewel bank casino trans vault","guard",4],
+	["elec","🔌","Electric utility vans",3,6,9500,0,1,"The power company's van, silent on its batteries: nobody hears it come or go.","office mansion museum bank vault","utility",0],
+	["clean","🧽","Cleaning vans",4,6,6500,0,0,"A cleaning crew after hours, with carts big enough for anything.","office museum casino bank jewel","janitor",0],
+	["parcel","📦","Delivery vans",2,7,6800,0,0,"A parcel van on a street full of parcel vans.","shop ware office mansion air","courier",0],
+	["cater","🍽️","Catering vans",3,6,7200,0,0,"A party needs food, and the food needs a van at the service door.","casino mansion museum game","waiter",0],
+	["tow","🛻","Tow trucks",2,12,14000,0,0,"A truck that tows a truck away is not a robbery; it is a breakdown.","trans ware port","hivis",1],
+	["ambu","🚑","An ambulance",4,3,16500,1,3,"Lights and a siren: the traffic parts for us. A stolen one is a federal matter.","*","medic",6],
+	["fpol","🚓","Police cruisers (fakes)",4,1,14500,0,4,"A raid nobody ordered: doors open fast. Caught, it is the longest sentence there is.","stash game cartel","cop",12]];
+const DIS92C=[["guard","💂","Armoured-car guard uniforms",220,-2,"The cameras see the security company.","jewel bank casino trans vault","guard",0],
+	["utility","🔧","Power-company overalls",60,-1,"A man with a meter and a clipboard goes anywhere.","office mansion museum bank vault","utility",0],
+	["janitor","🧹","Cleaners' uniforms",35,-1,"Nobody looks at the people who empty the bins.","office museum casino bank jewel","janitor",0],
+	["courier","📮","Courier jackets",30,-1,"A parcel needs a signature, and the door opens.","shop ware office mansion air","courier",0],
+	["waiter","🤵","Waiters' whites",55,-1,"A tray of glasses is a pass to every room.","casino mansion museum game","waiter",0],
+	["medic","⚕️","Paramedic uniforms",180,-2,"Everybody steps aside for a stretcher.","*","medic",3],
+	["fire","🚒","Firefighter turnouts",900,-3,"An alarm, a fire crew, an empty building.","ware port museum bank","fire",6],
+	["face","🎭","Latex faces (another man's)",950,-2,"The witnesses describe someone else: a face we can hand the police later.","*","",0]];
 const FIT92C={mask:"*",hivis:"trans ware port shop air",secu:"*",cop:"stash game cartel",suit:"bank jewel casino office museum mansion",glove:"*"};
 const HEATD92C={cop:8};
 const WPN92=[["none","✋","No weapons",0,4,0,0,"Nobody is armed: a fight is hopeless, a case is lighter (×0.85 in prison)."],
-	["stun","⚡","Stun only",1150,-2,4,2,"Tasers, batons and bean-bag shotguns: nobody dies, the guards still go down."],
+	["stun","⚡","Stun only",480,-2,4,2,"Tasers, batons and bean-bag shotguns: nobody dies, the guards still go down."],
 	["lethal","🔫","Lethal",0,0,0,0,"Real guns: how heavy, and silenced or not."]];
 const LETH92=[[1,"🔫","Light (pistols)",6],[2,"🔫","Medium (submachine guns)",12],[3,"💥","Heavy (rifles and vests)",20]];
 const SIL92={cost:.45,risk:-1,heat:.4};
 const AFT92=[["leave","🅿️","Leave them","Bought for the job and left at the scene or a few streets away: nothing more to pay; the police have the vehicles (a case is a tenth heavier).",0,1],
-	["burn","🔥","Burn them","Driven to a lot and burned: no prints, no hair; the fires bring heat.",650,2],
-	["hide","🏚️","Hide them","Kept in a lock-up of ours with everything inside: a small risk every month, and evidence we can plant on someone later.",1800,0]];
+	["burn","🔥","Burn them","Driven to a lot and burned: no prints, no hair; the fires bring heat.",40,2],
+	["hide","🏚️","Hide them","Kept in a lock-up of ours with everything inside: a small risk every month, and evidence we can plant on someone later.",220,0]];
 const EVK92=[["car","🚗","The vehicles",3,.03,"hide"],["clothes","🎭","The clothes and masks",1,.01,"dis"],["gun","🔫","A gun that was there",3,.02,"lethal"],["tool","🧰","A tool from the job",1,.01,""],["loot","💎","A piece of the haul",2,.02,"loot"]];
 const V92C={inI:4,inB:3,inO:1,outO:5,outB:3,outI:1,fitV:-6,fitVs:-4,fitD:-2,miss:1,pair:-2,plantBase:22,plantW:6,plantS:4,plantPay:10,plantFee:4500,evFee:400};
 
@@ -26276,7 +26276,7 @@ function fits92(f,T){return f==="*"||(" "+f+" ").indexOf(" "+T.type+" ")>=0;}
 function vehRisk92(T,p,R){let pairs=0;const covs=new Set();VEH92.forEach(V=>{const c=(p.veh||{})[V[0]]||0;if(!c||!V[9])return;covs.add(V[10]);
 		if(fits92(V[9],T))R.push([V[2]+": they belong here",V[9]==="*"?V92C.fitD:V[0]==="armor"||V[0]==="fpol"?V92C.fitV:V92C.fitVs]);else R.push([V[2]+" at "+an282(HT92[T.type].n.toLowerCase().replace(/s$/,""))+": out of place",V92C.miss*c]);});
 	DIS92.forEach(D=>{if(p.dis&&p.dis[D[0]]&&D[7]&&covs.has(D[7]))pairs++;});if(pairs)R.push(["The clothes match the vehicles: the story holds",V92C.pair*pairs]);}
-function disRisk92(T,p,R){const L=DIS92.filter(D=>p&&p.dis&&p.dis[D[0]]);if(!L.length)return;R.push(["Disguises",Math.max(-8,L.reduce((s,D)=>s+D[4],0))]);
+function disRisk92(T,p,R){const L=DIS92.filter(D=>p&&p.dis&&p.dis[D[0]]);if(!L.length)return;R.push(["Disguises",Math.max(-8,L.reduce((s,D)=>s+de311(p,D),0))]);
 	const fit=L.filter(D=>D[6]&&D[6]!=="*"&&fits92(D[6],T)).length,miss=L.filter(D=>D[6]&&!fits92(D[6],T)).length;if(fit)R.push(["Clothes that fit "+an282(HT92[T.type].n.toLowerCase().replace(/s$/,"")),V92C.fitD*fit]);if(miss)R.push(["Clothes that do not fit the place",V92C.miss*miss]);}
 function heat92(T,p,mode){const R=[["A "+V92.sz[T.s].n.toLowerCase()+" job gone wrong",6+T.s*6]];if(mode==="fight")R.push(["A gunfight in the street",8]);
 	if(p){const w=wpn92(p);if(w==="stun")R.push(["Stun weapons",WPN92[1][6]]);if(w==="lethal"){const h=LETH92[wL92(p)-1][3];R.push(["Guns: "+LETH92[wL92(p)-1][2].toLowerCase(),h]);if(p.sil)R.push(["Silenced: fewer calls to 911",-Math.round(h*SIL92.heat)]);}
@@ -26372,7 +26372,7 @@ function vals92(T){return T.loot.map((L,i)=>{if(L.k==="x")return {k:"x",v:0};con
 	if(L.k==="d"){const kg=Math.max(1,Math.round(L.lo+(L.hi-L.lo)*f));return {k:"d",prod:L.prod,kg,v:kg*price92(L.prod)};}
 	const v=L.lo+(L.hi-L.lo)*f,u=v>=1e6?1000:10;return {k:L.k,v:Math.round(v/u)*u+(v>=1e6?Math.round(frac(G.seed,"o92",T.id,i)*900)*1:0)};});}
 function worth92(T){return vals92(T).reduce((s,x)=>s+x.v,0);}
-function intelN92(T){const lo=[1,2,4,7][T.s],hi=[2,4,7,10][T.s];return lo+Math.floor(frac(G.seed,"in92",T.id)*(hi-lo+1));}
+function intelN92(T){if(T.iN311)return T.iN311;const lo=[1,2,4,7][T.s],hi=[2,4,7,10][T.s];return lo+Math.floor(frac(G.seed,"in92",T.id)*(hi-lo+1));}
 function intelL92(T){return HT92[T.type].intel.slice(0,intelN92(T));}
 function jobsL92(T){return HT92[T.type].jobs.slice(0,cards92(T).filter(c=>c.k==="job").length);}
 function seen92(T,p){const k=(p&&p.intel)||0;return cards92(T).filter(c=>c.k==="job"&&c.ph<=k).length;}
@@ -26408,14 +26408,14 @@ function esc92(T,p,mode){const R=[["Base",V92.escBase]],n=p&&p.vd&&p.vd[0],lv=n&
 	if(mode==="fight"){R.push(["Fight our way out ("+(p?wName92(p):"pistols")+")",(p?wFight92(p):8)+10]);if(p){const xm=p.rl.slice(base92(T).length).filter((r,i)=>r==="muscle"&&p.crew[base92(T).length+i]).length;if(xm)R.push(["Extra muscle",4*xm]);}}
 	if(mode==="hide"){R.length=0;R.push(["Base: off the street fast",25]);if(d)R.push(["Disguises",d*2]);if(T.away?cdOn90(T.city):(G.cd14||{}).on>G.t)R.push(["A crackdown: every door is knocked",-8]);R.push(["Police heat",-Math.round((G.heat[unit92(T)]||0)/10)]);}
 	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),5,95),R};}
-function costs92(T,p){const Z=V92.sz[T.s],rows=[["🧰","A place to plan, phones, plates",Z.tool,1]];
+function costs92(T,p){const Z=V92.sz[T.s],rows=[pay311(p,"🧰","A place to plan, phones, plates",1,Z.tool,"p:"+T.s)];
 	if(p){const n=riders92(p),aw=T.away?1.3:1,X=trv92(T,p);for(let k=0;k<p.intel;k++)rows.push(["🔍","Intel: "+intelL92(T)[k][0],Math.round(Z.intelC*(1+.15*k)),0,1]);
 		jobsL92(T).slice(0,seen92(T,p)).forEach((J,i)=>{if(p.jobs[i])rows.push(["❔",J[0],Z.jobC,1]);});
-		VEH92.forEach(V=>{const c=(p.veh||{})[V[0]]||0;if(c)rows.push([V[1],V[2]+" × "+c+(V[9]?" (bought for the job)":T.away?" (rented there)":" (stolen)"),Math.round(V[5]*c*aw),1]);});{const A=AFT92.find(a=>a[0]===(p.aft||"leave"));if(A&&A[4])rows.push([A[1],"After the job: "+A[2].toLowerCase()+" × "+nV92(p),A[4]*nV92(p),1]);}
-		const nd=(p.vd||[]).filter(Boolean).length;if(nd)rows.push(["🧑‍✈️","The drivers' night × "+nd,Math.round(Z.tool*.06)*nd,1]);
-		{const G_=gear92(T,p);rows.push(["🧰","The gear: "+G_.map(g=>g.o[2].toLowerCase()).join(", "),Math.round(G_.reduce((s,g)=>s+g.o[3],0)*(T.away&&p.ship==="local"?1.6:1)),1]);}
-		{const wc=wCost92(p);if(wc)rows.push([wpn92(p)==="stun"?"⚡":"🔫","Weapons: "+wName92(p)+" × "+p.rl.length,wc*p.rl.length,1]);}cOn92(T,p).forEach(c=>{if(c.c)rows.push([CK92[c.k][0],c.n,c.c,1]);});
-		DIS92.forEach(D=>{if(p.dis[D[0]])rows.push([D[1],D[2]+" × "+n,D[3]*n,1]);});
+		VEH92.forEach(V=>{const c=(p.veh||{})[V[0]]||0;if(c)rows.push(pay311(p,V[1],V[2]+" × "+c+(V[9]?" (bought for the job)":T.away?" (rented there)":" (stolen)"),c,V[5]*aw,T.away?"":"v:"+V[0]));});{const A=AFT92.find(a=>a[0]===(p.aft||"leave"));if(A&&A[4])rows.push([A[1],"After the job: "+A[2].toLowerCase()+" × "+nV92(p),A[4]*nV92(p),1]);}
+		const nd=(p.vd||[]).filter(Boolean).length;if(nd)rows.push(["🧑‍✈️","The drivers' night × "+nd,V92.night[T.s]*nd,1]);
+		{const G_=gear92(T,p);rows.push(["🧰","The gear: "+G_.map(g=>g.o[2].toLowerCase()).join(", "),Math.round(G_.reduce((s,g)=>s+(own311(p,"g:"+g.o[0])?0:g.o[3]),0)*(T.away&&p.ship==="local"?1.6:1)),1]);}
+		{const wc=wCost92(p);if(wc)rows.push(pay311(p,wpn92(p)==="stun"?"⚡":"🔫","Weapons: "+wName92(p)+" × "+p.rl.length,p.rl.length,wc,wk311(p)));}cOn92(T,p).forEach(c=>{if(c.c)rows.push([CK92[c.k][0],c.n,c.c,1]);});
+		DIS92.forEach(D=>{if(p.dis[D[0]])rows.push(pay311(p,D[1],D[2]+" × "+n,n,u311(D[3],q311(p,"d:"+D[0])),"d:"+D[0]));});
 		if(X){rows.push([X.t[1],X.t[2]+(X.t[3]==="c"?" × "+X.n:" × "+X.n+" people"),X.cost,1]);if(X.ship)rows.push([X.s[1],"The gear "+X.s[2].toLowerCase()+" ("+(Math.round(X.sh*10)/10)+" crates)",X.ship,1]);}
 		ESC92.forEach(E=>{if(hasEsc92(p,E[0])&&escOk92(T,E))rows.push([E[1],E[2]+" (fuel, the day)",Math.round(E[3]*V92.fee),1]);});}
 	const go=rows.filter(r=>r[3]).reduce((s,r)=>s+r[2],0),paid=rows.filter(r=>r[4]).reduce((s,r)=>s+r[2],0);return {rows,go,paid,all:go+paid};}
@@ -26439,7 +26439,7 @@ function go92(id){const p=planOf92(id),T=HSBY92[id];if(!p)return;const w=why92(T
 		<p class="small">${people92(p).length} people are busy until it is over, in ${nV92(p)} vehicle${nV92(p)>1?"s":""}. Room for ${ft}% of the haul. The payout: ${money(range92(T,p)[0])} – ${money(range92(T,p)[1])} before the fences; the crew takes 15% of product and ${Math.round(V92.cut*100)}% of the rest.</p></div>`;
 	pop62("go92",{ic:"🎯",kick:"GO",title:"The plan is set",body,foot:`<button class="buy r nt282" data-gn92="0">NOT YET</button><button class="buy g big15" data-gn92="1">GO</button>`,w:860,cls:"go92p"});
 	$$("#modal [data-gn92]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");if(b.dataset.gn92!=="1")return;const w=why92(T,p);if(w.length){toast(w[0]);return;}
-		payAny(c.go);book14("heist",c.go);p.paid=(p.paid||0)+c.go;p.risk=R.v;p.esc=E.v;p.st="setup";p.d0=Math.floor(G.t);p.d1=Math.floor(G.t)+dd;
+		payAny(c.go);book14("heist",c.go);p.paid=(p.paid||0)+c.go;p.risk=R.v;p.esc=E.v;try{frz311(T,p,c,R,E);}catch(e){console.warn("v311 go",e);}p.st="setup";p.d0=Math.floor(G.t);p.d1=Math.floor(G.t)+dd;
 		people92(p).forEach(n=>G.crewState[n]={st:"on a heist",until:p.d1+1});log("ops",`${T.ic} GO: ${T.n} — the hit on ${fmtDate(p.d1,1)}, risk ${R.v}%.`,true);rd92();});}
 function daily92(day){const V=v92Fix();if(dateOf(day).d===1&&day>0&&!MAPWIN)try{evMonthly92(day);}catch(e){console.warn("v92c month",e);}V.pl.slice().forEach(p=>{const T=HSBY92[p.t];if(!T)return;
 	if(p.st==="intel"&&G.t>=p.iEnd){p.intel++;p.st="plan";const I=intelL92(T)[p.intel-1];log("ops",`🔍 ${T.n}: ${I[0]} — ${I[1]}`);if(p.intel>=intelN92(T))alert({ic:"🔍",cat:"ops",title:"Scouted: "+T.n,lines:["Everything there is to learn about "+T.n+" is on the board.","The payout is narrow now: "+money(range92(T,p)[0])+" – "+money(range92(T,p)[1])+"."]});}
@@ -26568,14 +26568,14 @@ function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(
 		h+=`<div class="rw92">${VEH92.filter(V=>!V[9]).map(V=>{const c=p.veh[V[0]]||0;return `<span class="vh92" data-tip="${esc(V[8]+" "+V[3]+" seats, "+V[4]+" crates, "+money(V[5])+" a job.")}"><button data-vh92="${V[0]}:-1" ${dis||c<=0?"disabled":""}>−</button>${V[1]} ${esc(V[2])} <b>${c}</b><button data-vh92="${V[0]}:1" ${dis||c>=6?"disabled":""}>＋</button></span>`;}).join("")}
 			<span class="sp92 ${s<rr?"bad":""}">🪑 ${rr} people · ${s} seats</span><span class="sp92 ${ft<100?"bad":""}">📦 gear ${gs}${p.dump?" (left behind)":""} + haul ~${lv} of ${cg} crates → ${ft}% comes home</span>${ii("Every vehicle needs a driver and takes the crew in its seats. The gear rides along and takes room; what is left is for the haul (crates: $10M in cash, $6M in gold, $50M in jewels, a painting, 100 kg of product). More vehicles = more room, but more eyes.")}</div>
 			<div class="rw92">${(p.vd||[]).map((n,i)=>`<label class="dv92s ${n?"on":""}">${i?"🧑‍✈️ Driver "+(i+1):"🏁 Getaway"}<select data-vd92="${i}" ${dis}>${`<option value="">— nobody —</option>`+idle.slice().sort((a,b)=>(G.v92.drv[b]||0)-(G.v92.drv[a]||0)||skill92(b,"d")-skill92(a,"d")).map(m=>`<option value="${esc(m)}" ${m===n?"selected":""}>${esc(m)} (driving ${skill92(m,"d")}${G.v92.drv[m]?", level "+G.v92.drv[m]:""})</option>`).join("")}</select></label>`).join("")}</div>`;}
-	if(tk==="gear")h+=`<div class="gr309">`+EQ92.map(P=>`<div class="rw92" data-e309="${P[0]}">${P[3].map(o=>{const w=eqOk92(T,p,o),on=p.eq[P[0]]===o[0];return `<button class="c92 ${on?"on":""} ${w?"no":""}" data-eq92="${P[0]}:${o[0]}" ${dis||(w&&!on)?"disabled":""} data-tip="${esc(o[2]+": "+money(o[3])+", "+o[4]+" crate"+(o[4]===1?"":"s")+(o[5]?", risk "+o[5]+"%":"")+(o[8]?" — "+o[8]:"")+(w?" — "+w:""))}">${o[1]} ${esc(o[2])}<i>${o[5]?"🚨 "+(o[5]>0?"+":"−")+Math.abs(o[5])+"% · ":""}${money(o[3])}</i></button>`;}).join("")}</div>`).join("")+`</div>`+box309(T,p,"gear",ro)+`<div class="rw92"><button class="c92 ${p.dump?"on":""}" data-dm92 ${dis} data-tip="The gear stays at the scene: room for the haul, but a case weighs a fifth more.">🗑️ Leave the gear behind</button></div>`;
+	if(tk==="gear")h+=`<div class="gr309">`+EQ92.map(P=>`<div class="rw92" data-e309="${P[0]}">${P[3].map(o=>{const w=eqOk92(T,p,o),on=p.eq[P[0]]===o[0];return `<button class="c92 ${on?"on":""} ${w?"no":""}" data-eq92="${P[0]}:${o[0]}" ${dis||(w&&!on)?"disabled":""} data-tip="${esc(o[2]+": "+money(o[3])+", "+o[4]+" crate"+(o[4]===1?"":"s")+(o[5]?", risk "+o[5]+"%":"")+(o[8]?" — "+o[8]:"")+(w?" — "+w:""))}">${o[1]} ${esc(o[2])}<i>${o[5]?"🚨 "+(o[5]>0?"+":"−")+Math.abs(o[5])+"% · ":""}${o[3]&&own311(p,"g:"+o[0])?"🎒 ours":money(o[3])}</i></button>`;}).join("")}</div>`).join("")+`</div>`+box309(T,p,"gear",ro)+`<div class="rw92"><button class="c92 ${p.dump?"on":""}" data-dm92 ${dis} data-tip="The gear stays at the scene: room for the haul, but a case weighs a fifth more.">🗑️ Leave the gear behind</button></div>`;
 	if(tk==="cards"){const X=xc92(T,p),m=xMore92(T,p);h+=`<div class="cg92">${X.map(c=>{const w=cOk92(T,p,c),on=p.cd[c.id];return `<button class="cd92 k-${c.k} ${on?"on":""} ${w?"no":""}" data-cd92="${c.id}" ${dis||(w&&!on)?"disabled":""} data-tip="${esc(c.x+(w?" — "+w:""))}"><span>${CK92[c.k][0]}</span><b>${esc(c.n)}</b><i>${esc(cEff92(c))}${c.c?" · "+money(c.c):" · free"}</i></button>`;}).join("")}${m?`<span class="cd92 q"><span>??</span><b>${m} more card${m>1?"s":""}</b><i>the next intel steps turn them up</i></span>`:""}</div>`;}
 	if(tk==="cover"){const s=seats92(p),rr=riders92(p),ft=Math.round(fit92(T,p)*100);h+=`<div class="rw92">${VEH92.filter(V=>V[9]).map(V=>{const c=p.veh[V[0]]||0,f=fits92(V[9],T);return `<span class="vh92 ${f?"ft":""}" data-tip="${esc(V[8]+" "+V[3]+" seats, "+V[4]+" crates, "+money(V[5])+", bought for the job."+(f?" It belongs at "+an282(HT92[T.type].n.toLowerCase().replace(/s$/,""))+": less risk.":" Out of place here: +1 risk.")+(V[11]?" Heat +"+V[11]+" if it goes wrong.":""))}"><button data-vh92="${V[0]}:-1" ${dis||c<=0?"disabled":""}>−</button>${V[1]} ${esc(V[2])}${f?" ✔":""} <b>${c}</b><button data-vh92="${V[0]}:1" ${dis||c>=6?"disabled":""}>＋</button></span>`;}).join("")}</div>
 		<div class="rw92"><span class="sp92 ${s<rr?"bad":""}">🪑 ${rr} people · ${s} seats</span><span class="sp92 ${ft<100?"bad":""}">📦 ${ft}% of the haul comes home</span><span class="small">✔ = it belongs at this kind of place. Every vehicle needs a driver (🚐 Rides). After the job they are left, burned or hidden (🧾 After).</span></div>`;}
 	if(tk==="arms"){const w=wpn92(p);h+=`<div class="rw92"><b class="lb92">🔫 WEAPONS</b>${WPN92.map(W_=>`<button class="c92 ${w===W_[0]?"on":""}" data-wp92="${W_[0]}" ${dis} data-tip="${esc(W_[7]+(W_[3]?" "+money(W_[3])+" a man.":""))}">${W_[1]} ${esc(W_[2])}${W_[0]==="lethal"?"":`<i>🚨 ${W_[4]>0?"+":"−"}${Math.abs(W_[4])}% · ${W_[3]?money(W_[3]):"$0"}</i>`}</button>`).join("")}</div>
 		${w==="lethal"?`<div class="rw92"><b class="lb92">HOW HEAVY</b>${LETH92.map(L=>`<button class="c92 ${wL92(p)===L[0]?"on":""}" data-ld92="${L[0]}" ${dis} data-tip="${esc(LOAD92[L[0]][6]+" "+money(LOAD92[L[0]][3])+" a man. Risk "+LOAD92[L[0]][4]+", in a fight +"+LOAD92[L[0]][5]+", heat +"+L[3]+" if it goes wrong.")}">${L[1]} ${esc(L[2])}<i>${LOAD92[L[0]][4]?"🚨 −"+Math.abs(LOAD92[L[0]][4])+"% · ":""}${money(LOAD92[L[0]][3])}</i></button>`).join("")}<button class="c92 ${p.sil?"on":""}" data-sl92 ${dis} data-tip="Silencers: +45% on the guns, −1 risk, and the shots pull 40% less heat.">🔇 Silenced</button></div>`:""}
 		<div class="rw92"><span class="sp92">🚨 caught: ${esc(risk92(T,p).R.filter(x=>/eapon|Silenc|Stun/.test(x[0])).map(x=>(x[1]>0?"+":"")+x[1]).join(" ")||"±0")}</span><span class="sp92">🔫 in a fight +${wFight92(p)}</span><span class="sp92 ${heat92(T,p,"run").v>=30?"bad":""}">🔥 heat if it goes wrong +${heat92(T,p,"run").v}</span></div>`+box309(T,p,"arms",ro);}
-	if(tk==="dis")h+=`<div class="rw92 eq309"><b class="lb92">🎭 CLOTHES AND MASKS</b>${DIS92.map(D=>{const f=D[6]&&D[6]!=="*"&&fits92(D[6],T),x=D[6]&&!fits92(D[6],T);return `<button class="c92 ${p.dis[D[0]]?"on":""} ${x?"no":""}" data-ds92="${D[0]}" ${dis} data-tip="${esc(D[5]+" "+money(D[3])+" a man, risk "+D[4]+(f?"; it fits this place: −2 more":x?"; out of place here: +1":"")+(D[8]?"; heat +"+D[8]+" if it goes wrong":""))}">${D[1]} ${esc(D[2])}${f?" ✔":""}<i>${D[4]?"🚨 −"+Math.abs(D[4]-(f?2:0)-(x?1:0))+"% · ":""}${money(D[3])}</i></button>`;}).join("")}</div>`+box309(T,p,"dis",ro);
+	if(tk==="dis")h+=`<div class="rw92 eq309"><b class="lb92">🎭 CLOTHES AND MASKS</b>${DIS92.map(D=>{const f=D[6]&&D[6]!=="*"&&fits92(D[6],T),x=D[6]&&!fits92(D[6],T);return `<button class="c92 ${p.dis[D[0]]?"on":""} ${x?"no":""}" data-ds92="${D[0]}" ${dis} data-tip="${esc(D[5]+" "+money(D[3])+" a man, risk "+D[4]+(f?"; it fits this place: −2 more":x?"; out of place here: +1":"")+(D[8]?"; heat +"+D[8]+" if it goes wrong":""))}">${D[1]} ${esc(D[2])}${f?" ✔":""}<i>${D[4]?"🚨 −"+Math.abs(de311(p,D)-(f?2:0)-(x?1:0))+"% · ":""}${own311(p,"d:"+D[0])>=riders92(p)?"🎒 ours":money(u311(D[3],q311(p,"d:"+D[0])))}</i>${p.dis[D[0]]&&!ro&&D[4]?qs311(p,"d:"+D[0]):""}</button>`;}).join("")}</div>`+box309(T,p,"dis",ro);
 	if(tk==="after"){const ev=EVK92.map(E=>{const w=evOk92(T,p,E[0]),on=(p.evk||{})[E[0]];return `<button class="c92 ${on&&!w?"on":""} ${w?"no":""}" data-ek92="${E[0]}" ${dis||w?"disabled":""} data-tip="${esc(E[2]+": weight "+(E[3]+T.s)+" when planted, "+(E[4]*100).toFixed(1)+"% a month to be found where it is kept."+(w?" — "+w:""))}">${E[1]} ${esc(E[2])}</button>`;}).join(""),tc=cOn92(T,p).filter(c=>c.k==="ev"||c.k==="bm");
 		h+=`<div class="rw92"><b class="lb92">🚛 THE VEHICLES</b>${AFT92.map(A=>`<button class="c92 ${(p.aft||"leave")===A[0]?"on":""}" data-af92="${A[0]}" ${dis} data-tip="${esc(A[3]+(A[4]?" "+money(A[4])+" a vehicle.":""))}">${A[1]} ${esc(A[2])}</button>`).join("")}</div>
 		<div class="rw92"><b class="lb92">🧾 KEEP AS EVIDENCE</b>${ev}${ii("What we keep goes to Finances › Law › Ledgers, to be planted on an official or a rival later. Kept things can be found by the police: a small risk every month.")}</div>
@@ -27026,7 +27026,7 @@ function bg93(n){const R=(G.recruits||{})[n];if(!R)return null;const P=BG93[R.sr
 const V94={board:3,al:3,gCut:.12,sCut:.04,alRel:40,scout:2,giStep:25,giMax:3,ratMax:2,before:1,str:2,pw:2,pwMax:10,
 	cop:{base:30,heat:.25,lethal:6,size:5,cover:.2,min:10,max:85},gang:{base:50,tier:3,before:8,ally:6,esc:.5,min:8,max:85},
 	know:{base:30,size:8,mask:8,face:10,id:4,ally:6,set:2,heavy:5,fight:15,frame:15,min:5,max:95},
-	rel:{known:-22,size:-6,war:-60,ally:5,blame:-30},out:[14,21,30,45],dmg:[.3,.5,.8,1.2],frIntel:20,study:[4500,5],matKeep:240,
+	rel:{known:-22,size:-6,war:-60,ally:5,blame:-30},out:[14,21,30,45],dmg:[.3,.5,.8,1.2],frIntel:20,study:[900,5],matKeep:240,
 	box:30,tmod:{rtrap:3,rsafe:4,rfront:-1,rclub:5,rlab:4,rdepot:3,rboss:4,rranch:9}};
 Object.assign(HT92,{
 rtrap:{n:"Trap houses",intel:[["Count the corner boys","How many work the door and who carries."],["Watch the re-up","The night the product comes in and the money goes out."],["Find the back door","Every trap has a way out the users never see."],["Learn the knock","How a buyer is let in, and who looks first."],["Count the guns","Who is armed, and with what."],["Learn who answers the phone","Who comes running when it goes wrong."],["Watch the patrol car","When the black-and-white rolls past, and how slowly."],["Find the alley","A car can wait in it with the lights off."],["Learn the money run","When the cash leaves, and in whose car."],["Read their walls","Their tags tell whose block this is, and whose it is not."]],
@@ -27132,8 +27132,8 @@ function alCands94(T){const out=[],o=org94(T),theirs=new Set([T.org].concat(o.fa
 		out.push({k:"s:"+a.id,ic:"🦴",n:a.n,t:sets39(a),own:1,ok:a.f===T.org?"their own old set: they will not hit their brothers":b?"busy ("+b+")":a.mem<V39.set?"too few men":"",cut:V94.sCut});});
 	return out.sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)||(b.own||0)-(a.own||0)||b.t-a.t);}
 function al94(T,p){const C=alCands94(T);return ((p&&p.al94)||[]).map(k=>C.find(c=>c.k===k)).filter(Boolean);}
-const MAT94=[["colours","🎨","Their colours",35,3,900,"Their rags, hats and tattoos-for-a-night: the witnesses see them, not us."],["car","🚗","One of their cars",25,5,6500,"Stolen from their own block and kept clean of our prints."],
-	["guns","🔫","Their guns",25,6,4200,"Bought from their own armourer: the shells match their last shootings."],["word","🗣️","Their words",15,2,600,"Their slang and a name to shout, from somebody who knows them."]];
+const MAT94=[["colours","🎨","Their colours",35,3,120,"Their rags, hats and tattoos-for-a-night: the witnesses see them, not us."],["car","🚗","One of their cars",25,5,900,"Stolen from their own block and kept clean of our prints."],
+	["guns","🔫","Their guns",25,6,1800,"Bought from their own armourer: the shells match their last shootings."],["word","🗣️","Their words",15,2,200,"Their slang and a name to shout, from somebody who knows them."]];
 function frCands94(T){const o=org94(T),theirs=new Set([T.org].concat(o.fac?al34(o.fac):[]));return [...orgs34().values()].filter(g=>(g.kind==="gang"||g.kind==="biker"||g.kind==="syn")&&!theirs.has(g.id)&&
 	(T.away?g.cities.some(c=>c[0]===T.city)||(o.kind==="syn"&&g.kind==="syn"):(g.fac?DISTRICTS.some(d=>d.pw.some(p=>p[0]===g.fac)):g.cities.some(c=>c[0]==="Los Angeles")))).sort((a,b)=>(b.nt||b.tier||0)-(a.nt||a.tier||0)).slice(0,14);}
 function frIntel94(f){const V=v94Fix(),o=org34o(f);let pc=0;if(o&&o.fac)DISTRICTS.forEach(d=>{pc=Math.max(pc,intelOf(d.id,o.fac));});if(V.gi[f]!=null&&V.gi[f]<=G.t)pc=Math.max(pc,40);return pc;}
@@ -27478,7 +27478,7 @@ TUTOR["missions|Now"]=(TUTOR["missions|Now"]||"")+"\nOne line per contract: what
 try{if(typeof G!=="undefined"&&G)v95Fix();}catch(e){}
 /* ===== end v95 ===== */
 /* ===== v96: the jobs lists turn their pages, raids by organisation, contracts among the quests, nine moves a way out that combine, the board in proportion, the cards on the right, a raid in a war … */
-const V96={minMoves:9,plates:3000,doctor:5000,motel:400};
+const V96={minMoves:9,plates:120,doctor:1200,motel:90};
 function pg96(u){return u.pg96|0;}
 {const _l=list94;list94=function(k){const L=_l.apply(this,arguments),u=ui94(k);if(k==="r"&&u.ok&&u.oz96)return L.filter(T=>T.org===u.oz96);return L;};}
 function orgs96(k){const u=ui94(k),C=new Map();pool94(k).filter(T=>(u.w==="all"||scope94(T)===u.w)&&org94(T).kind===u.ok).forEach(T=>C.set(T.org,(C.get(T.org)||0)+1));
@@ -44509,7 +44509,7 @@ const pf245=M=>/* v246 (in place): a loud job is never PERFECT */M.loud?0:Math.r
 function strip245(M,kill,cls){if(!M)return "";const pf=pf245(M),tip=(x,n)=>esc(n+"\n"+x.R.map(r=>r[0]+(r[1]?": "+(r[1]>0?"+":"")+r[1]:"")).join("\n"));
 	return `<div class="mk245 ${cls||""}" data-ok107="1">${MK245.map(([k,ic,n])=>M[k]?`<span class="${M[k].v>=60?"g":M[k].v>=35?"y":"r"}" data-tip="${tip(M[k],n+(k==="h"&&kill?" (nobody besides the target)":""))}"><i>${ic}</i><b>${M[k].v}%</b><small>${n}</small></span>`:"").join("")}<span class="pf" data-tip="${esc("PERFECT: nobody hurt OR nobody saw. The police have nothing: no lead, no case.\nTwo marks of the three: honour +"+V245.hon+" and the crew learns half as much again.")}"><i>✦</i><b>${pf}%</b><small>PERFECT</small></span>${ii("The marks of a job, if it goes clean. 🕊️ nobody hurt"+(kill?" besides the target":", not ours, not theirs, nobody on the street")+". 👁️ nobody saw: no witness, no camera, no face. 💰 more than the board said. 🕊️ or 👁️ is enough for PERFECT: no lead and no case. A kill nobody saw is a CLEAN GETAWAY. Two of the three bring a bonus: honour +"+V245.hon+" and the crew learns half as much again. Hover a mark for what lifts it. When the job is done but neither 🕊️ nor 👁️ holds, somebody may talk.")}</div>`;}
 function row245(o){const K=Object.assign({d:Math.floor(G.t),h:0,s:0,m:0},o);K.pf=K.h||K.s?1:0;K.cg=K.kill&&K.s?1:0;K.c=K.h+K.s+K.m;K.bn=K.c>=2?1:0;const V=v245Fix();V.mk.push(K);if(V.mk.length>V245.keep)V.mk.splice(0,V.mk.length-V245.keep);["pf","cg","bn"].forEach(x=>{if(K[x])V.n[x]=(V.n[x]||0)+1;});return K;}
-function say245(K){const a=MK245.filter(x=>K[x[0]]).map(x=>x[1]+" "+x[2]),out=[];if(K.th||K.td)out.push(`🩸 ${K.td?`${K.td} of their men ${K.td>1?"are":"is"} dead`:""}${K.td&&K.th?", ":""}${K.th?`${K.th} ${K.job==="heist"?(K.th>1?"people were":"guard was"):(K.th>1?"were":"was")} hurt`:""}.`);
+function say245(K){const a=MK245.filter(x=>K[x[0]]).map(x=>x[1]+" "+x[2]),out=[];if(K.th||K.td)out.push(`🩸 ${K.td?`${K.td} of their men ${K.td>1?"are":"is"} dead`:""}${K.td&&K.th?", ":""}${K.th?`${K.th} ${K.job==="heist"?(K.th>1?"people were":"guard was"):(K.th>1?"of theirs were":"of theirs was")} hurt`:""}.`);
 	out.push((a.length?a.join(" · "):"No marks on this one")+(K.cg?" — CLEAN GETAWAY: the police have nothing.":K.pf?" — PERFECT: the police have nothing.":a.length?" — the police may have something.":": somebody was hurt and somebody saw."));if(K.bn)out.push(`✦ ${K.c===3?"All three":"Two of three"}: honour +${V245.hon}, the crew learns half as much again.`);return out;}
 function bonus245(K,team,pts){if(!K||!K.bn)return;G.rep.honour=(G.rep.honour||0)+V245.hon;(team||[]).filter(n=>n&&n!=="Luis Virelli"&&G.crew.includes(n)).forEach(n=>{try{xp40(n,Math.max(1,Math.round(pts*V245.xp)));xpAdd122(n,"snk",Math.max(1,Math.round(pts*V245.xp/2)),"a job with "+K.c+" marks");}catch(e){}});}
 function job245(p,T,res,got,lines){const M=marks245(T,p),r=k=>frac(G.seed,k,p.id),k=T.raid?"raid":T.type==="jail"||T.jail?"jail":"heist",ours=people92(p).some(n=>["hurt","dead"].includes((G.crewState[n]||{}).st)),cop=(lines||[]).some(l=>/police officer (died|was wounded)/.test(l));
@@ -48848,7 +48848,7 @@ function nerve262(T,p){const N=V262.nv,R=[];if(T.raid){const o=org94(T);R.push([
 	return {v:cl(s+w),lo:cl(s-N.swing),hi:cl(s+N.swing),ex,R};}
 const nvt262=X=>X.ex||X.lo===X.hi?(X.ex?X.v:X.lo)+"%":X.lo+"–"+X.hi+"%",nvm262=X=>X.ex?X.v:Math.round((X.lo+X.hi)/2);
 function all262(T,p){return Math.round((100-risk92(T,p).v)*(100-nvm262(nerve262(T,p)))/100);}
-const HOW262N="NERVES: the chance that our men lose their nerve at the door. Then a job that would have worked comes to nothing: they walk away with empty hands, nobody hurt and nobody caught, and what we paid is gone. A known name on the other side makes them nervous; our own name in the underworld, a man they listen to, men who are hard to scare, a crew that has worked together and scouting calm them. A part of it changes from job to job: we see a range, and after all the scouting the exact number. A big enough name brings it to 0.";
+const HOW262N="NERVES: the chance that our men lose their nerve at the door. Then a job that would have worked comes to nothing: they walk away with empty hands, nobody hurt and nobody caught, and their things come home with them. A known name on the other side makes them nervous; our own name in the underworld, a man they listen to, men who are hard to scare, a crew that has worked together and scouting calm them. A part of it changes from job to job: we see a range, and after all the scouting the exact number. A big enough name brings it to 0.";
 const HOW262S="STRENGTH: one sum for everybody, the same as for the guards of a house. A man counts by his gear and by how well he fights; muscle counts whole, the others for "+Math.round(V262.half*100)+"%. Allies stand on our side, and knowing the place adds up to "+Math.round(V262.know*100)+"%. Twice as strong as they are takes about "+V262.w.r+" off the risk of a raid, "+V262.w.h+" off a heist.";
 const tip262=X=>X.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n");
 function bars262(a,b,A,B,x){const m=Math.max(a,b,1),row=(k,l,v,t)=>`<div class="${k}" data-tip="${esc(t)}"><span>${l}</span><i><u style="transform:scaleX(${(v/m).toFixed(3)})"></u></i><b>${num(v)}</b></div>`;return `<div class="sb262">${row("us","⚔️ OUR MEN",a,A)}${row("th","🛡️ THEIRS",b,B)}${x||""}</div>`;}
@@ -48896,7 +48896,7 @@ function teams262Raw(tid,re){const V=v262Fix();if(tid!=null)TM262.t=tid;const T=
 		<h4>🎭 THE CLOTHES</h4><div class="gg262">${DIS92.map(D=>ch("d",D[0],t.dis[D[0]],D[1]+" "+esc(D[2]))).join("")}</div>${on309(t).length?`<h4>➕ THE EXTRAS</h4><div class="gg262">${on309(t).map(a=>`<button class="c92 on" data-ax309="${a[0]}">${a[2]} ${esc(a[3])} ✕</button>`).join("")}</div>`:""}</div>`:`<div class="te262"><p class="em244">No team yet. Make one here, or press 👥 TEAMS in a plan that is filled and keep it under a name.</p></div>`;
 	const foot=(t?`<button class="buy r" data-tq262="del">DELETE</button>`:"")+`<span style="flex:1"></span>`+(on&&p.crew.some(Boolean)?`<button class="btn" data-tq262="keep" data-tip="The men, the guns, the cars and the clothes of the plan that is open.">💾 KEEP THIS PLAN AS A TEAM</button>`:"")+`<button class="btn gold" data-tq262="new">＋ NEW TEAM</button>`+(on&&t?`<button class="buy g" data-tq262="use">⚡ USE ${esc(t.n.toUpperCase())}</button>`:"");
 	pop62("tm262",{ic:"👥",kick:on?"QUICK PREP · "+T.n.toUpperCase():"SAVED TEAMS",title:on?"Which team goes?":"Our teams",w:1560,cls:"tm262p",right:ii("A team is a name for men, their jobs, guns, cars and clothes. ⚡ QUICK PREP on a target puts it in place at once: a man who is hurt, away or dead is left out and the best free one stands in, special cars come only where they fit, and gear that a job cannot use falls back to the plain one. GO stays your click. Men who win together often enough also earn a name and stars by themselves."),body:`<div class="tw262"><div class="ls262">${list}</div>${ed}</div>`,foot},!!re);}
-const teams262=stack32(teams262Raw,()=>"tm262");
+const teams262=stack32((t,r)=>teams262Raw(t,r),()=>"tm262");
 const re262=()=>teams262Raw(null,1);
 function pick262(k){const id=TM262.id,bk=()=>teams262Raw(null,1);seat98({id:"tm262|"+id+"|"+k,ic:k==="d"?"🚗":"💪",title:(k==="d"?"A driver":"A man")+" for "+((team262(id)||{}).n||"the team"),sub:k==="d"?"driving":"he fights, opens, watches or talks",role:k==="d"?"driver":"any",put:n=>{const t=team262(id);if(!t)return true;if(t.m.some(x=>x[0]===n)||t.d.includes(n)){toast(short22(n)+" is in this team already.");return true;}if(k==="d")t.d.push(n);else t.m.push([n,"muscle"]);return true;},after:bk,back:bk},"crew");}
 document.addEventListener("click",e=>{const q=e.target&&e.target.closest&&e.target.closest("[data-tm262],[data-qp262],[data-ts262],[data-tx262],[data-tr262],[data-ta262],[data-tg262],[data-tv262],[data-tq262],[data-pr262]");if(!q||!G||MAPWIN)return;const D=q.dataset,t=team262(TM262.id);
@@ -49498,7 +49498,7 @@ let QT266=0;{const _b=bind94;bind94=function(k){const r=_b.apply(this,arguments)
 		p.className=p.className.replace(/\b(w\d|r\d|nb)\b/g,"").replace(/\s+/g," ").trim()+" w1 r2 z267r";win266("rk82#"+sec69(G.ui.tab),C[0],C,()=>C.filter(e=>!e.classList.contains("h71")).length<=c*rows,{flat:1,wheel:p});}
 	for(let i=0;i<8;i++){const m=p.className.match(/\br(\d)\b/),n=m?+m[1]:0;if(!n||!C.some(c=>c.scrollHeight>c.clientHeight+3))break;p.classList.replace("r"+n,"r"+(n-1));}return r;};}
 function sig266(P){let n=P.querySelectorAll("*").length;P.querySelectorAll(".mr266,.zm267,.air239").forEach(b=>n-=b.querySelectorAll("*").length+1);return n+"|"+P.className.replace(/ ?\b(l266|in239|bk181)\b/g,"")+"|"+P.querySelectorAll(".h71").length+"|"+innerWidth+"x"+innerHeight+"|"+(P.querySelector("h3")||P).textContent.slice(0,80);}
-function lists266(P){const O=[];P.querySelectorAll("*").forEach(C=>{if(C.closest("svg,.mr266,select,.bt114,.fg114,.sp114,.gp266"))return;let I=[...C.children].filter(e=>e.getClientRects().length&&!e.matches(".mr266"));if(C.tagName==="TBODY")I=I.filter(e=>e.querySelector("td"));if(I.length<V266.rows)return;const a=I[0];if(!I.every(e=>e.tagName===a.tagName&&(C.tagName==="TBODY"||(e.classList[0]||"")===(a.classList[0]||""))))return;O.push([C,I,C.offsetHeight]);});
+function lists266(P){const O=[];P.querySelectorAll("*").forEach(C=>{if(C.closest("svg,.mr266,select,.bt114,.fg114,.sp114,.gp266,.few311"))return;let I=[...C.children].filter(e=>e.getClientRects().length&&!e.matches(".mr266"));if(C.tagName==="TBODY")I=I.filter(e=>e.querySelector("td"));if(I.length<V266.rows)return;const a=I[0];if(!I.every(e=>e.tagName===a.tagName&&(C.tagName==="TBODY"||(e.classList[0]||"")===(a.classList[0]||""))))return;O.push([C,I,C.offsetHeight]);});
 	return O.sort((a,b)=>b[2]-a[2]);}
 function over266(P){const z=parseFloat(P.style.zoom)||1,b=P.querySelector(":scope > .bd62");return Math.max(b?b.scrollHeight-b.clientHeight-1:0,P.scrollHeight-P.clientHeight,(P.getBoundingClientRect().height-innerHeight+20)/z);}
 function groups266(P,over){let k=0;P.querySelectorAll(".sp114").forEach(w=>{if(over()<=4)return;const T=[...w.querySelectorAll(":scope>table>tbody")],I=T.flatMap(t=>[...t.children]);if(I.length<V266.rows)return;win266("pop#sp"+(P.querySelector("h3")||P).textContent.slice(0,40)+k++,w,I,()=>over()<=4,{nofind:!!P.querySelector('input[type="search"]:not(.fd266 input),input.wq32'),
@@ -50936,7 +50936,7 @@ Object.keys(EMP282).forEach(k=>{const [t,s]=k.split("|"),[key,no]=EMP282[k],P=OR
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-k282]");if(b&&G)kindPop104(b.dataset.k282,V281.home());});
 /* ===================== end v282 ===================== */
 /* ===================== v283: the gangs' corner crews — look at them, attack them, read how it went (Session 123) ===================== */
-const V283={heal:7,stay:21,claim:1,extra:2,gear:[0,600,2500,7000,16000],car:1500,rest:1,base:50,k:26,weak:10,nerve:2,eye:{snk:4,drv:2,str:0},men:{hurt:.1,dead:.02,hurtL:.34,deadL:.09},boss:.2,bossSnk:.4,cash:[900,1100],kg:.16,turf:.3,dmg:.35,back:.6,file:.35,relK:-6,relD:-2,pat:-2,xp:6};
+const V283={heal:7,stay:21,claim:1,extra:2,gear:[0,350,1400,3800,7500],car:300,rest:1,base:50,k:26,weak:10,nerve:2,eye:{snk:4,drv:2,str:0},men:{hurt:.1,dead:.02,hurtL:.34,deadL:.09},boss:.2,bossSnk:.4,cash:[900,1100],kg:.16,turf:.3,dmg:.35,back:.6,file:.35,relK:-6,relD:-2,pat:-2,xp:6};
 const WAY283={
 	snk:{ic:"🥷",n:"SNEAK UP",max:4,sk:["snk","mel"],add:18,loot:1.5,heat:2,known:30,hurt:.6,kill:.8,fear:.5,turf:1,tag:["💰 ×1.5","🩸 less","🕶️ 30% known"],tip:"On foot, through the back alley. Up to four go; sneaking and melee count. Few know who it was and there is time to take everything."},
 	drv:{ic:"🚗",n:"DRIVE-BY",max:5,sk:["drv","sho"],add:12,loot:.4,heat:11,known:65,hurt:.5,kill:1.6,fear:1,turf:1,tag:["☠ more of them","🩸 less","🔥 +11"],tip:"The best driver at the wheel and up to four guns. A stolen car, one pass, gone: they lose more men, but nobody gets out to take much."},
@@ -51238,7 +51238,7 @@ function kplan285(I,act,man,typ,who,pl){const n=I.full,tg=tg46(n),k=act,TT=k==="
 function cplan285(I,man,way,src){const c=I.c;if(!c)return {why:"Nobody stands there"};const keep=Object.assign({},U283);try{const w=WAY283[way]?way:"snk";Object.assign(U283,{key:c.key,w,q:U285.gun||0,src:"best",m:null,on:null});let L;if(src&&src.startsWith("team:")){U283.src=src;L=fill283();}else L=fill283();if(man&&ok283(man)&&crewStatus(man)==="idle"&&!L.includes(man)){L=[man,...L].slice(0,WAY283[w].max);}const X=calc283(c,w,U283.q,L);return {w,L,X,ch:X.v,cost:X.cost,why:!L.length?"Nobody is free":""};}finally{Object.assign(U283,keep);}}
 function order285(w,key,o){const I=info285(key);if(!w||I.gone)return {why:"Not there any more",I};if(!I.known)return {why:"Hidden",I,scout:scoutCost285(I)};const a=o.act;let X;if(a==="raid")X=rplan285(w,I,o.man,o.src);else if(a==="corner")X=cplan285(I,o.man,o.way,o.src);else X=kplan285(I,a,o.man,o.typ,o.who,o.pl);if(!X||typeof X!=="object")X={why:"Not now"};let y=X.lock||(Array.isArray(X.why)?X.why[0]:X.why)||"";if(X.run)y="Already running";if(!y&&!o.man&&a!=="kill"&&a!=="abduct"&&men285(w).length)y="Nobody is free";if(!y&&a!=="corner"&&!free285(w))y="All actions in use";if(!y&&clean()+G.dirty<(X.cost||0))y=money(X.cost-Math.floor(clean()+G.dirty))+" short";return {I,X,why:y,cost:X.cost||0,ch:X.ch||0};}
 function send285(wid,key,o){const w=war285(wid),O=order285(w,key,o);if(!w||O.why){toast((O.why||"Not now")+".");return "";}const I=O.I,day=day285();
-	if(o.act==="raid"){const Z=rplan285(w,I,o.man,o.src,1),p=Z.p,T=Z.T;if(!p||(Z.why||[]).length)return "";payAny(Z.cost);book14("heist",Z.cost);p.paid=(p.paid||0)+Z.cost;p.risk=Z.risk;p.esc=Z.esc;p.st="setup";p.d0=day;p.d1=day+Z.days;try{p.nv=nerve262(T,p).v;}catch(e){}try{save95(T,p);}catch(e){}p.w285=w.id;p.ld285=o.man||p.crew[0];people92(p).forEach(n=>{G.crewState[n]={st:"on a heist",until:p.d1+1};});note285(w,1,short22(p.ld285)+" leaves for "+I.n+", "+I.at+".",{p:0,k:key,by:p.ld285});toast("🗡️ On the way: "+fmtDate(p.d1,1)+".");return "raid";}
+	if(o.act==="raid"){const Z=rplan285(w,I,o.man,o.src,1),p=Z.p,T=Z.T;if(!p||(Z.why||[]).length)return "";payAny(Z.cost);book14("heist",Z.cost);p.paid=(p.paid||0)+Z.cost;p.risk=Z.risk;p.esc=Z.esc;try{frz311(T,p);}catch(e){console.warn("v311 go",e);}p.st="setup";p.d0=day;p.d1=day+Z.days;try{p.nv=nerve262(T,p).v;}catch(e){}try{save95(T,p);}catch(e){}p.w285=w.id;p.ld285=o.man||p.crew[0];people92(p).forEach(n=>{G.crewState[n]={st:"on a heist",until:p.d1+1};});note285(w,1,short22(p.ld285)+" leaves for "+I.n+", "+I.at+".",{p:0,k:key,by:p.ld285});toast("🗡️ On the way: "+fmtDate(p.d1,1)+".");return "raid";}
 	if(o.act==="corner"){const Z=cplan285(I,o.man,o.way,o.src),keep=Object.assign({},U283);let R=null;CUR285=o.man||Z.L[0];try{Object.assign(U283,{key:I.c.key,w:Z.w,q:U285.gun||0,src:"own",m:Z.L.slice(),on:Z.L.slice()});R=fight283(I.c.key);}finally{Object.assign(U283,keep);CUR285="";}return R?"r283:"+R.id:"";}
 	const Z=O.X,n0=(G.v46.jobs||[]).length;ACT46.order(I.full,o.act,Z.T[0],Z.wo.startsWith("crew:")?Z.wo:Z.who,Z.pl);const J=(G.v46.jobs||[])[n0];if(!J)return "";J.w285=w.id;J.ld285=o.man||(J.team||[])[0]||"";J.key285=key;note285(w,1,(J.ld285?short22(J.ld285):"Our man")+(o.act==="kill"?" goes after ":" goes to take ")+I.n+".",{p:0,k:key,by:J.ld285});return "job";}
 function rest285(L){L.forEach(n=>{if(!G.crew.includes(n)||n==="Luis Virelli")return;const s=crewStatus(n);if(s==="idle"||s==="lying low")G.crewState[n]={st:"lying low",until:G.t+V285.rest};});}
@@ -54732,15 +54732,8 @@ const PG308={"The Path":"path","dossier:Chapters":"ch","Master Plans":"mp","Goal
 {const _t=tiles26;tiles26=function(t,m,cur){const h=_t.apply(this,arguments),k=t==="missions"&&PG308[cur];if(!k||!h)return h;let L=[];try{L=list78().filter(x=>sys308(x.id)===k);}catch(e){}return L.length?h.replace('class="tg26"','class="tg26 rt308"').replace(/<\/div>$/,bar308(k,L,"",4)+"</div>"):h;};}
 V111.noz+=",.ms78p";
 {const _e=end92;end92=function(p,T,res,got,lines){const V=v92Fix(),n=(V.done||[]).length?V.done[V.done.length-1]:null,pp=p?people92(p).slice():[],r=_e.apply(this,arguments);try{const x=V.done[V.done.length-1];if(!MAPWIN&&x&&x!==n&&T&&x.t===T.id){x.pp=pp;x.ln=(Array.isArray(lines)?lines:[]).filter(Boolean).slice(0,V308.ln);x.hu=pp.filter(m=>["hurt","in hospital"].includes((G.crewState[m]||{}).st));x.lo=pp.filter(m=>crewStatus(m)==="dead");x.ca=pp.filter(m=>/custody|prison|arrest/.test(crewStatus(m)));}}catch(e){console.warn("v308 report",e);}return r;};}
-function rp308Raw(k){const i=k.lastIndexOf("|"),t=k.slice(0,i),d=+k.slice(i+1),x=((G.v92||{}).done||[]).find(z=>z.t===t&&z.d===d),T=HSBY92[t];if(!x||!T)return;const [ic,c,w]=res94(x),y=((G.v94||{}).done||[]).find(z=>z.t===t&&z.d===d),won=x.res==="ok"||x.res==="esc",h=((G.v93||{}).hs||[]).find(z=>z.t===t&&z.d===d),pp=x.pp||(h&&h.ppl)||[],ln=x.ln||(((G.alerts||[]).find(a=>a.d===d&&(a.title||"").endsWith(T.n))||{}).lines||[]),pl=place92(T),pic=(T.raid?"m_raid_":"m_heist_")+(won?"win":"lost"),L=ln.map(l=>String(l).replace(/<[^>]+>/g,"")).filter(l=>!/^Risk was/.test(l));
-	const st=n=>(x.lo||[]).includes(n)?["☠ dead","bad"]:(x.ca||[]).includes(n)?["⛓️ caught","bad"]:(x.hu||[]).includes(n)?["🚑 hurt","mid"]:["✔ home","ok"];
-	pop62("rp308:"+k,{ic:won?"🏆":ic,kick:(T.jail?"BREAKOUT":T.raid?"RAID":"HEIST")+" REPORT · "+fmtDate(d,1).toUpperCase(),title:esc(T.n),w:1500,cls:"r283p rp308 "+(won?"w":"l"),
-		body:`<div class="tp283" style="background-image:linear-gradient(90deg,#120806ee,#12080699 45%,#12080622),url(${pic285(pic)})"><b>${ic} ${cap263(w)}</b><span>📍 ${esc(pl.n+(pl.street?", "+pl.street:""))}</span></div>
-		<div class="or82 sp137 cd283"><div><span>💰 TAKEN</span><b class="${x.got?"up":""}">${x.got?money(x.got):"—"}</b></div><div><span>⚠️ RISK WAS</span><b>${x.risk!=null?x.risk+"%":"—"}</b></div><div><span>👥 WENT</span><b>${pp.length||"—"}</b></div><div><span>${T.raid?"🕶️ THEY KNOW US":"🕶️ FACES SEEN"}</span><b class="${y&&y.know||x.res==="caught"?"dn":"up"}">${y?(y.know?"yes":"no"):x.res==="caught"?"yes":"no"}</b></div>${y&&y.fr>=0?`<div><span>🎭 THE FRAME</span><b class="${y.fr?"up":"dn"}">${y.fr?"held":"failed"}</b></div>`:""}</div>
-		${pp.length?`<div class="pp308">${pp.map(n=>{const q=st(n);return `<button class="pw267" data-p24="${esc(n)}" data-tip="${esc(n)}"><span class="pf267">${face75(n)}</span><b>${esc(short22(n))}</b><small class="${q[1]}">${q[0]}</small></button>`;}).join("")}</div>`:""}
-		${L.length?`<ul class="ex283 ex308">${L.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}`,
-		foot:`<span style="flex:1"></span>`+btn62("CLOSE","","alC308")});const b=$("#alC308");if(b)b.onclick=()=>{const q=$("#modal #alClose")||$("#modal .hd62 .x33");if(q&&q!==b)q.click();else $("#modal").classList.remove("on");};}
-const rp308=stack32(rp308Raw,k=>"rp308:"+k);
+let rp308Raw=()=>{};
+const rp308=stack32(k=>rp308Raw(k),k=>"rp308:"+k);
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-rp308]");if(!b||!G)return;if(MAPWIN){post(window.opener,{gg:"cmd",c:"rp308",a:[b.dataset.rp308]});toast("Opened on the management screen.");return;}rp308(b.dataset.rp308);});
 CMDS.rp308=k=>rp308(k);
 const LV308={less:"LESS",just:"JUST ENOUGH",more:"MORE"};
@@ -54783,71 +54776,71 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 try{["ld225","bd228"].forEach(k=>{SEL117[k]=["#modal .wn307[data-wt308]"].concat(SEL117[k]||[]);TXT117[k]="Click: give them what they ask";});}catch(e){}
 /* ===================== end v308 ===================== */
 /* ===================== v309: MORE FOR A JOB ===================== */
-const V309={mid:500,qty:[1,2,4,8],role:2,min:10,rMin:5,raid:.6,cop:[4,2],esc:{hacker:[2,1],safe:[1,1],lookout:[0,1]},full:2};
+const V309={mid:75,qty:[1,2,4,8],role:2,min:10,rMin:5,raid:.6,cop:[4,2],esc:{hacker:[2,1],safe:[1,1],lookout:[0,1]},full:2};
 const AD309=[
-	["wedge","gear","🚪","Door wedges",12,"p",1,1,"","The doors behind us do not open."],
-	["lamp","gear","🔦","Head lamps",38,"m",1,1,"","Both hands free, and no light on for the neighbours."],
-	["timer","gear","⏱️","Stopwatches",45,"m",0,3,"","Four minutes, and everybody knows which one it is."],
-	["pack","gear","🎒","Backpacks",65,"m",2,0,"","A bag on the back runs faster than a bag in the hand."],
-	["keys","gear","🔑","Copied keys",850,"p",0,4,"safe","No broken door means nobody calls."],
-	["rope","gear","🪢","Ropes and harnesses",1250,"p",4,0,"","Out over the roof while they watch the street."],
-	["pass","gear","🔕","An alarm bypass",2400,"p",0,5,"hacker","The panel says that all is well."],
-	["scope","gear","🔬","A bore scope",3600,"1",0,5,"safe","The lock seen from the inside: half the time at the safe."],
-	["spray","arms","🌶️","Pepper spray",25,"m",1,0,"","Nobody holds on to a coat with his eyes shut."],
-	["crack","arms","🧨","Firecrackers",60,"p",0,2,"","The first calls come from the wrong street."],
-	["ear","arms","🎧","Earpieces",95,"m",1,2,"lookout","One word, and everybody walks."],
-	["strobe","arms","💡","Strobe lamps",140,"m",2,0,"","A guard who sees white sees no faces."],
-	["radio","arms","📻","Coded radios",780,"m",0,4,"lookout","The police hear a taxi firm."],
-	["vest","arms","🦺","Light vests",1100,"m",3,0,"","They run on, also when it hurts."],
-	["flash","arms","💥","Flash-bangs",1900,"p",4,0,"","Six seconds in which nobody follows."],
-	["shield","arms","🛡️","A riot shield",3400,"1",4,0,"","The last one out walks backwards behind it."],
-	["tape","dis","🩹","Tape under the shoes",8,"m",0,1,"","No prints for the dogs to start with."],
-	["badge","dis","🪪","Name badges",40,"m",0,2,"","The first guard waves, and calls nobody."],
-	["coat","dis","🧥","Coats to turn inside out",55,"m",2,0,"","Black going in, grey coming out."],
-	["shoe","dis","👟","Running shoes",120,"m",2,0,"","Good shoes have saved more people than good lawyers."],
-	["dress","dis","👔","A change of clothes in the car",450,"m",3,0,"","Dinner jackets, and a table booked at nine."],
-	["order","dis","📋","A stamped work order",1500,"1",0,4,"","Paper opens doors that a gun cannot."],
-	["card","dis","💳","Working key cards",2600,"p",0,5,"hacker","The gate lets us in and writes down another name."],
-	["paint","dis","💄","A make-up artist",3800,"1",5,0,"","The witnesses describe eight old men."],
-	["map","esc","🗺️","Paper maps",15,"v",1,0,"","No phone, no trail."],
-	["nail","esc","📌","Nails on the road",45,"p",2,0,"","The first patrol car stops at the corner."],
-	["call","esc","📞","A false call across town",50,"1",0,3,"","Two cars drive to the wrong side of the city."],
-	["gate","esc","⛓️","Chains for the gates",90,"p",2,1,"","They lose a minute at every gate."],
-	["plate","esc","🔢","Spare number plates",160,"v",2,0,"","Another car at every red light."],
-	["cones","esc","🚧","Road works",1400,"p",3,3,"","Cones, a sign and a man who shrugs."],
-	["eyes","esc","👀","Corner boys with phones",1900,"p",0,5,"lookout","Every patrol car has a boy who counts it."],
-	["park","esc","🏚️","A garage to swap in",2800,"1",4,0,"","One car drives in, another drives out."],
-	["light","esc","🚦","Green lights all the way",4200,"1",5,2,"hacker","Green for us, red for them."],
-	["truck","esc","🚛","A truck that breaks down",6500,"1",0,6,"","Across both lanes, at the police station."]];
+	["wedge","gear","🚪","Door wedges",4,"p",1,1,"","The doors behind us do not open."],
+	["lamp","gear","🔦","Head lamps",18,"m",1,1,"","Both hands free, and no light on for the neighbours."],
+	["timer","gear","⏱️","Stopwatches",9,"m",0,3,"","Four minutes, and everybody knows which one it is."],
+	["pack","gear","🎒","Backpacks",30,"m",2,0,"","A bag on the back runs faster than a bag in the hand."],
+	["keys","gear","🔑","Copied keys",120,"p",0,4,"safe","No broken door means nobody calls."],
+	["rope","gear","🪢","Ropes and harnesses",220,"p",4,0,"","Out over the roof while they watch the street."],
+	["pass","gear","🔕","An alarm bypass",900,"p",0,5,"hacker","The panel says that all is well."],
+	["scope","gear","🔬","A bore scope",180,"1",0,5,"safe","The lock seen from the inside: half the time at the safe."],
+	["spray","arms","🌶️","Pepper spray",12,"m",1,0,"","Nobody holds on to a coat with his eyes shut."],
+	["crack","arms","🧨","Firecrackers",15,"p",0,2,"","The first calls come from the wrong street."],
+	["ear","arms","🎧","Earpieces",35,"m",1,2,"lookout","One word, and everybody walks."],
+	["strobe","arms","💡","Strobe lamps",40,"m",2,0,"","A guard who sees white sees no faces."],
+	["radio","arms","📻","Coded radios",90,"m",0,4,"lookout","The police hear a taxi firm."],
+	["vest","arms","🦺","Light vests",320,"m",3,0,"","They run on, also when it hurts."],
+	["flash","arms","💥","Flash-bangs",110,"p",4,0,"","Six seconds in which nobody follows."],
+	["shield","arms","🛡️","A riot shield",480,"1",4,0,"","The last one out walks backwards behind it."],
+	["tape","dis","🩹","Tape under the shoes",3,"m",0,1,"","No prints for the dogs to start with."],
+	["badge","dis","🪪","Name badges",6,"m",0,2,"","The first guard waves, and calls nobody."],
+	["coat","dis","🧥","Coats to turn inside out",45,"m",2,0,"","Black going in, grey coming out."],
+	["shoe","dis","👟","Running shoes",65,"m",2,0,"","Good shoes have saved more people than good lawyers."],
+	["dress","dis","👔","A change of clothes in the car",160,"m",3,0,"","Dinner jackets, and a table booked at nine."],
+	["order","dis","📋","A stamped work order",80,"1",0,4,"","Paper opens doors that a gun cannot."],
+	["card","dis","💳","Working key cards",650,"p",0,5,"hacker","The gate lets us in and writes down another name."],
+	["paint","dis","💄","A make-up artist",900,"1",5,0,"","The witnesses describe eight old men."],
+	["map","esc","🗺️","Paper maps",8,"v",1,0,"","No phone, no trail."],
+	["nail","esc","📌","Nails on the road",12,"p",2,0,"","The first patrol car stops at the corner."],
+	["call","esc","📞","A false call from a payphone",1,"1",0,3,"","Two cars drive to the wrong side of the city."],
+	["gate","esc","⛓️","Chains for the gates",45,"p",2,1,"","They lose a minute at every gate."],
+	["plate","esc","🔢","Spare number plates",60,"v",2,0,"","Another car at every red light."],
+	["cones","esc","🚧","Road works",260,"p",3,3,"","Cones, a sign and a man who shrugs."],
+	["eyes","esc","👀","Corner boys with phones",200,"p",0,5,"lookout","Every patrol car has a boy who counts it."],
+	["park","esc","🏚️","A garage to swap in",300,"1",4,0,"","One car drives in, another drives out."],
+	["light","esc","🚦","Green lights all the way",3500,"1",5,2,"hacker","Green for us, red for them."],
+	["truck","esc","🚛","A truck that breaks down",1500,"1",0,6,"","Across both lanes, at the police station."]];
 const BX309={gear:"gear",arms:"arms",dis:"dis",esc:"esc"},A309=new Map(AD309.map(a=>[a[0],a]));
 const on309=(p,k)=>AD309.filter(a=>(!k||a[1]===k)&&p&&p.ad&&p.ad[a[0]]);
 const n309=(T,p,a)=>a[5]==="m"?riders92(p):a[5]==="v"?nV92(p):a[5]==="p"?V309.qty[T.s]:1;
-const c309=(T,p,a)=>a[4]*n309(T,p,a);
+const c309=(T,p,a)=>u311(a[4],q311(p,"x:"+a[0]))*n309(T,p,a);
 const has309=(p,r)=>!!(p&&p.rl&&p.rl.some((x,i)=>x===r&&p.crew[i]));
 const x309=(p,a)=>a[8]&&has309(p,a[8])?V309.role:1;
 function clr309(p,k){if(p.ad)AD309.forEach(a=>{if(a[1]===k)delete p.ad[a[0]];});}
 function crew309(p){const L=[];if(!p||!p.rl)return L;["hacker","safe","lookout"].forEach(r=>{const M=p.rl.map((x,i)=>x===r?p.crew[i]:"").filter(Boolean).map(n=>[n,hSkill(n,r)]).sort((a,b)=>b[1]-a[1]);if(!M.length)return;let c=0,e=0;M.forEach(([n,k],i)=>{const f=i<V309.full?1:.5,q=V309.esc[r];if(r!=="lookout")c+=(V309.cop[0]+V309.cop[1]*k)*f;e+=(q[0]+q[1]*k)*f;});L.push({r,n:M.length,who:M[0][0],k:M[0][1],c:Math.round(c),e:Math.round(e)});});return L;}
 const T309={hacker:"the alarm stays silent",safe:"the safe is open in half the time",lookout:"good eyes"};
-function sum309(p,i){const by={};on309(p).forEach(a=>{const v=a[i]*x309(p,a);if(v)by[a[1]]=(by[a[1]]||0)+v;});return by;}
+function sum309(p,i){const by={};on309(p).forEach(a=>{const v=a[i]*x309(p,a)*QL311[q311(p,"x:"+a[0])][3];if(v)by[a[1]]=(by[a[1]]||0)+v;});Object.keys(by).forEach(k=>by[k]=Math.round(by[k]));return by;}
 const NM309={gear:"🧰 Extra gear",arms:"🔫 Extras with the weapons",dis:"🎭 Extras with the clothes",esc:"🏁 Extras for the escape"};
 function rowsE309(p){const L=[];crew309(p).forEach(x=>{if(x.e)L.push([`${HROLE[x.r].ic} ${HROLE[x.r].n}${x.n>1?"s ("+x.n+")":" "+x.who.split(" ")[0]}: ${T309[x.r]}`,x.e]);});const S=sum309(p,6);Object.keys(S).forEach(k=>L.push([NM309[k],S[k]]));return L;}
 function rowsC309(p,f){const L=[];crew309(p).forEach(x=>{if(x.c)L.push([`${HROLE[x.r].ic} ${HROLE[x.r].n}${x.n>1?"s ("+x.n+")":" "+x.who.split(" ")[0]}: ${T309[x.r]}`,-Math.round(x.c*f)]);});const S=sum309(p,7);Object.keys(S).forEach(k=>L.push([NM309[k],-Math.round(S[k]*f)]));return L;}
 {const _e=esc92;esc92=function(T,p,mode){const o=_e.apply(this,arguments);if(!T||!p||!o||!o.R||mode==="hide")return o;const X=rowsE309(p);if(!X.length)return o;const R=o.R.concat(X);return Object.assign({},o,{R,v:clamp(Math.round(R.reduce((a,x)=>a+x[1],0)),5,95)});};}
 {const _c=cops242;cops242=function(T,p){const o=_c.apply(this,arguments),X=rowsC309(p,1);if(!X.length)return o;const R=o.R.concat(X);return {R,v:clamp(Math.round(R.reduce((a,x)=>a+x[1],0)),V309.min,95)};};}
 {const _c=cop94;cop94=function(T,p){const o=_c.apply(this,arguments),X=rowsC309(p,V309.raid);if(!X.length)return o;const R=o.R.concat(X);return {R,v:clamp(Math.round(R.reduce((a,x)=>a+x[1],0)),V309.rMin,V94.cop.max)};};}
-{const _c=costs92;costs92=function(T,p){const o=_c.apply(this,arguments),L=on309(p);if(!L.length)return o;const rows=o.rows.concat(L.map(a=>{const n=n309(T,p,a);return [a[2],a[3]+(n>1?" × "+n:""),c309(T,p,a),1,0,a[1]==="gear"?"gear":a[1]==="esc"?"esc":"arms"];})),go=rows.filter(r=>r[3]).reduce((a,r)=>a+r[2],0),paid=rows.filter(r=>r[4]).reduce((a,r)=>a+r[2],0);return {rows,go,paid,all:go+paid};};}
+{const _c=costs92;costs92=function(T,p){const o=_c.apply(this,arguments),L=on309(p);if(!L.length)return o;const rows=o.rows.concat(L.map(a=>{const n=n309(T,p,a);return pay311(p,a[2],a[3]+(n>1?" × "+n:""),n,c309(T,p,a)/n,"x:"+a[0],a[1]==="gear"?"gear":a[1]==="esc"?"esc":"arms");})),go=rows.filter(r=>r[3]).reduce((a,r)=>a+r[2],0),paid=rows.filter(r=>r[4]).reduce((a,r)=>a+r[2],0);return {rows,go,paid,all:go+paid};};}
 const copV309=(T,p)=>T.jail?0:T.raid?cop94(T,p).v:cops242(T,p).v;
-function tile309(T,p,a,ro){const on=p.ad&&p.ad[a[0]],x=x309(p,a),n=n309(T,p,a),r=a[8],f=T.raid?V309.raid:1;
-	return `<button class="t309${on?" on":""}" data-ad309="${a[0]}" ${ro?"disabled":""} data-tip="${esc(a[9]+(r?"\n"+HROLE[r].ic+" With a "+HROLE[r].n.toLowerCase()+" in the crew it counts double.":""))}"><i>${a[2]}</i><b>${esc(a[3])}${n>1?` <s>× ${n}</s>`:""}</b><span>${a[6]?`<em>🏃 +${a[6]*x}%</em>`:""}${a[7]&&!T.jail?`<em>🚔 −${Math.round(a[7]*x*f)}%</em>`:""}${r?`<em class="r309${x>1?" on":""}">${HROLE[r].ic} ×2</em>`:""}</span><u>${money(c309(T,p,a))}</u></button>`;}
+function tile309(T,p,a,ro){const on=p.ad&&p.ad[a[0]],x=x309(p,a),n=n309(T,p,a),r=a[8],f=T.raid?V309.raid:1,qk="x:"+a[0],qv=QL311[q311(p,qk)][3],ow=own311(p,qk);
+	return `<button class="t309${on?" on":""}" data-ad309="${a[0]}" ${ro?"disabled":""} data-tip="${esc(a[9]+(r?"\n"+HROLE[r].ic+" With a "+HROLE[r].n.toLowerCase()+" in the crew it counts double.":""))}"><i>${a[2]}</i><b>${esc(a[3])}${n>1?` <s>× ${n}</s>`:""}</b><span>${a[6]?`<em>🏃 +${r311(a[6]*x*qv)}%</em>`:""}${a[7]&&!T.jail?`<em>🚔 −${r311(a[7]*x*f*qv)}%</em>`:""}${r?`<em class="r309${x>1?" on":""}">${HROLE[r].ic} ×2</em>`:""}</span>${ow>=n?`<u class="ow311">🎒 ours</u>`:`<u>${money(Math.round(c309(T,p,a)*(n-ow)/n))}</u>`}${on&&!ro&&!NOQ311.has(a[0])?qs311(p,qk):""}</button>`;}
 function box309(T,p,k,ro){const grp=(l,L)=>{L=L.filter(a=>!T.jail||a[6]);if(!L.length)return "";const all=L.every(a=>p.ad&&p.ad[a[0]]),c=L.reduce((s,a)=>s+c309(T,p,a),0);return `<h4 class="h309">${l}<em>${money(c)}</em>${ro?"":`<button class="btn ${all?"ghost":"gold"}" data-al309="${k}|${l}">${all?"✕ NONE":"✔ ALL"}</button>`}</h4><div class="g309${L.length>4?" n5":""}">${L.map(a=>tile309(T,p,a,ro)).join("")}</div>`;},L=AD309.filter(a=>a[1]===k);
-	return `<div class="ad309">${grp("CHEAP",L.filter(a=>a[4]<V309.mid&&a[0]!=="dress"))}${grp("MEDIUM",L.filter(a=>a[4]>=V309.mid||a[0]==="dress"))}</div>`;}
+	return `<div class="ad309">${grp("CHEAP",L.filter(a=>a[4]<V309.mid))}${grp("MEDIUM",L.filter(a=>a[4]>=V309.mid))}</div>`;}
 function set309(p,ids,on){p.ad=p.ad||{};ids.forEach(i=>{if(on)p.ad[i]=1;else delete p.ad[i];});}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-ad309],[data-al309],[data-bm309],[data-ax309]");if(!b||!G||MAPWIN||b.disabled)return;
 	if(b.dataset.ax309){const t=team262(TM262.id);if(t&&t.ad){delete t.ad[b.dataset.ax309];re262();}return;}
 	const w=b.closest(".pl94p"),T=w&&HSBY92[w.dataset.t94],p=T&&planOf92(T.id);if(!p||p.st!=="plan")return;if($("#tip"))$("#tip").style.display="none";
 	if(b.dataset.bm309){const E=ESC92.find(x=>x[0]===b.dataset.bm309);if(!E||G.v92.own[E[0]]||clean()+G.dirty<E[3])return;payAny(E[3]);book14("heist",E[3]);G.v92.own[E[0]]=1;p.ms=p.ms||{};p.ms[E[0]]=true;}
 	else if(b.dataset.ad309){const i=b.dataset.ad309;set309(p,[i],!(p.ad&&p.ad[i]));}
-	else{const [k,l]=b.dataset.al309.split("|"),L=AD309.filter(a=>a[1]===k&&(l==="CHEAP")===(a[4]<V309.mid&&a[0]!=="dress")&&(!T.jail||a[6])).map(a=>a[0]);set309(p,L,!L.every(i=>p.ad&&p.ad[i]));}
+	else{const [k,l]=b.dataset.al309.split("|"),L=AD309.filter(a=>a[1]===k&&(l==="CHEAP")===(a[4]<V309.mid)&&(!T.jail||a[6])).map(a=>a[0]);set309(p,L,!L.every(i=>p.ad&&p.ad[i]));}
 	rd92();});
 DEAL72.push(["#modal .pl94p [data-bm309]",b=>{const E=ESC92.find(x=>x[0]===b.dataset.bm309);if(!E||clean()+G.dirty<E[3])return null;return {ic:E[1],kick:"FOR THE GETAWAY",title:E[2],who:"",lines:[["Price",E[3]]],pay:E[3],tiles:[["Escape","+"+E[4]+"%"],["Every job",money(Math.round(E[3]*V92.fee))],["Yours","for good"]],ok:"BUY"};}]);
 KD300.push([/bm309/,"gear"]);
@@ -55015,6 +55008,151 @@ let RO310=null;
 {const _f=fill79;fill79=function(t){const r=_f.apply(this,arguments);if(t==="crew"&&!MAPWIN)try{const v=$("#v-crew"),p=v&&v.querySelector(".ch81w");if(p&&p.offsetParent){p.style.marginBottom="";const z=p.currentCSSZoom||1,h=Math.floor((v.getBoundingClientRect().bottom-p.getBoundingClientRect().top)/z-V310.low),o=p.offsetHeight;if(h>o){p.style.height=h+"px";p.style.marginBottom=(o-h)+"px";}if(!RO310&&typeof ResizeObserver==="function"){let last=0;RO310=new ResizeObserver(()=>{const q=v.clientHeight;if(q&&q!==last&&v.querySelector(".ch81w")){last=q;fill79("crew");}});RO310.observe(v);}}}catch(e){}return r;};}
 TUTOR["crew|Family"]+=" CHURCH MASS: every city where we own something has its own church, priests and families; Los Angeles has four. Click the name of the church to choose one and to let churches take turns on Sunday. Gifts to the church win the priests, gifts to the parish win its families. Each church keeps its own gifts, and they renew by themselves.";
 /* ===================== end v310 ===================== */
+/* ===================== v311 (Session 123): the job report, real prices, a crew that keeps its things, jobs that bring jobs ===================== */
+const QL311=[["$","Cheap",.4,.5],["$$","Good",1,1],["$$$","The best",3,1.6]];
+const NOQ311=new Set(["call","map","tape","light","truck","order"]);
+const V311={full:24,rows:12,open:12,hard:10,esc:-4,same:[.92,1.18],more:[1.6,2.1],lv:3,store:.85};
+const GONE311=new Set("g:charge g:ties g:gas x:wedge x:crack x:tape x:order x:paint x:nail x:call x:gate x:cones x:eyes x:park x:light x:truck x:plate".split(" ")),FIRE311=new Set(["g:smoke","x:spray","x:flash"]);
+let H311=null,SY311=null;
+function v311Fix(){if(!G.v311)G.v311={hs:[],seq:0};const V=G.v311;V.hs=V.hs||[];V.seq=V.seq||0;return V;}
+const q311=(p,k)=>{const q=p&&p.q311&&p.q311[k];return q===0||q===2?q:1;};
+const u311=(v,q)=>v?Math.max(1,Math.round(v*QL311[q][2])):0;
+const r311=v=>Math.round(v*10)/10;
+const de311=(p,D)=>{const q=q311(p,"d:"+D[0]);return q===1?D[4]:Math.round(D[4]*QL311[q][3])+0;};
+const kk311=(p,k)=>{const q=q311(p,k);return q===1?k:k+"~"+q;};
+function kit311(p){if(!p||!G)return null;if(p.tm262){const t=((G.v262||{}).tm||[]).find(x=>x.id===p.tm262);if(t)return t.kt=t.kt||{};}if(p.lc311){const x=((G.v92||{}).done||[]).find(z=>z.pid===p.lc311);if(x&&x.kt)return x.kt;}return null;}
+function own311(p,k){if(!p)return 0;const q=kk311(p,k);if(p.ow311)return p.ow311[q]||0;const K=kit311(p);return K?K[q]||0:0;}
+const wk311=p=>wpn92(p)==="stun"?"w:stun":"w:l"+wL92(p)+(p.sil?"s":"");
+function pay311(p,ic,l,n,unit,key,cat){const o=key?Math.min(n,own311(p,key)):0;return [ic,l+(o?o>=n?" · ours":` · ${o} ours`:""),Math.round(unit*(n-o)),1,0,cat||"",key?kk311(p,key):"",n];}
+function qs311(p,k){const q=q311(p,k);return `<span class="qs311">${QL311.map((x,i)=>`<s role="button" class="${i===q?"on":""}" data-q311="${k}|${i}" data-tip="${x[1]}: ${i===1?"the normal price and the full effect":i?"three times the price, "+Math.round((x[3]-1)*100)+"% more effect":"less than half the price, half the effect"}.">${x[0]}</s>`).join("")}</span>`;}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-q311]");if(!b||!G||MAPWIN)return;e.stopPropagation();e.preventDefault();const w=b.closest(".pl94p"),T=w&&HSBY92[w.dataset.t94],p=T&&planOf92(T.id);if(!p||p.st!=="plan")return;const [k,q]=b.dataset.q311.split("|");p.q311=p.q311||{};if(q==="1")delete p.q311[k];else p.q311[k]=+q;if($("#tip"))$("#tip").style.display="none";rd92();},true);
+function name311(k){const [a,q]=k.split("~"),t=a.slice(0,1),i=a.slice(2),lb=q!=null?" ("+QL311[+q][1].toLowerCase()+")":"";
+	if(t==="p")return ["🧰","A place to plan, phones, plates",V92.sz[+i].tool];if(t==="v"){const V=VEH92.find(x=>x[0]===i);return V?[V[1],V[2],V[5]]:null;}if(t==="d"){const D=DIS92.find(x=>x[0]===i);return D?[D[1],D[2]+lb,u311(D[3],q==null?1:+q)]:null;}
+	if(t==="x"){const A=A309.get(i);return A?[A[2],A[3]+lb,u311(A[4],q==null?1:+q)]:null;}if(t==="g"){for(const P of EQ92){const o=P[3].find(x=>x[0]===i);if(o)return [o[1],o[2],o[3]];}return null;}
+	if(i==="stun")return ["⚡","Stun weapons",WPN92[1][3]];const L=LOAD92[+i.slice(1,2)],s=i.endsWith("s");return L?[L[1],L[2]+(s?", silenced":""),Math.round(L[3]*(s?1+SIL92.cost:1))]:null;}
+function chips311(K,cls,max){const A=Object.keys(K||{}).filter(k=>name311(k)).sort((a,b)=>name311(b)[2]*K[b]-name311(a)[2]*K[a]),M=max&&A.length>max?A.slice(max-1):[];return (M.length?A.slice(0,max-1):A).map(k=>{const x=name311(k);return x?`<span class="th311 nogrow267 ${cls||""}" data-tip="${esc(money(x[2]*K[k])+(K[k]>1?", "+money(x[2])+" each":""))}">${x[0]} ${esc(x[1])}${K[k]>1?` <b>× ${K[k]}</b>`:""}</span>`:"";}).join("")+(M.length?`<span class="th311 nogrow267 ${cls||""}" data-tip="${esc(M.map(k=>name311(k)[1]+(K[k]>1?" × "+K[k]:"")).join("\n"))}">＋${M.length}</span>`:"");}
+const one311=(n,k)=>k>1?n:n.replace(/s(?= \(|$)/,"");
+const top311=R=>(R||[]).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,V311.rows).map(x=>[String(x[0]),Math.round(x[1])]);
+function setup311(p){return {m:(p.crew||[]).map((x,i)=>x?[x,p.rl[i]]:null).filter(Boolean),d:(p.vd||[]).filter(Boolean),veh:Object.assign({},p.veh),wpn:wpn92(p),load:p.load||1,sil:p.sil||0,dis:Object.assign({},p.dis),eq:Object.assign({},p.eq),ad:Object.assign({},p.ad),aft:p.aft||"leave",q311:Object.assign({},p.q311)};}
+function frz311(T,p,c,R,E){c=c||costs92(T,p);R=R||risk92(T,p);E=E||esc92(T,p);const K=kit311(p),N={},O={},add=(k,n)=>{N[k]=(N[k]||0)+n;};c.rows.forEach(r=>{if(r[6])add(r[6],r[7]);});gear92(T,p).forEach(g=>{if(g.o[3])add("g:"+g.o[0],1);});
+	Object.keys(N).forEach(k=>{const o=Math.min(N[k],K?K[k]||0:0);if(o){O[k]=o;K[k]-=o;if(!K[k])delete K[k];}});
+	const o={ch:100-R.v,es:E.v,cost:c.all,rg:range92(T,p),rr:top311(R.R),er:top311(E.R),cr:c.rows.filter(r=>r[2]).sort((a,b)=>b[2]-a[2]).slice(0,V311.rows).map(r=>[r[0]+" "+r[1],r[2]])};
+	try{const X=nerve262(T,p);o.nv=100-X.v;o.nr=top311(X.R);}catch(e){}try{const C=T.jail?null:T.raid?cop94(T,p):cops242(T,p);if(C){o.co=100-C.v;o.cc=top311(C.R);}}catch(e){}try{if(T.raid){const X=know94(T,p);o.kn=100-X.v;o.kr=top311(X.R);}}catch(e){}try{const M=marks245(T,p);o.hu=M.h.v;o.sw=M.s.v;}catch(e){}
+	p.ow311=O;p.nd311=N;p.o311=o;p.su311=setup311(p);}
+function back311(p,res){const N=p.nd311||{},keep={},used={},lost={};Object.keys(N).forEach(k=>{const a=k.split("~")[0],t=a[0];let w=keep;
+	if(res==="caught")w=lost;else if(res!=="nerve"){if(GONE311.has(a)||(FIRE311.has(a)&&res!=="ok"))w=used;else if(t==="v")w=(p.aft||"leave")==="hide"?keep:used;else if(t==="g"&&p.dump)w=used;else if(res==="gang"&&"gwx".includes(t))w=lost;}w[k]=N[k];});return {keep,used,lost};}
+{const _h=haul92;haul92=function(p){H311=p?{id:p.id,m:clean()+G.dirty}:null;try{return _h.apply(this,arguments);}finally{H311=null;}};}
+const case311=()=>{try{const C=typeof C17==="function"?C17():null;return C?C.cases.slice():[];}catch(e){return [];}};
+{const _e=end92;end92=function(p,T,res,got,lines){if(MAPWIN||!p||!T)return _e.apply(this,arguments);
+	const V=v92Fix(),L=V.done[V.done.length-1],m0=H311&&H311.id===p.id?H311.m:clean()+G.dirty,e0=new Set((V.ev||[]).map(e=>e.id)),c0=new Set(case311()),B=back311(p,res),tm=p.tm262&&team262(p.tm262),chase=p.c0!=null;let N=[];
+	try{N=next311(T,res);if(Array.isArray(lines))N.forEach(X=>lines.push((X.h311?"🔥 Harder: ":"✨ New: ")+X.n+" ("+place92(X).n+")."));}catch(e){console.warn("v311 next",e);}
+	const r=_e.apply(this,arguments);if(T.loc&&(res==="ok"||res==="esc"))G.known[T.loc]=1;
+	try{const x=v92Fix().done.slice(-1)[0];if(!x||x===L||x.t!==T.id)return r;const K=(v245Fix().mk||[]).find(z=>z.id===p.id),cars=[];VEH92.forEach(v=>{for(let i=0;i<((p.veh||{})[v[0]]||0);i++)cars.push(v);});
+		const J=jobsL92(T);x.pid=p.id;x.tm=tm?tm.id:"";x.su=p.su311||setup311(p);
+		x.r=Object.assign({cash:Math.round(clean()+G.dirty-m0),sl:[],kp:[],it:v92Fix().hold.filter(i=>i.pid===p.id).map(i=>[i.k==="d"?i.prod:i.k,i.kg||0,i.v]),
+			ro:(p.crew||[]).map((n,i)=>n?[n,p.rl[i],""]:null).concat((p.jobs||[]).map((n,i)=>n?[n,"job",(J[i]||[""])[0]]:null),(p.vd||[]).map((n,i)=>n?[n,"driver",cars[i]?cars[i][1]+" "+one311(cars[i][2],1):""]:null)).filter(Boolean),
+			veh:VEH92.filter(v=>(p.veh||{})[v[0]]).map(v=>[v[1],v[2],p.veh[v[0]]]),aft:p.aft||"leave",al:T.raid?(p.al94||[]).length:0,chs:chase?1:0,mk:K?[K.h,K.s,K.m]:null,ld:K&&K.ld?1:0,dump:p.dump?1:0,
+			ev:(v92Fix().ev||[]).filter(e=>!e0.has(e.id)).map(e=>[e.id,e.ic,e.n,e.x]),cs:case311().filter(c=>!c0.has(c)).map(c=>c.title).slice(0,3),us:B.used,lo:B.lost,kk:B.keep,nw:N.map(X=>X.id)},p.o311||{ch:100-p.risk,es:p.esc,cost:p.paid||0});
+		if(tm){tm.kt=tm.kt||{};Object.keys(B.keep).forEach(k=>tm.kt[k]=(tm.kt[k]||0)+B.keep[k]);}else{const o=p.lc311&&v92Fix().done.find(z=>z.pid===p.lc311);x.kt=Object.assign({},B.keep);if(o&&o.kt){Object.keys(o.kt).forEach(k=>x.kt[k]=(x.kt[k]||0)+o.kt[k]);delete o.kt;}}
+		v92Fix().done.slice(0,-V311.full).forEach(z=>{if(z.r){["rr","er","cr","nr","cc","kr"].forEach(k=>delete z.r[k]);}delete z.su;delete z.kt;});
+	}catch(e){console.warn("v311 report",e);}return r;};}
+const doneOf311=id=>id&&((G.v92||{}).done||[]).find(z=>z.pid===id&&z.r);
+{const _s=sell242;sell242=function(ids,fid){const L=v92Fix().hold.filter(i=>ids.includes(i.id)).map(i=>({id:i.id,pid:i.pid,k:i.k==="d"?i.prod:i.k,kg:i.kg||0})),o=_s.apply(this,arguments);if(o&&o.rows)try{let t=0;o.rows.forEach(x=>t+=x.net);L.forEach(i=>{const x=doneOf311(i.pid),w=o.rows.get(i.id);if(x)x.r.sl.push([i.k,i.kg,Math.round(o.get*(w?w.net:0)/(t||1))]);});}catch(e){console.warn("v311 sold",e);}return o;};}
+{const _s=store242;store242=function(ids,bid){const L=v92Fix().hold.filter(i=>ids.includes(i.id)).map(i=>[i,i.kg]),r=_s.apply(this,arguments);try{L.forEach(([i,a])=>{const n=v92Fix().hold.includes(i)?a-i.kg:a,x=n>0&&doneOf311(i.pid);if(x)x.r.kp.push([i.prod,Math.max(1,Math.round(n*(1-V242.crewD)))]);});}catch(e){console.warn("v311 kept",e);}return r;};}
+{const _u=use262;use262=function(T,p,t){const r=_u.apply(this,arguments);if(p&&t){p.q311=Object.assign({},t.q311);delete p.lc311;}return r;};}
+{const _k=keep262;keep262=function(p){const t=_k.apply(this,arguments);if(t&&p){t.q311=Object.assign({},p.q311);if(!p.cf100){const o=!p.tm262&&p.lc311&&v92Fix().done.find(z=>z.pid===p.lc311);if(o&&o.kt){t.kt=o.kt;delete o.kt;}if(p.st==="plan"){p.tm262=t.id;delete p.lc311;}}}return t;};}
+function dress311(T,p,x){const t=x.su;if(!t)return;Object.assign(p,{wpn:t.wpn,load:t.load||1,sil:t.wpn==="lethal"?t.sil||0:0,dis:Object.assign({},t.dis),ad:Object.assign({},t.ad),aft:t.aft||"leave",q311:Object.assign({},t.q311)});EQ92.forEach(P=>{const o=eqOpt92(P[0],t.eq[P[0]]);p.eq[P[0]]=o&&!eqOk92(T,p,o)?o[0]:P[3][0][0];});if(x.tm&&team262(x.tm)){p.tm262=x.tm;delete p.lc311;}else{p.tm262="";p.lc311=x.pid;}}
+{const _u=use95;use95=function(T,p){const L=last95(T,p),r=_u.apply(this,arguments);try{const x=r&&L&&v92Fix().done.slice().reverse().find(z=>z.t===L.t&&z.d>=L.d&&z.su);if(x)dress311(T,p,x);}catch(e){console.warn("v311 last crew",e);}return r;};}
+function save311(x){if(!x||!x.su)return null;const old=x.tm&&team262(x.tm);if(old)return old;const n=(x.su.m[0]||[x.su.d[0]||"The"])[0],t=new262(Object.assign(JSON.parse(JSON.stringify(x.su)),{n:short22(n)+"'s crew",kt:x.kt||{}}));if(t){x.tm=t.id;delete x.kt;}return t;}
+{const _t=teams262Raw;teams262Raw=function(){const r=_t.apply(this,arguments);try{const t=team262(TM262.id),L=$("#modal .ls262");if(t&&L)L.insertAdjacentHTML("beforeend",`<h4 class="nogrow267">🎒 THEIR THINGS ${ii("What this crew brought home. It costs nothing on the next job; what is used up, burned or lost is bought again.")}</h4><div class="ck311 nogrow267">${chips311(t.kt)||"<span class=\"th311 no\">None yet</span>"}</div>`);}catch(e){console.warn("v311 team",e);}return r;};}
+const NM311={
+	shop:"The jeweller's back counter|The payday loan office|The phone shop's cash box|The wig store that sells more than wigs|The tyre shop with two tills|The pharmacy on the corner|The betting counter behind the bakery|The gold buyer's scale room|The money transfer window|The late-night market's safe|The nail salon with a floor safe|The used-car lot on payday",
+	stash:"The house with the blue door|The garage that never closes|The apartment over the laundry|The bungalow with four locks|The motel rooms at the back|The storage unit with a light on|The basement under the barbershop|The house with no curtains|The trailer behind the yard|The duplex with two mailboxes|The house where nobody sleeps|The shed with a new roof",
+	game:"The high table above the restaurant|The mah-jongg room on the second floor|The dog track's private box|The game in the wedding hall|The dominoes room|The fight in the empty pool|The poker night of the dentists|The card room with the red lamp|The race on the back road|The backroom of the pool hall",
+	office:"The permit man's locked desk|The zoning board's file room|The campaign office at night|The inspector's second house|The bail bondsman's safe|The notary with two sets of books|The court clerk's cabinet|The harbour commissioner's study",
+	trans:"The vending machine route|The parking company's cash van|The payroll car|The lottery money on Thursday|The jeweller's courier|The truck with the wrong label|The bank's second van|The casino's laundry truck|The money bus|The two-man cash car",
+	jewel:"The stone setter's workshop|The watch man with the hotel suite|The pearl dealer|The estate jeweller|The wedding-ring wholesaler|The appraiser's drawer|The travelling salesman's case|The cutter's night safe",
+	ware:"The warehouse without a sign|The cold store by the tracks|The sneaker warehouse|The bonded store|The medicine depot|The parcel hub on Sunday|The liquor importer's floor|The seized-goods store",
+	mansion:"The house of the divorced surgeon|The producer's hill house|The heiress who never locks up|The banker's winter house|The football agent's villa|The collector's glass house|The judge's lake house|The oil man's guest wing",
+	port:"The container at the end of the row|The box with two seals|The reefer that runs warm|The customs hold on a Friday|The boat under the tarpaulin|The crane crew's secret box|The late ship's first box",
+	air:"The freight hall on a holiday|The private hangar at the end|The courier with the grey case|The mail plane|The cargo cage after midnight|The jet that lands without a plan",
+	bank:"The branch that is moving|The savings bank on payday|The vault behind the marble|The bank under repair|The credit union's new safe|The night deposit|The branch with one guard",
+	casino:"The slot money on Monday|The poker room's bank|The private tables upstairs|The old casino's count|The chip room|The boat with the roulette tables",
+	museum:"The painting that travels|The restorer's back room|The widow's gallery|The silver from the palace|The museum on its closed day|The crate for the auction",
+	vault:"The boxes under the hotel|The vault of the old bank|The lawyers' strongroom|The fur store's cold vault|The safe house of the coin dealers|The deposit boxes on the hill",
+	cartel:"The house where they count|The ranch with the new fence|The money room above the garage|The second treasury|The accountant's farm|The truck stop with guards",
+	evid:"The sheriff's cage in the basement|The transit police locker|The seizure room at the airport|The property clerk's back shelf|The county lab's cold room|The old station's evidence wall"};
+const TX311=[["Somebody on the last job knew somebody on this one. The same kind of place, the same kind of locks.","The man who sold us the last one had a second address on the back of the paper.","Our crew saw it on the way home and could not stop talking about it.","The same company put in the alarm. We know how that story ends.","A cousin of the last guard works here, and he is just as tired."],
+	["They heard about the last job and bought better locks. Nobody buys better locks for nothing.","Two more guards than last time, and a good reason for every one of them.","The one everybody in the business talks about and nobody has tried.","The last one was practice. This one has a man awake behind every door.","More cameras, thicker doors, and a safe that needed a crane."]];
+function mk311(e){const b=HSBY92[e.b];if(!b)return null;return Object.assign({},b,{id:e.id,n:e.n,city:e.city,away:e.away,dist:e.dist,txt:TX311[e.h][e.x],loot:e.lt||b.loot,h311:e.h,n311:1,lv311:e.lv,b311:e.b,iN311:Math.min(10,e.iN)});}
+function syn311(){const V=G.v311;if(!V||!V.hs.length)return;const k=V.hs;if(SY311&&SY311.g===G&&SY311.n===V.seq&&SY311.l===k.length)return;SY311={g:G,n:V.seq,l:k.length};k.forEach(e=>{const T=mk311(e);if(T)HSBY92[e.id]=T;});}
+{const _v=v92Fix;v92Fix=function(){const r=_v.apply(this,arguments);try{if(G.v311)syn311();}catch(e){console.warn("v311 list",e);}return r;};}
+const open311=()=>{if(!G||!G.v311)return [];syn311();return G.v311.hs.filter(e=>!e.dn).map(e=>HSBY92[e.id]).filter(Boolean);};
+function next311(T,res){if(T.raid||T.jail||T.sci||T.og244||T.amb302||T.szr||T.bk259||!NM311[T.type])return [];const V=v311Fix(),me=V.hs.find(e=>e.id===T.id);if(me&&res!=="nerve")me.dn=1;if(res!=="ok"&&res!=="esc")return [];
+	const day=Math.floor(G.t),used=new Set(V.hs.filter(e=>!e.dn).map(e=>e.n)),out=[];
+	(res==="ok"?[0,1]:[0]).forEach(h=>{const n=++V.seq,f=k=>frac(G.seed,"nx311",n,k),pick=(L,k)=>L[Math.floor(f(k)*L.length)];let b=T.b311||T.id,lv=T.lv311||0,s=T.s,iN=intelN92(T),lt=null;const M=V311[h?"more":"same"],R2=v=>v>=1e6?Math.round(v/1e3)*1e3:Math.round(v/10)*10;
+		if(h){if(lv<V311.lv){lv++;iN++;}else{const U=HS92.filter(x=>x.s===T.s+1&&x.type===T.type&&!!x.away===!!T.away&&!x.szr);if(U.length){const x=pick(U,"up");b=x.id;s=x.s;lv=0;iN=intelN92(x);lt=0;}}}
+		if(lt===null)lt=vals92(T).map(z=>z.k==="x"?{k:"x"}:z.k==="d"?{k:"d",prod:z.prod,lo:Math.max(1,Math.round(z.kg*M[0])),hi:Math.max(2,Math.round(z.kg*M[1]))}:{k:z.k,lo:R2(z.v*M[0]),hi:R2(z.v*M[1])});
+		const names=NM311[T.type].split("|").filter(x=>!used.has(x)),nm=names.length?pick(names,"nm"):pick(NM311[T.type].split("|"),"nm")+", once more";used.add(nm);
+		const D=HS92.filter(x=>x.type===T.type&&!x.away&&x.dist).map(x=>x.dist),e={id:`h311_${n}_${T.i==null?0:T.i}`,b,n:nm,h,lv,s,lt,x:Math.floor(f("tx")*TX311[h].length),iN,city:T.city,away:T.away,dist:T.away?"":pick(D,"d")||T.dist,d:day,f:T.id};V.hs.push(e);out.push(e);});
+	while(V.hs.filter(e=>!e.dn).length>V311.open){const e=V.hs.find(x=>!x.dn&&!planOf92(x.id)&&!out.includes(x));if(!e)break;V.hs.splice(V.hs.indexOf(e),1);}
+	const live=new Set((G.v92.done||[]).map(x=>x.t).concat(T.id));V.hs=V.hs.filter(e=>!e.dn||live.has(e.id));SY311=null;syn311();return out.map(e=>HSBY92[e.id]).filter(Boolean);}
+{const _r=risk92;risk92=function(T){const o=_r.apply(this,arguments);if(!T||!T.lv311)return o;const R=o.R.concat([["🔥 Harder than the last one",T.lv311*V311.hard]]);return Object.assign({},o,{R,v:clamp(Math.round(R.reduce((s,x)=>s+x[1],0)),5,95)});};}
+{const _e=esc92;esc92=function(T,p,mode){const o=_e.apply(this,arguments);if(!T||!T.lv311||mode==="hide")return o;const R=o.R.concat([["🔥 Harder than the last one",T.lv311*V311.esc]]);return Object.assign({},o,{R,v:clamp(Math.round(R.reduce((s,x)=>s+x[1],0)),5,95)});};}
+{const _p=pool94;pool94=function(k){const L=_p.apply(this,arguments);return k==="r"||k==="j"?L:open311().concat(L);};}
+const tag311=T=>T&&T.n311?`<s class="nw311 ${T.h311?"hd":""}">${T.h311?"HARDER":"NEW"}</s>`:"";
+{const _r=row94;row94=function(k,T){const h=_r.apply(this,arguments);return T&&T.n311?h.replace(/<\/b>/,tag311(T)+"</b>"):h;};}
+{const _r=right94;right94=function(k){const h=_r.apply(this,arguments);if(k==="r"||k==="j")return h;const L=open311().filter(T=>!planOf92(T.id)).reverse();if(!L.length)return h;return h.replace("<h5>✔ DONE",`<h5>✨ NEW · ${L.length}</h5><div class="jl94 nj311">${L.slice(0,6).map(T=>{const S=stat94(T);return `<button class="jb94" data-gt311="${T.id}"><span>${T.ic}</span><b>${esc(T.n)}</b><i>${T.h311?"🔥 ":""}🎯 ${S.lk.length?"🔒":S.ch+"%"} · 💰 ~${bigMoney(S.mid)}</i></button>`;}).join("")}</div><h5>✔ DONE`);};}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-gt311],[data-nj311],[data-kc311],[data-ev311],[data-hl311]");if(!b||!G||MAPWIN)return;const D=b.dataset;
+	if(D.gt311){ui94("h").t=D.gt311;rd92();return;}
+	if(D.ev311){plant92(D.ev311);return;}
+	if(D.hl311){const L=v92Fix().hold.filter(i=>i.pid===D.hl311).map(i=>i.id);if(L.length)fence92(L);return;}
+	if(D.kc311){const x=doneOf311(D.kc311),t=save311(x);if(t){toast("👥 "+t.n+" stays together, with everything they brought home.");rp308Raw(x.t+"|"+x.d);}return;}
+	const [id,pid]=D.nj311.split("|"),T=HSBY92[id],x=doneOf311(pid);if(!T)return;const lk=lock92(T);if(lk.length){toast("🔒 "+lk[0]);return;}if(!planOf92(id))plan92(id);const p=planOf92(id);if(!p)return;
+	if(p.st==="plan"&&x&&!p.crew.some(Boolean)&&x.su){const t=x.tm&&team262(x.tm),r=use262(T,p,t||x.su);if(!t){p.tm262="";p.lc311=x.pid;}toast(say262(t||{n:"The same crew"},r));}
+	STK32.length=0;$("#modal").classList.remove("on");open94(id);rd92();});
+const WHAT311={leave:["🅿️","left behind"],burn:["🔥","burned"],hide:["🏚️","hidden, ours to use"]};
+const kn311=k=>{const P=PRODUCTS.find(x=>x.id===k);return P?["💊",P.n,1]:FENCE92[k]?[FENCE92[k][0],FENCE92[k][1],0]:["📦",k,0];};
+function haul311(x){const r=x.r,M=new Map(),at=k=>{if(!M.has(k))M.set(k,{k,kg:0,v:0,kp:0,sk:0,sv:0,wk:0,wv:0,we:0});return M.get(k);};
+	if(!r){(x.ln||[]).forEach(l=>{const re=/(\d+) kg ([a-z]+)/g;let m;while(/wait in the haul room/.test(l)&&(m=re.exec(l)))at(m[2]).kg+=+m[1];});return [...M.values()];}
+	r.it.forEach(i=>{const a=at(i[0]);a.kg+=i[1];a.v+=i[2];});r.sl.forEach(i=>{const a=at(i[0]);a.sk+=i[1];a.sv+=i[2];});r.kp.forEach(i=>{at(i[0]).kp+=i[1];});
+	((G.v92||{}).hold||[]).forEach(i=>{if(i.pid!==x.pid)return;const a=at(i.k==="d"?i.prod:i.k);a.wk+=i.kg||0;a.wv+=i.v;a.we+=Math.round(i.v*(1-cutOf92(i))*V311.store);});return [...M.values()];}
+function sum311(x){const L=haul311(x),r=x.r,D=L.filter(a=>kn311(a.k)[2]),kg=D.reduce((s,a)=>s+a.kg,0),sold=L.reduce((s,a)=>s+a.sv,0),wait=L.reduce((s,a)=>s+a.we,0);return {L,D,kg,sold,wait,n:r?r.cash+sold-r.cost:x.got||0};}
+const kg311=v=>num(Math.round(v))+" kg";
+function chance311(x,y){const r=x.r||{ch:x.risk!=null?100-x.risk:null},ok=x.res==="ok",esc_=x.res==="esc",A=[],tip=R=>(R||[]).map(z=>z[0]+": "+(z[1]>0?"+":"")+z[1]).join("\n"),add=(ic,n,v,o,c,t)=>{if(v!=null)A.push([ic,n,v,o,c,t]);};
+	add("🎯","THE JOB",r.ch,ok?"✔ went right":x.res==="nerve"?"never started":"✘ the alarm went",ok?"ok":x.res==="nerve"?"":"bad",tip(r.rr)&&"What moved the risk\n"+tip(r.rr));
+	add("😰","THEIR NERVES",r.nv,x.res==="nerve"?"✘ broke":"✔ held",x.res==="nerve"?"bad":"ok",tip(r.nr));
+	add("🚔","COPS TOO LATE",r.co,ok||x.res==="nerve"?"not called":r.chs?"✘ in time":"✔ too late",ok||x.res==="nerve"?"":r.chs?"bad":"ok",tip(r.cc));
+	add("🏃","ESCAPE",r.es,ok||x.res==="nerve"?"not needed":esc_?"✔ got away":x.res==="gang"?"✘ beaten":"✘ caught",ok||x.res==="nerve"?"":esc_?"ok":"bad",tip(r.er));
+	add("🕶️","THEY DO NOT KNOW",r.kn,y?y.know?"✘ they know":"✔ no idea":"—",y?y.know?"bad":"ok":"",tip(r.kr));
+	if(r.mk){add("🕊️","NOBODY HURT",r.hu,r.mk[0]?"✔ nobody":"✘ blood",r.mk[0]?"ok":"bad");add("👁️","NOBODY SAW",r.sw,r.mk[1]?"✔ nobody":"✘ a witness",r.mk[1]?"ok":"bad");}
+	return A;}
+rp308Raw=function(k){const i=k.lastIndexOf("|"),t=k.slice(0,i),d=+k.slice(i+1);v92Fix();const x=((G.v92||{}).done||[]).find(z=>z.t===t&&z.d===d),T=HSBY92[t];if(!x||!T)return;const [ic,c,w]=res94(x),y=((G.v94||{}).done||[]).find(z=>z.t===t&&z.d===d),won=x.res==="ok"||x.res==="esc",h=((G.v93||{}).hs||[]).find(z=>z.t===t&&z.d===d),r=x.r,pl=place92(T),pic=(T.raid?"m_raid_":"m_heist_")+(won?"win":"lost"),S=sum311(x);
+	const RO=r?r.ro:(x.pp||(h&&h.ppl)||[]).map(n=>[n,"",""]),ln=x.ln||(((G.alerts||[]).find(a=>a.d===d&&(a.title||"").endsWith(T.n))||{}).lines||[]),L=ln.map(l=>String(l).replace(/<[^>]+>/g,"")).filter(l=>!/^Risk was|in cash; the crew took|wait in the haul room|know it was us|NOBODY (HURT|SAW)|^🧾 Kept|^🔥 Harder:|^✨ New:|was caught:|^No marks/.test(l));
+	const st=n=>(x.lo||[]).includes(n)?["☠ dead","bad"]:(x.ca||[]).includes(n)?["⛓️ caught","bad"]:(x.hu||[]).includes(n)?["🚑 hurt","mid"]:["✔ home","ok"];
+	const role=q=>q[1]==="job"?["❔",q[2]]:q[1]==="driver"?["🚗","Driver"+(q[2]?" · "+q[2].replace(/^\S+ /,""):"")]:HROLE[q[1]]?[HROLE[q[1]].ic,HROLE[q[1]].n]:["",""];
+	const mr=(a,b,v,cl,tp)=>`<div class="mr311 ${cl||""}"${tp?` data-tip="${esc(tp)}"`:""}><i>${a}</i><span>${b}</span><b>${v}</b></div>`,V=v92Fix(),W=S.L.some(a=>a.wk||a.wv),evs=r?r.ev:[],C=chance311(x,y);
+	const eS=id=>{if((V.ev||[]).some(e=>e.id===id))return ["ours","ok",1];const q=(V.evlog||[]).find(e=>e.id===id);return !q?["destroyed","mid"]:q.ok===1?["planted on "+short22(q.who),"ok"]:q.ok===-1?["found by the police","bad"]:["did not hold","bad"];};
+	const left=[];if(r&&won){if(r.aft==="leave"&&r.veh.length)left.push("🚗 The cars");if(r.dump)left.push("🧰 The gear");if(r.mk&&!r.mk[1])left.push("👁️ A witness");if(r.mk&&!r.mk[0])left.push("🩸 Blood");}if(r&&x.res==="caught")left.push("⛓️ Our people, with everything on them");(r?r.cs:[]).forEach(z=>left.push("📂 "+z));
+	const TH=(n,l)=>`<th${n?' class="n"':""}>${l}</th>`,cell=(v,f,cl)=>`<td class="n ${v?cl||"":"o"}">${v?f(v):"—"}</td>`;
+	const NW=(r?r.nw:[]).map(id=>[HSBY92[id],((G.v311||{}).hs||[]).find(e=>e.id===id)]).filter(z=>z[0]),tm=x.tm&&team262(x.tm);
+	const HP=L.length?`<section><h4>📜 WHAT HAPPENED</h4><ul class="wh311">${L.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></section>`:"";
+	pop62("rp308:"+k,{ic:won?"🏆":ic,kick:(T.jail?"BREAKOUT":T.raid?"RAID":"HEIST")+" REPORT · "+fmtDate(d,1).toUpperCase(),title:esc(T.n),w:2240,cls:"rp308 rj311 "+(won?"w":"l"),
+		body:`<div class="gr311"><div class="lf311"><div class="tp311" style="background-image:linear-gradient(90deg,#120806ee,#12080688 45%,#12080622),url(${pic285(pic)})"><b class="${c==="ok"?"ok":c==="wat"?"mid":"bad"}">${ic} ${cap263(w)}</b><span>📍 ${esc(pl.n+(pl.street?", "+pl.street:""))}</span></div>
+			<div class="tw311"><section><h4>💰 THE MONEY</h4>${r?mr("💵","Cash, after the shares",(r.cash<0?"−":"+")+money(Math.abs(r.cash)),r.cash<0?"dn":"up")+mr("🏷️","Fenced",S.sold?"+"+money(S.sold):"$0",S.sold?"up":"")+mr("💸","The job cost","−"+money(r.cost),"dn",(r.cr||[]).map(z=>z[0]+": "+money(z[1])).join("\n")):mr("💵","Taken",money(x.got||0),"up")}${W?mr("⏳","Still to sell","~"+money(S.wait),"mid","What the goods in the haul room bring at the usual fence."):""}</section>
+			<section><h4>📦 THE HAUL${W?`<button class="btn gold" data-hl311="${esc(x.pid)}">FENCE OR KEEP</button>`:""}</h4>${S.L.length?`<table class="t hl311"><tr>${TH(0,"WHAT")+TH(1,"TAKEN")+TH(1,"KEPT")+TH(1,"FENCED")+TH(1,"PAID")+TH(1,"IN THE ROOM")}</tr>${S.L.map(a=>{const N=kn311(a.k),f=N[2]?kg311:z=>money(z);return `<tr><td>${N[0]} ${esc(N[1])}</td>${cell(N[2]?a.kg:a.v,f,"g")}${N[2]?cell(a.kp,kg311):cell(0)}${N[2]?cell(a.sk,kg311):cell(a.sv?1:0,()=>"✔")}${cell(a.sv,money,"y")}${N[2]?cell(a.wk,kg311):cell(a.wv,money)}</tr>`;}).join("")}</table>`:`<div class="no311">None</div>`}</section></div>
+			<section><h4>👥 THE CREW <u>${RO.length}</u></h4><div class="cr311${RO.length>10?"":" few311"}" style="--n:${RO.length>10?5:Math.max(1,RO.length>4?Math.ceil(RO.length/2):RO.length)}">${RO.map(q=>{const s=st(q[0]),g=role(q);return `<button class="cw311 ${s[1]}" data-p24="${esc(q[0])}" data-tip="${esc(q[0])}"><span class="pf267">${face75(q[0])}</span><b>${esc(short22(q[0]))}</b>${g[1]?`<i>${g[0]} ${esc(g[1])}</i>`:""}<small class="${s[1]}">${s[0]}</small></button>`;}).join("")||`<div class="no311">None</div>`}</div></section>
+			${r?`<div class="tw311 th"><section><h4>🚐 THE CARS</h4><div class="ck311 nogrow267">${r.veh.map(v=>`<span class="th311 nogrow267">${v[0]} ${esc(one311(v[1],v[2]))}${v[2]>1?` <b>× ${v[2]}</b>`:""}</span>`).join("")}<span class="th311 nogrow267 ${r.aft==="hide"&&won?"ok":"no"}">${x.res==="caught"?"🚓 taken by the police":x.res==="nerve"?"🏠 back home":WHAT311[r.aft].join(" ")}</span></div>${Object.keys(r.us).length+Object.keys(r.lo).length?`<h4 class="s311">USED UP OR LOST</h4><div class="ck311 nogrow267">${chips311(r.lo,"bad",5)+chips311(Object.fromEntries(Object.entries(r.us).filter(z=>z[0][0]!=="v")),"no",5)||`<span class="th311 nogrow267 no">Only the cars</span>`}</div>`:""}</section>
+			<section><h4>🎒 THE CREW KEEPS</h4><div class="ck311 nogrow267">${chips311(r.kk,"ok",8)||`<span class="th311 nogrow267 no">None</span>`}</div></section></div>`:""}${NW.length?HP:""}</div>
+		<div class="rt311"><section><h4>🎯 OUR CHANCES</h4>${r&&r.rg?`<div class="ch311"><i>💰</i><span>EXPECTED</span><b>${bigMoney(r.rg[0])} – ${bigMoney(r.rg[1])}</b><em class="${x.got>(r.rg[0]+r.rg[1])/2?"ok":x.got?"mid":"bad"}">${x.got?"got "+bigMoney(x.got):"nothing"}</em></div>`:r&&x.got?`<div class="ch311"><i>💰</i><span>TAKEN</span><b>${money(x.got)}</b><em></em></div>`:""}${C.map(z=>`<div class="ch311"${z[5]?` data-tip="${esc(z[5])}"`:""}><i>${z[0]}</i><span>${z[1]}</span><b class="${z[2]>=70?"ok":z[2]>=45?"mid":"bad"}">${z[2]}%</b><em class="${z[4]}">${z[3]}</em></div>`).join("")||`<div class="no311">None</div>`}</section>
+			<section class="e2311 nogrow267"><div><h4>🧾 EVIDENCE WE KEEP</h4><div class="ev311 nogrow267">${evs.map(e=>{const s=eS(e[0]);return `<div class="er311"><span data-tip="${esc(e[3])}">${e[1]} ${esc(e[2])}</span>${s[2]?`<button class="btn gold" data-ev311="${esc(e[0])}">PLANT</button>`:`<em class="${s[1]}">${esc(s[0])}</em>`}</div>`;}).join("")||`<div class="no311">None</div>`}</div></div><div><h4>🔎 THE POLICE HAVE</h4><div class="ck311 nogrow267">${left.map(z=>`<span class="th311 nogrow267 bad">${esc(z)}</span>`).join("")||`<span class="th311 nogrow267 ok">✔ Nothing</span>`}</div></div></section>
+			${NW.length?`<section><h4>✨ NEW JOBS</h4><div class="nj311">${NW.map(([X,e])=>{const Q=stat94(X),pl2=planOf92(X.id);return `<button class="nb311 ${X.h311?"hd":""}" ${e&&e.dn?"disabled":`data-nj311="${esc(X.id)}|${esc(x.pid)}"`} data-tip="${esc(X.txt)}"><em>${X.h311?"🔥 HARDER":"✨ THE SAME LEVEL"}</em><b>${esc(X.n)}</b><span>🎯 ${Q.lk.length&&!(e&&e.dn)?"🔒":Q.ch+"%"}</span><span>💰 ~${bigMoney(Q.mid)}</span><u>${e&&e.dn?"✔ DONE":pl2?"OPEN THE PLAN":"👥 WITH THIS CREW"}</u></button>`;}).join("")}</div></section>`:""}
+			${NW.length?"":HP}</div></div>`,
+		foot:`<div class="to311"><div class="g"><span>TOTAL PROFIT</span><b class="${S.n<0?"bad":""}">${S.n<0?"−":""}${money(Math.abs(S.n))}</b>${W?`<i>+ ~${money(S.wait)} to sell</i>`:""}</div><div class="d"><span>TOTAL DRUGS</span><b>${S.kg?kg311(S.kg):"None"}</b>${S.D.length>1?`<i>${S.D.map(a=>kg311(a.kg)+" "+esc(kn311(a.k)[1])).join(" · ")}</i>`:S.D.length?`<i>${esc(kn311(S.D[0].k)[1])}</i>`:""}</div></div>`+(x.su&&!tm&&x.res!=="caught"?`<button class="buy g" data-kc311="${esc(x.pid)}">💾 KEEP THIS CREW</button>`:tm?`<span class="tm311">👥 ${esc(tm.n)}</span>`:"")+btn62("CLOSE","","alC308")});
+	const b=$("#alC308");if(b)b.onclick=()=>{const q=$("#modal #alClose")||$("#modal .hd62 .x33");if(q&&q!==b)q.click();else $("#modal").classList.remove("on");};};
+V111.noz+=",.rj311";
+TUTOR["main|The plan board"]=(TUTOR["main|The plan board"]||"")+"\n\nEXTRAS: $ is cheap and works half, $$ is the normal one, $$$ costs three times as much and works better. A hacker, a safecracker and a lookout keep the police away longer, and count double for the extras that carry their sign. 🎒 ours: this crew has it from an earlier job and pays nothing for it.";
+/* ===================== end v311 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -62551,9 +62689,6 @@ body.v47 .view.page .lc-header .sec102>.tg26.rt308:not(#_){flex:1 1 auto!importa
 .rp117d>summary{display:flex;align-items:center;gap:var(--s2);list-style:none;cursor:pointer}.rp117d>summary::-webkit-details-marker{display:none}.rp117d>summary::before{content:"▸";font-size:calc(22px);color:#e2c271}.rp117d[open]>summary::before{content:"▾"}
 .rt94 .dn94:not(#_){grid-template-columns:auto minmax(0,1fr) auto;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted var(--l0);border-radius:0;color:inherit;font:inherit;cursor:pointer;gap:0 var(--s2)}
 .rt94 .dn94:hover{background:#d9b25a1f}.rt94 .dn94 b{grid-column:2/4;white-space:normal}.rt94 .dn94 i{grid-column:2}.rt94 .dn94 em{grid-column:3}
-.rp308 .cd283:not(#_){grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}#modal .rp308 .cd283>div>b{font-size:calc(28px)}.rp308 .cd283 b.up{color:#8fd18a}.rp308 .cd283 b.dn{color:#ff9a86}
-.pp308{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s3);--t267:130px}.pp308 .pw267 small.ok{color:#8fd18a}.pp308 .pw267 small.mid{color:#f0c14b}.pp308 .pw267 small.bad{color:#ff8f80}
-.ex308{font-size:calc(20px)}
 #modal button.wn307{width:100%;border:1px solid var(--l3);border-left-width:6px;text-align:left;cursor:pointer;color:inherit}#modal button.wn307:hover{background:#e6c98a3d}#modal button.wn307.on{border-color:#8fd18a;background:#6fae5a33}#modal button.wn307 em{font-weight:700}#modal button.wn307.on em{color:#cfe3a8}#modal button.wn307 i{font-style:normal;color:#fff0d0}
 .wh308{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:var(--s3);align-items:center;margin-bottom:var(--s3)}.wh308 b{font-size:calc(24px);color:#fff0d0}.wh308 small{color:#e6d3a4;font-size:calc(18px)}
 .wl308{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s3)}
@@ -62569,7 +62704,7 @@ body.v47 .view.page .lc-header .sec102>.tg26.rt308:not(#_){flex:1 1 auto!importa
 /* end v308 css */
 /* v309: more for a job */
 #modal .ov100.o309{left:0;right:0;top:0;bottom:0;max-height:none}
-.o309 .oc100{flex:1}.o309 .ad309{flex:1}.o309 .g309{flex:1 1 auto;grid-auto-rows:minmax(0,1fr);max-height:calc(138px)}
+.o309 .oc100{flex:1}.o309 .ad309{flex:1}.o309 .g309{flex:1 1 auto;grid-auto-rows:minmax(0,1fr);max-height:calc(156px)}
 .c92>i{display:block;margin-top:var(--s0);font-style:normal;font-size:calc(16px);color:#e9cf8f}.c92.on>i:not(#_){color:#fff4d6}.c92.by309{border-style:dashed}
 .o309 .rw92 .c92{font-size:calc(17px);text-align:left}
 .o309 .eq309{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1) var(--s2);margin:0}.o309 .eq309 .lb92{grid-column:1/-1;width:auto;font-size:calc(17px)}.o309 .eq309 .btn{align-self:center}
@@ -62606,6 +62741,39 @@ body.v47 .view.page .lc-header .sec102>.tg26.rt308:not(#_){flex:1 1 auto!importa
 .tr310{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s4);--t267:130px;padding:var(--s3) 0}.tr310+.tr310{border-top:1px solid var(--l2)}.tr310 .un .pf267{filter:grayscale(1) brightness(.5)}.tr310 .un b{color:#a8987a}.tr310 .kn .pf267{border-color:var(--l6)}.tr310 .pw267{width:130px}
 @media (prefers-reduced-motion:reduce){.at310,.gb310 button,.gt310{transition:none}}
 /* end v310 css */
+/* v311: the job report */
+.gr311{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--s3);align-items:start}
+.lf311,.rt311{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.rj311 section{padding:var(--s2) var(--s3);border:1px solid var(--l1);border-radius:var(--r2);background:#0004;min-width:0}
+#modal .rj311 h4:not(#_){display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s2);font:700 calc(19px) Georgia,serif;letter-spacing:.06em;color:#f0cf7a}#modal .rj311 h4 u{text-decoration:none;color:#fff0d0}#modal .rj311 h4 .btn{margin-left:auto}#modal .rj311 h4.s311:not(#_){margin-top:var(--s3)}
+.rj311 .ok{color:#8fd18a}.rj311 .mid{color:#f0c14b}.rj311 .bad{color:#ff8f80}
+.tp311{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:58px;padding:var(--s2) var(--s4);border:1px solid var(--l2);border-radius:var(--r2);background-size:cover;background-position:center 35%}
+.tp311 b{font-size:calc(30px);text-shadow:0 2px 6px #000}.tp311 span{font-size:calc(20px);color:#fff0d0;text-shadow:0 1px 4px #000}
+.tw311{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:var(--s3)}
+.mr311{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:var(--s2);align-items:baseline;padding:0;border-bottom:1px dotted var(--l0);font-size:calc(19px);color:#eadbbb}.mr311:last-child{border:0}.mr311 i{font-style:normal}.mr311 b{font-size:calc(25px);white-space:nowrap}.mr311.up b{color:#8fd18a}.mr311.dn b{color:#ff9a86}.mr311.mid b{color:#f0c14b}
+#modal .hl311:not(#_){width:100%;margin:0;font-size:calc(19px)}#modal .hl311 td{white-space:nowrap}#modal .hl311 .n{text-align:right}#modal .hl311 td.g{color:#8fd18a;font-weight:700}#modal .hl311 td.y{color:#f0cf7a;font-weight:700}#modal .hl311 td.o{opacity:.4}
+.no311{font-size:calc(24px);color:#cdb98a}
+.cr311{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--s2)}
+#modal .cw311:not(#_){display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 var(--s2);align-items:center;align-content:center;padding:var(--s1) var(--s2);border:1px solid var(--l2);border-left:5px solid #8fd18a;border-radius:var(--r2);background:#1a0f08aa;color:#eadbbb;font:calc(17px) Georgia,serif;text-align:left;cursor:pointer;min-width:0}
+#modal .cw311>small.ok{color:#8fd18a}#modal .cw311>small.mid{color:#f0c14b}#modal .cw311>small.bad{color:#ff8f80}#modal .cw311>i{color:#eadbbb}#modal .cw311.mid:not(#_){border-left-color:#f0c14b}#modal .cw311.bad:not(#_){border-left-color:#ff6d5a}#modal .cw311:hover{border-color:var(--l6)}
+.cw311 .pf267:not(#_){grid-row:1/4;width:56px;height:68px;margin:0}.cw311 b{font-size:calc(19px);color:#fff0d0;line-height:1.15}.cw311 i{font-style:normal;line-height:1.2}.cw311 small{font-size:calc(17px)}
+.ck311{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2)}
+.th311{padding:var(--s1) var(--s2);border:1px solid var(--l1);border-radius:var(--r1);background:#0005;font-size:calc(18px);color:#eadbbb}.th311.ok{border-color:#5d8f4a;color:#cfe8b8}.th311.no{opacity:.65}.th311.bad{border-color:#a2493b;color:#ffc4b8}
+.ch311{display:grid;grid-template-columns:30px minmax(0,1fr) auto minmax(140px,auto);gap:var(--s2);align-items:baseline;padding:var(--s0) 0;border-bottom:1px dotted var(--l0);font-size:calc(18px);color:#eadbbb}.ch311:last-child{border:0}.ch311 i,.ch311 em{font-style:normal}.ch311 em{text-align:right;font-weight:700}.ch311 b{font-size:calc(25px);white-space:nowrap}
+.er311{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2);align-items:center;font-size:calc(19px);padding:var(--s1) 0}.er311 em{font-style:normal;font-weight:700}
+.ls262 h4{margin:var(--s3) 0 var(--s2);font:700 calc(19px) Georgia,serif;letter-spacing:.06em}
+.e2311{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s4)}
+.rt311 .nj311{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+#modal .nb311{display:grid;grid-template-columns:1fr auto;gap:var(--s1) var(--s2);padding:var(--s2) var(--s3);border:2px solid #5d8f4a;border-radius:var(--r2);background:linear-gradient(180deg,#22341a,#121b0c);color:#fff0d0;font:calc(20px) Georgia,serif;text-align:left;cursor:pointer;transition:transform .16s;min-width:0}
+#modal .nb311.hd{border-color:#b4552f;background:linear-gradient(180deg,#43200f,#1f0e07)}#modal .nb311:hover:not(:disabled){transform:translateY(-3px)}#modal .nb311:disabled{opacity:.6;cursor:default}
+.nb311 em,.nb311 b,.nb311 u{grid-column:1/-1}.nb311 em{font-style:normal;font-size:calc(17px);letter-spacing:.06em;color:#bfe5a0}.nb311.hd em{color:#ffb98f}.nb311 b{font-size:calc(21px)}.nb311 u{text-decoration:none;font-weight:700;color:#f0cf7a}
+.wh311{margin:0;padding-left:var(--s4);font-size:calc(18px);color:#eadbbb}.wh311 li{margin:var(--s1) 0}
+#modal .pop.rj311>.ft62:not(#_):not(#_){background:var(--b0)!important}
+.to311{flex:1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--s5);padding-right:var(--s4)}.to311>div{display:flex;align-items:baseline;gap:var(--s2)}.to311 span{font-size:calc(19px);letter-spacing:.08em;color:#eadbbb}.to311 b{font-size:calc(38px);line-height:1;white-space:nowrap}.to311 .g b{color:#f5cf6b;text-shadow:0 0 14px #f5cf6b55}.to311 .g b.bad{color:#ff8f80;text-shadow:none}.to311 .d b{color:#8fe07f;text-shadow:0 0 14px #8fe07f44}.to311 i{font-style:normal;font-size:calc(19px);color:#d9c79a}.tm311{font-size:calc(20px);color:#cfe8b8;align-self:center}
+#modal .qs311:not(#_){display:flex!important;flex-wrap:nowrap;grid-column:1/-1;gap:var(--s1);margin-top:var(--s1);width:auto}#modal .qs311 s:not(#_){white-space:nowrap;opacity:1;text-decoration:none;padding:var(--s0) var(--s2);border:1px solid var(--l2);border-radius:var(--r1);background:#0007;color:#d9c79a;font-size:calc(17px)}#modal .qs311 s.on:not(#_):not(#_){background:#e2c271;color:#1d110a;font-weight:700}.qs311 s:hover{border-color:var(--l6)}
+.ow311{color:#bfe5a0}
+.nw311{text-decoration:none;font-size:.72em;vertical-align:middle;letter-spacing:.04em;font-weight:700;padding:0 var(--s2);border-radius:var(--r1);background:#3b6b2a;color:#fff;margin-left:var(--s2)}.nw311.hd{background:#a2431f}
+/* end v311 css */
 </style>
 </body>
 </html>
