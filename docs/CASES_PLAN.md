@@ -2,7 +2,7 @@
 
 Session 123, 29 December 2026. His words: "look over the blackmail, the bribing and gifts (and the rewards of loyalty, reputation and likeness we get from them) look at the cases how they get build, if enough things can lead to cases and can develop them but if we have enough ways to manipulate them meanwile also. what we really should have to protect ourself preventive and when we know about a developing case."
 
-Read in the code, not measured in play. **[DECIDED, 29 December 2026: "the blackmail thing is also good"; built in v321 and v322, lists in `docs/STARS_PLAN.md` › 0.]** Fixed in v316: dirty support in the FLIP window counted six times in the trail instead of 2.5.
+Read in the code, not measured in play. **[DECIDED, 29 December 2026: "the blackmail thing is also good"; built in v322 and v323, lists in `docs/STARS_PLAN.md` › 0.]** Fixed in v316: dirty support in the FLIP window counted six times in the trail instead of 2.5.
 
 ## A. What there is now
 

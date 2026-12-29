@@ -23,19 +23,29 @@ A whole career in the game (ten to fifteen years), songs that hold at least this
 
 An artist makes about eight records a year, too few for this. In real life the songs of an album earn medals too, so in v317 every song on an album counts by itself, next to the album.
 
-### Session 1, v317: records and awards
-- [ ] One count of sales for level, medal and money; plays, downloads and sales kept for each record
-- [ ] The day of gold, platinum and diamond kept; several times platinum shown (3x platinum)
-- [ ] Songs of an album earn their own medals
-- [ ] Followers slow down from 100M, 550M and more only for a real global star
-- [ ] The measure above, proved by a run of fifteen years with labels of different size
-- [ ] A medal gives followers, mood, plays, dearer shows and partners
-- [ ] A bar to the next medal, with the weeks it takes at this speed
-- [ ] Six pushes for a record that is out: remix, second video, dance, radio, golden edition, film
-- [ ] The Golden Mic becomes a night of about ten huge awards, so a legend can reach 25 to 35
-- [ ] Race to number one: one week against a rival's song
-- [ ] The rival stars get medals and awards by the same measure
-- [ ] Old saves: medals already won stay; new ones follow the new count
+### Session 1, v317: records and awards (BUILT, 29 December 2026; `tools/tests/v317.js`)
+- [x] One count of sales for level, medal and money; plays, downloads and sales kept for each record
+- [x] The day of gold, platinum and diamond kept; several times platinum shown (3x platinum)
+- [x] Songs of an album earn their own medals
+- [x] Followers slow down from 100M, 550M and more only for a real global star
+- [x] The measure above, proved by a run of fifteen years with labels of different size
+- [x] A medal gives followers, mood, plays, dearer shows and partners
+- [x] A bar to the next medal, with the weeks it takes at this speed
+- [x] Six pushes for a record that is out: remix, second video, dance, radio, golden edition, film
+- [x] The Golden Mic becomes a night of about ten huge awards, so a legend can reach 25 to 35
+- [x] Race to number one: one week against a rival's song
+- [x] The rival stars get medals and awards by the same measure
+- [x] Old saves: medals already won stay; new ones follow the new count
+
+Measured with the real game code, fifteen years, four artists a run (at least this medal; awards = huge ones):
+
+| Our team | Followers at the end | Gold | Platinum | Diamond | Huge |
+|-|-|-|-|-|-|
+| 5 stars | 290M to 692M | 100 to 134 | 39 to 96 | 6 to 21 | 16 to 28 |
+| 4 stars | 79M to 122M | 23 to 48 | 12 to 30 | 0 to 2 | 6 to 24 |
+| 3 stars | 37M to 41M | 10 to 14 | 3 to 10 | 0 | 2 to 7 |
+
+A three-star team stays under the 25 gold of a Superstar: its followers come more easily than its hits.
 
 ### Session 2, v318: the page and the past of an artist
 - [ ] STORY, FAMILY TREE, ARTISTIC INFO under each other; the tree is a title without portraits, a click opens it
@@ -71,14 +81,29 @@ An artist makes about eight records a year, too few for this. In real life the s
 - [ ] One queue with the asks and the small events, never two on a day
 - [ ] A corner or house keeps its own small history on its page
 
-### Session 5, v321: cases, how they start and how we are safe (`docs/CASES_PLAN.md` 1, 2, 3, 4, 6)
+### Session 5, v321: the last pictures, and a family tree for everybody in every city (added 29 December 2026)
+
+His words: "These are the last gang leader pics and the pop up pics. Implement them later as part after 320 (so 321 ...)" and "i want that all the people in cities outside of la also have family trees (from small to large like we have in la (of course more have small family and ties in italy like grandparents in italy or a parent of the two in italy and family trees can have deceased people also (all over the file)".
+
+The pictures are kept, checked and unused, in `images/incoming_v321/` (move them with `git mv`, the folder goes when it is empty).
+
+- [ ] The last 203 gang leader portraits (351 to 450, 495 to 555, 556 to 598) into `images/people/`; then `tools/faces.js`, `tools/pictures.py`, `tools/gang_prompts.py`
+- [ ] The 106 pop-up pictures (group 20, 388 to 409) into `images/banners/`, each on its own pop-up
+- [ ] The families of the parish in the 93 open cities outside Los Angeles get a real family tree, from small (a couple, a widow with a son) to large (three generations), like the 14 of Los Angeles
+- [ ] Ties abroad: grandparents in Italy, or one of the two parents in Italy; elsewhere the old country that fits the family
+- [ ] The dead stand in a tree too, with their years, in every tree of the game
+- [ ] Ages that fit, both sides of a tie, nobody renamed (`same25.js` 0), minors only as family
+- [ ] A click on the family opens the tree, a click on a name the person
+- [ ] `docs/CHURCHES.md` and the parish picture prompts written anew where people came in
+
+### Session 6, v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md` 1, 2, 3, 4, 6)
 - [ ] Hidden files, heard of through a source
 - [ ] The early warning line: who watches what, which hole is open
 - [ ] Protection by levels, paid by the month
 - [ ] More that leads to a case
 - [ ] Why it grew this week, and who may talk
 
-### Session 6, v322: cases, how we fight them, and fair rewards (`docs/CASES_PLAN.md` 5, 7, 8, 9, 10, 11)
+### Session 7, v323: cases, how we fight them, and fair rewards (`docs/CASES_PLAN.md` 5, 7, 8, 9, 10, 11)
 - [ ] Ways to work on a witness, a paper, a phone, a detective, a judge
 - [ ] A plea sends somebody inside
 - [ ] Respect, Image and Fear for winning people, turned round when it comes out

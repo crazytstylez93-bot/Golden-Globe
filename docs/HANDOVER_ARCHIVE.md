@@ -1078,3 +1078,9 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v299 — small faults and speed:** pages open two to six times faster; no CSS rule with `:has()` on a general element.
 
 **v300 — paying with dirty money:** the deal sheet with the bar clean / dirty, the chance to be found out, nine ways to hide it, the list under Dirty Cash (`python3 tools/codemap.py v300`).
+
+## Moved from HANDOVER.md with v317 (2026-12-29)
+
+**v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
+
+**v237 to v244 (Session 117):** the gangs and the table (v243), they come for us (v244), emblems, the branches (profit by place, campaigns, specialities, seasons, one window for every building, the city map and rival brands), raids and heists that pay — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v238` and so on.

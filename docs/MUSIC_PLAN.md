@@ -8,6 +8,10 @@ The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word f
 
 **The order and the version numbers.** The plan says v281 to v284; those exist now. War: v285, v286. Music: session 1 = **v287**, 2 = **v288**, 3 = **v290**, 4 = **v291** (v289 became the text that reads left to right). **[Superseded 28 December 2026, his yes to the artist plan:** four sessions: **v290** making music and the money (built), **v291** fame and the contract, **v292** the stage, **v293** the empire and the street; "we only merge after the full finish".**]**
 
+### 0.0i Built in v317 (records and awards; the plan and the measure: `docs/STARS_PLAN.md` › 0)
+
+One count of sales (1,500 plays of a song, 5,000 of an album), the day of every medal, 3× platinum, medals for the songs of an album, followers that slow down, six pushes for a record that is out, the race to number one, ten huge awards on the Golden Night, medals and awards for the rival stars, the Top 20 of all time. It supersedes the counts of 0.0b to 0.0d.
+
 ### 0.0 Built in v287 (session 1)
 
 The holding with its six branches, two sizes in one branch, the club chooser (six cards), the focus genres on the contract, the signature holding, "＋ more", the old Atelier and statue shop moved over, 800 people, the page Public Stars, the 20 rival labels, the music map as a lookup. How: `python3 tools/codemap.py v287`.

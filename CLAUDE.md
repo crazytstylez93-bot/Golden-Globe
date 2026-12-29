@@ -1,12 +1,12 @@
 # Golden Globe: crime empire game
 
-A single-file HTML game: from a small-time hustler in South Los Angeles to a global cartel. You play Luis Virelli. **Bone 17** is the street arm and **La Cattedrale** is the cartel it answers to: two organisations. **Virelli Cultural Holdings** is the legal face.
+A single-file HTML game: from a small-time hustler in South Los Angeles to a global cartel. You play Luis Virelli. **Bone 17** is the street arm and **La Cattedrale** is the cartel it answers to. **Virelli Cultural Holdings** is the legal face.
 
 **Loaded every step: keep it short.** A code map goes into `docs/CODE_MAP.md`; here recipes, traps, rules, one line each.
 
 ## First thing every request
 
-**The first message of a new chat** opens with the reminder (golden rule 18): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?"*.
+**The first message of a new chat** opens with the reminder (golden rule 18): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?"*, then the church (golden rule 36, cities in `docs/CHURCHES.md`): *"Shall we make a new church with a new family in an open city? Which city?"*.
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat.
 1. Read **`HANDOVER.md`**.
@@ -32,7 +32,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93, v257-v259 | `v260`, `v259`, `v258`, `v257`, `v112`, `v113`, `v93` |
 | **Jobs** (heists, raids, contracts), **rivals' moves**, the war | 4 | `docs/WAR_PLAN.md` | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251, v261–v286, v309, v311, v312 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144, v276-7 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
-| **Music** (label) | — | `docs/MUSIC_PLAN.md` | v290-v296, v306 | `v296`, `v306` |
+| **Music** (label) | — | `docs/MUSIC_PLAN.md`, `docs/STARS_PLAN.md` | v290-v296, v306, v317 | `v317`, `v296`, `v306` |
 | **The look** | 11, 21, 28–35 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256, v266-v282, v304-v306 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
@@ -80,7 +80,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 - **Hub** = one `LATE126` row (+ its seats in `seatList90`, its outfits in `OUT121`). **`HUBS` and `DISTRICTS` are never appended.**
 - **State or country** = its page in `LATE127` (surnames that stand nowhere else in the file; first names `gender53` reads right); the v128 engine fills it and `place.js` must count 400. A country needs a page in `LATE129` only if its language has none.
 - **Open city** = a `Z146` row (16 surnames found nowhere else) + a `CQ146` / `NEW146` row + `FOC119`; `place.js` 0 gaps; `NEWF=same146.json` (v146). **Its outfit** = a row at the END of `OUT121` (`v:147`, `nk:"z"`, `pat`; `home` with its map) + `CART147`; `NEWF=same147.json` (v147).
-- **Prove it renames nobody (rule 25):** start a game on the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), save it, load it in the new file — and load the new file in itself — and compare every list of people by id → name: 0 changed (`OLD=<old file> node tools/tests/same25.js`).
+- **Prove it renames nobody (rule 25):** the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), `OLD=<old file> node tools/tests/same25.js`: 0 changed.
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 
 **People (golden rules 15, 19, 23)**
@@ -133,7 +133,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 - The map window: `openMapWindow()` → `ctx.waitForEvent('page')`. Golden rule 13: check both (`v75.js`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
 - **Run tests through the runner** (from `tools/tests/`; full output in `shots/log_*.txt`): `node run.js v129 place` or a group — `people`, `city`, `look`, `jobs`, `money`, `smoke`, `full`, `slow`; `BOTH=1` adds height 1294 for the tests that measure the screen. A failed line names its seed (`SEED=GG-… node run.js vNN` replays it): fixed, never left. What each checks: `docs/TESTS.md`.
-- While working: the version's own test (both heights when the layout changed) and its group. Before a merge, once, when all is finished: `BOTH=1 node run.js full`, plus `audit30` after a big change. A version that moves a page brings the older tests in line in the same version.
+- While working: the version's own test (both heights when the layout changed) and its group. Before a merge, once: `BOTH=1 node run.js full`, plus `audit30` after a big change. A version that moves a page brings the older tests in line in the same version.
 
 ## Standing rules
 
