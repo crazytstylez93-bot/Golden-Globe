@@ -18,8 +18,11 @@
 //    (its text names own_h24, house268, a trap house or gangCount) gets that house back in every new game, on the same spot. v268.js plays the real start: Luis alone.
 // 7. A BUTTON IN A DROP-DOWN (Session 123, v280). Filter rows became drop-downs. When a test clicks a button that stands in a closed list, the list is
 //    opened first with a real click on its own button, as a player does; then the test's click goes on as it was.
+// 9. HIDDEN FILES (Session 123, v322). A new file is a secret until somebody of ours hears of it. The older tests open files and look at them at once,
+//    so there every file is known from the start ("gg-hd322" = "0"). v322.js and audit30 play it as it is.
 // 8. A GREAT NAME (Session 123, v316). What people ask of us grows with our name (V316.sc). The older tests below check the full prices, so there the scale stands at 1.
 const FULL = /v(165|207|213|216|223|225|226|227|308)\.js$/.test(process.argv[1] || "");
+const HID = /(v32[2-9]\w?|audit30)\.js$/.test(process.argv[1] || "");
 const full316 = () => { let n = 0; const iv = setInterval(() => { try { V316.sc.fill(1); clearInterval(iv); } catch (e) { if (++n > 4000) clearInterval(iv); } }, 5); };
 const HOUSE = (() => { try { const f = process.argv[1] || ""; return !/v(268|281|284|133b)\.js$/.test(f) && /own_h24|house268|k===.trap.|k:.trap.|gangCount|G\.own\[0\]|LA_OWN\(\)|pops111/.test(require("fs").readFileSync(f, "utf8")); } catch (e) { return false; } })();
 const trap268 = () => {
@@ -63,6 +66,7 @@ const dress = async (ctx) => {
   if (ctx.__seed113) return; ctx.__seed113 = 1;
   await ctx.exposeBinding("__seed113", (src, s) => { if (!said.has(s)) { said.add(s); console.log("[seed] " + s); } });
   await ctx.addInitScript(init, SEED);
+  if (!HID) await ctx.addInitScript(() => { try { if (localStorage.getItem("gg-hd322") === null) localStorage.setItem("gg-hd322", "0"); } catch (e) {} });
   if (HOUSE) await ctx.addInitScript(trap268);
   if (FULL) await ctx.addInitScript(full316);
   let nr = 0;

@@ -32,6 +32,8 @@ Read in the code, not measured in play. **[DECIDED, 29 December 2026: "the black
 
 ## C. The plan, in order
 
+**Built in v322: 1, 2, 3, 4 and 6** (`python3 tools/codemap.py v322`). Still to build in v323: 5, 7, 8, 9, 10, 11.
+
 1. **Hidden files.** A case starts in secret. We hear of it from a source: a paid officer, a clerk, a lawyer, a reporter, a friend. Without sources we hear it when it is a step further.
 2. **Early warning net.** One line on the Law page: who watches what (street, city, state, federal), which hole is open, who could fill it.
 3. **Protection before anything happens.** One page with levels and a monthly price: clean phones, cells that do not know each other, nobody near Luis, clean cars, a sweep of our houses, a lawyer on call. Each makes new files rarer or slower.
