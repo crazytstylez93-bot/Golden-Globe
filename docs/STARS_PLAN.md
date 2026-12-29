@@ -71,16 +71,17 @@ His rules: something a person says out loud, or one strong word, never adjective
 - [x] Numbers `V318`, all [PROPOSED]: an old label for 30 % of the unsigned from 23 years on (measured about one in five of all 390), 2 to 6 old records, one past in eight with a gold one; the price of old records is seven years of what they bring, at least $2,000 a record (measured: half of them under $125,000, a gold record from about $700,000); the talk 25 to 80 %, lost: a quarter of the price and 10 name; a visit at home every 30 days, mood +3
 - [x] The list of the 300 titles for v319 stands in `tools/stars/stars.txt`, his picture list in `docs/STAR_PICTURE_PROMPTS.html`
 
-### Session 3, v319: 300 stories of the stars
-- [ ] 60 small, 80 middle, 60 large from daily life, by level (fans storm an exit, autographs, the children's hospital, a podcast)
-- [ ] 100 on something real: close to a medal, gold, platinum, diamond, an award won or lost, a level, a breakout, a tour, a full stadium
-- [ ] The guest star comes from the list of the game, another one every time, and can become a contact
-- [ ] Mid sized pop-up: round faces, title, six sentences, two choices where it fits, what we give and get
-- [ ] Rewards by size: money, followers, plays, name of the label, mood, chances, contacts
-- [ ] The record party, the song about Bone 17, the bad night, the family of the artist
-- [ ] Stories with a tail: some come back months or years later
-- [ ] Another order every game; never twice in one life of an artist
-- [ ] His new pictures in
+### Session 3, v319: 300 stories of the stars (BUILT, 29 December 2026; `tools/tests/v319.js`)
+- [x] 60 small, 80 middle, 60 large from daily life, by level (fans storm an exit, autographs, the children's hospital, a podcast)
+- [x] 100 on something real: close to a medal, gold, platinum, diamond, an award won or lost, a level, a breakout, a tour, a full stadium
+- [x] The guest star comes from the list of the game, another one every time, and can become a contact
+- [x] Mid sized pop-up: round faces, title, six sentences, two choices where it fits, what we give and get
+- [x] Rewards by size: money, followers, plays, name of the label, mood, chances, contacts
+- [x] The record party, the song about Bone 17, the bad night, the family of the artist
+- [x] Stories with a tail: some come back months or years later
+- [x] Another order every game; never twice in one life of an artist
+- [ ] His new pictures in: waiting for them (names `sr_sm_01` … `sr_ev_50`); until then covers stand in
+- [x] Numbers `V319`, all [PROPOSED]: a story of daily life every 38 to 62 days an artist, three days between any two of the label; followers 0.6 to 1.1 % a point; money by level ($100 at Nobody, $150,000 at Global Superstar, a point); the guest signs 8 points easier; the same story for another artist after two years at the earliest
 
 ### Session 4, v320: 200 stories of the street
 - [ ] 40 on corners taken or lost
