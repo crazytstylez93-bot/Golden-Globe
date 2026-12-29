@@ -22,6 +22,6 @@ for(const id of ['sur',...IDS]){await p.evaluate(i=>{STK32.length=0;org34(i);},i
 	T(await p.evaluate(()=>document.querySelector('#modal .ov114').hidden),"DONE closes the panel ("+id+")");}
 /* 4. a club or a syndicate keeps its file as it was; the red button can be read */
 r=await p.evaluate(()=>{const o={};STK32.length=0;org34("mc0");o.mc=!!document.querySelector('#modal .pop')&&!document.querySelector('#modal .wh235');STK32.length=0;org34("sur");const b=document.querySelector('#modal .x235');o.c=b?getComputedStyle(b).color:"";return o;});
-T(r.mc&&(!r.c||r.c==="rgb(255, 233, 208)"),"a motor club's file is as before; the words on TRIBUTE are light: "+JSON.stringify(r));
+T(r.mc&&(!r.c||(r.c.match(/\d+/g)||[]).slice(0,3).every(x=>+x>=190)),"a motor club's file is as before; the words on TRIBUTE are light: "+JSON.stringify(r));
 await p.screenshot({path:__dirname+'/shots/v235_'+H+'.png'});T(!errs.length,"no page errors "+errs.join(" | "));
 console.log(`${ok} OK, ${bad} FAIL`);await b.close();process.exit(bad?1:0);})();

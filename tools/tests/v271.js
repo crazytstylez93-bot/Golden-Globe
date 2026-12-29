@@ -15,7 +15,7 @@ console.log("2. The lock says how");
 await p.evaluate(()=>{sup270(MA.n);});await wait(300);
 r=await p.evaluate(()=>["board","chair","rally"].map(id=>parse107(way271(MA,id).why(0)).map(x=>x.k+x.n)).concat(["rise","award","press"].map(id=>parse107(way271(HI,id).why(0)).map(x=>x.k+x.n))));
 T(JSON.stringify(r)==='[["biz2716"],["np2711"],["crew2"],["up27120"],["trust27110"],["press2711"]]',"each lock names its own need");
-await p.locator("#modal .lk271 .btn",{hasText:"board"}).click({force:true,timeout:5000});await wait(500);r=await p.evaluate(()=>[(document.querySelector("#modal .hw107")||{innerText:""}).innerText]);T(/6 businesses of ours in one company first \(now 3\)/.test(r[0])&&/Buy a front/.test(r[0]),"a click on it shows where to get it");
+await p.locator("#modal .lk271 .btn",{hasText:"board"}).click({force:true,timeout:5000});await wait(500);r=await p.evaluate(()=>[(document.querySelector("#modal .hw107")||{innerText:""}).innerText]);T(/6 businesses of ours in one company first \(now 3\)/.test(r[0])&&/A front/i.test(r[0])&&/GO/.test(r[0]),"a click on it shows where to get it");
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;});
 console.log("3. What opens it");
 r=await p.evaluate(()=>{const o=[];const w=(b,id,z)=>way271(b,id).ok(z);o.push(w(HI,"press",0));G.v25.pr.paid[W25.press[0].n]=1;o.push(w(HI,"press",0),through271(HI,"press"));

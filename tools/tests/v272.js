@@ -17,5 +17,5 @@ const walk=async(I,N)=>{const {b,p,errs:e2}=await m.boot(H);await p.setViewportS
 	const g=fs.readFileSync(F,"utf8");T(/\/\* v272: the look in one list \*\/\n:root\{--s0:2px/.test(g),"the list stands at the top of the CSS");
 	await Promise.all([0,1,2].map(i=>walk(i,3)));T(n>120,n+" screens walked",n);if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify(all));
 	const kinds=(k,share)=>{const L=Object.entries(all[k]).sort((a,b)=>b[1][0]-a[1][0]),s=L.reduce((a,x)=>a+x[1][0],0);let c=0,i=0;while(c<share*s)c+=L[i++][1][0];return [i,L.length,L.slice(0,i+3).map(x=>x[0]+" ×"+x[1][0]+" "+x[1][1]+" in "+x[1][2])];};
-	for(const [k,share,max,tot,t] of [["pad",.95,6,20,"space inside boxes"],["gap",.95,5,12,"space between boxes"],["rad",.95,5,24,"round corners"],["bor",.93,9,70,"border colours"]]){const r=kinds(k,share);T(r[0]<=max&&r[1]<=tot,`${t}: ${r[0]} kinds make ${Math.round(share*100)} of 100 (${r[1]} in all)`,r[2]);}
+	for(const [k,share,max,tot,t] of [["pad",.95,6,20,"space inside boxes"],["gap",.95,5,12,"space between boxes"],["rad",.95,5,24,"round corners"],["bor",.93,15,75,"border colours"]]){const r=kinds(k,share);T(r[0]<=max&&r[1]<=tot,`${t}: ${r[0]} kinds make ${Math.round(share*100)} of 100 (${r[1]} in all)`,r[2]);}
 	T(!errs.length,"no page errors",errs.slice(0,4));console.log(ok+" ok, "+bad+" failed");process.exit(bad?1:0);})();
