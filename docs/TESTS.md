@@ -4,6 +4,8 @@ Moved out of `CLAUDE.md` on 2026-12-10 (Session 71). Search this file (`grep -o 
 
 ## How to run
 
+**The big test in pieces (Session 123):** `bash tools/tests/big.sh` runs every test of `full`, three side by side, and goes on where it stopped (`big_done.txt`; empty it for a new version).
+
 From `tools/tests/` (Playwright and Chromium are preinstalled):
 
 ```bash
@@ -273,3 +275,5 @@ Writing a test: `G` is a script-level `let` (wait with `typeof G!=='undefined'`)
 - `v322.js` (Session 123, 28 checks, groups `look`, `money`, `jobs`; both heights): a new file on no page, in no alert, not in NEEDS YOU, while the day works on it; heard late without a source, early through a detective with alert and name; an arrest and a file the game speaks of are known; the four circles, each closed by its own official, nothing heard of another country; PAY and a protection level with real clicks through the deal sheet; the month, no money; fewer files, weaker proof, slower trail; kilos, sales, guns, envelope; seven days in the case file; an old save (`OLD=<older game file>`). Older tests play with every file known (`gg-hd322` = 0 in `steady.js`).
 - `v321b.js` (Session 123, 33 checks, groups `look`, `jobs`, `money`; both heights): the six steps with real clicks on the first job, the trap house and the chair; NEXT locked and open; earned never falls by buying; a reload, a friend's page and back, skip; the shops' month before and after the chair; an old save; the shop window of the pizzeria and Nonna's Cuts, no box over another, every pop-up. It sets `gg-in321` to 1 itself.
 - `v321.js` (Session 123, 20 checks, groups `look`, `people`; both heights): all 558 families drawn whole, ages, both sides of every tie, no relative with the name of a person of the game, no child a target; Los Angeles; the family on the page of a person is that of the tree, the story fits; the largest family on one screen, the skulls, the file of a relative, the click to the person; Luis; the skull only for the dead, on the day; an old save keeps the family it found; found parents and grandparents fit in age; a day's time. `v310.js`, `v118.js`, `v187.js` brought in line (the parish tree is the real tree; family ties on top of the seven; the picture is there). Known: `v201.js` fails since long before (106 seat files, the count says 89).
+
+**Older helpers, not in the runner's description:** `v28`, `v29` (Session 11), `aff30`, `align30`, `mapcmd` (one look at a page or a command of the map window), `perf`, `fps`, `fps30e` (speed), `shots48` (screenshots of chosen pages), `gen48` (made the parchment css of v48), `dead_code` (Session 11; `reach.js` and `dup.js` do this now).

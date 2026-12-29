@@ -63,7 +63,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98`.
 
 - **State and clock:** `G` (a script-level `let`, saved by `save()`), `newState()`, `upgrade()`; `clockStep` → `dayTick(day)` (wrapped by every version; monthly work on `dateOf(day).d===1`).
 - **Pages:** `TABS`, `SUBS[tab]`, `MERGE26` (sub-tab → sections; add with `addSec26` + `extPage26`; regrouped by `M103`), `PAGES` / `PAGE_BIND`, `renderPage(tab)`, `manage(tab,sub)`, `TUTOR`. Helpers `T(head,rows)`, `ii(text)`, `money`, `bigMoney`, `num`, `fmtDate`.
-- **One view:** `fit71`, panels that take the height left `FILL79`, canvases `PAN71`, the toolbar `tool77`, long lists `pages71` / `more266`, the grow pass `grow102`, the skipped fit `MO116`.
+- **One view:** `fit71`, panels that take the height left `FILL79`, canvases `PAN71`, the toolbar `tool77`, long lists `pages71` / `more266`, the grow pass `grow267`, the skipped fit `MO116`.
 - **Map:** levels `G.ui.level` (world → cont → usa → state → city / painted city `"sd"` → region), `drawLevel`, `renderPanel`, `drawSpots`, zoom `Z53`; two windows: `MAPWIN`, `MAP47`, `CMDS`, `PAR75`.
 - **Places:** `PLACE90()`, `cities90()`, `place90`, `districtsOf`; painted cities `PC120` / `pcCity120`; focus `FOC119` / `FOCD119`; city page `cityPop90`; links `ROAD121`, `linksTab121`, `rows128`.
 - **People:** the Registry `reg118()` / `rg118(n)` (job tags `TAG118`), `draw118` + `meet118`, ties `ties118`, organisation trees `trees118b`, the monthly world `month125`, the engine `fill128`; names `nb118`, `LATE126N`, `LATE127`, `LATE129`; gender `gender53`, age `age44`, face `face75`, the file `file119`, the person page `pf40` / `lay49`.

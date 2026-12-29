@@ -5,11 +5,11 @@ Moved out of `HANDOVER.md` on 2026-12-10 (Session 71), verbatim. What every file
 
 | File | What it is | Edit rule |
 |---|---|---|
-| `GOLDEN_GLOBE.html` | THE game (single master, about 12 MB with its data). Name never changes. | Edit in place only (exact-string patches). Each version is a new block just before `boot();` at the end of the last game script. |
+| `GOLDEN_GLOBE.html` | THE game (single master, about 22 MB with its data and the 7 MB of instruments). Name never changes. | Edit in place only (exact-string patches). Each version is a new block just before `boot();` at the end of the last game script. |
 | `GOLDEN_RULES.md` | The owner's most important rules and how he likes the file. | Read first. Adjust only when a rule is truly new or changed. |
 | `CLAUDE.md` | Short project rules: master file, architecture by name, invariants, verification, standing rules. | Keep short — it is re-read every step. |
 | `HANDOVER.md` | This file: where we are and what to do after each request. | Rewrite the header line, Open points and the text for the new chat. |
-| `docs/SESSION_NOTES.md` | Archive of every version's notes. | Append a `## Session N` entry (next free: **71**). Search it by version or system; never read it whole. |
+| `docs/SESSION_NOTES.md` | Archive of every version's notes. | Append a `## Session N` entry (next free: **124**). Search it by version or system; never read it whole. |
 | `docs/TABS_GUIDE.md` | Every tab and sub-tab in a paragraph and a table (for the owner). | Update when a tab or sub-tab is added or changes. |
 | `docs/DECISIONS.md` | Dated decisions, what the owner loves, story hooks, source-folder digest. | Append dated lines; never silently delete a decided rule. |
 | `docs/DESIGN.md` | The full design by system. | Update the section a change touches; tag [DECIDED] / [PROPOSED]. |
@@ -45,7 +45,7 @@ Moved out of `HANDOVER.md` on 2026-12-10 (Session 71), verbatim. What every file
 | `docs/DINNER_TODO.md` | The dinner at Nonna's: the list of dinner items (rumours, small talk), what is built and what is open. | Build an open item only on the owner's word. |
 | `docs/reference/v62/*.jpg` | Our finished v62 screens (Budget, Risk & Heat, risk and officials popups, A–Z, power cards, household file, ledger in columns, project popup, person-file ties). | The target look for new pages; add screenshots when a look pass is done. |
 | `docs/reference/vespara/` | The owner's Vespara project as a **look reference**: `VESPARA_GALAXY_DATA.html` (14 MB, not a game file — never edit or link it), its `VESPARA_CLAUDE.md` / `VESPARA_HANDOVER.md`, `DESIGN_BRIEF.md` (what we took, with class names), `pictures/` (the owner's screenshots, when added). | Search, never read the HTML whole. Copy the look, never the content. |
-| `tools/pack.py` | Builds `dist/GoldenGlobe.zip` (HTML + images + README). | Run after every change and send the zip. |
+| `tools/pack.py` | Builds `dist/GoldenGlobe.zip` (HTML + images + README). | Only when pictures changed; above 500 MB it makes two halves. |
 | `tools/build_world.js`, `data/world21.json` | Country and US-state borders for the world → continent → state maps (Natural Earth, public domain). `GEO21` in the data block is this json. | Rebuild only to change the borders: `npm i world-atlas@2.0.2 us-atlas@3.0.1 topojson-client@3.1.0`, then `node tools/build_world.js node_modules` and replace the `GEO21` line. |
 | `tools/build_admin1.py`, `data/admin1_23.json` | Province / state borders of every country for the country maps (Natural Earth admin-1, public domain; very fine units merged into regions). `ADM23` in the data block is this json. | Rebuild only to change the borders (steps in the script's header), then replace the `ADM23` line. |
 | `data/recruits25.json`, `tools/build_recruits25.py` | The pre-made recruit supply (`PRE25`, 716 people with 8-sentence backgrounds; batch 2 = 500 more, 200 undocumented). | When the game says "The well runs dry": raise the counts or the seed in the script, run it, replace the `PRE25` line. |
@@ -103,3 +103,13 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `tools/gangs/decks.py`, `places.txt`, `people.json`, `lines.json` | The building blocks of the portraits, the backgrounds by city, the 555 leaders as the game knows them. | Read by `gang_prompts.py`. |
 | `tools/gang_prompts.py` → `docs/gang_prompts/` | The 555 portrait prompts, the gang book, `LOOK_TABLE.csv` with the exact file names. | Never edit the output by hand. |
 | `tools/gangs/emblems.txt`, `orgs.json`, `tools/emblem_prompts.py` → `docs/emblem_prompts/` | The 266 emblem prompts (one by one, or four on a sheet) and `EMBLEM_TABLE.csv` with the game id and the place on the sheet. | Never edit the output by hand. |
+| `docs/STARS_PLAN.md`, `docs/CASES_PLAN.md`, `docs/WAR_PLAN.md`, `docs/MUSIC_PLAN.md`, `docs/DOUBLE_PLAN.md`, `docs/INTRO_PLAN.md`, `docs/ARTIST_CONTRACT_PLAN.md`, `docs/ARTIST_LEDGER_PLAN.md` (his document: `docs/ARTIST_PLAN.docx`) | The plans of Session 123, all built: the stars (v317–v320), the cases (v322, v323), the war (v285, v286), the label (v287–v296), the bought officials (v301–v304), the first hour (v321b). | Read for a task about that part. |
+| `docs/MUSIC_ENGINE.md` | The music engine and the instruments (v321c, v324). | Read before touching the player; the engine itself is his. |
+| `docs/ASKS.md` | All 620 asks of our people (v315, v316). | A new ask = a line in the game and here. |
+| `docs/CHURCHES.md`, `docs/parish_prompts/` | Every open city, its churches and families (golden rule 36) · a picture prompt for every person. | Written by `tools/parish_prompts.py` from `tools/parish_people.js`; never by hand. |
+| `docs/VENUES.md` | The 221 real stadiums and halls of the tours, with sources. | When a hall is added. |
+| `docs/STAR_PICTURE_PROMPTS.md` / `.html`, `docs/STORY_PICTURE_PROMPTS.md` / `.html` / `.docx`, `docs/PICTURE_PROMPT_CONTRACT.md`, `docs/PICTURE_PROMPTS_WAR_MUSIC.md` (moved to `docs/PICTURE_PROMPTS_WAR_MUSIC_2026.md`) | Picture prompts of Session 123: 150 for the star stories (pictures still to come), 100 for the climb of an artist and the paper of the contract. | Every prompt plays in 2026 (golden rule 11). |
+| `tools/look.py` | Snaps spaces, corners and border colours of the css to one list (v272). | After every version that adds css. |
+| `tools/titles/`, `tools/backs/`, `tools/stars/`, `tools/street/`, `tools/trees/` | The texts and their checkers: song titles, the past of artists, star stories, street stories, family trees. | Change a line, run the script of the folder; `--check` only counts. |
+| `tools/faces.js`, `tools/faces.json` | Where the face sits in every portrait (v236). | After new portraits, before `tools/pictures.py`. |
+| `tools/mockups/` | Drafts of the artist's contract and ledger. | Not part of the game. |

@@ -1,4 +1,4 @@
-# Cases, bribes, blackmail and gifts: the review and the plan (decided, not built)
+# Cases, bribes, blackmail and gifts: the review and the plan (✅ BUILT: v322, v323)
 
 Session 123, 29 December 2026. His words: "look over the blackmail, the bribing and gifts (and the rewards of loyalty, reputation and likeness we get from them) look at the cases how they get build, if enough things can lead to cases and can develop them but if we have enough ways to manipulate them meanwile also. what we really should have to protect ourself preventive and when we know about a developing case."
 

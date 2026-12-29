@@ -170,6 +170,9 @@ Operations is everything you own and produce. It lists your buildings, split bet
 | Production | The whole chain at a glance, with the bottleneck step in red. |
 | Stash & Inventory | What you hold in LA and abroad; sell to a fence (50%) or a wholesale buyer (80%), ship stock home. |
 | Expansion | Cities outside LA, one 10-step story chain each, adding monthly income and ⚡. |
+| The page of an artist | *(v318)* On the profile of an artist: STORY, FAMILY TREE and ARTISTIC INFO under each other; Artistic Info has the records from high to low with the label that owns them, the medals, awards and companies by date. |
+| Into the studio | *(v290; v317b, v325)* SINGLE, ALBUM or SIX SINGLES; the NAME (typed or 🎲 ANOTHER, can always change), the ROOM, WITH a guest, ABOUT = the theme: ⭐ the artist's own do better, 🧭 out of the comfort zone brings new followers. The manager takes three of five from their own themes by himself. |
+| The page of a song | *(v317, v321c, v324)* Sales, plays, lists, quality, money, the three medals and the next one, six ways to push it. The record on the picture plays the song; a small record in a list plays 15 seconds. |
 
 ## 🎯 Missions
 Missions is where you send people to do the dirty work, and you never play the jobs yourself. You pick a team and a leader, watch the risk meter (guards, gang strength, heat, skill, intel) and the team travels on the map; the job resolves on its own and a report arrives. Targets are rival spots (scout, raid, burn, drive-by) and people (meet, kidnap, kill), and you can wear another gang's colours to frame them. Heists are bigger jobs with roles, prep steps and a cork planning board. Suggested targets rank scouted spots by loot ÷ risk, and timed offers appear when someone talks. Prisoners you take can be questioned, ransomed, freed or made to disappear.
@@ -194,6 +197,7 @@ Missions is where you send people to do the dirty work, and you never play the j
 | Intel | The crime wall: every scouted spot and person under their gang and district, with red strings. |
 | Reports | Every job's result, newest first, with filters and the full report. |
 | Prisoners | People you hold: interrogate, ransom, release or make them disappear. |
+| The first hour | *(v321b)* Six steps at the start of a new game, one window at a time; Nonna's shop window with INCOME, COSTS and TOTAL; the head's chair of the holding for $215,000. |
 
 ## 🚚 Logistics
 Logistics is how product, cash and people move. The Distribution view draws the whole road from plantation to corner and shows which links still need a ship or plane. The Fleet Shop sells your 57 vehicle types: each needs its driver, trucker, captain or pilot and a garage, and its heat (1–5 🔥, from its price and looks) decides how often it is stopped. Cargo Runs shows what you own, by the job it does. Cash Runs move street takings in bags from trap houses to fronts by van, and vans can be robbed or seized. The Transport Planner counts trips, time and cost before you commit, and Routes lists every link with distance and travel time. Shipments shows your cargo on the way and rival cargo seen this week (raid chances), and Contractors is where biker clubs ride a road for you for a cut of the cargo.
@@ -309,6 +313,8 @@ Finances is the money and the law. The Monthly Overview gives income and costs a
 | Rats | (v42) Rats in open files: how close (one of ours / a partner's man / a contact of a contact), who told them, 🔥 GRILL the source; who could talk next. |
 | Raids & Taps | (v42) Raids coming (warned by law officers on the payroll) with 🛡️ COVER (50 ways); wiretaps you know, 🧹 sweeps, anti-bug upgrades per building type; frozen and seized buildings and the buy-back. |
 | Lawyers | (v42) The lawyers you know (200 in all, met like the professionals): ★, speciality, firm, win %, retainer, bonus per win, their connection to a judge or prosecutor; HIRE / FIRE; give them a case in its file. |
+| Cases › Protection | *(v322)* Seven kinds of protection by the month, each with what it keeps away; the EARLY WARNING line on Bribes & Law says how soon we hear of a new file (street, city, state, federal). |
+| 🧰 Work on the file | *(v323, in a case file)* Every witness, paper, phone, detective and judge we know of: three ways each, with the chance, the price and what a miss costs; a plea sends somebody inside. |
 
 ## 🏗️ Projects
 Projects are legal investments you back with your money, in the style of Vespara's Planetary Projects. They run from a $5M, one-year job to a $12B, ten-year mega project, in 16 types and 205 kinds (since v85; the page is Operations › Estate › Open Projects). You pay 25% down and the rest in monthly calls, and any share may be dirty money, which raises the audit risk. When a project opens it pays clean money every month plus a perk. Bigger sizes unlock with your growth level and Legal reputation. Every project brings organisers and co-investors (bankers, judges, senators) who do favours once they like you.

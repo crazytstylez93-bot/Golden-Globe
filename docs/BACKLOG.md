@@ -1,6 +1,6 @@
-# Golden Globe — what changed, piece by piece (v63 → v133b)
+# Golden Globe — what changed, piece by piece (v63 → v325)
 
-For a new chat: one list per piece of the game, newest last. Details by version in `docs/SESSION_NOTES.md`, decisions in `docs/DECISIONS.md`, names of functions in `docs/CODE_MAP.md` (`python3 tools/codemap.py <name>`). Everything here through v151 is merged into `main` (last merge: 13 Dec 2026, Session 88, the owner's word); the work branch is `claude/loving-bell-u6yec2`.
+For a new chat: one list per piece of the game, newest last. Details by version in `docs/SESSION_NOTES.md`, decisions in `docs/DECISIONS.md`, names of functions in `docs/CODE_MAP.md` (`python3 tools/codemap.py <name>`). Everything here through v325 is merged into `main` (last merge: 29 Dec 2026, Session 123; before it: 13 Dec 2026, Session 88, the owner's word); the work branch is `claude/loving-bell-u6yec2`.
 
 ## Main screen and frame
 - v64: the row **Needs you** replaces the alert tiles; the monthly briefing opens on the 1st.
@@ -546,6 +546,27 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] The artist name on the contract, sealed for good.
 - [ ] Waiting for him: the numbers of the five years (`docs/MUSIC_PLAN.md` 0.0c).
 
+## v308 to v325 (Session 123, 28 and 29 December 2026), one line a version
+
+- [x] **v308:** The Family tree of La Cattedrale; pay by share of the crews; a job never takes a capo, anyone higher or a City Crown; WANTS that can be clicked; COLLECT ALL; a done job opens its report.
+- [x] **v309:** 34 cheap and medium extras in Gear, Weapons, Clothes and Escape that stack; hackers, safecrackers and lookouts win time before the police.
+- [x] **v310:** 97 churches, their own clergy, 60 gifts by size and timer, a church for every city where we own something.
+- [x] **v311:** The job report, real prices for jobs, a crew that keeps its things, a done heist brings the next.
+- [x] **v312:** Linked tabs ⧉ and full screen ⛶ for every page, job, file and person.
+- [x] **v313:** SEDUCE, a timer on every gift, the talents of skipped ranks.
+- [x] **v314:** No empty strips; Luis and the four uncles a star higher.
+- [x] **v315, v316:** 620 asks (`docs/ASKS.md`), sized by our name (`scale316`).
+- [x] **v317, v317b:** One count for records, medals with a day, ten huge awards, the Golden Night; titles somebody would say; titles above every column; a name can always change.
+- [x] **v318:** The page of an artist: story, family tree, Artistic Info; the past at an older label.
+- [x] **v319, v320:** 300 stories of the stars, 200 of the street.
+- [x] **v321:** A real family tree in all 94 cities, the dead with a skull, the last 203 portraits and 106 pop-up pictures.
+- [x] **v321b:** The first hour in six steps; the head's chair for $215,000; the shop window with INCOME, COSTS, TOTAL.
+- [x] **v321c, v324:** The record player and his own music engine; the six intro pictures.
+- [x] **v322:** A new case is a secret until a source hears of it; EARLY WARNING; seven kinds of protection.
+- [x] **v323:** WORK ON THE FILE, the plea, the trail of the payroll, the warning before somebody talks; winning people brings a name.
+- [x] **v325:** ABOUT: the theme of a song, three of five from the artist's own; Rocco is 52; 134 parish portraits.
+- [ ] The big test and `audit30` on v325; every number marked [PROPOSED]; a lighter first of the month; 34 parish portraits; 150 star pictures.
+
 ## Wishes of 28 December 2026, in this order
 
-- **Waiting for him:** 203 portraits (351–450, 495–555 without 411, 556–598); do the uncles get higher skills; who gets which seat.
+- **Waiting for him:** ~~203 portraits; do the uncles get higher skills~~ (both done: v321, v314); who gets which seat.
