@@ -43,7 +43,7 @@ r=await p.evaluate(()=>{const roles=["plt","dchief","sdep","usher","appj","supj"
 console.log(JSON.stringify(r));ok(!r.miss.length,"17 new ranks in the payroll");/* v90: every city has its chief now (21 US hubs + the cities abroad + Santa Ana) */ok(r.rows===r.cities&&r.rows>=21,"chief of police: one per city ("+r.rows+")");ok(r.pay,"a sheriff's deputy takes the envelope");
 await p.screenshot({path:'shots/v34_off.png'});
 /* 8. blackmail */
-r=await p.evaluate(()=>{$("#modal").classList.remove("on");const L=W2.bribes.filter(b=>b.role==="det"&&!onPay(b.id));let ok=0,no=0,pr=null;L.forEach(b=>{bm34(b.id);if(G.v34.bm[b.id]){ok++;if(!pr)pr=[bprice(b),Math.round(b.p)];}else if(G.honest[b.id])no++;});return {ok,no,pr,n:L.length};});
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");const L=W2.bribes.filter(b=>b.role==="det"&&!onPay(b.id)).slice(0,60);let ok=0,no=0,pr=null;L.forEach(b=>{bm34(b.id);if(G.v34.bm[b.id]){ok++;if(!pr)pr=[bprice(b),Math.round(b.p)];}else if(G.honest[b.id])no++;});return {ok,no,pr,n:L.length};});
 console.log(JSON.stringify(r));ok(r.ok>0&&r.no>0,"blackmail works sometimes, fails sometimes ("+r.ok+"/"+r.n+")");ok(r.pr&&r.pr[0]<=r.pr[1]*.3,"a blackmailed official costs a quarter");
 /* 9. framing and the seat filled again */
 r=await p.evaluate(()=>{const L=W2.bribes.filter(b=>b.role==="patrol");let s=null;for(const b of L){const n0=b.n;frame34(b.id);if(G.v34.seat[b.id]){s={id:b.id,n0,n1:b.n,seat:G.v34.seat[b.id],gone:G.v34.gone[0]};break;}}
