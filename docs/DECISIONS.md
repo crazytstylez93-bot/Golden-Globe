@@ -156,6 +156,8 @@ Tags: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** 
 
 **29 December 2026, v314 (Session 123), his words:** "Remove the empty strips. Give the uncle's higher skills and a star higher. Luis also one star higher". This answers the open question about the uncles' skills. The father (Alessandro) is not an uncle and stayed as he was.
 
+**29 December 2026, v315 (Session 123), his words:** "okay now give like 300 small and medium asks that someone can ask that is in la cattedrale, bone 17 or the holdings (in a position) or the family as gestures of leadership so we can generate loyalty and reputation and bonding." Built as 320 asks (`docs/ASKS.md`). My choices, still open to change: no deadline, at most five at a time, a no costs a little, the children of the family only ask innocent things.
+
 ## 3. Story hooks (from the old chapters; used or left)
 
 - **Used (v7):** the viral video (The Clip), the pizzeria hit (Glass on the Floor), Adri's warehouse, the broker's price, hidden compartments (Wax and Bibles), the war by proxy, the crypt council (The Crypt), the 9 Latin Kings raid targets (named spots with high loot).

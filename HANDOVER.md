@@ -1,10 +1,10 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v313, v314 is on the work branch**)
+# Golden Globe — Handover (after Session 123; **`main` holds v313; v314, v315 on the work branch**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v314 (newest; next is v315) — no empty strips; Luis and the uncles a star higher** (`codemap.py v314`). v313: ❤️ SEDUCE, timers on gifts, talents of skipped ranks. **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
+**v315 (newest; next is v316) — 320 asks of our people, bonds** (`docs/ASKS.md`). v314: no empty strips, uncles and Luis a star higher. v313: ❤️ SEDUCE, timers on gifts, talents of skipped ranks. **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
 **v306 — Entertainment Business on stage:** stage lights, neon, the headliner, bars that play the beat of ten genres, records that turn (`python3 tools/codemap.py v306`).
 **v305 — the living look everywhere:** nine kinds of people with their own portrait and file (La Cattedrale over Bone 17 over a holding, only with a post), paintings on tabs, cards and buttons, light behind every pop-up, clicks that answer (`python3 tools/codemap.py v305`).
 **v301 to v304 — the bought officials and FLIP:** `docs/DOUBLE_PLAN.md`, `docs/HANDOVER_ARCHIVE.md`.
@@ -125,7 +125,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v313. The next version is v314. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v313. The next version is v316. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

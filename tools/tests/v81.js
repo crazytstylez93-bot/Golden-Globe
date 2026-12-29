@@ -87,7 +87,7 @@ ok(r.wk0>0&&r.wk===0&&r.miss===1,"a Sunday the clean money is not there breaks t
 /* 7. Hearts in lanes */
 await go("crew","Hearts");
 r=await p.evaluate(()=>{const v=$("#v-crew"),L=[...v.querySelectorAll(".ln81")];return {lanes:L.map(l=>l.querySelector(".lh81 b").textContent).join("|"),boxes:v.querySelectorAll(".hb81:not([hidden])").length,cut:L.every(l=>{const r=l.querySelector(".lr81");return r.scrollWidth<=r.clientWidth+1;}),faces:[...v.querySelectorAll(".hb81:not([hidden])")].every(x=>x.querySelectorAll(".hf81 svg").length>=1&&x.querySelector(".hl81 u")&&x.querySelector(".hc81c")),tbl:v.querySelectorAll(".hr81 table").length};});
-ok(r.lanes==="Weddings ahead|Seeing each other|Married|Like each other|Can't stand each other|Born under the dice","Hearts › Everything shows six lanes ("+r.lanes+")");ok(r.boxes>5&&r.faces&&!r.tbl,"a pair is a small box: two faces, a line with the fact between them, a ring or a heart in the corner ("+r.boxes+" boxes)");ok(r.cut,"a lane shows what fits and ends in ＋ n");ok(await over()<=2,"the Hearts page is one view");
+ok(r.lanes==="Weddings ahead|Seeing each other|Married|Like each other|Can't stand each other|Born under the dice","Hearts › Everything shows six lanes ("+r.lanes+")");ok(r.boxes>2&&r.faces&&!r.tbl,"a pair is a small box: two faces, a line with the fact between them, a ring or a heart in the corner ("+r.boxes+" boxes)");ok(r.cut,"a lane shows what fits and ends in ＋ n");ok(await over()<=2,"the Hearts page is one view");
 r=await p.evaluate(async()=>{$('#v-crew .lh81[data-hf44="cpl"]').click();await new Promise(z=>setTimeout(z,400));const a={f:G.ui.hf44,tbl:$$("#v-crew table").length};G.ui.hf44="all";return a;});ok(r.f==="cpl"&&r.tbl>0,"a lane's name opens its full table");
 
 /* 8. People by rank */

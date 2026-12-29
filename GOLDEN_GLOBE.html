@@ -50935,7 +50935,7 @@ Object.assign(ROOM198,{
 const own282=k=>(G.own||[]).some(o=>o.k===k);
 const EMP282={"ops|Branch League":["league",()=>{const V=v233Fix();return !V.last&&!V.hall.length;}],"fin|Rats":["rats",()=>!rats42().length&&riskList42().length<2],
 	"fin|Raids & Taps":["taps",()=>{const V=G.v42;return !!V&&!V.raid.length&&!V.tap.some(T=>T.st==="on"&&T.kn)&&!(G.own||[]).some(o=>frozen42(o))&&!Object.values(V.ab).some(v=>v);}],
-	"crew|Asks & Tasks":["asks",()=>!G.v40.asks.length&&!G.v40.hist.length],"crew|Favours":["favs",()=>{const V=v207Fix();return !led207().length&&!V.rat&&!ears207().length;}],
+	"crew|Asks & Tasks":["asks",()=>!G.v40.asks.length&&!G.v40.hist.length&&!n315()],"crew|Favours":["favs",()=>{const V=v207Fix();return !led207().length&&!V.rat&&!ears207().length;}],
 	"fin|Police Picture":["police",()=>{const V=v170Fix();return !V.k.some(x=>x>0)&&!V.reo.length&&!C17().cases.length;}],
 	"ops|Trap Houses":["trap",()=>!own282("trap")],"ops|Safe Houses":["safe",()=>!own282("safe")],"ops|Farms":["farm",()=>!own282("farm")],"ops|Warehouses":["ware",()=>!own282("wh")]};
 Object.keys(EMP282).forEach(k=>{const [t,s]=k.split("|"),[key,no]=EMP282[k],P=ORIG26.pages[t],B=ORIG26.bind[t];const empty=()=>{try{return !MAPWIN&&!!G&&no();}catch(e){return false;}};
@@ -55347,10 +55347,11 @@ const UP314={"Luis Virelli":1};Object.keys(V314.fl).forEach(n=>UP314[n]=1);
 {const _c=cs;cs=function(n){const r=_c.apply(this,arguments);if(!V314.fl[n]||!r)return r;const o=r.slice();for(let k=0;k<4;k++)o[k]=Math.min(5,(o[k]||0)+V314.star);return o;};}
 function name314(v){const a=v.firstElementChild&&v.lastElementChild;if(!a||v._n314===a&&v._m314===v.childElementCount)return;v._n314=a;v._m314=v.childElementCount;try{see307(v);}catch(e){console.warn("v314 names",e);}}
 function pre314(v){v.style.removeProperty("padding-bottom");v.querySelectorAll("[data-t314]").forEach(e=>{const [p,x]=e.dataset.t314.split("|");x?e.style.setProperty(p,x):e.style.removeProperty(p);delete e.dataset.t314;});}
+function pair314(v){v.querySelectorAll(".br314").forEach(e=>e.remove());v.querySelectorAll(".fl98 .fl37c.ranks").forEach(r=>{if(!r.offsetHeight)return;const c=r.parentElement.querySelector(":scope>.sfc29");if(c&&c.offsetHeight&&c.getBoundingClientRect().top>=r.getBoundingClientRect().bottom-2){const b=document.createElement("i");b.className="br314";r.before(b);}});}
 function ease314(v){const L=[...v.querySelectorAll("[data-c267]")].filter(e=>e.offsetHeight&&e.parentElement);if(!L.length)return;const zm=e=>parseFloat(e.style.zoom)||1;
 	for(let k=0;k<3;k++){const W=L.filter(e=>zm(e)>1).map(e=>[e,e.parentElement.getBoundingClientRect().width/Math.max(1,e.getBoundingClientRect().width)]).filter(x=>x[1]<.998);if(!W.length)break;W.forEach(([e,r])=>e.style.zoom=k===2?1:Math.max(1,Math.floor(zm(e)*r*100-1)/100));}
 	for(let k=0;k<V314.ease&&over71(v)>2;k++){const B=L.filter(e=>zm(e)>1);if(!B.length)break;B.forEach(e=>e.style.zoom=Math.max(1,zm(e)-.05).toFixed(2));}}
-function tail314(v,cut,n){n=n||0;pre314(v);if(!v.clientHeight)return;if(!n)ease314(v);let o=over71(v);if(o>2){const w=[...v.querySelectorAll(".fy53 .zv53")].find(e=>e.offsetHeight),h=w&&w.offsetHeight-Math.ceil(o*(v.currentCSSZoom||1)/(w.currentCSSZoom||1));if(w&&h>V314.tree){w.style.maxHeight=h+"px";o=over71(v);}}if(o>0){const p=parseFloat(getComputedStyle(v).paddingBottom)||0;if(p-o>=1){v.style.setProperty("padding-bottom",(p-o)+"px","important");if(over71(v)>0)v.style.removeProperty("padding-bottom");}return;}const T=V314.tail,z=v.currentCSSZoom||1,R=v.getBoundingClientRect(),end=R.bottom-(parseFloat(getComputedStyle(v).paddingBottom)||0)*z;
+function tail314(v,cut,n){n=n||0;pre314(v);if(!v.clientHeight)return;if(!n){pair314(v);ease314(v);}let o=over71(v);if(o>2){const w=[...v.querySelectorAll(".fy53 .zv53")].find(e=>e.offsetHeight),h=w&&w.offsetHeight-Math.ceil(o*(v.currentCSSZoom||1)/(w.currentCSSZoom||1));if(w&&h>V314.tree){w.style.maxHeight=h+"px";o=over71(v);}}if(o>0){const p=parseFloat(getComputedStyle(v).paddingBottom)||0;if(p-o>=1){v.style.setProperty("padding-bottom",(p-o)+"px","important");if(over71(v)>0)v.style.removeProperty("padding-bottom");}return;}const T=V314.tail,z=v.currentCSSZoom||1,R=v.getBoundingClientRect(),end=R.bottom-(parseFloat(getComputedStyle(v).paddingBottom)||0)*z;
 	let L=null,b=R.top;for(const e of v.children){if(!e.offsetHeight||e.matches(".lc-header,.tb77,script,style"))continue;const p=getComputedStyle(e).position;if(p==="absolute"||p==="fixed")continue;const q=e.getBoundingClientRect().bottom;if(q>=b){b=q;L=e;}}
 	for(let k=0;k<3&&L&&!L.matches("table,.tw,.rm198")&&!(parseFloat(getComputedStyle(L).borderBottomWidth)>0);k++){let M=null,m=0;for(const e of L.children){if(!e.offsetHeight||/^(absolute|fixed)$/.test(getComputedStyle(e).position))continue;const q=e.getBoundingClientRect().bottom;if(q>m){m=q;M=e;}}if(!M||M.getBoundingClientRect().width<R.width*T.wide)break;L=M;b=m;}
 	const gap=end-b-(cut||0);if(!L||gap<T.min||gap>R.height*T.max)return;const near=e=>e.offsetHeight&&b-e.getBoundingClientRect().bottom<T.near,W=[],set=(e,p,h)=>W.push([e,p,h]);
@@ -55361,6 +55362,383 @@ function tail314(v,cut,n){n=n||0;pre314(v);if(!v.clientHeight)return;if(!n)ease3
 	W.forEach(([e,p,h])=>{e.dataset.t314=p+"|"+e.style.getPropertyValue(p);e.style.setProperty(p,(Math.floor(h*10)/10)+"px","important");});
 	const ov=over71(v);if(ov>1&&W.length)n>=T.again?pre314(v):tail314(v,(cut||0)+ov*z+T.step*(n+1),n+1);}
 {const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);if(!MAPWIN&&G&&t!=="map")try{const v=document.querySelector("#v-"+t);if(v&&v.clientHeight&&over71(v)>0){if(over71(v)>V314.fit&&v.querySelector(".hb107")){v._fk116="";v._dt116=1;fit71(t);}tail314(v);if(v._ok116)v._ok116();}}catch(e){console.warn("v314",e);}return r;};}
+/* ===================== v315: the people ask — 320 small and medium asks of La Cattedrale, Bone 17, the Holdings and the family (Session 123) ===================== */
+const V315={p:.14,pp:.006,pMax:.42,max:5,gap:45,again:730,later:30,round:5,op:[0,3,5,8],loy:[0,2,3,5],bond:[0,4,6,9],more:1.8,heart:2,kid:1.2,rep:{R:[0,1,2,3],I:[0,1,2,3],L:[0,2,4,6],U:[0,2,4,6]},no:{o:[0,-1,-2,-3],l:-1,b:-2},xp:10,hist:120,floor:[[75,75],[50,60],[25,45]],up:2,w:{c:3,b:3,h:3,f:3,k:.6},mo:{x:[11,12],w:[10,11,12,1,2,3],s:[5,6,7,8,9],a:[8,9]}};
+const GR315={c:["⛪","La Cattedrale"],b:["🦴","Bone 17"],h:["⚖️","Holdings"],f:["🏠","The family"],k:["🏠","The family"]},AX315={R:["🎖️","Respect"],I:["📰","Image"],L:["⚖️","Legal name"],U:["☠️","Street name"]},ST315=[[75,"LIKE BLOOD"],[50,"CLOSE"],[25,"TRUSTED"],[0,"KNOWN"]];
+const ASK315=`c|🕯️|Light a candle with me|My old captain died ten years ago today. Would you stand next to me for five minutes?|10|25|A Mass said in his name|H1||
+c|💐|Flowers for a grave|Nobody goes to the old captain's grave any more. A few fresh flowers, {L}.|85|900|A cleaned stone and flowers every month|H1||
+c|🥃|One drink, just us|No business. One glass, and you tell me how you really are.|40|180|The whole bottle, and the whole evening|R1||
+c|🪑|A chair closer to you|At the table I sit where I can't hear you. Let me sit one chair closer.|0|120|{His} name on the chair|R1||
+c|🩺|A doctor for my back|I can't stand through a whole meeting any more. A good doctor, not a cheap one.|650|6500|The best back clinic in the city|H1||
+c|⌚|My father's watch|I pawned it in a bad year. The man still has it in his window.|900|1400|Bought back, cleaned and engraved|H2||
+c|🤝|Shake his hand once|My nephew thinks I make you up. Shake his hand, that's all.|0|60|Lunch for the three of us|R1||
+c|🧥|A coat for winter funerals|I bury too many friends in a thin coat.|480|1200|Cut by our own tailor|I1||
+c|📜|Say my name at the table|I did the work. Another man was thanked for it.|0|200|A toast, with everybody standing|R2||
+c|⛪|The church roof drips|It drips on the third row. That's where our widows sit.|3800|26000|The whole roof, not one patch|H2||
+c|👵|Groceries for a widow|His widow won't ask. I am asking for her.|220|2600|Groceries every week for a year|H1||
+c|🏥|Visit him in hospital|He took it for us and he looks at the door all day. Come with me.|0|150|A private room and a nurse at night|H2||
+c|🚗|A car that starts|I arrive late because of an engine. That is no reason to give you.|4200|21000|A newer car, two years old|R1||
+c|🧾|Pay his last bill|He died owing the undertaker. His sister gets letters.|2600|5200|The bill, and a stone with his name|H2||
+c|🎻|A violinist for the feast|The feast deserves more than a loudspeaker.|450|1600|A quartet until midnight|I1||
+c|🧑‍⚖️|A lawyer for one hour|It's a fence and a neighbour. I'd rather have a letter than a fight.|400|3500|Our own lawyer until it is over|L1||
+c|🕊️|Let me make peace|Two of ours have not spoken since Easter. Give me your word and one evening.|0|350|A dinner for both, at your table|R2||
+c|📖|A Bible in big letters|My eyes are going. The words are not.|45|160|Leather, with {his} name in gold|H1||
+c|🦷|My teeth|I keep my hand before my mouth when I laugh. I'd like to laugh again.|2400|9500|All of it, at the best dentist|I1||
+c|🛏️|One quiet week|I have not slept properly since the trouble. One week by the sea and I am new again.|1800|5200|Two weeks, and a man at the door|R1||
+c|🥾|New shoes for the honour guard|Six men carry the saint at the feast. Six men with six kinds of shoes.|720|4200|Shoes and suits for all six|I1||
+c|🍷|Wine from the old village|My cousin still makes it. Twelve bottles, for our table.|300|2200|A barrel, and the cousin with it|H1||
+c|🗝️|A key to the chapel|I'd like to sit there before the day starts, when nobody asks me anything.|0|90|{His} own small bench inside|H1||
+c|🧓|A job for an honest man|My cousin drove a bus for thirty years. He wants to feel useful two days a week.|600|1500|Three days, and a uniform|L1||
+c|📷|A picture of all of us|One day we won't all be here. Put us in one picture.|350|1400|Framed, one for every wall|H1||
+c|🥊|Bring back the boxing night|The men used to laugh together. Rent the hall, one evening.|1600|3200|With a belt for the winner|R2||
+c|🍽️|Eat at my table|You eat at everybody's house except mine.|0|110|You bring the dessert and stay late|R1||
+c|🧳|Send me home once|I have not seen the village for twenty years. Four days would do.|2200|6500|Ten days, and gifts for the whole street|H2||
+c|🎗️|Remember the ones inside|Christmas is long in there. A parcel for each of our men.|900|6000|A parcel, and money for each family|H2|x|
+c|🔧|Fix the lift for her|An old aunt of mine lives on the fifth floor. She has not been outside for months.|2800|4500|The lift, and a taxi every Sunday|H2||
+c|🖋️|A letter from you|My cousin is joining the fire service. One line of reference, from a man they respect.|0|250|A letter, and a phone call|L1||
+c|☎️|Call me by my first name|You call me by my family name. I've been with you a long time.|0|40|A nickname that sticks|R1||
+c|🧠|Ask me first, once|One decision this month: ask me before you ask the others.|0|180|A private dinner to talk it through|R2||
+c|🎖️|A ring for ten years|Ten years next month. I don't want money. I'd like something I can wear.|1900|4200|Gold, with the cathedral on it|R2||
+c|🛐|A new altar cloth|The old one has candle holes. The sisters are too polite to say it.|380|1200|Hand-made in Italy|H1||
+c|🚪|A better lock for my house|I'm not afraid. But I'd like to sleep.|550|3800|Doors, cameras and a man in the street|R1||
+c|🐎|A day at the races|One day, small bets, big hats. Like people.|400|1800|A box with waiters|R1||
+c|🍋|Trees for the garden|Lemon trees. The old man who taught me everything grew them.|320|2400|An orchard behind the church|H1||
+c|💼|Teach me to talk to bankers|In the street I know what to say. In a bank I sweat.|950|2600|A month with our best adviser|L1||
+c|🧒|Football shirts for the parish|Eleven kids, eleven different shirts. No name of ours on it.|440|3600|Shirts, goals and a trip to a stadium|I2||
+c|🎂|Come to my birthday|I turn a round number. The cake is from the shop, I warn you.|60|900|You bring the cake, and the band|R1||
+c|🧯|My brother-in-law's shop burned|He has no insurance and too much pride. I have less pride.|4800|24000|Rebuilt, with a better kitchen|H2||
+c|👔|A suit for the court|A cousin stands before a judge for unpaid fines. He owns one pair of jeans.|390|1400|A suit, and the fines paid|L1||
+c|📻|Fix the old radio|It belonged to the first of us. It still smells of cigars.|140|260|Fixed, and put in your office|H1||
+c|🏠|Keep her in the house|The bank wants my aunt's house over three months of payments.|5400|21600|A whole year paid ahead|H2||
+c|🥖|Bread for the shelter|I sleep better when I know those people ate.|260|1900|Bread every morning until summer|I2||
+c|🛶|One night fishing|You, me, two rods, and phones off.|120|450|A boat, and breakfast at sunrise|R1||
+c|🩹|Send a nurse to him|He won't go to a hospital and the wound smells wrong.|700|4800|A nurse every day for a month|R1||
+c|🪦|Bring him home|He died far away. His people want him in our ground.|7500|14000|Home, and a real funeral|H3||
+c|🎓|Books for a clever girl|A niece of our driver got into university. The books cost more than the bus.|680|1900|Books and a laptop|I1||
+c|🕰️|One evening off a week|Tuesdays. I want to learn to cook before I die.|0|170|Lessons with our own chef|R1||
+c|🪖|A guard for one week|Somebody rings my bell at night and runs away. Probably kids. Probably.|1400|5600|A guard until it stops|R1||
+c|🍷|Forgive a debt|He owes us, he is sick, and he hides from me in church. Let it go.|1500|2200|Forgiven, and a doctor|H2||
+c|📿|My rosary broke|The beads are all over my car. A small man in the old town repairs them.|35|180|Silver, from Naples|H1||
+c|🗣️|Defend me once|They say I am too old for this. Say one word when they say it.|0|100|Say it at the table, loud|R2||
+c|🖼️|Hang his picture|The one who died in March belongs on our wall.|180|1600|A painter makes a real portrait|H1||
+c|🚑|Pay for the ambulance|They saved {W} and then they sent a bill.|1300|1420|The bill, and flowers for the crew|H1|p|
+c|💍|A ring for {W}|{W} says it doesn't matter. It matters.|2900|3600|Dinner and music with it|H1|p|
+c|🎁|Something for {W}|I missed the birthday for our business. Help me make it right.|350|900|A weekend away for both of them|H1|p|
+c|⛲|Water in the square|The fountain has been dry for years. Old people sit there and look at it.|3200|9500|A fountain, and benches around it|I2||
+c|🧹|Clean the cemetery wall|Somebody painted on it. Our dead look at it all day.|480|1300|Cleaned, with a light at night|H1||
+c|🎙️|Let me say grace|At the next dinner. I have practised it in the car.|0|50|{He} sits next to you that evening|H1||
+c|📦|Store my things|I am moving and I have forty years in boxes.|280|1600|Movers, and a dry room for a year|R1||
+c|🐕|My old dog|He needs an operation. I know it is a dog. He waited for me every night.|1700|5200|The best animal clinic|H1||
+c|🏆|Name the cup after him|The bocce cup needs a name. He never lost and never bragged.|260|900|A real silver cup|H1||
+c|🍲|Soup for the night men|They stand outside until six. Somebody should bring something warm.|190|3400|A cook every night this winter|R1||
+c|🧭|Show me the plan|I don't need all of it. I only want to know where we are going.|0|90|An evening with the maps|R2||
+c|🪙|A coin for the new men|When I came in, somebody gave me a coin. I still have it.|520|1800|Struck in silver|R1||
+c|👂|Hear my side|You heard the story from him. Now hear it from me.|0|80|Hear it over dinner|R1||
+c|🧴|A barber for the old men|Once a month, at the club. They come in grey and go out young.|240|1000|Every week, with hot towels|H1||
+c|🚿|Hot water at the club|The boiler died. The men pretend they like it cold.|2100|9800|A whole new bathroom|R1||
+b|👟|Shoes that don't leak|I stand on that corner twelve hours. My socks have a tide.|110|260|Two pairs, good ones|R1||
+b|🧥|Warm jackets for my crew|Four of us, one good jacket. We take turns.|480|900|With hoods, and gloves in the pockets|R1|w|
+b|🌭|Lunch for the boys|Nobody eats on that corner. Send something that isn't chips.|65|260|Hot lunch every Friday|R1||
+b|🏀|New hoops in the park|The ring is bent and the net is gone. It's {D}, people should see something new.|520|16000|A new court with lights|I2||
+b|🚑|Pay his stitches|He got cut and went to a real hospital. Now there is a real bill.|1900|2700|The bill, and a week of wages|R2||
+b|🛞|My tyres are smooth|One rain and I'm in somebody's living room.|420|1100|Tyres, brakes and an oil change|R1||
+b|📱|A phone that works|Half of what you say to me arrives as noise.|180|900|New phones for the whole crew|U1||
+b|🏠|A month of rent|I'm short this once. I won't make a habit of it.|1450|4350|Three months, no questions|R2||
+b|🎂|A cake for one of ours|He turns thirty and thinks nobody knows.|55|400|A party behind the shop|R1||
+b|🥊|A gym card|I'd like to be stronger before I need to be.|60|1900|For the whole crew, for a year|U1||
+b|🤕|Give him easy work|His hand is broken. He still shows up. Put him somewhere he can sit.|300|1600|Paid rest until it heals|R1||
+b|🕯️|A wall for our friend|He died on that corner. Let us paint his face there.|350|1900|A real artist does it|R2||
+b|🚲|A bike for deliveries|The bus knows where I'm going. I don't like that.|380|1700|Electric, with a good lock|U1||
+b|🧒|School bags for the block|School starts and the kids of {D} carry plastic bags.|600|3200|Bags, books and shoes|I2|a|
+b|🧾|My parking tickets|There are eleven. I stopped opening them.|760|2200|Paid, and a garage spot|L1||
+b|👀|Come see the corner|You never come. The boys think you live in a painting.|0|90|You bring food for everybody|R2||
+b|🍼|Diapers for my cousin|She had the baby early and he had an excuse.|130|1400|A crib, a pram, the whole shop|H1||
+b|📺|A screen for the big fight|There's a fight on Saturday and nine of us with one phone.|320|900|A big screen and pizza|R1||
+b|🐶|Let me keep the dog|He came with the house. He bites the right people.|140|520|A vet, a bed and a collar with his name|R1||
+b|🎓|Let me finish school|Two evenings a week. I was four months from a diploma.|350|1100|Books and a teacher|I1||
+b|🧤|A decent first-aid box|We have a towel and some vodka.|95|480|A course, and three boxes|R1||
+b|🚬|Help me stop smoking|My lungs whistle. The cops could find me by ear.|160|400|A doctor, and a bet with the crew|R1||
+b|💇|A haircut before court|The judge will look at me for four minutes.|45|520|A haircut and a proper suit|L1||
+b|🛠️|Fix the stairs|The third step in our house breaks somebody every week.|270|1500|New stairs, new door, new light|R1||
+b|🎤|Studio time|One hour. If I'm bad, I'll know. If I'm good, you'll know.|120|750|A whole day with an engineer|I1||
+b|🏖️|A day at the beach|Half my crew has never put a foot in it. We live next to it.|260|900|A bus, a barbecue and a football|R2||
+b|🍖|A block barbecue|If they know our faces and our ribs, nobody calls anybody.|850|1900|With music and a bouncy castle|I2||
+b|🧊|A fridge for the house|We keep the milk in the window.|520|6800|A fridge and a real kitchen|R1||
+b|💊|Medicine for the old lady|She lives above us, she sees everything, and she can't pay her pills.|140|1700|Her pills for a year|I1||
+b|🔦|Light in the alley|Break it for us, fix it for her: the nurse walks there at night.|280|2600|Lights on the whole block|I2||
+b|🚗|Lend me a car on Sunday|I want to visit someone two hours away and look like I'm doing fine.|90|240|A nice car and a full tank|R1||
+b|🥇|Say well done|I kept my mouth shut for two days in a small room. Nobody said a thing.|0|250|Say it, with an envelope|R2||
+b|🧑‍🍳|Help her food truck|My neighbour cooks better than any place you own. The truck needs an engine.|2700|5200|A new engine and a paint job|L1||
+b|⚰️|His mother can't pay|You remember him. She is choosing the cheapest box.|3900|8500|A service with a choir|H3||
+b|🧼|A washing machine|We wear our jobs on our clothes.|480|1050|A machine, and a dryer|R1||
+b|🏚️|Get me out of that room|Mould on the wall, a man who shouts next door. I'd work better anywhere else.|1600|5200|A small flat, first months paid|R2||
+b|🎮|A games room for the crew|If they're inside, they're not stupid outside.|650|2400|With a pool table|R1||
+b|🦽|A ramp for a friend|He took a bullet for this street and now he can't get into his own house.|1500|5800|A ramp and a chair with a motor|H2||
+b|🍕|Friday is pizza|Your uncle makes the best one in town and we eat gas station sandwiches.|75|900|Every Friday, for the whole set|R1||
+b|🚓|Tell me when they come|If you hear something about {D}, I'd like to hear it too. Before breakfast.|0|300|A small radio and a lookout|U2||
+b|💼|A week at a real job|I want to know if I'm any good at something with a door.|400|1700|A month in one of our shops|L1||
+b|👶|Two weeks at home|The baby is almost here. I'd like to be a face, not a voice.|900|3800|A month, fully paid|H2|py|
+b|🧢|Our own caps|Nothing with a name. Just one colour, so we know each other.|210|900|Caps, and jackets to match|U1||
+b|🕶️|New glasses|I waved at a police car last week.|230|430|Glasses, and a spare pair|R1||
+b|🎟️|Tickets to the game|I've lived here my whole life and only heard it from the street.|260|1600|Seats low enough to smell the grass|R1||
+b|🧯|A smoke alarm|It's an old house full of new wires.|40|1200|Alarms, wires and an electrician|R1||
+b|🪖|Vests that fit|Mine is from a man twice my size. Bless him.|1100|5200|The light ones, for the whole crew|R2||
+b|🍺|A drink for the old crew|They built this corner. They sit in that bar with one beer the whole evening.|150|900|Their tab is ours from now on|R2||
+b|🚌|Bus fare for the new ones|They walk an hour to stand all day.|80|900|A van that picks them up|R1||
+b|📚|Teach me the numbers|I know what comes in. I don't know what's left.|0|180|A bookkeeper, one evening a week|L1||
+b|🥶|Close early when it freezes|Nobody buys and everybody coughs.|0|120|Closed, and still paid|R1||
+b|🎄|Toys for {D}|Last year Santa was a man with a stolen van. Let's do it right.|1200|4800|A tree, a band and a hundred gifts|I3|x|
+b|💬|Listen to my idea|It's a good one. It's also my first one. Be gentle.|0|60|Listen, and try it for a week|R1||
+b|🪟|The window of the store|We broke it. The man never said a word. I'd like to say one.|430|2900|A window, and a new sign|I1||
+b|🚿|Fix our shower|It's cold, or it's off.|360|7500|A whole new bathroom|R1||
+b|🎺|A band for his funeral|He hated silence.|700|1900|A band that walks the whole street|H2||
+b|🎖️|Let me run it one day|One day, I'm in charge. If it burns, I'll carry the water.|0|200|A week, with you watching|R1||
+b|🧑‍⚕️|A dentist, please|I sleep on one side, eat on one side and think on one side.|850|2200|Fixed, and polished|R1||
+b|🚙|Get my car back|They towed it with my whole life in the trunk.|390|540|Back, washed and with a full tank|R1||
+b|🌶️|Eat at our house|{W} made too much. {W} always makes too much. You're expected.|0|70|You bring flowers and eat twice|H1|p|
+b|💌|A gift for {W}|I sleep on the couch and I know why.|120|320|Dinner for two, in a place with cloth napkins|H1|p|
+b|🏘️|Clean the empty lot|It's rats and mattresses. The kids of {D} play there.|900|9500|A small park with a gate|I3||
+b|🎯|Settle it with a game|My guys and the other crew hate each other over nothing. One match, loser cooks.|180|500|Shirts, a cup and a referee|R2||
+b|🧃|Water on hot days|It's a hundred degrees on that corner and I sell everything but water.|60|380|Shade, chairs and a cooler|R1|s|
+b|💇|{W} cuts hair|{W} wants a chair of her own. One chair, one mirror.|1800|5200|A small shop, first rent paid|L1|p|
+b|📸|A picture for my mom's wall|One where I look like somebody she can show.|70|520|A photographer, a suit and a frame|H1||
+b|🛵|His scooter was stolen|He saved a year for it. We know who has it. Money is quieter.|950|1900|A new one, with a tracker|R1||
+b|🙏|Pray with us|Before the big ones, we stand in a circle. Stand in it.|0|40|Bring the priest|H1||
+b|🪙|A tip for the lookouts|They see everything and get nothing.|300|1500|Double pay for the whole month|U1||
+b|🌮|Pay the taco man|He feeds us when we're broke, and he writes nothing down.|210|1250|Paid, and a new grill|I1||
+b|🛌|A real bed|I sleep on a door.|290|850|A bed, sheets and a lamp|R1||
+b|🗳️|Let us vote once|Where we stand on Sundays. It's a small thing. It's our thing.|0|100|A vote, and a round for everybody|R1||
+b|🧷|Pay the tailor on 62nd|She fixes our clothes and never asks about the holes.|170|520|A new sewing machine|I1||
+b|🎓|His brother got into college|First one on the whole street. He needs a bus ticket and a jacket.|340|1250|The first semester's books too|I2|w|
+b|🐀|Get rid of the rats|The four-legged ones. There's one we call Boss.|250|1100|The whole house cleaned|R1||
+b|🛒|Food for the end of the month|The last week is always the long one.|160|1900|For every family on the block|I2||
+h|🪑|A chair that doesn't hurt|I sit nine hours a day on a chair from somebody's kitchen.|320|3400|New chairs for the whole office|L1||
+h|☕|A real coffee machine|The coffee here tastes like the building.|900|2400|A barista on Mondays|L1||
+h|🧾|Pay the small suppliers first|The flower lady waits sixty days for ninety dollars. We can do better.|0|600|Paid the same day, from now on|I2||
+h|🎄|A Christmas party|For the people of {B}. Last year it was a bag of nuts.|2400|7200|With their families, and a gift each|L2||
+h|🏅|Employee of the year|Give them a wall with a name on it. You'd be surprised.|180|1100|With a week off and an envelope|I1||
+h|🍼|A room for new mothers|She goes to her car, at {B}. That's not right.|850|3600|A real room, and shorter days|I2||
+h|🎓|A course in bookkeeping|I'd like to understand what I sign.|1400|9800|The full diploma, at a good school|L2||
+h|👔|A suit for the bank|They look at my shoes before my numbers.|650|1800|A tailor, shoes and a good pen|L1||
+h|🪧|Paint the front of {B}|The sign has lost two letters. People think we're closed.|1900|7800|A new front, with lights|L2||
+h|🚿|Fix the staff toilet|I will not describe it.|1200|9500|A whole new staff room|I1||
+h|🧑‍🍳|Lunch for the staff|They eat standing up, next to the bins.|400|3900|A cook and one long table|I1||
+h|🥾|Safe shoes for the storeroom|Two broken toes this year.|560|1900|Shoes, gloves and a real training|L1||
+h|🕰️|One Friday off a month|I missed every school play there ever was.|0|250|Two Fridays, and nobody calls|R1||
+h|🏥|Health insurance for the oldest|He has been at {B} longer than the doors.|3600|16000|For everybody over fifty|I3||
+h|📣|Thank them yourself|Come to {B}, shake twenty hands, go home. That's worth more than a raise.|0|300|You bring breakfast|I2||
+h|💻|A computer from this century|It says goodbye every afternoon.|1100|3900|Three, and somebody who fixes them|L1||
+h|🧯|Fire doors at {B}|The inspector was kind. The next one won't be.|2900|9800|Doors, alarms and a training|L2||
+h|🧹|A second cleaner|She does three floors alone and her knees are sixty years old.|1700|5600|A second one, and new machines|I2||
+h|🎤|Let me speak at the dinner|I have one good idea and nobody has heard it.|0|150|Speak first, before the soup|R1||
+h|🚐|A van that passes inspection|We push it. In the rain. With the client watching.|6800|34000|A new van with our name on it|L2||
+h|🎂|Fifty years of {B}|My grandfather bought there. Let's give the neighbourhood a cake.|700|3200|A street party with old prices for a day|I2||
+h|📷|Good pictures of the staff|On the wall we look like wanted people.|380|1700|Pictures, and new uniforms|L1||
+h|🪴|Plants|It's a small thing. It's grey in there.|160|1400|Plants, paint and a window that opens|I1||
+h|🧑‍🎓|Take one apprentice|A boy from the neighbourhood, nineteen, first job, very polite, very scared.|900|2900|Three of them, with a teacher|I2||
+h|🧾|Forgive her till|She was forty dollars short and cried in the kitchen. It was a mistake.|40|190|Forgiven, and the day off|I1||
+h|🏖️|A team day|They know each other's shoes. Not each other's names.|1300|5200|A weekend, partners too|L1||
+h|🔐|A safe that closes|We put a plant in front of it.|1500|2600|A safe and a camera|L1||
+h|🧑‍⚖️|A lawyer to read the lease|Page nine says something. I read it five times.|450|2800|A better lease, for ten years|L2||
+h|📚|A small library in the break room|Somebody brought one book and eleven people read it.|220|600|Books, and a reading club with wine|I1||
+h|🎗️|Give the leftovers away|We throw good things away every night. Across the street there's a shelter.|0|350|A van that brings it, every night|I2||
+h|🚲|A bike rack|Six of them cycle and chain it to the drain pipe.|240|2100|A roof over it, and a pump|I1||
+h|🧑‍🦯|A job for a blind man|He answers the phone better than anybody. He needs a special keyboard.|780|2600|And a dog that may come to work|I3||
+h|🌡️|Air conditioning|In August {B} is a bakery, whatever we sell.|4200|19000|For the whole building|I1|s|
+h|✍️|My name on the door|I've had the job a long time. The door still says somebody else.|90|240|In brass|R1||
+h|👂|Ask me before you change it|Somebody moved my people around and I read it on a paper.|0|100|A fixed hour with you every month|R2||
+h|🎁|Something for thirty years|She never took a sick day. She'd hate a speech. She'd love a watch.|1200|4200|A watch and a long holiday|I2||
+h|🧃|Cold water for the drivers|They come in, drink from the tap, and go out again.|130|650|A fridge, and lunch in a box|I1||
+h|🧮|Raise the lowest wage|Just that one. The rest of us can wait.|1800|7200|All the low ones, one step up|I3||
+h|🛠️|Real tools|We fix {B} with a butter knife.|640|4800|A workshop in the cellar|L1||
+h|🏠|Help with a deposit|My best worker lives an hour away because nobody trusts his paper.|2600|7800|A flat above the shop|I2||
+h|🎶|Music on the floor|The radio has one station and it hates us.|170|1600|A small band on Saturdays|I1||
+h|📰|Say something good about us|The paper only calls when there's a pipe burst. Invite them.|500|2400|An open day, with food|L2||
+h|🧥|Coats for the doormen|It's cold outside a warm door.|720|1500|Coats, hats and an umbrella each|L1|w|
+h|🧑‍🏫|English lessons for the kitchen|Four of them understand everything and say nothing.|600|2100|Lessons, and an hour paid to learn|I2||
+h|🐈|Keep the cat|She came with {B}. She works nights.|80|420|A vet, and a line in the books|I1||
+h|🥂|A toast for the sale|We made the target. Nobody came upstairs.|260|2600|A dinner, and a bonus|R1||
+h|🚸|Crossing guard for the school|Our trucks and their bikes use one gate.|900|6500|A guard and a new gate|I3||
+h|📦|Stop the night deliveries|The lady next door is eighty and sleeps under our ramp.|0|420|A quiet ramp, and flowers for her|I2||
+h|🧑‍🔧|Train my deputy|If I get sick, {B} stops. That's not pride, that's bad planning.|1100|2200|A second deputy too|L1||
+h|🛎️|A uniform that fits|They stitched mine from two others.|290|2900|New ones for everybody|L1||
+h|🤱|Let her come back|She left to look after her mother. Nobody was as good with the clients.|0|900|Back, with a raise|I1||
+h|💐|Flowers on Mondays|My first boss did it. I still remember the smell.|70|900|Every table, every week|I1||
+h|🧭|Show me the whole company|I run {B}. I don't know what stands around it.|0|220|A day through every house we have|L1||
+h|🏆|Put us in for a prize|Best small business of the city. We won't win. Let's try.|350|3800|A film about the people of {B}|L2||
+h|🧼|Clean the grease trap|You don't want to know. The street does.|480|1900|A contract, four times a year|L1||
+h|🧑‍💼|Bring me to the big meeting|I'll sit at the back and say nothing.|0|160|Sit in front, and say something|R1||
+h|🪟|A window for the back office|Eight people and a calendar with a beach on it.|2300|6400|A window and a balcony door|I1||
+h|🩺|A check-up for the staff|Half of them haven't seen a doctor since school.|1600|5200|Every year, with glasses if they need them|I2||
+h|🅿️|Parking for the old clients|They walk two blocks with bags.|650|2400|And somebody who carries the bags|I1||
+h|🍰|Let me name the cake|I made it. It sells. It's called number seven.|0|60|On the menu, with a picture|R1||
+h|🧧|A small bonus|Not large. Enough for shoes for the kids.|3000|6000|Double, handed over by you|I2||
+h|📞|Answer my calls|I called twice last month. The third time I wrote a letter.|0|30|A direct number|R1||
+h|🎨|A wall for a local painter|There's a white wall at {B} and a girl with paint on her shoes.|700|2800|A new painter every season|I2||
+h|🧊|A new cold room|The old one sweats. Fish shouldn't sweat.|5900|11500|With a second motor for the summer|L2||
+h|🧑‍🌾|Buy from the farmer|He drives in at four in the morning, and his tomatoes taste of something.|300|3600|A whole year, one price|I2||
+h|🪜|A ladder that holds|He stands on boxes. On a table.|190|450|A ladder and a rule: never alone|I1||
+h|🤝|Meet my best client|She has bought from us for eleven years. She'd like to see a face.|0|140|Lunch, on the house|L1||
+h|👶|A day-care place|She comes in late because the day-care opens at eight. She's my best.|950|6800|A place for every child of the staff|I3||
+h|🎙️|An honest talk|Something is wrong at {B} and I'd rather tell you than hide it.|0|90|Over dinner, and nobody gets fired|R2||
+h|🧳|Send me to the trade fair|Three days, a bad hotel, and every supplier we need.|1700|7500|A stand with our name on it|L2||
+f|🍝|Come and eat|You've been skipping Sunday. Your plate is still on the table.|0|45|You cook, and wash up|H1||
+f|🔧|The kitchen tap|It drips all night. I count.|130|900|A whole new sink|H1||
+f|👓|New glasses|I read the menu with my phone's light.|240|480|Two pairs, one for church|H1||
+f|🚗|Drive me to the doctor|I don't like going alone. I say I do.|0|60|You wait, and lunch after|H2||
+f|🩺|A proper check-up|I've put it off for two years. If you book it, I'll go.|480|2600|The whole works, at the good hospital|H1||
+f|📺|The television died|During the final. During the final!|420|1300|A big one, and you hang it|H1||
+f|🛋️|A sofa without springs|There's one that attacks people on the left side.|900|2600|The one from the window of the shop|H1||
+f|🎂|Do something for the birthday|I always organise it. This year it's mine.|200|950|A long table in the garden|H1||
+f|🌧️|The roof leaks|I've named the bucket.|2600|14000|The whole roof before winter|H2||
+f|🧥|A winter coat|Mine is older than some of the children.|260|620|A coat, boots and a hat|H1||
+f|☎️|Call more often|You call when something is wrong. Call when nothing is.|0|40|Every Sunday at six|H2||
+f|🧹|Help with the garage|There are three generations in those boxes and one of them is a raccoon.|0|280|Two strong men and a skip|H1||
+f|💳|A bill I can't pay|I don't like to ask. It's the gas.|310|1250|Paid for the whole winter|H2||
+f|🧳|A few days away|I haven't left Los Angeles in six years.|1100|3600|Two weeks, near the sea|H1||
+f|🐕|A dog|The house is quiet in the evening.|350|1600|A dog, a bed, and a year of food|H1||
+f|🧺|The washing machine walks|It's in the hallway now. It wants to leave.|560|1200|New one, and a dryer|H1||
+f|🌹|Go with me to the grave|I don't want to stand there alone this year.|30|45|You clean the stone together|H3||
+f|📷|Copy the old photographs|They're turning yellow. Half of them are the only one.|280|1400|A book for every house|H2||
+f|🎶|Dance with me|At the next wedding. One song. Not on your phone.|0|90|You ask the band for the old one|H1||
+f|🍷|Make them talk again|Two of ours don't greet each other in church. You they'll listen to.|0|220|A dinner, and nobody leaves early|H2||
+f|🎁|I forgot a present|It's tonight. I have a candle and a bad idea.|90|260|Something they'll talk about|H1||
+f|🚙|My car makes a noise|It sounds expensive.|680|1400|Fixed, with new tyres|H1||
+f|🪟|A window that closes|In winter the curtains dance.|390|3200|New windows on that side|H1|w|
+f|⛪|Come to Mass with me|People ask where you are. I say working. God knows better.|0|20|Front row, and you sing|H2||
+f|🧑‍🍳|My recipe on the menu|All my life I make it for free. Put it on the menu, with my name.|0|150|On the menu, with a picture|L1||
+f|🪴|Fix up the garden|I planted tomatoes. Something else is growing.|340|2400|A table, lights and a lemon tree|H1||
+f|🦷|A crown on a tooth|I chew like a philosopher.|1300|2600|Both sides|H1||
+f|🧾|Look at a letter|It's from the city. It has a lot of bold words.|0|300|Our lawyer answers it|L1||
+f|🎓|An evening course|Don't laugh. Italian. I speak it like a waiter.|290|3400|And two weeks there to use it|H1||
+f|💍|Pay for the ring repair|The stone is loose. I haven't worn it for months.|210|480|Fixed, cleaned and insured|H1||
+f|🛏️|A better bed|I get up older than I went to sleep.|850|2400|The best one, and new sheets|H1||
+f|👂|Just listen|I don't need advice. I need twenty minutes.|0|25|A long walk, and an ice cream|H2||
+f|🎄|Everybody at one table|This Christmas, all of us. No excuses. You're the only one who can make them come.|600|3800|You fly the far ones in|H3|x|
+f|📱|Teach me this phone|It talks to me at night.|0|160|A simpler phone, and patience|H1||
+f|🧑‍🦽|Something for the stairs|I count them now. There are fourteen.|480|5200|A stair lift with a seat|H2||
+f|🎟️|Take me to a show|A real one, with a curtain.|240|620|The good seats, and dinner|H1||
+f|🍲|Bring soup to a neighbour|She's ill and too proud. You don't need to say who sent it.|25|160|Soup every day until she's well|I1||
+f|🚿|The hot water stops|Always when there's soap in my eyes.|1100|2200|A new boiler|H1||
+f|🧵|A sewing machine|I want to make something with my hands again.|320|1900|A small room to work in|H1||
+f|🥘|Borrow your big pot|I'm cooking for the parish. Two hundred plates.|180|260|And meat in it, not only beans|I2||
+f|🛡️|Promise me you'll be careful|I don't ask where you go. I ask that you come back.|0|50|You say it at the grave, out loud|H2||
+f|🕊️|Say sorry to me|You know what for.|0|80|Say it with flowers|H2||
+f|🧮|Help with my taxes|I put them in a drawer and the drawer is full.|250|900|Our bookkeeper, every year|L1||
+f|🎨|Paint the house|It was yellow once.|2800|6200|Yellow again, and the fence too|H1||
+f|🚌|Money for the church trip|Forty old ladies on a bus. It's louder than you think.|380|1400|The whole bus goes for free|I2||
+f|🏥|Visit an old friend of the family|He taught half of us to play cards. He's alone in there.|0|35|Bring the cards|H2||
+f|🍕|One free table a week|For a family that can't. At the pizzeria. Nobody needs to know.|60|1800|Every evening, one table|I2||
+f|📖|Write our story down|Nonna won't be here forever, and it's all in her head.|300|2200|A real book, with pictures|H3||
+f|🎤|Karaoke night|The whole family. I'm not asking, I'm warning you.|140|160|Real microphones, and you sing first|H1||
+f|🧯|Our insurance ran out|I found the letter under the fruit.|740|1480|Two years, paid ahead|H1||
+f|🌮|Try my cooking|I changed something. Be honest. Not that honest.|0|40|You take the pan home|H1||
+f|🧊|The freezer is dying|Forty sauces in there. Forty.|430|900|A new one, full|H1||
+f|🩹|Sit with me tonight|I got news today. I'll tell you when you're here.|0|30|You stay until morning|H3||
+f|🎾|Something to do on Tuesdays|Dancing, painting, anything with people.|120|900|A year, and shoes for it|H1||
+f|🏡|A bench in front of the house|I want to see who walks by.|160|700|A bench, a roof and a small lamp|H1||
+f|🍾|Let me toast you|You never let us. Stand still for one minute.|0|70|The whole family stands up|H1||
+f|💐|Flowers for no reason|When did anybody in this family do that?|35|380|One bunch for every woman in the family|H1||
+f|🧢|Help him find his feet|One of the young ones is drifting. A word from you, not a speech.|0|120|A day together, just the two of you|H2||
+f|🎻|The old song|There's one man left who can play it. I want to hear it once more.|200|650|He plays at the next feast|H2||
+f|🪑|Nonno's chair|It's broken in the cellar. It was his.|190|420|Restored, and back at the head of the table|H2||
+n|🍞|My oven|It has cooked for four generations, and now it burns on the left.|2200|5800|The same one, made new again by hand|H2||Nonna “Mamma Lupa” Virelli
+n|🥫|Tomatoes from home|The ones here are water. My cousin's village still grows them.|280|4200|A whole truck, for the whole parish|H2||Nonna “Mamma Lupa” Virelli
+n|⛪|Pots for the church kitchen|We cook for ninety people in pots for thirty.|650|9800|A whole new kitchen for the parish|I2||Aunt Lucia Virelli
+n|🍕|A new stone for the oven|The pizza tells me it's tired. Forty years I listen to pizza.|1600|5200|From Naples, with the man who lays it|L2||Uncle Paolo Virelli
+n|📒|Promise: clean money in my shop|I don't ask what you do. I ask that it stays outside my kitchen.|0|200|You say it in front of Nonno's photo|H2||Uncle Paolo Virelli
+n|🧮|An honest hour with the books|Sit down next to me and let me show you what the numbers say.|0|120|Every month, with coffee|L2||Elena Virelli
+n|🥪|Breakfast for the school|There are children who come in with nothing in their stomach.|900|5400|Until the summer, for all of them|I3||Aunt Sofia Virelli
+n|🥊|A new ring for the boxing club|The boys train on a mat with a hole. I started on that mat.|2400|8500|A ring, gloves and a paid trainer|I2||Alessandro Virelli
+n|🥫|Fill the food pantry|The shelves are empty and it's only the tenth.|800|6400|Full until the end of the year|I3||Aunt Carmela “Mel” Virelli
+n|🔪|A knife from Solingen|A butcher is his knife. Mine is older than you.|420|1600|The whole set, in a leather roll|L1||Vincent Virelli
+n|🎖️|Dinner with the old precinct|They don't call me any more. I'd like to pay the bill once.|700|2600|A room, a band and no questions|L2||Uncle Rocco Virelli
+n|🚘|A '65 Riviera that needs love|I sold it in a stupid year. I found it. It has no floor.|6500|28000|Bought, and restored in Alessandro's shop|R2||Uncle Gio Virelli
+n|🔮|A small shop window|No more phone. I want to see their faces when I tell them.|1900|7200|A little shop with a bell on the door|L1||Carla Virelli
+n|🖼️|One chair at the auction|Eighteenth century, one leg is wrong. I want it badly.|2300|3900|You bid yourself, and the second chair too|L1||Silvana Virelli
+n|🎒|A school trip|Thirty kids who have never seen snow.|2700|4500|And coats for those who have none|I3||Rosetta “Rosie” Virelli
+n|🩹|A first-aid course for all of us|I've seen how fast it goes. Everybody should know what to do.|380|2200|And a kit in every house and shop|H2||Noah Virelli
+n|💐|A cooler for my flowers|By noon the roses give up.|1500|12500|A small van with my name on it too|L1||Lina Virelli
+n|🏍️|An engine to take apart|An old bike, any bike. I want to build it from the last bolt.|700|3800|And a corner in the garage with a lift|H1||Toni Virelli
+n|💡|Fix the lights of the chapel|Half of them flicker. I can do it. I need the parts.|460|2600|The whole church, with my name on the bill|I2||Leo Virelli
+n|🔐|A lock nobody can open|There's one in Geneva. I want to see if that's true.|980|5200|And the trip to meet the man who made it|H1||Nico Virelli
+n|💃|A floor to dance on|We practise on tiles. My girls have the knees of old men.|2600|14000|A real studio, first year paid|I2||Stella Virelli
+n|💄|A licence and a chair|I passed. Now I need the paper, and somewhere to stand.|1200|4200|A corner in a good salon|L1||Chiara Virelli
+n|🌙|One evening off with Noah|We work past each other. We wave.|150|850|A weekend, and somebody covers for both|H1||Serena Virelli
+n|🍽️|Let me change the menu|Three dishes. If they don't sell, I'll eat them.|250|1200|A tasting night for the whole street|L2||Marco Virelli
+n|🥩|Teach the apprentice my way|Give me a boy who listens, and one year.|600|2400|Two, and a certificate on the wall|L1||Francesco “Frankie” Virelli
+n|🛵|A helmet and a better light|Nobody sees me at night. I thought that was good.|190|2600|A new scooter with it|H1||Angelo Virelli
+n|👊|Take me seriously|I'm not a kid any more. Give me one thing and let me finish it.|0|150|You tell the others he did it|R2||Lorenzo “Enzo” Virelli
+n|🍖|A smoker for the shop|Fourteen hours, low and slow. The street will follow the smell.|1800|4200|And a sign you can see from the freeway|L2||Armando “Mando” Virelli
+k|⚽|Come to my match|We're going to lose. Come anyway.|0|45|New shirts for the whole team|H1||
+k|🎭|Watch my school play|I have two lines. One is a tree.|15|260|Flowers after the show|H1||
+k|🚲|Fix my bike|It only turns left.|40|45|A new one, with a bell|H1||
+k|🍦|Ice cream|Before dinner. That's the whole question.|8|35|Three scoops, and one for everybody|H1||
+k|📚|Help with my homework|It's fractions. Mum says ask you. She was laughing.|0|60|A good teacher on Wednesdays|H1|o|
+k|🎸|A guitar|I'll practise. I'll practise quietly.|180|720|A guitar and lessons|H1|o|
+k|🐹|A hamster|I have already named him.|60|160|With a palace to live in|H1||
+k|🎨|Real paint|Not the kind that comes off.|35|180|An easel, and a wall you may paint|H1||
+k|🦁|Take me to the zoo|You said it a long time ago.|75|380|The whole day, and the cousins too|H1|l|
+k|🎂|Come to my party|There's a cake and a man who does balloons.|50|300|You bring the magician|H1|l|
+k|🏊|Swimming lessons|Everybody else jumps in. I hold the ladder.|160|520|Lessons, and a day at the water park|H1||
+k|🔭|A telescope|I want to see if the moon has corners.|140|320|A trip to the observatory|H1|o|
+k|🧩|Play a game with me|No phone. You have to finish it.|0|25|A new game, and pizza|H1||
+k|🧸|My bear lost an arm|Can Nonna fix him? Can you hold him while she does?|0|20|He gets a new suit too|H1|l|
+k|🎧|Headphones|So nobody has to hear my music. It's a gift for you, really.|70|280|The good ones|H1|o|`.split("\n").map(l=>{const p=l.split("|");return {id:p[0]+"|"+p[2]+(p[9]?"|"+p[9]:""),g:p[0]==="n"?"f":p[0],ic:p[1],t:p[2],w:p[3],c:[+p[4],+p[5]],m:p[6],x:p[7][0],s:+p[7][1],f:p[8],n:p[9]||""};});
+const BY315=new Map(ASK315.map(a=>[a.id,a]));
+LK269.ask=["🙏","Asks"];
+function v315Fix(){if(!G.v315||typeof G.v315!=="object")G.v315={};const V=G.v315;V.a=Array.isArray(V.a)?V.a.filter(x=>x&&BY315.has(x.k)):[];["u","p","b","o"].forEach(k=>{if(!V[k]||typeof V[k]!=="object")V[k]={};});V.h=Array.isArray(V.h)?V.h:[];V.q=V.q||0;return V;}
+const day315=()=>Math.floor(G.t),bond315=n=>Math.round((G.v315&&G.v315.b&&G.v315.b[n])||0),step315=v=>ST315.find(s=>v>=s[0])[1];
+function here315(n){return n!=="Luis Virelli"&&n!==don195()&&alive44(n)&&!/dead|arrest|custody|prison|jail|held|taken|abroad/.test(crewStatus(n));}
+function open315(){if(!G||!G.v315)return [];const d=day315();return v315Fix().a.filter(a=>!(a.w>d)&&here315(a.n));}
+function kid315(n){const p=fp44(n);return !!p&&!adult22(p);}
+function who315(g){const P=(G.fam22||{}).p||{};if(g==="f")return Object.keys(P).filter(n=>adult22(P[n]));if(g==="k")return Object.keys(P).filter(n=>!adult22(P[n])&&age44(n)>=5);if(g==="c"||g==="b")return members50(g).filter(n=>!kid315(n));return posPeople40();}
+function fits315(T,n,mo){if(T.n&&T.n!==n)return false;for(const c of T.f){if(c==="p"&&!spouse44(n))return false;if(c==="y"&&age44(n)>45||c==="l"&&age44(n)>11||c==="o"&&age44(n)<9)return false;if(V315.mo[c]&&!V315.mo[c].includes(mo))return false;}return true;}
+function where315(n){let d="",b="";try{for(const p of pos40(n)){const k=p.key.split(":");if(!d&&k[0]==="l37"){const o=(G.own||[]).find(x=>x.id===k[1]);if(o)d=o.dist;}if(!b&&(k[0]==="mg"||k[0]==="hb")){const S=sp287(k[1]);if(S)b=S.n;}}if(!d){const c=((G.sc24||{}).crews||[]).find(c=>c.hustler===n);if(c)d=c.dist;}if(!d){const o=(G.own||[]).find(o=>o.k==="trap")||(G.own||[])[0];if(o)d=o.dist;}}catch(e){}return {d:(d&&dn37(d))||"our district",b:b||"the office"};}
+function say315(a,s){const f=gender53(a.n)==="f",w=spouse44(a.n),q=a.z||{};return String(s).replace(/\{W\}/g,w?short22(w).split(" ")[0]:"my partner").replace(/\{D\}/g,q.d||"our district").replace(/\{B\}/g,q.b||"the office").replace(/\{L\}/g,short22(don195()).split(" ")[0]).replace(/\{His\}/g,f?"Her":"His").replace(/\{his\}/g,f?"her":"his").replace(/\{He\}/g,f?"She":"He");}
+function gain315(a,how){const T=BY315.get(a.k),m=how==="more"?V315.more:1,k=kid315(a.n),R=x=>Math.round(x*m);return {c:T.c[how==="more"?1:0],o:R((V315.op[T.s]+(T.x==="H"?V315.heart:0))*(k?V315.kid:1)),l:k?0:R(V315.loy[T.s]),b:R(V315.bond[T.s]),ax:AX315[T.x]?T.x:"",r:AX315[T.x]?R(V315.rep[T.x][T.s]):0};}
+function new315(day,force){const V=v315Fix(),r=rng(G.seed+"|a315|"+day),mo=dateOf(day).m+1,busy=new Set(V.a.map(a=>a.n)),L=Object.keys(V315.w).map(g=>[g,V315.w[g]]);
+	while(L.length){let x=r()*L.reduce((s,y)=>s+y[1],0),i=0;for(;i<L.length-1&&(x-=L[i][1])>0;i++);const g=L.splice(i,1)[0][0],P=who315(g).filter(n=>here315(n)&&!busy.has(n)&&!(V.p[n]!=null&&day-V.p[n]<V315.gap)&&(!force||force===n));
+		for(let k=0;k<12&&P.length;k++){const n=P.splice(Math.floor(r()*P.length),1)[0];if(g==="h"&&!pos40(n).some(p=>p.o==="h"))continue;const F=ASK315.filter(T=>T.g===g&&!(V.u[T.id]!=null&&day-V.u[T.id]<V315.again)&&fits315(T,n,mo));if(!F.length)continue;
+			const own=F.filter(T=>T.n),T=own.length&&r()<.5?own[Math.floor(r()*own.length)]:F[Math.floor(r()*F.length)],a={id:"l"+(++V.q),k:T.id,n,g,d:day,z:where315(n)};V.u[T.id]=day;V.p[n]=day;V.a.push(a);return a;}}
+	return null;}
+function group315(g){return g==="k"?who315("f"):g==="h"?posPeople40().filter(n=>pos40(n).some(p=>p.o==="h")):who315(g);}
+function go315(id,how){const V=v315Fix(),a=V.a.find(x=>x.id===id);if(!a||!["yes","more","later","no"].includes(how))return;const T=BY315.get(a.k),n=a.n,day=day315(),s=short22(n),ti=say315(a,T.t);
+	if(how==="later"){a.w=day+V315.later;a.l=(a.l||0)+1;if(a.l>1&&!kid315(n))addTrust32(n,V315.no.l);toast(`⏳ ${s} asks again on ${fmtDate(a.w,1)}${a.l>1?" · ⚜️ "+sg269(V315.no.l):""}`);}
+	else if(how==="no"){const o=V315.no.o[T.s],l=kid315(n)?0:V315.no.l;addOp269(n,o);if(l)addTrust32(n,l);V.b[n]=Math.max(0,bond315(n)+V315.no.b);w269(n,"ask",T.ic+" "+ti+" — no",0,o,l,1);V.h.unshift([day,n,T.ic,ti,"no",0,a.g]);toast(`${s}: ♥ ${sg269(o)}${l?" · ⚜️ "+sg269(l):""}`);}
+	else{const X=gain315(a,how);if(X.c&&!cash40(X.c)){toast(money(X.c)+" needed.");return;}if(X.c){payAny(X.c);book14("acts",X.c);}addOp269(n,X.o);if(X.l)addTrust32(n,X.l);V.b[n]=Math.min(100,bond315(n)+X.b);if(!kid315(n))xp40(n,V315.xp);
+		if(X.ax==="R")G.rep.respect=(G.rep.respect||0)+X.r;else if(X.ax==="I")G.rep.image=(G.rep.image||0)+X.r;else if(X.ax)repAdd33(X.ax,X.r);
+		w269(n,"ask",T.ic+" "+ti+(how==="more"?" · "+say315(a,T.m):""),X.c,X.o,X.l);V.h.unshift([day,n,T.ic,ti,how,X.c,a.g]);toast(`${T.ic} ${s}: ♥ +${X.o}${X.l?" · ⚜️ +"+X.l:""} · 🤝 ${bond315(n)}${X.ax?` · ${AX315[X.ax][0]} +${X.r}`:""}`);
+		const g=a.g==="k"?"f":a.g;V.o[g]=(V.o[g]||0)+1;if(V.o[g]%V315.round===0){const M=group315(g).filter(x=>x!==n&&here315(x));M.forEach(x=>g==="f"?addOp269(x,1):addTrust32(x,1));log40("🙏 The word goes round: "+GR315[g][1]);alert({ic:"🙏",imp:0,cat:"crew",title:"The word goes round",lines:[`${GR315[g][1]}: ${num(M.length)} people heard what you do for them. ${g==="f"?"♥":"⚜️"} +1 each.`]});}}
+	if(how!=="later")V.a=V.a.filter(x=>x!==a);if(V.h.length>V315.hist)V.h.length=V315.hist;save();
+	if(!MAPWIN){const p=$("#modal .pop");if($("#modal").classList.contains("on")&&p){if(p.classList.contains("p315"))$("#modal").classList.remove("on");else if(p.classList.contains("pf40"))prof24(p.dataset.n40);}renderAll();}}
+ACT40X.lead=go315;
+function low315(a){return `<button class="btn ghost" data-gi315="${a.id}|later" data-tip="Costs nothing the first time. They ask again in ${V315.later} days.">⏳ LATER</button><button class="btn ghost no315" data-gi315="${a.id}|no" data-tip="♥ ${sg269(V315.no.o[BY315.get(a.k).s])}${kid315(a.n)?"":" · ⚜️ "+sg269(V315.no.l)}">✖ NO</button>`;}
+function chip315(X){return `<span class="fx315"><i data-tip="What they think of Luis.">♥ +${X.o}</i>${X.l?`<i data-tip="Loyalty.">⚜️ +${X.l}</i>`:""}<i data-tip="The bond between the two of you.">🤝 +${X.b}</i>${X.ax?`<i data-tip="${AX315[X.ax][1]}.">${AX315[X.ax][0]} +${X.r}</i>`:""}</span>`;}
+function btn315(a,how){const X=gain315(a,how),can=!X.c||cash40(X.c);return `<button class="buy ${can?"g":"r no282"}" data-gi315="${a.id}|${how}"${can?"":` data-p282="${X.c}"`}>${X.c?money(X.c):"FREE"}</button>`;}
+function opt315(a,how){return `<div class="op315 ${how}"><b>${how==="yes"?"👍 As asked":"🎁 "+esc(say315(a,BY315.get(a.k).m))}</b>${chip315(gain315(a,how))}${btn315(a,how)}</div>`;}
+function card315(a){const T=BY315.get(a.k);return `<div class="ak315 k-${a.g}" data-ask315="${a.id}"><div class="fa315" data-p24="${esc(a.n)}">${face75(a.n)}</div><div class="nt315"><span><b class="pn24" data-p24="${esc(a.n)}">${esc(short22(a.n))}</b><i data-tip="${GR315[a.g][1]}">${GR315[a.g][0]}</i></span><button class="ti315" data-op315="${a.id}" data-tip="${esc("“"+say315(a,T.w)+"”")}">${T.ic} ${esc(say315(a,T.t))}</button></div>${chip315(gain315(a,"yes"))}${btn315(a,"yes")}<em>🎁 ${esc(say315(a,T.m))}</em>${chip315(gain315(a,"more"))}${btn315(a,"more")}<span class="lo315">${low315(a)}</span></div>`;}
+const HOW315="People of La Cattedrale, Bone 17, the Holdings and the family ask you for something small. An ask has no deadline; every "+V315.round+"th yes in a group goes round and lifts everybody in it.";
+function sec315(){const L=open315(),V=G.v315||{},o=V.o||{},g=k=>{const x=(o[k]||0)%V315.round;return `<span class="ro315" data-tip="Every ${V315.round}th yes goes round: everybody in ${GR315[k][1]} ${k==="f"?"♥":"⚜️"} +1.">${GR315[k][0]} <u>${[...Array(V315.round)].map((q,i)=>`<i class="${i<x?"on":""}"></i>`).join("")}</u></span>`;};
+	return `<h3>🙏 They ask you · ${L.length} ${ii(HOW315)}</h3><div class="ba315">${["c","b","h","f"].map(g).join("")}<button class="btn" data-bo315="1">🤝 BONDS</button><button class="btn" data-hi315="1">📜 WHAT YOU GAVE</button></div>${L.length?`<div class="gw315">${L.map(card315).join("")}</div>`:`<p class="small">Nobody asks for anything today.</p>`}`;}
+function n315(){return G&&G.v315?open315().length+v315Fix().h.length:0;}
+{const _p=ORIG26.pages.crew;ORIG26.pages.crew=x=>{const h=_p(x);if(x!=="Asks & Tasks")return h;const i=String(h).indexOf("<h3>");return i<0?h:h.slice(0,i)+sec315()+h.slice(i);};}
+["crew|Asks & Tasks","missions|crew:Asks & Tasks"].forEach(k=>{const _t=TILE26[k];TILE26[k]=()=>{const n=open315().length,x=_t()||["0 open",false,""];return [(parseInt(x[0])||0)+n+" open",x[1]||n>0,x[2]];};});
+TUTOR["crew|Asks & Tasks"]="🙏 They ask you: small and medium wishes of your people. YES gives what they ask, the gift 🎁 gives more, LATER waits "+V315.later+" days, NO costs a little. The bond 🤝 holds their loyalty up: from 25 never long under 45, from 50 under 60, from 75 under 75. "+TUTOR["crew|Asks & Tasks"];
+function ask315(id){const a=v315Fix().a.find(x=>x.id===id);if(!a)return;const T=BY315.get(a.k),b=bond315(a.n),X=kid315(a.n);
+	pop62("ask315:"+id,{ic:T.ic,kick:GR315[a.g][1].toUpperCase()+" · ASKS YOU",title:esc(say315(a,T.t)),w:1500,cls:"p315",body:`<div class="wr315"><div class="wf315"><div class="fa315" data-p24="${esc(a.n)}">${face75(a.n)}</div><b class="pn24" data-p24="${esc(a.n)}">${esc(a.n)}</b><div class="st315"><span data-tip="What they think of Luis.">♥ ${sg269(op267(a.n))}</span>${X?"":`<span data-tip="Loyalty.">⚜️ ${Math.round(v10LoyOf(a.n))}</span>`}<span data-tip="${step315(b)}">🤝 ${b}</span></div></div><div class="wq315"><p data-keep267="1">“${esc(say315(a,T.w))}”</p>${opt315(a,"yes")}${opt315(a,"more")}<div class="lo315">${low315(a)}</div></div></div>`});}
+function bonds315(){const V=v315Fix(),L=Object.keys(V.b).filter(n=>V.b[n]>0&&alive44(n)).sort((x,y)=>V.b[y]-V.b[x]);pop62("bonds315",{ic:"🤝",kick:"WHO STANDS CLOSE",title:"Bonds "+ii("Every yes ties somebody closer. On the 1st their loyalty climbs back: to 45 from bond 25, to 60 from 50, to 75 from 75."),w:1500,cls:"p315",body:L.length?`<div class="bl315">${L.slice(0,60).map(n=>{const b=bond315(n);return `<div><span class="fa315" data-p24="${esc(n)}">${face75(n)}</span><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b><u><i style="transform:scaleX(${b/100})"></i></u><strong>${b}</strong><small>${step315(b)}</small></div>`;}).join("")}</div>`:`<p class="small">No bond yet.</p>`});}
+function given315(){const V=v315Fix(),R={yes:"👍 YES",more:"🎁 MORE",no:"✖ NO"};pop62("given315",{ic:"📜",kick:"THE ASKS",title:"What you gave · "+money(V.h.reduce((s,x)=>s+x[5],0)),w:1700,cls:"p315",body:V.h.length?T(["Day","Who","","Ask","","Price"],V.h.map(x=>[fmtDate(x[0],1),`<b class="pn24" data-p24="${esc(x[1])}">${esc(short22(x[1]))}</b>`,(GR315[x[6]]||GR315.f)[0],`${x[2]} ${esc(x[3])}`,R[x[4]],x[5]?money(x[5]):"—"])):`<p class="small">Nothing yet.</p>`});}
+DEAL72.push(["[data-gi315]",b=>{const [id,how]=b.dataset.gi315.split("|"),a=(G.v315?v315Fix().a:[]).find(x=>x.id===id);if(!a||how==="no"||how==="later")return null;const X=gain315(a,how),T=BY315.get(a.k);if(!X.c||!cash40(X.c))return null;const o=op267(a.n),l=Math.round(v10LoyOf(a.n)),q=bond315(a.n),tl=[["♥ Heart",sg269(o)+" → "+sg269(Math.min(100,o+X.o))]];if(X.l)tl.push(["⚜️ Loyalty",l+" → "+Math.min(100,l+X.l)]);tl.push(["🤝 Bond",q+" → "+Math.min(100,q+X.b)]);if(X.ax)tl.push([AX315[X.ax].join(" "),"+"+X.r]);const nm=how==="more"?say315(a,T.m):say315(a,T.t);return {ic:T.ic,kick:how==="more"?"MORE THAN THEY ASKED":"THEY ASK YOU",title:short22(a.n),who:"",lines:[[nm,X.c]],pay:X.c,tiles:tl,ok:"PAY"};}]);
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-gi315],[data-op315],[data-bo315],[data-hi315]");if(!t||!G||t.disabled||t.getAttribute("aria-disabled")==="true"||t.classList.contains("no282"))return;const d=t.dataset;if(d.gi315){const q=d.gi315.split("|");do40("lead",q[0],q[1]);}else if(d.op315)ask315(d.op315);else if(d.bo315)bonds315();else given315();});
+function tick315(day){const V=v315Fix();if(dateOf(day).d===1)Object.keys(V.b).forEach(n=>{const f=V315.floor.find(x=>V.b[n]>=x[0]);if(f&&here315(n)&&!kid315(n)&&v10LoyOf(n)<f[1])addTrust32(n,Math.min(V315.up,f[1]-v10LoyOf(n)));});
+	V.a=V.a.filter(a=>alive44(a.n)&&crewStatus(a.n)!=="dead");if(open315().length>=V315.max||G.over)return;const p=Math.min(V315.pMax,V315.p+V315.pp*((G.crew||[]).length+Object.keys((G.fam22||{}).p||{}).length/3));if(frac(G.seed,"p315",day)<p)new315(day);}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);if(!MAPWIN&&G)try{tick315(day);}catch(e){console.warn("v315",e);}return r;};}
+KIND117.as315={sp:"cons",st:"ANSWERED",c:"n",v:["{a} asks you for something, {L}. It is small. They never forget the answer.","Your people talk to you, {L}: {a}. That is a good sign.","{L}, a minute for {a}. A minute costs less than a war."]};
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const L=open315();if(L.length){const x={id:"as315",ic:"🙏",lv:"wat",u:20,t:L.length===1?short22(L[0].n)+" asks you":"Small asks from "+L.length+" people",s:"A small wish. No deadline.",go:["tab","crew","Asks & Tasks"]};x.it=items117(x);x.k117=kOf117(x);x.c117=cls117(x);x.sig117=sig117(x);out.push(x);}}catch(e){console.warn("v315 needs",e);}return out;};}
+{const _i=items117;items117=function(x){try{if(kOf117(x)==="as315")return open315().map(a=>{const T=BY315.get(a.k);return it117("as315:"+a.id,T.ic,short22(a.n),say315(a,T.t),{go:{tab:"crew",sec:"Asks & Tasks",sel:[`.view.page.on [data-ask315="${a.id}"]`],txt:"Say yes, or not"}});});}catch(e){}return _i.apply(this,arguments);};}
+{const _u=up269;up269=function(){const r=_u.apply(this,arguments);try{const p=$("#modal .pop.pf40"),n=p&&p.dataset.n40,w=p&&p.querySelector(".gw53"),L=n?open315().filter(a=>a.n===n):[];if(!w||!L.length||w.querySelector(".gs53.ask315"))return r;const d=document.createElement("div");d.className="gs53 hrt ask315";d.innerHTML=`<h5>🙏 ASKS YOU <small>${L.length}</small></h5><div class="sas40 g53">${L.map(a=>{const T=BY315.get(a.k);return `<button class="sa40 fx dr269 g" data-op315="${a.id}" data-tip="${esc("“"+say315(a,T.w)+"”")}"><i>${T.ic}</i><span>${esc(say315(a,T.t))}</span><em class="fx269">🤝 ${bond315(n)}</em><em class="pr269">›</em></button>`;}).join("")}</div>`;w.prepend(d);const h=p.querySelector(".hd49 .tb40")||p.querySelector(".hd49");if(h&&!h.querySelector(".hc315"))h.insertAdjacentHTML("beforeend",`<button class="buy g hc315" data-op315="${L[0].id}">🙏 ASKS YOU</button>`);}catch(e){console.warn("v315 door",e);}return r;};}
+/* ===================== end v315 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -63015,7 +63393,24 @@ body.v47 .view.page .lc-header .sec102>.tg26.rt308:not(#_){flex:1 1 auto!importa
 tr[data-t314]>td{vertical-align:middle!important}
 .rwtop25>.card:not(#_){display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s5)}.rwtop25>.card:not(#_)>:is(h3,.belt25,.small,p){margin:0}.belt25:not(#_) i{height:20px}
 .ml238:not(#_){container-type:inline-size}.ml238:not(#_)>span{font-size:min(15px,4cqw)!important;letter-spacing:0}
+.br314{flex:0 0 100%;height:0}
 /* end v313 css */
+/* v315: the people ask */
+.ba315{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;margin:0 0 var(--s3)}.ba315 .ro315{display:inline-flex;align-items:center;gap:var(--s2);font-size:calc(24px)}.ba315 u{display:inline-flex;gap:var(--s1);text-decoration:none}.ba315 u i{width:18px;height:18px;border-radius:50%;border:1px solid var(--l4);background:var(--b0)}.ba315 u i.on{background:linear-gradient(180deg,#ffe7a3,#b98a35);box-shadow:0 0 8px #f0cf7a88}.ba315 .btn{font-size:calc(20px)}
+.gw315{display:grid;gap:var(--s2)}
+.ak315{display:grid;grid-template-columns:62px minmax(0,1.3fr) 218px 92px minmax(0,1fr) 230px 92px 92px;gap:0 var(--s3);align-items:center;padding:var(--s1) var(--s3);border:1px solid var(--l3);border-left:6px solid var(--l2);border-radius:var(--r3);background:linear-gradient(160deg,#2f1c10,#1a0f08)}.ak315.k-b{border-left-color:var(--l6)}.ak315.k-h{border-left-color:var(--l8)}.ak315.k-f,.ak315.k-k{border-left-color:var(--l5)}
+.fa315{display:block;overflow:hidden;border-radius:var(--r2);cursor:pointer}.ak315>.fa315{width:62px;height:62px}.fa315>*{width:100%!important;height:100%!important;object-fit:cover}
+.nt315{min-width:0;display:grid;gap:var(--s0)}.nt315>span{display:flex;align-items:center;gap:var(--s2)}.nt315>span>b{font-size:calc(19px);color:#d9c08c;white-space:nowrap}.nt315 i{font-style:normal;font-size:calc(17px)}
+.ti315{display:block;width:100%;text-align:left;font:700 calc(22px)/1.15 Georgia,serif;color:#f7ecd0;background:none;border:0;padding:0;cursor:pointer}.ti315:hover{color:#ffe7a3}
+.ak315>em{font-style:normal;font-size:calc(18px);line-height:1.2;color:#ffe7a3;padding-left:var(--s3);border-left:1px solid var(--l2)}.ak315 .buy{font-size:calc(18px);width:100%}.ak315 .fx315{justify-content:flex-end}
+.lo315{display:flex;gap:var(--s2)}.ak315 .lo315{flex-direction:column;gap:var(--s1)}.ak315 .lo315 .btn{padding:1px var(--s2);line-height:1.35;width:100%}.lo315 .btn{font-size:calc(17px);padding:var(--s1) var(--s2);white-space:nowrap}.no315:hover{color:#ff9a8a}
+.fx315{display:flex;gap:var(--s2);white-space:nowrap}.fx315 i{font-style:normal;font-size:calc(18px);color:#b9f5a8}
+.op315{display:flex;align-items:center;gap:var(--s4);border-top:1px solid var(--l1)}.op315>b{flex:1;min-width:0;font-weight:400;color:#e9d8ae}.op315.more>b{color:#ffe7a3}.op315>.buy{min-width:118px}
+#modal .hc315:not(#_){margin-left:var(--s3);font-size:15px;padding:2px var(--s3);min-height:0;line-height:1.3}
+#modal .wr315{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--s5)}#modal .wf315{display:grid;gap:var(--s2);justify-items:center;align-content:start;text-align:center}#modal .wf315 .fa315{width:260px;height:300px}#modal .wf315>b{font-size:calc(25px);color:#ffe7a3}#modal .st315{display:flex;gap:var(--s4);font-size:calc(26px);color:#f7ecd0}
+#modal .wq315{display:grid;gap:var(--s3);align-content:start}#modal .wq315>p{margin:0;font:italic calc(34px)/1.35 Georgia,serif;color:#f7ecd0}#modal .wq315 .op315{padding:var(--s3) 0}#modal .wq315 .op315>.buy{font-size:calc(23px)}#modal .wq315 .op315>b{font-size:calc(25px)}#modal .wq315 .fx315 i{font-size:calc(25px)}#modal .wq315 .lo315{justify-content:flex-end}#modal .wq315 .lo315 .btn{font-size:calc(21px)}
+#modal .bl315{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s5)}#modal .bl315>div{display:grid;grid-template-columns:64px 230px minmax(0,1fr) 50px 130px;gap:var(--s3);align-items:center;font-size:calc(22px)}#modal .bl315 .fa315{width:64px;height:64px}#modal .bl315 u{height:16px;border-radius:var(--r2);background:var(--b0);border:1px solid var(--l2);overflow:hidden}#modal .bl315 u i{display:block;height:100%;background:linear-gradient(90deg,#8a5a12,#ffe7a3);transform-origin:left}#modal .bl315 strong{font-size:calc(26px);color:#ffe7a3;text-align:right}#modal .bl315 small{font-size:calc(18px);color:#cbb48a}
+/* end v315 css */
 </style>
 </body>
 </html>
