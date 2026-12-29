@@ -56,7 +56,7 @@ await go("ops","Research");r=await p.evaluate(()=>({lines:document.querySelector
 ok(r.lines===r.want&&!r.status&&r.info===r.lines,`the Research page: one line per research (${r.lines}), each with its ⓘ, no purity rating`);{const ov=await over();ok(ov<=2,"the Research page fits one view ("+ov+" px, as the other tests allow)");}await shot("research");
 
 /* 6. the research lab's popup */
-await go("ops","Labs");await p.click("#v-ops [data-lb83r]");await p.waitForTimeout(350);
+await p.evaluate(()=>document.querySelectorAll(".rc112").forEach(e=>e.remove()));/* the receipt of a choice stays ten seconds */await go("ops","Labs");await p.click("#v-ops [data-lb83r]");await p.waitForTimeout(350);
 r=await p.evaluate(()=>{const m=$("#modal .rb83p");return {open:!!m,list:m?m.querySelectorAll(".rs83").length:0,prods:m?m.querySelectorAll("[data-rp83]").length:0};});
 ok(r.open&&r.prods===3&&r.list>=10,`a research lab opens its popup: three products, ${r.list} research to pick`);
 await p.click('#modal [data-rk83="discovery"]');await p.waitForTimeout(300);

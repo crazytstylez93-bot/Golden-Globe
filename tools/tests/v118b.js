@@ -77,7 +77,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 	await ev(()=>{G.v34.xk.crips=1;org34("crips");});await W(500);ok(await ev(()=>!!$("#modal .tw243 .bx243")),"🌳 THE TREE in the organisation's file");
 	await p.locator("#modal .tw243 .bx243").first().click();await W(700);
 	for(const id of ["crips","sinaloa","mc0","eme","yakuza"]){await ev(id=>{STK32.length=0;$("#modal").classList.remove("on");G.v34.xk[id]=1;tree118b(id,0);},id);await W(500);
-		r=await ev(()=>{const P=$("#modal .pop"),R=P.getBoundingClientRect(),z=+(P.style.zoom||1),S=[...P.querySelectorAll("*")].some(e=>e.scrollHeight>e.clientHeight+4&&/auto|scroll/.test(getComputedStyle(e).overflowY));
+		r=await ev(()=>{const P=$("#modal .pop"),R=P.getBoundingClientRect(),z=1/* the rectangle has the zoom in it */,S=[...P.querySelectorAll("*")].some(e=>e.scrollHeight>e.clientHeight+4&&/auto|scroll/.test(getComputedStyle(e).overflowY));
 			return {h:R.height*z,w:R.width*z,vh:innerHeight,vw:innerWidth,S,c:P.querySelectorAll(".sc118b").length,u:P.querySelectorAll("[data-u118b]").length};});
 		ok(r.h<=r.vh&&r.w<=r.vw&&!r.S&&r.c>5,`${id}: the tree fits one view (${Math.round(r.w)}×${Math.round(r.h)}), ${r.c} seats, ${r.u} units, no inner scroll`);
 		await p.screenshot({path:`shots/v118b/tree_${id}_${H}.png`});}

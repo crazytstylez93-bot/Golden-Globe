@@ -29,7 +29,7 @@ r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===2&&!t.away&&t.loot.some(L=>L.
 	const r1=range92(T,P),k1=raw(),s1=seen92(T,P);while(P.intel<intelN92(T)){scout92(T.id);G.t+=V92.sz[2].intelD+.01;daily92(Math.floor(G.t));}const r2=range92(T,P),W=worth92(T);
 	return {id:T.id,w0:r0[1]-r0[0],w1:r1[1]-r1[0],w2:r2[1]-r2[0],k0,k1,s0,s1,s2:seen92(T,P),paid,in:r2[0]<=W&&r2[1]>=W,W,n:P.intel};});
 ok(r.w1<r.w0&&r.w2<r.w1&&r.in&&r.w2<r.W*.15,"each intel phase narrows the payout ("+r.w0+" → "+r.w1+" → "+r.w2+", true "+r.W+")");
-ok(r.k1<r.k0&&r.s1>=r.s0&&r.s2>=r.s1&&r.n>=4&&r.n<=7&&r.paid===38700,"intel lowers the risk ("+r.k0+" → "+r.k1+"), turns up jobs ("+r.s0+" → "+r.s1+" → "+r.s2+") in "+r.n+" steps (medium: 4–7), the first costs $38,700");
+ok(r.k1<r.k0&&r.s1>=r.s0&&r.s2>=r.s1&&r.n>=4&&r.n<=7&&r.paid===7500/* v311: real prices */,"intel lowers the risk ("+r.k0+" → "+r.k1+"), turns up jobs ("+r.s0+" → "+r.s1+" → "+r.s2+") in "+r.n+" steps (medium: 4–7), the first costs $7,500");
 const MID=r.id;
 /* 4. the crew, extra places, the costs */
 r=await p.evaluate(id=>{const T=HSBY92[id],P=planOf92(id),idle=()=>G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&!people92(P).includes(n));const c0=costs92(T,P).all,k0=risk92(T,P).v;

@@ -109,6 +109,7 @@ T(I.mood.includes('sm112'),'a brick through the window: smoke on the poster');
 await p.evaluate(()=>document.querySelector('#modal').classList.remove('on'));
 await p.evaluate(()=>storyShowNow(STORY.find(e=>e.id==='feds')));await chipsDone();I=await info();
 T(/CHAPTER III/.test(I.cp)&&I.mood.includes('cq112'),'the feds: chapter III and police lights');
+for(let i=0;i<20&&!I.dIn;i++){await p.waitForTimeout(150);I=await info();}
 T(I.fits&&I.dIn,'the feds fit');
 await p.evaluate(()=>document.querySelector('#modal').classList.remove('on'));
 /* 8. decide later from a candle */
