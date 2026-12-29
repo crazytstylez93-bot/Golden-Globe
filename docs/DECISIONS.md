@@ -154,6 +154,8 @@ Tags: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** 
 
 **29 December 2026, v313 (Session 123), his words:** "in a person profile if it is the opposite sex or our current la cattedrale leader (for now a woman with Luis in place) then make a seduce section with small to large gestures from free to expensive options to make bonding and get heart towards Luis (this goes towards marrying) this should be like 12 options with timers on them x days" — "Also all gifts should be timed anywhere" — "when I promoto someone but I skip from example made men to underboss I miss talents". **Set by the session [PROPOSED]:** blood, close family and minors never stand in the seduce section; every number of `V313`; a gift waits 7, 30 or 365 days by its price. **Superseded:** the talent card that waits after BY MY WORD until the missing thing is done (v254) — it comes at once now; the second gift in our name that "counts half" (v252) — it waits 90 days now.
 
+**29 December 2026, v314 (Session 123), his words:** "Remove the empty strips. Give the uncle's higher skills and a star higher. Luis also one star higher". This answers the open question about the uncles' skills. The father (Alessandro) is not an uncle and stayed as he was.
+
 ## 3. Story hooks (from the old chapters; used or left)
 
 - **Used (v7):** the viral video (The Clip), the pizzeria hit (Glass on the Floor), Adri's warehouse, the broker's price, hidden compartments (Wax and Bibles), the war by proxy, the crypt council (The Crypt), the 9 Latin Kings raid targets (named spots with high loot).
