@@ -24,7 +24,7 @@
 const FULL = /v(165|207|213|216|223|225|226|227|308)\.js$/.test(process.argv[1] || "");
 const HID = /(v32[2-9]\w?|audit30)\.js$/.test(process.argv[1] || "");
 const full316 = () => { let n = 0; const iv = setInterval(() => { try { V316.sc.fill(1); clearInterval(iv); } catch (e) { if (++n > 4000) clearInterval(iv); } }, 5); };
-const HOUSE = (() => { try { const f = process.argv[1] || ""; return !/v(268|281|284|133b)\.js$/.test(f) && /own_h24|house268|k===.trap.|k:.trap.|gangCount|G\.own\[0\]|LA_OWN\(\)|pops111/.test(require("fs").readFileSync(f, "utf8")); } catch (e) { return false; } })();
+const HOUSE = (() => { try { const f = process.argv[1] || ""; return !/v(268|281|284|327|133b)\.js$/.test(f) && /own_h24|house268|k===.trap.|k:.trap.|gangCount|G\.own\[0\]|LA_OWN\(\)|pops111/.test(require("fs").readFileSync(f, "utf8")); } catch (e) { return false; } })();
 const trap268 = () => {
   let last = null;
   setInterval(() => { try {

@@ -567,6 +567,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v325:** ABOUT: the theme of a song, three of five from the artist's own; Rocco is 52; 134 parish portraits.
 - [x] **v326 (Session 124):** The view buttons and their key on the Los Angeles map only; the map box left on every map.
 - [x] **v327 (Session 124):** The whole intro is played freely: jobs, houses, crews, cars and deals of the ordinary pages count by themselves.
+- [x] **v328 (Session 124):** A pop-up dragged out of the window goes on in its own window on the other screen, with everything filled in.
 - [ ] The big test and `audit30` on v325; every number marked [PROPOSED]; a lighter first of the month; 34 parish portraits; 150 star pictures.
 
 ## Wishes of 28 December 2026, in this order
