@@ -84,7 +84,7 @@ r=await p.evaluate(()=>{const kid=Object.values(G.fam22.p).find(x=>!adult22(x));
 r=await p.evaluate(()=>{const n=G.crew.find(x=>kind40(x,who24(x))==="ours")||"Tony Russo";return tg46(n);});ok(!r.ok&&r.ours,"one of ours goes to the Council, not the Blood popup");
 /* 6. rough-up */
 const TG3=await p.evaluate(()=>{const P=W.people.find(x=>!gone(x)&&!G.known[x.id]);G.known[P.id]=1;return P.name;});
-r=await p.evaluate(n=>{G.crew.forEach(c=>{if(G.crewState[c]&&G.crewState[c].st!=="dead")delete G.crewState[c];});const s=st40(n,"rough",who24(n),kind40(n,who24(n)));do46("rough",n);return {s:s[0],bc:G.v46.bc[n]!=null,warn:!!G.v46.warn[n],s2:st40(n,"rough",who24(n),kind40(n,who24(n)))[0]};},TG3);
+r=await p.evaluate(n=>{G.crew.forEach(c=>{if(G.crewState[c]&&G.crewState[c].st!=="dead")delete G.crewState[c];});for(let i=0;i<2;i++)G.crewState[hand24("enforcer","sla")]={st:"idle",until:0};const s=st40(n,"rough",who24(n),kind40(n,who24(n)));do46("rough",n);return {s:s[0],bc:G.v46.bc[n]!=null,warn:!!G.v46.warn[n],s2:st40(n,"rough",who24(n),kind40(n,who24(n)))[0]};},TG3);
 ok(r.s==="g"&&r.bc&&r.warn&&r.s2==="x","rough-up: done, he is warned, 30 days before again");
 /* 7. the Council */
 r=await p.evaluate(()=>{const id=do46("charge","Joey Bats","skim");G.v46.ch.find(x=>x.id===id).ev=1;council46(id);return id;});await p.waitForTimeout(400);const CH=r;
