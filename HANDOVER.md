@@ -1,10 +1,10 @@
-# Golden Globe — Handover (Session 124; **`main` holds v325, the work branch v330**)
+# Golden Globe — Handover (Session 124; **`main` holds v330**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v330 (newest, on the work branch): a raid pays again** (a bag each; ＋ VAN). **v329:** The Flow in one line, four crews a lieutenant, ⇄. v328: a pop-up dragged to the other screen. v327: the free intro, played on the ordinary pages (`docs/INTRO_PLAN.md` › 8). v326: the view buttons on the Los Angeles map only.
+**v330 (newest): a raid pays again** (a bag each; ＋ VAN). **v329:** The Flow in one line, four crews a lieutenant, ⇄. v328: a pop-up dragged to the other screen. v327: the free intro, played on the ordinary pages (`docs/INTRO_PLAN.md` › 8). v326: the view buttons on the Los Angeles map only.
 
 **v325:** a song has a theme; Rocco is 52; 134 parish portraits.
 
