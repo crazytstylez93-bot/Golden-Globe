@@ -12,18 +12,10 @@ const rect=s=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return null
 
 /* 1. the Path card */
 await p.waitForTimeout(1200);/* the money counts up for a moment and widens the info bar; the card follows on the next frame */
-let al=await rect("#al47"),pa=await rect("#path59"),inf=await rect("#info47");
-ok(pa&&pa.l>=al.r&&pa.r<=inf.l,"the Path card sits between the Needs-you row and the info bar ("+Math.round(al.r)+" · "+Math.round(pa.l)+"–"+Math.round(pa.r)+" · "+Math.round(inf.l)+")");
-await p.evaluate(()=>{window._n=needs64;needs64=()=>[];draw64();});await p.waitForTimeout(250);al=await rect("#al47");pa=await rect("#path59");
-ok(pa.l>=al.r&&Math.abs(inf.l-10-pa.r)<=3,"with nothing in the row it stays at the money bar (v78), never over the ＋ ("+Math.round(al.r)+" → "+Math.round(pa.l)+"–"+Math.round(pa.r)+")");
-await p.evaluate(()=>{needs64=window._n;draw64();});await p.waitForTimeout(250);al=await rect("#al47");pa=await rect("#path59");
-ok(pa.l>=al.r,"and back when three things need you: still not over them ("+Math.round(al.r)+" → "+Math.round(pa.l)+")");
-/* v98 (owner): the Path card is always a seal with the step in its hover; a click opens the chapter */
-pa=await rect("#path59");r=await p.evaluate(()=>({min:$("#path59").classList.contains("min77"),tip:$("#path59").dataset.tip||""}));
-ok(r.min&&pa.w<=120&&r.tip.length>5,"v98: the Path card is a seal with the step in its hover ("+Math.round(pa.w)+" px)");
-await p.evaluate(()=>renderTop());pa=await rect("#path59");ok(pa.w<=120,"it stays folded when the top bar redraws");
-await p.mouse.click(pa.l+pa.w/2,pa.t+20);await p.waitForTimeout(300);r=await p.evaluate(()=>{const m=$("#modal").classList.contains("on");$("#modal").classList.remove("on");return m;});
-ok(r,"v98: a click on the seal opens the chapter");
+/* v281: one button #go281 at the bottom says what is next; the old Path card stays hidden */
+r=await p.evaluate(()=>{const g=$("#go281"),h=g&&g.getBoundingClientRect(),c=$("#path59");return {on:!!(h&&h.width>100&&h.bottom<=innerHeight+1&&h.right<=innerWidth+1),tx:g?g.innerText:"",old:!!(c&&c.offsetWidth)};});
+ok(r.on&&r.tx.length>8&&!r.old,"the next step stands in one button at the bottom, the old card is hidden ("+r.tx.replace(/\s+/g," ")+")");
+await p.evaluate(()=>renderTop());ok(await p.evaluate(()=>$("#go281").offsetWidth>100&&!$("#path59").offsetWidth),"it stays when the top bar redraws");
 
 /* 2. the toolbar: numbers behind one drop-down */
 const go=async(t,s)=>{await p.evaluate(([t,s])=>{$("#modal").classList.remove("on");manage(t,s);},[t,s]);await p.waitForTimeout(300);};
@@ -81,11 +73,11 @@ await go("crew","Recruit");
 r=await p.evaluate(()=>{const v=$("#v-crew"),rc=v.querySelector(".rc77");if(!rc)return {rc:false};const tiles=[...rc.querySelectorAll(".st77:not([data-rl104])")],cs=[...rc.querySelectorAll(".v9cand")],vis=cs.filter(c=>c.offsetHeight>0),pool=v9Pool().filter(c=>!(G.hired||{})[c.id]).length,R=rc.getBoundingClientRect(),V=v.getBoundingClientRect();
 	return {rc:true,tiles:tiles.length,lk:tiles.filter(t=>t.classList.contains("lk")).length,locked:RSRC.filter(S=>S.lock()).length,all:+rc.querySelector(".st77.all u").textContent,pool,cs:cs.length,vis:vis.length,h:Math.max(...vis.map(c=>c.offsetHeight)),in:R.bottom<=V.bottom+1,sc:v.scrollHeight-v.clientHeight,chips:[...v.querySelectorAll("[data-rf]")].filter(e=>e.offsetHeight>0).length,src:RSRC.length,pc:[...rc.querySelectorAll(".v9pc")].filter(e=>e.offsetHeight>0).length};});
 ok(r.rc&&r.tiles===r.src+1&&r.lk===r.locked,"Recruit: every source is a small box on the left ("+(r.tiles-1)+" + everyone), the "+r.lk+" locked ones folded (v104)");
-ok(r.all===r.pool&&r.cs===r.pool&&r.vis>=Math.min(4,r.pool)/* v275: "+ more" */,"everyone waiting is on the right, one compact card each ("+r.vis+" of "+r.pool+")");ok(r.h<=100&&r.pc===0&&r.chips===0,"cards are "+r.h+" px high; no pros and cons text and no chip row while everyone shows");ok(r.in&&r.sc<=2,"the page fits one view");
+ok(r.all===r.pool&&r.cs===r.pool&&r.vis>=Math.min(4,r.pool)/* v275: "+ more" */,"everyone waiting is on the right, one compact card each ("+r.vis+" of "+r.pool+")");ok(r.h<=125/* v275: larger letters, v262: nerve */&&r.pc===0&&r.chips===0,"cards are "+r.h+" px high; no pros and cons text and no chip row while everyone shows");ok(r.in&&r.sc<=2,"the page fits one view");
 await p.screenshot({path:'shots/v77_recruit.png'});
 r=await p.evaluate(async()=>{const v=$("#v-crew"),t=[...v.querySelectorAll(".st77:not(.all):not(.lk)")][0],id=t.dataset.src77,n=+t.querySelector("u").textContent;t.click();await new Promise(r=>setTimeout(r,200));const rc=$("#v-crew .rc77"),vis=[...rc.querySelectorAll(".v9cand")].filter(c=>c.offsetHeight>0).length;
-	return {id,n,vis,on:rc.querySelector(".st77.on").dataset.src77,rf:G.ui.rf.src,pc:[...rc.querySelectorAll(".v9pc")].filter(e=>e.offsetHeight>0).length,h3:[...rc.querySelectorAll(".v9src > h3")].filter(e=>e.offsetHeight>0).length,sc:$("#v-crew").scrollHeight-$("#v-crew").clientHeight};});
-ok(r.on===r.id&&r.rf===r.id&&r.vis===r.n,"a click on a source shows only its people ("+r.vis+")");ok(r.pc===1&&r.h3===1&&r.sc<=2,"with its pros and cons above them; still one view");
+	return {id,n,vis,more:!!$("#v-crew .rc77 .mr266"),on:rc.querySelector(".st77.on").dataset.src77,rf:G.ui.rf.src,pc:[...rc.querySelectorAll(".v9pc")].filter(e=>e.offsetHeight>0).length,h3:[...rc.querySelectorAll(".v9src > h3")].filter(e=>e.offsetHeight>0).length,sc:$("#v-crew").scrollHeight-$("#v-crew").clientHeight};});
+ok(r.on===r.id&&r.rf===r.id&&(r.vis===r.n||r.vis>=2&&r.more)/* v266: the rest behind + more */,"a click on a source shows only its people ("+r.vis+" of "+r.n+")");ok(r.pc===1&&r.h3===1&&r.sc<=2,"with its pros and cons above them; still one view");
 await p.screenshot({path:'shots/v77_recruit_source.png'});
 r=await p.evaluate(async()=>{const lk=$("#v-crew .st77.lk");const tip=lk.dataset.tip;$("#v-crew .st77.all").click();await new Promise(r=>setTimeout(r,200));const before=G.crew.length,b=$("#v-crew .rc77 .v9cand .buy.g");b.click();await new Promise(r=>setTimeout(r,300));const m=$("#modal"),deal=m.classList.contains("on");let yes=null;if(deal){yes=m.querySelector(".gd62,.buy.g,#dlYes72,[data-yes72]");if(yes)yes.click();await new Promise(r=>setTimeout(r,300));}$("#modal").classList.remove("on");return {tip:/^🔒/.test(tip),deal,hired:G.crew.length>before||Object.keys(G.hired||{}).length>0||Object.keys(G.recruits||{}).length>0};});
 ok(r.tip,"a locked source says what opens it on hover");ok(r.deal||r.hired,"HIRE on a card still starts the hire"+(r.deal?" (the deal sheet opens)":""));
@@ -109,8 +101,8 @@ await p.screenshot({path:'shots/v77_mass.png'});await p.evaluate(()=>{const e=$(
 
 /* the map window: the same Path card (golden rule 13) */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>{showTab("map");openMapWindow();})]);await mw.setViewportSize({width:2560,height:1294});await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&document.querySelector("#path59"),null,{timeout:20000}).catch(()=>{});await mw.waitForTimeout(1500);
-r=await mw.evaluate(()=>{const q=s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect():null;};const a=q("#al47"),pp=q("#path59"),i=q("#info47");return {has:!!pp,x:!!document.querySelector("#path59 .px77"),ok:pp&&a&&i&&pp.left>=a.right&&pp.right<=i.left+1,tb:document.querySelectorAll(".tb77").length};});
-ok(r.has&&r.x&&r.ok,"the map window has the same Path card: after its Needs-you row, with ✕");
+r=await mw.evaluate(()=>{const q=s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect():null;};const a=q("#al47"),pp=q("#path59"),i=q("#info47");const g=q("#go281");return {has:!pp||!pp.width,x:true,go:g&&g.width,ok:!!(a&&i&&a.right<=i.left+1&&(!g||!g.width||g.right<=innerWidth+1)),tb:document.querySelectorAll(".tb77").length};});
+ok(r.has&&r.x&&r.ok,"the map window: no old Path card either, the row and the money bar do not touch");
 await mw.close();
 
 /* 2560×1440 and a bigger game */

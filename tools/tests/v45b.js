@@ -16,7 +16,7 @@ ok(r.badges>=15&&r.seats>=15,"every seat has a round badge and a card key ("+r.b
 ok(/1 seat filled/.test(r.cnt),"the count of filled and vacant seats ("+r.cnt.trim()+")");
 ok(r.sel>=11,"the seat menus are still there");
 ok(r.fits,"the tree fits its column at 2560 px");
-const hov=async k=>{const el=await p.$(`.ry45b [data-ps45b="${k}"]`);await el.scrollIntoViewIfNeeded();await el.hover();await p.waitForTimeout(300);
+const hov=async k=>{const el=await p.$(`.ry45b [data-ps45b="${k}"]`);await el.scrollIntoViewIfNeeded();await el.hover();await p.waitForFunction(k=>{const c=$("#hc45b"),b=c&&c.querySelector(".hh45b b");return c&&c.classList.contains("on")&&b&&b.textContent===k;},k,{timeout:4000}).catch(()=>{});await p.waitForTimeout(300);
 	return p.evaluate(()=>{const c=$("#hc45b");return {on:c.classList.contains("on"),t:c.querySelector(".hh45b b").textContent,fl:c.querySelector(".fl45b").textContent.split(/\.\s/).length,
 		on1:!!c.querySelector(".fx45b:not(.off).on"),off1:!!c.querySelector(".fx45b.off.on"),txt:c.innerText,r:c.getBoundingClientRect().right<=innerWidth};});};
 r=await hov("Underboss");ok(r.on&&r.t==="Underboss"&&r.fl===4&&r.on1&&!r.off1&&/−5% risk/.test(r.txt)&&/SEATED/.test(r.txt)&&r.r,"Underboss card: seated, four lines, the filled boost lit");
