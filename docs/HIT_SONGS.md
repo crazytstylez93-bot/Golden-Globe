@@ -104,3 +104,11 @@ Research of 2026-12-29. The game is not changed by it.
 Done in `tools/music/writer.js`: melodies live in the key and the chords move under them, so some notes lean; four phrase plans in which the rhythm comes back in about half the bars; real gaps, answered by another instrument; one or two jumps a phrase; bars with two chords; three chord loops a hook; pre-chorus, bridge and a song form per style; key and speed vary a little with the seed; a corrido in 3/4 in a major key. The aims stand in `AIM`.
 
 Still open: a style for trap, reggaeton, Afrobeats, Latin, R&B and house; a voice; drums that vary more; more measured corridos, reggaeton, Afrobeats and Spanglish songs.
+
+## The owner's ears (2026-12-29)
+
+Round 2, out of 5: pop rap 3, Chicano rap 2, the other five 1. "They all start with one instrument while not all of them must do that."
+
+What that points to: pop rap and the bilingual anthem have nearly the same chords and form, but pop rap has a short plucked lead and the anthem a flute. The five 1s had sampled winds, a whistle or a trumpet in front. So good numbers for the melody are not enough; the sound counts.
+
+Round 3: plucked and struck voices in front (a synth pluck, a bell-piano, clean and nylon guitar), winds only as colour; five kinds of opening (`open` in each style, picked by the seed). Pop rap kept its sound, to compare against.

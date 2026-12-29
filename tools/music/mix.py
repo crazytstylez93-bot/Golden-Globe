@@ -13,7 +13,7 @@ ref=aw(P['lead'][a:b]);m=0;gs={}
 for g,x in P.items():
     k=1 if TGT[g] is None else ref*10**(TGT[g]/20)/aw(x[a:b])
     if g=='fx': k=min(ref/.16,1e3)
-    if g=='back':
+    if g=='back' and S['open']=='riff':
         n=int(S['secs'][1][0]*sr);q=int(min(4,S['secs'][1][0])*sr);want=ref*10**(-2/20);now=aw(x[int(.15*sr):q])*k;up=min(10,max(1,want/now));e=np.ones(len(x));e[:n]=up;r=int(.4*sr);e[n-r:n]=np.linspace(up,1,r);x=x*e[:,None]
     gs[g]=float(round(20*np.log10(k),1));m=m+x*k
 
