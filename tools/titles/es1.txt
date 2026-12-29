@@ -1,0 +1,75 @@
+@reg
+P Dale Dale;Súbele, Que Es Viernes;¿Quién Trajo Hielo?;Hasta Que Llegue la Doña;Perreo en la Azotea;Bájale al Aire;Sin Luz, Con Bocina;El Vecino También Baila;Ponme la Otra;¿Quién Paga Esto?;Sudor;La Última y Nos Vamos;Pégate, Que Hay Espacio;Dembow a las Seis;Se Acabó el Ron;Chancla en Mano;Brinca Brinca;Toa la Cuadra;Suelta el Celular;A lo Que Vinimos;Sudadera;Marquesina;Alboroto;Chancleta;Dale Duro;Sube Tú;Baila Feo;Nadie Duerme;Sábado;Piscina;Meneo;Bembé
+P1 Colecta pa la Gasolina;Fiesta en Casa Ajena
+P3 Cierren el Hotel;Yate con Vecinos
+L Avísame Cuando Llegues;Tres Llamadas Perdidas;Tu Mai No Sabe;¿Con Quién Andas?;Quédate a Desayunar;Me Dejaste en Visto;m:Dile Que Soy Tu Primo;Tu Cepillo Sigue Aquí;Vente en Pijama;Ni Tu Ex, Ni el Mío;Mira Cómo Me Tienes;Dame Cinco Minutos;Ubicación;Bésame y Vete;Calladita No;¿Bailamos o Qué?;Una Vez Más y Ya;Cosquillas;Pijama;Lunares;Pégate Bien;Ven Ya;Dime Tú;¿Me Llevas?;Antojo;f:Celosa;Bikini;Tu Olor
+L1 Amor de Recarga;Te Invito un Pastelito
+L3 Te Mando el Avión;Firma Aquí, Mi Amor
+R Ahora Sí Me Conoces;Bórrame;Hablaste Demás;Tú Reías Primero;¿Y Tu Carro?;No Me Digas Hermano;Devuélveme la Cadena;Te Vi en Mi Historia;Cobrador;Guárdate el Perdón;Sigue Mirando;Me Sobran Testigos;Mitómana;Envidiosos;Chismoso;Fronteo;¿Quién Pregunta?;Cállate Tú;Ya Perdiste;Bájale Dos;Falsos;Bochinchera;Doble Cara;Envidia
+R1 Me Cerraste la Puerta;Acuérdate del Préstamo
+R3 Paga y Pasa;Pide Turno
+S Nadie Contesta;Lloré en el Taxi;Otra Vez Domingo;Tu Lado de la Cama;¿A Qué Hora Te Olvidé?;Mami, Estoy Bien;Se Fue Sin Zapatos;Apagón;m:Borracho de Agua;El Asiento Vacío;Me Quedé con las Llaves;Llueve Adentro;Resaca;Aeropuerto;Desvelo;Me Hundo;Contéstame, Ma;Sigo Aquí;Insomnio;Distancia;Mudanza;Mal Tercio
+S1 Cortaron la Luz;Arroz Otra Vez
+S3 Hotel Sin Ventana;Todos Cantan, Yo No
+D De Aquí No Me Mudo;Pregunta en la Esquina;Abuela Lo Dijo;Mi Acento Se Queda;Hecho a Mano;Yo Llegué Caminando;El Mismo Número;Apréndete Mi Apellido;Con lo Mío;Nadie Me Prestó Nada;Madrugué;Dos Turnos;m:Cangri;Terquedad;Callejero;Humilde Nunca;Yo Primero;Me Toca;Aquí Mando;Calle Mía;Lealtad;Sazón;Doble Turno
+D1 Ya Mismito;Dame Seis Meses
+D3 Le Compré la Casa a Mami;Mi Barrio en la Pantalla
+G Bendición, Abuela;Diosito, Dame Señal;Prende una Vela;Rosario en el Retrovisor;Perdóname el Volumen;Santo de Mi Devoción;Amén y Dembow;Cruz de Palma;Ángel de Guardia Nocturna;Con Permiso de Dios;m:Bendecido;Escapulario Nuevo;Persígnate;Dios Sabe;Milagros;m:Promesero
+G1 Señor, la Renta
+G3 Gracias, Ya Es Mucho
+aP Hasta Que Llegue la Doña;Verano Sin Aire;La Última y Nos Vamos;Azotea
+aL Tu Mai No Sabe Nada;Cosas Que Dije Bailando;Quédate a Desayunar
+aR Paga y Pasa;Con Testigos;Ahora Todos Son Primos
+aS Domingo Otra Vez;Me Quedé con las Llaves;Lo Que Lloré en el Carro;Apagón General
+aD Antes de los Chavos;Dos Turnos y un Sueño;{Hijo} de Nadie;Apréndete Mi Apellido;Hecho en Marquesina;Mi Acento Se Queda;Caminando Llegué;Lo Dijo Abuela;Llave en Mano;El Barrio Me Oye
+aG Bendición;Con Permiso;Vela y Bocina;Gracias por el Ruido
+@lat
+P Que Siga la Orquesta;¿Quién Apagó la Luna?;Zapato Nuevo;Baila Aunque Llueva;Ay, Vecina;Échale Sabor;Cumbia Para los Tíos;Se Rompió el Bongó;Otra Vuelta, Maestro;Guayabera;Hasta la Suegra Baila;Tumbao de Esquina;Sírveme Doble;Que No Pare Nadie;Carnaval en la Cocina;Taconea;Llegaron los Primos;Medio Pasito;Pachanga;Maracas;Bochinche;Ventarrón;Dale, Abuela;Todos Adentro;Suena Bonito;Azúcar Morena;Conguero;Parranda;Sabrosura;f:Medio Loca
+P1 Fiado Hasta el Lunes;Orquesta de Tres
+P3 Llenamos el Malecón;Que Cierren la Avenida
+L Tómame la Mano, No el Pelo;Tu Mamá Me Quiere Más;Bésame Sin Prisa;¿Me Dejas Quedarme?;Café Para Dos;Cartas en el Horno;Dime Que Sí Bailando;Te Espero en la Escalera;Con Azúcar;Cántame Bajito;Enséñame Tu Pueblo;Ese Lunar;Ponte Mi Camisa;Siempre Llegas Tarde;¿Y Si Nos Casamos?;Lo Nuestro Es de Lunes;Apaga y Ven;Olor a Guayaba;Canela;Balcón;Pestañas;Merienda;Acércate Más;Bésame Tú;¿Me Extrañas?;m:Quédate Quieta;Jazmín;Novios;m:Enamorado;Tu Risa
+L1 Un Helado, Dos Cucharas;Serenata a Crédito
+L3 Boda Sin Prensa;Te Quise Antes del Ruido
+R Que Te Aproveche;Devuelve las Fotos;Se Lo Dije a Tu Mamá;¿Te Quedó Grande?;Ya No Cocino Para Ti;Me Lavé las Manos;Tarde, Mi Amor;Llórale al Mesero;Quédate con el Perro;Ahora Bailo Con Otro;Gracias por Irte;Mentías con Acento;Hipocritona;Descarado;Portazo;Ya Lloraste;Sigue Bailando;Ni Modo;¿Contento?;Cobarde;Desquite;Mala Memoria;Farsante
+R1 Me Dejaste la Cuenta
+R3 Esta Canción Te Pagó
+S La Silla de Papá;Me Sobra un Plato;Cierra Bien la Puerta;Las Flores Son Para Ti, Vieja;Nadie Riega el Patio;Bolero de Aeropuerto;Llamé y Contestó Otra;¿Quién Te Peina Ahora?;Se Me Olvidó Tu Voz;Pañuelo;La Radio Todavía Te Busca;Domingo Sin Sopa;Adiós con Lluvia;Ceniza;Orfandad;Telegrama;Nadie Canta;Vuelve, Viejo;Sin Ti, Sin Sopa;Naufragio;m:Viudo;Ausencia;Café Frío
+S1 Empeñé la Guitarra;Vivo en la Sala de Mi Tía
+S3 Casa Grande, Sopa Fría;Me Aplauden y No Estás
+D Yo Soy de Aquí;Sangre de Tamborero;Mi Apellido Baila Solo;La Voz de Mi Abuelo;A Mí Nadie Me Enseñó;Canto Como Hablo;f:Morena y Qué;Mi Pueblo Tiene Mar;Con Estas Manos;Trompeta Prestada;De Pie;Nací Cantando Tarde;Tamborero;Pregonero;Garganta;Canto Yo;Aquí Nací;Óyeme Bien;Raíces;Cimarrón;Sonero;Buena Cepa
+D1 Ya Me Oirán;Canto en el Mercado
+D3 Mi Estatua Tiene Palomas;Me Cantan los Nietos
+G Santa Bárbara, Ayúdame;Prendí Tres Velas;Cúbreme, Virgencita;Dios Baila Salsa;Rezo a Mi Manera;Padre Nuestro del Barrio;Campanas a Destiempo;Bendice Esta Mesa;Promesa;Procesión con Trompetas;Milagro en la Parada;Romería;Limosna;Ampárame;Reza Conmigo;Novenario;Bendición Larga
+G1 Virgen de los Sin Trabajo
+G3 Ya No Pido, Doy Gracias
+aP Carnaval en Mi Cocina;Que Siga;Orquesta de Barrio;Los Tíos También Bailan
+aL Café Para Dos;Cartas en el Horno;Lo Que Cantamos Descalzos;Escalera Arriba
+aR Que Te Aproveche;Devuélveme las Fotos;Cuentas Claras
+aS Domingos Sin Sopa;La Silla Vacía de Papá;Boleros de Aeropuerto;Lo Que No Regué;Llamadas a Casa
+aD La Voz de Mi Abuelo;Trompeta Prestada;Canto Como Hablo;Con Estas Manos;Mi Pueblo Tiene Mar;Nací Tarde;f:Morena y Qué;De la Plaza al Mundo;El Apellido;Todo Se Aprende Cantando
+aG Tres Velas;Promesas Cumplidas;Bendice Esta Mesa;Rezos de Cocina
+@cor
+P Bailazo en el Rancho;Échense Otra;La Boda del Compadre;Tuba a Medianoche;Se Cayó la Cerveza;Puro Relajo;¿Quién Invitó al Cura?;Sombrero al Aire;Tres Días de Boda;Zapatéale;Que Toque la Banda;Carne Asada con los Contras;La Troca de Mi Tío;Nomás una Más;Polvareda;Jaripeo;Comadreja;Zapateado;Otra, Compa;Arre, Tuba;¡Que Bailen!;Ya Amaneció;Cantina;Bohemio;Gritos;Pura Banda
+P1 Coopera Pa' las Caguamas;Baile en la Cochera
+P3 Renté la Feria;Banda Hasta el Miércoles
+L Te Robo el Domingo;f:Pídele Permiso a Mi Apá;Traigo Flores en la Troca;La Hija del Panadero;¿Me Aceptas un Baile?;Tu Hermano Me Cae Bien;Háblame de Tú;Le Escribí a Tu Balcón;Se Llama Lupita;Dile al Padre Que Sí;Novia de Rancho;Con Permiso, Suegra;Trenzas;Rebozo;Serenata;Comal;Ándale, Lupita;Cásate Conmigo;Tu Balcón;Trenzuda;f:Enamorada;Morenita;Dos Anillos
+L1 Anillo Fiado;Paseo en Bicicleta
+L3 Le Puse Tu Nombre al Rancho;Boda con Guardaespaldas
+R Aquí Te Espero;Se Voltearon los Primos;Le Mandé Decir;Cuentas Pendientes;Dos Trocas y un Santo;El Soplón del Pueblo;Ni Me Saludes;Ya Sé Quién Fue;Le Ganó la Boca;Por la Espalda No;Traía Mi Reloj;El Que Avisó;Se Rajó Ramiro;Traidor;Emboscada;Lengua Larga;Judas;Ya Verás;Pregunten Quién;Te Vieron;Venganza;Chapulín;Tres Tiros;Mentirosos
+R1 Me Corrieron del Baile;Se Rieron de Mis Botas
+R3 Ahora Tocan Mis Corridos;Los Que Me Negaron
+S Velorio con Banda;Mi Jefa No Duerme;Carta Desde el Norte;La Silla de Mi Hermano;Ocho Horas de Frontera;Llegué Tarde al Entierro;Le Llevo Tequila a Mi Viejo;La Cruz del Kilómetro 40;Nadie Trae Noticias;Desierto;Perro Sin Dueño No, Yo;Teléfono de Caseta;Una Foto en la Cartera;Luto;Destierro;Jornal;m:Huérfano;Ya Descansa;Vuelve, Hijo;Sin Noticias;Panteón;f:Viuda;Frontera;Mala Cosecha
+S1 Vendí el Caballo;Jornalero
+S3 Rancho Grande, Mesa Chica;No Puedo Volver al Pueblo
+D De Botas Prestadas;Me Hice en la Labor;El Contador;No Me Quito el Sombrero;m:El Güero de la Esquina;Lo Que Dijo Mi Apá;Apellido de Campo;Lomo de Mula;Firmé con Machete;A Lomo y a Pie;Yo Pongo la Mesa;m:Palabra de Hombre Pobre;m:El Menor de Siete;Capataz;Terco;Herradura;Caporal;Soy Raíz;Aquí Mando Yo;Me Conocen;Arriero;m:Mayordomo;Vaquero;Buen Gallo
+D1 Todavía Debo las Botas;Ya Verán en Mi Pueblo
+D3 Compré Donde Mi Apá Barría;Tráiganle Silla a Mi Jefa
+G Virgencita, Voy Manejando;Escapulario;Prométele a San Judas;Un Rosario en el Retén;Misa de Seis;El Cura Se Sabe Mi Corrido;Dios También Es del Rancho;Que Me Entierren Cantando;Veladora;Agua Bendita y Diésel;Le Debo una Manda;Peregrino;Cirio;m:Persignado;Dios Diga;Ampárame, Madre;Capilla;m:Santiguado
+G1 San Isidro, Mándame Lluvia
+G3 Hice una Capilla
+aP Tres Días de Boda;Puro Relajo y Tuba;Fiesta de Todo el Pueblo
+aL Flores en la Troca;Con Permiso de la Suegra;Cartas a Lupita
+aR Cuentas Pendientes;Los Que Me Negaron;El Que Avisó;Dos Trocas y un Santo
+aS Velorio con Banda;Cartas Desde el Norte;Kilómetro 40;La Silla de Mi Hermano;Ocho Horas de Frontera
+aD De Botas Prestadas;m:El Menor de Siete;{Hijo} de Jornalero;Antes del Rancho;Lo Que Dijo Mi Apá;Donde Mi Apá Barría;Palabra;Me Hice en la Labor;Botas, Polvo y Micrófono;El Apellido Se Respeta
+aG Una Manda por Cumplir;Misa de Seis;Veladoras;Que Me Entierren Cantando

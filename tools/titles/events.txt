@@ -1,0 +1,52 @@
+@en
+!beef R I Was Outside, Where Were You;Talk Is Cheap, Talk to Me;Two Can Sing;Ask {foe} What Happened;{foe} Know My Address;You Brought Friends;Wrong Corner, Right Song;aR Enemies With Good Seats;aR I Was Outside
+!court S Court at Nine;My Lawyer Hums This;Objection;No Further Questions;Courthouse Shoes;Jury of My Cousins;The Judge Asked for a Photo;aR The People vs. {me};aS Awaiting Trial
+!jail S Collect Call;Free by Friday;Commissary;Count Me Present;aS Collect Calls
+!free D Not Guilty, Just Late;Walked Out the Front;They Gave My Belt Back;Reasonable Doubt, Good Suit;aD Out by Lunch;aD Walked Out the Front
+!guilty S Appeal;The Gavel's Just a Drum;Tell the Judge I Heard Him;aS Appeal Pending
+!hurt S Eleven Stitches;Hospital Socks;Still Breathing, Thanks;You Should See the Car;Can't Laugh, Ribs;aS Stitches Out Thursday
+!gold D Hang It in the Kitchen;Half a Million of You;{ma} Dusts the Plaque;First One's for {fr};Where Do You Hang a Plaque;aD The Nail in the Wall;aD Half a Million of You
+!plat D A Million Is a Lot of People;{ma} Needs a Bigger Wall;Heavy for a Record;Seven Digits;aD A Bigger Wall
+!dia D Ten Million Strangers;Everybody's Wedding Song;They Sing It in Traffic;aD Ten Million Strangers
+!award D I Forgot to Thank {si};Speech in My Pocket;Don't Play Me Off;It's Heavier Than It Looks;Thank You, Sit Down;aD The Speech I Didn't Give
+!rise D New Number, Same {first};Wave Back, It's Me;They Say It Right Now;Who Let Me In;Since When Do You Call;aD New Number, Same {first}
+!fall S Room for Two Thousand, Forty Came;Cheaper Seats;Still {first};aS Forty People Came
+!scandal R Not What It Looked Like;Refresh the Page;Ask Me, Not the Internet;Page One, Then Dinner;aR No Comment
+!leak R You Heard This One Already;Who Had the Password;Act Surprised;aR Unfinished, They Said
+!show P {ct} Sang It Back;Front Row in {ct};Left My Voice in {ct};Goodnight, {ct};aP Goodnight, {ct}
+!won D Check the List, {opp};Number One on a Tuesday;Look Up;aD Look Up
+!lost S Second Is a Place Too;Well Played, {opp};aS Silver Looks Good on Me
+!signed D Blue Ink;Read It Before You Sign;Quit My Job by Text;New Keys;aD Signature Here
+!dead S {dead}'s Chair;Nobody Touched the Coat;Flowers Come in Boxes;Talk to Me, {dead};The Suit Still Fits;aS For {dead}
+!break D Overnight Took Ten Years;Hello, Everybody;Yesterday You Had My Seat;aD Overnight Took Ten Years
+!guest P {g} Picked Up;Two Names on the Door;{g} Owes Me Dinner;You Sing, I'll Drive;Call {g}, We're Doing This;Ask {g};{first} and {g} Are Outside;Both of Us Were There;Your Verse, My Kitchen;Don't Tell {g} I Cried
+@es
+!beef R Yo Estaba Afuera, ¿Y Tú?;Háblame de Frente;Trajiste Compañía;Pregúntenle a {foe};Esquina Equivocada;Dos Pueden Cantar;aR Yo Estaba Afuera
+!court S Juzgado a las Nueve;Mi Abogado la Tararea;Protesto;Sin Más Preguntas;El Juez Pidió una Foto;Zapatos de Juzgado;aR El Pueblo Contra {me}
+!jail S Llamada por Cobrar;Libre el Viernes;Presente;aS Llamadas por Cobrar
+!free D Inocente y Tarde;Salí por la Puerta Grande;Me Devolvieron el Cinturón;aD Salí por la Puerta Grande
+!guilty S Apelación;El Martillo Es un Tambor;Dígale al Juez Que Oí;aS Apelación
+!hurt S Once Puntos;Calcetines de Hospital;Sigo Respirando, Gracias;No Me Hagas Reír, Duele;aS Once Puntos
+!gold D Cuélgalo en la Cocina;Medio Millón de Ustedes;{ma} Le Quita el Polvo;El Primero Es Para {fr};aD El Clavo en la Pared
+!plat D Un Millón Es Mucha Gente;{ma} Quiere Otra Pared;Pesa Para Ser un Disco;aD Otra Pared
+!dia D Diez Millones de Extraños;La Cantan en el Tráfico;aD Diez Millones de Extraños
+!award D Se Me Olvidó {si};El Discurso en el Bolsillo;Pesa Más de lo Que Parece;Gracias, Siéntense;aD El Discurso Que No Di
+!rise D Número Nuevo, Mismo {first};Salúdame, Soy Yo;Ahora Lo Dicen Bien;¿Desde Cuándo Me Llamas?;aD Número Nuevo
+!fall S Vinieron Cuarenta;Sigo Siendo {first};aS Vinieron Cuarenta
+!scandal R No Es lo Que Parece;Pregúntame a Mí;Portada y Cena;aR Sin Comentarios
+!leak R Esta Ya la Oíste;¿Quién Tenía la Clave?;aR Todavía No Estaba
+!show P {ct} la Cantó Conmigo;Primera Fila en {ct};Dejé la Voz en {ct};Buenas Noches, {ct};aP Buenas Noches, {ct}
+!won D Mira la Lista, {opp};Número Uno un Martes;aD Mira la Lista
+!lost S Segundo También Es Lugar;Bien Jugado, {opp};aS Plata en la Pared
+!signed D Tinta Azul;Lee Antes de Firmar;Llaves Nuevas;aD Firme Aquí
+!dead S La Silla de {dead};Nadie Tocó el Abrigo;Háblame, {dead};aS Para {dead}
+!break D De Repente, Diez Años;Hola a Todos;aD De Repente, Diez Años
+!guest P Contestó {g};Dos Nombres en la Puerta;{g} Me Debe una Cena;Tú Cantas, Yo Manejo;Llámale a {g};{first} y {g} Afuera;Los Dos Estábamos Ahí;Tu Verso, Mi Cocina
+@pt
+!court S Fórum às Nove;Sem Mais Perguntas;aS O Povo Contra {me}
+!gold D Pendura na Cozinha;Meio Milhão de Vocês;aD O Prego na Parede
+!award D Discurso no Bolso;Obrigado, Podem Sentar;aD O Discurso Que Não Fiz
+!dead S A Cadeira de {dead};Fala Comigo, {dead};aS Para {dead}
+!show P {ct} Cantou Comigo;Boa Noite, {ct};aP Boa Noite, {ct}
+!signed D Tinta Azul;aD Assina Aqui
+!guest P {g} Atendeu;Dois Nomes na Porta;Você Canta, Eu Dirijo

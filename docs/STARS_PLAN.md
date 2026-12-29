@@ -47,6 +47,15 @@ Measured with the real game code, fifteen years, four artists a run (at least th
 
 A three-star team stays under the 25 gold of a Superstar: its followers come more easily than its hits.
 
+### Session 1b, v317b: titles (BUILT, 29 December 2026; `tools/tests/v317b.js`)
+His rules: something a person says out loud, or one strong word, never adjective + noun; mixed shapes (one word 25 %, two 25 %, three to five 35 %, longer or odd 15 %); night, heart, dream, fire, love, broken, king, crown, gold at most twice; real things of 2026 from this life; Spanish thought up in Spanish; an album names a chapter of a life; no famous songs, no real artists or brands, nothing explicit.
+- [x] The lists by genre and mood, in English, Spanish and Portuguese (`tools/titles/`)
+- [x] About four in ten titles from the artist's own life, and after something that happened
+- [x] An album: one mood, mixed shapes, one title track
+- [x] No title comes back before its list is used up; old saves keep their names
+- [x] Titles above the columns of every music list
+- [x] Every name of ours can change, in its window and while it is recorded
+
 ### Session 2, v318: the page and the past of an artist
 - [ ] STORY, FAMILY TREE, ARTISTIC INFO under each other; the tree is a title without portraits, a click opens it
 - [ ] Artistic Info: Profession, Current Label, Level of Fame (Potential)

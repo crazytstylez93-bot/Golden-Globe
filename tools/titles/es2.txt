@@ -1,0 +1,38 @@
+@span
+P Dale Louder;Tía on the Aux;Quinceañera in the Parking Lot;Mucho Bass;Get Up, Mija;No Invites, Just Vengan;Speaker en la Ventana;¿Y el DJ?;Bring Tu Prima;Pan Dulce After Party;Two Step y Ya;Backyard Banda, 808s;Se Prendió, Call Somebody;Otra Otra One;Grill's On, Compadre;Cumbia With the Windows Down;Nobody Sleeps en Esta Casa;Hydraulics;Bochinche, Baby;Lowrider;Piñatero;Chisme Party;Dale, Tony;Turn It Up, Tía;Otra Round;Baila, Kevin;Pachangón;Backyard;Ruido;Mucho Hips
+P1 Cooler Full of Prestadas;Fiesta, Bring a Chair
+P3 VIP Para los Primos;Close la Calle
+L Te Text You Later;Dile Que Yes;Your Abuela Loves Me;Mi Amor on Mute;Háblame Bonito, Not Loud;m:Call Me Mijo Again;Besos at the Bus Stop;Ven Over;Dame Your Hoodie;Mami Said Wait;Say It en Español;¿Me Quieres or Nah?;Corazón on Airplane Mode;You Had Me at Órale;Tortillas for Two;Muñequita;Sweetheart, Oye;Chapstick;Bésame, Dummy;Text Me, Tonto;¿Dinner, Sí?;Novia;Honey, Mira;Ojitos;Baby Güera
+L1 Date Night, Taco Truck;Love You Until Payday
+L3 Ring, Pero Quiet;Meet Mi Mamá, Not the Press
+R No Me Conoces Now;You Talk Mucho;¿Quién Eres Tú?;Bye, Compa;Ponte Serio, I'm Recording;Where Were You, Primo;Smile, Hipócrita;Se Acabó the Favor;Keep Mi Nombre Out;Not Your Hermano;Traidor in the Group Chat;Say It Otra Vez;Sinvergüenza;Metiche;Doublecross;Cállate Already;Try Me, Güey;Bye, Felipe;Hocicón;Fake Primos;Drama Queen, Reina;Envy
+R1 You Said No Papers, No Future;Me Dejaste Outside
+R3 Now You Speak Spanish;Everybody Wants Mi Número
+S Mamá Works Doubles;Voicemail de Papá;Empty Silla at Christmas;Bus to the Border;Ni Aquí, Ni There;I Translate for My Mother;Llorando on the 110;Who Told Abuela;Ya No Calls;Papers;Suitcase Under la Cama;Same Cuarto, Five Brothers;Funeral on a Tuesday;Undocumented;Nostalgia;Greyhound;Extraño Home;Call Mami;Ya Basta;Deportation;Abuelito;Homesickness;Cold Tamales
+S1 Rent, Luz, Repeat;Beans Again, Bendito
+S3 Big Casa, No Voices;Rico y Tired
+D Two Languages, One Mouth;Brown and Loud;Spell My Name Right;Accent y Todo;Mi Barrio Wrote This;Look Up Mi Pueblo;First One With a Diploma;Both Flags;Hecho Right Here;Pocho;I Dream in Two;Born Entre Dos;Bilingual;Orgullo;Hyphen;Güerito Who;Soy Loud;Mírame Now;Es Mío;Chicano;Spanglish;Interpreter;Doble Vida
+D1 Watch Me, Tía;Nobody Knows Mi Nombre Yet
+D3 Papá Quit His Third Job;Mi Cara on the Bus
+G Virgencita on the Dashboard;Bless Me, Abuela, I'm Late;Diosito, Pick Up;Rosary in My Hoodie;Amén, My Boy;Church Then Carne Asada;Candles from the Dollar Store;Cross Yourself, Then Drive;Gracias, Big Man;Ángel in the Backseat;Milagrito;Novena;Pray, Mijo;Gracias Anyway;Santitos;Baptism
+G1 Lord, Un Trabajo
+G3 I Lit Every Vela
+aP Backyard Permit;Carne Asada Radio;Bring Tu Prima, Bring Your Chairs
+aL Your Abuela Loves Me Más;Besos y Bus Stops;Te Text You When I Land
+aR Traidores in the Group Chat;Now You Speak Spanish;No Me Conoces, Ask Around
+aS Ni Aquí, Ni There;I Translate for My Mother;Suitcase Under la Cama;Voicemails de Papá
+aD Two Languages, One Mouth;Pocho With a Plan;Accent y Todo;First Diploma;Born Entre Dos;Mamá's Second Shift;Both Flags on the Porch;{Hijo} of the Night Bus;Papá's Third Job;Spell It Right
+aG Dashboard Virgin;Church Then Carne;Velas from the Dollar Store;Abuela Prayed for This
+@pt
+P Aumenta Aí, Vizinha;Baile na Laje;Quem Trouxe o Gelo?;Só Mais Uma;Chama a Rua Toda;Até o Porteiro Dança;Solta o Grave;Feijoada com Paredão;Sem Hora pra Voltar;Chinelo na Pista;Muvuca;Batucada;Gandaia;Sobe Aí;Todo Mundo;Pula, Zé;Pagode;Fervo;Calor
+L Me Liga Quando Chegar;Sua Mãe Já Sabe;Fica pro Café;Vem de Pijama;Me Ensina Seu Bairro;Dois Copos, Uma Rede;Cheiro de Chuva no Cabelo;E Se a Gente Casar?;Dorme Aqui;Tua Escova Ainda Tá Aqui;Cafuné;Travesseiro;Dengo;Chega Mais;Fica Comigo;Namorico;Cheiro;Teu Riso
+R Agora Me Conhece?;Devolve Minha Camisa;Falou Demais;Ri Agora;Guarda Teu Perdão;Obrigado por Sair;Cadê Teus Amigos?;Quem Mandou Você Falar;Fofoqueiro;Mentira;Sai Daqui;Quem Perguntou?;Falsiane;Olho Gordo
+S A Cadeira do Meu Pai;Ninguém Atende;Domingo Sem Feijão;Chorei no Ônibus;O Lado Vazio da Cama;Mãe, Tô Bem;Cortaram a Luz;Saudade Tem Endereço;Cheguei Tarde no Enterro;Rodoviária;Despedida;Volta, Mãe;m:Tô Sozinho;Saudades;Madrugada;Mala Pronta
+D Desci o Morro Cantando;Meu Sobrenome Samba;Ninguém Me Emprestou Nada;Do Ônibus pro Palco;Vó Falou;Mesmo Número de Telefone;Feito em Casa;Aprende Meu Nome;Teimosia;Camelô;Sou Daqui;Olha Eu;m:Favelado;Correria;Moleque Doido
+G Me Cobre, São Jorge;Acendi Três Velas;Deus Também Desce o Morro;Reza de Vó;Com Licença, Senhor;Fita no Pulso;Amém e Tamborim;Romaria;Oferenda;Reza Comigo;Promessa;Vela Acesa
+aP Baile na Laje de Casa;Verão Sem Ventilador
+aL Fica pro Café, Fica pra Vida;Duas Escovas
+aR Agora Todo Mundo É Primo;Devolve
+aS A Cadeira do Pai;Endereço da Saudade;Domingos Sem Feijão
+aD Antes do Dinheiro;Do Ônibus pro Palco;Vó Falou Primeiro;Morro Acima
+aG Três Velas e um Pandeiro;Reza de Vó

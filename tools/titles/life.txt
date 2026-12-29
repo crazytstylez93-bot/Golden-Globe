@@ -1,0 +1,58 @@
+@en
+P {hr}:{mm};Lights Out on {st};Meet Me on {st};Block Party on {st};{ma}'s Kitchen After Dark;{si} Has the Keys;{pa} Can't Dance, Watch Him;{num} Cousins in One Car;{age} Candles;{city} Naps, It Doesn't Sleep;One for {fr}, One for Me;{hr}:{mm} and Counting;Everybody Out on {st}
+L {ex};Dear {ex};Hey, {ex};Almost {ex};{ma} Said No;Don't Tell {ma};{ma} Likes You Better;{si} Never Liked You;Ask {ex};{ex}, Open the Door;{num} Missed Calls From {ex};{ex} Hates This Song;You'd Love {city} in the Rain;Second Floor, {st};{hr} AM, Your Hallway;Walk Me Down {st};{ex}, It's Me Again
+R Poor {ex};Not {city};Nice Try, {ex};Don't Park on {st};{ma} Kept the Receipts;{si} Warned Me;Don't Play This for {ex};{ex} Told Everybody;Not Welcome in {city};{num} Reasons, No Excuses;Ask {si} What I Said;{ex} Can Keep the Dog
+R3 {ex} Wants Tickets
+S {fr};Goodnight, {fr};{city};Miss {st};{ex} Left;Nobody's Left on {st};{st}, {hr} AM;I Still Owe {st};{ma} Works Nights;Call {ma} Back;Sorry, {ma};Tell {pa} I Tried;{pa} Never Said It;Tell {si} I'm Fine;{ex} Got Married;{ex}'s New Number;I Saw {ex} at the Store;Save a Plate for {fr};{fr} Would've Laughed;Still Got {fr}'s Number;{num} Years Without {fr};Last Flight to {city};{age} and Already Tired;{fr}'s Jacket;{num} Winters on {st}
+S1 Last Bus Down {st};Cold Pizza on {st}
+S3 {city} Looks Smaller Now
+D {ma};{pa};{st};Hi, {city};Year {age};{first};Ask About Me on {st};{st} Taught Me;{ma} Didn't Raise a Quitter;{pa}'s Hands;The {jp}'s {Son};{city} Raised Me;Tell {city} I'm Coming;{fr} Was the Funny One;She Had Me at {am};From {st} to Here;{ma}'s Loudest Child;Apartment {apt}
+D1 {num} Jobs, One Mic
+D3 {ma} Drives My Car Now;They Fixed {st} After I Left
+G Ask {ma};For {fr};{ma}'s Prayer List;Church Bells on {st};{fr}'s Candle;{num} Hail Marys;{ma} Prayed Me Out of {city};Bless Everybody on {st};Pray for {si} Too
+aP Everybody on {st};{ma}'s Kitchen, After Dark
+aL After {ex};{num} Letters to {ex}
+aR {ex} Told Everybody;Ask {si}, Not Me
+aS What {fr} Said;Dear {fr};{num} Winters on {st};{ma} Works Nights
+aD {st};{age};The {jp}'s {Son};{city}, Unlisted;{st} to Anywhere;Apartment {apt};{pa}'s Radio;{ma} Was Right;Before {city};From {st}, With Noise
+aG {ma}'s Prayer List;Church Bells on {st}
+@es
+P {hr}:{mm};Nos Vemos en {st};Fiesta en {st};La Cocina de {ma};{si} Tiene las Llaves;{num} Primos en un Carro;{age} Velas;Esta la Paga {fr};{hr} de la Mañana en {st};{pa} También Baila;Todos a la Calle, Dijo {si}
+L {ex};Oye, {ex};Casi {ex};No Le Digas a {ma};{ma} Te Quiere Más a Ti;Pregúntale a {ex};{ex}, Ábreme;{num} Llamadas a {ex};{city} con Lluvia;Segundo Piso, {st};Te Espero en {st};{ex}, Soy Yo Otra Vez;{si} Me Habló de Ti
+R Pobre {ex};Adiós, {ex};Ni Te Pares por {st};{ma} Me Lo Advirtió;{si} Me Lo Dijo;No Se La Pongas a {ex};{ex} Se Lo Contó a Todos;{num} Razones y Ninguna Excusa;Que Te Lo Diga {si}
+R3 {ex} Quiere Boletos
+S {fr};Buenas Noches, {fr};{city};Volver a {st};Ya Nadie Vive en {st};Le Debo Una a {st};{ma} Trabaja de Noche;Perdón, {ma};Dile a {pa} Que Sí Pude;{pa} Nunca Lo Dijo;Dile a {si} Que Estoy Bien;{ex} Se Casó;El Número de {ex};Vi a {ex} en el Mercado;Un Plato Para {fr};{fr} Se Habría Reído;{num} Años Sin {fr};Último Vuelo a {city};La Chamarra de {fr};Llámale a {ma}
+S1 Última Ruta a {st}
+S3 {city} Se Ve Más Chica
+D {ma};{pa};{st};Hola, {city};{first};Pregunten por Mí en {st};{st} Me Enseñó;Las Manos de {pa};{city} Me Crio;Díganle a {city} Que Voy;{Hijo} de {pa};{ma} Ya Sabía;{fr} Era el Gracioso;De {st} Hasta Aquí;Departamento {apt};Me Tuvo a los {am}
+D3 {ma} Ya No Trabaja
+G Para {fr};Reza, {ma};{ma} Rezó por Esto;La Vela de {fr};Campanas de {st};{num} Padres Nuestros;Bendigan a Todos en {st}
+aP Todos los de {st};La Cocina de {ma}
+aL Después de {ex};{num} Cartas a {ex}
+aR {ex} Se Lo Contó a Todos;Pregúntenle a {si}
+aS Para {fr};{num} Años Sin {fr};{ma} Trabaja de Noche
+aD {st};{age};La Casa de {ma};El Radio de {pa};{ma} Tenía Razón;Antes de {city};De {st} al Mundo;Departamento {apt};{Hijo} de {pa} y {ma}
+aG {ma} Rezó por Esto;Campanas de {st}
+@span
+P {hr}:{mm};Todos to {st};{ma}'s Kitchen, Bring Ice;Dale, {si}, Drive;{hr} AM y Dale;Fiesta on {st}, Trae Chairs
+L {ex};Oye, {ex};Don't Tell {ma}, Por Favor;{ex}, Ábreme the Door;Pregúntale a {ex} Already;Te Quiero on {st}
+R Bye, {ex};{ma} Told You, ¿No?;{si} Me Dijo Everything;Ni Te Pares on {st}
+S {fr};Miss You, {fr};Call {ma}, {Mijo};Un Plato for {fr};Nobody Lives en {st} Ya;{ex} Se Casó, Good Luck
+D {ma};{st};Hola, {city};{first};{st} Me Hizo;Ask por Mí on {st};{Hijo} of {st};{ma} Ya Knew
+G Pray, {ma};{ma}'s Rosario;Vela for {fr}
+aP {ma}'s Kitchen, Full Volume
+aL After {ex}, Nada
+aS Un Plato for {fr};Call {ma} Más
+aD {st} Me Hizo;Entre {st} and Everywhere;{ma} Ya Knew
+aG {ma} Prayed en Dos Idiomas
+@pt
+P {hr}:{mm};Festa na {st};Hoje Quem Paga É o {fr};{num} Primos num Carro Só;Cozinha da {ma}
+L {ex};Oi, {ex};Não Conta pra {ma};{num} Ligações pra {ex};{ex}, Abre a Porta;{city} com Chuva
+R Tchau, {ex};Não Toca Essa pra {ex};{si} Me Avisou;A {ma} Avisou
+S {fr};Saudade, {fr};{city};Desculpa, {ma};{ma} Trabalha de Noite;{num} Anos Sem {fr};Um Prato pro {fr};Ninguém Mora Mais na {st};{ex} Casou
+D {ma};{st};{first};Pergunta por Mim na {st};{city} Me Criou;As Mãos do {pa};A {ma} Já Sabia
+G Reza, {ma};A Vela do {fr};{ma} Rezou por Isso
+aL Depois de {ex}
+aS {num} Anos Sem {fr}
+aD {st};A Casa da {ma};O Rádio do {pa};{city} Me Criou
+aG {ma} Rezou por Isso

@@ -1,0 +1,150 @@
+@hip
+P Elevator Full;Shoes Off;Speakerphone;Who's Driving;Tell the DJ I'm Outside;Two Cars, Nine People;Louder Than Your Landlord;Bring Ice;Nobody's Sitting;Parking Lot Till Five;My Cousin Got the Door;Clap Slower;Who Ordered All This;Sweatbox;Move the Couch;Last Song, I Swear;Bouncer;Rowdy;Doorbell;Get Loud;Pass It;Shoes Too?;Woofers;Freeloaders;Barbershop
+P1 Split the Check Nine Ways;Borrowed Shoes, Front Row;Gas Money;Plastic Cups
+P3 Put It on the Room;Runway Traffic;The Whole Floor
+L You Owe My Mother;Read Receipt;Text Me When You Land;Toothbrush;Your Side of the Bed;3 Missed Calls;She Knows My Order;Still in My Hoodie;Say It Sober;Passenger;Meet My Grandmother First;Why You Whispering;Plus One;Ask Tasha;Not Over the Phone;Earring;Drive Slower;Come Upstairs;Which Tasha;Bracelet;Homegirl;Voicemail Voice
+L1 Bus Fare and Flowers;Date at the Laundromat
+L3 Tell Your Friends I'm Boring;You Looked Me Up;Love Me Like It's Rent Week
+R Say It to My Face;Receipts;Collateral;Funny Now;Who Sent You;You Clapped First;Same Handshake, Different Hand;Count Your Friends Again;I Kept the Voicemail;Unfollow;Alibi;Talk Louder;Watch the Exit;Who Told You That;Fingerprints;Subpoena;Eyewitness;Snitch;Try Me;Who's Laughing;Not You;Wrong Table;Counterfeit;Pallbearer;Bluffing
+R1 You Laughed at My Demo;Remember the Couch
+R3 Everybody's My Cousin Now;You Needed Tickets;Get in Line
+S Voicemail Full;He Had My Jacket On;Blinds Down;What the Doctor Said;I'm Fine, Drive;Nobody Called Till Monday;We Were Nineteen;Tell Them I Was Busy;Sirens Know My Street;One Plate Too Many;Hoarse;Visiting Hours;Pay Phone, No Coins;Insulin;Stairwell;Call Me Collect;He's Gone;Don't Ask;Custody;Asthma;Dial Tone
+S1 Eviction;Third Notice;Heat's Off Again;Cereal for Dinner
+S3 Everybody Here Works for Me;Hotel Soap;Alone in Seat 1A
+D Nobody Handed Me a Mic;Show Your Work;I Did the Math;Same Phone Number;My Barber Knew First;Home Is Where the Heat Is;Look Ma, No Boss;Bring Your Own Chair;First Name Basis;Outwork You Asleep;Signed in Pencil;Front Door;Check the Dates;Overqualified;Landlord;Apprentice;Blisters;Watch Closely;Been Here;Mine Now;Ask Anybody;Scholarship;Notary;Welder;Self Made Bed
+D1 Give Me Six Months;Broke on Purpose;Nobody Yet
+D3 I Bought the Building;Retire My Mother;They Teach This Now;Nine Figures, One Fridge
+G Church Shoes, Dirty Money;Lord, It's Me Again;Kneel First;Forgive Me Monday;Amen, Anyway;Candles Cost Money;Bless This Basement;God Saw the Footage;Confess;Hands Up, Not Like That;Who Prays for the Preacher;Usher;Penance;Forgive Us;Who's Listening;m:Choirboy;Baptized
+G1 Keep the Lights On, Lord
+G3 Too Blessed to Sleep;Thank You Notes
+aP Volume Up, Mom's Asleep;Noise Complaint;The Summer Nobody Worked
+aL Letters I Didn't Send;Everything She Told Me;Two Toothbrushes
+aR Exhibit A;The Apology Tour;Statute of Limitations;I Remember Everybody;No Witnesses, One Chorus
+aS The Year I Didn't Sleep;What My Father Left;After the Sirens;Who Stayed;Waiting Room;Bail Money
+aD Rent Day;Before the Money;{Son} of Nobody;The Long Way to the Mic;Second Shift;Same Kitchen, New Table;Ground Floor;Now Everybody Knows;The Quiet Part
+aG Keys to a House I Never Had;Sunday Shoes;Forgive Us Our Debts;Things I Said on the Roof
+@trap
+P Bass in the Dentist's Chair;Run It Back, Back;Skrrt Past the Church;Drip Drip Drop;Who Brought the Lasers;Trunk Rattle;Shake the Mirrors;Windows Down in January;No Seat Left;Woofer;Ice in the Cooler;Eight Phones Out;Jump When He Says Jump;Bounce or Leave;Neighbors Up;Subwoofer;Rowhouse;Stampede;Turn Around;Go Louder;Who's Next;Shake Something;Smoke Machine;Hydraulic;Chandelier
+P1 One Speaker Works;House Party, Not My House
+P3 Close the Mall;Valet the Boat;Two Jets, One Playlist
+L Don't Save My Number;She Drives Stick;Lipstick on the Tax Forms;Text Back or Don't;Bonnie Has a Day Job;You Like the Car;Say My Government Name;Bed's Made, I'm Not;Hands at Ten and Two;Hush, Your Dad's Home;Sleep Over;Your Ex Follows Me;Perfume;Situationship;Text First;You Drive;Lipliner;Jealousy;Her Playlist
+L1 Share the Fries;Love on Prepaid
+L3 Prenup;She Signed the NDA
+R Opposite Side of the Road;Say Less Than That;Snitches Get Playlists;Knock Twice;Ghosted Him Twice;Who You With;You Blinked;Tinted;Wrong House;Mask on the Dashboard;Everybody Ducks;Burner;Where's Your Brother At;Click Click;Smile, It's Recording;Late to Your Own Fight;Paranoid;Crowbar;Surveillance;Decoy;Say What;Stay There;Bad Aim;Ambush;Liability;Wrong Porch
+R1 I Know Where You Work;Keep the Change, Keep Running
+R3 Lawyers Do the Talking;I Pay People to Be Mad
+S Percolate;Codeine Isn't Dinner;Four Funerals, One Suit;Numb Numb;Rest in Pixels;Ankle Monitor;Mama Hates This Song;Hospital Bracelet;I Don't Do Mornings;Ceiling Fan;They Printed Him on a Shirt;Nobody Cries on the Beat;Overdose;Sedated;Autopsy;Wake Him;Not Again;Still Here;Insomnia;Withdrawal;Hypertension;Cold Sweat
+S1 Cold Oven;Boil Water for the Bath;Sleeping in the Whip
+S3 Panic Room;Security Knows My Therapist;Rich and Up at Four
+D Came Up the Fire Escape;Stack It Up, Up;Triple Shift;Dash Before Dinner;I Don't Rent Cars;Started With a Scale;Bank Knows My Voice;Counting With Gloves On;m:Nobody's Little Brother;Workaholic;Zero to Three Commas;Off the Porch by Nine;Inventory;Forklift;Margins;Payroll;Count Again;Double It;Ask Accounting;Wholesale;Overhead;Quality Control;Tax Season
+D1 Watch My Cart Fill Up;One Good Beat Away
+D3 Bought It Twice;My Accountant Raps Now;Safe Needs a Bigger Safe
+G Preacher in the Passenger Seat;Pray Before the Drop;Heaven Got a Guest List;Angels in Ski Masks;Baptized in the Kitchen Sink;Halo on Backwards;Devil Keeps Calling, I Text;Cross My Neck;Repent Later;Mercy for Both of Us;Exorcism;Altar;Pray Fast;Save Him;Confessional;Holy Smoke
+G1 Our Father, Who Art in Traffic
+G3 Tithe;Built Grandma a Chapel
+aP Do Not Turn This Down;Windows Rattle
+aL She Read the Contract;Love Is a Two-Man Job
+aR Everybody Blinked;The Other Side of the Tint;Evidence Bag;Knock Before You Lie
+aS Four Funerals;Ankle Weather;I Slept in the Car;The Ceiling Talks Back;Nobody Cries on This One
+aD Off the Porch;Kitchen Hours;Scale of One to Me;Work Phone;Three Commas Later;From the Stairwell;Unlisted;The Come Up Costs Extra;Tax Season;My Name Is on the Door
+aG Backseat Baptism;Guest List for Heaven;Somebody's Praying for Me;Mercy Has a Price
+@rnb
+P Slow Down, It's Only Ten;Dance Like Your Ex Is Watching;Kitchen Floor;Keep Your Coat On;Lights at Sixty Percent;Sway;One Glass, Two Straws;Encore for the Couch;Leave With Me, Loudly;Turn the Record Over;Rooftop, Wrong Shoes;Hips First;Tiptoe;Velcro;Sway Slowly;Heels Off;Dim It;Again, Please;Slippers;Rosé Weather;Silk
+P1 Candles Because the Power's Out;Two for One Tuesday
+P3 They Closed the Restaurant;Silk on the Jet
+L Stay for Breakfast;Your Mama Likes Me;Goosebumps on a Bill;Come Here, No, Closer;Leave the Door Unlocked;Say My Whole Name;Tell Me Slow;I Changed the Sheets;Between the Buttons;Come Over, Bring Nothing;Whisper It Wrong;You Smell Like Sunday;Hold My Earrings;Undivided;Was I Talking in My Sleep;Honey, Not Sugar;Learn My Hands;What Are We;Collarbone;Cinnamon;Eyelash;Curfew;Pillow Talking;Come Closer;Stay Put;Kiss Properly;You First;Barefaced;Butterscotch;Bedhead;Slower Hands
+L1 Your Couch, My Blanket;Love You on a Budget
+L3 Marry Me Off Camera;You Knew Me at Sixteen
+R I Let You Win;Hope She Snores;Changed the Locks, Kept the Dog;You Left Your Good Shirt;Delete the Pictures Yourself;Karma Has My Number;Not My Emergency;She Can Have the Bills;Petty;I Told Your Mother Everything;Take the Couch;Watch Me Glow, Darling;Doorstep;Unblocked;Alimony;Grow Up;Nice Try;Move Out;Eviction Notice;Boundaries;Blocked
+R1 Send Me the Rent Back
+R3 This One Paid for My House;You're Track Seven
+S We Need to Talk;Half the Closet;You Said Forever on a Tuesday;Smoke Break;I Still Buy Two Coffees;Unmade;Don't Be Nice to Me;Is She Prettier;Crying in the Good Car;Who Gets the Dog;Silence Has Your Laugh;Almost;Ring Finger;f:Postpartum;Ghosted;Hallway;Thursday;Call Back;She Knows;Still Wearing It;Separation;Unsent;His Side
+S1 Can't Afford to Leave You;Moving Boxes
+S3 Sold Out and Sleeping Alone;Everybody Knows but You
+D I Was the Good Part;Dinner for One, Please;My Own Flowers;She Raised Herself;I Look Better Leaving;Grown;Take Up the Whole Bed;Not Your Second Option;Mirror, Behave;Ask Me What I Want;Soft Is Not Weak;Selfish;Expensive;Barefoot;Thirty-Two;Own It;Watch Me;Upgrade;Single;Selfcare Is Expensive;Glow
+D1 Background Singer, Front Row Voice;Nobody Told Me I Was Good
+D3 f:The Dress Is Mine to Keep;I Own the Masters and the Mess
+G Hum It Till It's True;Choir Practice;Lead Me Past Him;Grandmother's Hands Taught Me;Hallelujah in the Shower;Forgive Him, Not Yet;Wash Me Slowly;Something Bigger Than Us Two;Laying It Down;Sing Me Through It;f:Deacon's Daughter;Falsetto;Tambourine Hands;f:Amen, Sis;Lift Me;Soprano;Hallelujah Anyway
+G1 Praying for a Callback
+G3 I Had Everything but Quiet
+aP Lights at Sixty;Slow Is a Speed
+aL Stay for Breakfast, Stay for Good;Sixteen Love Songs and a Lie;The Good Sheets;What Your Mama Said;Say It Slower
+aR Half the Closet, All the Furniture;Petty Season;Return to Sender's Mother
+aS The Year of Two Coffees;Everything You Left Here;Unmade Bed, Made Up Mind;Notes From the Bathroom Floor;Almost Married;The Wedding I Didn't Have;Your Name in My Phone
+aD Dinner for One;Grown and Up at Night;f:My Mother's Jewelry;Taking Up Space;The Good Part Was Me;Background Vocals;f:Woman of the House
+aG f:Choir Girl, Back Row;Hum;Confessions Before Breakfast;What the Church Ladies Heard;Easter Dress
+@afro
+P Shake Body, Rest Later;Small Small Then Plenty;DJ No Sleep;ng:Ankara Friday;Sweat It Out for Mama Land;Wine Pon Time;Who Close the Gate;ng:Jollof at Midnight;Gbam Gbam;Waist Line, Life Line;Everybody Out the Taxi;Call Your Sister Too;Carry Go, Carry Come;Speaker Pon the Roof;Sand in My Shoes;ng:Bounce Go Lagos;Two Step for Aunty;Till the Generator Quit;Pepper Pepper;Dance Before You Speak;Yard Party;Gyration;ng:Wahala;Shekere;Sunup;Whine Slowly;Come Outside;No Sitting;Turn Up, Aunty;Generator;ng:Agbada;ng:Owambe;Shoulder Work
+P1 No Money, Fine Shirt;ng:Danfo Disco
+P3 Island Closed for Us;Private Beach, Public Noise
+L Fine Girl, Fine Trouble;Your Father Is Asking;Come Chop With Me;Sugar in My Tea;Baby No Rush;Give Me Your Left Hand;I Learned Your Language;Who Plait Your Hair;Bride Price;Ginger My Morning;Come Outside, Bring Your Laugh;My Pillow Know Your Name;Stay Till the Rain Done;Coconut Oil;Tell Your Aunty Yes;Honeycomb;Tamarind;Dimples;Sweet Mouth, You;Marry Me, Abeg;Hold Me Well;Nearly There;Pawpaw;Waistbeads;Honey Dey
+L1 Love on Airtime Credit;One Mango, Two Spoons
+L3 Fly Your Mother In;Two Passports, One Bed
+R Talk Am to My Face;You Chop My Money, Dance;Bad Mind Can't Swim;Wetin You Gain;Smile Teeth, Snake Hand;Who Dash You Courage;ng:Say Sorry in Yoruba;My Village Tried;ng:Laugh Last, Laugh Lagos;Keep Watching;No Come My Side;Mosquito Bite;Goatmouth;Gossip;Bush Lawyer, Sit;Try Again;Who's Shouting;Talk Small;Busybody;ng:Amebo;Loudspeaker;Old Friends
+R1 You Never Lent Me Transport;They Closed the Gate on Me
+R3 Now They Know the Pronunciation;VIP Behind the Rope
+S Send Money, Send News;ng:Harmattan;Who Buried the Radio;Far From Mama's Pot;The Phone Rang in Two Countries;Visa Denied;I Missed the Burial;Quiet Compound;Empty Hammock;Goodbye at Gate 24;Rain on the Zinc;Passport;Embassy;Suitcase;Sea Fever;Call Home;Rain Again;Visa;Homesick;Night Bus;Unread
+S1 No Light Since Tuesday;Landlord Is Singing Too
+S3 Homesick in a Big House;Nobody Here Says My Name Right
+D {city} to Everywhere;My Accent Stays;Papa's Radio;Tailor Made Me Tall;From the Bus Stop;Name Longer Than Your Song;Hustle Get Uniform;We Move, We Arrive;Carry My Flag Gently;ng:Oga at Home;Big Yard, Small Beginnings;I Speak Four;Tailor;Conductor;Hawker;Big Lungs;See Me;Our Turn;Come Correct;Overseas;Pidgin;Hustler's Lunch;Landlady
+D1 Blow Small First;Watch My Slippers
+D3 Airport Knows My Mother;They Learned the Dance in Oslo
+G Morning Prayer, Loud Speaker;Thank God for Mosquito Nets;Mama Fasted for This;Grace Carry Me;Seven Days, Seven Candles;Ancestors on the Beat;Baba, See Me;Holy Water, Coconut Water;Testify Small;Rain Is Also Prayer;Favour Find Me;Libation;Vigil;Anoint Me;Thank You, Rain;Thanksgiving;Intercession
+G1 God Dey, Rent Dey
+G3 I Built the Well
+aP Generator Nights;Before the Neighbours Complain;The Wedding Went on for Days
+aL Come Chop, Stay Long;ng:Letters to Bisi;What Your Aunty Saw
+aR The Village Has Wifi;They Closed the Gate;Smile Teeth
+aS Two Countries, One Phone;Things I Packed;Gate 24;Mama's Pot Is Far;ng:Harmattan Letters
+aD Papa's Radio, My Voice;{city} Raised Me Loud;m:Bus Stop Prince;Slippers to Stages;Long Name, Short Fuse;The Tailor's {Son};Pronounce It Right;Four Languages, One Drum;We Move at Dawn;Visa on Arrival
+aG Mama Fasted for This Album;Seven Candles;Thanksgiving in Traffic;Morning Prayer;The Well
+@house
+P Again Again;6 AM Is Early Yet;Nobody Has the Time;Flicker;Leave Your Phone at the Door;Hands;One More, Then One More;Basement, Level Two;Doors at Eleven;Peak Time;Left Foot Left;Sweat Equity;Everybody Say Nothing;Warehouse 9;Repeat After Me;Jump in the Fountain;Vinyl Only;Eight Hours of Tuesday;Stay Till Cleaning;Echo Echo Echo;124;Release the Smoke;Coat Check;Sunstroke;Perspiration;Conga;Turnstile;Reentry;Keep Going;Doors Open;Jump Twice;Strobes;Basement;Overtime;Glowstick;Warehouse;Sweatband
+P1 Sneak In Through the Kitchen;Free Before Eleven
+P3 The Island Can't Sleep;Forty Thousand Hands
+L I Lost You by the Speakers;Dance Closer, Talk Later;Stranger, Stay;Found Your Earring;What's Your Real Name;Meet Me at the Left Speaker;You Again;Skin and Subwoofer;Hold This While I Dance;Eyes Closed, Your Hand;Same Shirt as Yesterday;Pulse;I Saw You Before the Drop;Freckle;Magnetism;Silhouette;Dance Nearer;Find Me;Which Bathroom;Eyeliner;Stranger;Touchdown;Same Taxi
+L1 Share a Cab, Share a Song
+L3 Backstage, No Shoes
+R You Killed the Vibe, Not Me;Bass Don't Lie, You Did;Off the List;Unplugged You;Mute;I Danced With Your Friends;Your Set Was Short;Out by Two;No Requests;Cloakroom;Static;Feedback;Sit Down;Not Tonight, Kevin;Earplugs;Hangover;Complaints;Guest List
+R1 The Bouncer Remembers;Turned Away in Good Shoes
+R3 I Own the Door Now
+S First Train Home;Comedown;Ears Ringing, Heart Too;Nobody at the Afterparty;Lights On;Sunglasses at Breakfast;The Room Without You In It;Tinnitus;Dancing So I Don't Call;Sunday Has No Drums;Grey Sky, Loud Shoes;Where Did Marco Go;Curfew Bell;Taxi;Residue;Ghost Notes;Going Home;Who's Left;Sunrise;Afterhours;Lost Property;Dawn Tax
+S1 Double Shift, Double Kick;Walked Home in the Rain Again
+S3 Five Cities, No Window;Alone at Two Hundred BPM
+D Built This Room Myself;Patience Is a Bassline;My Mother Danced Here;Residency;I Play Till They Fix the Roof;Four on the Floor, Six on My Mind;Machine With a Pulse;Quit My Job on the Drop;Analog;I Don't Fade Out;Circuitry;Nightshift;Engineer;Turn Knobs;Still Playing;Come Hear;Resident;Vinyl;Technician;Low End
+D1 Twelve People, Best Set;Bedroom Producer, Loud Neighbours
+D3 They Named the Room After Us;Runway at Sunrise
+G Church With a Fog Machine;Body Is a Prayer;Lift Me Up, Bring the Low End;Sunrise Service;Somebody Upstairs Is Dancing;Bells;Holy Subwoofer;Raise It;The Choir Came at Four;Kneel by the Speakers;Vestibule;Incense;Rise Up;Breathe Out;Breathwork;Cathedral
+G1 Prayed for a Headliner
+G3 Silence, Then Everybody
+aP Open Till Cleaning;Doors at Eleven, Home at Noon;The Long Set;Eight Hours of Everything;No Clocks in Here
+aL Left Speaker, Right Person;Strangers Until Five;Who Was That
+aR Off the List, On the Roof;Bad Lighting
+aS First Train;The Comedown Tapes;Grey Mornings, Loud Shoes;Notes on Leaving Early;Marco's Last Set
+aD Built in a Basement;Patience, Then Drums;The Night Job;Quit on the Drop;Machines I Raised;The Resident;Fire Exit;Twelve People Dancing;How to Fill a Room
+aG Sunrise Service, Bring Water;Body, Prayer, Repeat;Bells at Six;Everyone Is Welcome Till Six
+@pop
+P Jump the Fence;Sing It Wrong;Karaoke at My Funeral;Glitter in the Carpet;Truck Bed Disco;All My Friends Have Boats;I Called Shotgun;Everybody Knows the Second Verse;Bad at Bowling, Good at You;Cannonball Off the Roof;Boots on the Table;Sprinkler;Two Hot Dogs and a Sunset;Wrong Wedding;Hand Me That Tambourine;Turn Left at the Party;Trampoline;Sparklers;Piñata;Rollerskates;Honk Twice;Sing, Dave;Who's Barefoot;Louder, Grandma;Cartwheel;Limbo;Karaoke;Water Fight
+P1 Twenty Bucks and a Full Tank;Our Band Has One Fan
+P3 Fireworks on a Wednesday;The Stadium Sings It Better
+L Kiss Me at the Red Light;Your Handwriting;Can I Keep the Sweater;Your Dad Has a Shotgun;I Like Your Dog More;Butterflies, Actual Butterflies;Write Me on Paper;You Had Me at Hey Idiot;Seatbelt;Porch Light;Dance With Me Badly;Say Yes Before Dessert;Freckles;us:Meet Me Halfway to Tulsa;Is It Weird That I Waved;Every Song's About You, Sorry;Tupperware;Sunburn;Sundress;Campfire Sugar;Wave Back;Ask Me;Drive Me Home;Crushing;Blushing;Valentine's Tuesday;Bubblegum
+L1 Ring From a Gumball Machine;Love Runs on Tips
+L3 Marry Me in the Parking Lot;You Still Call Me Katie
+R Keep the Truck, I'll Take the Dog;Burn the Casserole;Hope It Rains on Your Boat;Thanks for the Song;You Peaked in High School;Tell Her About the Couch;I Keyed It Beautifully;Bless Your Heart, Honestly;Wrote This in Your Driveway;Screenshots;Sorry I'm Not Sorry You're Bald;Give Back My Cooler;Lawnmower;Voodoo Doll;Divorced;Give It Back;Oh, Please;Nice Boat;Karma's Cousin;Blockhead;Dramatics;Bad Haircut
+R1 You Said Get a Real Job
+R3 I Can Afford the Therapy Now;My Ex Bought Tickets
+S Dad's Old Station Wagon;Nobody Waters the Plants;Hometown Has a New Mall;The Dog Still Waits;I Miss Being Bored With You;Phone in the Other Room;Leftovers;Goodbye Is a Long Driveway;Your Number's Someone Else's Now;Hospital Coffee;Who Taught You to Leave;Sorry, Wrong Kitchen;Scrapbook;Thermostat;Voicemails;Backseat;Come Home;Too Quiet;Where'd You Park;Homeroom;Fridge Light;Allergies;Goodbye Lunch;Empty Pool
+S1 Tip Jar;Sleeping in the Van Again
+S3 They Sing It, I Can't;Big House, Small Dog
+D Three Chords and a Grudge;Taught Myself on a Broken String;Not From Around Here;Small Town, Large Mouth;Look Who's on the Radio, Coach;I Fixed It Myself;My Name on the Water Tower;Learned to Drive in Reverse;Underdog's Dog;Callus;Mama Raised a Loud One;Loudmouth;Carburetor;Freshman;Roadkill Disco;Told You;Watch This;My Turn;Weirdo;f:Unladylike;Big Teeth
+D1 Open Mic, Closed Bar;Somebody Has to Be Next
+D3 Sold the Van, Kept the Seat;I Bought My High School
+G Lord, Check the Weather;Pew Number Nine;Say Grace for the Drummer;Somebody Fix My Radio, Jesus;Sunday's Too Early;Take the Wheel, I'm Texting;Barn Door Hymn;Thank You for the Rain, I Guess;Bells on a Bicycle;Bread and Butter Hallelujah;Potluck;Steeple;Pray, Then Push;Thanks, Lord;Lemonade Stand;Kneeling
+G1 Praying on an Empty Tank
+G3 I Asked for Less Than This
+aP Truck Bed Season;Sing It Wrong, Sing It Loud;The Summer We Fixed the Boat
+aL Your Handwriting on Everything;Porch Lights;Red Light Kisses;Half of This Is About You
+aR Things I Keyed;Thanks for the Songs;The Cooler Was Mine;Keep the Truck
+aS Dad's Station Wagon;The Long Driveway;Heart in This One, Phone in Theirs;New Mall, Old Friends;Nobody Watered the Plants
+aD Three Chords, One Grudge;Large Mouth;Coach Was Wrong;The Van Years;Next Exit, Me;Loud One;Water Tower;What I Learned at the Gas Station
+aG Pew Number Nine and Other Seats;Say Grace;Bread, Butter, Hallelujah;Weather Permitting
