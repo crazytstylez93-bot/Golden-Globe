@@ -486,6 +486,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] v305 this look over the whole game: tabs, sub-tabs, pop-ups, hovers, buttons, the file of a person (gang, cartel, normal, law, politician, star each a little different) and of a place.
 - [x] v306 Entertainment Business more glamorous.
 - [x] v307 map views, district panel, City Crown alert, meeting, sound board, clickable names, the oath and the seat by pop-up.
+- [ ] Every page keeps 40 px (64 on the screen) free at its bottom (`.view.page` padding). Missions has 14 px since the big test of v305 to v313; do the same for the other pages and run the tests that measure the screen.
 - [x] Older tests that failed in the same lines since v284: looked at one by one in the big test of v305 to v313; outdated checks brought in line, the small faults repaired (`docs/SESSION_NOTES.md`).
 - [x] v303 FLIP: one window from his four sketches, REMIND in three ways, LET THEM GO asks first, the ledger with OPEN on every line, a contact of ours for more news.
 - [x] v302 part two: found out (threatened, beaten, abducted, killed), the pop-ups, the case on their contacts, "I want out", a cover, wrong information and the ambush, protection in three steps, three contacts in one city, our own officials who talk to them. The mark `u` on used information (v301) gets its consequences.
