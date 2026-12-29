@@ -51,7 +51,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 
 ## How the file is built
 
-- **A version is a new block** placed just before `boot();` at the end of the last game script. It **wraps** older functions (`const _x=fn;fn=function(){…_x.apply(this,arguments)…}`) instead of rewriting them; a page registered with `extPage26` must be registered again after wrapping. Its CSS goes at the end of the last game `<style>` as `/* vNN: … */` … `/* end vNN css */`. Then `python3 tools/look.py` (v272).
+- **A version is a new block** placed just before `boot();` at the end of the last game script. It **wraps** older functions (`const _x=fn;fn=function(){…_x.apply(this,arguments)…}`) instead of rewriting them; a page registered with `extPage26` must be registered again after wrapping. Its CSS goes at the end of the last game `<style>` as `/* vNN: … */` … `/* end vNN css */`. Then `tools/look.py` (v272).
 - **A change inside older code** is documented as **"In place:"** in the version's code-map entry.
 - **State:** `G.vNN` through a lazy `vNNFix()`, **never filled in `newState`** (`upgrade` fills a save's missing fields from it). Derived things (projects, families, locals, trees) come from the seed and are never stored.
 - **Popups:** `pop62` (it pushes itself — call it directly); any other popup opened from a name goes through `stack32`. Money leaves through the deal sheet (one `DEAL72` row). Map-window actions: `CMDS[c](...a)`.
@@ -139,7 +139,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 
 - **LA RETE** (golden rule 19): every new person goes into an existing location, linked to its organisation, contacts, cargo, missions, deals and family tree; when the owner types LA RETE, run the LA RETE check.
 - **English only.** Commit and push to the work branch; merge only when he asks. A tool fails twice: stop, say so.
-- The 7 Word-file folders are the source of truth for data (`pandoc -t gfm --wrap=none` into the scratchpad, then grep). `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look — never trace it or use the real city seal.
+- The 7 Word-file folders are the source of truth for data (`pandoc -t gfm --wrap=none` into the scratchpad, then grep). `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look: never trace it, no real city seal.
 - Every page: the Bribes & Law pattern (filters, cards, sortable sticky tables, green/red buttons) and one ⓘ (`TUTOR`). No grey small print; a box = name + state, explanations in a hover or ⓘ of 1–2 sentences (28–31), text left → right (35). Filters and number cards fold into one toolbar line (v77). A long list = a search field and "+ more" (`more266`). A main tab always opens on its first sub-tab. Lists of the same kind share one layout, a deal runs until stopped (v243), a long bar under a list is a chip in the title row.
 - Everything owned has 📍; panels and files link back with `manage()`.
 - Keep numbers as numbers; format money only with `money` / `bigMoney`. Animate only transform, opacity; respect `prefers-reduced-motion`. Wrap localStorage / IndexedDB in try/catch.
