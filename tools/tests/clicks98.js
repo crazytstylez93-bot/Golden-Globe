@@ -16,7 +16,7 @@ if(process.env.HEAVY)await p.evaluate(()=>{pause();save=function(){};storyShow=f
  for(const S of SPECS){for(const d of places){const D=findPlace(d);if(!D)continue;try{if(!specFits(S,D)[0]||!freeSlots(D,S.k))continue;buyBuilding(S.id,d);}catch(e){}if(G.own.length>=n0+300)break;}if(G.own.length>=n0+300)break;}
  G.own.forEach(o=>o.ready=0);for(let i=0;i<200;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};}
  G.stash.coke=800;G.stash.meth=500;for(let i=0;i<60;i++){G.t+=1;dayTick(Math.floor(G.t));$('#modal').classList.remove('on');}});
-await p.evaluate(SP=>{storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};G.speed=SP;play();},SP);
+await p.evaluate(SP=>{storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function"){window.D68=dec68;dec68=function(){};}G.speed=SP;play();},SP);
 const hclick=async(x,y)=>{await p.mouse.move(x,y,{steps:4});await p.waitForTimeout(50);await p.mouse.down();await p.waitForTimeout(110);await p.mouse.up();await p.waitForTimeout(350);};
 const pos=sel=>p.evaluate(sel=>{const e=document.querySelector(sel);if(!e)return null;const Q=e.getBoundingClientRect();if(Q.width<2||Q.height<2)return null;const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2];},sel);
 const closeM=()=>p.evaluate(()=>{const m=document.querySelector('#modal');if(m.classList.contains('on')){m.classList.remove('on');return 1;}return 0;});
@@ -73,6 +73,7 @@ else console.log("     (the front page covers no sub-tab here: "+JSON.stringify(
 /* the main popups open with a human click on their button, and ✕ closes them */
 await p.evaluate(()=>showTab("missions"));await p.waitForTimeout(300);
 const pops=[["#path59","the Path card"],["#need64 .nd64:last-of-type","a Needs-you square"],["#plus47","＋ more"],["#cal81","the date box"],["#ms78","the Missions chip"],["#crest47 [data-c47], #crest47 > *","a crest"]];
+await p.evaluate(()=>{pause();if(window.D68)dec68=D68;});
 for(const [sel,name] of pops){await closeM();if(name==="a crest"){await p.evaluate(()=>showTab("missions"));await p.waitForTimeout(300);}const before=await p.evaluate(()=>G.ui.tab+"|"+JSON.stringify(G.ui.sub)+"|"+JSON.stringify(G.ui.sec26));const xy=await p.evaluate(sel=>{const e=[...document.querySelectorAll(sel)].find(x=>{const R=x.getBoundingClientRect();return R.width>2&&R.height>2&&getComputedStyle(x).visibility!=="hidden";});if(!e)return null;const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2];},sel);
  if(!xy){console.log("     (not on screen: "+name+")");continue;}await hclick(...xy);const st=await p.evaluate(()=>({m:document.querySelector('#modal').classList.contains('on'),at:G.ui.tab+"|"+JSON.stringify(G.ui.sub)+"|"+JSON.stringify(G.ui.sec26)}));
  if(!(st.m||st.at!==before))console.log("     debug",await p.evaluate(([sel,x,y])=>{const u=document.elementFromPoint(x,y);return JSON.stringify({top:u&&(u.id||u.className),txt:u&&u.textContent.slice(0,40),sq:[...document.querySelectorAll(sel)].map(e=>e.getAttribute("aria-label")),at:G.ui.tab+"|"+JSON.stringify(G.ui.sub)});},[sel,xy[0],xy[1]]),before);
