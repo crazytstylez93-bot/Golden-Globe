@@ -56,18 +56,20 @@ His rules: something a person says out loud, or one strong word, never adjective
 - [x] Titles above the columns of every music list
 - [x] Every name of ours can change, in its window and while it is recorded
 
-### Session 2, v318: the page and the past of an artist
-- [ ] STORY, FAMILY TREE, ARTISTIC INFO under each other; the tree is a title without portraits, a click opens it
-- [ ] Artistic Info: Profession, Current Label, Level of Fame (Potential)
-- [ ] Left table, singles and albums: medal, title, label owner, sales, downloads, released; high to low
-- [ ] Right table, awards and companies: date, name, which award or product; by date
-- [ ] The same for our artists, the stars and the unsigned; every name and title opens its page
-- [ ] An earlier label with old records for about one unsigned artist in four
-- [ ] Buy the old records back, or a feud about them
-- [ ] Backstories for ten genres: 8 + 6 + 4 like everybody, seven in ten lean to the genre, three do not
-- [ ] The text changes when somebody signs, leaves, wins or falls; no friend told twice; CHARACTER INFO copies it
-- [ ] The wall at home with the medals; a fan club name
-- [ ] The picture prompts for session 3: 150 square ones, two stories share one
+### Session 2, v318: the page and the past of an artist (BUILT, 29 December 2026; `tools/tests/v318.js`)
+- [x] STORY, FAMILY TREE, ARTISTIC INFO under each other; the tree is a title without portraits, a click opens it
+- [x] Artistic Info: Profession, Current Label, Level of Fame (Potential)
+- [x] Left table, singles and albums: medal, title, label owner, sales, downloads, released; high to low
+- [x] Right table, awards and companies: date, name, which award or product; by date
+- [x] The same for our artists, the stars and the unsigned; every name and title opens its page
+- [x] An earlier label with old records for about one unsigned artist in four
+- [x] Buy the old records back, or a feud about them
+- [x] Backstories for ten genres: 8 + 6 + 4 like everybody, seven in ten lean to the genre, three do not
+- [x] The text changes when somebody signs, leaves, wins or falls; no friend told twice; CHARACTER INFO copies it
+- [x] The wall at home with the medals; a fan club name
+- [x] The picture prompts for session 3: 150 square ones, two stories share one
+- [x] Numbers `V318`, all [PROPOSED]: an old label for 30 % of the unsigned from 23 years on (measured about one in five of all 390), 2 to 6 old records, one past in eight with a gold one; the price of old records is seven years of what they bring, at least $2,000 a record (measured: half of them under $125,000, a gold record from about $700,000); the talk 25 to 80 %, lost: a quarter of the price and 10 name; a visit at home every 30 days, mood +3
+- [x] The list of the 300 titles for v319 stands in `tools/stars/stars.txt`, his picture list in `docs/STAR_PICTURE_PROMPTS.html`
 
 ### Session 3, v319: 300 stories of the stars
 - [ ] 60 small, 80 middle, 60 large from daily life, by level (fans storm an exit, autographs, the children's hospital, a podcast)

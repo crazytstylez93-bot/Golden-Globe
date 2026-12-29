@@ -8,6 +8,10 @@ The owner's plan, 27 December 2026 (his file `MUSIC_PLAN.docx`), word for word f
 
 **The order and the version numbers.** The plan says v281 to v284; those exist now. War: v285, v286. Music: session 1 = **v287**, 2 = **v288**, 3 = **v290**, 4 = **v291** (v289 became the text that reads left to right). **[Superseded 28 December 2026, his yes to the artist plan:** four sessions: **v290** making music and the money (built), **v291** fame and the contract, **v292** the stage, **v293** the empire and the street; "we only merge after the full finish".**]**
 
+### 0.0k Built in v318 (the page of an artist)
+
+ARTISTIC INFO, a dated story, the wall at home, the fan club, an older label with old records that can be bought back or fought for, backstories by genre. The list and the numbers: `docs/STARS_PLAN.md` › 0, session 2.
+
 ### 0.0j Built in v317b (titles)
 
 1,707 song titles and about 300 album titles in ten genres and three languages, titles from the life of the artist and from what just happened, one mood an album; titles above the columns of every music list; the name of a song, an album or an album song can always change in its window. The lists: `tools/titles/`.
