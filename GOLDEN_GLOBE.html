@@ -29009,11 +29009,11 @@ function go107(x,i,o){const D=NEED107[x.k],w=D&&(x.w||D.ways)[i];if(!w)return;
 	if(w[3]==="map"){try{showTab("map");}catch(e){}spot107("#mb106,#oval47","Pick a place here");return;}
 	manage(w[3],w[4]);spot107(w[5]||".view.page.on h2",w[1]);}
 function vis107(e){if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&!e.closest("[hidden],.h71,.h77,.h100,.h60");}
-let SP107=null;
-function spot107(sel,txt,tries){tries=tries||0;let el=null;try{if(typeof sel==="string"){const A=[...document.querySelectorAll(sel)];el=A.find(vis107);
+let SP107=null,SQ107=0;
+function spot107(sel,txt,tries,q){tries=tries||0;if(!tries)q=++SQ107;else if(q!==SQ107)return;let el=null;try{if(typeof sel==="string"){const A=[...document.querySelectorAll(sel)];el=A.find(vis107);
 		if(!el){const d=A.map(x=>x.closest("[data-pn49]")).find(Boolean),pop=d&&d.closest(".pop");if(pop&&pop._open49){pop._open49(d.dataset.pn49);el=A.find(vis107);}}
 		if(!el){const h=A.find(x=>x.closest(".view.page.on")&&x.closest(".h71")),nx=h&&[...h.closest(".view.page.on").querySelectorAll(".mr266 .nx266")].find(x=>x.parentNode.nextElementSibling&&x.parentNode.nextElementSibling.contains(h));if(nx)for(let i=0;i<40&&!vis107(h);i++)nx.click();if(h&&vis107(h))el=h;}}else el=sel;}catch(e){}
-	if(!el){if(tries<16)setTimeout(()=>spot107(sel,txt,tries+1),160);else if(sel!==".view.page.on h2")spot107(".view.page.on h2",txt,99);return;}
+	if(!el){if(tries<16)setTimeout(()=>spot107(sel,txt,tries+1,q),160);else if(sel!==".view.page.on h2")spot107(".view.page.on h2",txt,99,q);return;}
 	if(SP107)SP107();el.classList.add("hl107");let b=$("#hl107b");if(!b){b=document.createElement("div");b.id="hl107b";document.body.appendChild(b);}
 	b.innerHTML=`<span>👉</span> ${esc(txt||"Here")}`;const r=el.getBoundingClientRect(),W=innerWidth;b.style.left=Math.max(10,Math.min(W-380,r.left))+"px";b.style.top=(r.top>70?r.top-50:r.bottom+10)+"px";b.classList.add("on");
 	const off=()=>{el.classList.remove("hl107");b.classList.remove("on");document.removeEventListener("pointerdown",late,true);clearTimeout(tm);SP107=null;},late=()=>setTimeout(off,250),tm=setTimeout(off,V107.spot);
