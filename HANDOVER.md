@@ -1,12 +1,12 @@
-# Golden Globe — Handover (Session 124; **`main` holds v325, the work branch v326**)
+# Golden Globe — Handover (Session 124; **`main` holds v325, the work branch v327**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v326 (newest, on the work branch):** the view buttons and their key on the Los Angeles map only; the map box left on every map.
+**v327 (newest, on the work branch): the free intro.** He plays on the ordinary pages; every job, house, crew, car and deal counts for the step by itself (`docs/INTRO_PLAN.md` › 8). v326: the view buttons on the Los Angeles map only, the map box left.
 
-**v325:** a song has a theme, the manager takes three of five from the artist's own; Rocco is 52; 134 parish portraits. v324: his music engine (name 60 s, icon 15 s).
+**v325:** a song has a theme; Rocco is 52; 134 parish portraits. v324: his music engine.
 
 **v323:** `docs/HANDOVER_ARCHIVE.md`. **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
 
@@ -15,7 +15,7 @@
 **v321: a real family tree in all 94 cities (`tools/trees/`), the dead with a skull, his last 203 portraits and 106 pop-up pictures.** v320: 200 street stories after corners, houses, killings, abductions (`tools/street/`). v319: 300 star stories (`tools/stars/`). v318: the artist page, older labels, backstories (`tools/backs/`). v317b: catchy titles (`tools/titles/`). v317: records, medals, the Golden Night. **His 150 star pictures come later (`docs/STAR_PICTURE_PROMPTS.html`); the seven sessions v317-v323 are done.** v316: 620 asks (`docs/ASKS.md`), `scale316`. v315: bonds. v314: uncles a star higher. v313: ❤️ SEDUCE, timers on gifts, talents of skipped ranks. **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
 **v301 to v304 — the bought officials and FLIP:** `docs/DOUBLE_PLAN.md`, `docs/HANDOVER_ARCHIVE.md`.
 
-**v275 (Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** In `main`.
+**v275 (Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331.**
 
 **v268 to v271 (Session 123)** — the row house (v268), what you get and the ledger (v269), stand behind them (v270, v271); **v261 to v266** — tempers and the rival in court; before the job (strength, nerves, teams); after the job and THEIR CASES (v263); who knows whom (v264); they were there (v265); readable (v266): `docs/HANDOVER_ARCHIVE.md`.
 
@@ -25,7 +25,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next: the big test and `audit30` for v314 to v325 (merged on his word before they were done): `bash tools/tests/big.sh` in the background goes on where it stopped (`tools/tests/big_done.txt`: what passed). Failed so far: `v84` (no yellow friend in that game), `v89` (a day 86 ms: measure alone).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next: the big test and `audit30` for v314 to v325 (merged on his word before they were done): `bash tools/tests/big.sh` in the background goes on where it stopped (`tools/tests/big_done.txt`: what passed). Failed so far: `v84` (no yellow friend), `v89` (a day 86 ms: measure alone), `v262` (hardest first; older than v327).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
@@ -43,16 +43,17 @@
 0. **Open with the three reminders** (golden rules 18, 27 and 36): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" Then the church (golden rule 36): "Shall we make a new church with a new family in an open city? Which city?" — first look in `docs/CHURCHES.md` and name two or three open cities.
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v327** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v328** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v327:** the intro is quicker now, big raids are open: raise the targets?
 - [ ] **v323:** all numbers are [PROPOSED]: the ways and their prices, the plea, the trail of the payroll, old files.
 - [ ] **v322:** all numbers are [PROPOSED]: who hears how much, the prices of protection, how many files stay away.
 - [ ] **v324, v325:** he has to listen: do the styles sound right? The numbers of the themes are [PROPOSED].
 - [ ] **v318 to v320:** numbers [PROPOSED]: the price of old records, the chance of a feud, how often a story comes.
 - [ ] **v305, v306:** the colours of the nine kinds, the strength of the light and the ten beats are ours: too much, too little?
-- [ ] **v292, v293:** all numbers are [PROPOSED]. Is a new contract about every fifteen months too often? Is −1 loyalty per ten days for LATER enough?
+- [ ] **v292, v293:** all numbers are [PROPOSED]. Is a new contract about every fifteen months too often?
 - [ ] **v288:** wages, bonuses and growth are [PROPOSED].
 - [ ] **v287:** all numbers are [PROPOSED].
 - [ ] **v285, v286:** all numbers are [PROPOSED]. Is a first war (18 Respect) too slow? Is a war of a small player too long?

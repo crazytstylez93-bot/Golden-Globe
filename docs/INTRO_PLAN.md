@@ -133,3 +133,11 @@ A young man at a window of a dark upstairs room at night, three street corners v
 - What a job does to gangs, police files and heat does not carry over into the game: the game starts clean. What stays is the money, the friends, the trap house, the guards, the bagging crew, the car, three corner crews and the weekly order.
 - SKIP THE INTRO was added (not in the brief). The chair can also be bought later, in the file of a shop or of the holding.
 - The money boxes INCOME, COSTS and TOTAL stand in every building file, not only in the three shops, so all files look the same.
+
+## 8. Since v327: played freely
+His words: "i want to do the raids or heists myself so when i finish one it gets linked to the story". This replaces the target list and the buying in the window (section 7, points 2 and 3).
+- The window shows the story, the list, the jobs and the money earned. It can be closed; the button bottom right opens it again, and it comes by itself when a step is done.
+- A heist, a raid, a trap house, guards, a bagging crew, a car, a corner crew or a deal counts the moment it happens, wherever it was done; what was done early counts for the next step.
+- Money earned = cash from jobs, the fence, the corners, deals, rewards. Buying never lowers it.
+- The jobs are real: time runs, heat, police files and angry gangs stay. The first job never fails, never two in a row; a failed one is called off, only its price is lost.
+- The family's stories and dinners wait until Nonna's table.

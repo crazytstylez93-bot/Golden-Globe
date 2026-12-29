@@ -197,7 +197,7 @@ Missions is where you send people to do the dirty work, and you never play the j
 | Intel | The crime wall: every scouted spot and person under their gang and district, with red strings. |
 | Reports | Every job's result, newest first, with filters and the full report. |
 | Prisoners | People you hold: interrogate, ransom, release or make them disappear. |
-| The first hour | *(v321b)* Six steps at the start of a new game, one window at a time; Nonna's shop window with INCOME, COSTS and TOTAL; the head's chair of the holding for $215,000. |
+| The first hour | *(v321b, v327)* Six steps at the start of a new game, played on the ordinary pages: what you do counts by itself, the button bottom right shows the step; Nonna's shop window with INCOME, COSTS and TOTAL; the head's chair of the holding for $215,000. |
 
 ## 🚚 Logistics
 Logistics is how product, cash and people move. The Distribution view draws the whole road from plantation to corner and shows which links still need a ship or plane. The Fleet Shop sells your 57 vehicle types: each needs its driver, trucker, captain or pilot and a garage, and its heat (1–5 🔥, from its price and looks) decides how often it is stopped. Cargo Runs shows what you own, by the job it does. Cash Runs move street takings in bags from trap houses to fronts by van, and vans can be robbed or seized. The Transport Planner counts trips, time and cost before you commit, and Routes lists every link with distance and travel time. Shipments shows your cargo on the way and rival cargo seen this week (raid chances), and Contractors is where biker clubs ride a road for you for a cut of the cargo.

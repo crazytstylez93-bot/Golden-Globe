@@ -121,7 +121,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98`.
 
 ## Invariants
 
-- At the start: Nonna holds the three shops (v321b), Luis alone, a row house.
+- At the start: Nonna holds the three shops (v321b), Luis alone, a row house; the intro only watches the game (v327).
 - A new place renames nobody (golden rule 25): `HUBS` and `DISTRICTS` are never appended, an existing organisation never gains a city, and people of a later place come from the late name book (`LATE126N`). Old saves always load and upgrade by themselves.
 - My rule first (golden rule 26): no need (level, loyalty, the blood oath, a rung in between) blocks a seat or a promotion given by hand — it colours the card and words the button (👑 BY MY WORD). Only the Family Firewall, a person truly away, an outsider's will, money and a seat that does not exist decide (v130: a person with work of their own — an official, a specialist, a lawyer, an ordinary job — never takes a seat).
 - Only Bone 17 and La Cattedrale are drawn on the map; rivals live in the district panel.
