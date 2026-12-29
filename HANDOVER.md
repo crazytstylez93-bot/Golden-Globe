@@ -1,10 +1,10 @@
-# Golden Globe — Handover (Session 124; **`main` holds v330**)
+# Golden Globe — Handover (Session 124; **`main` holds v330, the work branch v331**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v330 (newest): a raid pays again** (a bag each; ＋ VAN). **v329:** The Flow in one line, four crews a lieutenant, ⇄. v328: a pop-up dragged to the other screen. v327: the free intro, played on the ordinary pages (`docs/INTRO_PLAN.md` › 8). v326: the view buttons on the Los Angeles map only.
+**v331 (newest, on the work branch): the fit of a person is what the job counts**, the right skills for each place. **v330: a raid pays again** (a bag each; ＋ VAN). **v329:** The Flow in one line, four crews a lieutenant, ⇄. v328: a pop-up dragged to the other screen. v327: the free intro (`docs/INTRO_PLAN.md` › 8).
 
 **v325:** a song has a theme; Rocco is 52; 134 parish portraits.
 
@@ -43,17 +43,18 @@
 0. **Open with the three reminders** (golden rules 18, 27 and 36): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" Then the church (golden rule 36): "Shall we make a new church with a new family in an open city? Which city?" — first look in `docs/CHURCHES.md` and name two or three open cities.
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v331** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v332** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v331:** how much a fit helps is [PROPOSED] (`V331`).
 - [ ] **v330:** a bag holds 0.15 crates (15 kg) [PROPOSED].
 - [ ] **v328:** does Chrome ask once to manage windows on all screens?
 - [ ] **v327:** big raids are open early: raise the targets?
 - [ ] **v323:** all numbers are [PROPOSED]: the ways and their prices, the plea, the trail of the payroll, old files.
 - [ ] **v322:** all numbers are [PROPOSED]: who hears how much, the prices of protection, how many files stay away.
 - [ ] **v324, v325:** he has to listen: do the styles sound right? The numbers of the themes are [PROPOSED].
-- [ ] **v318 to v320:** numbers [PROPOSED]: the price of old records, the chance of a feud, how often a story comes.
+- [ ] **v318 to v320:** numbers [PROPOSED].
 - [ ] **v305, v306:** the colours of the nine kinds, the strength of the light and the ten beats are ours: too much, too little?
 - [ ] **v287, v288, v292, v293:** all numbers are [PROPOSED].
 - [ ] **v285, v286:** all numbers are [PROPOSED]. Is a first war (18 Respect) too slow? Is a war of a small player too long?

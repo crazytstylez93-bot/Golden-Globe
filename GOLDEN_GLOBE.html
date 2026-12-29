@@ -7426,7 +7426,7 @@ function v15Fix(o){o.hs15=o.hs15||{};const H=o.hs15;H.act=H.act||[];H.done=H.don
 const _ns15=newState; newState=function(seed){return v15Fix(_ns15(seed));};
 const _up15=upgrade; upgrade=function(o){o=_up15(o);return v15Fix(o);};
 
-const HROLE = {driver:{n:"Driver",ic:"🚗",sk:2,why:"Driving"},muscle:{n:"Muscle",ic:"💪",sk:0,why:"Combat"},hacker:{n:"Hacker",ic:"💻",sk:-1,why:"Hacker recruits 5, others use Stealth"},inside:{n:"Inside man",ic:"🕴️",sk:3,why:"Talk"},lookout:{n:"Lookout",ic:"👁️",sk:1,why:"Stealth"}};
+const HROLE = {driver:{n:"Driver",ic:"🚗",sk:2,why:"Driving"},muscle:{n:"Muscle",ic:"💪",sk:0,why:"Combat"},hacker:{n:"Hacker",ic:"💻",sk:-1,why:"Hacking"},inside:{n:"Inside man",ic:"🕴️",sk:3,why:"Talk"},lookout:{n:"Lookout",ic:"👁️",sk:1,why:"Stealth"}};
 const HEISTS = {
 	truck:{n:"Armoured truck",ic:"🚚",where:["dtla","bev","glen","burb"],loot:[150000,400000],kind:"cash",base:52,heat:18,dur:1,resp:6,roles:["driver","muscle","muscle","inside"],
 		txt:"A cash-in-transit truck does the same bank run every Thursday. Two guards, one route, nine minutes between the last two stops.",
@@ -7451,10 +7451,10 @@ const HKEYS = Object.keys(HEISTS);
 function hMon(){return Math.floor(G.t/30.44);}
 function hOffers(){}
 function hLock(){}
-function hSkill(n,role){if(!n)return 0;const R=HROLE[role];if(R.sk<0){const r=(G.recruits||{})[n];return r&&r.src==="hacker"?5:cs(n)[1];}return cs(n)[R.sk]||0;}
+function hSkill(n,role){return lv331(n,PKR99[role]);}
 function hPayrollInside(h){const map={port:["dock","crane","foreman"],cargo:["cargo","ground"]}[h.k];return map?payB97().filter(b=>map.includes(b.role)&&b.scope==="c:Los Angeles").length:0;}
 function hRisk(h){const H=HEISTS[h.k],rows=[["Base ("+H.n.toLowerCase()+")",H.base]];
-	H.roles.forEach((r,i)=>{const n=h.crew[i];rows.push(n?[HROLE[r].n+": "+n.split(" ")[0]+" ("+HROLE[r].why.split(" ")[0].toLowerCase()+" "+hSkill(n,r)+")",-(hSkill(n,r)-2)*4]:[HROLE[r].n+": nobody",20]);});
+	H.roles.forEach((r,i)=>{const n=h.crew[i];rows.push(n?[HROLE[r].n+": "+n.split(" ")[0]+" (fit "+fit98(n,PKR99[r])+")",-Math.round((hSkill(n,r)-2)*4)]:[HROLE[r].n+": nobody",20]);});
 	(h.ph||[]).forEach((p,i)=>{if(p===2)rows.push(["Prep: "+H.ph[i][0],H.ph[i][3]]);});
 	const pi=hPayrollInside(h);if(pi)rows.push(["Your people on the payroll there ("+pi+")",-Math.min(12,pi*4)]);
 	rows.push(["Police heat in "+((findPlace(h.dist)||{}).n||h.dist),Math.round((G.heat[h.dist]||0)/10)]);
@@ -14630,8 +14630,7 @@ const _rk40=riskOf; riskOf=function(act,tgt,team,leader){const R=_rk40(act,tgt,t
 	let b=0;team.forEach(n=>{if(VIO40.includes(act)&&hasB40(n,"shot"))b+=5;if(VIO40.includes(act)&&hasB40(n,"medic"))b+=4;if((act==="raid"||act==="kidnap")&&hasB40(n,"muscle"))b+=5;
 		if((act==="scout"||act==="area")&&hasB40(n,"ghost"))b+=8;if(act==="meet"&&hasB40(n,"talk"))b+=10;if(act==="burn"&&hasB40(n,"boom"))b+=8;});
 	if(leader&&hasB40(leader,"lead"))b+=8;b=Math.min(20,b);if(b){R.lines.push(["⭐ Boosts in the team",-b]);R.risk=clamp(R.risk-b,3,95);}}catch(e){}return R;};
-const HSK40 = {driver:o=>o.drv,muscle:o=>Math.max(o.str,o.mel,o.sho),hacker:o=>Math.max(o.hak,o.loc),inside:o=>Math.max(o.cha,o.neg),lookout:o=>o.snk};
-const _hs40=hSkill; hSkill=function(n,role){const v=_hs40(n,role);if(!n||!G||!G.v40||!HSK40[role])return v;let x=Math.max(v,Math.round(HSK40[role](sk32(n))/2));if(hasB40(n,"fix"))x+=1;return Math.min(6,x);};
+const _hs40=hSkill; hSkill=function(n,role){const v=_hs40(n,role);return n&&G&&G.v40&&hasB40(n,"fix")?Math.min(6,v+1):v;};
 const _wy40=why24; why24=function(c,d){const r=_wy40(c,d);try{if(!G||!G.v40||!c)return r;let f=r[0];const w=[],h=c.hustler;
 	if(h){const o=sk32(h),v=((o.cha+o.neg)/2-5)*.015;if(Math.abs(v)>=.005){f+=v;w.push((v>0?"▲":"▼")+" the hustler's talk "+(v>0?"+":"")+Math.round(v*100)+"%");}if(hasB40(h,"st")){f+=.1;w.push("▲ 🧃 street hustle +10%");}if(cd40(h,"warn")){f+=.05;w.push("▲ warned: works harder +5%");}}
 	const oo=c.trap&&(G.own||[]).find(x=>x.id===c.trap),lt=oo&&G.v37?ltOf37(oo):"";
@@ -26165,7 +26164,7 @@ const V92={sz:[{n:"Street",ic:"🥄",un:-1000,base:38,jobs:2,tool:180,intelC:120
 	{n:"Medium",ic:"🗝️",un:350,base:56,jobs:4,tool:12000,intelC:7500,intelD:5,jobC:14000,jobD:6,setup:12,prison:400,talk:7,nIn:3},
 	{n:"Large",ic:"👑",un:650,base:68,jobs:6,tool:165000,intelC:85000,intelD:9,jobC:160000,jobD:14,setup:40,prison:1100,talk:15,nIn:5}],
 	cut:.25,board:3,cool:300,hot:60,cooled:.10,escBase:35,part:{run:.5,fight:.65},fee:.04,auto:3,drvC:[0,1450,4200,9800,24500],night:[150,500,2000,15000],tmod:{stash:4,cartel:8,bank:4,casino:3,museum:-2,shop:-2,game:0,office:-1,jewel:2,trans:3,mansion:-1,port:2,air:3,ware:0,vault:3}};
-HROLE.safe={n:"Safecracker",ic:"🔓",sk:1,why:"Stealth"};
+HROLE.safe={n:"Safecracker",ic:"🔓",sk:1,why:"Lockpicking"};
 const RL92={d:"driver",m:"muscle",l:"lookout",i:"inside",h:"hacker",s:"safe"};
 const LOAD92=[["none","✋","Bare hands",0,4,0,"Nobody is armed: a fight is hopeless, a case is light."],["light","🔫","Pistols",450,0,8,"A pistol each: enough to be taken seriously."],
 	["medium","🔫","Submachine guns",2800,-4,16,"The guards do not argue. In a chase, people get hurt."],["heavy","💥","Rifles and vests",3900,-8,24,"A small army. Fight and someone may die."]];
@@ -26383,11 +26382,11 @@ function range92(T,p){const W=worth92(T),N=intelN92(T),k=(p&&p.intel)||0,w=.6*(1
 function lock92(T){const w=[],Z=V92.sz[T.s];if(unName27()<Z.un)w.push("Underworld name "+Z.un);if(T.s===3&&!Object.keys(G.made||{}).length)w.push("a made man");if(T.away&&!open90(T.city))w.push(T.city+" opened to us");
 	const cd=G.v92&&G.v92.cd[T.id];if(cd!=null&&G.t-cd<V92.cool)w.push("they are on guard until "+fmtDate(cd+V92.cool,1));return w;}
 function planOf92(id){return (G.v92?G.v92.pl:[]).find(p=>p.t===id);}
-function skill92(n,k){if(!n)return 0;const s=cs(n);return k==="c"?s[0]:k==="s"?s[1]:k==="d"?s[2]:s[3];}
+function skill92(n,k){return lv331(n,PKJ99[k]);}
 function hasEsc92(p,k){return !!(p.ms&&p.ms[k]&&G.v92.own[k]);}
 function escOk92(T,E){return !E[5]||(E[5]==="coast"&&(()=>{const P=findPlace(unit92(T))||{};return (P.t||[]).some(t=>t==="coast"||t==="port");})())||(E[5]==="big"&&T.s>=2)||(E[5]==="away"&&T.away);}
 function risk92(T,p){const Z=V92.sz[T.s],R=[["Base ("+Z.n.toLowerCase()+" job, "+HT92[T.type].n.toLowerCase()+")",Z.base+(V92.tmod[T.type]||0)]],rl=p?p.rl:base92(T),nb=base92(T).length;
-	rl.forEach((r,i)=>{const n=p&&p.crew[i],x=i>=nb;R.push(n?[(x?"Extra ":"")+HROLE[r].n.toLowerCase()+": "+n.split(" ")[0]+" ("+hSkill(n,r)+")",-(hSkill(n,r)-2)*3-(x?2:0)]:[HROLE[r].n+": nobody",x?0:15]);});
+	rl.forEach((r,i)=>{const n=p&&p.crew[i],x=i>=nb;R.push(n?[(x?"Extra ":"")+HROLE[r].n.toLowerCase()+": "+n.split(" ")[0]+" (fit "+fit98(n,PKR99[r])+")",-Math.round((hSkill(n,r)-2)*3)-(x?2:0)]:[HROLE[r].n+": nobody",x?0:15]);});
 	jobsL92(T).slice(0,seen92(T,p)).forEach((J,i)=>{const n=p&&p.jobs[i];if(n)R.push([J[0]+": "+n.split(" ")[0],-Math.round((1+skill92(n,J[1]))*1.5)]);});
 	const k=(p&&p.intel)||0;if(k)R.push(["Intel ("+k+" of "+intelN92(T)+")",-inI92(T,k)]);if(p)cOn92(T,p).forEach(c=>{if(c.k==="kit"||c.k==="id")R.push([CK92[c.k][0]+" "+c.n,-c.e]);});else if(T.s>=2)R.push(["No intel on a job this size",10]);
 	if(p){gear92(T,p).forEach(g=>{if(g.o[5]&&g.ok)R.push([g.P[1]+" "+g.o[2],g.o[5]]);});const nv=nV92(p),tk=(p.veh||{}).truck||0;if(nv>2)R.push(["Vehicles on the street ("+nv+")",nv-2]);if(tk)R.push(["Box trucks are seen",2*tk]);
@@ -26400,8 +26399,8 @@ function risk92(T,p){const Z=V92.sz[T.s],R=[["Base ("+Z.n.toLowerCase()+" job, "
 	if(p&&p.crew.some(n=>n&&G.made&&G.made[n]))R.push(["A made man leads",-5]);
 	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),5,95),R};}
 function esc92(T,p,mode){const R=[["Base",V92.escBase]],n=p&&p.vd&&p.vd[0],lv=n&&G.v92.drv[n]||0;
-	if(n)R.push(["Getaway driver "+n.split(" ")[0]+(lv?" (level "+lv+")":" (untrained)")+", driving "+skill92(n,"d"),lv*5+skill92(n,"d")*2-(lv?0:4)]);else R.push(["No getaway driver",-10]);
-	if(p){if(p.intel)R.push(["Intel on the way out ("+p.intel+" of "+intelN92(T)+")",inO92(T,p.intel)]);cOn92(T,p).forEach(c=>{if(c.k==="rt")R.push(["🚪 "+c.n,c.e]);});const ot=(p.vd||[]).slice(1).filter(Boolean);if(ot.length){const a=ot.reduce((s,x)=>s+skill92(x,"d"),0)/ot.length;if(a!==2)R.push(["The other drivers (driving "+a.toFixed(1)+")",Math.round((a-2)*2)]);}
+	if(n)R.push(["Getaway driver "+n.split(" ")[0]+" (fit "+fit98(n,"driver")+(lv?", level "+lv:"")+")",drv331(n)]);else R.push(["No getaway driver",drv331("")]);
+	if(p){if(p.intel)R.push(["Intel on the way out ("+p.intel+" of "+intelN92(T)+")",inO92(T,p.intel)]);cOn92(T,p).forEach(c=>{if(c.k==="rt")R.push(["🚪 "+c.n,c.e]);});const ot=cars331(p);if(ot&&ot[1])R.push(ot);
 		VEH92.forEach(V=>{const c=(p.veh||{})[V[0]]||0;if(c&&V[7])R.push([V[2]+" × "+c,V[7]*c]);});
 		const xl=p.rl.slice(base92(T).length).filter((r,i)=>r==="lookout"&&p.crew[base92(T).length+i]).length;if(xl)R.push(["Extra lookouts",3*xl]);
 		const sm=gear92(T,p).find(g=>g.o[0]==="smoke");if(sm)R.push(["Smoke grenades",4]);}
@@ -26471,13 +26470,13 @@ function moves92(T,p,mode){const M=[],crew=p.crew.filter(Boolean),all=crew.conca
 	const add=(id,ic,t,b,ok,why,g)=>M.push({id,ic,t,b,ok:!!ok,why:ok?"":why,g:g||""});const gear=k=>gear92(T,p).some(x=>x.o[0]===k);
 	const pay=W2.bribes.filter(b=>b.cat==="law"&&(b.scope==="d:"+u||b.scope==="c:"+T.city||(!T.away&&/^c:Los Angeles/.test(b.scope)))&&onPay(b.id))[0];
 	const hacker=crew.find(n=>p.rl[p.crew.indexOf(n)]==="hacker"&&hSkill(n,"hacker")>=3),look=crew.filter(n=>p.rl[p.crew.indexOf(n)]==="lookout"&&sk(n,"s")>=3)[0];
-	if(mode==="run"){const b=best(all,"d"),d0=p.vd&&p.vd[0];const g=b&&d0&&b!==d0?Math.max(0,(sk(b,"d")-sk(d0,"d"))*3):0;add("wheel","🚗",b?b.split(" ")[0]+" takes the wheel (driving "+sk(b,"d")+")":"The best driver takes the wheel",g,g>0,"nobody drives better than the getaway driver");
+	if(mode==="run"){const b=best(all,"d"),d0=p.vd&&p.vd[0];const g=b&&d0&&b!==d0?Math.max(0,Math.round((sk(b,"d")-sk(d0,"d"))*3)):0;add("wheel","🚗",b?b.split(" ")[0]+" takes the wheel (fit "+fit98(b,"driver")+")":"The best driver takes the wheel",g,g>0,"nobody drives better than the getaway driver");
 		add("split","🔀","Split up: every car its own way",6,nV92(p)>=2,"one vehicle only");add("dump","🎒","Dump the heavy bags (keep 60%)",8,1,"");add("smoke","💨","Smoke grenades behind us",6,gear("smoke"),"no smoke grenades in the gear");
 		add("radio","📻",pay?pay.n.split(" ").slice(-1)[0]+" on the payroll holds the radio":"A cop on the payroll holds the radio",10,!!pay,"no police official of this place on the payroll");
-		add("dispatch","💻",hacker?hacker.split(" ")[0]+" sends the patrols the wrong way":"The hacker sends the patrols the wrong way",7,!!hacker,"no hacker with skill 3 in the crew");
-		add("watch","👁️",look?look.split(" ")[0]+" calls the roadblocks":"A lookout calls the roadblocks",5,!!look,"no lookout with stealth 3");}
+		add("dispatch","💻",hacker?hacker.split(" ")[0]+" sends the patrols the wrong way":"The hacker sends the patrols the wrong way",7,!!hacker,"no hacker with fit 50 in the crew");
+		add("watch","👁️",look?look.split(" ")[0]+" calls the roadblocks":"A lookout calls the roadblocks",5,!!look,"no lookout with fit 50");}
 	if(mode==="fight"){const mus=p.rl.filter((r,i)=>r==="muscle"&&p.crew[i]).length,made=crew.find(n=>G.made&&G.made[n]);
-		add("cover","💪","The muscle covers the cars ("+mus+")",Math.min(8,Math.max(0,mus-1)*2),mus>=2,"two muscle or more");add("choke","🧱",look?look.split(" ")[0]+" picks a choke point":"Ambush at a choke point",6,!!look||p.intel>=intelN92(T),"a lookout with stealth 3, or full intel");
+		add("cover","💪","The muscle covers the cars ("+mus+")",Math.min(8,Math.max(0,mus-1)*2),mus>=2,"two muscle or more");add("choke","🧱",look?look.split(" ")[0]+" picks a choke point":"Ambush at a choke point",6,!!look||p.intel>=intelN92(T),"a lookout with fit 50, or full intel");
 		add("tyres","🛞","Shoot the tyres, not the men",-3,wL92(p)>=1,"no guns on the job");add("vests","🦺","Vests on: fewer of ours hurt",3,wL92(p)===3,"rifles and vests only");
 		add("made","🩸",made?made.split(" ")[0]+" takes command":"A made man takes command",5,!!made,"no made man in the crew");add("smoke","💨","Smoke grenades",6,gear("smoke"),"no smoke grenades in the gear");
 		let hq=null;try{hq=!T.away&&typeof bestLA86==="function"?bestLA86().o:null;}catch(e){}add("qrf","🏰","The HQ's men drive in",10,!!hq,"no HQ in LA with men on guard");}
@@ -26536,9 +26535,9 @@ function end92(p,T,res,got,lines){const V=v92Fix(),day=Math.floor(G.t);people92(
 function cutOf92(it){return Math.max(.05,FENCE92[it.k][3]-(G.t-it.d>=V92.hot?V92.cooled:0));}
 function fence92(sel){/* v242 (in place): the haul room is a list to click with the fences beside it */if(NXT242&&sel&&sel.length){const x=NXT242;NXT242=null;return house242(x,sel);}return haul242(sel||[]);}
 function getaway92(){const V=v92Fix(),idle=G.crew.filter(n=>n!=="Luis Virelli"&&!V.drv[n]&&crewStatus(n)!=="dead");
-	const drv=Object.keys(V.drv).filter(n=>G.crew.includes(n)).map(n=>{const lv=V.drv[n],c=V92.drvC[lv];return `<div class="dv92"><b>🚗 ${esc(n)}</b><i>level ${lv} · driving ${skill92(n,"d")} · ${esc(crewStatus(n))}</i>${lv<5?`<button class="buy g" data-dt92="${esc(n)}">TRAIN → ${lv+1} · ${money(c)}</button>`:"<em>the best there is</em>"}<button class="buy r nt282" data-dx92="${esc(n)}">✕</button></div>`;}).join("");
+	const drv=Object.keys(V.drv).filter(n=>G.crew.includes(n)).map(n=>{const lv=V.drv[n],c=V92.drvC[lv];return `<div class="dv92"><b>🚗 ${esc(n)}</b><i>level ${lv} · fit ${fit98(n,"driver")} · ${esc(crewStatus(n))}</i>${lv<5?`<button class="buy g" data-dt92="${esc(n)}">TRAIN → ${lv+1} · ${money(c)}</button>`:"<em>the best there is</em>"}<button class="buy r nt282" data-dx92="${esc(n)}">✕</button></div>`;}).join("");
 	const ms=ESC92.map(E=>`<div class="dv92 ${V.own[E[0]]?"own":""}"><b>${E[1]} ${esc(E[2])}</b><i data-tip="${esc(E[6])}">escape +${E[4]}${E[5]==="coast"?" · by the water":E[5]==="big"?" · medium and large":E[5]==="away"?" · abroad":""}</i>${V.own[E[0]]?"<em>✔ ours · "+money(Math.round(E[3]*V92.fee))+" a job</em>":`<button class="buy g" data-mb92="${E[0]}">BUY · ${money(E[3])}</button>`}</div>`).join("");
-	const body=`<div class="ga92"><div><h4>🚗 Getaway drivers ${ii("A getaway driver waits with the engine running; each level adds 5 to the escape and their driving skill counts twice. Training costs grow by level.")}</h4>${drv||"<p>No getaway drivers yet.</p>"}
+	const body=`<div class="ga92"><div><h4>🚗 Getaway drivers ${ii("A getaway driver waits with the engine running; each level adds 5 to the escape, a better fit adds more. Training costs grow by level.")}</h4>${drv||"<p>No getaway drivers yet.</p>"}
 		<label>＋ MAKE A DRIVER <select data-da92><option value="">— pick one of ours —</option>${idle.map(n=>`<option>${esc(n)}</option>`).join("")}</select></label></div>
 		<div><h4>🧰 Measures ${ii("Bought once, ours for good; each job that uses one pays its fuel and the day (4% of the price).")}</h4>${ms}</div></div>`;
 	pop62("ga92",{ic:"🏁",kick:"THE GETAWAY",title:"Drivers and measures",body,foot:"",w:1240,cls:"ga92p"});
@@ -26559,9 +26558,9 @@ function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(
 		<div class="py92"><span>${k>=N?"PAYOUT":"?? PAYOUT"}</span><b>${money(r[0])} – ${money(r[1])}</b><i>${k?esc(kinds):"rumours: "+esc(kinds)}</i></div>
 		<div class="in92">${Array.from({length:N},(_,i)=>`<i class="${i<k?"on":p&&p.st==="intel"&&i===k?"run":""}" data-tip="${esc(intelL92(T)[i][0]+(i<k?": "+intelL92(T)[i][1]:""))}">${i<k?"✔":i+1}</i>`).join("")}
 			${!p?"":p.st==="intel"?`<span>🔍 scouts out until ${fmtDate(p.iEnd,1)}</span>`:k<N&&p.st==="plan"?`<button class="buy g" data-sc92="${T.id}">🔍 ${esc(intelL92(T)[k][0])} · ${money(Math.round(Z.intelC*(1+.15*k)))} · ${Z.intelD}d</button>`:k>=N?"<span>✔ fully scouted</span>":""}</div>${p?`<div class="cn92">🃏 ${xc92(T,p).length} card${xc92(T,p).length===1?"":"s"} · 👥 ${seen92(T,p)} job${seen92(T,p)===1?"":"s"}${xMore92(T,p)?` · ?? ${xMore92(T,p)} more with intel`:" · everything found"}${ii("Every intel step helps the heist (−caught), the escape (+escape) or both, and turns up one to three cards: a job to fill with one of ours, equipment to buy, a way to hide who we are, a way out, evidence to keep for planting, or something to blackmail someone with. ["+intelN92(T)+" steps for this target]")}</div>`:""}</div>`;
-	rl.forEach((x,i)=>{const [a,b]=pos(oR[i],nR,1),n=p&&p.crew[i],ex=i>=nb;h+=`<div class="sl92 ${n?"on":""} ${ex?"ex":""}" style="left:${a}%;top:${b}%"><em>${HROLE[x].ic} ${HROLE[x].n.toUpperCase()}${ex&&!ro?` <button class="xr92" data-xr92="${i}" data-tip="Take this extra place off">✕</button>`:""}</em>${p&&!ro?`<select data-cr92="${i}">${opt(n,m=>hSkill(m,x))}</select>`:`<b>${esc(n||"—")}</b>`}<i>${n?esc(HROLE[x].why.split(" ")[0])+" "+hSkill(n,x):ex?"an extra place":"empty +15%"}</i></div>`;});
+	rl.forEach((x,i)=>{const [a,b]=pos(oR[i],nR,1),n=p&&p.crew[i],ex=i>=nb;h+=`<div class="sl92 ${n?"on":""} ${ex?"ex":""}" style="left:${a}%;top:${b}%"><em>${HROLE[x].ic} ${HROLE[x].n.toUpperCase()}${ex&&!ro?` <button class="xr92" data-xr92="${i}" data-tip="Take this extra place off">✕</button>`:""}</em>${p&&!ro?`<select data-cr92="${i}">${opt(n,m=>fit98(m,PKR99[x]))}</select>`:`<b>${esc(n||"—")}</b>`}<i>${n?"fit "+fit98(n,PKR99[x]):ex?"an extra place":"empty +15%"}</i></div>`;});
 	J.forEach((c,i)=>{const [a,b]=pos(oJ[i],J.length,0),n=p&&p.jobs[i],kn=i<sv,ic={c:"💪",s:"🤫",d:"🚗",t:"🗣️"}[c[1]];
-		h+=`<div class="jb92 ${kn?(n?"on":"kn"):"q"}" style="left:${a}%;top:${b}%">${kn?`<em>${ic} ${esc(c[0])}</em><i>${esc(c[2])}</i>${p&&!ro?`<select data-jb92="${i}">${opt(n,m=>skill92(m,c[1]))}</select>`:`<b>${esc(n||"—")}</b>`}`:`<em>??</em><i>intel reveals this job</i>`}</div>`;});
+		h+=`<div class="jb92 ${kn?(n?"on":"kn"):"q"}" style="left:${a}%;top:${b}%">${kn?`<em>${ic} ${esc(c[0])}</em><i>${esc(c[2])}</i>${p&&!ro?`<select data-jb92="${i}">${opt(n,m=>fit98(m,PKJ99[c[1]]))}</select>`:`<b>${esc(n||"—")}</b>`}`:`<em>??</em><i>intel reveals this job</i>`}</div>`;});
 	if(p&&!ro)h+=`<div class="xb92">${Object.keys(XTRA92).map(x=>{const c=p.rl.slice(nb).filter(y=>y===x).length;return `<button class="c92" data-xa92="${x}" ${c>=XTRA92[x]||p.rl.length>=14?"disabled":""} data-tip="${esc("One more "+HROLE[x].n.toLowerCase()+" ("+c+" of "+XTRA92[x]+" extra). Each one rides in a seat.")}">＋ ${HROLE[x].ic} ${esc(HROLE[x].n)}</button>`;}).join("")}</div>`;
 	h+=`</div>`;
 	if(!p){h+=`<div class="pk92">${lk.length?`<span class="bad">🔒 ${esc(lk.join(" · "))}</span>`:`<button class="buy g" data-pk92="${T.id}">📋 PUT IT ON THE BOARD</button>`}</div>`;return h;}
@@ -26570,7 +26569,7 @@ function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(
 	if(tk==="rides"){const s=seats92(p),rr=riders92(p),cg=cargo92(p),gs=gearSp92(T,p),lv=Math.round(lootVol92(T,p)*10)/10,ft=Math.round(fit92(T,p)*100);
 		h+=`<div class="rw92">${VEH92.filter(V=>!V[9]).map(V=>{const c=p.veh[V[0]]||0;return `<span class="vh92" data-tip="${esc(V[8]+" "+V[3]+" seats, "+V[4]+" crates, "+money(V[5])+" a job.")}"><button data-vh92="${V[0]}:-1" ${dis||c<=0?"disabled":""}>−</button>${V[1]} ${esc(V[2])} <b>${c}</b><button data-vh92="${V[0]}:1" ${dis||c>=6?"disabled":""}>＋</button></span>`;}).join("")}
 			<span class="sp92 ${s<rr?"bad":""}">🪑 ${rr} people · ${s} seats</span><span class="sp92 ${ft<100?"bad":""}">📦 gear ${gs}${p.dump?" (left behind)":""} + haul ~${lv} of ${cg} crates + ${num(bags330(p),1)} in the bags → ${ft}% comes home</span>${ii("Every vehicle needs a driver and takes the crew in its seats. The gear rides along and takes room; what is left is for the haul, and every person carries a bag (crates: $10M in cash, $6M in gold, $50M in jewels, a painting, 100 kg of product). More vehicles = more room, but more eyes.")}</div>
-			<div class="rw92">${(p.vd||[]).map((n,i)=>`<label class="dv92s ${n?"on":""}">${i?"🧑‍✈️ Driver "+(i+1):"🏁 Getaway"}<select data-vd92="${i}" ${dis}>${`<option value="">— nobody —</option>`+idle.slice().sort((a,b)=>(G.v92.drv[b]||0)-(G.v92.drv[a]||0)||skill92(b,"d")-skill92(a,"d")).map(m=>`<option value="${esc(m)}" ${m===n?"selected":""}>${esc(m)} (driving ${skill92(m,"d")}${G.v92.drv[m]?", level "+G.v92.drv[m]:""})</option>`).join("")}</select></label>`).join("")}</div>`;}
+			<div class="rw92">${(p.vd||[]).map((n,i)=>`<label class="dv92s ${n?"on":""}">${i?"🧑‍✈️ Driver "+(i+1):"🏁 Getaway"}<select data-vd92="${i}" ${dis}>${`<option value="">— nobody —</option>`+idle.slice().sort((a,b)=>(G.v92.drv[b]||0)-(G.v92.drv[a]||0)||skill92(b,"d")-skill92(a,"d")).map(m=>`<option value="${esc(m)}" ${m===n?"selected":""}>${esc(m)} (fit ${fit98(m,"driver")}${G.v92.drv[m]?", level "+G.v92.drv[m]:""})</option>`).join("")}</select></label>`).join("")}</div>`;}
 	if(tk==="gear")h+=`<div class="gr309">`+EQ92.map(P=>`<div class="rw92" data-e309="${P[0]}">${P[3].map(o=>{const w=eqOk92(T,p,o),on=p.eq[P[0]]===o[0];return `<button class="c92 ${on?"on":""} ${w?"no":""}" data-eq92="${P[0]}:${o[0]}" ${dis||(w&&!on)?"disabled":""} data-tip="${esc(o[2]+": "+money(o[3])+", "+o[4]+" crate"+(o[4]===1?"":"s")+(o[5]?", risk "+o[5]+"%":"")+(o[8]?" — "+o[8]:"")+(w?" — "+w:""))}">${o[1]} ${esc(o[2])}<i>${o[5]?"🚨 "+(o[5]>0?"+":"−")+Math.abs(o[5])+"% · ":""}${o[3]&&own311(p,"g:"+o[0])?"🎒 ours":money(o[3])}</i></button>`;}).join("")}</div>`).join("")+`</div>`+box309(T,p,"gear",ro)+`<div class="rw92"><button class="c92 ${p.dump?"on":""}" data-dm92 ${dis} data-tip="The gear stays at the scene: room for the haul, but a case weighs a fifth more.">🗑️ Leave the gear behind</button></div>`;
 	if(tk==="cards"){const X=xc92(T,p),m=xMore92(T,p);h+=`<div class="cg92">${X.map(c=>{const w=cOk92(T,p,c),on=p.cd[c.id];return `<button class="cd92 k-${c.k} ${on?"on":""} ${w?"no":""}" data-cd92="${c.id}" ${dis||(w&&!on)?"disabled":""} data-tip="${esc(c.x+(w?" — "+w:""))}"><span>${CK92[c.k][0]}</span><b>${esc(c.n)}</b><i>${esc(cEff92(c))}${c.c?" · "+money(c.c):" · free"}</i></button>`;}).join("")}${m?`<span class="cd92 q"><span>??</span><b>${m} more card${m>1?"s":""}</b><i>the next intel steps turn them up</i></span>`:""}</div>`;}
 	if(tk==="cover"){const s=seats92(p),rr=riders92(p),ft=Math.round(fit92(T,p)*100);h+=`<div class="rw92">${VEH92.filter(V=>V[9]).map(V=>{const c=p.veh[V[0]]||0,f=fits92(V[9],T);return `<span class="vh92 ${f?"ft":""}" data-tip="${esc(V[8]+" "+V[3]+" seats, "+V[4]+" crates, "+money(V[5])+", bought for the job."+(f?" It belongs at "+an282(HT92[T.type].n.toLowerCase().replace(/s$/,""))+": less risk.":" Out of place here: +1 risk.")+(V[11]?" Heat +"+V[11]+" if it goes wrong.":""))}"><button data-vh92="${V[0]}:-1" ${dis||c<=0?"disabled":""}>−</button>${V[1]} ${esc(V[2])}${f?" ✔":""} <b>${c}</b><button data-vh92="${V[0]}:1" ${dis||c>=6?"disabled":""}>＋</button></span>`;}).join("")}</div>
@@ -27408,7 +27407,7 @@ function nx95(id,k){const T=HSBY92[id],p=planOf92(id);if(!T||!p)return;if(k==="f
 {const _r=row94;row94=function(k,T){const h=_r.apply(this,arguments);try{if(v95Fix().lead[T.id])return h.replace("<b>",'<b class="ld95">');}catch(e){}return h;};}
 {const _b=bind94;bind94=function(k){const r=_b.apply(this,arguments);try{$$("#v-missions [data-nx95]").forEach(b=>b.onclick=()=>{const [id,x]=b.dataset.nx95.split("|");nx95(id,x);});}catch(e){}return r;};}
 function ann95(sel,T,p){if(sel.dataset.a95)return;sel.dataset.a95="1";const k=sel.dataset.cr92!=null?"cr":sel.dataset.jb92!=null?"jb":"vd",i=+(k==="cr"?sel.dataset.cr92:k==="jb"?sel.dataset.jb92:sel.dataset.vd92);
-	const arr=k==="cr"?p.crew:k==="jb"?p.jobs:p.vd;if(!arr)return;const cur=arr[i]||"",f=()=>k==="vd"?esc92(T,p).v:risk92(T,p).v,base=f(),busy=new Set(people92(p));
+	const arr=k==="cr"?p.crew:k==="jb"?p.jobs:p.vd;if(!arr)return;const cur=arr[i]||"",f=()=>k==="vd"?esc92(T,p).v:risk92(T,p).v,base=(()=>{arr[i]="";try{return f();}finally{arr[i]=cur;}})(),busy=new Set(people92(p));
 	[...sel.options].forEach(o=>{const n=o.value;if(n===cur)return;if(n&&busy.has(n))return;arr[i]=n;let v=base;try{v=f();}catch(e){}finally{arr[i]=cur;}const d=v-base;if(!d)return;
 		const good=k==="vd"?d>0:d<0;o.textContent=o.textContent+" · "+(k==="vd"?"escape ":"risk ")+(d>0?"+":"−")+Math.abs(d)+"%";o.style.color=good?"#2f6b2a":"#8e1f1a";});}
 function save95(T,p){const V=v95Fix();V.last[T.s]={rl:(p.rl||[]).slice(),crew:(p.crew||[]).slice(),vd:(p.vd||[]).slice(),d:Math.floor(G.t),t:T.id};}
@@ -28141,7 +28140,7 @@ TUTOR["missions|Jail Breakout"]="Jail Breakout works like Heists and Raids. LEFT
 /* ===== v99b: one seat picker for the last positions — guards, front jobs, heist places, the Organigram's crowns, capos and High Command; */
 let LAST94="",LASTJ99="";
 {const _o=open94;open94=function(id){LAST94=id;return _o.apply(this,arguments);};}
-const PKR99={muscle:"enforcer",lookout:"runner",inside:"front",hacker:"any",safe:"any",driver:"driver"},PKJ99={c:"enforcer",s:"runner",d:"driver",t:"front"};
+const PKR99={muscle:"guard",lookout:"lookout",inside:"front",hacker:"tech",safe:"locksmith",driver:"driver"},PKJ99={c:"enforcer",s:"lookout",d:"driver",t:"front"};
 const pkB99=k=>`<button class="pk99" data-pk99="${k}" data-tip="Pick by name: family, our people, recruits, connections — the best fit first">🪑</button>`;
 {const _b=board92;board92=function(T){const h=_b.apply(this,arguments);try{return h.replace(/(<select data-(cr92|jb92|vd92)="\d+"[^>]*>[\s\S]*?<\/select>)/g,(m,a,k)=>a+pkB99(k.slice(0,2)));}catch(e){return h;}};}
 {const _l=lzSel43c;lzSel43c=function(attr,val,cur,kind){return _l.apply(this,arguments)+pkB99(kind==="made"?"lm":"lz");};}
@@ -28185,8 +28184,9 @@ function ctx100(){const S=CUR100;if(!S||!/^pk99:(cr|jb|vd)\|/.test(S.id||""))ret
 	const [k,i]=String(S.id).slice(5).split("|");if(!S.b100)S.b100={r:risk92(T,p).v,e:esc92(T,p).v,cp:copV309(T,p)};return {T,p,k,i:+i,b:S.b100};}
 function onJob100(n){if(!n||!G)return "";const c=ctx100();if(c&&people92(c.p).includes(n))return "in this plan";if(G.crew.includes(n)){const s=crewStatus(n);if(s&&s!=="idle")return s;}return "";}
 function delta100(n){const c=ctx100();if(!c)return "";const {T,p,k,i,b}=c,arr=k==="cr"?"crew":k==="jb"?"jobs":"vd";if(!Array.isArray(p[arr])||i>=p[arr].length)return "";
-	const q=cf100(p,x=>{x[arr][i]=n;});if(k==="vd"){const e=Math.round(esc92(T,q).v-b.e);return `<span class="dl100 ${e>0?"g":e<0?"r":""}" data-tip="${esc("The escape with "+short22(n)+" at the wheel: "+esc92(T,q).v+"% (now "+b.e+"%)")}">escape ${e>0?"+":e<0?"−":"±"}${Math.abs(e)}%</span>`;}
-	const r=Math.round(risk92(T,q).v-b.r),cp=k==="cr"&&V309.esc[p.rl[i]]?Math.round(copV309(T,q)-b.cp):0;return `<span class="dl100 ${r<0||cp<0?"g":r>0?"r":""}" data-tip="${esc("The chance it goes wrong with "+short22(n)+" in this place: "+risk92(T,q).v+"% (now "+b.r+"%)"+(cp?"\nThe police in time: "+copV309(T,q)+"% (now "+b.cp+"%)":""))}">risk ${r>0?"+":r<0?"−":"±"}${Math.abs(r)}%${cp?` · cops ${cp>0?"+":"−"}${Math.abs(cp)}%`:""}</span>`;}
+	const S=CUR100,z=S.z100||(S.z100=empty331(T,p,arr,i)),q=cf100(p,x=>{x[arr][i]=n;}),was=p[arr][i],now=was&&was!==n?"\nNow, with "+short22(was)+": ":"";
+	if(k==="vd"){const V=esc92(T,q),v=V.v,e=Math.round(v-z.e);return `<span class="dl100 ${e>0?"g":e<0?"r":""}" data-tip="${esc("The escape with "+short22(n)+" at the wheel: "+v+"%, with nobody "+z.e+"%"+(now?now+b.e+"%":"")+why331(z.E,V.R))}">escape ${e>0?"+":e<0?"−":"±"}${Math.abs(e)}%</span>`;}
+	const V=risk92(T,q),v=V.v,r=Math.round(v-z.r),cv=k==="cr"&&V309.esc[p.rl[i]]?copV309(T,q):0,cp=cv?Math.round(cv-z.cp):0;return `<span class="dl100 ${r<0||cp<0?"g":r>0?"r":""}" data-tip="${esc("The chance it goes wrong with "+short22(n)+" in this place: "+v+"%, with nobody "+z.r+"%"+(now?now+b.r+"%":"")+(cp?"\nThe police in time: "+cv+"%, with nobody "+z.cp+"%":"")+why331(z.R,V.R))}">risk ${r>0?"+":r<0?"−":"±"}${Math.abs(r)}%${cp?` · cops ${cp>0?"+":"−"}${Math.abs(cp)}%`:""}</span>`;}
 {const last=L=>{try{return L.slice().sort((a,b)=>(onJob100(a.n)?1:0)-(onJob100(b.n)?1:0));}catch(e){return L;}};
 	const _f=famL98;famL98=function(S){return last(_f.apply(this,arguments));};const _c=conL98;conL98=function(S){return last(_c.apply(this,arguments));};
 	const _w=crewL98;crewL98=function(S){const L=_w.apply(this,arguments);L.forEach(x=>{if(onJob100(x.n))x.free=false;});return last(L);};}
@@ -43901,7 +43901,7 @@ const lkE242=(n,k)=>Math.round((Math.min(n,V242.lookN)+Math.max(0,n-V242.lookN)/
 {const _e=esc92;esc92=function(T,p,mode){const o=_e.apply(this,arguments);if(!T||!p||!o||!o.R||T.jail)return o;const R=o.R.filter(x=>x[0]!=="Extra lookouts"),l=looks242(p),n=nV92(p),b=minV92(T);
 	if(l)R.push(["👁️ Lookouts: they see the cars first ("+l+")",lkE242(l,V242.look)]);if(mode!=="hide"&&n>b)R.push(["🚗 More cars to lose ("+n+")",-V242.car*(n-b)]);return Object.assign({},o,{R,v:clamp(Math.round(R.reduce((s,a)=>s+a[1],0)),5,95)});};}
 {const _c=cop94;cop94=function(T,p){const o=_c.apply(this,arguments),l=looks242(p);if(!l)return o;const R=o.R.concat([["👁️ Lookouts: gone before they arrive ("+l+")",-lkE242(l,V242.cop.rl)]]);return {R,v:clamp(Math.round(R.reduce((s,a)=>s+a[1],0)),V94.cop.min,V94.cop.max)};};}
-function cops242(T,p){const l=looks242(p),R=[["The alarm rings at the police",V242.cop.base]];if(l)R.push(["👁️ Lookouts: gone before they arrive ("+l+")",-lkE242(l,V242.cop.look)]);const k=p?p.intel:0;if(k)R.push(["Intel: how long they need",-Math.min(8,k)]);if(p&&p.vd&&p.vd[0])R.push(["The driver knows the way",-Math.min(8,skill92(p.vd[0],"d")*2)]);
+function cops242(T,p){const l=looks242(p),R=[["The alarm rings at the police",V242.cop.base]];if(l)R.push(["👁️ Lookouts: gone before they arrive ("+l+")",-lkE242(l,V242.cop.look)]);const k=p?p.intel:0;if(k)R.push(["Intel: how long they need",-Math.min(8,k)]);if(p&&p.vd&&p.vd[0])R.push(["The driver knows the way",-Math.round(Math.min(8,skill92(p.vd[0],"d")*2))]);
 	return {R,v:clamp(Math.round(R.reduce((s,a)=>s+a[1],0)),V242.cop.min,95)};}
 {const _h=hit92;hit92=function(p,T){if(!T||T.raid||T.jail||frac(G.seed,"hit92",p.id)*100>=p.risk)return _h.apply(this,arguments);const C=cops242(T,p);if(frac(G.seed,"cop242",p.id)*100<C.v)return _h.apply(this,arguments);
 	return haul92(p,T,V92.part.run,"esc",["🚨 The alarm went. "+(looks242(p)?"The lookouts called it, and the":"The")+" cars were gone before the police turned the corner ("+(100-C.v)+"%).","Half the haul came along."]);};}
@@ -44014,10 +44014,10 @@ function panel242(T,p,C){const ro=p.st!=="plan",add=CAR242.i==="add",c=C[CAR242.
 	if(add){if(ro||C.length>=V242.cars)return "";const F=VEH92.filter(V=>!V[9]||fits92(V[9],T));
 		return `<div class="pn242 r"><div class="ph242"><span>＋</span><b>ANOTHER CAR</b><i>its driver, and muscle in the other seats</i><button class="btn gold" data-oc242="-1">✔ DONE</button></div><div class="ad242">${F.map(V=>`<button data-ac242="${V[0]}" data-tip="${esc(V[8]||V[2])}"><span>${V[1]}</span><b>${esc(vn242(V))}</b><i>${V[3]} seats · ${V[4]} crate${V[4]===1?"":"s"}</i><u>${money(V[5])}</u>${V[9]?"<em>belongs there: less risk</em>":""}</button>`).join("")}</div><p>Every car more is ${V242.car}% harder to lose.</p></div>`;}
 	const V=c.V,n=(p.vd||[])[c.i],lv=n&&G.v92.drv[n];
-	const seat=i=>{const x=p.rl[i],m=p.crew[i],ex=i>=nb;return `<div class="se242 ${m?"on":""} ${ex?"ex":""}" data-se242="${i}"><em>${ex&&!ro?`<button class="rs242" data-rs242="${i}" data-tip="Click: another job for this seat (muscle, lookout, hacker, safecracker, inside man)">${HROLE[x].ic} ${HROLE[x].n.toUpperCase()} ⟳</button>`:`${HROLE[x].ic} ${HROLE[x].n.toUpperCase()}`}${ex&&!ro?`<button class="xr92" data-xr92="${i}" data-tip="Take this place off">✕</button>`:""}</em>${ro?`<b>${esc(m||"—")}</b>`:`<select data-cr92="${i}">${opt(m,y=>hSkill(y,x))}</select>${pk("cr")}`}<i>${m?esc(HROLE[x].why.split(" ")[0])+" "+hSkill(m,x):ex?"fill it or take it off":"empty +15% risk"}</i></div>`;};
+	const seat=i=>{const x=p.rl[i],m=p.crew[i],ex=i>=nb;return `<div class="se242 ${m?"on":""} ${ex?"ex":""}" data-se242="${i}"><em>${ex&&!ro?`<button class="rs242" data-rs242="${i}" data-tip="Click: another job for this seat (muscle, lookout, hacker, safecracker, inside man)">${HROLE[x].ic} ${HROLE[x].n.toUpperCase()} ⟳</button>`:`${HROLE[x].ic} ${HROLE[x].n.toUpperCase()}`}${ex&&!ro?`<button class="xr92" data-xr92="${i}" data-tip="Take this place off">✕</button>`:""}</em>${ro?`<b>${esc(m||"—")}</b>`:`<select data-cr92="${i}">${opt(m,y=>fit98(y,PKR99[x]))}</select>${pk("cr")}`}<i>${m?"fit "+fit98(m,PKR99[x]):ex?"fill it or take it off":"empty +15% risk"}</i></div>`;};
 	const side=/left:(-?[\d.]+)%/.exec(c.style||""),L=side&&+side[1]<50;
 	return `<div class="pn242 ${L?"":"r"}"><div class="ph242"><span>${V[1]}</span><b>CAR ${c.i+1}</b><i>${esc(vn242(V))} · ${V[3]} seats · ${V[4]} crate${V[4]===1?"":"s"}</i>${!ro&&C.length>minV92(T)?`<button class="xr92" data-cx242="${c.i}" data-tip="Leave this car at home, with the extra men in it">✕ NOT THIS CAR</button>`:""}<button class="btn gold" data-oc242="-1">✔ DONE</button></div><div class="cs242">
-		<div class="se242 dv242 ${n?"on":""}"><em>${c.i?"🧑‍✈️ DRIVER":"🏁 GETAWAY DRIVER"}</em>${ro?`<b>${esc(n||"—")}</b>`:`<select data-vd92="${c.i}">${opt(n,m=>(G.v92.drv[m]||0)*10+skill92(m,"d")).replace(/\((\d+)\)/g,(m,x)=>"("+(x%10)+")")}</select>${pk("vd")}`}<i>${n?"driving "+skill92(n,"d")+(lv?" · level "+lv:""):"no driver"}</i></div>${c.seats.map(seat).join("")}
+		<div class="se242 dv242 ${n?"on":""}"><em>${c.i?"🧑‍✈️ DRIVER":"🏁 GETAWAY DRIVER"}</em>${ro?`<b>${esc(n||"—")}</b>`:`<select data-vd92="${c.i}">${opt(n,m=>(G.v92.drv[m]||0)*1000+fit98(m,"driver")).replace(/\((\d+)\)/g,(m,x)=>"("+(x%1000)+")")}</select>${pk("vd")}`}<i>${n?"fit "+fit98(n,"driver")+(lv?" · level "+lv:""):"no driver"}</i></div>${c.seats.map(seat).join("")}
 		${!ro?Array.from({length:c.free},()=>`<div class="fr242"><em>＋ FREE SEAT</em><div>${RX242.map(r=>`<button data-sa242="${r}" data-tip="${esc("One more "+HROLE[r].n.toLowerCase()+(r==="lookout"?": they see the cars first — a better escape, and the police come too late more often.":r==="muscle"?": a better chance, and stronger in a fight.":": "+HROLE[r].why+"."))}">${HROLE[r].ic}</button>`).join("")}</div></div>`).join(""):""}</div>
 		${C.length>1?`<div class="nx242"><button class="btn ghost" data-oc242="${(c.i+C.length-1)%C.length}!">◀ CAR ${(c.i+C.length-1)%C.length+1}</button><button class="btn ghost" data-oc242="${(c.i+1)%C.length}!">CAR ${(c.i+1)%C.length+1} ▶</button></div>`:""}</div>`;}
 function mid242(T,p){const s=sum242(T,p),m=Math.round((s.lo+s.hi)/2),ch=all262(T,p),e=Math.round((m+s.cost)*ch/100-s.cost);let M=MID242.get(T.id);if(!M||M.p!==p.id){M={p:p.id,m,e,dm:0,de:0};MID242.set(T.id,M);}else if(M.m!==m||M.e!==e){M.dm=m-M.m;M.de=e-M.e;M.m=m;M.e=e;}
@@ -49117,8 +49117,8 @@ function teams262Raw(tid,re){const V=v262Fix();if(tid!=null)TM262.t=tid;const T=
 	const mb=(n,l,x)=>{const w=why262(n);return `<div class="mb262 ${w?"off":""}"><span class="fc262" data-p24="${esc(n)}">${face75(n)}</span><div><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b>${l}<i class="${w?"bad":""}">${w?esc(w):"free"} · ${chip262(n)}</i></div><button class="xr92" data-tx262="${x}" data-tip="Take this one out of the team">✕</button></div>`;};
 	const ch=(k,v,on,l,tip)=>`<button class="c92 ${on?"on":""}" data-tg262="${k}|${v}" ${tip?`data-tip="${esc(tip)}"`:""}>${l}</button>`;
 	const ed=t?`<div class="te262"><div class="tn262"><input data-nm262="${t.id}" value="${esc(t.n)}" maxlength="26" aria-label="The name of the team"><span>⚔️ ${tstr262(t)}</span>${c?`<span>🚩 ${esc(c.nm)} ${"★".repeat(st260(c))}</span>`:""}${t.m.length+t.d.length?`<span data-tip="${esc(HOW262W)}">🧢 ${(t.m.map(x=>x[0]).concat(t.d).reduce((s,n)=>s+hard262(n),0)/(t.m.length+t.d.length)).toFixed(1)} of 5</span>`:""}</div>
-		<h4>👥 THE MEN</h4><div class="mg262">${t.m.map((x,i)=>mb(x[0],`<button class="rl262" data-tr262="${i}" data-tip="Click for another job: ${esc(RX242.map(r=>HROLE[r].n.toLowerCase()).join(", "))}">${HROLE[x[1]].ic} ${HROLE[x[1]].n} ${hSkill(x[0],x[1])} ⟳</button>`,"m|"+i)).join("")}<button class="ad262" data-ta262="m">＋ A MAN</button></div>
-		<h4>🚗 THE DRIVERS</h4><div class="mg262">${t.d.map((n,i)=>mb(n,`<em>🏁 driving ${skill92(n,"d")}</em>`,"d|"+i)).join("")}<button class="ad262" data-ta262="d">＋ A DRIVER</button></div>
+		<h4>👥 THE MEN</h4><div class="mg262">${t.m.map((x,i)=>mb(x[0],`<button class="rl262" data-tr262="${i}" data-tip="Click for another job: ${esc(RX242.map(r=>HROLE[r].n.toLowerCase()).join(", "))}">${HROLE[x[1]].ic} ${HROLE[x[1]].n} ${fit98(x[0],PKR99[x[1]])} ⟳</button>`,"m|"+i)).join("")}<button class="ad262" data-ta262="m">＋ A MAN</button></div>
+		<h4>🚗 THE DRIVERS</h4><div class="mg262">${t.d.map((n,i)=>mb(n,`<em>🏁 fit ${fit98(n,"driver")}</em>`,"d|"+i)).join("")}<button class="ad262" data-ta262="d">＋ A DRIVER</button></div>
 		<h4>🔫 THE GUNS</h4><div class="gg262">${ch("w","none",t.wpn==="none","✋ None")}${ch("w","stun",t.wpn==="stun","⚡ Stun only")}${LETH92.map(L=>ch("w",L[0],t.wpn==="lethal"&&t.load===L[0],L[1]+" "+esc(L[2]))).join("")}${t.wpn==="lethal"?ch("s","",t.sil,"🤫 Silencers"):""}</div>
 		<h4>🚐 THE CARS</h4><div class="gg262">${VEH92.filter(x=>!x[9]||t.veh[x[0]]).map(x=>`<span class="vh262"><button data-tv262="${x[0]}|-1" aria-label="One less">−</button><b data-tip="${esc(x[2]+", "+x[3]+" seats")}">${x[1]} ${t.veh[x[0]]||0}</b><button data-tv262="${x[0]}|1" aria-label="One more">＋</button></span>`).join("")}</div>
 		<h4>🎭 THE CLOTHES</h4><div class="gg262">${DIS92.map(D=>ch("d",D[0],t.dis[D[0]],D[1]+" "+esc(D[2]))).join("")}</div>${on309(t).length?`<h4>➕ THE EXTRAS</h4><div class="gg262">${on309(t).map(a=>`<button class="c92 on" data-ax309="${a[0]}">${a[2]} ${esc(a[3])} ✕</button>`).join("")}</div>`:""}</div>`:`<div class="te262"><p class="em244">No team yet. Make one here, or press 👥 TEAMS in a plan that is filled and keep it under a name.</p></div>`;
@@ -58885,6 +58885,19 @@ function chip330(T,p){if(!p||T.jail)return "";const f=fit92(T,p);if(f>=1)return 
 {const _p=pay242;pay242=function(T,p){return _p.apply(this,arguments).replace(/<div class="kp242w /,m=>chip330(T,p)+m);};}
 addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-van330]");if(!b||!G)return;e.stopImmediatePropagation();e.preventDefault();const p=planOf92(b.dataset.van330),T=HSBY92[b.dataset.van330];if(!p||!T||p.st!=="plan")return;van330(T,p);if($("#modal.on"))rd92();else renderAll();},true);
 /* ===================== end v330 ===================== */
+/* ===================== v331: ONE NUMBER FOR A PERSON ON A JOB ===================== */
+const V331={per:.06,drv:[30,5],car:[20,14,3]};
+function lv331(n,role){if(!n)return 0;let f=0;try{f=fit98(n,role||"any");}catch(e){}return Math.round(Math.min(6,f*V331.per)*10)/10;}
+function drv331(n){return n?Math.round((fit98(n,"driver")-V331.drv[0])/V331.drv[1])+((G.v92.drv||{})[n]||0)*5:-10;}
+function cars331(p){const L=(p.vd||[]).slice(1);if(!L.length)return null;const F=L.filter(Boolean).map(n=>Math.max(0,fit98(n,"driver")-V331.car[0])/V331.car[1]).sort((a,b)=>b-a),no=L.length-F.length;
+	return [no?"The other drivers ("+no+" car"+(no>1?"s":"")+" without one)":"The other drivers",Math.round(F.reduce((s,x,i)=>s+x/(i+1),0)-no*V331.car[2])];}
+function empty331(T,p,arr,i){const q=cf100(p,x=>{x[arr][i]="";});const R=risk92(T,q),E=esc92(T,q);return {r:R.v,e:E.v,R:R.R,E:E.R,cp:copV309(T,q)};}
+function why331(A,B){const k=x=>/^⚔️ Our strength/.test(x[0])?"⚔️ Our strength":x[0],a=new Map(),L=[];A.forEach(x=>a.set(k(x),(a.get(k(x))||0)+x[1]));const m=new Map();B.forEach(x=>m.set(k(x),(m.get(k(x))||0)+x[1]));const no=/: nobody$|^No getaway/;let gone=0;a.forEach((v,n)=>{if(no.test(n)&&!m.has(n))gone+=v;});m.forEach((v,n)=>{let d=Math.round(v-(a.get(n)||0));if(gone&&/\(fit /.test(n)&&!a.has(n)){d-=gone;gone=0;}if(d&&!no.test(n))L.push(n+" "+(d>0?"+":"−")+Math.abs(d)+"%");});return L.length?"\n"+L.slice(0,5).join("\n"):"";}
+{const add=(k,L)=>L.forEach(t=>{if(MATCH131[k]&&!MATCH131[k].includes(t))MATCH131[k].push(t);});
+	add("driver",["smuggler","armoured"]);add("runner",["armoured","valet"]);add("lookout",["cleaner","photographer","smuggler"]);add("tech",["cyberexp","datasci","eleceng"]);add("medic",["cardiologist","paediatrician","anaesthetist","psychiatrist"]);add("cook",["geneticist","forensic"]);add("presser",["geneticist","forensic"]);}
+{const _s=seat98;seat98=function(){const r=_s.apply(this,arguments);try{const h=$("#modal .pop.st98.d307 .hd131");if(h&&h.children[8])h.children[8].textContent="This job";}catch(e){}return r;};}
+TUTOR["main|The seat picker"]=(TUTOR["main|The seat picker"]||"")+"\nOn a job, FIT is what counts: the better the fit, the more it helps. The last number compares with an empty seat; its hover also names the plan as it stands now.";
+/* ===================== end v331 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -66743,6 +66756,9 @@ button.bx321b{cursor:pointer;transition:transform .16s}button.bx321b:hover{trans
 /* v330: what fits in the cars */
 .ft330{display:flex;align-items:center;justify-content:center;gap:var(--s2);white-space:nowrap;margin:var(--s1) 0;padding:var(--s1) var(--s2);border:1.5px solid var(--l5);border-radius:var(--r1);color:#ff9b8a}
 /* end v330 css */
+/* v331: the title above the number of a job */
+.pop.st98.d307:not(#_):not(#_) .hd131>span:nth-child(9){grid-column:9;justify-self:start;overflow:visible}
+/* end v331 css */
 </style>
 </body>
 </html>
