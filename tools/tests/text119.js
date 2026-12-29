@@ -18,7 +18,7 @@ const r=await p.evaluate(LIM=>{const R=reg118(),bad=[],W={"one":1,"two":2,"three
 		if(/★|\$[\d,.]+ a job,|, from [^.]*: /.test(J))add("statline",J.match(/★|\$[\d,.]+ a job,|, from [^.]*: /)[0]);
 		const am=J.replace(/(\d|Calle |Pasaje |Carrera |Avenida |Camino |Diagonal |Transversal |Rua |Bis )A(?= )/g,m=>m.slice(0,-1)+"Á")/* v151: a lettered street (Calle A, Carrera 10A; v156: Calle 6A Bis A, Bogotá) is no article */.match(/(?<![\p{L}.])a (?=[aeiou])\p{L}+/iu);if(am&&!/\ba (one|uni|use|eu|ur)/i.test(am[0]))add("article",am[0]);
 		const ag=Math.floor(age44(x.n)),pa=Math.floor(pp109(x.n).age||0);if(!x.minor&&Math.abs(ag-pa)>1)add("age-face",[ag,pa]);
-		const ms=[...J.matchAll(/\b(?:is|aged|turned|of (?:his|her))\s+(\d{1,2}|[a-z]+(?:-[a-z]+)?)(?=[\s,;.])(?!\s+of\b)(?:\s+years?)?/g)];
+		const ms=[...J.matchAll(/(?<![\p{L}\w])(?:is|aged|turned|of (?:his|her))\s+(\d{1,2}|[a-z]+(?:-[a-z]+)?)(?=[\s,;.])(?!\s+of\b)(?:\s+years?)?/gu)];
 		ms.forEach(mm=>{const v=/^\d+$/.test(mm[1])?+mm[1]:wnum(mm[1]);if(v!=null&&v>=10&&v<=99&&Math.abs(v-ag)>1&&/years|^is \d|^is [a-z]+-?[a-z]*$/.test(mm[0]))add("age-text",[mm[0],ag]);});
 		const fe=gender53(x.n)==="f",l0=l.concat(c).join(" ");if(fe&&/\b(He|he|his|him|himself)\b/.test(l0))add("gender",l0.match(/\b(He|he|his|him|himself)\b/)[0]);if(!fe&&/\b(She|she|herself)\b/.test(l0))add("gender",l0.match(/\b(She|she|herself)\b/)[0]);
 		const b0=a[0]||"";if(fe&&/^(He|His)\b/.test(a.slice(1).join(" ").split(/(?<=\.)\s/)[0]||""))add("gender-bg",b0.slice(0,40));

@@ -1,0 +1,127 @@
+# 50 stories after a killing (v is the one who is gone, n did it). Never a picture of the deed: what comes after
+k01|2|kill||r1 l1|The Car Was Already Clean|{n} washed the car on Tuesday, and on Wednesday {e} washed it again. It was clean on Tuesday. {v} is not mentioned, not at the table and not in the garage. The hose runs, and {n} stands there and looks at the water. The others have started to park a little further away. One of them has put a cup of coffee on the wall and left.
+>TAKE THE HOSE|0|l3 o2|You close the tap, you drink the cold coffee together, and the car stays dirty for a month.
+>SELL THE CAR|0|$900 h-2|A man from another state drives it away, and {n} breathes out for the first time that week.
+k02|2|kill|gang|f2|The Chair at Their Table|{o} have a table in a back room, and one chair at it is empty. Nobody has taken it away. They have put a glass in front of it, says the waiter, and they fill it. The name of {v} is not spoken, only the glass. {n} hears this and says nothing. An empty chair is a sentence with a lot of words.
+k03|2|kill|any|c1|Nobody on That Street Saw|Eleven windows look out on the spot where {v} fell. The police have rung at all eleven. The first was asleep, the second was in the shower, and the third has bad eyes. By the seventh the officer no longer took out his pen. In the ninth lives a woman who has told us since that she would like her step repaired. She did not say why she was telling us.
+>REPAIR THE STEP|90|h-2 r1|It is the best step in the street, and her memory is as smooth as the cement.
+>LEAVE IT|0|h2|She begins to remember a little, only a little, and she says so to the postman.
+k04|1|kill|gang|y1|A Letter for the Widow|{v} had a wallet, and in the wallet was a letter that was never posted. {n} should have burned it. {n} did not burn it. It says sorry, three times, for something with a boat. It is addressed to the wife, and the stamp is already on it. It has been lying on your desk since this morning.
+>POST IT|0|y3 r1|It arrives on a Thursday, and nobody ever finds out who put it into the box.
+>BURN IT|0|h-2|It burns like any other paper, and {n} watches it to the end.
+k05|2|kill||l-1|It Was Too Quiet|{n} says that it was the quiet afterwards. Everybody talks about the noise, and nobody talks about that. {n} has left the radio on ever since, also at night, also in the empty car. {E} eats standing up. When somebody drops a spoon, {e} is at the door before it has stopped ringing. The crew sees it and looks at you.
+>SEND {n} HOME FOR TWO WEEKS|500|l4 o2|{n} comes back brown, with fish in a cooler, and turns off the radio.
+>GIVE {n} WORK|0|x2 l-1|Work is also a radio, and {n} turns it up.
+k06|2|kill|crew|f1 x1|They Get Up Now|In the bar two men get up and give {n} the place at the wall. Yesterday they did not even move their elbows. Nobody has told them anything about {v}. Nobody has to. The barman puts the glass down and wipes the counter twice. {n} looks at the free seat for a while before sitting down on it.
+k07|1|kill|gang any|g-2 f1|Flowers From Us?|On the grave of {v} lies a wreath from us, says the florist, large, white, paid in cash. We did not order a wreath. {o} think that it is an insult, and it is a very expensive one. The card says only: with respect. Somebody wants them to be angry with us. Somebody has two hundred dollars to spend on that.
+>SAY THAT IT WAS NOT US|0|y1 g3|They do not believe it at first, and then they start to think of who else has two hundred dollars.
+>FIND THE HAND THAT PAID|300|j1 c1|It was a man who sells to both sides, and he would now like to be useful.
+k08|2|kill|any|h1|The Reporter Has a Good Question|A reporter wrote four lines about {v}, and nobody read them. Then she wrote a fifth. The fifth asks why a street lamp was off for one evening only. {n} reads it aloud, slowly. It is a very good question. She has her number under it, in small print.
+>LET SOMEBODY EXPLAIN THE LAMP|150|h-3|A tired man from the power company shows her a list of forty lamps, and she goes home.
+>GIVE HER A BETTER STORY|0|i1 h-1|There is a councilman with a swimming pool that the city paid for, and she never looks back.
+k09|2|kill|two|l2|We Never Drove That Road|{n} and {2} sit in the kitchen and learn an evening by heart. They were at the cinema. The film was long, and the man in front was tall. {2} had popcorn with salt and {n} had none. They have never said a word about {v}, not even here. By midnight they both truly remember the tall man.
+>BUY THE TICKETS AFTER ALL|40|h-2|Two torn tickets lie in a coat, where any policeman would be proud to find them.
+>LET THEM SLEEP|0|l1|They fall asleep on the couch, like people who saw a long film.
+k10|1|kill||y2|There Was a Bird|{v} kept a canary. {n} heard it afterwards, through the wall, and it was still singing. Three days later {n} cannot stop talking about it. Somebody will have to feed it, {e} says. It is the first sentence that {n} has said at breakfast. All the forks are still.
+>FETCH THE BIRD|0|l3 y1 h2|It hangs in our kitchen now and sings at six, and nobody has the courage to complain.
+>CALL A NEIGHBOUR, NO NAME|0|y1|A voice on the phone says "canary" and hangs up, and by evening the cage is gone.
+k11|2|kill|crew|x2 l1|My Hands Were Cold|{n} wants to say it once and then never again. It was not like in the films. {n} was cold, {s} hands were cold, and {e} thought about whether the stove at home was off. It was off. That is all, says {n}. You pour a second glass, and neither of you drinks it.
+k12|2|kill|gang|j1|Nine Keys, No Doors|{v} had nine keys on one ring, and nobody has nine doors. {n} has laid them out on a towel. One is for a car, two are for a house and one is for a bicycle. That leaves five. On the smallest there is a number and the name of a station. {o} will be looking for that ring by now.
+>TRY THE LOCKER|0|$1500 c1|It holds a bag, a clean shirt and money for somebody who wanted to leave.
+>DROP THEM IN THE SEA|0|h-2|Nine small rings on the water, and then none.
+k13|2|kill|gang any|g-1 f1|They Asked for a Quiet Day|{o} have sent somebody, and he is holding his hat in both hands. They would like to bury {v} on Friday. They would like it if nothing happened on Friday. He says it to the floor. Our people look at each other, because on Friday it would be easy. {n} looks only at you.
+>GIVE THEM FRIDAY|0|y4 g3 r2|Not one of our cars moves until sunset, and people talk about it longer than about the shots.
+>PROMISE NOTHING|0|f3 y-2|They bury {v} on a Thursday, at six in the morning, in the rain.
+k14|1|kill|gang|c2|A Song With Three Chords|Somebody has made a song about {v}, with a guitar and three chords. It is on every phone in {d} by the weekend. It says that {v} was brave, and that a shadow came. {n} is the shadow. It has a very good chorus. {n} hates it, and hums it while shaving.
+k15|2|kill||h-1|The Shoes Had to Go|They were good shoes, says {n}, the best {e} ever had. They stand on a newspaper, and everybody knows that they cannot stay. A sole is like a signature. {n} has had them for six years, and wore them to a wedding. Somebody holds the bag open. It takes longer than anybody expected.
+>A NEW PAIR FROM THE SAME SHOP|380|l3|The man in the shop remembers the size, and {n} walks up and down as on a feast day.
+>JUST THE BAG|0|h-2|The bag closes, and {n} goes home in slippers.
+k16|2|kill|any|x1|Ninety Dollars in Chalk|{v} still had a bill open in a bar in {d}. It is ninety dollars, and it is written on the wall with chalk. {n} saw it by chance. The owner says that he will leave it there now. People come in, read it and order quietly. A name on a wall is a strange kind of stone.
+>PAY THE BILL|90|r2 y2|The owner wipes the wall and pours one for the road, for nobody in particular.
+>LEAVE THE CHALK|0|f1|It stays there until the bar is painted, and even then somebody paints around it.
+k17|1|kill|off any|h3|The Flags Hang Low|{v} had an office, and now the flags are at half mast. There are candles on the steps and cameras in front of the candles. Everybody says only good things. {n} watches it without sound. Behind the speaker stand six people who are very happy, and hide it badly. One of them will get the office.
+>SEND A CARD TO THE NEXT ONE|0|j1 i1|He opens it alone, reads it twice and puts it in the drawer that has a lock.
+>KEEP THE HEAD DOWN|300|h-4|For a month nobody of ours crosses the street on red.
+k18|1|kill|sp|r1|Greetings From the Palm Tree|{n} finished the work, took the money and went to the airport with one small bag. That was a week ago. Today there is a postcard with a palm tree on it. "The food is good," it says, "greetings to the family." There is no name on it, and no stamp from a country that anybody knows. People in this trade do not usually write.
+>PIN IT ON THE WALL|0|l1 r1|It hangs next to the clock, and everybody who comes in asks about the palm tree.
+>BURN IT|0|h-1|The palm tree goes last.
+k19|2|kill|sp|c1|The Bill Was to the Cent|{n} has sent a bill for {v}, and it is correct to the cent. Two taxis, one sandwich, a pair of gloves. The gloves are marked with "not reusable". There is even something off, because it went faster than planned. {n} thanks us for the trust and hopes to hear from us again. It is the most polite letter of the year.
+k20|2|kill|two|l1 x1|One of Them Didn't Sleep|{2} was only driving, and still it is {2} who does not sleep. {n} has done this before and snores. At four in the morning {2} sits on the stairs and counts the cars. {n} comes down with a blanket and sits down two steps higher. They say nothing for an hour. In our work that is a long conversation.
+>TALK TO {2} YOURSELF|0|l2 o2|You tell {2} about your own first year, and leave nothing out.
+>NEVER LET {2} DRIVE THAT ROAD AGAIN|0|l2|{2} drives everywhere now, except for one street.
+k21|1|kill||y1|Three Men Came to Say Thanks|Since {v} is gone, three people have come to thank us. We have not said anything to anybody. The first is a tailor, the second a baker, the third did not want to say. {v} owed all three of them money, and was not nice about it. The tailor would like to make {n} a suit. He holds the tape in his hand and looks hopeful.
+>LET HIM MAKE IT|0|o2 r2|It is dark blue and it fits like a promise, and {n} asks where one wears something like that.
+>WE DON'T KNOW WHAT HE MEANS|0|h-1 r1|He nods, rolls up the tape and winks with the wrong eye.
+k22|2|kill|gang any|c1 g-1|Four in a Row at the Funeral|Four people in {o} want the place of {v}, and each of them knows it of the others. They were at the funeral, in one row, and nobody would stand behind anybody. One of them has a new watch already. {n} thinks that we should send all four of them a present. If they fight, they are not looking at us. If one wins, we should know him first.
+>FOUR PRESENTS, FOUR CARDS|800|j1 g2|All four think that we want them, and for a month they only watch each other.
+>LET THEM FIGHT|0|p1|They do, and nobody has time for {d}.
+k23|2|kill||l1|It Was Raining, Thank God|All night long it has rained on {d}, and in the morning the street is as clean as a plate. {n} stood at the window and listened to it. The men with the little numbered signs came at eight and went at nine. There was nothing left to give a number to. {n} is not a person who prays. Yesterday, {e} says, it was not exactly praying.
+k24|1|kill|gang any|r1 y1|The Old Boxer's Belt|{v} once won a belt, a real one, with a golden plate as large as a face. It hangs in the window of a pawn shop, forty dollars down. {n} stopped in front of it for so long that the owner came out. He says that it came in the day before, from somebody who was crying. There is a date on it, and nobody looks at it for long. {o} do not know that it is there.
+>BUY IT AND SEND IT TO THEM|600|g5 y3|It hangs in their back room now, and for a while their people nod when ours pass.
+>LEAVE IT IN THE WINDOW|0|f1|It hangs there for a year, and everybody of {o} takes another street.
+k25|2|kill||h-1 x1|What Did You Touch?|{n} goes through it again, from the door to the car. The door handle, no, the elbow. The glass, no. The light switch, and there {n} stops. It is a very small switch, white, with a very good surface. {n} looks at {s} thumb as if it belongs to somebody else.
+>SEND A PAINTER THERE|400|h-3|He paints the whole hall, switch and all, and the landlord finds that very decent.
+>IT WILL BE FINE|0|h2|It is probably fine, but {n} opens every door with the elbow now.
+k26|2|kill|gang|r1|One Minute at the Red Light|{n} stands at a red light, and in the next car sits the brother of {v}. They look at each other. Neither reaches for anything. The light lasts one minute, and that is very long. Then it turns green, and neither of them drives. Somebody behind them honks.
+>LET HIM GO FIRST|0|y3 r2|{n} lifts one hand from the wheel, the brother drives, and the war does not begin that day.
+>LOOK UNTIL HE LOOKS AWAY|0|f2 g-2|He looks away in the end, but he has written down the number.
+k27|1|kill|any|y1|Somebody Left a Candle|Every evening a candle burns on the spot in {d} where {v} fell. Nobody knows who brings it. The wind blows it out and it is burning again. {n} drove past four times, and always at a different hour. Tonight {n} stopped. There was only an old man there, with a box of matches, and he said that he does it for all of them.
+>GIVE HIM A YEAR OF CANDLES|120|y3 r2|He asks for the name of nobody, and he lights one more.
+>DRIVE ON|0|l-1|{n} drives on and takes the long way from now on.
+k28|2|kill|crew|x1 f1|The Goat and the Helicopter|{n} used to be the funny one. There was always a story with a priest, a goat and a helicopter. Since that evening with {v} the goat has not come back. The others try it for {n}, and they do it badly. Yesterday somebody told the one with the helicopter and forgot the end. {n} only looked up and said: it lands.
+>TAKE {n} TO THE SEA|250|l3 o2|On the way home there is a new one, with a priest and a boat, and it is terrible.
+>GIVE IT TIME|0|l1|It takes until spring, and then the goat walks in as if nothing had happened.
+k29|2|kill|gang any|$700 g-1|I Never Saw You Either|{v} had something in the back of a shop in {d}, and the man of the shop is sweating. He does not want to keep it, and he does not want to give it back to {o}. He wants it to be gone. It is an envelope, not a thick one. He pushes it across the counter with a pencil. He has never seen {n}, he says, and he will never see {n} again.
+>GIVE HIM A THIRD FOR HIS NERVES|200|r2 c1|He stops sweating, and from then on he is a man who hears things.
+>TAKE IT ALL|0|$300 r-1|He says thank you, which is strange, and locks the door behind {n}.
+k30|1|kill||j1|It Was the Wrong Coat|The coat that {n} brought back is not {s} own. It is the same black, the same size, and it hung on the same hook. In the pocket is a ticket for a cloakroom and a note with a time. {n}'s own coat is still hanging there. There is a library card in it with {s} name on it. It is ten past eight, and they close at nine.
+>GO BACK FOR IT, NOW|0|h-2 x2|{n} walks in, hangs up one coat, takes the other one and even leaves a tip.
+>USE THE NOTE FIRST|0|j1 h1|The man who waits at that hour talks for two minutes before he notices who he is talking to.
+k31|2|kill|any|f1|Bigger Every Sunday|They tell in {d} that {v} was seven feet tall. {Y} was as tall as a fridge, a small one. Every day the story puts on a pound. By Sunday there were four of them, and they had a dog. {n} listens to it in the queue for the bread and has to pay twice, because {e} forgot. It is odd to hear how brave somebody was.
+k32|2|kill|gang any|g-2 p1|Their Shutters Stayed Down|Three shops in {d} that belong to {o} did not open today. There is no note on the door and no light behind it. People stand there with their bags and go somewhere else. Some of them go to ours. {n} says that a closed shop is a kind of black ribbon. It is also a gap in the street, and gaps never stay.
+>LEAVE THEM THE WEEK|0|y2 g2|On Monday the shutters go up, and somebody has swept in front of ours too.
+>FILL THE GAP|300|p2 g-2|By Wednesday their customers know our prices by heart.
+k33|1|kill|off any|h2 i-1|The Dog Waits at the Station|{v} went to work by train, and the dog always waited at the station. It is still waiting there. Everybody in {d} knows it by now, and the paper has made a picture. The picture is worse than any article. People bring water and blankets. {n} looks at the front page and turns it over.
+>SOMEBODY TAKES THE DOG|0|y3 h-1|A retired couple comes with a basket, nobody knows who called them, and the dog gets in.
+>LET THE PAPER WRITE|0|h1|It writes for a week, and every day a few more people ask who did it.
+k34|2|kill|mate|l1 c1|You Were at My Birthday|The police ask {n} where {e} was on that evening. At a birthday, says {n}. {2} says that it was {2}'s own birthday, and turns a year older on the spot. There was a cake. The officer would like to know what kind of cake it was. {n} and {2} look at each other for a very short moment.
+>SAY LEMON, BOTH OF YOU|0|l2 h-2|They say it together, and nobody will ever know how.
+>SHOW HIM THE PICTURES|350|h-3|There are pictures, forty guests in paper hats, made the same night, and even the candles are right.
+k35|1|kill|gang|c1|Two Fingers on the Hat|The boss of a small crew that has always looked past us drives through {d}. Today he drives slowly. He sees {n} at the corner and puts two fingers to his hat. He has never done that before. Behind him his people do the same, one after the other, like people at a church door. {n} forgets to do it back.
+k36|1|kill||y2 l1|The Priest Knows Something|{n} went to confession, for the first time in nine years. {E} said nothing about {v}, only that {e} was tired. The priest was quiet for a very long time. Then he told a story about a man who carries a stone in his shoe. He said that he would be there on Thursday too. {n} has asked if you mind.
+>LET {n} GO|0|l3 o2|{n} goes every Thursday, the stone gets no smaller, but {e} walks better.
+>NOT A WORD TO ANYBODY|0|h-1 l-2|{n} nods, and passes the church on the other side of the road.
+k37|2|kill||x1|We Left the Radio On|{n} is sitting in the car on the way back and suddenly turns white. Not because of {v}. Because of the radio that is still playing in that house, much too loud. Somebody will complain about it, somebody will knock. It is twenty minutes back and there are lights on the main road. The one at the wheel is waiting for a word.
+>TURN AROUND|0|h-3 x1|{n} walks in, turns it off and hears for the first time how silent a street can be.
+>KEEP DRIVING|0|h2|The neighbour knocks at one, and at two there is blue light on the ceiling.
+k38|2|kill|gang any|j1|The Man Who Wants to Leave|He belonged to {v}, he says, and now he belongs to nobody. He stands in front of our door in {d} with a suitcase, and it is raining on both of them. He knows the houses of {o}, the days, the doors. He does not want money for it. He wants a bus that does not stop until the snow. {n} looks at the suitcase, which is tied with a belt.
+>BUY THE TICKET|180|j1 y1|He writes for an hour, both sides of the paper, and falls asleep before the bus leaves.
+>WE DON'T BUY FROM THOSE WHO SELL|0|y3 r1|He understands it, and that is the worst part for him.
+k39|1|kill||$400|The Suit Was Already Paid|A tailor calls and asks when {v} will come for the last fitting. He does not know about it. The suit is ready, it is grey, and it has been paid. {n} does not know what to say, and says Friday. Now it hangs in your office on a hanger. It would fit {n} as if {e} had been measured for it.
+>GIVE IT TO THE CHURCH|0|y2 r1|Somebody gets married in it in June, and it brings luck this time.
+>LET {n} WEAR IT|0|f2 l1|{n} wears it only once, and people of the other side lose their words.
+k40|2|kill||h-1 l1|You Were Never Here|{n} has been in {d} for ten hours, and nobody may know. {E} has eaten nothing, because an eater is a witness for the cook. {E} has paid nothing, because a till has a clock in it. Now {n} is standing in your kitchen in front of an open fridge. {E} eats cold rice from the bowl, with {s} coat on. It is, says {n}, the best meal of the year.
+k41|2|kill|gang|c1 f1|They Changed the Password|{o} are nervous since {v}, and nervous people make things complicated. There is a password now at their door. It changed yesterday, and it changed again at noon. Two of their own people have been standing in the street for an hour. One of them asked {n} if {e} knows it. {n} was so surprised that {e} almost helped.
+k42|1|kill||r1|The Barber Won't Take Money|{n} sits in the barber's chair and closes {s} eyes. The barber is a cousin of a man who had trouble with {v}. Nobody has told him anything. He takes the hot towel, the good soap, the old knife. When {n} opens {s} eyes, there are flowers on the shelf. No, says the barber, today it costs nothing.
+>PAY HIM ANYWAY|30|h-1 y1|He takes the money and puts it into the box for the saint, and both are content.
+>SAY THANK YOU|0|r2|The whole shop heard it, and by evening everybody knows who shaved whom.
+k43|2|kill|crew|l-2|The First Gray Hair|{n} has found a gray hair, and it was not there on Sunday. {E} has it on a piece of paper and shows it to everybody. It is a joke, but nobody laughs very loudly. {n} was always the youngest one. Somebody says that it suits {n}. Somebody else puts a hand on {s} shoulder and leaves it there.
+>A BOTTLE AND A STORY|60|l3 o1|You show them your own first one, which was because of a wedding, and now they laugh.
+>GIVE {n} A RING OF KEYS|0|l2 x1|Somebody with gray hair can also lock up in the evening, and {n} checks every door twice.
+k44|2|kill|any|h-1|Two Policemen and a Pie|The two detectives in the case of {v} eat at the same place every day. It is a place where we also eat. The older one has said to the cook that it leads nowhere. The younger one has not said anything and has drawn a map on his napkin. He left it lying there. {n} has the napkin.
+>THROW IT AWAY|0|h-1|It goes into the bin with the bones, and the younger one draws a new one.
+>GIVE HIM ANOTHER ROAD ON IT|0|h-3 x1|Now there is one line more on it, the waiter gives it back to him, and he follows it to San Bernardino.
+k45|1|kill|gang|g3 y2|A Mother Came to See You|The mother of {v} stands in your doorway, small, in black, with a handbag. Nobody dared to stop her. She does not ask who, and she does not ask why. She says that {y} was good to her on Sundays. She would like to know if it was fast. {n} is standing behind you and has stopped breathing.
+>SAY YES|0|y2 l1|She nods, puts a hand on your sleeve for a moment, and walks to the bus by herself.
+>SAY THAT YOU DON'T KNOW THE NAME|0|h-2 y-2|She looks at you for as long as it takes, and then she closes the door very gently.
+k46|2|kill|any|c1 h1|It's Already in the Barbershop|It took forty minutes. {n} had not even arrived at home when the barbershop in {d} knew about {v}. They had the hour wrong and the street right. Somebody had heard it from a taxi driver. The taxi driver had it from nobody, he had just put two and two together. This city, says {n}, does not need a newspaper.
+k47|1|kill|mate|l1|Who Carries the Shovel?|{n} and {2} bought a shovel for a job that did not need one. It stands in the garage with the price still on it. {2} says that a shovel in a garage looks bad. {n} says that a garage without a shovel looks worse. They have been arguing for an hour. Now the neighbour has asked if he might borrow it for his roses.
+>LEND IT TO HIM|0|h-1 r1|He brings it back clean, with a rose, and now it is a shovel like any other.
+>PLANT SOMETHING YOURSELVES|25|h-1 l2|It is a lemon tree, and both of them water it, so that it nearly drowns.
+k48|1|kill|gang any|$2000 j1|Eleven Lamps and a Cat|{v} had a second flat, with curtains, slippers and a cat. {o} do not know about it. The landlady does, and she thinks that {y} sold lamps. The rent is paid until spring. There are eleven lamps in there, just for the look of it. {n} says that it is the most honest room that {e} has ever been in.
+>TAKE OVER THE RENT|700|h-3 c1|Another salesman moves in, he sells lamps too, and the cat has decided to accept him.
+>TAKE THE CAT AND CLOSE THE DOOR|0|y2 l1|The landlady is given all eleven lamps, and her whole house shines like a ship.
+k49|2|kill||f1 r1|Say It Without Saying It|Somebody asks {n} at a wedding what {e} does for a living. The whole table stops chewing. {n} takes a sip and thinks about it. "I stop arguments," says {n}. It is quiet, then somebody starts to laugh, and then all of them laugh, a little too long. The man who asked changes tables before the cake.
+k50|2|kill|crew|l2 x1|Does It Get Easier?|{n} stays when the others have left. {E} turns the glass and asks whether it gets easier. It is a fair question, and there are two answers to it. One of them is true. The clock in the kitchen is very loud. {n} has never looked so young.
+>SAY NO|0|l4 o3|{n} nods, almost glad about it, and washes both glasses.
+>SAY YES|0|x2 f1|{n} nods, does not believe you, and is grateful that you lied.

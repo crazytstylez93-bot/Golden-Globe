@@ -83,15 +83,15 @@ His rules: something a person says out loud, or one strong word, never adjective
 - [ ] His new pictures in: waiting for them (names `sr_sm_01` … `sr_ev_50`); until then covers stand in
 - [x] Numbers `V319`, all [PROPOSED]: a story of daily life every 38 to 62 days an artist, three days between any two of the label; followers 0.6 to 1.1 % a point; money by level ($100 at Nobody, $150,000 at Global Superstar, a point); the guest signs 8 points easier; the same story for another artist after two years at the earliest
 
-### Session 4, v320: 200 stories of the street
-- [ ] 40 on corners taken or lost
-- [ ] 60 on places taken: trap house, safe house, warehouse, lab, farm
-- [ ] 50 on kills, 50 on abductions
-- [ ] Only after it really happened, with the real people, street, goods and gang; never a child in it
-- [ ] 70 once in a game, 130 again after a year or more; another order every game
-- [ ] Size by our name (`scale316`), loot only from what was there
-- [ ] One queue with the asks and the small events, never two on a day
-- [ ] A corner or house keeps its own small history on its page
+### Session 4, v320: 200 stories of the street (BUILT, 29 December 2026; `tools/tests/v320.js`)
+- [x] 40 on corners taken or lost
+- [x] 60 on places taken: trap house, safe house, warehouse, lab, farm
+- [x] 50 on kills, 50 on abductions
+- [x] Only after it really happened, with the real people, street, goods and gang; never a child in it
+- [x] 70 once in a game, 130 again after a year or more; another order every game
+- [x] Size by our name (`scale316`), loot only from what was there
+- [x] One queue with the asks and the small events, never two on a day
+- [x] A corner or house keeps its own small history on its page
 
 ### Session 5, v321: the last pictures, and a family tree for everybody in every city (added 29 December 2026)
 

@@ -1,0 +1,137 @@
+# 50 stories on an abduction: taken (30), let go (8), ransom (7), found by the police (5). Never pain on the screen: what people do in such a room
+a01|2|take||r1|{Y} Asked for a Second Blanket|{v} has been in {b} since last night, and so far {y} has asked for one thing only. It was a blanket. Now {y} asks for a second one, politely, as in a hotel. {n} does not know what the rules are for blankets. Nobody has ever asked before. Down there it really is cold.
+>GIVE {u} THE BLANKET|15|y2|{Y} says thank you, sleeps, and in the morning {y} is easier to talk to.
+>ONE IS ENOUGH|0|f1|{Y} says nothing more, and neither does the room.
+a02|2|take|gang|g-1|They Think {Y} Ran Away|{o} are looking for {v}, but not here. They think that {y} left with the money and a woman from Reno. {n} heard it in a taxi. They have already cursed {u} at the table and given {w} chair to somebody else. {v} does not know that yet. It is quite a thing to be missing and not to be missed.
+>TELL {u}|0|j1 l1|{Y} is quiet for an hour, and then {y} begins to talk by {q}.
+>FEED THE RUMOUR|100|h-3 c1|A postcard from Reno reaches them on Friday, and nobody searches any more.
+a03|2|take|two|l1 x1|You Said You Had the Keys|{n} and {2} stand in front of {b} at three in the morning with {v} in the back and no key. It hangs on the hook at home, says {2}, on the good hook. From the boot somebody knocks, not angrily, more as a question. A light goes on across the road. {n} looks at the window next to the door. It is a very small window, and {2} is the smaller one.
+a04|2|take||y1|{Y} Won at Cards|{v} plays cards with the guard, because nights are long in {b}. {Y} has won eleven times. The guard owes {u} forty dollars, a watch and an answer to a question. {n} comes in and sees that {v} is the only one in the room who is smiling. That is not how it should be. The cards, by the way, are ours.
+>PLAY ONE HAND YOURSELF|0|r2 j1|You win, or {y} lets you win, and then {y} tells you something that nobody asked for.
+>TAKE AWAY THE CARDS|0|f1|{Y} shuffles in the air with empty hands, and the guard finds that much worse.
+a05|1|take||h1 j1|{Y} Hums the Address|{v} had a hood on the whole way, and still {y} knows where {y} is. {Y} hums a song about it, very softly: two rails, a bridge, a smell of bread. It is the way to {b}, and there is no mistake in it. {n} hears it through the door and gets cold hands. {Y} used to drive a taxi, says {v}, for sixteen years. {Y} did not mean it as a threat.
+>MOVE {u} TONIGHT|250|h-3 c1|This time they drive in circles for two hours, and at the end there is a cow standing there.
+>ASK WHAT ELSE A DRIVER KNOWS|0|j2|Who gets in where, who pays for whom, and which door is never locked: it takes until the morning.
+a06|2|take|gang|g-1 c1|There Is Something in the Shoe|{n} found it only on the second day, because {v} walks strangely. In the left shoe of {v} lies a folded paper. It is a list of {o}: names, days and a small cross behind some of them. {V} says that it is for the laundry. No laundry in the world has a cross behind a name. {n} smooths it out under the lamp.
+>COPY IT AND PUT IT BACK|0|j2|{Y} never notices, and we know which days are crosses.
+>ASK {u} ABOUT THE CROSSES|0|j1 f1|{Y} looks at {n}, at the paper and at the door, and starts with the first one.
+a07|2|take||h1|The Dog Won't Stop Looking|The dog of the neighbour has been sitting in front of the cellar window of {b} since yesterday. It does not bark. It only looks, with its head at an angle. The neighbour has called it four times. {n} says that it smells the sausages. There are no sausages in there, and the dog knows it too.
+>NOW THERE ARE SAUSAGES|20|h-2|The dog is right after all, and its world is in order again.
+>CLOSE THE WINDOW UP|80|h-2|The dog sits there for another day and then goes to look at something else.
+a08|1|take||y2|{Y} Has the Rings|{v} asks what day it is. {n} tells {u}. Then {y} says that {y} has a wedding tomorrow, not {w} own, a friend's. {Y} has the rings in {w} coat. {n} goes to look, and it is true: there are two rings in a blue box. It is a very small box in a very large mess.
+>BRING THE RINGS TO THE CHURCH|0|y3 r2|They lie on the altar in the morning, and the bride thinks that it is a miracle.
+>IT CAN WAIT|0|f1 y-1|They get married with two curtain rings, and tell it for the rest of their lives.
+a09|2|take|two|l1|Somebody Called Me Sir|{v} says sir to {2} and it does something to {2}. Nobody has ever called {2} that. {2} stands up straighter now and brings the soup with a napkin. {n} watches it for two days. The third time there is a flower on the tray. {n} thinks that it is time to have a word.
+>CHANGE THE GUARD|0|x1 c1|The new one is called sir as well, and does not even look up.
+>LET {2} STAY|0|l2 j1|{v} tells {2} more than {y} would ever tell a hard man.
+a10|2|take|gang|r1|They Want Proof|{o} have sent word: they want to know that {v} is alive. {n} has thought of a newspaper and a picture. Everybody has seen that in a film. {v} says that {y} looks terrible in pictures. {Y} would rather say something that only they can know. {n} is not sure who is leading this conversation.
+>LET {u} SAY ONE SENTENCE|0|g2 y1|It is about a goat and a birthday, and on the other side somebody starts to cry.
+>THE NEWSPAPER, LIKE EVERYBODY|2|f1|{v} holds it upside down, and we only notice when it is already on its way.
+a11|2|take||x1|{Y} Won't Stop Talking|The problem with {v} is not that {y} says nothing. {Y} has been talking since they shut the door. {Y} talks about {w} knee, about the price of tires, about a film with a train. The guard has put cotton wool in his ears. {n} has written down nine pages, and there is nothing in them. On page seven, however, there is a harbour.
+>READ PAGE SEVEN AGAIN|0|j1 x1|A boat, a Wednesday, a man with a limp: it was there all the time.
+>TWO MORE GUARDS FROM TOMORROW|300|l1|They take turns, an hour each, and nobody has to be a hero.
+a12|1|take|gang|g-2 f1|We Took the Wrong Brother|{n} is looking at the papers of {v} and then at {v}. The first name is wrong. There are two of them, it turns out, and they look very much alike. {V} has known it since the first minute. {Y} says that {w} brother would have done the same for {u}. {n} puts down the papers and needs a chair.
+>LET THIS ONE SLEEP, THINK LATER|0|y1 j1|In the morning {y} offers to carry a message, and it is a better idea than any of ours.
+>A BROTHER IS A BROTHER|0|f2|{Y} shrugs, and says that {w} mother always mixed them up as well.
+a13|2|take||c1|The Clock Down There Is Wrong|In the cellar of {b} hangs a clock, and it is two hours fast. {n} did that. Whoever is hungry at the wrong time gets confused, and whoever is confused makes mistakes. {v} looked at it for a long time today. Then {y} said that it must be about ten past four. It was exactly ten past four.
+>TAKE THE CLOCK DOWN|0|x1|There is only a nail there now, and {v} says good night to it.
+>ASK HOW {y} DOES IT|0|j1 r1|{Y} counts the trains, {y} has done it all {w} life, and {y} also knows what is on them.
+a14|2|take|two|l2|Soup for Three|{n} has cooked for the first time in {s} life, because somebody has to. There is {v} down there, there is {2} on the stairs, and there is one pot. It is much too salty. All three of them eat the same soup from the same kind of bowl. For ten minutes nobody is guarding anybody. Then {n} collects the spoons and counts them.
+a15|1|take||h2|The Watch Told Them|{n} threw the phone of {v} into the canal, and did well. But {v} has a watch, and the watch is also a phone. It says so itself, in a friendly voice, at half past seven. "You have reached your steps for today," it says. Everybody in {b} looks at {w} arm. It has been talking to somebody the whole time.
+>PUT IT ON A TRUCK TO NEVADA|40|h-4|It walks forty thousand steps that week, all of them through the desert.
+>THE HAMMER|0|h-1 f1|It wishes them a good night first.
+a16|2|take|off|h2|Lunch at the Mayor's, One O'Clock|{v} is not just anybody. There is a table with a white cloth, and at one o'clock somebody will look at the empty chair. {n} knows that and has been looking at the clock since eleven. A gangster can be gone for a week. A man with a calendar can be gone for an hour. The secretary has already called twice.
+>LET {u} CALL IN SICK|0|h-3|{Y} coughs very well, better than you would think, and the soup is served without {u}.
+>FASTER QUESTIONS|0|j2 h1|Until two o'clock we hear more than in a whole year of dinners.
+a17|2|take||r1 l1|Where Were You Until Six?|{n} comes home from {b} at six in the morning, and somebody in the kitchen would like to know where {e} has been. {E} smells of cellar. It is the third night. {n} says that it is a leak, a large one. The face across the table has known plumbers. You can hear it all on the telephone, because {n} called you and has not hung up.
+>EXPLAIN IT YOURSELF|0|l3 o2|You say that {n} is a hero of the water pipes, and nobody believes you, but there is breakfast.
+>SEND {n} HOME AT NIGHT|200|l2|Another one takes the nights, and {n} smells of soap again.
+a18|1|take|gang|g1 y2|On the Left Behind the Mirror|{v} has not said anything for a day, and now {y} says something: it is the heart. The pills are at home, in the cabinet behind the mirror, on the left. {n} thinks that it is a trick. It is what everybody would say. But the lips of {v} have a colour that {n} does not like. The doctor of the parish is eighty and does not ask anything.
+>GET THE PILLS|0|y3 g2|They lie on the left behind the mirror, as {y} said, and {n} waters the plant as well.
+>WAKE THE OLD DOCTOR|200|y2 h-1|He listens to the chest, looks at the wall and says that he has seen nothing but a heart.
+a19|2|take||x1|One Knot Too Clever|{n} has learned a new knot from a sailor. Nobody can open it, and unfortunately nobody means nobody. {v} has been laughing for ten minutes. {n} has a knife in one hand and a drawing of the knot in the other. {v} says that you have to pull the left end, not the right one. {Y} was in the navy.
+>PULL THE LEFT ONE|0|l1 y1|It opens like a ribbon, and {y} shows {n} another one, a better one.
+>THE KNIFE|0|f1|It was a good rope, and {n} has thrown away the drawing.
+a20|2|take|gang|j1 g-2|Somebody Offers More|A man from {o} would like to have {v}, but not back. He would like {v} to stay where {y} is, for good. He sits across from {n} and turns a sugar cube around. He says that it would be a favour, and that he would pay for it. So they are not all friends over there. {n} looks at the sugar cube.
+>TELL {v} WHO CAME|0|j2 y1|{Y} turns pale, and then {y} tells us everything about the man with the sugar.
+>SEND HIM AWAY|0|y2 r1|He drinks up and leaves, and now we know somebody who is afraid of us.
+a21|2|take||h1|The Landlord Wants to Show the Cellar|A man rings at {b} and would like to see the cellar. There is damp in the whole street, he says, and he has a device. {n} stands in the door and fills it completely. From below comes a cough. That is the boiler, says {n}. The man holds up the device, and the needle moves.
+>SHOW HIM THE OTHER CELLAR|0|h-1 c1|There is one next door, it is as damp as a sponge, and he is happy.
+>BUY THE DEVICE FROM HIM|300|h-2|He gets three times the price, and he has a train to catch anyway.
+a22|1|take||y1 l1|The Guard Learned to Read|{v} saw that the guard was holding the newspaper and only looking at the pictures. Neither of them said anything about it. On the third evening {y} read the first line aloud, as if to {q}. On the ninth evening the guard read it back. {n} was standing in the door and did not make a sound. It was about the weather.
+>LET IT GO ON|0|y3 l2|On the last evening the guard reads out a whole page, and his voice hardly shakes.
+>THEY ARE GETTING TOO CLOSE|0|x1|There is another guard now, and the old one takes the newspaper home with him.
+a23|2|take|two|l1 h1|There's a Party Upstairs|Today of all days somebody in the family of {2} has a birthday, and {b} was the only place with enough chairs. There are thirty people upstairs. {v} is downstairs. {n} walks up and down with a tray and with sweat on the forehead. Somebody has turned up the music, and {n} loves that somebody. Then the cake is cut, and an aunt asks who the other plate is for.
+>SEND THE PLATE DOWN|0|y1 r1|{v} says that it is the best cake {y} has had in years, and hums along with the song.
+>MOVE THE WHOLE PARTY|400|h-2 l1|Thirty people carry thirty chairs to the park, and it becomes the best birthday ever.
+a24|2|take|gang|f2 g-1|They Doubled Their Guards|Since {v} is with us, nobody at {o} goes out alone. They go to the toilet in twos, says somebody who sweeps there. The boss has three cars and never says which one he will take. That costs them a lot of money and even more sleep. We only have one {v}. In their heads we have all of them.
+a25|1|take||c1 r1|{Y} Says {Y} Knows You|{v} says that {y} knows you. Not from the papers, from before. There was a kitchen, a yellow table and a man with a harmonica. {n} tells it to you, half as a joke. The harmonica was real. You have not thought of that kitchen for years.
+>GO DOWN AND SIT WITH {u}|0|j1 y2|You talk until the bottle is empty, and at the end it is harder than before.
+>{y} HAS READ IT SOMEWHERE|0|f1|You say no to {n}, and at night you hear the harmonica.
+a26|2|take||x1 l-1|I Fell Asleep, Boss|{n} says it without anybody having asked: "I fell asleep." It was only ten minutes, perhaps twenty. {v} was still sitting there when {n} woke up. {Y} had put a coat over {n}. The key was lying on the floor between them, and neither of them has touched it since. {n} does not know what to do with that.
+>SAY THANKS FOR THE COAT|0|y2 j1|You ask {v} why, and {y} says that the door was not the way out.
+>TWO MEN PER NIGHT|300|x1 c1|From now on one of them sleeps and the other one does not, and the key hangs on a neck.
+a27|1|take|gang|r1|An Envelope With a Tooth of Garlic|A letter from {o} lies on the step, and in it there is one clove of garlic. {n} turns it over and over. Is it a threat, or is it a recipe? {n} would like to answer it with an onion. In the end somebody asks {v}. {Y} looks at it, and for the first time {y} smiles: it means that they are ready to talk.
+>SEND TWO CLOVES BACK|1|g3 y1|That means yes, and nobody would ever have found it in a book.
+>LET THEM WAIT|0|f2|They send a whole string of garlic the next day, and that means please.
+a28|1|take||$300 c1|A Bet on the Prisoner|On the street you can bet on how long {v} will stay gone. {n} heard about it at the barber's. There is a board, with numbers, and the numbers are quite good. {v} hears about it too, and asks how high the ten days are. {Y} would like to put something on it. {Y} has, after all, inside information.
+>PLACE THE BET FOR {u}|100|$900 r1|{Y} wins, takes half of it with {u} and calls it the only good week of the year.
+>CLOSE THE BOARD|0|f2 h-1|The barber wipes it clean with a towel, and nobody has ever seen a board.
+a29|2|take||h-1|Everybody Was at Church|{v} was taken on a Sunday between ten and eleven. It is the best hour of the week, {n} says, because the whole street is singing. Nobody saw a car. There was one person who was not at church, though, and that was the sacristan's brother. He was sitting on the steps, because he does not believe. He took his hat off when the car drove by.
+>TAKE HIM TO LUNCH|60|h-2 r1|He orders fish, says that he saw a very fine funeral car, and winks.
+>LEAVE HIM ON HIS STEPS|0|h1|He sits there every Sunday, and every Sunday he takes off his hat to {n}.
+a30|2|take|two|l1|We Practised the Voice|The call has to be made today, and nobody wants to make it. {n} sounds like {n}. {2} has tried it with a cloth over the phone and sounds like {2} with a cloth. They practise in the kitchen: deeper, slower, not so friendly. {v} hears it through the floor and calls up that the second one was better. They go with the second one.
+a31|2|let||r1|{Y} Said Goodbye to Everyone|{v} may go. {Y} stands in the hall of {b} with {w} coat on and does not leave. First {y} shakes hands with the guard. Then with the second guard, and then {y} asks where the cook is. {n} holds the hood in {s} hand and does not know how to say it. It was, says {v}, not the worst week of the year.
+a32|1|let||y2 r1|{Y} Came Back for the Hat|{v} was free for one hour and then there was a knock. {Y} stood there again, out of breath, in front of a door that {y} should never have found. {Y} had forgotten {w} hat. {n} forgot to be angry. It is a good hat. Behind {n} three men with their mouths open are standing in the hall.
+>GIVE BACK THE HAT AND MOVE|600|h-3|{Y} lifts it and goes, and the same night we change houses.
+>GIVE BACK THE HAT|0|y2 r1|{Y} puts it on, looks at the house number and says that {y} is very bad with numbers.
+a33|2|let|gang|g3 y1|They Sent Our Blanket Back|{v} went home with one of our blankets over {w} shoulders. Today it came back, washed, ironed and tied with string. {o} have put a bottle of oil on top. There is no word with it. {n} says that it is from {w} mother, only mothers tie like that. The blanket smells better than all of us.
+>KEEP IT FOR THE NEXT ONE|0|y1|It lies in the closet of {b}, and somehow nobody wants to use it.
+>SEND THE BOTTLE BACK FULL OF WINE|50|g3 r1|After that it goes back and forth for a year, and it has never once been empty.
+a34|2|let||h2|{Y} Is Telling It at the Bar|{v} is free and {y} is telling it. At the bar, at the counter, with both hands. In {w} story there were ten of us, and the food was bad. {n} is only offended about the food. The name of the street has not come up so far. But the evening is long, and the glasses are small.
+>SIT DOWN NEXT TO {u}|0|f2 h-2|{n} orders two, says nothing, and the story ends with the weather.
+>PAY FOR THE TAXI HOME|30|h-1 y1|{Y} waves from the window, and by tomorrow {y} has only dreamt it.
+a35|1|let||l1 j1|{Y} Wants to Work for Us|{v} was let go on Monday, and on Thursday {y} is standing at the door in a clean shirt. {Y} has thought about it. Nobody at home had noticed that {y} was gone. Here somebody had asked every morning if {y} had slept. {Y} can drive, {y} can count, and {y} knows our cellar. {n} looks at you as if this were a test.
+>GIVE {u} SMALL WORK|300|j2 r1|{Y} sweeps, {y} drives, and {y} tells us one thing a week that is worth more than the wage.
+>SEND {u} HOME KINDLY|0|y2|{Y} understands it, and leaves {w} telephone number, just in case.
+a36|2|let|two|l1|I Almost Miss {u}|{b} is quiet since {v} is gone. {2} still puts out one bowl too many. {n} has found a pack of cards with a mark on the ace, and now it is clear why. On the wall somebody has drawn a very good portrait of {2}, with a crown. Nobody wants to say it aloud. {2} takes the bowl back to the shelf.
+a37|2|let|gang|g2 r1|{Y} Kept {w} Word|{v} promised that {y} would say nothing, and everybody promises that. {o} asked {u} for two days. They asked nicely and then less nicely. {Y} said that {y} had fallen asleep on a boat. {n} knows it from somebody who stood in the room. There is somebody over there now who has suffered for us.
+>SEND {u} SOMETHING|400|y3 g2|It is a fishing rod, for the boat, and {y} understands it at once.
+>REMEMBER IT|0|y1 r1|{n} writes it down, in the book in which debts of honour stand.
+a38|1|let||h1 y1|The Trip Was Too Short|They let {v} out of the car at the edge of {d}, in the dark, with the hood in {w} hand. {n} drove off, turned three corners and stopped at a red light. Somebody knocks on the window. It is {v}. {Y} asks if they are driving to the station by any chance. There is no bus at this hour.
+>OPEN THE DOOR|0|y3 r1|Nobody says a word until the station, and then {y} says thanks and means it.
+>TWENTY DOLLARS FOR A TAXI|20|r1|{Y} takes it through the gap in the window and waves until the light turns green.
+a39|2|ran||r1 c1|They Paid in Small Notes|The bag for {v} is here, and it is heavy because everything in it is small. Fives, tens, a sock full of coins. {n} has been counting since midnight and lost count twice. Somebody collected this from door to door. There is a list with it, with names and sums, like after a storm. The last line says: from the church, eleven dollars.
+>SEND THE ELEVEN BACK|11|y3 r2|It lies in the collecting box on Sunday, in an envelope with "found" on it.
+>COUNT IT AND SAY NOTHING|0|f1|It is all there, to the cent, and {n} puts away the list face down.
+a40|1|ran||$700|They Paid Too Much|{n} has counted the money for {v} three times, and it is too much. Either somebody over there cannot count, or somebody has put in {w} own savings on top. {n} thinks that it is the second one. Right at the bottom lies an envelope with a flower on it. It is not our mistake. But nobody at the table is reaching for it.
+>SEND BACK WHAT IS TOO MUCH|300|y4 r3|They have never heard of such a thing, and it goes round {d} for months.
+>MONEY IS MONEY|0|$600 f1|It goes into the bag with the rest, and the flower stays on the table.
+a41|2|ran|gang|g1 c1|Who Carried the Bag?|The man whom {o} sent with the money for {v} was very young and very wet. It was raining, and nobody had told him about the second bench. He sat there on the wrong bench for an hour with a fortune on his knees. {n} watched it from the car. In the end {n} honked and pointed. He said thank you.
+a42|2|ran||l1 h-1|It Went Like a Swiss Train|The bag was there at nine, {v} was there at nine past nine. Nobody ran and nobody shouted. {n} had drawn it on a napkin and it went like the napkin. On the way back nobody spoke, because everybody was waiting for the mistake. There was none. {n} has kept the napkin, and {e} looks at it like a medal.
+>GIVE EACH OF THEM A SHARE|600|l4|They buy strange things for it: a sofa, a saxophone and a goat.
+>A HANDSHAKE FOR ALL|0|l1 r1|It is a long one, and {n} does not wash {s} hand that evening.
+a43|2|ran|gang|g-1 j1|{Y} Knows the Price Now|{v} asks how much it was. {n} does not want to say it, and then {e} does. {V} is silent for a while. Two years ago, {y} says, they paid more than that for a horse. {Y} looks at the car that is waiting for {u} across the road. {Y} is not in a hurry any more.
+>SAY THAT YOU'D HAVE PAID MORE|0|j2 g1|{Y} looks at you for a long time, and in a month {y} will call.
+>WISH {u} GOOD LUCK|0|y1|{Y} crosses the road slowly, like somebody who is still counting.
+a44|1|ran||h1 $500|There's a Ring in the Bag|Between the notes for {v} lies a wedding ring. Somebody had no more money and put in what was left. {n} holds it up to the lamp, and there is a date on the inside. It is thirty-one years old. {n} says that it is worth five hundred. Nobody asks {n} how {e} knows that.
+>GIVE IT TO {v} TO TAKE HOME|0|y4 r1|{v} closes {w} hand around it and cannot say anything, and {n} looks at the ceiling.
+>IT WAS IN THE BAG|0|f2 y-1|It lies in the safe, and whoever opens the safe looks at it.
+a45|1|ran|two|c1 x1|The Bag Had a Bell On It|{2} hears it before {n} does: something in the bag for {v} is ringing. It is a tiny bell, sewn into the lining. Somebody over there is clever, or somebody loves cats. If you walk with the bag, all of {d} knows where you are. {2} holds the bag still, like a sleeping animal. The bridge is four blocks away.
+>TIE THE BELL TO A CAT|0|h-2 r1|Two men follow a very quick cat through half the city.
+>CUT IT OUT AND KEEP IT|0|c1 l1|It hangs at our door now, and it rings whenever a friend comes in.
+a46|2|found||h2 l-1|We Have to Leave Tonight|They have found {v}, and now everybody knows what {b} is. {n} puts what {e} can carry into three bags. There is no time to be sad about a house. The coffee is still warm, and somebody turns off the stove, as you do. On the stairs {n} goes back once more. {E} had forgotten to lock up.
+>CLEANERS, THIS MINUTE|700|h-4|When they come with the lamps, it smells of lemon, and there is not one hair.
+>LEAVE EVERYTHING|0|h1 x1|Nobody was caught, and that evening nobody asks for more.
+a47|2|found||h1 y1|{Y} Didn't Give a Name|{v} was with the police for six hours. {Y} told them about the cold, the soup and the clock that was wrong. When they asked who it was, {y} looked at {w} hands. It was dark, {y} said. {n} knows for certain that it was not dark. Nobody can say why {y} did that.
+>FIND A WAY TO SAY THANKS|300|y3 h-2|{W} car has four new tires one morning, and {y} walks around it twice and nods.
+>MAKE SURE THAT IT STAYS DARK|0|f3|Somebody asks {u} the time at the bus stop, very politely, three days in a row.
+a48|1|found|two|l1 c1|I Said I Was the Plumber|When they came for {v}, {2} was standing in the middle of the hall. There were nine policemen and there was one toolbox. "It's the pipe," said {2}. They let {2} pass, and one of them even held the door. {2} walked four blocks with a toolbox that was not {2}'s. Now {2} has {n}'s jacket on and cannot stop laughing.
+>ASK FOR THE STORY AGAIN|0|l2 r1|By midnight there were twenty policemen, and {2} repaired the pipe as well.
+>TELL {2} TO LEAVE TOWN FOR A WEEK|250|h-3|{2} goes to an uncle in Fresno, and there really is a pipe there.
+a49|2|found|gang|g-2 f1|They Clapped at the Door|Forty people of {o} stood in front of the police station when {v} came out. They clapped. {n} stood at the back, behind a newspaper, and saw it all. {v} saw {n} as well. {Y} stopped for a moment, and forty heads turned to see what {y} was looking at. Then {y} put on {w} hat and walked on.
+>LEAVE A BOTTLE AT {w} TABLE|80|y2 g2|{Y} pours a glass for everybody, looks at the label and does not say who it is from.
+>LET {u} KNOW THAT WE SAW IT|0|f2|{Y} finds the newspaper on {w} step, folded open at the page with {w} picture.
+a50|1|found||h1 r1|The House Is Famous Now|{b} is on television. A woman with a microphone stands in front of the door and walks backwards very well. Neighbours who never saw us describe us, and we all have beards. {n} watches it on the couch and shouts at the screen. A man has already asked whether you can visit the cellar. He would pay.
+>SELL HIM THE STORY, NOT THE CELLAR|0|$800 h-1|He writes a book in which everything is wrong, and it sells quite well.
+>PAINT THE DOOR ANOTHER COLOUR|45|h-2|It is green now, and the woman with the microphone cannot find the house.
