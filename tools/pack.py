@@ -1,5 +1,5 @@
 """Build the download zip: GOLDEN_GLOBE.html + the images folder (the painted maps).
-Usage: python3 tools/pack.py   ->  dist/GoldenGlobe.zip"""
+Usage: python3 tools/pack.py   ->  dist/GoldenGlobe.zip (and two halves when it is above 500 MB)"""
 import os, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "dist", "GoldenGlobe.zip")
@@ -24,6 +24,15 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
             z.write(full, "GoldenGlobe/" + os.path.relpath(full, ROOT))
     z.writestr("GoldenGlobe/README.txt", README)
 print(OUT, os.path.getsize(OUT))
+# Session 123: a file above 500 MB cannot be sent, so there are also two halves; both unzip into the same GoldenGlobe folder.
+if os.path.getsize(OUT) > 500 * 1024 * 1024:
+    with zipfile.ZipFile(OUT) as z:
+        parts = [zipfile.ZipFile(OUT[:-4] + "_%d_of_2.zip" % k, "w", zipfile.ZIP_STORED) for k in (1, 2)]
+        for n in z.namelist():
+            parts[1 if "/images/people/" in n else 0].writestr(n, z.read(n))
+        for q in parts:
+            q.close()
+            print(q.filename, os.path.getsize(q.filename))
 # Session 71: the two files every chat carries must stay short (CLAUDE.md is loaded into every step).
 for name, cap, where in (("CLAUDE.md", 24000, "a version's code map goes into docs/CODE_MAP.md"),
                          ("HANDOVER.md", 24000, "older states go into docs/HANDOVER_ARCHIVE.md, answered points into docs/OPEN_POINTS.md")):
