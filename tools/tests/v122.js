@@ -317,7 +317,7 @@ T(/EXPERIENCE/.test(r.tip||"")&&/Potential/.test(r.tip||""),"the calculator in t
 T(r.fits&&r.over<=2,"the person page still fits");
 await shot(p,'xp1a');
 // alerts: LATER button and nobody free
-await p.evaluate(()=>{document.querySelector("#modal").classList.remove("on");STK32.length=0;renderAlerts();});await p.waitForTimeout(400);
+await p.evaluate(()=>{document.querySelector("#modal").classList.remove("on");STK32.length=0;NC64.k="";/* a fresh list: an alert that comes in after the click is a new one */renderAlerts();});await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const L=needs64().slice(0,V64.max);return {row:L.map(x=>x.id+":"+cls117(x)),btn:!!document.querySelector("#need64 #aw122")};});
 if(r.btn){await p.click('#need64 #aw122');await p.waitForTimeout(500);const r2=await p.evaluate(()=>({row:needs64().slice(0,V64.max).map(x=>x.id+":"+cls117(x)),desk:Object.keys(v117Fix(G).v117.desk).length,btn:!!document.querySelector("#need64 #aw122")}));T(r2.row.every(x=>/:p$/.test(x))&&r2.desk>=2&&!r2.btn,"LATER puts away everything that can wait in one click");}
 else T(r.row.filter(x=>!/:p$/.test(x)).length<2,"no LATER button with fewer than two that can wait");
