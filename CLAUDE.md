@@ -6,7 +6,7 @@ A single-file HTML game: from a small-time hustler in South Los Angeles to a glo
 
 ## First thing every request
 
-**The first message of a new chat** opens with the reminder (golden rule 18): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?"*.
+**The first message of a new chat** opens with the reminder (golden rule 18): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?"*, then the church (golden rule 36, cities in `docs/CHURCHES.md`): *"Shall we make a new church with a new family in an open city? Which city?"*.
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat.
 1. Read **`HANDOVER.md`**.
