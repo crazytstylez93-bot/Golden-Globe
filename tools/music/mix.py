@@ -7,14 +7,14 @@ def aw(x):
     A=(12194**2*f2*f2)/((f2+20.6**2)*np.sqrt((f2+107.7**2)*(f2+737.9**2))*(f2+12194**2)+1e-9)*1.2589
     A=np.sqrt(A)                                                                    # half-way: loud music is heard flatter
     return np.sqrt((np.fft.irfft(X*A,len(x))**2).mean())
-hooks=[a for a,k in S['secs'] if k=='Hook'];a=int(hooks[1]*sr);b=a+int(8*4*60/S['bpm']*sr)
+hooks=[a for a,k in S['secs'] if k=='Hook'];a=int(hooks[1]*sr);b=a+int(8*S['bar']*sr)
 P={g:np.fromfile(f'{o}.{g}.f32',np.float32).reshape(-1,2).astype(float) for g in TGT if os.path.exists(f'{o}.{g}.f32')}
 ref=aw(P['lead'][a:b]);m=0;gs={}
 for g,x in P.items():
     k=1 if TGT[g] is None else ref*10**(TGT[g]/20)/aw(x[a:b])
-    if g=='fx': k=ref/.16
+    if g=='fx': k=min(ref/.16,1e3)
     if g=='back':
-        n=int(hooks[0]*sr);q=int(4*sr);want=ref*10**(-6/20);now=aw(x[int(.15*sr):q])*k;up=min(5,max(1,want/now));e=np.ones(len(x));e[:n]=up;r=int(.4*sr);e[n-r:n]=np.linspace(up,1,r);x=x*e[:,None]
+        n=int(S['secs'][1][0]*sr);q=int(min(4,S['secs'][1][0])*sr);want=ref*10**(-2/20);now=aw(x[int(.15*sr):q])*k;up=min(10,max(1,want/now));e=np.ones(len(x));e[:n]=up;r=int(.4*sr);e[n-r:n]=np.linspace(up,1,r);x=x*e[:,None]
     gs[g]=float(round(20*np.log10(k),1));m=m+x*k
 
 F=np.fft.rfftfreq(len(m),1/sr);H=1+.8/(1+(3500/np.maximum(F,1))**2);H*=1/(1+(30/np.maximum(F,1))**4)   # a little air, no rumble

@@ -2,9 +2,10 @@ const fs=require('fs'),{chromium}=require('playwright'),{song}=require('./writer
 // node render.js <style> <seed> <out>  then  python3 mix.py <out>  (needs numpy, ffmpeg)  and  python3 check.py <out>
 const H=fs.readFileSync(__dirname+'/../../GOLDEN_GLOBE.html','utf8'),a0=H.indexOf('>',H.indexOf('id="ggs321c"'))+1,G=JSON.parse(H.slice(a0,H.indexOf('</script>',a0)));
 const [,,id,seed,out]=process.argv,S=song(id,+seed);
-const page=async({S,smp})=>{const sr=44100,L=Math.ceil(sr*S.len),B={};const dec=new OfflineAudioContext(1,1,sr);
+const page=async({S,smp})=>{const sr=44100,W=24,B={},ALL=S.ev,TAIL=5;const dec=new OfflineAudioContext(1,1,sr);
  for(const i in smp){B[i]={};await Promise.all(Object.keys(smp[i]).map(async k=>B[i][k]=await dec.decodeAudioData(Uint8Array.from(atob(smp[i][k]),c=>c.charCodeAt(0)).buffer)))}
- const stems={};
+ const stems={};const LT=Math.ceil(sr*S.len),OUT={};
+ for(let w0=0;w0<S.len;w0+=W){const LEN=Math.min(W+TAIL,S.len-w0),L=Math.ceil(sr*LEN);S={...S,ev:ALL.filter(e=>e.t>=w0&&e.t<w0+W).map(e=>({...e,t:e.t-w0}))};
  await Promise.all(['kick','drums','bass','back','pad','lead','fx'].map(async G0=>{const g=G0==='kick'?'drums':G0,E=S.ev.filter(e=>e.g===g&&(g!=='drums'||(e.i==='kick')===(G0==='kick')));if(!E.length)return;
   const ac=new OfflineAudioContext(2,L,sr),bus=ac.createGain(),duck=ac.createGain();let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647*2-1;
   const nb=ac.createBuffer(1,sr*2,sr);{const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd()}
@@ -33,8 +34,8 @@ const page=async({S,smp})=>{const sr=44100,L=Math.ceil(sr*S.len),B={};const dec=
    // winds and strings speak late: skip into the sample until it sounds
    const d=src.buffer.getChannelData(0);let pk=0,j=0;for(let i=0;i<sr*.3;i+=4)pk=Math.max(pk,Math.abs(d[i]));while(Math.abs(d[j])<pk*(g==='pad'?.05:.3))j++;const off=Math.max(0,j/sr-.012);
    const e2=t+Math.min(e.d,2.9);o.gain.setValueAtTime(0,t);o.gain.linearRampToValueAtTime(e.v,t+.006);o.gain.setValueAtTime(e.v,e2);o.gain.exponentialRampToValueAtTime(.001,e2+(g==='bass'?.05:.14));src.start(t,off);src.stop(e2+.16)}
-  const b=await ac.startRendering(),f=new Float32Array(L*2),x=b.getChannelData(0),y=b.getChannelData(1);for(let i=0;i<L;i++){f[2*i]=x[i];f[2*i+1]=y[i]}
-  const u=new Uint8Array(f.buffer);let z='';for(let i=0;i<u.length;i+=32768)z+=String.fromCharCode(...u.subarray(i,i+32768));stems[G0]=btoa(z)}));
+  const b=await ac.startRendering(),x=b.getChannelData(0),y=b.getChannelData(1),o0=Math.round(w0*sr),f=OUT[G0]??=new Float32Array(LT*2);for(let i=0;i<L&&o0+i<LT;i++){f[2*(o0+i)]+=x[i];f[2*(o0+i)+1]+=y[i]}}));}
+ for(const G0 in OUT){const u=new Uint8Array(OUT[G0].buffer);let z='';for(let i=0;i<u.length;i+=32768)z+=String.fromCharCode(...u.subarray(i,i+32768));stems[G0]=btoa(z)}
  return stems};
 (async()=>{const br=await chromium.launch(),p=await br.newPage(),need=[...new Set(S.ev.map(e=>e.i==='hey'?'choir_aahs':e.i))].filter(i=>G[i]);const smp={drum:G.drum};need.forEach(i=>smp[i]=G[i]);
  const st=await p.evaluate(page,{S,smp});for(const g in st)fs.writeFileSync(`${out}.${g}.f32`,Buffer.from(st[g],'base64'));fs.writeFileSync(out+'.json',JSON.stringify(S));await br.close()})();

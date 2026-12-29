@@ -14,18 +14,18 @@ Research of 2026-12-29. The game is not changed by it.
 
 ## The numbers
 
-| In 8 bars | Hits: middle half | Hits: average | The game's engine | New writer |
-|---|---|---|---|---|
-| The next note is the same note | 20-42% | 31% | 15% | 36% |
-| Jumps of more than a third | 7-17% | 13% | 26% | 7% |
-| Highest to lowest note (semitones) | 9-13 | 11 | 9 | 8 |
-| Notes in a bar | 4.1-6.3 | 5.5 | 4.3 | 5.0 |
-| Notes off the beat | 47-65% | 54% | 37% | 54% |
-| Silence | 11-26% | 19% | 13% | 6% |
-| A bar repeats an earlier rhythm | 20-50% | 37% | 88% | 77% |
-| A bar repeats exactly | 9-38% | 25% | 86% | 48% |
-| Strong or long notes inside the chord | 57-78% | 67% | 44% | 100% |
-| Chords in a bar | 1-1.8 | 1.5 | always 1 | always 1 |
+| In 8 bars | Hits: middle half | Hits: average | The game's engine | Writer, round 1 | Writer, round 2 |
+|---|---|---|---|---| --- |
+| The next note is the same note | 20-42% | 31% | 15% | 36% | 32% |
+| Jumps of more than a third | 7-17% | 13% | 26% | 7% | 12% |
+| Highest to lowest note (semitones) | 9-13 | 11 | 9 | 8 | 11 |
+| Notes in a bar | 4.1-6.3 | 5.5 | 4.3 | 5.0 | 4.6 |
+| Notes off the beat | 47-65% | 54% | 37% | 54% | 52% |
+| Silence | 11-26% | 19% | 13% | 6% | 16% |
+| A bar repeats an earlier rhythm | 20-50% | 37% | 88% | 77% | 57% |
+| A bar repeats exactly | 9-38% | 25% | 86% | 48% | 39% |
+| Strong or long notes inside the chord | 57-78% | 67% | 44% | 100% | 72% |
+| Chords in a bar | 1-1.8 | 1.5 | always 1 | always 1 | 1.3 |
 
 ## The songs and what matters
 
@@ -99,12 +99,8 @@ Research of 2026-12-29. The game is not changed by it.
 
 1. Blinding Lights The Weeknd 5.74B; 2. Shape of You Ed Sheeran 5.25B; 3. Starboy The Weeknd, Daft Punk 4.94B; 4. As It Was Harry Styles 4.77B; 5. Die With A Smile Lady Gaga (feat. Bruno Mars) 4.25B; 6. Perfect Ed Sheeran 4.24B; 7. Yellow Coldplay 4.15B; 8. Say You Won't Let Go James Arthur 3.78B; 9. Viva La Vida Coldplay 3.67B; 10. Photograph Ed Sheeran 3.66B; 11. Someone You Loved Lewis Capaldi 4.54B; 12. I Wanna Be Yours Arctic Monkeys 4.2B; 13. Counting Stars OneRepublic 3.79B; 14. In the End Linkin Park 3.53B; 15. Bohemian Rhapsody Queen 3.38B; 16. Hotel California - 2013 Remaster Eagles 2.44B; 17. Something in the Orange Zach Bryan 1.73B; 18. Tennessee Whiskey Chris Stapleton 1.65B; 19. Last Night Morgan Wallen 1.61B; 20. I Remember Everything (feat. Kacey Musgraves) Zach Bryan (feat. Kacey Musgraves) 1.59B.
 
-## What to change in the writer, in this order
+## What round 2 of the writer does with it (2026-12-29)
 
-1. Vary the hook: repeat the rhythm in about half the bars instead of three quarters, change the ending of the second half.
-2. Let about a third of the strong notes lean off the chord and land on it afterwards.
-3. Leave 10-20% silence, and let another instrument answer there.
-4. Wider range and one real jump in every hook.
-5. Chords that sometimes change twice in a bar.
-6. A pre-chorus, a bridge and a form per genre (montuno, drop, corrido).
-7. 3/4 or 6/8 for corridos.
+Done in `tools/music/writer.js`: melodies live in the key and the chords move under them, so some notes lean; four phrase plans in which the rhythm comes back in about half the bars; real gaps, answered by another instrument; one or two jumps a phrase; bars with two chords; three chord loops a hook; pre-chorus, bridge and a song form per style; key and speed vary a little with the seed; a corrido in 3/4 in a major key. The aims stand in `AIM`.
+
+Still open: a style for trap, reggaeton, Afrobeats, Latin, R&B and house; a voice; drums that vary more; more measured corridos, reggaeton, Afrobeats and Spanglish songs.
