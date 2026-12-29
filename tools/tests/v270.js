@@ -4,7 +4,7 @@ const {boot}=require('/home/user/Golden-Globe/tools/tests/pops111.js');
 let ok=0,bad=0,r;const T=(c,m)=>{if(c){ok++;console.log("  ✔",m);}else{bad++;console.log("  ✘",m,"·",JSON.stringify(r).slice(0,1200));}};
 (async()=>{const {b,p,errs}=await boot(+process.env.H||1331);const wait=ms=>p.waitForTimeout(ms);p.on("console",m=>{if(m.type()==="warning"&&/v270|v269/.test(m.text()))errs.push(m.text());});
 const close=()=>p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;const t=$("#tip");if(t)t.style.display="none";});
-const pay=async sel=>{await p.click(sel);await p.waitForSelector("#deal72.on");const t=await p.evaluate(()=>document.querySelector("#deal72").innerText);await p.click("#deal72 [data-d72='ok']");await wait(350);return t;};
+const pay=async sel=>{await p.evaluate(s=>{const f=()=>{const e=document.querySelector(s);return !e||e.getClientRects().length;};for(let i=0;i<9&&!f();i++){const b=[...document.querySelectorAll("#modal .pg71 button")].filter(x=>x.offsetWidth&&!x.disabled).pop();if(!b)break;b.click();}},sel);await p.click(sel);await p.waitForSelector("#deal72.on");const t=await p.evaluate(()=>document.querySelector("#deal72").innerText);await p.click("#deal72 [data-d72='ok']");await wait(350);return t;};
 await p.evaluate(()=>{G.cash=9e6;G.dirty=6e6;const B=W2.bribes.filter(b=>b.scope==="c:Los Angeles");window.HI=B.find(b=>b.role==="chief");window.MA=B.find(b=>b.role==="mayor");window.LO=W2.bribes.find(b=>b.rk===2&&b.scope==="d:sla");window.JU=B.find(b=>b.role==="judge");[HI,MA,LO,JU].forEach(b=>{b.honest=false;delete (G.honest||{})[b.id];G.met[b.n]=1;});have271=()=>99;});
 console.log("1. The support window");
 await p.evaluate(()=>sup270(HI.n));await wait(700);

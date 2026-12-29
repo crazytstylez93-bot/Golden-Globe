@@ -23,6 +23,9 @@ r=[await c.evaluate(()=>document.querySelector("#modal.on .pl94p").dataset.t94),
 const f=await up(()=>p.click('#tabs button[data-tab="fin"]',{modifiers:["Control"]}),"finances");
 r=[await at(f),await at(p)];T(r[0][0]==="fin"&&r[1][0]==="missions","Ctrl and a click on a tab opens it, this tab stays where it is");
 
+const cv=[];for(const t of ["circle","under","fin"]){await p.evaluate(t=>{$("#modal").classList.remove("on");showTab(t);},t);await p.waitForTimeout(300);const n=(await p.$$(".view.page.on .lc-header .sub button")).length;for(let i=0;i<n;i++){const B=await (await p.$$(".view.page.on .lc-header .sub button"))[i].boundingBox();if(!B)continue;await p.mouse.move(B.x+B.width/2,B.y+B.height/2);await p.waitForTimeout(40);const w=await p.evaluate(([x,y])=>{const u=document.elementFromPoint(x,y),m=document.querySelector(".in312"),q=m&&m.getBoundingClientRect();return [!!(u&&u.closest(".in312")),!!q&&document.elementFromPoint(q.left+q.width/2,q.top+q.height/2)===m];},[B.x+B.width/2,B.y+B.height/2]);if(w[0]||!w[1])cv.push(t+" "+i);}}
+T(!cv.length,"the small mark never covers the middle of a tab, and nothing covers the mark"+(cv.length?" · "+cv.join(", "):""));await p.evaluate(()=>manage("missions","Heists"));
+
 console.log("2. one game: what happens in one tab counts in all");
 r=await a.evaluate(()=>{const T=HSBY92[document.querySelector("#modal.on .pl94p").dataset.t94];buyBuilding("trow","sla");G.dirty-=1111;return [G.dirty,G.own.length];});
 r=[r,await p.evaluate(()=>[G.dirty,G.own.length]),await f.evaluate(()=>[G.dirty,G.own.length])];T(r[0].join()===r[1].join()&&r[1].join()===r[2].join(),"a house bought in the job tab stands in the game and in the finances");
