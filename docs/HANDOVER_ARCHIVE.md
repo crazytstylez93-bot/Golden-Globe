@@ -2,6 +2,11 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## v321b, v321c (moved here with v323)
+
+**v321c: the record player (`docs/MUSIC_ENGINE.md`):** a click on any record plays that song; music engine and instruments (7 MB, `#ggs321c`, never print it) stand in the file.
+**v321b: the first hour from his brief (`docs/INTRO_PLAN.md`):** a new game opens with six steps of real jobs and buys up to $500,000, then The Family Table, where Luis buys Nonna's chair for $215,000; until then the three shops pay him nothing. INCOME, COSTS and TOTAL as three boxes in every building file, the rest of a shop as small boxes. Tests skip the intro (`gg-in321` = 0 in `steady.js`).
+
 ## v303, v304 (moved here with v307)
 
 **v304 — the FLIP windows alive:** moving light, paintings, a scale, sounds, a wax seal.

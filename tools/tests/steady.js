@@ -19,7 +19,7 @@
 // 7. A BUTTON IN A DROP-DOWN (Session 123, v280). Filter rows became drop-downs. When a test clicks a button that stands in a closed list, the list is
 //    opened first with a real click on its own button, as a player does; then the test's click goes on as it was.
 // 9. HIDDEN FILES (Session 123, v322). A new file is a secret until somebody of ours hears of it. The older tests open files and look at them at once,
-//    so there every file is known from the start ("gg-hd322" = "0"). v322.js and audit30 play it as it is.
+//    so there every file is known from the start ("gg-hd322" = "0"). v322.js, v323.js and audit30 play it as it is.
 // 8. A GREAT NAME (Session 123, v316). What people ask of us grows with our name (V316.sc). The older tests below check the full prices, so there the scale stands at 1.
 const FULL = /v(165|207|213|216|223|225|226|227|308)\.js$/.test(process.argv[1] || "");
 const HID = /(v32[2-9]\w?|audit30)\.js$/.test(process.argv[1] || "");

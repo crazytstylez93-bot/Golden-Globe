@@ -121,13 +121,13 @@ His words while it was built: "Dead people have a skull on the lower right". Bui
 - [x] More that leads to a case
 - [x] Why it grew this week, and who may talk
 
-### Session 7, v323: cases, how we fight them, and fair rewards (`docs/CASES_PLAN.md` 5, 7, 8, 9, 10, 11)
-- [ ] Ways to work on a witness, a paper, a phone, a detective, a judge
-- [ ] A plea sends somebody inside
-- [ ] Respect, Image and Fear for winning people, turned round when it comes out
-- [ ] Support by rank, so a large sum does more than a dinner
-- [ ] The payroll leaves a slow trail, with a warning
-- [ ] Old files get lost, quiet months cool the police down
+### Session 7, v323: cases, how we fight them, and fair rewards (`docs/CASES_PLAN.md` 5, 7, 8, 9, 10, 11) (BUILT, 29 December 2026; `tools/tests/v323.js`)
+- [x] Ways to work on a witness, a paper, a phone, a detective, a judge
+- [x] A plea sends somebody inside
+- [x] Respect, Image and Fear for winning people, turned round when it comes out
+- [x] Support by rank, so a large sum does more than a dinner
+- [x] The payroll leaves a slow trail, with a warning
+- [x] Old files get lost, quiet months cool the police down
 
 ## 1. What the check found (measured, two labels of four artists, seven years)
 
