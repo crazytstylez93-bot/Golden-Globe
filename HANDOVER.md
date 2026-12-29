@@ -4,7 +4,7 @@
 
 ## Where we are
 
-**v324 (newest):** his new music engine (name 60 s, icon 15 s), the six intro pictures.
+**v325 (newest):** a song has a theme, the manager takes three of five from the artist's own; Rocco is 52; 134 parish portraits. v324: his music engine (name 60 s, icon 15 s).
 
 **v323: cases, how we fight them:** 🧰 WORK ON THE FILE (every witness, paper, phone, detective, judge: three ways with chance, price, what a miss costs), a plea sends somebody inside, winning people brings Respect, Image, Fear, Legal name and turns round when it comes out, the trail of the payroll in our books, a warning before somebody talks, old files lost, quiet months.
 
@@ -29,7 +29,7 @@
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
-1. **All gang portraits and pop-up pictures are in** (v321). Prompts are ready for **the parish families** (`docs/parish_prompts/`, start with `00_START_HERE.md`): 168 people in Los Angeles, 3,438 elsewhere; no picture yet.
+1. **All gang portraits and pop-up pictures are in** (v321). Prompts are ready for **the parish families** (`docs/parish_prompts/`, start with `00_START_HERE.md`): 168 people in Los Angeles (134 pictures are in, 34 to come), 3,438 elsewhere.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
 4. **The combat system in two sessions is complete** (v262, v263; `docs/COMBAT_PLAN.md`). 
@@ -49,8 +49,7 @@
 
 - [ ] **v323:** all numbers are [PROPOSED]: the ways and their prices, the plea, the trail of the payroll, old files.
 - [ ] **v322:** all numbers are [PROPOSED]: who hears how much, the prices of protection, how many files stay away.
-- [ ] **v324:** he has to listen: do the styles sound right? A quality bonus for a song on the artist's own theme: yes or no?
-- [ ] **v321b:** after the chair the shops can still be sold for more than it cost: right?
+- [ ] **v324, v325:** he has to listen: do the styles sound right? The numbers of the themes are [PROPOSED].
 - [ ] **v321:** Nonna's late husband is Calogero Virelli (our name); Rocco is 57 and Nonna 72; Paolo, 54, is the "eldest son": right?
 - [ ] **v318 to v320:** numbers [PROPOSED]: the price of old records, the chance of a feud, how often a story comes.
 - [ ] **v305, v306:** the colours of the nine kinds, the strength of the light and the ten beats are ours: too much, too little?
@@ -126,7 +125,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the three reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27) and "Shall we make a new church with a new family in an open city? Which city?" (golden rule 36; the open cities stand in `docs/CHURCHES.md`)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v313. The next version is v325. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v313. The next version is v326. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
