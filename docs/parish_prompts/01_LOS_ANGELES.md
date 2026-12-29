@@ -29,8 +29,8 @@ From Bari, Apulia; in Los Angeles since 1966. Family thing in every picture: a s
 
 | No | Name | Age | Generation | Family tie | Job | File |
 |---:|---|---:|---|---|---|---|
-| P0015 | Luigi Serra | 79 | Grandparents | husband of Rosa Serra | retired | `luigi_serra.webp` |
-| P0016 | Rosa Serra | 72 | Grandparents | wife of Luigi Serra | retired | `rosa_serra.webp` |
+| P0015 | Luigi Serra | 83 | Grandparents | husband of Rosa Serra | retired | `luigi_serra.webp` |
+| P0016 | Rosa Serra | 81 | Grandparents | wife of Luigi Serra | retired | `rosa_serra.webp` |
 | P0017 | Theresa Serra | 61 | Parents | daughter of Luigi Serra and Rosa Serra, married to Gabriel Costa | — | `theresa_serra.webp` |
 | P0018 | Gabriel Costa | 63 | Parents | married to Theresa Serra | — | `gabriel_costa.webp` |
 | P0019 | Marco Serra | 52 | Parents | son of Luigi Serra and Rosa Serra, married to Elena Ramírez | — | `marco_serra.webp` |
@@ -49,7 +49,7 @@ From Bari, Apulia; in Los Angeles since 1948. Family thing in every picture: a t
 | No | Name | Age | Generation | Family tie | Job | File |
 |---:|---|---:|---|---|---|---|
 | P0028 | Raffaele Gallo | 83 | Grandparents | husband of Rita Gallo | retired | `raffaele_gallo.webp` |
-| P0029 | Rita Gallo | 74 | Grandparents | wife of Raffaele Gallo | retired | `rita_gallo.webp` |
+| P0029 | Rita Gallo | 77 | Grandparents | wife of Raffaele Gallo | retired | `rita_gallo.webp` |
 | P0030 | Anna Gallo | 59 | Parents | daughter of Raffaele Gallo and Rita Gallo, married to Thomas Becker | — | `anna_gallo.webp` |
 | P0031 | Thomas Becker | 57 | Parents | married to Anna Gallo | — | `thomas_becker.webp` |
 | P0032 | Joseph Gallo | 58 | Parents | son of Raffaele Gallo and Rita Gallo, married to Teresa Wójcik | — | `joseph_gallo.webp` |
@@ -105,7 +105,7 @@ From Reggio Calabria, Calabria; in Los Angeles since 1965. Family thing in every
 
 | No | Name | Age | Generation | Family tie | Job | File |
 |---:|---|---:|---|---|---|---|
-| P0067 | Rocco Gentile | 78 | Grandparents | husband of Teresa Gentile | retired | `rocco_gentile.webp` |
+| P0067 | Rocco Gentile | 80 | Grandparents | husband of Teresa Gentile | retired | `rocco_gentile.webp` |
 | P0068 | Teresa Gentile | 81 | Grandparents | wife of Rocco Gentile | retired | `teresa_gentile.webp` |
 | P0069 | Steven Gentile | 60 | Parents | son of Rocco Gentile and Teresa Gentile, married to Ingrid Becker | — | `steven_gentile.webp` |
 | P0070 | Ingrid Becker | 58 | Parents | married to Steven Gentile | — | `ingrid_becker.webp` |
@@ -120,7 +120,7 @@ From Chieti, Abruzzo; in Los Angeles since 1957. Family thing in every picture: 
 
 | No | Name | Age | Generation | Family tie | Job | File |
 |---:|---|---:|---|---|---|---|
-| P0076 | Angelo Lombardi | 76 | Grandparents | husband of Anna Lombardi | retired | `angelo_lombardi.webp` |
+| P0076 | Angelo Lombardi | 81 | Grandparents | husband of Anna Lombardi | retired | `angelo_lombardi.webp` |
 | P0077 | Anna Lombardi | 85 | Grandparents | wife of Angelo Lombardi | retired | `anna_lombardi.webp` |
 | P0078 | Dominic Lombardi | 48 | Parents | son of Angelo Lombardi and Anna Lombardi, married to Ingrid Becker Jr. | — | `dominic_lombardi.webp` |
 | P0079 | Ingrid Becker Jr. | 49 | Parents | married to Dominic Lombardi | — | `ingrid_becker_jr.webp` |
@@ -136,7 +136,7 @@ From Treviso, Veneto; in Los Angeles since 1952. Family thing in every picture: 
 | No | Name | Age | Generation | Family tie | Job | File |
 |---:|---|---:|---|---|---|---|
 | P0085 | Francesco Leone | 83 | Grandparents | husband of Giuseppina Leone | retired | `francesco_leone.webp` |
-| P0086 | Giuseppina Leone | 73 | Grandparents | wife of Francesco Leone | retired | `giuseppina_leone.webp` |
+| P0086 | Giuseppina Leone | 77 | Grandparents | wife of Francesco Leone | retired | `giuseppina_leone.webp` |
 | P0087 | Daniela Leone | 59 | Parents | daughter of Francesco Leone and Giuseppina Leone, married to Thomas De Luca | — | `daniela_leone.webp` |
 | P0088 | Thomas De Luca | 57 | Parents | married to Daniela Leone | — | `thomas_de_luca.webp` |
 | P0089 | Paul Leone | 50 | Parents | son of Francesco Leone and Giuseppina Leone, married to Conceição Oliveira | — | `paul_leone.webp` |
@@ -153,8 +153,8 @@ From Frosinone, Lazio; in Los Angeles since 1964. Family thing in every picture:
 
 | No | Name | Age | Generation | Family tie | Job | File |
 |---:|---|---:|---|---|---|---|
-| P0097 | Carmine Vitale | 77 | Grandparents | husband of Antonietta Vitale | retired | `carmine_vitale.webp` |
-| P0098 | Antonietta Vitale | 79 | Grandparents | wife of Carmine Vitale | retired | `antonietta_vitale.webp` |
+| P0097 | Carmine Vitale | 83 | Grandparents | husband of Antonietta Vitale | retired | `carmine_vitale.webp` |
+| P0098 | Antonietta Vitale | 81 | Grandparents | wife of Carmine Vitale | retired | `antonietta_vitale.webp` |
 | P0099 | Nicole Vitale | 63 | Parents | daughter of Carmine Vitale and Antonietta Vitale, married to Mark Ramírez | — | `nicole_vitale.webp` |
 | P0100 | Mark Ramírez | 65 | Parents | married to Nicole Vitale | — | `mark_ramirez.webp` |
 | P0101 | Matthew Vitale | 62 | Parents | son of Carmine Vitale and Antonietta Vitale, married to Graça Costa | — | `matthew_vitale.webp` |
@@ -174,8 +174,8 @@ From Chieti, Abruzzo; in Los Angeles since 1969. Family thing in every picture: 
 
 | No | Name | Age | Generation | Family tie | Job | File |
 |---:|---|---:|---|---|---|---|
-| P0112 | Rocco Barbieri | 76 | Grandparents | husband of Teresa Barbieri | retired | `rocco_barbieri.webp` |
-| P0113 | Teresa Barbieri | 73 | Grandparents | wife of Rocco Barbieri | retired | `teresa_barbieri.webp` |
+| P0112 | Rocco Barbieri | 81 | Grandparents | husband of Teresa Barbieri | retired | `rocco_barbieri.webp` |
+| P0113 | Teresa Barbieri | 79 | Grandparents | wife of Rocco Barbieri | retired | `teresa_barbieri.webp` |
 | P0114 | Christopher Barbieri | 44 | Parents | son of Rocco Barbieri and Teresa Barbieri, married to Maricel Reyes | — | `christopher_barbieri.webp` |
 | P0115 | Maricel Reyes | 43 | Parents | married to Christopher Barbieri | — | `maricel_reyes.webp` |
 | P0116 | Chiara Barbieri | 61 | Parents | daughter of Rocco Barbieri and Teresa Barbieri, married to Thomas Hernández | — | `chiara_barbieri.webp` |
@@ -190,7 +190,7 @@ From Potenza, Basilicata; in Los Angeles since 1948. Family thing in every pictu
 | No | Name | Age | Generation | Family tie | Job | File |
 |---:|---|---:|---|---|---|---|
 | P0121 | Francesco Giordano | 89 | Grandparents | husband of Assunta Giordano | retired | `francesco_giordano.webp` |
-| P0122 | Assunta Giordano | 73 | Grandparents | wife of Francesco Giordano | retired | `assunta_giordano.webp` |
+| P0122 | Assunta Giordano | 80 | Grandparents | wife of Francesco Giordano | retired | `assunta_giordano.webp` |
 | P0123 | Anna Giordano | 51 | Parents | daughter of Francesco Giordano and Assunta Giordano, married to Peter Ferreira | — | `anna_giordano.webp` |
 | P0124 | Peter Ferreira | 50 | Parents | married to Anna Giordano | — | `peter_ferreira.webp` |
 | P0125 | Paul Giordano | 62 | Parents | son of Francesco Giordano and Assunta Giordano, married to Bridget Kelly | — | `paul_giordano.webp` |
@@ -229,7 +229,7 @@ From Avellino, Campania; in Los Angeles since 1968. Family thing in every pictur
 | No | Name | Age | Generation | Family tie | Job | File |
 |---:|---|---:|---|---|---|---|
 | P0148 | Raffaele Martinelli | 85 | Grandparents | husband of Lucia Martinelli | retired | `raffaele_martinelli.webp` |
-| P0149 | Lucia Martinelli | 78 | Grandparents | wife of Raffaele Martinelli | retired | `lucia_martinelli.webp` |
+| P0149 | Lucia Martinelli | 80 | Grandparents | wife of Raffaele Martinelli | retired | `lucia_martinelli.webp` |
 | P0150 | Isabella Martinelli | 51 | Parents | daughter of Raffaele Martinelli and Lucia Martinelli, married to Gabriel Martinelli | — | `isabella_martinelli.webp` |
 | P0151 | Gabriel Martinelli | 51 | Parents | married to Isabella Martinelli | — | `gabriel_martinelli.webp` |
 | P0152 | Joseph Martinelli | 62 | Parents | son of Raffaele Martinelli and Lucia Martinelli, married to Fátima Costa | — | `joseph_martinelli.webp` |
@@ -491,7 +491,7 @@ File: `luigi_serra.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Luigi Serra, 79, man, born in Bari, Apulia; retired. Lives in Los Angeles; husband of Rosa Serra. The Serra family, Ascension Church.
+WHO: Luigi Serra, 83, man, born in Bari, Apulia; retired. Lives in Los Angeles; husband of Rosa Serra. The Serra family, Ascension Church.
 FACE: soft square face with a dimple in the chin; thin arched brows; large round amber eyes; a nose that leans slightly to the left; a wide mouth with deep corners; light skin. No scars.
 EXPRESSION: an open laugh about to start.
 HAIR: buzz-cut iron-grey hair; a full beard.
@@ -507,7 +507,7 @@ File: `rosa_serra.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Rosa Serra, 72, woman, born in Bari, Apulia; retired. Lives in Los Angeles; wife of Luigi Serra. The Serra family, Ascension Church.
+WHO: Rosa Serra, 81, woman, born in Bari, Apulia; retired. Lives in Los Angeles; wife of Luigi Serra. The Serra family, Ascension Church.
 FACE: oval face with high cheekbones; short sparse brows; clear, very open hazel eyes; a short straight nose; a full lower lip; olive skin. No scars.
 EXPRESSION: serious, listening.
 HAIR: grey hair pinned in a bun.
@@ -717,7 +717,7 @@ File: `rita_gallo.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Rita Gallo, 74, woman, born in Bari, Apulia; retired. Lives in Los Angeles; wife of Raffaele Gallo. The Gallo family, Ascension Church.
+WHO: Rita Gallo, 77, woman, born in Bari, Apulia; retired. Lives in Los Angeles; wife of Raffaele Gallo. The Gallo family, Ascension Church.
 FACE: square face with a wide jaw; thin arched brows; close-set near-black eyes; a nose with a small bump on the bridge; a wide mouth with deep corners; tan skin. No scars.
 EXPRESSION: calm and attentive.
 HAIR: silver-white hair pinned in a bun.
@@ -1331,7 +1331,7 @@ File: `rocco_gentile.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Rocco Gentile, 78, man, born in Reggio Calabria, Calabria; retired. Lives in Los Angeles; husband of Teresa Gentile. The Gentile family, St. Vincent de Paul.
+WHO: Rocco Gentile, 80, man, born in Reggio Calabria, Calabria; retired. Lives in Los Angeles; husband of Teresa Gentile. The Gentile family, St. Vincent de Paul.
 FACE: short face with a strong chin; bushy brows that almost meet; small deep-set near-black eyes; a nose that leans slightly to the left; a crooked mouth, one corner higher; light skin, round glasses. No scars.
 EXPRESSION: a warm small smile, mouth closed.
 HAIR: short iron-grey hair; a few days of stubble.
@@ -1477,7 +1477,7 @@ File: `angelo_lombardi.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Angelo Lombardi, 76, man, born in Chieti, Abruzzo; retired. Lives in Los Angeles; husband of Anna Lombardi. The Lombardi family, St. Vincent de Paul.
+WHO: Angelo Lombardi, 81, man, born in Chieti, Abruzzo; retired. Lives in Los Angeles; husband of Anna Lombardi. The Lombardi family, St. Vincent de Paul.
 FACE: soft square face with a dimple in the chin; angled brows, higher on one side; wide-set green eyes; a fleshy nose with wide nostrils; a full lower lip; olive skin. No scars.
 EXPRESSION: tired after a long day but kind.
 HAIR: buzz-cut silver-white hair; clean-shaven.
@@ -1639,7 +1639,7 @@ File: `giuseppina_leone.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Giuseppina Leone, 73, woman, born in Treviso, Veneto; retired. Lives in Los Angeles; wife of Francesco Leone. The Leone family, St. Vincent de Paul.
+WHO: Giuseppina Leone, 77, woman, born in Treviso, Veneto; retired. Lives in Los Angeles; wife of Francesco Leone. The Leone family, St. Vincent de Paul.
 FACE: diamond-shaped face, narrow at brow and jaw; thick straight brows; big tired grey-blue eyes with soft bags; a broad nose with a round tip; a small neat mouth; tan skin. No scars.
 EXPRESSION: shy, eyes almost at the camera.
 HAIR: grey hair pinned in a bun.
@@ -1817,7 +1817,7 @@ File: `carmine_vitale.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Carmine Vitale, 77, man, born in Frosinone, Lazio; retired. Lives in Los Angeles; husband of Antonietta Vitale. The Vitale family, La Placita.
+WHO: Carmine Vitale, 83, man, born in Frosinone, Lazio; retired. Lives in Los Angeles; husband of Antonietta Vitale. The Vitale family, La Placita.
 FACE: heart-shaped face with a small pointed chin; thin arched brows; close-set amber eyes; a narrow nose with a sharp tip; a crooked mouth, one corner higher; olive skin, round glasses. No scars.
 EXPRESSION: proud, chin a little raised.
 HAIR: shaved head; a few days of stubble.
@@ -1833,7 +1833,7 @@ File: `antonietta_vitale.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Antonietta Vitale, 79, woman, born in Frosinone, Lazio; retired. Lives in Los Angeles; wife of Carmine Vitale. The Vitale family, La Placita.
+WHO: Antonietta Vitale, 81, woman, born in Frosinone, Lazio; retired. Lives in Los Angeles; wife of Carmine Vitale. The Vitale family, La Placita.
 FACE: broad face with low flat cheekbones; angled brows, higher on one side; slightly upturned green eyes; a long thin nose; a full lower lip; light skin, round glasses. No scars.
 EXPRESSION: serious, listening.
 HAIR: bob-cut iron-grey hair.
@@ -2059,7 +2059,7 @@ File: `rocco_barbieri.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Rocco Barbieri, 76, man, born in Chieti, Abruzzo; retired. Lives in Los Angeles; husband of Teresa Barbieri. The Barbieri family, La Placita.
+WHO: Rocco Barbieri, 81, man, born in Chieti, Abruzzo; retired. Lives in Los Angeles; husband of Teresa Barbieri. The Barbieri family, La Placita.
 FACE: long narrow face with a high forehead; long soft brows; close-set hazel eyes; a strong nose, wide at the root; thin lips; light skin. No scars.
 EXPRESSION: a warm small smile, mouth closed.
 HAIR: shaved head; a goatee.
@@ -2075,7 +2075,7 @@ File: `teresa_barbieri.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Teresa Barbieri, 73, woman, born in Chieti, Abruzzo; retired. Lives in Los Angeles; wife of Rocco Barbieri. The Barbieri family, La Placita.
+WHO: Teresa Barbieri, 79, woman, born in Chieti, Abruzzo; retired. Lives in Los Angeles; wife of Rocco Barbieri. The Barbieri family, La Placita.
 FACE: soft square face with a dimple in the chin; bushy brows that almost meet; heavy-lidded grey-blue eyes; a long thin nose; thin lips; olive skin. No scars.
 EXPRESSION: thoughtful, looking past the camera.
 HAIR: bob-cut silver-white hair.
@@ -2221,7 +2221,7 @@ File: `assunta_giordano.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Assunta Giordano, 73, woman, born in Potenza, Basilicata; retired. Lives in Los Angeles; wife of Francesco Giordano. The Giordano family, La Placita.
+WHO: Assunta Giordano, 80, woman, born in Potenza, Basilicata; retired. Lives in Los Angeles; wife of Francesco Giordano. The Giordano family, La Placita.
 FACE: broad face with low flat cheekbones; thin arched brows; clear, very open green eyes; a small upturned nose; soft lips with fine lines around them; tan skin. No scars.
 EXPRESSION: calm and attentive.
 HAIR: bob-cut grey hair.
@@ -2657,7 +2657,7 @@ File: `lucia_martinelli.webp`
 
 ```text
 Create ONE portrait for my fictional game "Golden Globe". Upright 5:6 (final size 1000 × 1200). Realistic, finely detailed cinematic oil painting, like a still from an expensive new series, set in 2026: real skin, warm light, deep shadow, espresso brown, bordeaux red and antique gold.
-WHO: Lucia Martinelli, 78, woman, born in Avellino, Campania; retired. Lives in Los Angeles; wife of Raffaele Martinelli. The Martinelli family, Cathedral of Our Lady of the Angels.
+WHO: Lucia Martinelli, 80, woman, born in Avellino, Campania; retired. Lives in Los Angeles; wife of Raffaele Martinelli. The Martinelli family, Cathedral of Our Lady of the Angels.
 FACE: long narrow face with a high forehead; angled brows, higher on one side; narrow and lively near-black eyes; a nose with a small bump on the bridge; a small neat mouth; olive skin. No scars.
 EXPRESSION: shy, eyes almost at the camera.
 HAIR: bob-cut grey hair.

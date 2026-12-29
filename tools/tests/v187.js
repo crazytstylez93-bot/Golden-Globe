@@ -25,6 +25,6 @@ T(r.tail==="story_home1_1,kind_story,mood_night"&&r.other==="story_blub"&&r.q0==
 r=await p.evaluate(async()=>{const show=()=>{document.querySelector('#modal').classList.remove('on');G.home19=G.home19||{lvl:0,ev:{}};G.home19.ev=G.home19.ev||{};homeEvent(2);const A=document.querySelector('#modal .pop .art');return A?(A.dataset.lb181||""):"none";};
  const before=show();const keep=HAVE181.story_home_2;HAVE181.story_home_2=1;const with_=show();HAVE181.story_home_2=keep;if(keep===undefined)delete HAVE181.story_home_2;const pop=!!document.querySelector('#modal.on .pop');document.querySelector('#modal').classList.remove('on');return {before,with_,pop};});
 T(r.pop&&r.with_==="story_home_2","a home event with its picture shows it ("+r.with_+")");
-T(r.before!=="story_home_2"&&r.before!=="none","without it the pop-up shows what it showed before ("+r.before+")");
+T(r.before==="story_home_2","and it stands in the folder (v321: "+r.before+")");
 T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
 console.log("v187: "+ok+" ok, "+bad+" failed");await b.close();process.exit(bad?1:0);})();

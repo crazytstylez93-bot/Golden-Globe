@@ -93,20 +93,23 @@ His rules: something a person says out loud, or one strong word, never adjective
 - [x] One queue with the asks and the small events, never two on a day
 - [x] A corner or house keeps its own small history on its page
 
-### Session 5, v321: the last pictures, and a family tree for everybody in every city (added 29 December 2026)
+### Session 5, v321: the last pictures, and a family tree for everybody in every city (BUILT, 29 December 2026; `tools/tests/v321.js`)
 
 His words: "These are the last gang leader pics and the pop up pics. Implement them later as part after 320 (so 321 ...)" and "i want that all the people in cities outside of la also have family trees (from small to large like we have in la (of course more have small family and ties in italy like grandparents in italy or a parent of the two in italy and family trees can have deceased people also (all over the file)".
 
-The pictures are kept, checked and unused, in `images/incoming_v321/` (move them with `git mv`, the folder goes when it is empty).
+His words while it was built: "Dead people have a skull on the lower right". Built: 558 families, 8,349 people in the trees, 4,911 of them relatives who are no person of the game; 2,306 dead; 223 families with a tie to Italy (14 of Los Angeles counted).
 
-- [ ] The last 203 gang leader portraits (351 to 450, 495 to 555, 556 to 598) into `images/people/`; then `tools/faces.js`, `tools/pictures.py`, `tools/gang_prompts.py`
-- [ ] The 106 pop-up pictures (group 20, 388 to 409) into `images/banners/`, each on its own pop-up
-- [ ] The families of the parish in the 93 open cities outside Los Angeles get a real family tree, from small (a couple, a widow with a son) to large (three generations), like the 14 of Los Angeles
-- [ ] Ties abroad: grandparents in Italy, or one of the two parents in Italy; elsewhere the old country that fits the family
-- [ ] The dead stand in a tree too, with their years, in every tree of the game
-- [ ] Ages that fit, both sides of a tie, nobody renamed (`same25.js` 0), minors only as family
-- [ ] A click on the family opens the tree, a click on a name the person
-- [ ] `docs/CHURCHES.md` and the parish picture prompts written anew where people came in
+- [x] The last 203 gang leader portraits (351 to 450, 495 to 555, 556 to 598) into `images/people/`; then `tools/faces.js`, `tools/pictures.py`, `tools/gang_prompts.py`
+- [x] The 106 pop-up pictures (group 20, 388 to 409) into `images/banners/`, each on its own pop-up
+- [x] The families of the parish in the 93 open cities outside Los Angeles get a real family tree, from small (a couple, a widow with a son) to large (three generations), like the 14 of Los Angeles
+- [x] Ties abroad: grandparents in Italy, or one of the two parents in Italy; elsewhere the old country that fits the family
+- [x] The dead stand in a tree too, with their years, in every tree of the game
+- [x] Ages that fit, both sides of a tie, nobody renamed (`same25.js` 0), minors only as family
+- [x] A click on the family opens the tree, a click on a name the person
+- [x] `docs/CHURCHES.md` and the parish picture prompts written anew where people came in
+
+### In between, v321b: the first hour (`docs/INTRO_PLAN.md`, his brief)
+- [ ] Shop window, buyout, the tutorial in six steps, the picture prompts
 
 ### Session 6, v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md` 1, 2, 3, 4, 6)
 - [ ] Hidden files, heard of through a source

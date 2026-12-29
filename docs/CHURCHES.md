@@ -2,134 +2,136 @@
 
 Written by `tools/parish_prompts.py` from the game; do not edit by hand. For the question of golden rule 36: *"Shall we make a new church with a new family in an open city?"*
 
-**94 open cities, 97 churches.** Los Angeles is the example: 4 churches and 14 families that each have a real family tree. Every other city has 1 church; its families are residents who share a surname, without a family tree.
+**94 open cities, 97 churches.** Los Angeles has 4 churches and 14 families, every other city 1 church and 6 families. Every family has a real family tree since v321 (`tools/trees/`): the parents, the children, the ones by marriage, the dead with their years, and the old home; 223 of them have a tie to Italy.
+
+A family stands here as: surname (members in the parish of everybody in the tree, the dead counted; old home).
 
 ## North America and the Caribbean
 
-| City | Country | Churches | Families (people) |
+| City | Country | Churches | Families |
 |---|---|---|---|
-| **Los Angeles** | United States of America | 4: Ascension Church, St. Vincent de Paul, La Placita, Cathedral of Our Lady of the Angels | Caruso (14), Serra (13), Gallo (12), Ferraro (14), Mancini (13), Gentile (9), Lombardi (9), Leone (12), Vitale (15), Barbieri (9), Giordano (14), Mariani (13), Martinelli (11), Marino (10) |
-| San Diego | United States of America | 1: St. Joseph Cathedral | Carter (9), Mendoza (6), Ford (5), Hayes (5), Murphy (5), Price (5) |
-| San Francisco | United States of America | 1: St. Mary of the Assumption | Murphy (5), Doyle (4), Eckhart (4), Fletcher (4), Kondo (4), Newell (4) |
-| Santa Ana (Orange County) | United States of America | 1: Christ Cathedral | Price (7), Carter (6), Fletcher (4), Harcourt (4), Harris (4), Hayes (4) |
-| San Bernardino | United States of America | 1: Our Lady of the Rosary | Carter (9), Doyle (6), Turner (5), Herrera (4), Price (4), Robles (4) |
-| Fresno | United States of America | 1: St. John the Baptist | Price (10), Bennett (7), Fuentes (5), Carter (4), Robinson (4), Tran (4) |
-| San Jose | United States of America | 1: St. Joseph Basilica | Brooks (5), Eckhart (4), Harris (4), Price (4), Almaraz (3), Barboza (3) |
-| Miami | United States of America | 1: Gesù Church | Hayes (12), Bennett (7), Doyle (7), Price (7), Turner (7), Byrne (6) |
-| Detroit | United States of America | 1: Most Blessed Sacrament | Price (6), Bennett (5), Shaw (5), Byrne (4), Carter (4), Doyle (4) |
-| New York City | United States of America | 1: St. Patrick's Cathedral | Carter (12), Price (11), Hayes (9), Walsh (7), Murphy (6), Hughes (5) |
-| Las Vegas | United States of America | 1: Guardian Angel | Ford (6), Walsh (6), Fletcher (5), Price (5), Coleman (4), Johnson (4) |
-| Phoenix | United States of America | 1: St. Mary's Basilica | Murphy (6), Price (4), Shaw (4), Walsh (4), Bennett (3), Carter (3) |
-| Houston | United States of America | 1: Sacred Heart | Price (9), Doyle (8), Hayes (8), Fletcher (7), Murphy (7), Bennett (6) |
-| San Antonio | United States of America | 1: San Fernando | Walsh (6), Turner (5), Doyle (4), Hayes (4), Shaw (4), Carter (3) |
-| Dallas | United States of America | 1: Our Lady of Guadalupe | Price (7), Carter (4), Navarro (4), Washington (4), Bennett (3), Byrne (3) |
-| Austin | United States of America | 1: St. Mary | Price (8), Fletcher (5), Shaw (5), Hayes (4), Hughes (4), Vang (4) |
-| El Paso | United States of America | 1: St. Patrick | Byrne (6), Murphy (5), Hayes (4), Hughes (4), Bennett (3), Carter (3) |
-| Chicago | United States of America | 1: Holy Name | Carter (8), Hayes (8), Hughes (8), Price (7), Doyle (6), Mendoza (6) |
-| Philadelphia | United States of America | 1: Saints Peter and Paul | Doyle (8), Murphy (6), Hayes (5), Castillo (4), Harris (4), Hughes (4) |
-| Cleveland | United States of America | 1: St. John the Evangelist | Hayes (8), Walsh (5), Byrne (4), Carter (4), Fletcher (4), Murphy (4) |
-| Atlanta | United States of America | 1: Christ the King | Shaw (6), Hayes (5), Price (5), Byrne (4), Carter (4), Fletcher (4) |
-| Charlotte | United States of America | 1: St. Patrick | Price (5), Washington (5), Mendoza (4), Robinson (4), Bennett (3), Carter (3) |
-| Homestead | United States of America | 1: Sacred Heart | Geiger (10), Baggett (7), Dykes (7), Godwin (7), Brannon (6), Harrell (6) |
-| Toronto | Canada | 1: St. Michael's | Murphy (7), Byrne (5), Price (5), Shaw (5), Fletcher (4), Hayes (4) |
-| Montreal | Canada | 1: Notre-Dame | Hughes (8), Fletcher (7), Byrne (5), Doyle (5), Price (5), Carter (4) |
-| Vancouver | Canada | 1: Holy Rosary | Price (9), Carter (6), Doyle (5), Fletcher (5), Hughes (5), Byrne (4) |
-| Kingston | Jamaica | 1: Holy Trinity | Hylton (9), Dacres (5), Pinnock (4), Tulloch (4), Beckford (3), Cargill (3) |
-| Tijuana | Mexico | 1: Our Lady of Guadalupe | Cárdenas (6), Herrera (6), Navarro (6), Ortega (5), Salazar (5), Castillo (4) |
-| Mexico City | Mexico | 1: Basilica of Guadalupe | Ortega (19), Mendoza (17), Navarro (13), Ramírez (11), Robles (11), Castillo (10) |
-| Guadalajara | Mexico | 1: Assumption of Mary | Ortega (8), Ibarra (7), Vargas (7), Robles (6), Mendoza (5), Fuentes (4) |
-| Monterrey | Mexico | 1: Our Lady of Monterrey | Robles (6), Herrera (5), Ibarra (5), Ortega (5), Cárdenas (4), Fuentes (4) |
-| Culiacán | Mexico | 1: Our Lady of the Rosary | Aldana (6), Argueta (5), Asencio (4), Barcenas (4), Acedo (3), Agramonte (3) |
-| Morelia | Mexico | 1: Divine Saviour | Canales (8), Carreon (5), Colunga (4), Guillen (4), Carmona (3), Casares (3) |
-| Acapulco | Mexico | 1: Our Lady of Solitude | Abrego (6), Posada (5), Salcedo (5), Tijerina (5), Zarate (5), Alcazar (4) |
-| Ciudad Victoria | Mexico | 1: Our Lady of Refuge | Balcazar (7), Alejo (5), Avelar (5), Alvear (3), Ardila (3), Aristizabal (3) |
-| Guatemala City | Guatemala | 1: Santiago | Morataya (6), Sagastume (5), Zuleta (5), Arriaza (4), Caal (4), Colindres (4) |
-| Pinar del Río | Cuba | 1: San Rosendo | Carballo (7), Castrejon (7), Bobadilla (5), Capetillo (5), Bohorquez (4), Cabello (3) |
-| Santiago de los Caballeros | Dominican Rep. | 1: St. James | Echavarria (6), Esqueda (5), Erazo (4), Estupinan (4), Compean (3), Cubillos (3) |
+| **Los Angeles** | United States of America | 4: Ascension Church, St. Vincent de Paul, La Placita, Cathedral of Our Lady of the Angels | Caruso (14 of 18; Bari, Italy), Serra (13 of 17; Bari, Italy), Gallo (12 of 16; Bari, Italy), Ferraro (14 of 18; Treviso, Italy), Mancini (13 of 17; Potenza, Italy), Gentile (9 of 13; Reggio Calabria, Italy), Lombardi (9 of 13; Chieti, Italy), Leone (12 of 16; Treviso, Italy), Vitale (15 of 19; Frosinone, Italy), Barbieri (9 of 13; Chieti, Italy), Giordano (14 of 18; Potenza, Italy), Mariani (13 of 17; Frosinone, Italy), Martinelli (11 of 15; Avellino, Italy), Marino (10 of 14; Genoa, Italy) |
+| San Diego | United States of America | 1: St. Joseph Cathedral | Carter (9 of 20; Beaumont, Texas), Mendoza (6 of 18; Cosenza, Italy), Ford (5 of 11; Dothan, Alabama), Hayes (5 of 15; Matera, Italy), Murphy (5 of 13; Crotone, Italy), Price (5 of 12; Vicksburg, Mississippi) |
+| San Francisco | United States of America | 1: St. Mary of the Assumption | Murphy (5 of 14; Ennis, Ireland), Doyle (4 of 12; Castlebar, Ireland), Eckhart (4 of 11; Catanzaro, Italy), Fletcher (4 of 8; Augusta, Georgia), Kondo (4 of 12; Crotone, Italy), Newell (4 of 9; Dothan, Alabama) |
+| Santa Ana (Orange County) | United States of America | 1: Christ Cathedral | Price (7 of 16; Beaumont, Texas), Carter (6 of 15; Macon, Georgia), Fletcher (4 of 9; Chieti, Italy), Harcourt (4 of 12; Caserta, Italy), Harris (4 of 14; Crotone, Italy), Hayes (4 of 8; Lucca, Italy) |
+| San Bernardino | United States of America | 1: Our Lady of the Rosary | Carter (9 of 21; Crotone, Italy), Doyle (6 of 14; Westport, Ireland), Turner (5 of 13; Beaumont, Texas), Herrera (4 of 12; Fresnillo, Zacatecas, Mexico), Price (4 of 9; Caltanissetta, Italy), Robles (4 of 8; Iguala, Guerrero, Mexico) |
+| Fresno | United States of America | 1: St. John the Baptist | Price (10 of 23; Vicksburg, Mississippi), Bennett (7 of 21; Messina, Italy), Fuentes (5 of 15; Taranto, Italy), Carter (4 of 8; Beaumont, Texas), Robinson (4 of 12; Natchez, Mississippi), Tran (4 of 9; Trapani, Italy) |
+| San Jose | United States of America | 1: St. Joseph Basilica | Brooks (5 of 13; Rocky Mount, North Carolina), Eckhart (4 of 9; Trier, Germany), Harris (4 of 10; Pine Bluff, Arkansas), Price (4 of 10; Vicksburg, Mississippi), Almaraz (3 of 7; Tehuacán, Puebla, Mexico), Barboza (3 of 9; Benevento, Italy) |
+| Miami | United States of America | 1: Gesù Church | Hayes (12 of 23; L'Aquila, Italy), Bennett (7 of 16; Messina, Italy), Doyle (7 of 17; Salerno, Italy), Price (7 of 19; Natchez, Mississippi), Turner (7 of 19; Treviso, Italy), Byrne (6 of 15; Westport, Ireland) |
+| Detroit | United States of America | 1: Most Blessed Sacrament | Price (6 of 13; Florence, South Carolina), Bennett (5 of 13; Augusta, Georgia), Shaw (5 of 13; Macon, Georgia), Byrne (4 of 8; Matera, Italy), Carter (4 of 5; Monroe, Louisiana), Doyle (4 of 14; Matera, Italy) |
+| New York City | United States of America | 1: St. Patrick's Cathedral | Carter (12 of 27; Lucca, Italy), Price (11 of 26; Rocky Mount, North Carolina), Hayes (9 of 20; Frosinone, Italy), Walsh (7 of 19; Wexford, Ireland), Murphy (6 of 13; Letterkenny, Ireland), Hughes (5 of 15; Taranto, Italy) |
+| Las Vegas | United States of America | 1: Guardian Angel | Ford (6 of 14; Augusta, Georgia), Walsh (6 of 13; Matera, Italy), Fletcher (5 of 16; Lecce, Italy), Price (5 of 13; Pine Bluff, Arkansas), Coleman (4 of 8; Monroe, Louisiana), Johnson (4 of 10; Pine Bluff, Arkansas) |
+| Phoenix | United States of America | 1: St. Mary's Basilica | Murphy (6 of 11; Cork, Ireland), Price (4 of 11; Agrigento, Italy), Shaw (4 of 10; Dothan, Alabama), Walsh (4 of 12; Ragusa, Italy), Bennett (3 of 8; Udine, Italy), Carter (3 of 6; Selma, Alabama) |
+| Houston | United States of America | 1: Sacred Heart | Price (9 of 22; Vicksburg, Mississippi), Doyle (8 of 23; L'Aquila, Italy), Hayes (8 of 18; Tropea, Italy), Fletcher (7 of 18; Selma, Alabama), Murphy (7 of 20; Amalfi, Italy), Bennett (6 of 14; Matera, Italy) |
+| San Antonio | United States of America | 1: San Fernando | Walsh (6 of 18; Tralee, Ireland), Turner (5 of 13; Dothan, Alabama), Doyle (4 of 10; Wexford, Ireland), Hayes (4 of 7; Tropea, Italy), Shaw (4 of 10; Dothan, Alabama), Carter (3 of 6; Vicksburg, Mississippi) |
+| Dallas | United States of America | 1: Our Lady of Guadalupe | Price (7 of 16; Pine Bluff, Arkansas), Carter (4 of 11; Caltanissetta, Italy), Navarro (4 of 9; Iguala, Guerrero, Mexico), Washington (4 of 8; Taranto, Italy), Bennett (3 of 7; Natchez, Mississippi), Byrne (3 of 9; Matera, Italy) |
+| Austin | United States of America | 1: St. Mary | Price (8 of 18; Natchez, Mississippi), Fletcher (5 of 11; Messina, Italy), Shaw (5 of 13; Natchez, Mississippi), Hayes (4 of 9; Catanzaro, Italy), Hughes (4 of 9; Llanelli, Wales), Vang (4 of 13; Lecce, Italy) |
+| El Paso | United States of America | 1: St. Patrick | Byrne (6 of 17; Caltanissetta, Italy), Murphy (5 of 10; Westport, Ireland), Hayes (4 of 9; Wexford, Ireland), Hughes (4 of 7; Merthyr Tydfil, Wales), Bennett (3 of 9; Caserta, Italy), Carter (3 of 8; Beaumont, Texas) |
+| Chicago | United States of America | 1: Holy Name | Carter (8 of 23; Amalfi, Italy), Hayes (8 of 16; Wexford, Ireland), Hughes (8 of 18; Merthyr Tydfil, Wales), Price (7 of 15; Pine Bluff, Arkansas), Doyle (6 of 18; Isernia, Italy), Mendoza (6 of 12; Tepatitlán, Jalisco, Mexico) |
+| Philadelphia | United States of America | 1: Saints Peter and Paul | Doyle (8 of 17; Castlebar, Ireland), Murphy (6 of 16; Wexford, Ireland), Hayes (5 of 13; Enna, Italy), Castillo (4 of 12; Tropea, Italy), Harris (4 of 10; Florence, South Carolina), Hughes (4 of 10; Llanelli, Wales) |
+| Cleveland | United States of America | 1: St. John the Evangelist | Hayes (8 of 19; Cork, Ireland), Walsh (5 of 13; Wexford, Ireland), Byrne (4 of 10; Letterkenny, Ireland), Carter (4 of 12; Agrigento, Italy), Fletcher (4 of 11; Enna, Italy), Murphy (4 of 11; Tralee, Ireland) |
+| Atlanta | United States of America | 1: Christ the King | Shaw (6 of 14; Macon, Georgia), Hayes (5 of 16; Letterkenny, Ireland), Price (5 of 11; Vicksburg, Mississippi), Byrne (4 of 11; Avellino, Italy), Carter (4 of 7; Greenville, Mississippi), Fletcher (4 of 9; Caltanissetta, Italy) |
+| Charlotte | United States of America | 1: St. Patrick | Price (5 of 12; Pine Bluff, Arkansas), Washington (5 of 14; Natchez, Mississippi), Mendoza (4 of 11; Jerez, Zacatecas, Mexico), Robinson (4 of 13; Benevento, Italy), Bennett (3 of 7; L'Aquila, Italy), Carter (3 of 9; Treviso, Italy) |
+| Homestead | United States of America | 1: Sacred Heart | Geiger (10 of 23; Amalfi, Italy), Baggett (7 of 19; Taranto, Italy), Dykes (7 of 17; Waycross, Georgia), Godwin (7 of 16; Bainbridge, Georgia), Brannon (6 of 14; Thomasville, Georgia), Harrell (6 of 14; Agrigento, Italy) |
+| Toronto | Canada | 1: St. Michael's | Murphy (7 of 15; Lecce, Italy), Byrne (5 of 12; Treviso, Italy), Price (5 of 12; Aberystwyth, Wales, Canada), Shaw (5 of 13; Kilmarnock, Scotland, Canada), Fletcher (4 of 12; Lucca, Italy), Hayes (4 of 6; Tralee, Ireland, Canada) |
+| Montreal | Canada | 1: Notre-Dame | Hughes (8 of 20; Crotone, Italy), Fletcher (7 of 19; Tropea, Italy), Byrne (5 of 11; Westport, Ireland, Canada), Doyle (5 of 13; Messina, Italy), Price (5 of 14; Swansea, Wales, Canada), Carter (4 of 10; Lincoln, England, Canada) |
+| Vancouver | Canada | 1: Holy Rosary | Price (9 of 22; Aberystwyth, Wales, Canada), Carter (6 of 16; Norwich, England, Canada), Doyle (5 of 14; Wexford, Ireland, Canada), Fletcher (5 of 14; Hull, England, Canada), Hughes (5 of 11; Aberystwyth, Wales, Canada), Byrne (4 of 14; Bergamo, Italy) |
+| Kingston | Jamaica | 1: Holy Trinity | Hylton (9 of 19; Black River, Jamaica), Dacres (5 of 12; Lucea, Jamaica), Pinnock (4 of 12; Mandeville, Jamaica), Tulloch (4 of 10; Mandeville, Jamaica), Beckford (3 of 10; Ragusa, Italy), Cargill (3 of 5; Port Antonio, Jamaica) |
+| Tijuana | Mexico | 1: Our Lady of Guadalupe | Cárdenas (6 of 12; Zacapu, Michoacán, Mexico), Herrera (6 of 16; Zacapu, Michoacán, Mexico), Navarro (6 of 16; Dolores Hidalgo, Guanajuato, Mexico), Ortega (5 of 14; Cosenza, Italy), Salazar (5 of 12; Messina, Italy), Castillo (4 of 10; Jerez, Zacatecas, Mexico) |
+| Mexico City | Mexico | 1: Basilica of Guadalupe | Ortega (19 of 39; Jerez, Zacatecas, Mexico), Mendoza (17 of 32; Fresnillo, Zacatecas, Mexico), Navarro (13 of 26; Tropea, Italy), Ramírez (11 of 27; Treviso, Italy), Robles (11 of 24; Uruapan, Michoacán, Mexico), Castillo (10 of 20; Iguala, Guerrero, Mexico) |
+| Guadalajara | Mexico | 1: Assumption of Mary | Ortega (8 of 21; Tepatitlán, Jalisco, Mexico), Ibarra (7 of 21; Zacapu, Michoacán, Mexico), Vargas (7 of 18; Foggia, Italy), Robles (6 of 17; San Luis Potosí, Mexico), Mendoza (5 of 16; San Luis Potosí, Mexico), Fuentes (4 of 10; Tepatitlán, Jalisco, Mexico) |
+| Monterrey | Mexico | 1: Our Lady of Monterrey | Robles (6 of 15; Campobasso, Italy), Herrera (5 of 12; Iguala, Guerrero, Mexico), Ibarra (5 of 14; Fresnillo, Zacatecas, Mexico), Ortega (5 of 11; Uruapan, Michoacán, Mexico), Cárdenas (4 of 10; Zacapu, Michoacán, Mexico), Fuentes (4 of 11; Uruapan, Michoacán, Mexico) |
+| Culiacán | Mexico | 1: Our Lady of the Rosary | Aldana (6 of 16; Tepatitlán, Jalisco, Mexico), Argueta (5 of 12; Dolores Hidalgo, Guanajuato, Mexico), Asencio (4 of 11; Foggia, Italy), Barcenas (4 of 10; Zacapu, Michoacán, Mexico), Acedo (3 of 7; Durango, Mexico), Agramonte (3 of 6; Fresnillo, Zacatecas, Mexico) |
+| Morelia | Mexico | 1: Divine Saviour | Canales (8 of 18; San Luis Potosí, Mexico), Carreon (5 of 12; San Luis Potosí, Mexico), Colunga (4 of 6; Durango, Mexico), Guillen (4 of 8; Fresnillo, Zacatecas, Mexico), Carmona (3 of 9; Tepatitlán, Jalisco, Mexico), Casares (3 of 7; San Luis Potosí, Mexico) |
+| Acapulco | Mexico | 1: Our Lady of Solitude | Abrego (6 of 14; Chieti, Italy), Posada (5 of 12; Fresnillo, Zacatecas, Mexico), Salcedo (5 of 13; Tehuacán, Puebla, Mexico), Tijerina (5 of 13; San Luis Potosí, Mexico), Zarate (5 of 13; Durango, Mexico), Alcazar (4 of 7; Jerez, Zacatecas, Mexico) |
+| Ciudad Victoria | Mexico | 1: Our Lady of Refuge | Balcazar (7 of 19; Tepatitlán, Jalisco, Mexico), Alejo (5 of 15; Fresnillo, Zacatecas, Mexico), Avelar (5 of 11; Iguala, Guerrero, Mexico), Alvear (3 of 6; San Luis Potosí, Mexico), Ardila (3 of 8; Jerez, Zacatecas, Mexico), Aristizabal (3 of 8; Durango, Mexico) |
+| Guatemala City | Guatemala | 1: Santiago | Morataya (6 of 19; Potenza, Italy), Sagastume (5 of 13; Chiquimula, Guatemala), Zuleta (5 of 14; Chiquimula, Guatemala), Arriaza (4 of 12; Potenza, Italy), Caal (4 of 9; Jalapa, Guatemala), Colindres (4 of 8; Huehuetenango, Guatemala) |
+| Pinar del Río | Cuba | 1: San Rosendo | Carballo (7 of 22; Tropea, Italy), Castrejon (7 of 14; Holguín, Cuba), Bobadilla (5 of 14; Matanzas, Cuba), Capetillo (5 of 14; Holguín, Cuba), Bohorquez (4 of 8; Matanzas, Cuba), Cabello (3 of 6; Baracoa, Cuba) |
+| Santiago de los Caballeros | Dominican Rep. | 1: St. James | Echavarria (6 of 15; Moca, Dominican Republic), Esqueda (5 of 14; La Vega, Dominican Republic), Erazo (4 of 12; La Vega, Dominican Republic), Estupinan (4 of 9; Moca, Dominican Republic), Compean (3 of 9; Taranto, Italy), Cubillos (3 of 7; Azua, Dominican Republic) |
 
 ## South America
 
-| City | Country | Churches | Families (people) |
+| City | Country | Churches | Families |
 |---|---|---|---|
-| Bogotá | Colombia | 1: Immaculate Conception | Ramírez (7), Navarro (6), Ibarra (5), Ortega (5), Robles (5), Vargas (5) |
-| Medellín | Colombia | 1: La Candelaria | Mendoza (6), Castillo (5), Cárdenas (5), Ibarra (5), Salazar (5), Herrera (4) |
-| Cali | Colombia | 1: St. Peter | Herrera (8), Robles (7), Salazar (7), Castillo (6), Ramírez (6), Cárdenas (3) |
-| Pereira | Colombia | 1: Our Lady of Poverty | Gomar (8), Galarza (4), Garcilazo (4), Illescas (4), Fraire (3), Gavilanes (3) |
-| Lima | Peru | 1: St. John | Mendoza (8), Fuentes (6), Herrera (6), Ibarra (5), Machaca (4), Navarro (4) |
-| Cusco | Peru | 1: The Assumption | Lechuga (5), Marrufo (5), Coaquira (4), Luevano (4), Mendivil (4), Lagunas (3) |
-| Cochabamba | Bolivia | 1: St. Sebastian | Chambi (6), Ornelas (5), Perea (5), Mujica (4), Nolasco (4), Olguin (4) |
-| Buenos Aires | Argentina | 1: Holy Trinity | Herrera (17), Cárdenas (15), Fuentes (13), Mendoza (13), Navarro (13), Castillo (12) |
-| Rosario | Argentina | 1: Our Lady of the Rosary | Vargas (9), Castillo (7), Herrera (7), Cárdenas (5), Fuentes (4), Ortega (4) |
-| Pedro Juan Caballero | Paraguay | 1: Perpetual Help | Recinos (7), Rendon (6), Riojas (5), Riquelme (5), Irala (4), Morínigo (4) |
-| São Paulo | Brazil | 1: Sé Cathedral | Souza (15), Carvalho (14), Almeida (13), Pereira (13), Barbosa (12), Moura (12) |
-| Rio de Janeiro | Brazil | 1: Candelária | Barbosa (7), Costa (6), Ferreira (5), Malta (5), Silva (5), Souza (5) |
-| Manaus | Brazil | 1: Our Lady of the Conception | Leitao (7), Dantas (5), Bezerra (4), Frota (4), Gouveia (4), Holanda (4) |
+| Bogotá | Colombia | 1: Immaculate Conception | Ramírez (7 of 14; Popayán, Colombia), Navarro (6 of 15; Honda, Colombia), Ibarra (5 of 13; Sonsón, Colombia), Ortega (5 of 13; Sonsón, Colombia), Robles (5 of 15; Cefalù, Italy), Vargas (5 of 12; Chiquinquirá, Colombia) |
+| Medellín | Colombia | 1: La Candelaria | Mendoza (6 of 12; Pasto, Colombia), Castillo (5 of 16; Honda, Colombia), Cárdenas (5 of 13; Trapani, Italy), Ibarra (5 of 11; Honda, Colombia), Salazar (5 of 11; Sonsón, Colombia), Herrera (4 of 12; Pasto, Colombia) |
+| Cali | Colombia | 1: St. Peter | Herrera (8 of 22; Ocaña, Colombia), Robles (7 of 16; Popayán, Colombia), Salazar (7 of 17; Pasto, Colombia), Castillo (6 of 14; Pasto, Colombia), Ramírez (6 of 14; Chieti, Italy), Cárdenas (3 of 7; Chiquinquirá, Colombia) |
+| Pereira | Colombia | 1: Our Lady of Poverty | Gomar (8 of 21; Ocaña, Colombia), Galarza (4 of 12; Sonsón, Colombia), Garcilazo (4 of 9; Sonsón, Colombia), Illescas (4 of 12; Pasto, Colombia), Fraire (3 of 7; Pasto, Colombia), Gavilanes (3 of 7; Honda, Colombia) |
+| Lima | Peru | 1: St. John | Mendoza (8 of 23; Avellino, Italy), Fuentes (6 of 14; Puno, Peru), Herrera (6 of 17; Tarma, Peru), Ibarra (5 of 14; Cajamarca, Peru), Machaca (4 of 10; Puno, Peru), Navarro (4 of 10; Huaraz, Peru) |
+| Cusco | Peru | 1: The Assumption | Lechuga (5 of 11; Cajamarca, Peru), Marrufo (5 of 13; Ayacucho, Peru), Coaquira (4 of 6; Puno, Peru), Luevano (4 of 10; Huaraz, Peru), Mendivil (4 of 10; Messina, Italy), Lagunas (3 of 6; Huaraz, Peru) |
+| Cochabamba | Bolivia | 1: St. Sebastian | Chambi (6 of 16; Enna, Italy), Ornelas (5 of 15; Taranto, Italy), Perea (5 of 11; Oruro, Bolivia), Mujica (4 of 10; Oruro, Bolivia), Nolasco (4 of 10; Oruro, Bolivia), Olguin (4 of 8; Oruro, Bolivia) |
+| Buenos Aires | Argentina | 1: Holy Trinity | Herrera (17 of 35; Goya, Argentina), Cárdenas (15 of 27; Junín, Argentina), Fuentes (13 of 30; Tandil, Argentina), Mendoza (13 of 32; Chivilcoy, Argentina), Navarro (13 of 31; Enna, Italy), Castillo (12 of 26; Trapani, Italy) |
+| Rosario | Argentina | 1: Our Lady of the Rosary | Vargas (9 of 22; Campobasso, Italy), Castillo (7 of 19; Paraná, Argentina), Herrera (7 of 20; Salerno, Italy), Cárdenas (5 of 12; Goya, Argentina), Fuentes (4 of 9; Tandil, Argentina), Ortega (4 of 14; Frosinone, Italy) |
+| Pedro Juan Caballero | Paraguay | 1: Perpetual Help | Recinos (7 of 16; Cefalù, Italy), Rendon (6 of 10; Villarrica, Paraguay), Riojas (5 of 16; Salerno, Italy), Riquelme (5 of 13; Villarrica, Paraguay), Irala (4 of 9; Itá, Paraguay), Morínigo (4 of 9; Itá, Paraguay) |
+| São Paulo | Brazil | 1: Sé Cathedral | Souza (15 of 33; Ouro Preto, Brazil), Carvalho (14 of 29; Cosenza, Italy), Almeida (13 of 31; Diamantina, Brazil), Pereira (13 of 30; Messina, Italy), Barbosa (12 of 22; Bergamo, Italy), Moura (12 of 28; Catanzaro, Italy) |
+| Rio de Janeiro | Brazil | 1: Candelária | Barbosa (7 of 20; Isernia, Italy), Costa (6 of 16; Parintins, Brazil), Ferreira (5 of 12; Campina Grande, Brazil), Malta (5 of 14; Campobasso, Italy), Silva (5 of 15; Crotone, Italy), Souza (5 of 11; Diamantina, Brazil) |
+| Manaus | Brazil | 1: Our Lady of the Conception | Leitao (7 of 16; Parintins, Brazil), Dantas (5 of 14; Ragusa, Italy), Bezerra (4 of 12; L'Aquila, Italy), Frota (4 of 10; Feira de Santana, Brazil), Gouveia (4 of 12; Parintins, Brazil), Holanda (4 of 10; Campina Grande, Brazil) |
 
 ## Europe
 
-| City | Country | Churches | Families (people) |
+| City | Country | Churches | Families |
 |---|---|---|---|
-| London | United Kingdom | 1: Westminster Cathedral | Turner (18), Fletcher (16), Murphy (14), Shaw (13), Walsh (13), Price (12) |
-| Liverpool | United Kingdom | 1: Christ the King | Carter (8), Bennett (6), Doyle (6), Shaw (6), Walsh (5), Byrne (4) |
-| Madrid | Spain | 1: La Almudena | Robles (8), Castillo (7), Cárdenas (7), Ibarra (7), Alsina (4), Mendoza (4) |
-| Barcelona | Spain | 1: Santa Eulalia | Salazar (7), Castillo (6), Ortega (6), Vargas (6), Cárdenas (5), Fuentes (4) |
-| Naples | Italy | 1: San Gennaro | Romano (9), Ricci (7), Caruso (6), Esposito (5), Messina (5), Storace (5) |
-| Palermo | Italy | 1: Maria Santissima Assunta | Amato (8), Ferrara (7), Greco (5), Lombardo (5), Russo (5), Esposito (4) |
-| Milan | Italy | 1: The Duomo | Lombardo (6), Romano (6), Ferrara (5), Ricci (5), Russo (5), Bozzi (4) |
-| Genoa | Italy | 1: San Lorenzo | Ghiglione (6), Canessa (5), Bruzzone (4), Canepa (4), Oneto (4), Parodi (4) |
-| Florence | Italy | 1: Santa Maria del Fiore | Buonamici (6), Pratesi (6), Fantechi (5), Ceccherini (4), Lastrucci (4), Maccioni (3) |
-| Bari | Italy | 1: San Nicola | Minervini (9), Lacarra (5), Milella (5), Introna (4), Loiacono (4), Losito (4) |
-| Reggio Calabria | Italy | 1: Maria Assunta | Arcuri (5), Barreca (5), Pratico (5), Iaria (4), Marciano (4), Nucera (4) |
-| Pescara | Italy | 1: San Cetteo | Rapposelli (6), Sborgia (6), Iezzi (5), Ciavattella (4), Mammarella (4), Mancinelli (4) |
-| Avellino | Italy | 1: Santa Maria Assunta | Iandolo (6), Spagnuolo (6), Picariello (5), Barbarisi (4), Iannaccone (4), Sellitto (4) |
-| Amsterdam | Netherlands | 1: St. Nicholas | Jansen (6), Smit (6), Bos (5), Peeters (5), Dekker (4), Meijer (4) |
-| Rotterdam | Netherlands | 1: St. Lawrence | De Boer (7), Meijer (6), Bakker (5), Jansen (5), Mulder (5), De Vries (4) |
-| Moscow | Russia | 1: Immaculate Conception | Morozov (15), Kozlov (14), Novikov (13), Zaitsev (13), Sokolov (12), Belov (10) |
-| Saint Petersburg | Russia | 1: St. Catherine | Petrov (7), Volkov (6), Popov (5), Belov (4), Lebedev (4), Morozov (4) |
-| Tirana | Albania | 1: St. Paul's | Murati (5), Bregu (4), Gjoni (4), Kastrati (4), Kryeziu (4), Marku (4) |
+| London | United Kingdom | 1: Westminster Cathedral | Turner (18 of 33; Whitby, England), Fletcher (16 of 37; L'Aquila, Italy), Murphy (14 of 34; Isernia, Italy), Shaw (13 of 30; Inverness, Scotland), Walsh (13 of 30; Tralee, Ireland), Price (12 of 32; Caltanissetta, Italy) |
+| Liverpool | United Kingdom | 1: Christ the King | Carter (8 of 21; Agrigento, Italy), Bennett (6 of 15; Whitby, England), Doyle (6 of 17; Enna, Italy), Shaw (6 of 13; Catanzaro, Italy), Walsh (5 of 15; Tropea, Italy), Byrne (4 of 11; Cosenza, Italy) |
+| Madrid | Spain | 1: La Almudena | Robles (8 of 19; Soria, Spain), Castillo (7 of 16; Enna, Italy), Cárdenas (7 of 16; Zamora, Spain), Ibarra (7 of 19; Baza, Spain), Alsina (4 of 12; Girona, Spain), Mendoza (4 of 12; Agrigento, Italy) |
+| Barcelona | Spain | 1: Santa Eulalia | Salazar (7 of 16; Soria, Spain), Castillo (6 of 15; Zamora, Spain), Ortega (6 of 15; Soria, Spain), Vargas (6 of 13; Lucca, Italy), Cárdenas (5 of 15; Salerno, Italy), Fuentes (4 of 8; Benevento, Italy) |
+| Naples | Italy | 1: San Gennaro | Romano (9 of 23; Potenza, Italy), Ricci (7 of 17; Bergamo, Italy), Caruso (6 of 15; Frosinone, Italy), Esposito (5 of 11; Isernia, Italy), Messina (5 of 16; Cosenza, Italy), Storace (5 of 13; Messina, Italy) |
+| Palermo | Italy | 1: Maria Santissima Assunta | Amato (8 of 16; L'Aquila, Italy), Ferrara (7 of 15; Campobasso, Italy), Greco (5 of 12; Enna, Italy), Lombardo (5 of 12; Lucca, Italy), Russo (5 of 12; Amalfi, Italy), Esposito (4 of 12; Caserta, Italy) |
+| Milan | Italy | 1: The Duomo | Lombardo (6 of 15; Salerno, Italy), Romano (6 of 17; Messina, Italy), Ferrara (5 of 11; Agrigento, Italy), Ricci (5 of 13; Caserta, Italy), Russo (5 of 11; Lucca, Italy), Bozzi (4 of 11; Tropea, Italy) |
+| Genoa | Italy | 1: San Lorenzo | Ghiglione (6 of 15; Frosinone, Italy), Canessa (5 of 14; Isernia, Italy), Bruzzone (4 of 11; Amalfi, Italy), Canepa (4 of 8; Tropea, Italy), Oneto (4 of 8; Catanzaro, Italy), Parodi (4 of 10; Salerno, Italy) |
+| Florence | Italy | 1: Santa Maria del Fiore | Buonamici (6 of 13; L'Aquila, Italy), Pratesi (6 of 16; Salerno, Italy), Fantechi (5 of 13; Benevento, Italy), Ceccherini (4 of 12; Trapani, Italy), Lastrucci (4 of 8; Isernia, Italy), Maccioni (3 of 7; Salerno, Italy) |
+| Bari | Italy | 1: San Nicola | Minervini (9 of 22; Lecce, Italy), Lacarra (5 of 16; Isernia, Italy), Milella (5 of 13; Avellino, Italy), Introna (4 of 8; Benevento, Italy), Loiacono (4 of 10; Bergamo, Italy), Losito (4 of 12; Cosenza, Italy) |
+| Reggio Calabria | Italy | 1: Maria Assunta | Arcuri (5 of 11; Trapani, Italy), Barreca (5 of 13; Amalfi, Italy), Pratico (5 of 11; Treviso, Italy), Iaria (4 of 7; Benevento, Italy), Marciano (4 of 10; Matera, Italy), Nucera (4 of 12; Benevento, Italy) |
+| Pescara | Italy | 1: San Cetteo | Rapposelli (6 of 14; Lucca, Italy), Sborgia (6 of 12; Udine, Italy), Iezzi (5 of 12; Bergamo, Italy), Ciavattella (4 of 9; Crotone, Italy), Mammarella (4 of 10; Udine, Italy), Mancinelli (4 of 11; Matera, Italy) |
+| Avellino | Italy | 1: Santa Maria Assunta | Iandolo (6 of 12; Cefalù, Italy), Spagnuolo (6 of 14; Potenza, Italy), Picariello (5 of 12; Potenza, Italy), Barbarisi (4 of 8; Tropea, Italy), Iannaccone (4 of 12; Catanzaro, Italy), Sellitto (4 of 8; Matera, Italy) |
+| Amsterdam | Netherlands | 1: St. Nicholas | Jansen (6 of 17; Deventer, Netherlands), Smit (6 of 13; Hoorn, Netherlands), Bos (5 of 13; Tropea, Italy), Peeters (5 of 13; Lecce, Italy), Dekker (4 of 11; Messina, Italy), Meijer (4 of 8; Hoorn, Netherlands) |
+| Rotterdam | Netherlands | 1: St. Lawrence | De Boer (7 of 17; Sneek, Netherlands), Meijer (6 of 16; Agrigento, Italy), Bakker (5 of 14; Hoorn, Netherlands), Jansen (5 of 13; Zierikzee, Netherlands), Mulder (5 of 12; Deventer, Netherlands), De Vries (4 of 12; Sneek, Netherlands) |
+| Moscow | Russia | 1: Immaculate Conception | Morozov (15 of 35; Tambov, Russia), Kozlov (14 of 28; Tropea, Italy), Novikov (13 of 32; Pskov, Russia), Zaitsev (13 of 31; Yaroslavl, Russia), Sokolov (12 of 22; Pskov, Russia), Belov (10 of 25; Vologda, Russia) |
+| Saint Petersburg | Russia | 1: St. Catherine | Petrov (7 of 18; Caltanissetta, Italy), Volkov (6 of 14; Caltanissetta, Italy), Popov (5 of 15; Bergamo, Italy), Belov (4 of 11; Agrigento, Italy), Lebedev (4 of 9; Pskov, Russia), Morozov (4 of 10; Arkhangelsk, Russia) |
+| Tirana | Albania | 1: St. Paul's | Murati (5 of 12; Kukës, Albania), Bregu (4 of 11; Frosinone, Italy), Gjoni (4 of 10; Berat, Albania), Kastrati (4 of 7; Berat, Albania), Kryeziu (4 of 12; Amalfi, Italy), Marku (4 of 10; Korçë, Albania) |
 
 ## Africa
 
-| City | Country | Churches | Families (people) |
+| City | Country | Churches | Families |
 |---|---|---|---|
-| Lagos | Nigeria | 1: Holy Cross | Fletcher (18), Price (17), Hayes (16), Carter (12), Dosunmu (11), Ewuosho (11) |
-| Johannesburg | South Africa | 1: Christ the King | Price (9), Hughes (8), Carter (7), Mbatha (7), Makgoba (5), Mdlalose (5) |
-| Cape Town | South Africa | 1: St. Mary's | Turner (9), Hayes (7), Bennett (6), Walsh (5), Booysen (4), Byrne (4) |
-| Casablanca | Morocco | 1: Our Lady of Lourdes | Benali (7), Bennani (7), Belghazi (6), Berrada (6), Fassi (6), Chraibi (5) |
-| Tangier | Morocco | 1: Our Lady of the Assumption | El Amrani (7), Bennani (6), Alaoui (5), Benali (5), Berrada (5), Idrissi (5) |
-| Bissau | Guinea-Bissau | 1: Our Lady of Candelaria | Quade (7), Vaz (6), Cassama (5), Indjai (5), Sissé (5), Baio (4) |
+| Lagos | Nigeria | 1: Holy Cross | Fletcher (18 of 40; Benin City, Nigeria), Price (17 of 36; Bergamo, Italy), Hayes (16 of 36; Ilorin, Nigeria), Carter (12 of 24; Calabar, Nigeria), Dosunmu (11 of 27; Ondo, Nigeria), Ewuosho (11 of 23; Abeokuta, Nigeria) |
+| Johannesburg | South Africa | 1: Christ the King | Price (9 of 19; Enna, Italy), Hughes (8 of 18; Paarl, South Africa), Carter (7 of 16; Queenstown, South Africa), Mbatha (7 of 20; L'Aquila, Italy), Makgoba (5 of 14; Mahikeng, South Africa), Mdlalose (5 of 13; Crotone, Italy) |
+| Cape Town | South Africa | 1: St. Mary's | Turner (9 of 18; Campobasso, Italy), Hayes (7 of 19; Pietermaritzburg, South Africa), Bennett (6 of 17; Mahikeng, South Africa), Walsh (5 of 13; Mahikeng, South Africa), Booysen (4 of 8; Newcastle, South Africa), Byrne (4 of 7; Tropea, Italy) |
+| Casablanca | Morocco | 1: Our Lady of Lourdes | Benali (7 of 19; Messina, Italy), Bennani (7 of 20; L'Aquila, Italy), Belghazi (6 of 15; Chefchaouen, Morocco), Berrada (6 of 14; Safi, Morocco), Fassi (6 of 18; Taza, Morocco), Chraibi (5 of 12; Taza, Morocco) |
+| Tangier | Morocco | 1: Our Lady of the Assumption | El Amrani (7 of 20; Ouarzazate, Morocco), Bennani (6 of 12; Safi, Morocco), Alaoui (5 of 15; Ouarzazate, Morocco), Benali (5 of 14; Chefchaouen, Morocco), Berrada (5 of 13; Chefchaouen, Morocco), Idrissi (5 of 13; Chefchaouen, Morocco) |
+| Bissau | Guinea-Bissau | 1: Our Lady of Candelaria | Quade (7 of 18; Mansôa, Guinea-Bissau), Vaz (6 of 16; Bolama, Guinea-Bissau), Cassama (5 of 15; Gabú, Guinea-Bissau), Indjai (5 of 13; Catió, Guinea-Bissau), Sissé (5 of 13; Bolama, Guinea-Bissau), Baio (4 of 10; Cacheu, Guinea-Bissau) |
 
 ## Asia
 
-| City | Country | Churches | Families (people) |
+| City | Country | Churches | Families |
 |---|---|---|---|
-| Hong Kong | China | 1: Immaculate Conception | Ng (15), Tang (15), Cheung (12), Kwok (12), Lau (12), Yip (12) |
-| Guangzhou | China | 1: Sacred Heart | Ho (7), Cheung (6), Leung (6), Tse (6), Ge (5), Wong (5) |
-| Shanghai | China | 1: St. Ignatius | Lam (17), Chan (14), Ho (13), Tang (13), Yip (13), Leung (12) |
-| Tokyo | Japan | 1: St. Mary's | Watanabe (15), Ishikawa (14), Saito (14), Yamamoto (13), Kobayashi (12), Inoue (11) |
-| Osaka | Japan | 1: St. Mary of Osaka | Kimura (10), Nakamura (6), Inoue (5), Matsumoto (5), Kato (4), Kobayashi (4) |
-| Manila | Philippines | 1: Manila Cathedral | Agoncillo (5), Gatmaitan (5), Malonzo (5), Tañada (5), Batungbakal (4), Delarosa (4) |
-| Davao | Philippines | 1: San Pedro | Yumul (7), Lacsamana (5), Sinsuat (5), Gonzaga (4), Mangubat (4), Alonto (3) |
-| Bangkok | Thailand | 1: The Assumption | Sukprasert (8), Thongchai (8), Jaidee (6), Kittisak (6), Boonmee (5), Suwannarat (5) |
-| Pattaya | Thailand | 1: St. Nikolaus | Rattanakorn (9), Boonmee (8), Jaidee (6), Suwannarat (6), Kittisak (5), Chaiyaporn (4) |
-| Taunggyi | Myanmar | 1: St. Joseph's | Lwin (7), Murng (6), Hkunhtun (4), Hlawng (4), Htet (4), Laphai (4) |
-| Ipoh | Malaysia | 1: St. Michael's | Moey (6), Govindasamy (5), Khoo (5), Loke (5), Liew (4), Perumal (4) |
-| Dubai | United Arab Emirates | 1: St. Mary's | Al-Mansoori (18), Nasser (15), Saleh (15), Al-Amiri (14), Al-Hashimi (14), Al-Mazrouei (14) |
-| Abu Dhabi | United Arab Emirates | 1: St. Joseph's | Al-Falasi (7), Al-Hashimi (7), Khoury (7), Nasser (6), Al-Amiri (5), Al-Mazrouei (5) |
-| Al Ain | United Arab Emirates | 1: St. Mary's of Al Ain | Ameri (7), Darmaki (7), Khaili (4), Marzooqi (4), Menhali (4), Neyadi (4) |
+| Hong Kong | China | 1: Immaculate Conception | Ng (15 of 31; Huizhou, China), Tang (15 of 32; Shaoxing, China), Cheung (12 of 24; Foshan, China), Kwok (12 of 28; Huizhou, China), Lau (12 of 28; Taishan, China), Yip (12 of 20; Zhongshan, China) |
+| Guangzhou | China | 1: Sacred Heart | Ho (7 of 14; Huizhou, China), Cheung (6 of 14; Shaoxing, China), Leung (6 of 16; Huizhou, China), Tse (6 of 13; Taishan, China), Ge (5 of 13; Ningbo, China), Wong (5 of 14; Taishan, China) |
+| Shanghai | China | 1: St. Ignatius | Lam (17 of 35; Huizhou, China), Chan (14 of 36; Taranto, Italy), Ho (13 of 27; Caserta, Italy), Tang (13 of 31; Zhongshan, China), Yip (13 of 30; Caltanissetta, Italy), Leung (12 of 30; Ragusa, Italy) |
+| Tokyo | Japan | 1: St. Mary's | Watanabe (15 of 32; Kōchi, Japan), Ishikawa (14 of 30; Hirosaki, Japan), Saito (14 of 31; Hirosaki, Japan), Yamamoto (13 of 30; Agrigento, Italy), Kobayashi (12 of 28; Aomori, Japan), Inoue (11 of 25; Kōchi, Japan) |
+| Osaka | Japan | 1: St. Mary of Osaka | Kimura (10 of 22; Hirosaki, Japan), Nakamura (6 of 14; Matsue, Japan), Inoue (5 of 13; Matsue, Japan), Matsumoto (5 of 13; Hirosaki, Japan), Kato (4 of 12; Nagasaki, Japan), Kobayashi (4 of 7; Nagasaki, Japan) |
+| Manila | Philippines | 1: Manila Cathedral | Agoncillo (5 of 12; Iloilo City, Philippines), Gatmaitan (5 of 14; Vigan, Philippines), Malonzo (5 of 15; Lecce, Italy), Tañada (5 of 13; Lucena, Philippines), Batungbakal (4 of 4; Naga, Philippines), Delarosa (4 of 11; Dumaguete, Philippines) |
+| Davao | Philippines | 1: San Pedro | Yumul (7 of 19; Vigan, Philippines), Lacsamana (5 of 11; Iloilo City, Philippines), Sinsuat (5 of 15; Crotone, Italy), Gonzaga (4 of 14; Campobasso, Italy), Mangubat (4 of 10; Cotabato, Philippines), Alonto (3 of 6; Cotabato, Philippines) |
+| Bangkok | Thailand | 1: The Assumption | Sukprasert (8 of 20; Trang, Thailand), Thongchai (8 of 20; Sukhothai, Thailand), Jaidee (6 of 15; Lampang, Thailand), Kittisak (6 of 11; Sukhothai, Thailand), Boonmee (5 of 11; Cosenza, Italy), Suwannarat (5 of 13; Lampang, Thailand) |
+| Pattaya | Thailand | 1: St. Nikolaus | Rattanakorn (9 of 17; Sukhothai, Thailand), Boonmee (8 of 19; Nakhon Phanom, Thailand), Jaidee (6 of 19; Tropea, Italy), Suwannarat (6 of 12; Trang, Thailand), Kittisak (5 of 12; Sukhothai, Thailand), Chaiyaporn (4 of 9; Surin, Thailand) |
+| Taunggyi | Myanmar | 1: St. Joseph's | Lwin (7 of 15; Hsipaw, Myanmar), Murng (6 of 17; Hsipaw, Myanmar), Hkunhtun (4 of 9; Loikaw, Myanmar), Hlawng (4 of 10; Pindaya, Myanmar), Htet (4 of 10; Pindaya, Myanmar), Laphai (4 of 9; Hsipaw, Myanmar) |
+| Ipoh | Malaysia | 1: St. Michael's | Moey (6 of 16; Teluk Intan, Malaysia), Govindasamy (5 of 12; Madurai, India), Khoo (5 of 14; Matera, Italy), Loke (5 of 13; Chieti, Italy), Liew (4 of 12; Campobasso, Italy), Perumal (4 of 10; Madurai, India) |
+| Dubai | United Arab Emirates | 1: St. Mary's | Al-Mansoori (18 of 38; Liwa, United Arab Emirates), Nasser (15 of 33; Fujairah, United Arab Emirates), Saleh (15 of 35; Hatta, United Arab Emirates), Al-Amiri (14 of 32; Khor Fakkan, United Arab Emirates), Al-Hashimi (14 of 31; Hatta, United Arab Emirates), Al-Mazrouei (14 of 32; Fujairah, United Arab Emirates) |
+| Abu Dhabi | United Arab Emirates | 1: St. Joseph's | Al-Falasi (7 of 14; Khor Fakkan, United Arab Emirates), Al-Hashimi (7 of 21; Fujairah, United Arab Emirates), Khoury (7 of 20; Bergamo, Italy), Nasser (6 of 18; Khor Fakkan, United Arab Emirates), Al-Amiri (5 of 14; Khor Fakkan, United Arab Emirates), Al-Mazrouei (5 of 13; Fujairah, United Arab Emirates) |
+| Al Ain | United Arab Emirates | 1: St. Mary's of Al Ain | Ameri (7 of 17; Dibba, United Arab Emirates), Darmaki (7 of 18; Fujairah, United Arab Emirates), Khaili (4 of 9; Khor Fakkan, United Arab Emirates), Marzooqi (4 of 11; Khor Fakkan, United Arab Emirates), Menhali (4 of 9; Dibba, United Arab Emirates), Neyadi (4 of 9; Liwa, United Arab Emirates) |
 
 ## Oceania
 
-| City | Country | Churches | Families (people) |
+| City | Country | Churches | Families |
 |---|---|---|---|
-| Sydney | Australia | 1: St. Mary's Cathedral | Murphy (9), Walsh (5), Bennett (4), Carter (4), Hamersley (4), Hayes (4) |
-| Melbourne | Australia | 1: St. Patrick's | Bennett (8), Price (7), Shaw (6), Walsh (6), Baines (4), Byrne (4) |
-| Cairns | Australia | 1: St. Monica's | Entsch (6), Yorkey (6), Fearnley (5), Hambling (5), Byrnes (4), Collinson (4) |
-| Auckland | New Zealand | 1: St. Patrick's | Doyle (7), Fletcher (7), Murphy (5), Barnsley (4), Bennett (4), Carter (4) |
-| Mount Hagen | Papua New Guinea | 1: Holy Trinity | Kidu (6), Pora (6), Tammur (6), Mirisim (5), Kopi (4), Kumbakor (4) |
+| Sydney | Australia | 1: St. Mary's Cathedral | Murphy (9 of 22; Enna, Italy), Walsh (5 of 14; Sligo, Ireland), Bennett (4 of 10; Norwich, England), Carter (4 of 9; Bergamo, Italy), Hamersley (4 of 10; Preston, England), Hayes (4 of 9; Caserta, Italy) |
+| Melbourne | Australia | 1: St. Patrick's | Bennett (8 of 21; Crotone, Italy), Price (7 of 19; Aberystwyth, Wales), Shaw (6 of 16; Dundee, Scotland), Walsh (6 of 19; Ennis, Ireland), Baines (4 of 8; Hull, England), Byrne (4 of 12; Letterkenny, Ireland) |
+| Cairns | Australia | 1: St. Monica's | Entsch (6 of 12; Potenza, Italy), Yorkey (6 of 14; Campobasso, Italy), Fearnley (5 of 15; Lucca, Italy), Hambling (5 of 14; Lincoln, England), Byrnes (4 of 13; Crotone, Italy), Collinson (4 of 10; Bergamo, Italy) |
+| Auckland | New Zealand | 1: St. Patrick's | Doyle (7 of 17; Letterkenny, Ireland), Fletcher (7 of 15; Lincoln, England), Murphy (5 of 14; Westport, Ireland), Barnsley (4 of 6; Preston, England), Bennett (4 of 10; Norwich, England), Carter (4 of 10; Whitby, England) |
+| Mount Hagen | Papua New Guinea | 1: Holy Trinity | Kidu (6 of 16; Kundiawa, Papua New Guinea), Pora (6 of 13; Goroka, Papua New Guinea), Tammur (6 of 14; Goroka, Papua New Guinea), Mirisim (5 of 13; Mendi, Papua New Guinea), Kopi (4 of 8; Wabag, Papua New Guinea), Kumbakor (4 of 13; Catanzaro, Italy) |
 
 ## Before a new church is built
 
 - A second church in a city outside Los Angeles is not one more name in `CHS310`: `clRole310` and the clergy batch count on one church there (the priest, the monsignor and the bishop would change places), and `BATCH135` counts by position. The new clergy get a batch of their own at the end.
-- A family with a real tree exists only in Los Angeles (`fams88`, dealt over the four churches by position in `fams310`). A new family elsewhere needs the same tree for its own city, with surnames that stand nowhere else.
+- A family anywhere needs its tree (v321): after the people are in the game, `node tools/trees/export.js <file>` and `python3 tools/trees/trees.py <file>` write the trees anew; the same city and surname always give the same family.
 - Nobody is renamed (golden rule 25: `same25.js` says 0 changed), everybody has a tie (golden rule 19), and the new people get their picture prompts: `node tools/parish_people.js <file>`, then `python3 tools/parish_prompts.py <file>` writes this list, the prompts and the zip anew.
