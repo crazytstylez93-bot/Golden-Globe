@@ -10456,8 +10456,8 @@ CMDS.order25=(k,n)=>order25(k,n);
 function armOf25(n){const S=G.sc24||{};const c=(S.crews||[]).find(x=>x.hustler===n||x.dealers.includes(n)||x.lookout===n)||(S.raids||[]).find(r=>r.lead===n||r.members.includes(n)||r.driver===n);return c?(G.v25.arm[c.id]||0):0;}
 function houses25(){return (G.own||[]).filter(o=>(o.k==="trap"||o.k==="safe")&&mapArea55(o.dist)&&v10Ready(o));}
 function prodOk25(p){return (G.stash[p]||0)>=1||((G.dl24||{}).deals||[]).some(d=>d.st==="on"&&d.side==="buy"&&d.prod===p);}
-function crewOpen25(dist,pre){const m=$("#modal"),d=findPlace(dist),H=houses25().filter(o=>unit28(o.dist).city===unit28(dist).city);if(!d)return;
-	if(!H.length){toast("You need a ready trap or stash house in "+unit28(dist).city+".");return;}
+function crewOpen25(dist,pre){const m=$("#modal"),d=findPlace(dist),H=houses25().filter(o=>unit28(o.dist).city===unit28(dist).city&&left329(o)>0);if(!d)return;
+	if(!H.length){toast(houses25().some(o=>unit28(o.dist).city===unit28(dist).city)?"Every house in "+unit28(dist).city+" has its 4 crews: buy another trap house.":"You need a ready trap or stash house in "+unit28(dist).city+".");return;}
 	const idle=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle").sort((a,b)=>{const s=cs(a),t=cs(b);return (t[3]*2+t[1]+v10LoyOf(b)/20)-(s[3]*2+s[1]+v10LoyOf(a)/20);});
 	const near=H.slice().sort((a,b)=>{const p=dCtr24(a.dist),q=dCtr24(b.dist),c=dCtr24(dist);return Math.hypot(p[0]-c[0],p[1]-c[1])-Math.hypot(q[0]-c[0],q[1]-c[1]);});
 	const prods=LINE_PRODS.filter(p=>productKnown56(p)),okP=prods.filter(prodOk25);
@@ -11930,7 +11930,7 @@ function streetPage29(){const H=(G.own||[]).filter(o=>(o.k==="trap"||o.k==="safe
 	h+=`<div class="v12f"><button class="btn ${G.v29.auto.off?"ghost":"gold"}" id="ar29">🔀 Auto-route ${G.v29.auto.off?"OFF":"ON"}</button>${ii("Auto-route: on the 1st of the month a warehouse in the same mapped city that sends nowhere is linked to the nearest trap house that has no source.")}</div>`;
 	h+=`<h3>💊 The flow ${ii("Left: where the product comes from — a linked warehouse or lab, a Plug pickup, or the drop point. Middle: the house and its space (kg a week its corners can draw; upgrades in Volume add a seat each). Right: the corner crews and the empty seats ("+SEAT29+" kg a week each). Click an empty seat for a new crew.")}</h3>`;
 	if(!H.length)return h+lockbox("No trap or safe house yet — buy one in Operations › Estate.");
-	h+=H.map(o=>{const C=cap29(o),mine=crews.filter(c=>c.trap===o.id),src=srcOf29(o),free=v10Ready(o)?Math.max(0,Math.min(6,Math.floor((C.wk-C.need)/SEAT29+1e-6))):0,over=C.need>C.wk+1e-6;
+	h+=H.map(o=>{const C=cap29(o),mine=crews.filter(c=>c.trap===o.id),src=srcOf29(o),free=open329(o,C),over=C.need>C.wk+1e-6;
 		return `<div class="sf29 ${over?"over":""}"><div class="sfs29">${src.map(s=>`<div class="sfb29 src" ${s.id?`data-oid29="${esc(s.id)}"`:""}><span>${s.ic}</span><b>${esc(s.n)}</b></div>`).join("")}</div><div class="sfa29">➝</div>
 			<div class="sfb29 house" data-oid29="${esc(o.id)}">${upBtn29(o)}<span>${o.ic}</span><b>${esc(nm29(o))}</b><span class="small">${esc(o.k==="safe"?"Safe house":"Trap house")} · 📍 ${esc((DISTRICTS.find(d=>d.id===o.dist)||{}).n||"")}</span>
 				<div class="gg29"><i style="transform:scaleX(${Math.min(1,C.need/Math.max(.1,C.wk)).toFixed(3)})"></i></div><span class="small">${num(C.need,1)} / ${num(C.wk,1)} kg a week${over?" · ⚠ over":""}</span>${over?`<button class="buy r nt282" data-up29="${esc(o.id)}">⬆ MORE SPACE</button>`:""}${!v10Ready(o)?`<span class="small">🚧 ready ${fmtDate(o.ready,1)}</span>`:""}</div><div class="sfa29">➝</div>
@@ -14097,7 +14097,7 @@ const SC39=new Map();
 function boss39(key,f){let n=SC39.get(key);if(n)return n;const r=rng(G.seed+"|sc39|"+key),pool=NAMEPOOL[FAC_NAMES[f]||"lat"]||NAMEPOOL.lat;n=pick(r,pool.f)+" “"+pick(r,pool.a)+"” "+pick(r,pool.l);if(G.crew.includes(n))n+=" Jr.";SC39.set(key,n);return n;}
 function prods39(){return PRODUCTS.filter(p=>!p.qn&&p.id!=="fent").map(p=>p.id);}
 function lvl39(p){return p>=7?3:p>=5?2:1;}
-function seats39(o){if(!v10Ready(o))return 0;const C=cap29(o);return Math.max(0,Math.min(6,Math.floor((C.wk-C.need)/SEAT29+1e-6)));}
+function seats39(o){return open329(o);}
 function houses39(){return houses25().map(o=>({o,free:seats39(o)})).filter(x=>x.free>0);}
 function seatFor39(dist){const H=houses39(),pick_=G.ui.h39;if(pick_){const x=H.find(h=>h.o.id===pick_);return x?x.o:null;}return (H.find(h=>h.o.dist===dist)||H.sort((a,b)=>b.free-a.free)[0]||{}).o||null;}
 function streetCrews39(){const out=[],day=Math.floor(G.t),U=repUnder().earned||0,fear=G.rep.fear||0,V=G.v39;
@@ -14331,7 +14331,7 @@ function rowsFor39b(o){const R=[],id=o.id,ready=v10Ready(o),Lv=level39b(o);
 	const fill=crew39b(o).C&&crew39b(o).st.length<crew39b(o).slots?add39b("fill",id,"Fill the crew"):"";
 	const cars=(G.fleet||[]).filter(f=>f.g===id).map(f=>{const V=VBY[f.v]||{ic:"🚗",n:f.v};return box39b(V.ic||"🚗",V.n,(f.crew||[]).length?(f.crew||[]).map(short22).join(", "):"parked");});
 	const gar=cars.length||(typeof v10Cap==="function"&&Object.values(v10Cap(o)||{}).some(v=>v>0))?[...cars,add39b("go",id+"|logistics|Fleet","Buy a car")].join(""):"";
-	if(o.k==="trap"){const crews=G.sc24.crews.filter(c=>c.trap===id),C=space39b(o)||{},free=ready?Math.max(0,Math.min(6,Math.floor(((C.wk||0)-(C.need||0))/SEAT29+1e-6))):0;
+	if(o.k==="trap"){const crews=G.sc24.crews.filter(c=>c.trap===id),free=open329(o);
 		R.push(["💊","Crews",[...crews.map(c=>box39b(c.flip39?"🔄":"🎩",short22(c.hustler),"lvl "+c.lvl+" · "+(DISTRICTS.find(d=>d.id===c.dist)||{n:c.dist}).n,`data-p24="${esc(c.hustler)}"`)),...(free?[add39b("crew",id,"New crew · "+free+" open seat"+(free>1?"s":""))]:[])].join("")||`<span class="small">no room for a crew — ⬆ Hidden walls</span>`]);
 		let B=[];try{B=baggers37(o);}catch(e){}R.push(["🎒","Bagging rooms",[...B.map(n=>box39b("🎒",short22(n),"bagger",`data-p24="${esc(n)}"`)),add39b("bag",id,"Hire baggers")].join("")]);
 		let rn={have:[]};try{rn=runners37(o);}catch(e){}const dv=typeof drv37==="function"?drv37(id):null;
@@ -26569,7 +26569,7 @@ function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(
 	h+=`<div class="ch92s"><div class="tk92">${tabs.map(([kk,l])=>`<button class="${tk===kk?"on":""}" data-tk92="${kk}">${l}</button>`).join("")}</div>`;
 	if(tk==="rides"){const s=seats92(p),rr=riders92(p),cg=cargo92(p),gs=gearSp92(T,p),lv=Math.round(lootVol92(T,p)*10)/10,ft=Math.round(fit92(T,p)*100);
 		h+=`<div class="rw92">${VEH92.filter(V=>!V[9]).map(V=>{const c=p.veh[V[0]]||0;return `<span class="vh92" data-tip="${esc(V[8]+" "+V[3]+" seats, "+V[4]+" crates, "+money(V[5])+" a job.")}"><button data-vh92="${V[0]}:-1" ${dis||c<=0?"disabled":""}>−</button>${V[1]} ${esc(V[2])} <b>${c}</b><button data-vh92="${V[0]}:1" ${dis||c>=6?"disabled":""}>＋</button></span>`;}).join("")}
-			<span class="sp92 ${s<rr?"bad":""}">🪑 ${rr} people · ${s} seats</span><span class="sp92 ${ft<100?"bad":""}">📦 gear ${gs}${p.dump?" (left behind)":""} + haul ~${lv} of ${cg} crates → ${ft}% comes home</span>${ii("Every vehicle needs a driver and takes the crew in its seats. The gear rides along and takes room; what is left is for the haul (crates: $10M in cash, $6M in gold, $50M in jewels, a painting, 100 kg of product). More vehicles = more room, but more eyes.")}</div>
+			<span class="sp92 ${s<rr?"bad":""}">🪑 ${rr} people · ${s} seats</span><span class="sp92 ${ft<100?"bad":""}">📦 gear ${gs}${p.dump?" (left behind)":""} + haul ~${lv} of ${cg} crates + ${num(bags330(p),1)} in the bags → ${ft}% comes home</span>${ii("Every vehicle needs a driver and takes the crew in its seats. The gear rides along and takes room; what is left is for the haul, and every person carries a bag (crates: $10M in cash, $6M in gold, $50M in jewels, a painting, 100 kg of product). More vehicles = more room, but more eyes.")}</div>
 			<div class="rw92">${(p.vd||[]).map((n,i)=>`<label class="dv92s ${n?"on":""}">${i?"🧑‍✈️ Driver "+(i+1):"🏁 Getaway"}<select data-vd92="${i}" ${dis}>${`<option value="">— nobody —</option>`+idle.slice().sort((a,b)=>(G.v92.drv[b]||0)-(G.v92.drv[a]||0)||skill92(b,"d")-skill92(a,"d")).map(m=>`<option value="${esc(m)}" ${m===n?"selected":""}>${esc(m)} (driving ${skill92(m,"d")}${G.v92.drv[m]?", level "+G.v92.drv[m]:""})</option>`).join("")}</select></label>`).join("")}</div>`;}
 	if(tk==="gear")h+=`<div class="gr309">`+EQ92.map(P=>`<div class="rw92" data-e309="${P[0]}">${P[3].map(o=>{const w=eqOk92(T,p,o),on=p.eq[P[0]]===o[0];return `<button class="c92 ${on?"on":""} ${w?"no":""}" data-eq92="${P[0]}:${o[0]}" ${dis||(w&&!on)?"disabled":""} data-tip="${esc(o[2]+": "+money(o[3])+", "+o[4]+" crate"+(o[4]===1?"":"s")+(o[5]?", risk "+o[5]+"%":"")+(o[8]?" — "+o[8]:"")+(w?" — "+w:""))}">${o[1]} ${esc(o[2])}<i>${o[5]?"🚨 "+(o[5]>0?"+":"−")+Math.abs(o[5])+"% · ":""}${o[3]&&own311(p,"g:"+o[0])?"🎒 ours":money(o[3])}</i></button>`;}).join("")}</div>`).join("")+`</div>`+box309(T,p,"gear",ro)+`<div class="rw92"><button class="c92 ${p.dump?"on":""}" data-dm92 ${dis} data-tip="The gear stays at the scene: room for the haul, but a case weighs a fifth more.">🗑️ Leave the gear behind</button></div>`;
 	if(tk==="cards"){const X=xc92(T,p),m=xMore92(T,p);h+=`<div class="cg92">${X.map(c=>{const w=cOk92(T,p,c),on=p.cd[c.id];return `<button class="cd92 k-${c.k} ${on?"on":""} ${w?"no":""}" data-cd92="${c.id}" ${dis||(w&&!on)?"disabled":""} data-tip="${esc(c.x+(w?" — "+w:""))}"><span>${CK92[c.k][0]}</span><b>${esc(c.n)}</b><i>${esc(cEff92(c))}${c.c?" · "+money(c.c):" · free"}</i></button>`;}).join("")}${m?`<span class="cd92 q"><span>??</span><b>${m} more card${m>1?"s":""}</b><i>the next intel steps turn them up</i></span>`:""}</div>`;}
@@ -27816,7 +27816,7 @@ function arrow98(kgWk,col,label,kg,pct,sub,tip,bad){return `<div class="ar98 ${b
 	<span class="al98"><b>${num(kg,1)} kg</b><small>${esc(label)}</small></span><span class="pb98"><i style="transform:scaleX(${clamp(pct,0,1).toFixed(3)})"></i></span><span class="at98">${esc(sub)}</span></div>`;}
 flowRow37=function(o,crews,tops,cmd){const B=baggers37(o),lt=ltOf37(o),src=srcOf29(o),n=crews.length,needRank=n>=RANK37.min,full=(G.v31&&G.v31.full||{})[o.id];
 	const F=flow98(o,crews),p=prod98(o,crews),col=(typeof PC74!=="undefined"&&PC74[p])||"#d9b25a",ic=(typeof PI74!=="undefined"&&PI74[p])||"📦",pn=pn98(p),C=F.C;
-	const free=F.ready?Math.max(0,Math.min(6,Math.floor((C.wk-C.need)/SEAT29+1e-6))):0,low=F.low?F.low[0]:"";
+	const free=open329(o,C),low=F.low?F.low[0]:"";
 	const why={sup:`the drop point is short: ${num(F.inWk,1)} of ${num(F.need,1)} kg a week comes in — buy product (The Plug) or link a warehouse`,bag:`bagging ${num(F.bagCap,1)} kg a week, the corners want ${num(F.need,1)} — add a bagging room or hire a bagging crew`,run:`runners ${F.run} of ${F.runNeed} — add a runner`}[low]||"";
 	let h=`<div class="fl37r fl98 ${full?"over":""} ${low?"bnr98":""}"><div class="sm98"><span class="pc98" style="--c:${col}">${ic} ${esc(pn)}</span> ⬇ in <b>${num(F.inWk,1)}</b> kg/wk → 📦 bagged <b>${num(F.bagWk,1)}</b> → 💊 sold <b>${num(F.soldWk,1)}</b> kg/wk → 💵 <b>${money(Math.round(F.cash))}</b> a week${why?` <span class="bw98">⚠ ${esc(why)}</span>`:` <span class="okw98">✓</span>`}</div><div class="ch98r">`;
 	h+=`<div class="fl37c">${src.map(s=>`<div class="sfb29 src ${low==="sup"?"bn98":""}" data-src37="${esc(o.id)}"><span>${s.stash?"📥":s.ic}</span><b>${esc(s.stash?"Drop point / warehouse":s.n)}</b><span class="small">${s.stash?"no warehouse linked · click to pick":s.plug?"pickup from the Plug":"warehouse · click to change"}</span></div>`).join("")}</div>`;
@@ -27835,10 +27835,10 @@ flowRow37=function(o,crews,tops,cmd){const B=baggers37(o),lt=ltOf37(o),src=srcOf
 	const rs=F.run<F.R.need;h+=`<div class="sfb29 run ${rs?"need":""} ${low==="run"?"bn98":""}" data-rn37="${esc(o.id)}"><span>🚗</span><b>Runner${F.run>1?"s":""} ${F.run} / ${Math.max(F.R.need,1)}</b><span class="small">${F.run?F.R.have.map(x=>`<span class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</span>`).join(", "):"one for every 5 crews"}</span><span class="bt37"><button class="buy ${rs?"r no282":"g"}" data-rn37="${esc(o.id)}">＋ RUNNER</button></span></div>`;
 	h+=arrow98(F.soldWk,col,"on the street",F.soldWk*F.ph,F.need?Math.min(1,F.soldWk/F.need):0,`${Math.round((F.need?Math.min(1,F.soldWk/F.need):0)*100)}% of what the corners want`,`ON THE STREET — the crews sell ${num(F.soldWk,1)} kg of ${pn} a week (${num(F.soldWk*F.ph,1)} kg so far this week): ${money(Math.round(F.cash))} a week.`,false);
 	h+=`<div class="fl37c ranks"><div class="sfb29 rk ${!cmd&&needRank?"need":""}" data-cm37="${esc(o.id)}"><span>⭐</span><b>${cmd?esc(short22(cmd)):"＋ Commander"}</b><span class="small">${esc(unit28(o.dist).city)}</span></div>
-		<div class="sfb29 rk ${!lt&&needRank?"need":""}" data-lt37="${esc(o.id)}"><span>🎖️</span><b>${lt?esc(short22(lt)):"＋ Lieutenant"}</b><span class="small">this set</span></div></div>`;
-	h+=`<div class="sfc29">${crews.map(c=>{const P=PRODUCTS.find(p=>p.id===c.prod)||{n:c.prod};return `<div class="sfb29 crew ${tops.has(c.id)?"top":""} ${c.sup25!=null&&c.sup25<.05?"dry":""}" data-p24="${esc(c.hustler)}" style="--c:${(PC74||{})[c.prod]||col}"><span>${tops.has(c.id)?"👑":"💊"}</span><b>${esc(short22(c.hustler))}</b><span class="small">${esc(P.n)} · ${num(needWk25(c),1)} kg/wk · lvl ${c.lvl||1}</span></div>`;}).join("")}
-		${free?`<div class="sfb29 vac es98" data-vac29="${esc(o.id)}" data-tip="Room for ${free} more corner crew${free>1?"s":""}: ${SEAT29} kg a week each. Click: open a corner — the leader, the car and the seats fill themselves."><span>＋</span><b>${free} empty seat${free>1?"s":""} · FILL</b><span class="small">${SEAT29} kg a week each</span></div>`:""}
-		${F.ready&&!free?`<div class="sfb29 vac add37" data-ad37="${esc(o.id)}"><span>＋</span><b>ADD</b><span class="small">needs more bagging: ${bagFree37(o)?"hire a bagging crew":"⬆ a Back rooms upgrade"}</span></div>`:""}</div></div></div>`;
+		<div class="sfb29 rk ${lt?"hs329":""} ${!lt&&needRank?"need":""}" data-lt37="${esc(o.id)}"><span>🎖️</span><b>${lt?esc(short22(lt)):"＋ Lieutenant"}</b><span class="small">this set</span>${lt||(G.own||[]).some(x=>x!==o&&ltOf37(x))?sw329("l",o.id,"Switch the lieutenant with another set, or with one of his crew leaders"):""}</div></div>`;
+	h+=`<div class="sfc29">${crews.map(c=>{const P=PRODUCTS.find(p=>p.id===c.prod)||{n:c.prod};return `<div class="sfb29 crew ${tops.has(c.id)?"top":""} ${c.sup25!=null&&c.sup25<.05?"dry":""}" data-p24="${esc(c.hustler)}" style="--c:${(PC74||{})[c.prod]||col}"><span>${tops.has(c.id)?"👑":"💊"}</span><b>${esc(short22(c.hustler))}</b><span class="small">${esc(P.n)} · ${num(needWk25(c),1)} kg/wk · lvl ${c.lvl||1}</span>${sw329("c",c.id,"Switch this crew with a crew of another lieutenant, or its leader with his lieutenant")}</div>`;}).join("")}
+		${Array.from({length:free},()=>`<div class="sfb29 vac es98" data-vac29="${esc(o.id)}" data-tip="Room for ${free} more corner crew${free>1?"s":""}: ${SEAT29} kg a week each. Click: open a corner — the leader, the car and the seats fill themselves."><span>＋</span><b>Empty seat · FILL</b><span class="small">${SEAT29} kg a week</span></div>`).join("")}
+		${F.ready&&free<left329(o)?`<div class="sfb29 vac add37" data-ad37="${esc(o.id)}"><span>＋</span><b>ADD</b><span class="small">needs more bagging: ${bagFree37(o)?"hire a bagging crew":"⬆ a Back rooms upgrade"}</span></div>`:""}</div></div></div>`;
 	return h;};
 const WD98=[[/\bStash Saint\b/g,"Drop Saint"],[/\bSTASH\b/g,"DROP POINT"],[/\bstash houses\b/gi,m=>m[0]==="S"?"Drop houses":"drop houses"],[/\bstash house\b/gi,m=>m[0]==="S"?"Drop house":"drop house"],[/\bStash\b/g,"Drop point"],[/\bstash\b/g,"drop point"]];
 function wd98(s){for(const [r,t] of WD98)s=s.replace(r,t);return s;}
@@ -33231,7 +33231,7 @@ function flowBind122(){flowBind37();const v=$("#v-ops");if(!v)return;
 		const R=c.querySelector(".cyr122");if(R)R.addEventListener("wheel",e=>{if(!c.classList.contains("mo122"))return;const B=[...c.querySelectorAll(".sc122")],on=B.findIndex(b=>b.classList.contains("on"));if(on<0||B.length<2)return;e.preventDefault();
 			const nx=B[(on+(e.deltaY>0?1:B.length-1))%B.length];flowPick122(c.dataset.cy122,nx.dataset.sc122);},{passive:false});});}
 extPage26("ops","The Flow",flowPage122,flowBind122);
-TUTOR["ops|The Flow"]=(TUTOR["ops|The Flow"]||"")+" Every city is one box with all its sets inside. Each set is a FLOW LINE. It starts with the Set Commander on top of that line's own DROP POINTS: the city's drop point (the kilos of each product your running deals bring in a month), a second box when a deal is dropped straight at that house, and every warehouse or lab linked to it — so one line can have more than one. A product the line's crews do not sell is dimmed. Click a drop point for the deals (add one, end one, send it to another drop point, or link the house to a warehouse); click a warehouse for its file. The lieutenant stands left of his corner crews, which sit two by two in a square.";
+TUTOR["ops|The Flow"]=(TUTOR["ops|The Flow"]||"")+" Every city is one box with all its sets inside. Each set is a FLOW LINE. It starts with the Set Commander on top of that line's own DROP POINTS: the city's drop point (the kilos of each product your running deals bring in a month), a second box when a deal is dropped straight at that house, and every warehouse or lab linked to it — so one line can have more than one. A product the line's crews do not sell is dimmed. Click a drop point for the deals (add one, end one, send it to another drop point, or link the house to a warehouse); click a warehouse for its file. The lieutenant stands right of the runner, and right of him his corner crews, two by two in a square.";
 Object.assign(V122,{flowZ:1,flowMin:1});
 function flowUi122(){const U=G.ui.fl122=G.ui.fl122||{c:"",s:{}};U.s=U.s||{};return U;}
 FILL79.fl122=function(p){const z=p.querySelector(".fz122");if(!z)return;const C=[...z.querySelectorAll(".cy122")];if(!C.length)return;const U=flowUi122();
@@ -58841,6 +58841,50 @@ if(TAB312){const v=TAB312.v,H=document.documentElement,out=()=>H.classList.conta
 	document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-b328]");if(b){e.preventDefault();e.stopPropagation();back328();}},true);}
 {const _b=btn267;btn267=function(){const h=_b.apply(this,arguments);return TAB312&&TAB312.v.out?h.replace(/<button data-o312.*?<\/button>/,`<button data-b328="1" class="ow312" data-tip="Put it back in the game, as it stands now.">⤶</button>`):h.replace("Open this in its own tab.","Open this in its own tab. A pop-up can also be dragged by its bar to your other screen.");};}
 /* ===================== end v328 ===================== */
+/* ===================== v329 ===================== */
+function set329(o){return ((G.sc24||{}).crews||[]).filter(c=>c.trap===o.id);}
+function left329(o){return Math.max(0,V43C.ltPer-set329(o).length);}
+function open329(o,C){if(!v10Ready(o))return 0;C=C||cap29(o);return Math.max(0,Math.min(left329(o),Math.floor((C.wk-C.need)/SEAT29+1e-6)));}
+function sw329(k,id,tip){return `<button class="sw329" data-sw329="${k}|${esc(id)}" data-tip="${esc(tip)}" aria-label="Switch">⇄</button>`;}
+function st329(n,st){if(n)G.crewState[n]=st?{st,until:1e9}:{st:"idle",until:0};}
+function flushSet329(){flush312();G.sc24.crews=G.sc24.crews.slice();}
+function to329(c,o){const L=lineOf25(c),was=own37(c.trap);c.trap=c.house=o.id;if(L)L.trap=o.id;if(was)hist(was.id,`⇄ ${c.hustler}'s crew went to ${nm29(o)}.`);hist(o.id,`⇄ ${c.hustler}'s crew sells from here now.`);}
+function putLt329(P){const S=G.sc24.lt,V=G.v37.lt,N=P.map(p=>p[1]).filter(Boolean);Object.keys(S).forEach(d=>{if(N.includes(S[d]))delete S[d];});Object.keys(V).forEach(k=>{if(N.includes(V[k]))delete V[k];});
+	P.forEach(([o,n])=>{delete V[o.id];if(!n)return;V[o.id]=n;S[o.dist]=n;st329(n,"lieutenant of "+nm29(o));hist(o.id,`🎖️ ${n} is the lieutenant of this set.`);});}
+const DO329={
+	crew(a,b){const A=G.sc24.crews.find(c=>c.id===a),B=G.sc24.crews.find(c=>c.id===b);if(!A||!B||A.trap===B.trap)return false;const x=own37(A.trap),y=own37(B.trap);if(!x||!y||city329(x)!==city329(y))return false;to329(A,y);to329(B,x);return `⇄ ${short22(A.hustler)}'s crew and ${short22(B.hustler)}'s crew changed sets.`;},
+	move(a,h){const A=G.sc24.crews.find(c=>c.id===a),o=own37(h);if(!A||!o||A.trap===h||!open329(o)||city329(o)!==unit28(A.dist).city)return false;to329(A,o);return `⇄ ${short22(A.hustler)}'s crew sells from ${nm29(o)} now.`;},
+	lead(a){const c=G.sc24.crews.find(x=>x.id===a),o=c&&own37(c.trap),n=o&&ltOf37(o),h=c&&c.hustler;if(!n||!h||n===h||cmdOf37()===h)return false;const L=lineOf25(c);c.hustler=n;if(L)L.crew=L.crew.map(x=>x===h?n:x);putLt329([[o,h]]);st329(n,"on the corner");return `⇄ ${short22(h)} is the lieutenant now, ${short22(n)} leads the crew.`;},
+	lt(a,b){const x=own37(a),y=own37(b);if(!x||!y||x===y)return false;const p=ltOf37(x),q=ltOf37(y);if(!p&&!q)return false;putLt329([[x,q],[y,p]]);return p&&q?`⇄ ${short22(p)} and ${short22(q)} changed sets.`:`⇄ ${short22(p||q)} is the lieutenant of ${nm29(p?y:x)} now.`;}
+};
+function city329(o){return unit28(o.dist).city;}
+function do329(k,a,b){const r=DO329[k](a,b);if(!r){toast("That switch is not possible any more.");return;}flushSet329();log("ops",r);toast(r);renderAll();}
+function who329(n){return n?`<b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b>`:`<span class="no329">—</span>`;}
+function list329(h,H,R){return `<h4>${h}</h4><table class="tb329"><thead><tr>${H.map(x=>`<th>${x}</th>`).join("")}<th></th></tr></thead><tbody>${R.join("")}</tbody></table>`;}
+function go329(t,k,a,b){return `<button class="btn62 g" data-go329="${k}|${esc(a)}|${esc(b||"")}">${t}</button>`;}
+function sets329(){return (G.own||[]).filter(o=>o.k==="trap"||o.k==="safe"&&(set329(o).length||ltOf37(o)));}
+function pop329(id,title,body){const m=pop62("sw329",{ic:"⇄",title:esc(title),w:1180,cls:"sw329p",body});m.querySelectorAll("[data-go329]").forEach(b=>b.onclick=()=>{const [k,x,y]=b.dataset.go329.split("|");m.classList.remove("on");do329(k,x,y);});const B=m.querySelector("#bt329");if(B)B.onclick=()=>{m.classList.remove("on");lcEstBuy("trap");};}
+function none329(t){return `<p class="em329">${esc(t)} ${btn62("＋ BUY A TRAP HOUSE","g","bt329")}</p>`;}
+function crewSw329(id){adopt24();const c=G.sc24.crews.find(x=>x.id===id),o=c&&own37(c.trap);if(!o)return;const n=ltOf37(o),city=city329(o),O=sets329().filter(x=>x!==o&&city329(x)===city),P=x=>esc((PRODUCTS.find(p=>p.id===x.prod)||{n:x.prod}).n),R=[];
+	O.forEach(x=>{set329(x).forEach(y=>R.push(`<tr><td>${who329(y.hustler)}</td><td>${P(y)}</td><td>${"⭐".repeat(y.lvl||1)}</td><td>${who329(ltOf37(x))}</td><td>${esc(nm29(x))}</td><td class="r">${go329("⇄ SWITCH","crew",c.id,y.id)}</td></tr>`));const f=open329(x);if(f)R.push(`<tr><td class="no329">${f} empty seat${f>1?"s":""}</td><td></td><td></td><td>${who329(ltOf37(x))}</td><td>${esc(nm29(x))}</td><td class="r">${go329("MOVE HERE","move",c.id,x.id)}</td></tr>`);});
+	pop329("c",`Switch the crew of ${short22(c.hustler)}`,(R.length?list329(`THE OTHER CREWS IN ${esc(city.toUpperCase())}`,["CREW","PRODUCT","LEVEL","LIEUTENANT","SET"],R):none329(O.length?`The other sets in ${city} have no crew and no room.`:`No other set in ${city}.`))+(n&&n!==c.hustler?list329("HIS LIEUTENANT",["LIEUTENANT","SET"],[`<tr><td>${who329(n)}</td><td>${esc(nm29(o))}</td><td class="r">${go329("⇄ SWITCH JOBS","lead",c.id)}</td></tr>`]):""));}
+function ltSw329(id){adopt24();const o=own37(id);if(!o)return;const n=ltOf37(o),O=sets329().filter(x=>x!==o&&(n||ltOf37(x))),K=n?set329(o).filter(c=>c.hustler!==n):[];
+	pop329("l",n?`Switch ${short22(n)}`:`A lieutenant for ${nm29(o)}`,(O.length?list329("THE OTHER SETS",["LIEUTENANT","SET","CITY","CREWS"],O.map(x=>`<tr><td>${who329(ltOf37(x))}</td><td>${esc(nm29(x))}</td><td>${esc(city329(x))}</td><td>${set329(x).length} / ${V43C.ltPer}</td><td class="r">${go329(n&&ltOf37(x)?"⇄ SWITCH":n?"MOVE HERE":"BRING HERE","lt",o.id,x.id)}</td></tr>`)):none329(n?"No other set.":"No lieutenant on another set."))+(K.length?list329("HIS CREW LEADERS",["LEADER","PRODUCT","LEVEL"],K.map(c=>`<tr><td>${who329(c.hustler)}</td><td>${esc((PRODUCTS.find(p=>p.id===c.prod)||{n:c.prod}).n)}</td><td>${"⭐".repeat(c.lvl||1)}</td><td class="r">${go329("⇄ SWITCH JOBS","lead",c.id)}</td></tr>`)):""));}
+addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sw329]");if(!b||!G)return;e.stopImmediatePropagation();e.preventDefault();const [k,id]=b.dataset.sw329.split("|");(k==="c"?crewSw329:ltSw329)(id);},true);
+document.addEventListener("pointerover",e=>{if(!(e.target.closest&&e.target.closest(".sw329")))return;clearTimeout(HC119.t);HC119.el=null;const c=document.getElementById("hc119");if(c)c.className="";},true);
+{const _n=newCrew25;newCrew25=function(dist,o){const h=o&&own37(o.house);if(h&&!left329(h)){toast(`${nm29(h)} has its ${V43C.ltPer} crews: one lieutenant, ${V43C.ltPer} crews. Choose another house.`);return;}return _n.apply(this,arguments);};}
+{const _t=TUTOR["ops|The Flow"]||"";TUTOR["ops|The Flow"]=_t+" A lieutenant has at most "+V43C.ltPer+" crews. ⇄ on a crew or a lieutenant switches him with another.";}
+/* ===================== end v329 ===================== */
+/* ===================== v330 ===================== */
+const V330={bag:.15,cars:8};
+function bags330(p){return p?riders92(p)*V330.bag:0;}
+{const _r=room92;room92=function(T,p){return _r.apply(this,arguments)+bags330(p);};}
+function van330(T,p){let k=0;while(fit92(T,p)<1&&nV92(p)<V330.cars&&k++<V330.cars)addCar242(T,p,"van",0);const u=new Set(people92(p));p.vd=(p.vd||[]).map(d=>{if(d)return d;const n=G.crew.filter(x=>x!=="Luis Virelli"&&!u.has(x)&&job308(x)).sort((a,b)=>skill92(b,"d")-skill92(a,"d"))[0]||"";if(n)u.add(n);return n;});}
+function chip330(T,p){if(!p||T.jail)return "";const f=fit92(T,p);if(f>=1)return "";const go=p.st==="plan"&&nV92(p)<V330.cars;return `<div class="ft330" data-ok107="1"><b>🚐 ${Math.floor(f*100)}% FITS</b>${go?`<button class="btn62 g" data-van330="${esc(T.id)}" data-tip="The rest of the haul stays behind. Adds vans with a driver until everything fits.">＋ VAN</button>`:""}</div>`;}
+{const _m=mid242;mid242=function(T,p){return _m.apply(this,arguments).replace(/<div class="ex242 /,m=>chip330(T,p)+m);};}
+{const _p=pay242;pay242=function(T,p){return _p.apply(this,arguments).replace(/<div class="kp242w /,m=>chip330(T,p)+m);};}
+addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-van330]");if(!b||!G)return;e.stopImmediatePropagation();e.preventDefault();const p=planOf92(b.dataset.van330),T=HSBY92[b.dataset.van330];if(!p||!T||p.st!=="plan")return;van330(T,p);if($("#modal.on"))rd92();else renderAll();},true);
+/* ===================== end v330 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -65299,7 +65343,6 @@ body:is(:has(#ch33.in33:not(.sl102)),:has(#toast>*)) #wh108:not(#_){visibility:h
 .pf49:not(#_) .bsr40{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s2)}.pf49:not(#_) .bsr40 .nl40{margin:0;flex:none}.pf49:not(#_) .bsr40 .bss40{flex:1;min-width:0}
 .pf49:not(#_) .fb49{overflow-y:auto!important;overflow-x:hidden!important}
 .pf49:not(#_) .fr49{flex:none}
-.fw122 .ch98r:not(#_){flex-wrap:wrap;row-gap:var(--s3)}
 #v-ops:not(#_) h3:has(+.fw122){display:none}.fw122 .sfb29.house:not(#_)>.up29+span{display:block;min-height:26px}.fw122 .ch98r:not(#_){row-gap:var(--s2)}
 .pc49:not(#_) .cx62{line-height:1.35;overflow:visible}
 .pf49.v110 .c2-49 .sp49:not(#_)>:is(.nl40,.sn75,.sp49i){display:none!important}.pf49.v110 .c1-49:not(#_)>.pic40{min-height:260px}
@@ -66677,6 +66720,29 @@ button.bx321b{cursor:pointer;transition:transform .16s}button.bx321b:hover{trans
 .out328 #app,.out328 body>#mb106,.out328 #cb47,.out328 #paper,.out328 #hc119,.out328 #mt312{display:none!important}
 .out328 #modal:not(#_){background:var(--b0);padding:0}
 /* end v328 css */
+/* v329: a set in one line, the lieutenant right of the runner, his four crews two by two, the switch */
+.fw122 .fl98 .ch98r:not(#_){flex-wrap:nowrap;align-items:center;column-gap:0}
+.fw122 .fl98 .ch98r:not(#_)>*{min-width:0;max-width:none;overflow-wrap:break-word}
+.fw122 .fl98 .ch98r:not(#_)>.cs122{flex:1.6 1 160px;width:auto}
+.fw122 .fl98 .ch98r:not(#_)>.ar98{flex:1 1 72px;padding:0 var(--s0)}
+.fw122 .fl98 .ch98r:not(#_)>.house{flex:1.6 1 172px}
+.fw122 .fl98 .ch98r:not(#_)>.rooms{flex:1.8 1 186px}.fw122 .fl98 .rooms:not(#_) .sfb29{min-width:0;max-width:none}
+.fw122 .fl98 .ch98r:not(#_)>.run{flex:1 1 132px}
+.fw122 .fl98 .ch98r:not(#_)>.ranks{flex:1.1 1 124px}.fw122 .fl98 .ranks:not(#_) .sfb29{min-width:0;max-width:none}
+.fw122 .fl98 .ch98r:not(#_)>.sfc29{flex:2.6 1 280px;grid-template-columns:repeat(2,minmax(0,1fr));margin-left:var(--s1);align-self:center}.fw122 .fl98 .sfc29:not(#_)>.sfb29{max-width:none;align-content:center}
+.fl98 .sfb29.crew,.fl98 .sfb29.rk{position:relative}
+.sw329{position:absolute;top:var(--s0);right:var(--s0);min-width:30px;height:28px;padding:0 var(--s1);font:700 17px/1 Georgia,serif;color:#f0d79a;background:#2a1c0e;border:1.5px solid var(--l2);border-radius:var(--r1);cursor:pointer}
+.sw329:hover{border-color:var(--l4);color:#fff4d6}
+.fw122 .fl98 .sfb29.crew:not(#_)>b,.fw122 .fl98 .ranks:not(#_) .hs329>b{padding-right:32px}
+.sw329p h4{font:700 18px var(--type,serif);letter-spacing:.1em;color:#e6c46c;margin:var(--s3) 0 var(--s1)}
+.sw329p .tb329{width:100%;border-collapse:collapse;font-size:20px}
+.sw329p .tb329 th{text-align:left;font:700 16px var(--type,serif);letter-spacing:.08em;color:#c9a24a;padding:var(--s1) var(--s2);border-bottom:1px solid var(--l1)}
+.sw329p .tb329 td{padding:var(--s1) var(--s2);border-bottom:1px solid var(--l1)}.sw329p .tb329 .r{text-align:right}
+.sw329p .no329{color:#d9c9a0}.sw329p .em329{font-size:20px;display:flex;align-items:center;gap:var(--s3)}
+/* end v329 css */
+/* v330: what fits in the cars */
+.ft330{display:flex;align-items:center;justify-content:center;gap:var(--s2);white-space:nowrap;margin:var(--s1) 0;padding:var(--s1) var(--s2);border:1.5px solid var(--l5);border-radius:var(--r1);color:#ff9b8a}
+/* end v330 css */
 </style>
 </body>
 </html>
