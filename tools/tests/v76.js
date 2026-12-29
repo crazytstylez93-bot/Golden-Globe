@@ -9,7 +9,7 @@ await p.evaluate(()=>{/* the drawn portraits are tested: empty the table of pain
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;const go=async(t,s,sec)=>{await p.evaluate(([t,s,sec])=>{$("#modal").classList.remove("on");G.ui.sub[t]=s;G.ui.sec26=G.ui.sec26||{};if(sec)G.ui.sec26[t+"|"+s]=sec;showTab(t);},[t,s,sec]);await p.waitForTimeout(450);};
 
 /* portraits */
-r=await p.evaluate(()=>{const F=Object.keys(G.fam22.p),f=face75(F[3]);return {d76:/class="fc75 d76"/.test(f),famScar:F.filter(n=>scar76(n)>0||/sc76/.test(face75(n))).length,luis:scar76("Luis Virelli"),gang:W.people.filter(x=>scar76(x.name)>0).length,np:W.people.length,off:W2.bribes.filter(x=>scar76(x.n)>0).length,
+r=await p.evaluate(()=>{const F=Object.keys(G.fam22.p),f=face75(F[3]);return {d76:/class="fc75[^"]*\bd76\b/.test(f),famScar:F.filter(n=>scar76(n)>0||/sc76/.test(face75(n))).length,luis:scar76("Luis Virelli"),gang:W.people.filter(x=>scar76(x.name)>0).length,np:W.people.length,off:W2.bribes.filter(x=>scar76(x.n)>0).length,
 	drawn:W.people.filter(x=>scar76(x.name)>0).slice(0,20).every(x=>/sc76/.test(face75(x.name))),clean:W.people.filter(x=>scar76(x.name)===0).slice(0,20).every(x=>!/sc76/.test(face75(x.name))),role:role75(W.people[40].name),len:f.length,same:f===face75(F[3])};});
 ok(r.d76&&r.same&&r.len>4000,"the portrait carries the new detail and stays the same on every draw ("+r.len+" characters)");
 ok(r.famScar===0&&r.luis===0,"nobody in the family carries a scar, Luis neither");

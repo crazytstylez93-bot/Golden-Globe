@@ -21,10 +21,11 @@ const hov=async k=>{const el=await p.$(`.ry45b [data-ps45b="${k}"]`);await el.sc
 		on1:!!c.querySelector(".fx45b:not(.off).on"),off1:!!c.querySelector(".fx45b.off.on"),txt:c.innerText,r:c.getBoundingClientRect().right<=innerWidth};});};
 r=await hov("Underboss");ok(r.on&&r.t==="Underboss"&&r.fl===4&&r.on1&&!r.off1&&/−5% risk/.test(r.txt)&&/SEATED/.test(r.txt)&&r.r,"Underboss card: seated, four lines, the filled boost lit");
 await p.screenshot({path:'shots/v45b_card.png'});
+const br=async k=>{await p.click(`.ry45b [data-vw308="${k}"]`);await p.waitForTimeout(400);};await br("br");/* v308: the branches stand behind their own button */
 r=await hov("Il Notaio");ok(r.on&&r.off1&&!r.on1&&/VACANT/.test(r.txt)&&/full rate/.test(r.txt),"Il Notaio card: vacant, what is lost lit");
-r=await hov("Capo California");ok(r.on&&/\$8,000/.test(r.txt),"Capo card: the city boost and the pay");
-r=await hov("City Crown LA");ok(r.on&&/Recruit pool \+5/.test(r.txt),"City Crown card");
-r=await hov("Gino il Seduto");ok(r.on&&/Blood Rule I/.test(r.txt),"the Pope's card");
+await br("tr");r=await hov("Capo California");ok(r.on&&/earns 2% of its crews/.test(r.txt)/* v308: a share instead of a wage */,"Capo card: the city boost and the pay");
+await br("br");r=await hov("City Crown LA");ok(r.on&&/Recruit pool \+5/.test(r.txt),"City Crown card");
+await br("tr");r=await hov("Gino il Seduto");ok(r.on&&/Blood Rule I/.test(r.txt),"the Pope's card");
 await p.mouse.move(5,700);await p.waitForTimeout(250);
 r=await p.evaluate(()=>$("#hc45b").classList.contains("on"));ok(!r,"the card hides when the mouse leaves");
 /* a seat change still works and redraws */

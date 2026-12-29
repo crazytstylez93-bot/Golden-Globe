@@ -17,8 +17,8 @@ r=await audit(p);ok(r.out.length===0,"after 70 days with buildings and people: s
 /* tabs for blocks */
 /* v82: the Connections tables became the rankings and no page of the game needs block tabs today — the rule itself is tested on a page given three long blocks */
 r=await p.evaluate(async()=>{manage("fin","Arrangements");const v=$("#v-fin");const rows=n=>Array.from({length:n},(_,i)=>"<tr><td>Row "+i+"</td><td>"+i+"</td></tr>").join("");
-	for(let i=1;i<=3;i++)v.insertAdjacentHTML("beforeend","<h3>Block "+i+"</h3><table class='t'><tr><th>Name</th><th>N</th></tr>"+rows(45)+"</table>");fit71("fin");await new Promise(r=>setTimeout(r,80));
-	const bar=v.querySelector(".bar71");if(!bar)return {bar:false};const bs=[...bar.querySelectorAll("button")],vis=()=>[...$("#v-fin").querySelectorAll("h3")].filter(h=>h.offsetHeight>0).length;const a=vis();bs[1].click();await new Promise(r=>setTimeout(r,80));const v2=$("#v-fin");
+	for(let i=1;i<=3;i++)v.insertAdjacentHTML("beforeend","<h3>Block "+i+"</h3><table class='t'><tr><th>Name</th><th>N</th></tr>"+rows(45)+"</table>");fit71("fin");await new Promise(r=>setTimeout(r,400));
+	const bar=v.querySelector(".bar71");if(!bar)return {bar:false};const bs=[...bar.querySelectorAll("button")],vis=()=>[...$("#v-fin").querySelectorAll("table")].filter(h=>h.offsetHeight>0).length;const a=vis();bs[1].click();await new Promise(r=>setTimeout(r,80));const v2=$("#v-fin");
 	const o={bar:true,n:bs.length,a,b:vis(),on:[...v2.querySelectorAll(".bar71 button")].findIndex(x=>x.classList.contains("on")),fit:v2.scrollHeight-v2.clientHeight<=2};renderPage("fin");return o;});
 ok(r.bar&&r.n>=2&&r.a===1&&r.b===1&&r.on===1&&r.fit,"a page with several blocks shows them as tabs, one at a time "+JSON.stringify(r));
 /* a long list: every item is a box on the view, the list shows as many rows as fit from the clicked box on (v78: no pages) */
@@ -31,9 +31,9 @@ await p.screenshot({path:'shots/v71_az.png'});
 /* the Organigram */
 r=await p.evaluate(()=>{manage("crew","Organigram");const v=$("#v-crew"),pa=v.querySelector(".pa26"),R=pa.getBoundingClientRect(),V=v.getBoundingClientRect(),seats=[...pa.querySelectorAll(".hn26")].filter(e=>e.offsetHeight>0),inside=seats.every(s=>{const q=s.getBoundingClientRect();return q.bottom<=V.bottom+1&&q.right<=V.right+1&&q.left>=V.left-1;});
 	const nm=seats[0].querySelector(".nm26"),fs=parseFloat(getComputedStyle(nm).fontSize)*(parseFloat(pa.style.zoom)||1);return {seats:seats.length,inside,fs:Math.round(fs*10)/10,lk:!!pa.querySelector(".lk71"),rules:!!pa.querySelector(".br45b")&&pa.querySelector(".br45b").offsetHeight===0,bottom:R.bottom<=V.bottom+1};});
-ok(r.seats>=14&&r.inside&&r.bottom,"the La Cattedrale Organigram: all "+r.seats+" seats on one view");ok(r.fs>=10,"its names stay readable ("+r.fs+" px)");ok(r.lk&&r.rules,"the Blood Rules moved behind a link to the Codex");
+ok(r.seats>=5/* v308: the family; the branches have their own button */&&r.inside&&r.bottom,"the La Cattedrale Organigram: all "+r.seats+" seats on one view");ok(r.fs>=10,"its names stay readable ("+r.fs+" px)");ok(r.lk&&r.rules,"the Blood Rules moved behind a link to the Codex");
 await p.screenshot({path:'shots/v71_organigram.png'});
-r=await p.evaluate(()=>{$(".lk71").click();return G.ui.tab+"/"+sec69("codex");});ok(/^codex\/.*Blood Rules$/.test(r),"the link opens them ("+r+")");
+r=await p.evaluate(()=>{$(".lk71[data-go71]").click();return G.ui.tab+"/"+sec69("codex");});ok(/^codex\/.*Blood Rules$/.test(r),"the link opens them ("+r+")");
 await p.evaluate(()=>manage("under","The Table"));await p.screenshot({path:'shots/v71_table.png'});
 await p.evaluate(()=>manage("ops","Open Projects"));await p.screenshot({path:'shots/v71_projects.png'});
 
