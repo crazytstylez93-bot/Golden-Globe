@@ -252,7 +252,7 @@ await clr();await p.evaluate(()=>manage("crew","Capos"));await p.waitForTimeout(
 r=await p.evaluate(()=>({b:[...document.querySelectorAll("#v-crew .sob122")].map(x=>(x.classList.contains("g")?"g":"r")+(x.classList.contains("sc129")?"*":"")+":"+x.textContent.replace(/\s+/g," ").trim()),over:over71(document.querySelector("#v-crew")),keep:!!document.querySelector("#v-crew .hh122 [data-so122]")}));
 T(r.b.length===1&&/^g\*:/.test(r.b[0])&&/Made One/.test(r.b[0])&&/California/.test(r.b[0])&&/Laundering ON · \$[1-9][\d,]* washed this month/.test(r.b[0])&&r.over<=2&&!r.keep,"Capos: the capo's green card says who washes and how much, one view, no setting in the header (v129) — "+r.b[0].slice(0,170));
 await shot(p,'orders_capo_'+H);
-await p.click('#v-crew .sc129 [data-sob122b]');await p.waitForTimeout(600);
+await p.mouse.move(5,700);await p.waitForTimeout(400);/* a hover card under the old mouse place */await p.click('#v-crew .sc129 [data-sob122b]');await p.waitForTimeout(600);
 r=await p.evaluate(()=>{const m=document.querySelector("#modal.on .pop");return {t:m?m.querySelector("h3").textContent:"",rows:m?[...m.querySelectorAll("tbody tr")].map(x=>x.cells[0].textContent.trim()).join("|"):"",inp:m?[...m.querySelectorAll("[data-so122]")].map(x=>x.dataset.so122).join(","):"",fit:m?m.getBoundingClientRect().bottom<=innerHeight+1:false};});
 T(/California — Capo Made One/.test(r.t)&&/^(Order\|)?🧼 ?Laundering$/.test(r.rows)&&r.inp==="wash|California|x"&&r.fit,"a click on the state opens its laundering order only: "+r.t+" · "+r.rows);
 await shot(p,'orders_capo_pop_'+H);

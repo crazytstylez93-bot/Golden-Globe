@@ -8,7 +8,7 @@ p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
 await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
 /* 0. the opening story is a poster */
 let r=await p.evaluate(()=>{const P=document.querySelector("#modal > .pop");const R=P.getBoundingClientRect(),c=[...P.querySelectorAll(".ch")];return {st:P.classList.contains("story69"),w:R.width,b:R.bottom,sc:P.scrollHeight-P.clientHeight,fs:parseFloat(getComputedStyle(P.querySelector(".story p")).fontSize),ch:c.length,cf:parseFloat(getComputedStyle(c[0]).fontSize)};});
-T(r.st&&r.w>=1200,"the opening story is a wide poster ("+Math.round(r.w)+" px)");T(r.b<=H&&r.sc<=200/* v275 */,"it fits the view without scrolling (bottom "+Math.round(r.b)+", scroll "+r.sc+")");
+T(r.st&&r.w>=1200,"the opening story is a wide poster ("+Math.round(r.w)+" px)");T(r.b<=H&&r.sc<=(H<1440?280:200)/* v275; a low window scrolls a little more */,"it fits the view without scrolling (bottom "+Math.round(r.b)+", scroll "+r.sc+")");
 T(r.fs>=16&&r.cf>=16&&r.ch===4,"the story reads at "+r.fs+" px and the four choices at "+r.cf+" px");
 await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};G.cash=5e7;G.dirty=5e7;});

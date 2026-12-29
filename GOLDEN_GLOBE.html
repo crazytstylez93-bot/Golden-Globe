@@ -40511,7 +40511,7 @@ try{TUTOR["crew|Organigram"]=(TUTOR["crew|Organigram"]||"")+"\n"+HOW209+" ⛪ TH
 	TRICK108.push({id:"tip209",t:"The Papal seat is a seat like any other: ⛪ THE SEAT under the Pope's frame on the Organigram shows who sits after him — the oldest grown son, else the council's vote — and gives the chair by your word."});}catch(e){}
 /* ===================== end v209 ===================== */
 /* ===================== v210: the repair version (Session 115; the owner: "Build repair v210") ===================== */
-const V210={where:12,seats:14,pl:24,fold:6,rowH:31};
+const V210={low:[.96,.92],where:12,seats:14,pl:24,fold:6,rowH:31};
 let REST210=[];
 function short210(n){const s=String(n||""),i=s.indexOf(" — ");return i>0&&i<s.length-3?s.slice(i+3):s;}
 function where210(C,city){const by={};C.forEach(c=>{const r=reg107(c)||"—";(by[r]=by[r]||[]).push(c);});
@@ -40548,6 +40548,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 	const vis=new Set(rows.slice(0,n).map(x=>x.dataset.fl122));sel.querySelectorAll(".sc122").forEach(b=>b.classList.toggle("on",vis.has(b.dataset.sc122)));
 	let lo=V122.flowMin,hi=V122.flowZ;z.style.zoom=hi;if(!fits()){for(let k=0;k<7;k++){const m=(lo+hi)/2;z.style.zoom=m;if(fits())lo=m;else hi=m;}z.style.zoom=lo.toFixed(3);}return r;};}
 function off210(){return Math.max(16,2*(Math.floor((innerHeight-400)/V210.rowH)-3));}
+{const _f=FILL79.fl122;FILL79.fl122=function(p){const r=_f.apply(this,arguments),z=p.querySelector(".fz122");if(z)for(const k of V210.low){if(z.getBoundingClientRect().height<=p.getBoundingClientRect().height+1)break;z.style.zoom=k;}return r;};}
 {const _a=ACT45.ans;ACT45.ans=function(id,k){const r=_a.apply(this,arguments);try{if(k==="end"&&!(G.own||[]).some(o=>o.id===id)){delete G.v45.nq[id];const m=$("#modal");if(m&&m.querySelector(".nq45")){if(typeof STK32!=="undefined")STK32.length=0;m.classList.remove("on");}}}catch(e){}return r;};}
 {const add210=(k,t)=>{if(TUTOR[k])TUTOR[k]+=" "+t;};
 	add210("crew|Bone 17 Tree","With more than "+V210.where+" cities the city is picked from the drop-down beside the title, a region a group.");
@@ -62980,8 +62981,9 @@ body.v47 .view.page .lc-header .sec102>.tg26.rt308:not(#_){flex:1 1 auto!importa
 @media (max-height:1310px){.p248 .fa248{height:62px}.p248 .nd248{padding-bottom:var(--s2)}.p248 .fi248{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4);align-items:center}.p248 .hd248 .em248,.p248 .hd248 .em245{width:44px;height:44px}.p248 .tr248,.p248 .mn248{padding:var(--s2) var(--s3)}.p248 .wy248>div{padding:var(--s1) var(--s3)}}
 #modal .bt114.gold:not(#_){color:#1c1008!important;text-shadow:none}
 .w239 h4 .btn62.pg239:not(#_){padding:2px var(--s3);margin-top:0;margin-bottom:0}
+.fl98 .sfc29 .sfb29:not(#_){flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 var(--s1)}.fl98 .sfc29 .sfb29:not(#_)>b{flex:1 1 0;min-width:0;padding-right:0}.fl98 .sfc29 .sfb29.vac:not(#_)>b{flex:0 1 auto}.fl98 .sfc29 .sfb29:not(#_)>.small{flex:1 0 100%}.fl98 .sfc29 .sfb29.vac:not(#_){justify-content:center;text-align:center}#v-ops .tb77:not(#_){column-gap:var(--s2)}#v-ops .tb77:not(#_) .in77 select{max-width:110px}
 .lg238:not(#_)>*{min-width:0}.lg238:not(#_)>div>div b{white-space:normal;text-align:right}
-@media (max-height:1310px){body.v47 #v-fin.view.page{padding-bottom:var(--s1)!important}body.v47 #v-fin.view.page>h3{margin:var(--s2) 0}.lp238 .c3-238 .cg238:not(#_):not(#_){grid-template-columns:30px minmax(0,1fr) auto}.lp238 .c3-238 .cg238:not(#_):not(#_) :is(.buy,.st238){grid-column:3;grid-row:1;margin-top:0;width:auto}.pl210 .pc210{padding-top:var(--s0);padding-bottom:var(--s0)}#modal .ph239{height:120px}.w239 .sl239 .nw238~.nw238~.nw238{display:none}.m241 .hr280 .ps241{padding-top:var(--s1);padding-bottom:var(--s1)}.m241 .hr280{gap:var(--s1)}}
+@media (max-height:1310px){body.v47 :is(#v-fin,#v-ops).view.page{padding-bottom:var(--s1)!important}body.v47 #v-fin.view.page>h3{margin:var(--s2) 0}.lp238 .c3-238 .cg238:not(#_):not(#_){grid-template-columns:30px minmax(0,1fr) auto}.lp238 .c3-238 .cg238:not(#_):not(#_) :is(.buy,.st238){grid-column:3;grid-row:1;margin-top:0;width:auto}.pl210 .pc210{padding-top:var(--s0);padding-bottom:var(--s0)}#modal .ph239{height:120px}.w239 .sl239 .nw238~.nw238~.nw238{display:none}.m241 .hr280 .ps241{padding-top:var(--s1);padding-bottom:var(--s1)}.m241 .hr280{gap:var(--s1)}}
 .cc239[hidden]{display:none!important}.w239 h4 .pg239{margin-left:var(--s3);vertical-align:middle}
 /* end v313 css */
 </style>
