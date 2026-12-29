@@ -108,8 +108,8 @@ His words while it was built: "Dead people have a skull on the lower right". Bui
 - [x] A click on the family opens the tree, a click on a name the person
 - [x] `docs/CHURCHES.md` and the parish picture prompts written anew where people came in
 
-### In between, v321b: the first hour (`docs/INTRO_PLAN.md`, his brief)
-- [ ] Shop window, buyout, the tutorial in six steps, the picture prompts
+### In between, v321b: the first hour (`docs/INTRO_PLAN.md`, his brief) (BUILT, 29 December 2026; `tools/tests/v321b.js`)
+- [x] Shop window, buyout, the tutorial in six steps, the picture prompts (`docs/INTRO_PLAN.md` › 6; the six pictures come from him)
 
 ### Session 6, v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md` 1, 2, 3, 4, 6)
 - [ ] Hidden files, heard of through a source

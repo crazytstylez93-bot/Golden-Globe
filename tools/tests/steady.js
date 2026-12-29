@@ -34,7 +34,7 @@ const trap268 = () => {
 const pw = require("playwright");
 const SEED = process.env.SEED || "";
 const init = (seed) => {
-  try { ["gg-sh245", "gg-as316"].forEach((k) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, "0"); }); } catch (e) {}
+  try { ["gg-sh245", "gg-as316", "gg-in321"].forEach((k) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, "0"); }); } catch (e) {}
   let n = 0, seen = "";
   try {
     const P = Storage.prototype, set = P.setItem, rem = P.removeItem; let own = false;

@@ -1,20 +1,15 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v313; v314 to v321 on the work branch**)
+# Golden Globe — Handover (after Session 123; **`main` holds v313; v314 to v321b on the work branch**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v321 (newest): a real family tree in all 94 cities (`tools/trees/`), the dead with a skull, his last 203 portraits and 106 pop-up pictures.** v320: 200 street stories after corners, houses, killings, abductions (`tools/street/`). v319: 300 star stories (`tools/stars/`). v318: the artist page, older labels, backstories (`tools/backs/`). v317b: catchy titles (`tools/titles/`). v317: records, medals, the Golden Night. **Next: v321b, the first hour from his brief (`docs/INTRO_PLAN.md`), then the cases v322, v323; his 150 star pictures come later (`docs/STAR_PICTURE_PROMPTS.html`); seven sessions v317-v323, lists in `docs/STARS_PLAN.md` › 0; no merge and no big test before v323 is done (his word).** v316: 620 asks (`docs/ASKS.md`), `scale316`. v315: bonds. v314: uncles a star higher. v313: ❤️ SEDUCE, timers on gifts, talents of skipped ranks. **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
+**v321b (newest): the first hour from his brief (`docs/INTRO_PLAN.md`):** a new game opens with six steps of real jobs and buys up to $500,000, then The Family Table, where Luis buys Nonna's chair for $215,000; until then the three shops pay him nothing. INCOME, COSTS and TOTAL as three boxes in every building file, the rest of a shop as small boxes. Tests skip the intro (`gg-in321` = 0 in `steady.js`).
+
+**v321: a real family tree in all 94 cities (`tools/trees/`), the dead with a skull, his last 203 portraits and 106 pop-up pictures.** v320: 200 street stories after corners, houses, killings, abductions (`tools/street/`). v319: 300 star stories (`tools/stars/`). v318: the artist page, older labels, backstories (`tools/backs/`). v317b: catchy titles (`tools/titles/`). v317: records, medals, the Golden Night. **Next: the cases v322, v323; his 150 star pictures come later (`docs/STAR_PICTURE_PROMPTS.html`); seven sessions v317-v323, lists in `docs/STARS_PLAN.md` › 0; no merge and no big test before v323 is done (his word).** v316: 620 asks (`docs/ASKS.md`), `scale316`. v315: bonds. v314: uncles a star higher. v313: ❤️ SEDUCE, timers on gifts, talents of skipped ranks. **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
 **v306 — Entertainment Business on stage:** stage lights, neon, the headliner, bars that play the beat of ten genres, records that turn (`python3 tools/codemap.py v306`).
 **v305 — the living look everywhere:** nine kinds of people with their own portrait and file (La Cattedrale over Bone 17 over a holding, only with a post), paintings on tabs, cards and buttons, light behind every pop-up, clicks that answer (`python3 tools/codemap.py v305`).
 **v301 to v304 — the bought officials and FLIP:** `docs/DOUBLE_PLAN.md`, `docs/HANDOVER_ARCHIVE.md`.
-
-**v297 — college:** three schools at real prices, the gift window (purse, name on the paper, AGREE), good name, opinion and loyalty for the family and La Cattedrale, the trail of the money; the older faults.
-**v296 — SIGN a star:** the sign window (label, stars, manager, share, gifts, 20 promises), promises kept or broken, every star's family known, songs of two labels split by fame.
-
-**v293 (Session 123) — the empire and the street**, session 4 of the artist plan: partners, companies, mentor, a star at the table, the last tour and the Hall of Fame, rival labels (bring over a star, buy the label), beef, hostile cities, bought plays, music in a conquest. **When all is done the artist asks for a new contract, which brings the next level; LATER costs loyalty.** The music pages stand under Operations › **Entertainment Business** (`docs/MUSIC_PLAN.md` 0.0f, `python3 tools/codemap.py v293`).
-
-**v292 — the stage:** SHARE against work, events, tours over 221 real halls, the Tour Ledger, fan cities (0.0e).
 
 **v275 (Session 123) — one and a half, and a main screen twice as large.** Pages and pop-ups about 22 px, tabs 24, titles 26; bar, side bar, panel, clock, map cards and hovers 28 to 30 px, both windows; empty cards let their letters grow; the zoom button moves the frame too (golden rules 29, 30; `python3 tools/codemap.py v275`). **Judge a picture at 2515 × 1331, his real size.** In `main`.
 
@@ -26,7 +21,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next: v321b, v322, v323, one session each (`docs/STARS_PLAN.md` › 0).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next: v322, v323, one session each (`docs/STARS_PLAN.md` › 0).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
@@ -48,6 +43,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v321b:** six pictures `images/banners/intro_1.webp` to `intro_6.webp` come from him (prompts: `docs/INTRO_PLAN.md` › 6); after the chair the shops can still be sold for more than it cost: right?
 - [ ] **v321:** Nonna's late husband is Calogero Virelli (our name); Rocco is 57 and Nonna 72; Paolo, 54, is the "eldest son": right?
 - [ ] **v318 to v320:** numbers [PROPOSED]: the price of old records, the chance of a feud, how often a story comes.
 - [ ] **v305, v306:** the colours of the nine kinds, the strength of the light and the ten beats are ours: too much, too little?
@@ -123,7 +119,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the three reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27) and "Shall we make a new church with a new family in an open city? Which city?" (golden rule 36; the open cities stand in `docs/CHURCHES.md`)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v313. The next version is v321. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v313. The next version is v322. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

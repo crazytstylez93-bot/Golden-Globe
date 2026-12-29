@@ -85,3 +85,49 @@ Three corners now answer to your house. The product goes out in the evening and 
 ## 5. Finish
 The button on step 6 opens the current first story pop-up, "The Family Table" (Chapter I).
 Change needed there: today it signs Virelli Cultural Holdings that night. Nonna must sign as head with the elder co-founder, and Luis buys the position with the tutorial money.
+
+## 6. The six picture prompts, ready to copy
+Save each as WebP, 1920x1080, in `images/banners/`. The game shows it by itself.
+
+**`intro_1.webp` · The First Score**
+
+```
+A young man and two friends in a parked 2026 sedan at night in South Los Angeles, watching a loading door, a phone glowing on the dashboard. Present day, 2026, with 2026 cars, phones, clothes and lamps. A vintage oil-painted film poster in the mood of The Godfather, dark espresso, bordeaux and antique gold, wide 16:9 (1920x1080). Main subject in the middle third, darker edges, no text, logos, watermark, flags or recognisable real faces.
+```
+
+**`intro_2.webp` · No Going Back**
+
+```
+A crew in dark hoodies moving through a back alley at night toward a lit stash house, one carrying a duffel bag, a lookout on the corner with a phone. Present day, 2026, with 2026 cars, phones, clothes and lamps. A vintage oil-painted film poster in the mood of The Godfather, dark espresso, bordeaux and antique gold, wide 16:9 (1920x1080). Main subject in the middle third, darker edges, no text, logos, watermark, flags or recognisable real faces.
+```
+
+**`intro_3.webp` · Two Doors in One Week**
+
+```
+Two black 2026 SUVs stopped in a wet street at night, men stepping out toward a row house with barred windows, warm light behind the curtains. Present day, 2026, with 2026 cars, phones, clothes and lamps. A vintage oil-painted film poster in the mood of The Godfather, dark espresso, bordeaux and antique gold, wide 16:9 (1920x1080). Main subject in the middle third, darker edges, no text, logos, watermark, flags or recognisable real faces.
+```
+
+**`intro_4.webp` · A House of Our Own**
+
+```
+Inside a modest trap house at night, a kitchen table with scales and sealed bags, two baggers at work, a guard by a reinforced door, one young man at a street corner seen through the window. Present day, 2026, with 2026 cars, phones, clothes and lamps. A vintage oil-painted film poster in the mood of The Godfather, dark espresso, bordeaux and antique gold, wide 16:9 (1920x1080). Main subject in the middle third, darker edges, no text, logos, watermark, flags or recognisable real faces.
+```
+
+**`intro_5.webp` · The Second Corner**
+
+```
+A South Los Angeles street corner at dusk, a new crew of young men under a streetlight, a 2026 delivery car waiting at the curb, a pizzeria sign glow far behind without lettering. Present day, 2026, with 2026 cars, phones, clothes and lamps. A vintage oil-painted film poster in the mood of The Godfather, dark espresso, bordeaux and antique gold, wide 16:9 (1920x1080). Main subject in the middle third, darker edges, no text, logos, watermark, flags or recognisable real faces.
+```
+
+**`intro_6.webp` · The Operation**
+
+```
+A young man at a window of a dark upstairs room at night, three street corners visible below, a ledger and a phone on the table, stacks of cash under a warm lamp. Present day, 2026, with 2026 cars, phones, clothes and lamps. A vintage oil-painted film poster in the mood of The Godfather, dark espresso, bordeaux and antique gold, wide 16:9 (1920x1080). Main subject in the middle third, darker edges, no text, logos, watermark, flags or recognisable real faces.
+```
+
+## 7. How it was built (v321b), and where it differs from the brief
+- The cheapest car the game sells is $3,500, so the stock car costs that instead of $4,000. The guards cost what the game asks (about $1,900 to $2,400).
+- A job can fail: the chance stands on the button's row. Never the first job, never two in a row, nobody is hurt, only the price of the job is lost.
+- What a job does to gangs, police files and heat does not carry over into the game: the game starts clean. What stays is the money, the friends, the trap house, the guards, the bagging crew, the car, three corner crews and the weekly order.
+- SKIP THE INTRO was added (not in the brief). The chair can also be bought later, in the file of a shop or of the holding.
+- The money boxes INCOME, COSTS and TOTAL stand in every building file, not only in the three shops, so all files look the same.

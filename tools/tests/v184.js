@@ -33,7 +33,7 @@ const badS=[];let chN=0;
 for(const id of ids.st.concat(ids.ch)){const e=await p.evaluate(id=>{try{const m=document.querySelector('#modal');m.classList.remove('on');const ARG={tierup:1,citystep:{city:"San Diego",state:"California",step:0}};storyShowNow(STORY.find(s=>s.id===id),ARG[id]);return "";}catch(e){return e.message;}},id);
  if(e){badS.push(id+": ERR "+e);continue;}const q=await look();const why=[];
  if(q.none){badS.push(id+": no poster");continue;}
- if(q.key!=="story_"+id)why.push("key "+q.key);if(!q.whole||q.nat!==1920)why.push("not whole/loaded");if(Math.abs(q.ratio-16/9)>.02)why.push("cut "+q.ratio);if(!q.inside)why.push("outside the band");if(!q.title)why.push("title under it");if(!q.when)why.push("date under it");if(!q.fits)why.push("off screen");if(!q.x)why.push("the close button on the picture");if(q.pw<200)why.push("small "+q.pw);
+ if(q.key!=="story_"+id&&q.key!=="story_"+id+"_0"/* v321: a picture a step */)why.push("key "+q.key);if(!q.whole||q.nat!==1920)why.push("not whole/loaded");if(Math.abs(q.ratio-16/9)>.02)why.push("cut "+q.ratio);if(!q.inside)why.push("outside the band");if(!q.title)why.push("title under it");if(!q.when)why.push("date under it");if(!q.fits)why.push("off screen");if(!q.x)why.push("the close button on the picture");if(q.pw<200)why.push("small "+q.pw);
  if(q.ch)chN++;if(why.length)badS.push(id+": "+why.join(", "));}
 T(!badS.length,"every story and chapter: its own picture whole, the title and date clear of it, inside the screen "+badS.slice(0,6).join(" | "));
 T(chN>=40,"the posters still carry their choices ("+chN+" of 48 with choices)");

@@ -1084,3 +1084,13 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v245 to v260 (Sessions 118 to 122):** the moments and the marks (v245), the false scene (v246), the family table (v247), who knows us (v248), the Crime Book (v249), the scene board and the coroner (v250), who sits for it (v251), where shall it go (v252), projects that wash (v253), who they become (v254), the 250 small events (v255), the painted moments (v256), the sleeping stories (v257), the threads (v258), the missions, chapters and cities that come back (v259), the last gaps and fourteen faults (v260) — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v249` and so on.
 
 **v237 to v244 (Session 117):** the gangs and the table (v243), they come for us (v244), emblems, the branches (profit by place, campaigns, specialities, seasons, one window for every building, the city map and rival brands), raids and heists that pay — `docs/HANDOVER_ARCHIVE.md`, `python3 tools/codemap.py v238` and so on.
+
+**Moved here on 29 December 2026 (v321b):**
+
+**v293 (Session 123) — the empire and the street**, session 4 of the artist plan: partners, companies, mentor, a star at the table, the last tour and the Hall of Fame, rival labels (bring over a star, buy the label), beef, hostile cities, bought plays, music in a conquest. **When all is done the artist asks for a new contract, which brings the next level; LATER costs loyalty.** The music pages stand under Operations › **Entertainment Business** (`docs/MUSIC_PLAN.md` 0.0f, `python3 tools/codemap.py v293`).
+
+**v292 — the stage:** SHARE against work, events, tours over 221 real halls, the Tour Ledger, fan cities (0.0e).
+
+**v297 — college:** three schools at real prices, the gift window (purse, name on the paper, AGREE), good name, opinion and loyalty for the family and La Cattedrale, the trail of the money; the older faults.
+
+**v296 — SIGN a star:** the sign window (label, stars, manager, share, gifts, 20 promises), promises kept or broken, every star's family known, songs of two labels split by fame.
