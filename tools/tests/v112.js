@@ -64,7 +64,7 @@ const js0=await p.evaluate(()=>{storyShowNow(STORY.find(e=>e.id==='price'));retu
 const js1=await p.evaluate(()=>JSON.stringify(G).length);
 T(js0===js1,'the dry runs leave the game as it was');
 T(I.lk>=2,'choices we cannot pay for are locked ('+I.lk+')');
-T(I.texts.some(t=>/Costs \$24,000/.test(t)),'a locked choice shows its whole price');
+T(I.texts.some(t=>/Costs \$2,400/.test(t)),'a locked choice shows its whole price');
 await p.click('#modal .ch.a');await wait(300);
 T(await p.evaluate(()=>!!document.querySelector('#modal.on .pop.k112 .ch')&&G.stash.coke!==1||!!document.querySelector('#modal.on .hw107p')),'a locked choice cannot be chosen');
 const how=await p.evaluate(()=>!!document.querySelector('#modal.on .hw107p'));
@@ -76,7 +76,7 @@ await p.evaluate(()=>{G.dirty=50000;});await p.evaluate(()=>{document.querySelec
 I=await info();T(I.lk===0,'with the money in hand nothing is locked');
 await p.click('#modal .ch.b');await wait(1300);
 const rc2=await p.evaluate(()=>(document.querySelector('#rc112')||{}).textContent||'');
-T(/20,000/.test(rc2),'the receipt counts the real price: '+rc2.replace(/\s+/g,' ').slice(0,120));
+T(/4,000/.test(rc2)&&/0\.2 kg/.test(rc2),'the receipt counts the real price: '+rc2.replace(/\s+/g,' ').slice(0,120));
 await p.evaluate(()=>{const r=document.querySelector('#rc112');if(r)r.remove();});
 /* 6. kinds: family, quest, trouble, temptation, the Don's decision */
 await p.evaluate(()=>storyShowNow(STORY.find(e=>e.id==='nonna22'),{name:'Sal'}));await chipsDone();I=await info();

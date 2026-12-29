@@ -7,6 +7,7 @@
 //    Many tests read it after a fixed pause — too early on a busy machine ("Cannot read properties of null").
 //    Here the first evaluate / waitForTimeout on such a window waits until its game stands (60 s at most).
 // 3. THE BIG SHOWS (v245) are off, so no full stage lies over a page an older test clicks on. A test that wants them sets localStorage "gg-sh245" to "1".
+//    The same for an ask that opens by itself (v316): "gg-as316".
 // 4. A RELOAD (Session 118). On a busy machine the browser can lose what was written just before page.reload(): the new page then starts
 //    a new game and an old-save check fails. Here the store is read before the reload (with the plain save the game writes when it closes)
 //    and the new page lays it down itself, before the game starts.
@@ -17,6 +18,9 @@
 //    (its text names own_h24, house268, a trap house or gangCount) gets that house back in every new game, on the same spot. v268.js plays the real start: Luis alone.
 // 7. A BUTTON IN A DROP-DOWN (Session 123, v280). Filter rows became drop-downs. When a test clicks a button that stands in a closed list, the list is
 //    opened first with a real click on its own button, as a player does; then the test's click goes on as it was.
+// 8. A GREAT NAME (Session 123, v316). What people ask of us grows with our name (V316.sc). The older tests below check the full prices, so there the scale stands at 1.
+const FULL = /v(165|207|213|216|223|225|226|227|308)\.js$/.test(process.argv[1] || "");
+const full316 = () => { let n = 0; const iv = setInterval(() => { try { V316.sc.fill(1); clearInterval(iv); } catch (e) { if (++n > 4000) clearInterval(iv); } }, 5); };
 const HOUSE = (() => { try { const f = process.argv[1] || ""; return !/v(268|281|284|133b)\.js$/.test(f) && /own_h24|house268|k===.trap.|k:.trap.|gangCount|G\.own\[0\]|LA_OWN\(\)|pops111/.test(require("fs").readFileSync(f, "utf8")); } catch (e) { return false; } })();
 const trap268 = () => {
   let last = null;
@@ -30,7 +34,7 @@ const trap268 = () => {
 const pw = require("playwright");
 const SEED = process.env.SEED || "";
 const init = (seed) => {
-  try { if (localStorage.getItem("gg-sh245") === null) localStorage.setItem("gg-sh245", "0"); } catch (e) {}
+  try { ["gg-sh245", "gg-as316"].forEach((k) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, "0"); }); } catch (e) {}
   let n = 0, seen = "";
   try {
     const P = Storage.prototype, set = P.setItem, rem = P.removeItem; let own = false;
@@ -60,6 +64,7 @@ const dress = async (ctx) => {
   await ctx.exposeBinding("__seed113", (src, s) => { if (!said.has(s)) { said.add(s); console.log("[seed] " + s); } });
   await ctx.addInitScript(init, SEED);
   if (HOUSE) await ctx.addInitScript(trap268);
+  if (FULL) await ctx.addInitScript(full316);
   let nr = 0;
   ctx.on("page", (pg) => {
     const rl = pg.reload.bind(pg);
