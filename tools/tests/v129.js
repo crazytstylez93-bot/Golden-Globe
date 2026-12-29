@@ -96,7 +96,7 @@ r=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={};c
 	const C=[...v.querySelectorAll(".cn129.cut122 .kc129")].filter(c=>c.style.display!=="none");o.n=C.length;o.cls=C.map(c=>c.dataset.kc129).join("");
 	const tops=C.slice(0,6).map(c=>Math.round(c.getBoundingClientRect().top));o.row3=C.length>=4&&tops[0]===tops[1]&&tops[1]===tops[2]&&tops[3]>tops[0]+20;
 	const chk=C.every(c=>{const n=c.querySelector("[data-p24]").dataset.p24,X=rungNeed122(n,"b",3),rd=X.rd129&&!away129(n),k=rd&&amb50(n)>=3?"gd":rd?"g":"n";return c.dataset.kc129===k;});o.chk=chk;
-	const cs=c=>getComputedStyle(c),gd=C.find(c=>c.dataset.kc129==="gd"),g=C.find(c=>c.dataset.kc129==="g"),n=C.find(c=>c.dataset.kc129==="n");
+	const cs=c=>getComputedStyle(c),gd=C.find(c=>c.dataset.kc129==="gd"),g=C.find(c=>c.dataset.kc129==="g"),n=C.find(c=>c.dataset.kc129==="n")||v.querySelector('.cn129.cut122 .kc129[data-kc129="n"]');/* a low window shows two rows: the first card that is not ready may stand on the next page */
 	o.col=[gd&&cs(gd).borderTopColor,g&&cs(g).borderTopColor,n&&cs(n).borderTopStyle];o.btn=[g&&g.querySelector("[data-mk129]").textContent.trim(),n&&n.querySelector("[data-mk129]").textContent.trim()];
 	o.legend=!!v.querySelector(".lg129");o.over=over71(v);o.small=[...v.querySelectorAll(".kc129 small,.kc129 .bad")].filter(e=>e.offsetParent&&parseFloat(getComputedStyle(e).fontSize)*(+getComputedStyle(v.querySelector(".gz122")).zoom||1)<12).length;
 	o.gold=C.filter(c=>c.dataset.kc129==="gd").length;return o;});
