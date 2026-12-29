@@ -515,3 +515,7 @@ The order stands in `ORD298`. Per continent after it (a new game, each name once
 **The 12 new ranks:** municipal police officer, police radio operator, prison guard, court clerk, port police officer, customs officer, passport officer, coast guard petty officer, tax inspector, building inspector, health inspector, mayor's secretary.
 
 More later: a number in a new order (a new `BATCH135` key and new ids), never a changed number in an old one. Check: `same25.js` with `SKIP=none NEW="135d[0-9]|x298_"`: 0 changed.
+
+## v310: 285 clergy
+
+Every church has a parish priest; every city has one monsignor and one bishop (Los Angeles an archbishop and four priests). They are men of 38 to 72, rows of `BATCH135` with `cl:1` (keys `e00` to the end of `CHS310`), known to each other (friends in a row), and are met by themselves through Mass and gifts. Outside Los Angeles the families of a parish are residents who already lived there and share a surname; nobody was added for them.

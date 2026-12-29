@@ -12769,7 +12769,7 @@ const _tl33=TILE26["crew|Dinner"];TILE26["crew|Dinner"]=()=>{const n=G.v33?G.v33
 
 const SERMON33 = ["The priest preached on the prodigal son. Nonna looked at Luis the whole time.","A long sermon about honest work. Uncle Gio fell asleep.","The choir was out of tune and nobody minded.","Father spoke about the neighbourhood: too many funerals for young men.","A baptism after Mass; the family stayed for the cake.","The collection plate came round twice. Paolo noticed.","Nonna lit three candles. She would not say for whom.","The new altar boys dropped the incense. Aunt Carmela will hear about it for weeks.","A cousin's banns were read out. The wedding talk starts now.","The priest asked for help with the roof again.","Mass for the dead of the month; the family read the names in silence.","The bishop came by. Everybody wore their best."];
 function church33(day){const V=G.v33,wk=Math.floor(day/7);if(V.ch.wk===wk)return;const r=rng(G.seed+"|ch33|"+wk),fam=Object.values(G.fam22.p).filter(p=>p.dd==null&&p.n!=="Luis Virelli");if(!fam.length)return;
-	const go=fam.filter(p=>p.n===NONNA22||r()<.75).map(p=>p.n);V.ch={wk,day,c:pick(r,CHURCH33),s:pick(r,SERMON33),go:go.slice(0,200),luis:0};if(!MAPWIN)churchCard33();}
+	const go=fam.filter(p=>p.n===NONNA22||r()<.75).map(p=>p.n);const S3=sun310(wk);V.ch={wk,day,c:S3.n,id:S3.id,s:pick(r,SERMON33),go:go.slice(0,200),luis:0};if(!MAPWIN)churchCard33();}
 function churchCard33(){const C=G.v33.ch;if(!C||!C.c)return;let el=$("#ch33");if(!el){el=document.createElement("div");el.id="ch33";document.body.appendChild(el);}
 	el.innerHTML=`<div class="chh33">⛪ <b>Sunday Mass</b> · ${esc(C.c)}<button class="x33" data-chx33="1" title="Close">✕</button></div><p>${esc(C.s)}</p><p class="cw33">${C.go.length} of the family went${C.go.includes(NONNA22)?", Nonna in the front row":""}.</p>
 		${C.luis?`<p class="cw33">🙏 Luis was there.</p>`:`<button class="buy g" data-chg33="1" title="Legal name +1 (counts towards the monthly cap), Nonna trust +1, the family trust +1">🙏 LUIS GOES TOO</button>`}`;
@@ -23017,23 +23017,23 @@ function dinnerBind81(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[d
 extPage26("crew","Dinner",dinnerPage81,dinnerBind81);
 
 function nextSun81(t){for(let d=t;d<t+8;d++)if(dateOf(d).w===0&&d>t)return d;return t+7;}
-function churchPage81(){const V=G.v33,C=V.ch&&V.ch.c?V.ch:null,t=Math.floor(G.t),P=G.fam22.p,went=C?C.go.filter(n=>P[n]&&P[n].dd==null):[],all=Object.values(P).filter(p=>p.dd==null&&p.n!=="Luis Virelli"),H=house267(C),home=!!(G.v267||{}).home,every=!!(G.v102||{}).mass,sun=nextSun81(t),FR=come267(C,friends267().filter(n=>!H.some(x=>x.n===n)&&!(home&&G.crew.includes(n))),0),PA=come267(C,parish267(),1),NO=`<p class="mu81">Nobody yet.</p>`;
-	const fam=went.slice().sort((a,b)=>(a===NONNA22?-1:b===NONNA22?1:0)||((P[a].g||0)-(P[b].g||0)));if(C&&C.luis)fam.splice(Math.min(1,fam.length),0,"Luis Virelli");
+function churchPage81(){const V=G.v33,C=V.ch&&V.ch.c?V.ch:null,S=view310(),here=here310(S),t=Math.floor(G.t),P=G.fam22.p,went=here?C.go.filter(n=>P[n]&&P[n].dd==null):[],all=Object.values(P).filter(p=>p.dd==null&&p.n!=="Luis Virelli"),H=here?house267(C):[],home=!!(G.v267||{}).home,every=!!(G.v102||{}).mass,sun=next310(S.id),ids=new Set(fams310(S.id).map(F=>F.id)),FR=here?come267(C,friends267().filter(n=>!H.some(x=>x.n===n)&&!(home&&G.crew.includes(n))),0):[],PA=here?come267(C,parish267().filter(n=>ids.has(fid267(n))),1):[],NO=`<p class="mu81">Nobody yet.</p>`;
+	const fam=went.slice().sort((a,b)=>(a===NONNA22?-1:b===NONNA22?1:0)||((P[a].g||0)-(P[b].g||0)));if(here&&C.luis)fam.splice(Math.min(1,fam.length),0,"Luis Virelli");
 	const rkOf=n=>{const r=rk169(n);return n==="Luis Virelli"?"The Don":r>=5&&r<9?rkN169(r,city169(n)):age22(P[n])<1?"a baby":age22(P[n])+(age22(P[n])===1?" year":" years");},CD=n=>"<i class=\"fl81c\"></i>".repeat(n);
 	const sec=(ic,n,k,L,tip)=>`<h4 class="ph267">${ic} ${n} <u>${k}</u>${tip?ii(tip):""}</h4><div class="pg267">${L}</div>`,kin=home?0:men169().filter(x=>x.rk>=5&&x.rk<9&&!P[x.n]).length;
 	let h=head10("crew","Family & Crew","Sunday Mass: who sat in the pews.");
-	h+=`<div class="ch81w fill79" data-fill79="pews267"><div class="pws267"><div class="cn267">${CD(9)}<b>✝</b>${CD(9)}</div>
-		${C?sec("👪","THE FAMILY",went.length+" / "+all.length,fam.map(n=>pw267(n,rkOf(n),n==="Luis Virelli"?"lu":n===NONNA22?"no":"")).join("")):`<p class="mu81">The first Mass is on ${fmtDate(sun)}.</p>`}
-		${C?`<div class="hf267" style="grid-template-columns:${Math.max(4,H.length)}fr ${Math.max(4,FR.length)}fr"><div>${sec("⛪","THE HOUSE",home?"stayed home":H.length+" / "+kin,H.map(x=>pw267(x.n,rkN169(x.rk,x.c),"hs")).join("")||`<p class="mu81">${home?"Nobody of the house in the pews.":"No made man yet."}</p>`,"Whoever sits together can be seen together: if the police already watch a made man, a detective may link him to his capo, and a capo to the top. The chance is small.")}</div>
+	h+=`<div class="ch81w fill79" data-fill79="pews267"><div class="pws267"><div class="cn267">${CD(9)}<b>✝</b>${CD(9)}</div>${altar310(S)}
+		${here?sec("👪","THE FAMILY",went.length+" / "+all.length,fam.map(n=>pw267(n,rkOf(n),n==="Luis Virelli"?"lu":n===NONNA22?"no":"")).join("")):pews310(S)}
+		${here?`<div class="hf267" style="grid-template-columns:${Math.max(4,H.length)}fr ${Math.max(4,FR.length)}fr"><div>${sec("⛪","THE HOUSE",home?"stayed home":H.length+" / "+kin,H.map(x=>pw267(x.n,rkN169(x.rk,x.c),"hs")).join("")||`<p class="mu81">${home?"Nobody of the house in the pews.":"No made man yet."}</p>`,"Whoever sits together can be seen together: if the police already watch a made man, a detective may link him to his capo, and a capo to the top. The chance is small.")}</div>
 		<div>${sec("🍷","FRIENDS OF THE BOSS",FR.length,FR.map(n=>pw267(n,"","fr")).join("")||NO,"Not family, but loyalty and opinion both stand between 91 and 100. Good friends come to Mass with us.")}</div></div>`:""}
-		${C?sec("🔔","THE PARISH FAMILIES",PA.length,PA.slice(0,churchPage81.all?999:OP267.show).map(n=>pw267(n,"","pa")).join("")+(PA.length>OP267.show&&!churchPage81.all?`<button class="btn mo267" data-pa267="1">+ ${PA.length-OP267.show} more</button>`:"")||NO,"Whoever of the parish has an opinion of Luis of +91 or more. Mass, the plate, gifts and feasts win a family's love."):""}</div>
-		<aside class="ca81"><div class="dh81"><span>⛪</span><div><small>${C?"THE LAST MASS · "+esc(fmtDate(C.day,1)).toUpperCase():"SUNDAY MASS"}</small><b>${C?esc(C.c):"The parish church"}</b><u>next Mass: ${fmtDate(sun)} · in ${sun-t} day${sun-t===1?"":"s"}</u></div></div>
-		${C?`<p class="sm81">“${esc(C.s)}”</p>`:""}
-		<div class="sw267"><button class="st267${every?" on":""}" data-ma81="luis" ${C&&!C.luis&&!every?`data-chg81="1"`:""} data-tip="${every?"He goes every Sunday. A click stops it.":"Every Sunday from now on: Legal name +1, Nonna trust +1, the family and the house a little closer."}"><i>🙏</i><b>LUIS</b><em class="${every&&C&&C.luis?"ok81":""}">${every?"✔ Every Sunday":"Stays away"}</em></button>
+		${PA.length?sec("🔔","FROM THE PARISH",PA.length,PA.slice(0,churchPage81.all?999:OP267.show).map(n=>pw267(n,"","pa")).join("")+(PA.length>OP267.show&&!churchPage81.all?`<button class="btn mo267" data-pa267="1">+ ${PA.length-OP267.show} more</button>`:""),"Whoever of the parish has an opinion of Luis of +91 or more. Mass, the plate, gifts and feasts win a family's love."):""}</div>
+		<aside class="ca81"><button class="dh81 dh310" data-cp310="1" data-tip="Click to choose a church, and which churches take turns on Sunday."><span>⛪</span><div><small>${esc(S.city).toUpperCase()}</small><b>${esc(S.n)}</b><u>${sun==null?"not in the round":"next Mass: "+fmtDate(sun)+" · in "+(sun-t)+" day"+(sun-t===1?"":"s")}</u></div><em>▾</em></button>
+		${here?`<p class="sm81">“${esc(C.s)}”</p>`:""}
+		<div class="sw267"><button class="st267${every?" on":""}" data-ma81="luis" ${C&&!C.luis&&!every?`data-chg81="1"`:""} data-tip="${every?"He goes every Sunday. A click stops it.":"Every Sunday from now on: Legal name +1, Nonna trust +1, the family, the house and the priests a little closer."}"><i>🙏</i><b>LUIS</b><em class="${every&&C&&C.luis?"ok81":""}">${every?"✔ Every Sunday":"Stays away"}</em></button>
 			<button class="st267${home?"":" on"}" data-ma81="house" data-tip="${home?"A click brings them back to Mass.":"A click keeps the house away: nobody can be seen beside anybody."}"><i>🤵</i><b>THE HOUSE</b><em>${home?"Stays away":"✔ Every Sunday"}</em></button></div>
-		${donHtml81()}</aside></div>`;
+		${donHtml81(S)}</aside></div>`;
 	return h;}
-function churchBind81(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[data-don81]").forEach(b=>b.onclick=()=>do81("don",b.dataset.don81));v.querySelectorAll("[data-ma81]").forEach(b=>b.onclick=()=>do81(b.dataset.ma81));v.querySelectorAll("[data-gv81]").forEach(b=>b.onclick=()=>do81("give",b.dataset.gv81));const pa=v.querySelector("[data-pa267]");if(pa)pa.onclick=()=>{churchPage81.all=1;renderPage("crew");};try{prof24Scan&&prof24Scan(v);}catch(e){}}
+function churchBind81(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[data-don81]").forEach(b=>b.onclick=()=>do81("don",b.dataset.don81));v.querySelectorAll("[data-ma81]").forEach(b=>b.onclick=()=>do81(b.dataset.ma81));const pa=v.querySelector("[data-pa267]");if(pa)pa.onclick=()=>{churchPage81.all=1;renderPage("crew");};try{prof24Scan&&prof24Scan(v);}catch(e){}}
 FILL79.dn81=p=>{};
 extPage26("crew","Church Mass",churchPage81,churchBind81);
 TILE26["crew|Church Mass"]=()=>{try{const C=G.v33.ch;return C&&C.c?[C.luis?"Luis went":C.go.length+" went",!C.luis&&Math.floor(G.t)-C.day<2,"the last Mass"]:["Sundays"];}catch(e){return [""];}};
@@ -23070,12 +23070,6 @@ TUTOR["crew|Family"]+=" HEARTS: ☰ Everything shows six lanes — weddings ahea
 const DON81=[["🚫","Nothing",0],["🪙","A few coins",50],["✉️","An envelope",250],["🕯️","A generous hand",1000],["⛪","A benefactor",5000],["👑","Patron of the parish",20000]];
 const DFX81=[{},{nonna:1},{nonna:1,L:1},{nonna:1,L:1,heat:1,fam:1},{nonna:1,L:2,heat:2,fam:1},{nonna:1,L:3,heat:3,fam:1}];
 const MS81=[
-	["t1","t",500,"🕯️","A candle with the family's name","Nonna trust +3",{nonna:3}],
-	["t2","t",5000,"🙏","The priest knows your name","Legal name +3 · the family trust +2",{L:3,fam:2}],
-	["t3","t",25000,"🪑","A brass plate on the front bench","Luis at Mass counts double from now on · the family trust +2",{fam:2,plate:1}],
-	["t4","t",100000,"🏗️","The new roof","Public Image +1 · Legal name +5",{image:1,L:5}],
-	["t5","t",500000,"⛪","The Virelli chapel","Honour +1 · heat −10 · the family trust +3",{honour:1,heat:10,fam:3}],
-	["t6","t",2000000,"🏫","The parish school wing","Public Image +2 · Legal name +10",{image:2,L:10}],
 	["w1","w",4,"📿","A month of Sundays","Nonna trust +2",{nonna:2}],
 	["w2","w",13,"🤝","A season of Sundays","Legal name +2 · the priest introduces someone",{L:2,intro:1}],
 	["w3","w",26,"🕊️","Half a year of Sundays","the family trust +2 · heat −5",{fam:2,heat:5}],
@@ -23092,29 +23086,26 @@ function fx81(E){const P=G.fam22.p,out=[];
 function sunday81(day){const V=v81Fix(G),D=V.don,L=DON81[D.lv],amt=L[2];if(!amt){if(D.wk){D.wk=0;}return;}
 	if(clean()<amt){D.wk=0;D.miss++;log81("The plate passed Luis by: "+money(amt)+" was not there in clean money. The row of Sundays starts again.");
 		alert({ic:"⛪",cat:"money",title:"The collection plate passed us by",lines:["The "+money(amt)+" for the church was not there in clean money.","The row of Sundays starts again at zero.","Family & Crew › Family › Church Mass"]});return;}
-	payClean(amt);book14("church81",amt);D.tot+=amt;D.wk++;D.n++;const E=DFX81[D.lv];fx81(E);
+	payClean(amt);book14("church81",amt);D.tot+=amt;try{ch310((G.v33.ch||{}).id).tot+=amt;}catch(e){}D.wk++;D.n++;const E=DFX81[D.lv];fx81(E);
 	if(E.fam===1){const C=G.v33.ch;((C&&C.go)||[]).forEach(n=>{if(G.fam22.p[n]&&frac(G.seed,"don81",day,n)<1/3)G.trust[n]=clamp(trust22(n)+1,0,100);});}
 	won81(day);}
-function won81(day){const D=v81Fix(G).don,won=MS81.filter(m=>!D.got[m[0]]&&(m[1]==="t"?D.tot>=m[2]:D.wk>=m[2]));
+function won81(day){const D=v81Fix(G).don,won=MS81.filter(m=>!D.got[m[0]]&&D.wk>=m[2]);
 	won.forEach(m=>{D.got[m[0]]=Math.floor(day);fx81(m[6]);log81(m[3]+" "+m[4]+" — "+m[5]);});
 	if(won.length){alert({ic:"⛪",cat:"story",title:"The parish remembers",lines:won.map(m=>m[3]+" "+m[4]+": "+m[5]).concat([money(D.tot)+" given so far · "+D.wk+" Sundays in a row","Family & Crew › Family › Church Mass"])});try{toast("⛪ "+won[0][4]);}catch(e){}}}
 try{RLM53.set("sunday81","⛪ The collection plate");RLM53.set("fx81","⛪ The collection plate");}catch(e){}
 OUT14.church81="⛪ The church (the collection plate)";try{OUTACC36.church81="hold";const p=OUTP62.find(x=>x[0]==="people");if(p&&!p[4].includes("church81"))p[4].push("church81");}catch(e){}
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G&&dateOf(day).w===0){const V=v81Fix(G),wk=Math.floor(day/7);if(V.don.last!==wk){V.don.last=wk;sunday81(Math.floor(day));}}}catch(e){console.warn("v81 plate",e);}return r;};}
-{const _cg=churchGo33;churchGo33=function(){const C=G.v33.ch,was=C&&C.luis;const r=_cg.apply(this,arguments);try{if(C&&!was&&C.luis&&v81Fix(G).don.got.t3)repAdd33("L",1);}catch(e){}return r;};}
+{const _cg=churchGo33;churchGo33=function(){const C=G.v33.ch,was=C&&C.luis;const r=_cg.apply(this,arguments);try{if(C&&!was&&C.luis&&plate310())repAdd33("L",1);}catch(e){}return r;};}
 const ACT81={don(lv){lv=+lv;const D=v81Fix(G).don;if(!(lv>=0&&lv<DON81.length)||lv===D.lv)return;D.lv=lv;log81("The plate: "+DON81[lv][1]+(DON81[lv][2]?" — "+money(DON81[lv][2])+" every Sunday":"")+".");save();}};
 function do81(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act81",a:[k,...a]});toast("Sent.");return;}const f=ACT81[k];if(f){f(...a);if(G.ui.tab==="crew")renderPage("crew");}}
 if(typeof CMDS!=="undefined")CMDS.act81=(k,...a)=>{const f=ACT81[k];if(f)return f(...a);};
 function donFx81(lv){const E=DFX81[lv],a=[];if(E.nonna)a.push("Nonna trust +"+E.nonna);if(E.L)a.push("Legal name +"+E.L);if(E.heat)a.push("heat −"+E.heat);if(E.fam)a.push("the family that went +1 (one in three)");return a.join(" · ")||"nothing";}
-function donHtml81(){const D=v81Fix(G).don,L=DON81[D.lv],nt=MS81.find(m=>m[1]==="t"&&!D.got[m[0]]),nw=MS81.find(m=>m[1]==="w"&&!D.got[m[0]]),short=L[2]&&clean()<L[2];
-	const row=m=>{const got=D.got[m[0]],cur=m[1]==="t"?D.tot:D.wk,p=got?100:clamp(cur/m[2]*100,0,100),need=m[1]==="t"?bigMoney(m[2]):m[2]+" Sundays";
-		const T=m[1]==="t"&&!got,a=T?m[2]-D.tot:0,no=T&&clean()<a;return `<${T?"button":"div"} class="mr81${got?" ok":T?" gv":""}" ${T?`data-gv81="${m[0]}"${no?" disabled":""}`:""} data-tip="${esc(m[4]+" — "+(m[1]==="t"?money(m[2])+" given in all":m[2]+" Sundays in a row without a miss")+"\nReward: "+m[5]+(got?"\n✔ reached "+fmtDate(got,1):"\n"+(m[1]==="t"?(no?"✘ Not enough clean money.":"A click gives what is still missing."):cur+" in a row now")))}"><i>${got?"✔":m[3]}</i><b>${esc(m[4])}</b><u>${got?"Given":m[1]==="t"?bigMoney(a):D.wk+" / "+m[2]}</u><span style="--p:${p.toFixed(0)}%"></span></${T?"button":"div"}>`;};
-	return `<div class="dp81"><h4>🧺 THE COLLECTION PLATE ${ii("Every Sunday the plate takes the amount you choose, in clean money. The level gives something each paid Sunday (the line under the buttons). What you have given in all, and the Sundays in a row you did not miss, unlock the parish's thanks once each (hover a line for the reward). A Sunday the clean money is not there breaks the row.")}</h4>
+function donHtml81(S){const D=v81Fix(G).don,L=DON81[D.lv],nw=MS81.find(m=>!D.got[m[0]]),short=L[2]&&clean()<L[2],K=ch310(S.id);
+	return `<div class="dp81 nogrow267"><h4>🧺 THE COLLECTION PLATE ${ii("Every Sunday the plate takes the amount you choose, in clean money, in the church where the family sits. A Sunday the money is not there breaks the row.")}</h4>
 		<div class="db81">${DON81.map((x,i)=>`<button class="dv81${i===D.lv?" on":""}" data-don81="${i}" data-tip="${esc(x[1]+(x[2]?" — "+money(x[2])+" every Sunday ("+bigMoney(x[2]*52)+" a year)\nEach paid Sunday: "+donFx81(i):" — the plate passes"))}"><i>${x[0]}</i><b>${x[2]?bigMoney(x[2]):"None"}</b></button>`).join("")}</div>
-		<p class="de81${short?" bad":L[2]?" ok":""}">${L[2]?`✔ <b>${esc(L[1])}</b> · ${money(L[2])} every Sunday${short?" · ✘ clean money short":""}`:"No standing gift"}</p>
-		<div class="ds81"><span><b>${bigMoney(D.tot)}</b> given</span><span><b>${D.wk}</b> in a row</span><span><b>${Object.keys(D.got).length} / ${MS81.length}</b> thanks</span></div>
-		<h4>🎁 GIFTS TO THE PARISH</h4><div class="ml81">${MS81.map(row).join("")}</div></div>`;}
-TUTOR["crew|Family"]+=" THE COLLECTION PLATE: on the Church Mass page you choose what the family gives every Sunday — nothing, $50, $250, $1,000, $5,000 or $20,000, in clean money. Each paid Sunday the level gives its own small thing (from Nonna's trust +1 up to Legal name +3 and heat −3). The total you have given unlocks six thanks once each ($500 a candle with the family's name → $2,000,000 the parish school wing: trust, Legal name, Public Image, Honour, less heat, and a brass plate that makes Luis's own visits count double), and four more come for Sundays in a row without a miss (4, 13, 26, 52). A Sunday the money is not there breaks the row. All of it is.";
+		<div class="ds81"><span data-tip="Given to this church and its parish: the plate and all gifts."><b>${bigMoney(K.tot)}</b> given here</span><span class="${short?"bad":""}" data-tip="${esc(MS81.map(m=>(D.got[m[0]]?"✔ ":"")+m[2]+" Sundays in a row: "+m[5]).join("\n"))}"><b>${D.wk}${nw?" / "+nw[2]:""}</b> Sundays in a row</span></div></div>
+		${gbtn310(S)}${here310(S)?flist310(S):""}`;}
+TUTOR["crew|Family"]+=" THE COLLECTION PLATE: every Sunday the church where the family sits takes the amount you choose, in clean money, and gives its own small thing back (from Nonna's trust +1 up to Legal name +3 and heat −3). Sundays in a row without a miss (4, 13, 26, 52) bring more.";
 
 {const _f=fit71;fit71=function(t){const r=_f.apply(this,arguments);try{if(t==="crew"&&!MAPWIN){const v=$("#v-crew"),pa=v&&v.querySelector(":scope > .pa26.ry45b");if(pa&&pa.offsetParent){pa.style.minHeight="";const z=parseFloat(pa.style.zoom)||1,pz=(v.offsetHeight?v.getBoundingClientRect().height/v.offsetHeight:1)||1,pb=parseFloat(getComputedStyle(v).paddingBottom)||0,
 		free=(v.getBoundingClientRect().bottom-pa.getBoundingClientRect().bottom)/pz-pb-4;if(free>6&&v.scrollHeight<=v.clientHeight+1){let mh=Math.floor(pa.offsetHeight+free/z);pa.style.minHeight=mh+"px";/* v210 (in place): a rounding of a pixel or two no longer drops the whole stretch — it is taken back a pixel at a time */for(let k=0;k<8&&v.scrollHeight>v.clientHeight+1;k++){mh--;pa.style.minHeight=mh+"px";}if(v.scrollHeight>v.clientHeight+1)pa.style.minHeight="";}}}}catch(e){}return r;};}
@@ -25443,7 +25434,7 @@ function evPop88(k,d){const E=EV88[k];if(!E)return;const t=Math.floor(G.t),eid=e
 	const re=()=>evPop88(k,d),s=m.querySelector("#ew88");if(s)s.onchange=()=>{EP88.who=s.value;re();};
 	const b=m.querySelector("[data-eg88]");if(b)b.onclick=()=>{if(b.classList.contains("r")){toast(b.dataset.tip);return;}do88("ev",eid,who);if(!MAPWIN)re();};
 	const pf=m.querySelector("[data-pf88]");if(pf)pf.onclick=()=>{m.classList.remove("on");manage("crew","Parish Families");};}
-{const _c=churchGo33;churchGo33=function(){const r=_c.apply(this,arguments);try{const day=Math.floor(G.t),V=v88Fix(G).v88;if(frac(G.seed,"ms88",day)<.25&&single44("Luis Virelli")){const L=singles88(0).filter(p=>p.g!==gender53("Luis Virelli")&&!V.met[p.n]);
+{const _c=churchGo33;churchGo33=function(){const r=_c.apply(this,arguments);try{const day=Math.floor(G.t),V=v88Fix(G).v88;if(frac(G.seed,"ms88",day)<.25&&row310((G.v33.ch||{}).id).city==="Los Angeles"&&single44("Luis Virelli")){const L=singles88(0).filter(p=>p.g!==gender53("Luis Virelli")&&!V.met[p.n]);
 	if(L.length){const p=L[sh88("ms88|"+day,L.length)],key=key44("Luis Virelli",p.n);G.v44.rel[key]=clamp((G.v44.rel[key]||0)+Math.ceil(V88.evRel/2),-100,100);V.met[p.n]=day;log88(`⛪ After Mass Luis met ${p.n} of the ${fam88(p.fam).sur} family.`);}}}catch(e){}return r;};}
 
 const PF88U={};
@@ -33469,7 +33460,7 @@ function intro125(r){const F=friends125().filter(x=>loy98(x.n)>=V125.introOp);if
 	if(!MAPWIN){try{pz.forEach(c=>{if(G.crew.includes(c.n)||G.v99.pz.includes(c)||G.v99.ls.some(x=>x.n===c.n))return;addLs99(Object.assign({},c,{d:day,how:"released — looking for work",src:"prison"}));log125("⛓️ "+c.n+" was released and put his name on The List");});
 		if(dateOf(day).d===1&&day>0)month125(day);}catch(e){console.warn("v125 day",e);}}return r;};}
 
-{const _c=churchGo33;churchGo33=function(){const was=G.v33&&G.v33.ch&&G.v33.ch.luis;const r=_c.apply(this,arguments);try{if(!MAPWIN&&!was&&G.v33.ch&&G.v33.ch.luis&&frac(G.seed,"ms125",Math.floor(G.t))<V125.mass){const x=draw118({src:["loc","wf","nc"],met:false,city:"Los Angeles"});if(x)meet118(x,"a word on the church steps after Mass");}}catch(e){}return r;};}
+{const _c=churchGo33;churchGo33=function(){const was=G.v33&&G.v33.ch&&G.v33.ch.luis;const r=_c.apply(this,arguments);try{if(!MAPWIN&&!was&&G.v33.ch&&G.v33.ch.luis&&frac(G.seed,"ms125",Math.floor(G.t))<V125.mass){const x=draw118({src:["loc","wf","nc"],met:false,city:row310(G.v33.ch.id).city});if(x)meet118(x,"a word on the church steps after Mass");}}catch(e){}return r;};}
 {const _e=end92;end92=function(p,T,res){const r=_e.apply(this,arguments);try{if(!MAPWIN&&T&&(res==="ok"||res==="esc")&&frac(G.seed,"jb125",p&&p.id,Math.floor(G.t))<V125.job){const city=T.away?T.city:"Los Angeles",x=draw118({grp:"in",src:["wf","loc","nc"],met:false,city});if(x)meet118(x,"met on the job in "+city);}}catch(e){}return r;};}
 {const _j=jDaily27;jDaily27=function(){const L=(G.v27&&G.v27.log)||[],n0=L.length,h0=L[0];const r=_j.apply(this,arguments);try{if(!MAPWIN){const L2=G.v27.log,fresh=L2.length>n0||L2[0]!==h0?L2.slice(0,Math.max(1,L2.length-n0)).filter(x=>/: done —/.test(Array.isArray(x)?x.join(" "):String(x&&x.t||x))):[];
 	if(fresh.length&&frac(G.seed,"ct125",Math.floor(G.t))<V125.ct){const x=draw118({grp:"st",src:["wf","loc","nc"],met:false,city:"Los Angeles"});if(x)meet118(x,"met on a contract");}}}catch(e){}return r;};}
@@ -34522,9 +34513,9 @@ function fill135(){const sd=G&&G.seed;if(F135&&F135.s===sd&&F135.nb===BATCH135.l
 	try{const C9=cities90(),used=new Set(),O={s:sd,nb:BATCH135.length,ok:1,list:[],pro:[],sp:[],law:[],byCity:new Map(),ex:new Map(),an:null};
 		BATCH135.forEach(B=>{Object.keys(B.city).forEach(city=>{const C=C9.get(city);if(!C)return;const S=B.city[city],sl=slug90(city),units=C.units&&C.units.length?C.units:[""],ctry=C.ctry||USA23;
 			let L=O.byCity.get(city);if(!L)O.byCity.set(city,L=[]);let X=O.ex.get(city);if(!X)O.ex.set(city,X=[]);
-			const mk=(i,tagOf,want)=>{const r=rng(sd+"|wk135|"+B.key+"|"+city+"|"+i),o=name135(r,used,B.mix),unit=pick(r,units);let street="";try{street=pick(r,streets91(unit))||"";}catch(e){}
-				const A=want?V135.ageW:V135.age,age=A[0]+Math.floor(r()*(A[1]-A[0]+1)),tag=tagOf(r);
-				const p={id:"wk135"+B.key+"_"+sl+"_"+i,n:o.n,g:o.g,e:o.e,age,city,unit,street,tag:TBY118[tag]?tag:"shop",reg:C.ctry===USA23?"ca":"ab",x135:1};if(want)p.in135=1;L.push(p);O.list.push(p);};
+			const mk=(i,tagOf,want)=>{const r=rng(sd+"|wk135|"+B.key+"|"+city+"|"+i),o=name135(r,used,B.mix,0,B.fg),unit=pick(r,units);let street="";try{street=pick(r,streets91(unit))||"";}catch(e){}
+				const A=B.cl?clAge310(city,i):want?V135.ageW:V135.age,age=A[0]+Math.floor(r()*(A[1]-A[0]+1)),tag=tagOf(r);
+				const p={id:"wk135"+B.key+"_"+sl+"_"+i,n:o.n,g:o.g,e:o.e,age,city,unit,street,tag:TBY118[tag]?tag:"shop",reg:C.ctry===USA23?"ca":"ab",x135:1};if(want)p.in135=1;if(B.cl)p.cl310=clRole310(city,i);else L.push(p);O.list.push(p);};
 			const NI=B.ids||NEWID134,nNew=Math.min(S.n||0,NI.length*(B.nw||0));
 			for(let i=0;i<(S.n||0);i++)mk(i,r=>{if(i<nNew)return NI[i%NI.length];const PL=B.pool||POOL135;let w=r()*(B.pool?PL.reduce((a,q)=>a+q[1],0):POOLW135),t=PL[PL.length-1][0];for(const [k,x] of PL){w-=x;if(w<0){t=k;break;}}return t;},0);
 			for(let j=0;j<(S.well||0);j++)mk((S.n||0)+j,()=>{const T=WJ135[WELL135[j%WELL135.length]];return T[Math.floor(j/WELL135.length)%T.length];},1);
@@ -34546,6 +34537,7 @@ function anchors135(F){if(F.an)return F.an;const P=[],X=[];let F8=null;try{F8=fi
 	F.byCity.forEach((L,city)=>{const n=L.length;if(n>1)for(let i=0;i<(n===2?1:n);i++)P.push([L[i].n,L[(i+1)%n].n]);
 		const S=((F8&&F8.byCity&&F8.byCity.get(city))||[]).filter(s=>!s.rot),m=Math.min(S.length,n),st=m?Math.max(1,Math.floor(n/m)):1;for(let j=0;j<m;j++)P.push([L[(j*st+1)%n].n,S[j].n]);
 		const E=F.ex.get(city)||[],se=E.length&&n?Math.max(1,Math.floor(n/E.length)):1;E.forEach((x,j)=>{if(n)X.push([x,L[(j*se)%n].n]);});});
+	F.list.filter(p=>p.cl310).forEach((p,i,Z)=>{const q=Z[i+1];if(q&&q.city===p.city)P.push([p.n,q.n]);});
 	return F.an={P,X};}
 function regAdd135(R){const F=fill135();if(!F.ok)return;R.k135=1;const C9=cities90();
 	F.list.forEach(s=>{if(R.ix.has(s.n))return;const C=C9.get(s.city)||{},row={n:s.n,src:"wk",tag:s.tag,city:s.city,unit:s.unit,street:s.street,g:s.g,e:s.e,age:s.age,id:s.id,ref:s,ctry:C.ctry};
@@ -49673,13 +49665,11 @@ function pew267(day,C){const V=G.v169;if(!V||!C||!C.c)return null;const S=pews26
 	return null;}
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G&&dateOf(day).w===0)pew267(Math.floor(day),(G.v33||{}).ch);}catch(e){console.warn("v267 mass",e);}return r;};}
 {const _g=churchGo33;churchGo33=function(){const C=G.v33.ch,was=C&&C.luis;const r=_g.apply(this,arguments);try{if(!MAPWIN&&C&&!was&&C.luis)house267(C).forEach(x=>{if(frac(G.seed,"loy267",C.wk,x.n)<MASS267.loy)loyAdd46b(x.n,1);});}catch(e){console.warn("v267 mass",e);}return r;};}
-Object.assign(ACT81,{luis(){v102Fix(G);if(G.v102.mass){G.v102.mass=0;save();}else{G.v102.mass=1;churchGo33();save();}},house(){const V=v267Fix();V.home=V.home?0:1;save();},
-	give(k){const m=MS81.find(x=>x[0]===k&&x[1]==="t"),D=v81Fix(G).don;if(!m||D.got[k])return;const a=m[2]-D.tot;if(a>0){if(clean()<a){toast("The church takes clean money only.");return;}payClean(a);book14("church81",a);D.tot+=a;}won81(Math.floor(G.t));save();}});
-DEAL72.push(["#v-crew [data-gv81]",b=>{const m=MS81.find(x=>x[0]===b.dataset.gv81),D=v81Fix(G).don,a=m?m[2]-D.tot:0;if(!m||D.got[m[0]]||a<=0||clean()<a)return null;return {ic:m[3],kick:"THE CHURCH",title:m[4],who:"clean money",lines:[["Given so far",0],["Still to give",a]].slice(D.tot?1:1),pay:a,tiles:[["Given in all",money(m[2])],["Reward",m[5]],["Yours","for good"]],ok:"GIVE"};}]);
+Object.assign(ACT81,{luis(){v102Fix(G);if(G.v102.mass){G.v102.mass=0;save();}else{G.v102.mass=1;churchGo33();save();}},house(){const V=v267Fix();V.home=V.home?0:1;save();}});
 function hrt267(n,cls){if(n==="Luis Virelli"||n===undefined)return "";const p=G.fam22.p[n];if(p&&age22(p)<1)return "";const v=op267(n);return `<i class="ht267 ${v>=70?"g":v>=20?"m":v<0?"r":""}">♥ ${v>0?"+":v<0?"−":""}${Math.abs(v)}</i>`;}
 function pw267(n,lab,cls){return `<button class="pw267 ${cls||""}" data-p24="${esc(n)}" data-tip="${esc(n)}"><span class="pf267">${face75(n)}</span><b>${esc(short22(n))}</b>${lab?`<small>${esc(lab)}</small>`:""}${hrt267(n,cls)}${seen267(n)?`<u class="eye267">👁 WATCHED</u>`:""}</button>`;}
 FILL79.pews267=p=>{const w=p.querySelector(".pws267");if(!w)return;for(const s of MASS267.tile){w.style.setProperty("--t267",s+"px");if(w.scrollHeight<=w.clientHeight+1)break;}};
-const OP267={love:91,step:10,up:8,down:1,cap:160,slack:10,mass:2,warm:[.4,1.2],plate:[0,0,1,1,2,3],drift:1,heat:1,gift:[3,5,8,12,18,25],ev:2,wed:40,blood:60,one:.25,show:14,start:[-10,20],go:[.85,.75]};
+const OP267={love:91,step:10,up:8,down:1,cap:160,slack:10,mass:2,warm:[.4,1.2],plate:[0,0,1,1,2,3],drift:1,heat:1,ev:2,wed:40,blood:60,one:.25,show:14,start:[-10,20],go:[.85,.75]};
 const PC267=new Map();
 function fid267(n){if(!n||n==="Luis Virelli"||(G.fam22&&G.fam22.p[n]))return "";const p=pp88(n);return p&&p.fam&&p.fam!=="it"?p.fam:"";}
 function lraw267(id){const F=fam88(id);if(!F)return 0;const V=G.v267||{},P=(G.fam22||{}).p||{},S=OP267.start,k=G.seed+"|"+id+"|"+Object.keys(P).length;let w=PC267.get(k);if(w==null){w=Object.keys(P).some(n=>{const q=PB88.get(n);return q&&q.fam===id;})?OP267.wed:0;PC267.set(k,w);}
@@ -49687,7 +49677,6 @@ function lraw267(id){const F=fam88(id);if(!F)return 0;const V=G.v267||{},P=(G.fa
 function love267(id){return Math.round(lraw267(id));}
 function lovAdd267(id,v){if(!v||!fam88(id))return;const V=v267Fix(),now=lraw267(id),to=clamp(now+v,-100,100);V.pl[id]=Math.round(((V.pl[id]||0)+to-now)*100)/100;}
 function warm267(id){const W=OP267.warm;return W[0]+frac(G.seed,"warm267",id)*(W[1]-W[0]);}
-function lovAll267(v){if(v)fams88().forEach(F=>lovAdd267(F.id,v>0?v*warm267(F.id):v));}
 const RAW267=rel44;rel44=function(a,b){const r=RAW267.apply(this,arguments);try{const L="Luis Virelli",x=a===L?b:b===L?a:"";if(!x||x===L)return r;const o=((G.v267||{}).op||{})[x]||0,id=fid267(x),l=id?love267(id):0;if(!o&&!l)return r;
 	const why=r.why.slice();if(o)why.push(["🤝 what Luis is to them",o]);if(l)why.push(["🔔 the family's love",l]);return {v:Math.round(Math.max(-100,Math.min(100,r.v+o+l))),why};}catch(e){return r;}};
 function loy267(n){return G.fam22.p[n]?trust22(n):G.crew.includes(n)?v10LoyOf(n):trustOf32(n);}
@@ -49695,7 +49684,7 @@ function op267(n){try{return rel44(n,"Luis Virelli").v;}catch(e){return 0;}}
 function pull267(){const V=v267Fix(),S=new Set(G.crew);Object.keys(G.met||{}).forEach(n=>S.add(n));Object.values(G.fam22.p).forEach(p=>{if(p.dd==null)S.add(p.n);});S.delete("Luis Virelli");
 	S.forEach(n=>{if(fid267(n)||crewStatus(n)==="dead")return;const to=(loy267(n)-50)*2,v=op267(n),d=to>v?Math.min(OP267.up,Math.ceil((to-v)/OP267.step)):to<v-OP267.slack?-(to<0?Math.min(OP267.up,Math.ceil((v-to)/OP267.step)):OP267.down):0;if(d)V.op[n]=clamp((V.op[n]||0)+d,-OP267.cap,OP267.cap);});}
 function blood267(){const V=v267Fix();kills265().forEach(e=>{const id=fid267(e.vict);if(!id||V.vic[e.vict])return;V.vic[e.vict]=1;lovAdd267(id,-OP267.blood);});}
-function sun267(){const D=v81Fix(G).don;let v=D.wk>0?OP267.plate[D.lv]||0:0;try{if(heat64().lv==="hot")v-=OP267.heat;}catch(e){}fams88().forEach(F=>{const l=love267(F.id);lovAdd267(F.id,(v>0?v*warm267(F.id):v)-(l>0?OP267.drift/2:0));});}
+function sun267(){const D=v81Fix(G).don,C=(G.v33||{}).ch||{},here=new Set(fams310(C.id).map(F=>F.id));let v=D.wk>0?OP267.plate[D.lv]||0:0,bad=0;try{if(heat64().lv==="hot")bad=OP267.heat;}catch(e){}fams88().forEach(F=>{const l=love267(F.id),q=(here.has(F.id)?v:0)-bad;lovAdd267(F.id,(q>0?q*warm267(F.id):q)-(l>0?OP267.drift/2:0));});}
 function friends267(){const S=new Set(G.crew),P=G.fam22.p;Object.keys(G.met||{}).forEach(n=>S.add(n));return [...S].filter(n=>{if(n==="Luis Virelli"||P[n]||fid267(n)||loy267(n)<OP267.love||op267(n)<OP267.love)return false;const k=kind40(n);return k!=="dead"&&k!=="minor"&&crewStatus(n)!=="dead";}).sort((a,b)=>op267(b)-op267(a)||(a<b?-1:1));}
 function parish267(){const P=G.fam22.p,O=[];fams88().forEach(F=>{if(love267(F.id)<OP267.love-65)return;[...F.g1,...F.g2.flatMap(x=>[x.p,x.sp]),...F.g3].forEach(p=>{if(!P[p.n]&&!dead88(p)&&op267(p.n)>=OP267.love)O.push(p.n);});});return O;}
 function come267(C,L,k){return !C||!C.c?[]:L.filter(n=>!held169(n)&&crewStatus(n)!=="hurt"&&frac(G.seed,"mass267",C.wk,n)<OP267.go[k]);}
@@ -49704,8 +49693,7 @@ function news267(){const V=v267Fix(),day=Math.floor(G.t),A=[];friends267().forEa
 function pill267(id){const l=love267(id);return `<em class="lv267 ${l>=OP267.love?"g":l>=20?"m":l<=-10?"r":""}" data-tip="How this family feels about us, from −100 to +100. Mass, the plate, gifts, feasts and a wedding raise it; heat and their blood lower it.">♥ ${l>0?"+":l<0?"−":""}${Math.abs(l)}</em>`;}
 function ring267(n){const v=op267(n);return ring40((v+100)/2,"OPINION",v>=70?"#4f8a46":v>=0?"#c9a24a":"#b5281f").replace(/(<text[^>]*>)[^<]*/,(m,a)=>a+(v>0?"+":"")+v);}
 {const _s=ACT53B.soc;ACT53B.soc=(n,k)=>{const id=fid267(n),a=id?(G.v44.rel[key44(n,"Luis Virelli")]||0):0,r=_s(n,k);if(id)lovAdd267(id,((G.v44.rel[key44(n,"Luis Virelli")]||0)-a)*OP267.one);return r;};}
-{const _g=churchGo33;churchGo33=function(){const C=G.v33.ch,was=C&&C.luis;const r=_g.apply(this,arguments);try{if(!MAPWIN&&C&&!was&&C.luis)lovAll267(OP267.mass);}catch(e){console.warn("v267 love",e);}return r;};}
-{const _w=won81;won81=function(){const g=v81Fix(G).don.got,had=Object.keys(g);const r=_w.apply(this,arguments);try{if(!MAPWIN)MS81.filter(m=>m[1]==="t").forEach((m,i)=>{if(g[m[0]]!=null&&!had.includes(m[0]))lovAll267(OP267.gift[i]);});}catch(e){console.warn("v267 love",e);}return r;};}
+{const _g=churchGo33;churchGo33=function(){const C=G.v33.ch,was=C&&C.luis;const r=_g.apply(this,arguments);try{if(!MAPWIN&&C&&!was&&C.luis){lov310(C.id,OP267.mass);clergy310(C.id,V310.mass);}}catch(e){console.warn("v267 love",e);}return r;};}
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G){const d=dateOf(day);if(d.w===0){blood267();sun267();}if(d.d===1)pull267();if(d.w===0||d.d===1)news267();}}catch(e){console.warn("v267 opinion",e);}return r;};}
 /* ===================== end v267 ===================== */
 /* ===================== v268: Luis starts in a small row house, and it is his first HQ ===================== */
@@ -53805,7 +53793,7 @@ TUTOR["under|War"]="Our wars: what we claim, how tired each side is, and the let
 const V300={base:{home:.3,build:.22,deal:.12,car:.14,gear:.06,serv:.05,ppl:.02,street:.005},low:10000,min:500,cap:.95,floor:.005,legal:60000,days:365,keep:200,exp:.85,
 	kn:{home:"PROPERTY",build:"BUILDING",deal:"CONTRACT",car:"VEHICLE",gear:"GEAR",serv:"SERVICE",ppl:"PEOPLE",street:"STREET"},
 	first:{home:30,build:30,deal:30,car:50,gear:80,serv:80,ppl:100,street:100},more:[5,10,15],moreF:[.75,.6,.5],parts:90000,loy:70,biz:5,cover:.05,coverF:.5,news:.02};
-const OWN300=/data-(?:fs188|fs189|ff189|ao190|pb190|nw192|gw192|pb193|lb194|gv81|gf208|gf220|ac229|gv269|dv269|su270|p252|p253|py233)\b/;
+const OWN300=/data-(?:ag310|fs188|fs189|ff189|ao190|pb190|nw192|gw192|pb193|lb194|gf208|gf220|ac229|gv269|dv269|su270|p252|p253|py233)\b/;
 const KD300=[[/by52|tr268|rn45|ho242/,"home"],[/bxG|tk241|cg238|lo238|cb287|v293\^=blab|ub38/,"build"],[/sg288|cs288|rv291|go296|sl293|qa293|eg292|tg292/,"deal"],[/vbuy|go43/,"car"],[/an291|id291|go290|hi288|fly131|bp180|pg181|au232|py234|m276/,"serv"],[/data-hire|hh25|hr125|lh42|sa46|hu168/,"ppl"],[/ac36|fl30|sc39/,"gear"]];
 let MIX300=null,S300=null;
 function v300Fix(){if(!G.v300||typeof G.v300!=="object")G.v300={};const V=G.v300;[["q",[]],["sp",[]],["sh",{}],["op",{}]].forEach(([k,d])=>{if(V[k]==null||typeof V[k]!=="object")V[k]=d;});V.seq=V.seq||0;return V;}
@@ -54865,6 +54853,166 @@ DEAL72.push(["#modal .pl94p [data-bm309]",b=>{const E=ESC92.find(x=>x[0]===b.dat
 KD300.push([/bm309/,"gear"]);
 EQ92.forEach(P=>DR280.push(["e309"+P[0],`.o309 [data-e309="${P[0]}"]`,"[data-eq92]",P[1]+" "+P[2].toUpperCase()]));
 /* ===================== end v309 ===================== */
+/* ===================== v310 (Session 123): the churches - one for every city, clergy, thirty gifts for the church and thirty for the parish ===================== */
+const HOME310="Los Angeles#0";
+const V310={mass:1,meet:10,op:8,love:.35,slot:4,share:{p:1,m:.6,b:.4},lv:[25,50,75],miss:1,per:{w:7,m:30,y:365,p:18262},wait:60,fams:6,intro:1,heat:1,L:1,show:8};
+const CHS310={la:["Los Angeles~Ascension Church|St. Vincent de Paul|La Placita|Cathedral of Our Lady of the Angels"],
+	ca:["San Diego~St. Joseph Cathedral","San Francisco~St. Mary of the Assumption","Santa Ana (Orange County)~Christ Cathedral","San Bernardino~Our Lady of the Rosary","Fresno~St. John the Baptist","San Jose~St. Joseph Basilica","Miami~Gesù Church","Detroit~Most Blessed Sacrament","New York City~St. Patrick's Cathedral","Las Vegas~Guardian Angel","Phoenix~St. Mary's Basilica","Houston~Sacred Heart","San Antonio~San Fernando","Dallas~Our Lady of Guadalupe","Austin~St. Mary","El Paso~St. Patrick","Chicago~Holy Name","Philadelphia~Saints Peter and Paul","Cleveland~St. John the Evangelist","Atlanta~Christ the King","Charlotte~St. Patrick","Homestead~Sacred Heart"],
+	v298en:["Toronto~St. Michael's","Montreal~Notre-Dame","Vancouver~Holy Rosary","London~Westminster Cathedral","Liverpool~Christ the King","Sydney~St. Mary's Cathedral","Melbourne~St. Patrick's","Cairns~St. Monica's","Auckland~St. Patrick's","Kingston~Holy Trinity"],
+	v298es2:["Tijuana~Our Lady of Guadalupe","Mexico City~Basilica of Guadalupe","Guadalajara~Assumption of Mary","Monterrey~Our Lady of Monterrey","Culiacán~Our Lady of the Rosary","Morelia~Divine Saviour","Acapulco~Our Lady of Solitude","Ciudad Victoria~Our Lady of Refuge","Guatemala City~Santiago","Pinar del Río~San Rosendo","Santiago de los Caballeros~St. James","Bogotá~Immaculate Conception","Medellín~La Candelaria","Cali~St. Peter","Pereira~Our Lady of Poverty"],
+	v298and:["Lima~St. John","Cusco~The Assumption","Cochabamba~St. Sebastian"],v298rio:["Buenos Aires~Holy Trinity","Rosario~Our Lady of the Rosary"],v298par:["Pedro Juan Caballero~Perpetual Help"],
+	v298pt:["São Paulo~Sé Cathedral","Rio de Janeiro~Candelária","Manaus~Our Lady of the Conception"],v298ib:["Madrid~La Almudena","Barcelona~Santa Eulalia"],
+	v298it:["Naples~San Gennaro","Palermo~Maria Santissima Assunta","Milan~The Duomo","Genoa~San Lorenzo","Florence~Santa Maria del Fiore","Bari~San Nicola","Reggio Calabria~Maria Assunta","Pescara~San Cetteo","Avellino~Santa Maria Assunta"],
+	v298nl:["Amsterdam~St. Nicholas","Rotterdam~St. Lawrence"],v298ru:["Moscow~Immaculate Conception","Saint Petersburg~St. Catherine"],v298sq:["Tirana~St. Paul's"],v298ng:["Lagos~Holy Cross"],v298za:["Johannesburg~Christ the King","Cape Town~St. Mary's"],
+	v298ma:["Casablanca~Our Lady of Lourdes","Tangier~Our Lady of the Assumption"],v298gw:["Bissau~Our Lady of Candelaria"],v298zh:["Hong Kong~Immaculate Conception","Guangzhou~Sacred Heart","Shanghai~St. Ignatius"],v298ja:["Tokyo~St. Mary's","Osaka~St. Mary of Osaka"],
+	v298tl:["Manila~Manila Cathedral","Davao~San Pedro"],v298th:["Bangkok~The Assumption","Pattaya~St. Nikolaus"],v298my:["Taunggyi~St. Joseph's"],v298ms:["Ipoh~St. Michael's"],v298ar:["Dubai~St. Mary's","Abu Dhabi~St. Joseph's","Al Ain~St. Mary's of Al Ain"],v298pg:["Mount Hagen~Holy Trinity"]};
+const CHM310=new Map();
+Object.values(CHS310).flat().forEach(x=>{const [c,l]=x.split("~");l.split("|").forEach((n,i)=>CHM310.set(c+"#"+i,{id:c+"#"+i,city:c,i,n}));});
+function clRole310(city,i){const k=city==="Los Angeles"?4:1;return i<k?"p"+i:i===k?"m":"b";}
+function clAge310(city,i){const r=clRole310(city,i);return r==="b"?[60,72]:r==="m"?[55,68]:[38,60];}
+Object.keys(CHS310).forEach((mx,i)=>{const key="e"+(i<10?"0":"")+i;if(BATCH135.some(B=>B.key===key))return;const city={};CHS310[mx].forEach(x=>{const [c,l]=x.split("~");city[c]={n:l.split("|").length+2};});BATCH135.push({key,mix:mx,nw:0,cl:1,fg:"m",pool:[["priest",1]],city});});
+const CLT310={p:["⛪","Parish priest"],m:["📖","Monsignor"],b:["👑","Bishop"]};
+function row310(id){return CHM310.get(id)||CHM310.get(HOME310);}
+function v310Fix(){let V=G.v310;if(!V||typeof V!=="object"){V=G.v310={r:[HOME310],c:{},fr:{},ms:-99,done:{}};const g=((G.v81||{}).don||{}).got||{},K=ch310(HOME310);K.tot=((G.v81||{}).don||{}).tot||0;[["t3","c","plate"],["t4","c","roof"],["t5","c","chapel"],["t6","p","school"]].forEach(([o,k,i])=>{if(g[o]!=null)K[k][i]=g[o];});["t1","t2","t3","t4","t5","t6"].forEach(k=>delete g[k]);}
+	["c","fr","done"].forEach(k=>{if(!V[k])V[k]={};});if(!Array.isArray(V.r)||!V.r.length)V.r=[HOME310];return V;}
+function ch310(id){const V=v310Fix();id=row310(id).id;const K=V.c[id]||(V.c[id]={});["c","p","k"].forEach(k=>{if(!K[k])K[k]={};});K.tot=K.tot||0;return K;}
+function open310(){return [...CHM310.values()].filter(S=>S.city==="Los Angeles"||own123(S.city).length);}
+function round310(){const O=new Set(open310().map(S=>S.id)),L=v310Fix().r.filter(id=>O.has(id));return L.length?L:[HOME310];}
+function sun310(wk){const L=round310();return row310(L[wk%L.length]);}
+function next310(id){const L=round310(),t=nextSun81(Math.floor(G.t));if(!L.includes(id))return null;for(let k=0;k<L.length;k++)if(sun310(Math.floor((t+k*7)/7)).id===id)return t+k*7;return null;}
+function view310(){const u=G.ui.c310;if(u&&open310().some(S=>S.id===u))return row310(u);const C=(G.v33||{}).ch;return row310((C&&C.id)||round310()[0]);}
+function plate310(){return has310((G.v33.ch||{}).id,"c","plate");}
+
+const GF310={c:`candle|🕯️|A candle for Nonna's dead|5|w|.1
+incense|💨|Incense|20|w|.1
+linen|🧺|Fresh altar linen|30|w|.1
+wine|🍷|Bread and wine|35|w|.2
+side|💐|Flowers at the side altar|45|w|.2
+candles|🔥|Candles at every altar|80|w|.3
+clean|🧹|The cleaners|120|w|.3
+organist|🎹|The organist|150|w|.4
+sheet|🎼|Music for the choir|90|m|.5
+books|📖|New Mass books|180|m|.6
+ringer|🔔|The bell ringer|300|m|.8
+tune|🎵|Tuning the organ|350|m|.9
+altar|🌹|Flowers on the high altar|400|m|1
+garden|🌿|The garden and the steps|450|m|1
+power|💡|The light bill|600|m|1.2
+heating|♨️|The heating bill|850|m|1.5
+paschal|🕯️|The Easter candle|350|y|2
+lilies|🌷|Lilies for Easter|1200|y|2.5
+check|🪜|The roof looked over|1800|y|3
+crib|👼|The Christmas crib|2500|y|4
+robes|🥻|New vestments|3200|y|4
+retreat|🏞️|A retreat for the priests|4800|y|6
+march|🎺|The procession|5500|y|6
+plate|🪑|A brass plate on our bench|900|p|4|plate
+sound|🎙️|A sound system|14000|p|8
+pews|🪵|The pews restored|38000|p|12
+window|🪟|A stained-glass window|55000|p|15
+organ|🎶|A new organ|280000|p|25|image:1
+roof|🏗️|The new roof|420000|p|30|image:1 L:5
+chapel|⛪|The Virelli chapel|650000|p|40|honour:1 heat:10`,
+p:`donut|🍩|Doughnuts for the children|30|w|1
+coffee|☕|Coffee after Mass|40|w|1
+sick|🌼|Flowers for the sick|60|w|1
+bread|🥖|Bread for the poor|90|w|1.5
+milk|🍼|Nappies and milk|110|w|1.5
+bus|🚐|A ride for the old|140|w|2
+lunch|🥪|School lunches|180|w|2
+soup|🍲|The soup kitchen|250|w|2.5
+sitter|🧸|The children's room|320|m|3
+boxing|🥊|The boxing gym|380|m|3.5
+class|📚|Evening classes|450|m|4
+senior|🍝|Lunch for the old people|500|m|4
+burial|🪦|The burial fund|750|m|5
+grocery|📦|Grocery boxes|900|m|6
+doctor|🩺|A doctor's bill|1400|m|7
+rent|🏠|Rent for a family|1700|m|8
+dress|👗|First Communion dresses|2800|y|12
+turkey|🦃|Holiday turkeys|3600|y|14
+toys|🎁|Christmas toys|4500|y|16
+school2|🎒|School books|5200|y|18
+camp|🏕️|The summer camp|9500|y|24
+festa|🎉|The festa|12000|y|28
+scholar|🎓|A scholarship|15000|y|30
+kitchen|🍳|The parish kitchen|36000|p|40
+play|🛝|The playground|48000|p|50
+van|🚌|The parish bus|62000|p|55
+pitch|⚽|A football pitch|75000|p|60
+library|📖|The library|90000|p|65
+clinic|🏥|A clinic|140000|p|80
+school|🏫|The school wing|2000000|p|160|image:2 L:10`};
+const GI310={},PER310={w:["EVERY WEEK","a week"],m:["EVERY MONTH","a month"],y:["EVERY YEAR","a year"],p:["FOR 50 YEARS","once"]};
+["c","p"].forEach(k=>GI310[k]=GF310[k].split("\n").map(l=>{const [id,ic,n,a,per,pt,fx]=l.trim().split("|"),E={};(fx||"").split(" ").filter(Boolean).forEach(x=>{const [q,v]=x.split(":");E[q]=+(v||1);});return {id,ic,n,a:+a,per,pt:+pt,E,k};}));
+const gi310=(k,id)=>GI310[k].find(g=>g.id===id);
+function has310(id,k,g){const d=ch310(id)[k][g];return d!=null;}
+function left310(id,k,g){const d=ch310(id)[k][g.id];return d==null?null:Math.max(0,Math.ceil(d+V310.per[g.per]-G.t));}
+function month310(id,k){return GI310[k].reduce((a,g)=>a+(g.per!=="p"&&has310(id,k,g.id)?g.a*30.44/V310.per[g.per]:0),0);}
+
+function cl310(city){const R=reg118(),o={};if(!R)return o;(R.byTag.get("priest")||[]).forEach(x=>{if(x.city===city&&x.ref&&x.ref.cl310&&!x.out)o[x.ref.cl310]=x.n;});return o;}
+function altarOf310(S){const o=cl310(S.city);return [["p",o["p"+S.i]],["m",o.m],["b",o.b]].filter(x=>x[1]);}
+function lv310(n){const v=op267(n);return V310.lv.filter(x=>v>=x).length;}
+function clergy310(id,pts,how){const S=row310(id),V=v310Fix(),R=reg118();altarOf310(S).forEach(([k,n])=>{const r=R.ix.get(n);if(r&&!met118(r))meet118(r,how||"after Mass at "+S.n,true);V.fr[n]=(V.fr[n]||0)+pts*V310.share[k];const w=Math.floor(V.fr[n]+1e-9);if(w>=1){V.fr[n]-=w;addOp269(n,w);}});}
+function perk310(k,l){return k==="p"?["🤝",l*V310.intro,"Introduces "+(l*V310.intro||"")+" new people a month"]:k==="m"?["🔥",-l*V310.heat,"Heat on Luis −"+l*V310.heat+" a month"]:["⚖️",l*V310.L,"Legal name +"+l*V310.L+" a month"];}
+function altar310(S){return `<div class="al310">${altarOf310(S).map(([k,n])=>{const l=lv310(n),v=op267(n),P=perk310(k,l),nx=V310.lv[l];return `<button class="at310 k-${k}" data-p24="${esc(n)}" data-tip="${esc(jobT310(k,S)+(l?"\n"+P[2]+".":"")+(nx!=null?"\nFrom +"+nx+": "+perk310(k,l+1)[2].toLowerCase()+".":"")+"\nMass and gifts to the church bring him closer.")}"><span class="pf267">${face75(n)}</span><span class="tx310"><small>${CLT310[k][0]} ${esc(k==="b"&&S.city==="Los Angeles"?"Archbishop":CLT310[k][1])}</small><b>${esc(n)}</b><span class="nu310">${hrt267(n)}<i class="pk310${l?" on":""}">${P[0]} ${l?(P[1]>0?"+":"−")+Math.abs(P[1]):"0"}</i></span></span></button>`;}).join("")}</div>`;}
+function jobT310(k,S){return k==="p"?"Parish priest of "+S.n:k==="m"?"Monsignor in "+S.city:(S.city==="Los Angeles"?"Archbishop of ":"Bishop of ")+S.city;}
+{const _j=jobOf118;jobOf118=function(x){try{const c=x&&x.ref&&x.ref.cl310;if(c)return jobT310(c[0],c[0]==="p"?row310(x.city+"#"+c.slice(1)):{city:x.city});}catch(e){}return _j.apply(this,arguments);};}
+{const _w=wkey118;wkey118=function(x){if(x&&x.ref&&x.ref.cl310)return "";return _w.apply(this,arguments);};}
+
+const FC310=new Map();
+function sur310(n){return String(n).split(" ").slice(1).filter(x=>!/^.\.?$/.test(x)).join(" ");}
+function clus310(city){const R=reg118();if(!R)return [];let c=FC310.get(city);if(c&&c.R===R)return c.L;const M=new Map();R.rows.forEach(r=>{if(r.city!==city||!["wk","loc","wf"].includes(r.src)||r.minor||r.dead||r.out||R.ix.get(r.n)!==r||(r.ref&&r.ref.cl310))return;const s=sur310(r.n);if(!s)return;let L=M.get(s);if(!L)M.set(s,L=[]);L.push(r.n);});
+	const yr=n=>{const r=R.ix.get(n);return +(r&&r.age)||age44(n);},L=[...M.entries()].filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||(a[0]<b[0]?-1:1)).slice(0,V310.fams).map(([s,m])=>{const A=m.map(n=>({n,a:yr(n)})).sort((a,b)=>b.a-a.a||(a.n<b.n?-1:1)),top=A[0].a;return {id:city+"|"+s,sur:s,city,m:A.map(x=>({n:x.n,g:top-x.a<14?1:top-x.a<34?2:3}))};});FC310.set(city,{R,L});return L;}
+function fams310(id){const S=row310(id),P=(G.fam22||{}).p||{};if(S.city!=="Los Angeles")return clus310(S.city);return fams88().filter((F,i)=>i%4===S.i).map(F=>({id:F.id,sur:F.sur,la:1,city:S.city,m:[...F.g1.map(p=>[p,1]),...F.g2.flatMap(x=>[[x.p,2],[x.sp,2]]),...F.g3.map(p=>[p,3])].filter(x=>x[0]&&!P[x[0].n]&&!dead88(x[0])&&age88(x[0])>=18).map(([p,g])=>({n:p.n,g}))}));}
+function knows310(F,n){if(F.la)return v88Fix(G).v88.met[n]!=null;const R=reg118();return met118(R&&R.ix.get(n));}
+function kn310(F){return F.m.filter(x=>knows310(F,x.n)).length;}
+function lvF310(F){return F.la?love267(F.id):F.m.length?Math.round(F.m.reduce((a,x)=>a+op267(x.n),0)/F.m.length):0;}
+function lov310(id,v){fams310(id).forEach(F=>{if(F.la)lovAdd267(F.id,v*warm267(F.id));});}
+function meet310(F,n,S){if(F.la)v88Fix(G).v88.met[n]=Math.floor(G.t);else{const R=reg118();meet118(R.ix.get(n),"through the "+F.sur+" family of "+S.n,true);}addOp269(n,V310.op);}
+function spread310(id,L){const S=row310(id),K=ch310(id),A=fams310(id).map((F,i)=>({F,i,k:kn310(F)})).filter(x=>x.k<x.F.m.length).sort((a,b)=>b.k/b.F.m.length-a.k/a.F.m.length||a.i-b.i),n=Math.min(A.length,1+Math.floor(GI310.p.filter(g=>has310(id,"p",g.id)).length/V310.slot)),out=[];
+	L.forEach(g=>{const j=GI310.p.indexOf(g);if(n){const F=A[j%n].F;K.k[F.id]=(K.k[F.id]||0)+g.pt;if(F.la)lovAdd267(F.id,g.pt*V310.love*warm267(F.id));}});
+	A.slice(0,n).forEach(({F})=>{while((K.k[F.id]||0)>=V310.meet){const x=F.m.find(x=>!knows310(F,x.n));if(!x)break;K.k[F.id]-=V310.meet;meet310(F,x.n,S);out.push([F,x.n]);}if(kn310(F)>=F.m.length&&!v310Fix().done[F.id]){v310Fix().done[F.id]=Math.floor(G.t);fx81({nonna:1});alert({ic:"🔔",imp:0,cat:"crew",title:"The "+F.sur+" family is ours",lines:["Everybody of the "+F.sur+"s in "+S.n+" knows us now: "+F.m.length+" people."]});}});
+	if(out.length)log81("🔔 "+S.n+": "+out.map(([F,x])=>x).join(", ")+" met us through the parish.");return out;}
+function give310(id,k,L){const K=ch310(id),t=Math.floor(G.t),sum=L.reduce((a,g)=>a+g.a,0);if(!L.length||clean()<sum)return false;payClean(sum);book14("church81",sum);K.tot+=sum;v81Fix(G).don.tot+=sum;
+	L.forEach(g=>{const first=K[k][g.id]==null;K[k][g.id]=t;if(g.per==="p"&&first)fx81(g.E);});if(k==="c")clergy310(id,L.reduce((a,g)=>a+g.pt,0),"a gift to "+row310(id).n);else spread310(id,L);if(v310Fix().bad){v310Fix().bad=0;}return true;}
+function renew310(day){const V=v310Fix();let miss=0;Object.keys(V.c).forEach(id=>["c","p"].forEach(k=>{const K=V.c[id];if(!K||!K[k])return;const L=GI310[k].filter(g=>K[k][g.id]!=null&&day-K[k][g.id]>=V310.per[g.per]);if(!L.length)return;L.filter(g=>g.per==="p").forEach(g=>delete K[k][g.id]);const D=L.filter(g=>g.per!=="p").sort((a,b)=>a.a-b.a),ok=[];let c=clean();D.forEach(g=>{if(c>=g.a){c-=g.a;ok.push(g);}else miss+=g.a;});if(ok.length)give310(id,k,ok);}));
+	if(miss&&!V.bad){V.bad=1;alert({ic:"⛪",cat:"money",title:"The church waits for our gifts",lines:[money(miss)+" of clean money is missing.","The gifts go on as soon as it is there."]});}}
+function mon310(){const R=reg118(),L=open310().filter(S=>{const K=(v310Fix().c||{})[S.id];return K&&(K.tot>0||S.id===((G.v33||{}).ch||{}).id)||round310().includes(S.id);}),seen=new Set();L.forEach(S=>altarOf310(S).forEach(([k,n])=>{if(seen.has(n))return;seen.add(n);const l=lv310(n);if(!l)return;
+	if(k==="m")fx81({heat:l*V310.heat});else if(k==="b")repAdd33("L",l*V310.L);else for(let i=0;i<l*V310.intro;i++){const x=draw118({src:["loc","wf","wk"],met:false,city:S.city},rng(G.seed+"|in310|"+S.id+"|"+Math.floor(G.t)+"|"+i));if(x)meet118(x,(n+" of "+S.n+" introduced us"),true);}}));}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&G&&G.v33){renew310(Math.floor(day));if(dateOf(day).d===1)mon310();}}catch(e){console.warn("v310 day",e);}return r;};}
+{const _t=ties118;ties118=function(n){const L=_t.apply(this,arguments);try{const R=RG118;if(!R||!L||L.x310||BUILD118)return L;L.x310=1;const r=R.ix.get(n);if(!r||r.city==="Los Angeles"||!["wk","loc","wf"].includes(r.src)||!own123(r.city).length)return L;const F=clus310(r.city).find(F=>F.m.some(x=>x.n===n));if(F){const i=F.m.findIndex(x=>x.n===n),k=F.m.length;[F.m[(i+1)%k].n,F.m[(i+k-1)%k].n].forEach(x=>{if(x!==n&&!L.some(t=>t.x===x))L.push(tie125(n,x,"family","an310",0,EVF118));});}}catch(e){}return L;};}
+
+function here310(S){const C=(G.v33||{}).ch;return !!(C&&C.c&&(C.id||HOME310)===S.id);}
+function pews310(S){const L=fams310(S.id);return L.map(F=>{const k=kn310(F),v=lvF310(F),A=F.m.slice().sort((a,b)=>knows310(F,b.n)-knows310(F,a.n)||a.g-b.g);return `<div class="fp310"><button class="fm310${k>=F.m.length?" ok":""}" data-fm310="${esc(F.id)}"><b>${esc(F.sur)}</b><span style="--p:${Math.round(k/Math.max(1,F.m.length)*100)}%"></span><u>${k} / ${F.m.length}</u><em class="${v>=70?"g":v<0?"r":""}">♥ ${sg269(v)}</em></button><div class="tr310">${A.slice(0,7).map(x=>`<span class="${knows310(F,x.n)?"kn":"un"}">${pw267(x.n,"","pa")}</span>`).join("")}</div></div>`;}).join("")||`<p class="mu81">No family here yet.</p>`;}
+function gbtn310(S){return `<div class="gb310">${[["c","⛪","GIFTS TO THE CHURCH"],["p","🔔","GIFTS TO THE PARISH"]].map(([k,ic,t])=>{const n=GI310[k].filter(g=>has310(S.id,k,g.id)).length,m=month310(S.id,k);return `<button class="gb${k} ${n?"on":""}" data-gf310="${k}" data-tip="${k==="c"?"Gifts to the church bring the priests closer.":"Gifts to the parish bring its families closer, one person after the other."}"><i>${ic}</i><b>${t}</b><em>${m?money(Math.round(m))+" / month":"Nothing yet"}</em><u>${n} / 30</u></button>`;}).join("")}</div>`;}
+function flist310(S){const L=fams310(S.id);return `<div class="fl310"><h4>🔔 THE PARISH FAMILIES ${ii("Every gift to the parish goes to a family: somebody new of them gets to know us, from the old people down to the grandchildren. More gifts reach more families at the same time.")}</h4>${L.map(F=>{const k=kn310(F),v=lvF310(F);return `<button class="fm310${k>=F.m.length?" ok":""}" data-fm310="${esc(F.id)}"><b>${esc(F.sur)}</b><span style="--p:${Math.round(k/Math.max(1,F.m.length)*100)}%"></span><u>${k} / ${F.m.length}</u><em class="${v>=70?"g":v<0?"r":""}">♥ ${sg269(v)}</em></button>`;}).join("")||`<p class="mu81">No family here yet.</p>`}</div>`;}
+function pick310(q,all){const V=v310Fix(),A=open310(),big=A.length>V310.show,M=q?A.filter(S=>(S.n+" "+S.city).toLowerCase().includes(q.toLowerCase())):A,O=all||q?M:M.slice(0,V310.show),R=round310(),cur=view310().id;const m=pop62("ch310",{ic:"⛪",kick:"SUNDAY MASS",title:"CHOOSE A CHURCH",w:1700,cls:"ch310",body:`${big?`<input class="se310" type="search" placeholder="🔍 Church or city" value="${esc(q||"")}">`:""}<div class="cg310">${O.map(S=>{const [,n]=altarOf310(S)[0]||[],i=R.indexOf(S.id),K=ch310(S.id),g=["c","p"].map(k=>GI310[k].filter(g=>has310(S.id,k,g.id)).length);return `<div class="cc310${S.id===cur?" on":""}"><button class="cv310" data-cv310="${esc(S.id)}"><small>${esc(S.city)}</small><b>${esc(S.n)}</b></button>${n?pw267(n,"","at"):""}<span class="cn310"><i data-tip="Gifts to the church">⛪ ${g[0]}</i><i data-tip="Gifts to the parish">🔔 ${g[1]}</i><i data-tip="Given here in all">${bigMoney(K.tot)}</i></span><button class="btn ${i>=0?"gold":""} cr310" data-cr310="${esc(S.id)}" data-tip="The churches with a number take turns, one Sunday each.">${i>=0?"✔ SUNDAY "+(i+1):"+ ADD A SUNDAY"}</button></div>`;}).join("")}</div>${O.length<M.length?`<button class="btn mo310">+ ${M.length-O.length} more</button>`:""}`});
+	const se=m.querySelector(".se310"),mo=m.querySelector(".mo310");if(mo)mo.onclick=()=>pick310(q,1);if(se)se.oninput=()=>{const v=se.value;pick310(v);const e=$("#modal .se310");if(e){e.focus();e.setSelectionRange(v.length,v.length);}};
+	m.querySelectorAll("[data-cv310]").forEach(b=>b.onclick=()=>{G.ui.c310=b.dataset.cv310;m.classList.remove("on");if(G.ui.tab==="crew")renderPage("crew");});
+	m.querySelectorAll("[data-cr310]").forEach(b=>b.onclick=()=>{const id=b.dataset.cr310;let L=round310().slice();if(L.includes(id)){if(L.length<2){toast("One church stays: the family goes somewhere on Sunday.");return;}L=L.filter(x=>x!==id);}else L.push(id);V.r=L;save();pick310(q,all);if(G.ui.tab==="crew")renderPage("crew");});return m;}
+const GD310={};
+function now310(){const D=GD310;return GI310[D.k].filter(g=>D.on[g.id]&&!has310(D.id,D.k,g.id));}
+function gift310(id,k,keep){const S=row310(id),D=GD310;if(!keep||D.id!==S.id||D.k!==k){D.id=S.id;D.k=k;D.on={};GI310[k].forEach(g=>{if(has310(S.id,k,g.id))D.on[g.id]=1;});}
+	const col=p=>{const L=GI310[k].filter(g=>g.per===p),all=L.every(g=>D.on[g.id]),free=L.filter(g=>!(p==="p"&&has310(id,k,g.id)));return `<div class="co310"><h4><b>${PER310[p][0]}</b><button class="btn" data-ga310="${p}" ${free.length?"":"disabled"}>${all&&p!=="p"?"✕ NONE":"✔ ALL"}</button></h4>${L.map(g=>{const has=has310(id,k,g.id),on=D.on[g.id],perm=p==="p"&&has,l=has?left310(id,k,g):0,fx=[g.E.plate?"Luis at Mass counts double":"",g.E.image?"Public Image +"+g.E.image:"",g.E.L?"Legal name +"+g.E.L:"",g.E.honour?"Honour +"+g.E.honour:"",g.E.heat?"heat −"+g.E.heat:""].filter(Boolean).join(" · ");
+		return `<button class="gt310${on?" on":""}${has?" has":""}${perm?" perm":""}" data-gt310="${g.id}" data-tip="${esc((k==="c"?"The priest's opinion +"+g.pt+(p==="p"?"":" each time")+".":"Brings "+g.pt+" of the "+V310.meet+" that one more person of a family needs.")+(fx?"\n"+fx+".":""))}"><i>${g.ic}</i><b>${esc(g.n)}</b><u>${money(g.a)}</u><em>${perm?"✔ until "+dateOf(ch310(id)[k][g.id]+V310.per.p).y:has&&on?"✔ again in "+l+" d":has?"✕ stops":on?"● new":(k==="c"?"♥ +":"🔗 +")+g.pt}</em></button>`;}).join("")}</div>`;};
+	const N=now310(),sum=N.reduce((a,g)=>a+g.a,0),mo=GI310[k].reduce((a,g)=>a+(g.per!=="p"&&D.on[g.id]?g.a*30.44/V310.per[g.per]:0),0),off=GI310[k].some(g=>has310(id,k,g.id)&&!D.on[g.id]),poor=sum>clean();
+	const m=pop62("gf310",{ic:k==="c"?"⛪":"🔔",kick:esc(S.n+" · "+S.city).toUpperCase(),title:k==="c"?"GIFTS TO THE CHURCH":"GIFTS TO THE PARISH",w:2300,cls:"gf310",body:`<div class="gg310">${["w","m","y","p"].map(col).join("")}</div>`,
+		foot:`<button class="btn" data-gs310="${k==="c"?"p":"c"}">${k==="c"?"🔔 TO THE PARISH":"⛪ TO THE CHURCH"}</button><span class="sm310"><i>NOW</i><b class="${poor?"bad":""}">${money(sum)}</b></span><span class="sm310"><i>A MONTH</i><b>${money(Math.round(mo))}</b></span><button class="buy ${poor||(!N.length&&!off)?"r":"g"}" data-ag310="1" ${poor?`disabled data-tip="Not enough clean money."`:!N.length&&!off?`disabled data-tip="Choose a gift first."`:""}>✔ AGREE</button>`});
+	const re=()=>gift310(id,k,1);
+	m.querySelectorAll("[data-gt310]").forEach(b=>b.onclick=()=>{const g=gi310(k,b.dataset.gt310);if(g.per==="p"&&has310(id,k,g.id))return;if(D.on[g.id])delete D.on[g.id];else D.on[g.id]=1;re();});
+	m.querySelectorAll("[data-ga310]").forEach(b=>b.onclick=()=>{const p=b.dataset.ga310,L=GI310[k].filter(g=>g.per===p&&!(p==="p"&&has310(id,k,g.id))),all=L.every(g=>D.on[g.id]);L.forEach(g=>{if(all)delete D.on[g.id];else D.on[g.id]=1;});re();});
+	const s=m.querySelector("[data-gs310]");if(s)s.onclick=()=>gift310(id,s.dataset.gs310);
+	const a=m.querySelector("[data-ag310]");if(a)a.onclick=()=>{if(a.disabled||a.getAttribute("aria-disabled")==="true")return;if(agree310()){toast(k==="c"?"⛪ "+S.n+" thanks the family.":"🔔 The parish of "+S.n+" thanks the family.");re();if(G.ui.tab==="crew")renderPage("crew");}};
+	return m;}
+function agree310(){const D=GD310,N=now310(),K=ch310(D.id);if(N.length&&!give310(D.id,D.k,N))return false;GI310[D.k].forEach(g=>{if(g.per!=="p"&&K[D.k][g.id]!=null&&!D.on[g.id])delete K[D.k][g.id];});save();return true;}
+DEAL72.push(["#modal .gf310 [data-ag310]",()=>{const N=now310(),D=GD310,sum=N.reduce((a,g)=>a+g.a,0),S=row310(D.id);if(!N.length||sum>clean())return null;return {ic:D.k==="c"?"⛪":"🔔",kick:D.k==="c"?"THE CHURCH":"THE PARISH",title:S.n,who:"clean money",lines:["w","m","y","p"].map(p=>[PER310[p][0].toLowerCase().replace(/^./,c=>c.toUpperCase()),N.filter(g=>g.per===p).reduce((a,g)=>a+g.a,0)]).filter(x=>x[1]),pay:sum,tiles:[["Gifts",String(N.length)],["Renewed","by themselves"]],ok:"GIVE"};}]);
+function tree310(fid){const S=view310(),F=fams310(S.id).find(x=>x.id===fid);if(!F)return;const k=kn310(F),v=lvF310(F);return pop62("ft310:"+fid,{ic:"🔔",kick:esc(S.n).toUpperCase(),title:"THE "+esc(F.sur).toUpperCase()+" FAMILY",w:1500,cls:"ft310",right:`<span class="fh310"><b>${k} / ${F.m.length}</b><em class="${v>=70?"g":v<0?"r":""}">♥ ${sg269(v)}</em></span>`,
+	body:[1,2,3].map(g=>{const L=F.m.filter(x=>x.g===g);return L.length?`<div class="tr310">${L.map(x=>`<span class="${knows310(F,x.n)?"kn":"un"}">${pw267(x.n,age44(x.n)+" years","pa")}</span>`).join("")}</div>`:"";}).join("")});}
+addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#v-crew [data-cp310],#v-crew [data-gf310],#v-crew [data-fm310]");if(!b)return;if(b.dataset.cp310)pick310();else if(b.dataset.gf310)gift310(view310().id,b.dataset.gf310);else tree310(b.dataset.fm310);});
+V111.noz+=",.gf310,.ch310";
+TUTOR["crew|Family"]+=" CHURCH MASS: every city where we own something has its own church, priests and families; Los Angeles has four. Click the name of the church to choose one and to let churches take turns on Sunday. Gifts to the church win the priests, gifts to the parish win its families. Each church keeps its own gifts, and they renew by themselves.";
+/* ===================== end v310 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -56255,15 +56403,15 @@ button.pl81c{cursor:pointer}button.pl81c:hover{border-color:var(--l4)}
 .dv81{display:flex;flex-direction:column;align-items:center;gap:var(--s0);padding:var(--s1) var(--s0);border:1px solid var(--l2);border-radius:var(--r2);background:var(--card);color:#e4d6b4;cursor:pointer}
 .dv81 i{font-style:normal;font-size:19px}.dv81 b{font:700 12.5px var(--serif,Georgia),serif}
 .dv81:hover{border-color:var(--l4)}.dv81.on{background:linear-gradient(160deg,#3a4614,#22301a);border-color:var(--l6);color:#f6eed8;box-shadow:0 0 10px #7fae4a55}
-.de81{margin:var(--s2) 0 var(--s1);font:13.5px/1.35 Georgia,serif;color:#e4d6b4}.de81 b{color:#f0d58a}.de81.bad{color:#ffb3a3}
+
 .ds81{display:flex;gap:var(--s2);margin-bottom:var(--s1)}.ds81 span{flex:1;padding:var(--s1) var(--s2);border:1px solid var(--l2);border-radius:var(--r2);background:var(--b0);font:12px Georgia,serif;color:#cdb991;text-align:center}
 .ds81 b{display:block;font:700 16px "Didot",Georgia,serif;color:#f6eed8}
-.ml81{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) var(--s2)}
-.mr81{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:var(--s2);align-items:center;padding:var(--s0) var(--s2) var(--s1);border:1px solid var(--l1);border-radius:var(--r1);background:var(--b0);overflow:hidden}
-.mr81 i{font-style:normal;font-size:14px;text-align:center}.mr81 b{font:13px Georgia,serif;color:#f1e3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mr81 u{text-decoration:none;font:700 11.5px var(--serif,Georgia),serif;color:#e2c271}
-.mr81 span{position:absolute;left:0;bottom:0;height:2px;width:var(--p);background:#c9a24a}
-.mr81.ok{border-color:var(--l6);background:#1c2616}.mr81.ok i{color:#a8d47a;font-weight:700}.mr81.ok span{background:#7fae4a}.mr81.ok u{color:#a8d47a}
+
+
+
+
+
+
 .pa26 .opl26{display:flex;align-items:center;justify-content:center;gap:var(--s3)}
 .pa26 .opl26 u{text-decoration:none;font:700 15px var(--serif,Georgia),serif;letter-spacing:0;padding:var(--s0) var(--s2);border:1px solid currentColor;border-radius:var(--r3)}
 .pa26 .opl26 small{font:italic 14px Georgia,serif;letter-spacing:0;opacity:.85}
@@ -60806,7 +60954,7 @@ body.v47 .view.page{top:120px}
 .tree22 .pc22.jb110 .jl110 .jx110{font-size:calc(14px*1.12)!important}
 #modal .co114 .of62 .who62{flex-direction:column;align-items:stretch;gap:0;line-height:1.2}#modal .co114 .of62 .who62 :is(b,small){flex:none;max-width:100%}
 #modal .pt75{height:calc(100vh/var(--pz267,1) - 150px)!important}
-#v-crew .ml81 *{font-family:var(--serif,Georgia),serif!important;letter-spacing:0!important}
+
 .ch81w{grid-template-columns:minmax(0,1fr) 560px!important}
 .pws267{--t267:132px;min-width:0;min-height:0;overflow:hidden auto;padding:var(--s3) var(--s5);border:1px solid var(--l2);border-radius:var(--r3);background:radial-gradient(60% 40% at 50% 0,#e2a13a2e,transparent 70%),radial-gradient(30% 50% at 0 60%,#2a5fa81f,transparent 70%),radial-gradient(30% 50% at 100% 60%,#b3261e24,transparent 70%),linear-gradient(#1f1410,#120b08)}
 .cn267{display:flex;align-items:center;justify-content:center;gap:var(--s4);padding:var(--s0) 0 var(--s2);color:#f0d58a}.cn267 b{font-size:26px!important;text-shadow:0 0 14px #ffb43a}
@@ -60823,7 +60971,7 @@ body.v47 .view.page{top:120px}
 .fh88 em.lv267{padding:var(--s0) var(--s2);border:1px solid var(--l2);border-radius:99px;color:#e4d6b4;font-size:14px;font-weight:700;white-space:nowrap}.fh88 em.lv267.g{border-color:var(--l6);color:#cfeaa8}.fh88 em.lv267.m{border-color:var(--l3);color:#f0d58a}.fh88 em.lv267.r{border-color:var(--l5);color:#ffb3a8}
 .fr49{grid-template-columns:122px minmax(0,1fr)!important}.pc49{width:112px!important}.pc49 b{white-space:normal!important;max-width:106px!important;text-align:center;line-height:1.1!important}.fr49 .pc49 small{display:none}
 .sw267{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}.st267{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;column-gap:var(--s3);align-items:center;padding:var(--s2) var(--s3);border:1px solid var(--l2);border-radius:var(--r2);background:var(--card);color:#e4d6b4;cursor:pointer}.st267 i{grid-row:1/3;font-style:normal;font-size:24px}.st267 b{font:700 14px var(--serif,Georgia),serif;letter-spacing:.08em}.st267 em{all:unset;font:14px var(--serif,Georgia),serif;color:#cdb991}.st267.on{border-color:var(--l6);background:linear-gradient(160deg,#3a4614,#22301a)}.st267.on em{color:#d8f0b8}
-.dp81{margin-top:0!important}.dp81 h4+.ml81{margin-top:0}.ds81+h4{margin-top:var(--s2)}.ml81{gap:var(--s2)!important}button.mr81{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:var(--s2);align-items:center;padding:var(--s1) var(--s3) var(--s2);border:1px solid var(--l2);border-radius:var(--r2);background:var(--card);overflow:hidden;cursor:pointer}button.mr81:hover{border-color:var(--l4);background:var(--b3)}button.mr81:disabled{opacity:.55;cursor:default}div.mr81{padding:var(--s1) var(--s3) var(--s2)}.mr81 b{white-space:normal!important;font-size:14px!important;line-height:1.15}.de81.ok{color:#d8f0b8}
+.dp81{margin-top:0!important}.ds81+h4{margin-top:var(--s2)}
 #modal .co114 .of62{min-height:44px}#modal .co114 .of62 .c62{font-size:calc(14px*1.06)!important}
 #modal .ch46o{width:min(900px,100%)}
 .rg82 .rh82,.rg82.w1 .rh82,.rg82.w2 .rh82{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:start}.rg82 .rh82>.rk82,.rg82 .rh82>.em82{align-self:center}.rg82.w1 .rl82,.rg82 .rl82,.rg82.w2 .rl82{grid-column:4!important;grid-row:1;justify-self:end;align-self:start;font-family:var(--serif,Georgia),serif;letter-spacing:.03em}.pb82 u{font-family:var(--serif,Georgia),serif}
@@ -61822,7 +61970,7 @@ button.z284 u{grid-column:2/4;text-decoration:none;font-size:calc(17px);color:#f
 .tt74:not(#_){column-gap:var(--s3);row-gap:0}.tt74:not(#_)>span:not(.c62){display:contents}.tt74:not(#_)>i{grid-row:1/3}.tt74:not(#_) b{grid-column:2;grid-row:1;white-space:nowrap}.tt74:not(#_) small{grid-column:2/-1;grid-row:2;white-space:nowrap}.tt74:not(#_)>.c62{grid-row:1;grid-column:3}.tt74:not(#_)>em{grid-row:1;grid-column:4}
 .nd74:not(#_):not(.add){grid-template-columns:auto minmax(0,1fr)}.nd74:not(#_):not(.add)>span{grid-column:1/-1;grid-row:2}.nd74:not(#_):not(.add)>i{grid-row:1;grid-column:1}.nd74:not(#_):not(.add)>em{grid-row:1;grid-column:2;text-align:right}
 .rd200:not(#_) .rh200{white-space:nowrap}
-.mr81:not(#_) b{grid-column:2/-1;grid-row:1}.mr81:not(#_) u{grid-column:2;grid-row:2;justify-self:start;font-size:14px}.mr81:not(#_)>i{grid-row:1/3}
+
 .tp81:not(#_) b,.lh81:not(#_) b{letter-spacing:0;white-space:nowrap}.lh81:not(#_){flex:0 0 290px}
 .tms46:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}.tm46:not(#_){grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;align-items:center}.tm46:not(#_) i{grid-row:1/3}.tm46:not(#_) small{grid-column:2}.tm46:not(#_) b{white-space:nowrap}
 .fc26:not(#_)>.small{white-space:nowrap;letter-spacing:-.02em}
@@ -62096,12 +62244,12 @@ em.fx289:not(#_):not(#_){display:grid;grid-template-columns:repeat(auto-fit,minm
 .fx302{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}.fx302>div{border:1px solid var(--l2);border-radius:var(--r3);background:var(--card);padding:var(--s3) var(--s4)}#modal .fx302 u:not(#_){display:block;text-decoration:none;font-size:calc(21px);color:#d9c08c}#modal .fx302 b:not(#_){font-size:calc(32px);line-height:1.15;color:#ffe7a3}#modal .fx302 b.ok:not(#_){color:var(--tg)}#modal .fx302 b.bad:not(#_){color:var(--tr)}
 #modal .no301 .wy301.q302:not(#_){grid-template-columns:repeat(4,minmax(0,1fr))}#modal .no301 :is(.or301,.tl301,.wy301):not(#_){margin-bottom:var(--s4)}#modal .p301 .or301 select:not(#_){font-size:calc(22px);padding:var(--s2) var(--s3);height:auto}
 #own281:not(#_){top:calc(var(--top275,127px)/var(--f275) + 38px)}
-#v-crew .ml81 .mr81:not(#_){row-gap:0;padding-top:var(--s0);padding-bottom:var(--s1);line-height:1.15}#v-crew .ml81:not(#_){gap:4px var(--s2)!important}
+
 .ow285 .wr>b:not(#_){padding:.18em 0}
 body:not(.map47) #wh108:not(:hover):not(:focus-within):not(#_){flex-wrap:nowrap;max-height:60px;overflow:hidden}
 body:not(.map47) #wh108:not(:hover):not(:focus-within) [data-w108]:not(.x108):not(#_){display:none}
 body:not(.map47) #wh108:not(:hover):not(:focus-within) .tx108:not(#_){flex:1 1 0}body:not(.map47) #wh108:not(:hover):not(:focus-within) .tx108:not(#_) span{-webkit-line-clamp:2;font-size:13px}
-.dp81 .de81:not(.ok):not(.bad):not(#_){display:none}
+
 #v-crew .pa26 .lr107 .k-br .hn26:not(#_):not(#_) button{margin-right:var(--s4)}
 /* end v302 css */
 /* v303: FLIP */
@@ -62438,6 +62586,24 @@ body.v47 .view.page .lc-header .sec102>.tg26.rt308:not(#_){flex:1 1 auto!importa
 #modal .n5 .t309>i{font-size:calc(28px)}#modal .n5 .t309 em{font-size:calc(19px)}#modal .n5 .t309>u{font-size:calc(18px)}
 .gr309 .dd280:not(#_)>small{letter-spacing:.02em}.gr309>div>.dd280{box-sizing:border-box;min-width:0}
 /* end v309 css */
+/* v310: the churches */
+#v-crew .ca81:not(#_)>*{flex:none}#v-crew .ca81 .dh310:not(#_){display:grid;grid-template-columns:auto minmax(0,1fr) auto;width:100%;box-sizing:border-box;color:inherit;text-align:left;cursor:pointer}#v-crew .dh310:hover:not(#_){border-color:#f3d27e}.dh310>em{font-style:normal;font-size:calc(26px);color:#f3d27e;align-self:center}
+.al310{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin:var(--s2) 0 var(--s3)}
+.at310{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s3);align-items:center;padding:var(--s2) var(--s3);border:1px solid var(--l6);border-radius:var(--r3);background:linear-gradient(120deg,#3a1614cc,#1a0f0ccc);cursor:pointer;transition:transform .2s}.at310:hover{transform:translateY(-3px)}.at310.k-b{border-color:var(--l4);background:linear-gradient(120deg,#4b1238cc,#1a0f0ccc)}.at310.k-m{background:linear-gradient(120deg,#4a1020cc,#1a0f0ccc)}
+.at310 .pf267{width:84px;height:98px}.tx310{display:grid;gap:var(--s1);min-width:0}.tx310 small{font-size:calc(18px);color:#e2c271}.tx310 b{font:700 calc(21px)/1.15 var(--serif,Georgia),serif;color:#f6eed8}.nu310{display:flex;gap:var(--s4);align-items:center}.nu310 .ht267:not(#_){font-size:calc(21px)}.pk310{font-style:normal;font-weight:700;font-size:calc(20px);color:#a8987a}.pk310.on{color:#cfeaa8}
+.gb310{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}#v-crew .ca81 .db81{margin-bottom:var(--s2)}#v-crew .ca81 .ds81{margin:0}#v-crew .ca81 .ds81 b:not(#_){display:inline;font-size:calc(19px)}.gb310 button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s1) var(--s2);align-items:center;padding:var(--s3);border:1px solid var(--l6);border-radius:var(--r3);background:linear-gradient(120deg,#5a3a12cc,#1d120ccc);cursor:pointer;transition:transform .2s}.gb310 button.gbp{background:linear-gradient(120deg,#1d3f52cc,#1d120ccc)}.gb310 button:hover{transform:translateY(-2px)}.gb310 button.on{border-color:var(--l4)}
+.gb310 i{font-style:normal;font-size:calc(30px);grid-row:1/3}.gb310 b{grid-column:2/-1;font:700 calc(16px)/1.15 var(--serif,Georgia),serif;letter-spacing:0;white-space:nowrap;color:#f6eed8}.gb310 u{text-decoration:none;font-weight:700;font-size:calc(22px);color:#f3d27e;white-space:nowrap}.gb310 em{font-style:normal;white-space:nowrap;font-size:calc(17px);color:#cfeaa8}
+.fl310{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);padding:var(--s2) var(--s3);border:1px solid var(--l2);border-radius:var(--r2);background:var(--card)}.fl310 h4,.fl310 p{margin:0;grid-column:1/-1}.fm310{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s2) var(--s3);align-items:center;padding:var(--s2) var(--s3);border:1px solid var(--l1);border-radius:var(--r2);background:var(--b0);cursor:pointer}.fl310 .fm310 span{grid-column:1/-1;grid-row:2}.fp310 .fm310{grid-template-columns:minmax(0,1fr) minmax(0,3fr) auto auto}.fm310:hover{border-color:var(--l4)}.fm310 b{font:700 calc(20px)/1.1 var(--serif,Georgia),serif;color:#f6eed8}.fm310 span{height:10px;border-radius:var(--r2);background:linear-gradient(90deg,#d9b25a var(--p),#0008 var(--p))}.fm310 u{text-decoration:none;font-weight:700;font-size:calc(19px);color:#f3d27e}.fm310 em,.fh310 em{font-style:normal;font-weight:700;font-size:calc(19px);color:#f0d58a;text-align:right}.fm310 em.g,.fh310 em.g{color:#cfeaa8}.fm310 em.r,.fh310 em.r{color:#ffb3a8}.fm310.ok{border-color:var(--l6)}.fm310.ok span{background:#7fae4a}
+.fh310{display:flex;gap:var(--s4);align-items:center;margin-right:var(--s4)}.fh310 b{font-size:calc(26px);color:#f3d27e}.fh310 em{font-size:calc(24px)}
+.gg310{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}.co310{display:grid;grid-auto-rows:minmax(0,max-content);gap:var(--s2);align-content:start;min-width:0}.co310 h4{display:flex;align-items:center;justify-content:space-between;margin:0 0 var(--s1)}.co310 h4 b{font:700 calc(20px)/1 var(--serif,Georgia),serif;letter-spacing:.08em;color:#e2a58a}
+.gt310{all:unset;box-sizing:border-box;display:grid;grid-template-columns:calc(38px) minmax(0,1fr) auto;gap:0 var(--s3);align-items:center;padding:var(--s2) var(--s3);min-height:calc(64px);border:1px solid var(--l2);border-radius:var(--r2);background:var(--card);cursor:pointer;transition:transform .15s}.gt310:hover{transform:translateY(-2px);border-color:var(--l4)}.gt310 i{font-style:normal;font-size:calc(28px);grid-row:1/3}.gt310 b{grid-column:2/-1;font:700 calc(18px)/1.15 var(--serif,Georgia),serif;color:#f6eed8}.gt310 u{text-decoration:none;font-weight:700;font-size:calc(19px);color:#f3d27e}.gt310 em{font-style:normal;font-size:calc(17px);color:#cdb991;white-space:nowrap}
+.gt310.on{border-color:var(--l6);background:linear-gradient(120deg,#2f4a1d,#1a2412)}.gt310.on em{color:#cfeaa8}.gt310.on:not(.has){border-color:var(--l4);border-style:dashed}.gt310.has:not(.on){border-color:var(--l5)}.gt310.has:not(.on) em{color:#ffb3a8}.gt310.perm{cursor:default;border-color:var(--l4);background:linear-gradient(120deg,#5a4212,#2a1c0c)}
+.gf310 .ft62{display:flex;align-items:center;gap:var(--s5)}.gf310 .ft62 [data-gs310]{margin-right:auto}.sm310{display:flex;gap:var(--s2);align-items:baseline}.sm310 i{font-style:normal;font-size:calc(17px);letter-spacing:.08em;color:#cdb991}.sm310 b{font-size:calc(26px);color:#f3d27e}.sm310 b.bad{color:#ff8f80}
+.se310{width:100%;box-sizing:border-box;margin-bottom:var(--s3);padding:var(--s2) var(--s3);font-size:calc(19px)}.mo310{margin:var(--s3) auto 0;display:block}.fp310{padding:var(--s2) 0}.fp310 .tr310{justify-content:flex-start;--t267:92px;gap:var(--s3);padding:var(--s2) 0}.fp310 .tr310 .pw267{width:118px}.cv310:focus-visible{outline:1px solid #f3d27e;border-radius:var(--r2)}
+.cg310{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}.cc310{display:grid;gap:var(--s2);justify-items:stretch;align-content:start;padding:var(--s3);border:1px solid var(--l2);border-radius:var(--r3);background:linear-gradient(160deg,#3a1614aa,#17100c)}.cc310.on{border-color:var(--l4)}.cv310{all:unset;cursor:pointer;display:grid;gap:var(--s1);text-align:center;min-height:calc(76px);align-content:center}.cv310 small{font-size:calc(17px);color:#e2c271}.cv310 b{font:700 calc(21px)/1.15 var(--serif,Georgia),serif;color:#f6eed8}.cv310:hover b{color:#f3d27e}.cc310 .pw267{--t267:120px;justify-self:center}.cn310{display:flex;justify-content:space-around}.cn310 i{font-style:normal;font-weight:700;font-size:calc(19px);color:#f3d27e}
+.tr310{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s4);--t267:130px;padding:var(--s3) 0}.tr310+.tr310{border-top:1px solid var(--l2)}.tr310 .un .pf267{filter:grayscale(1) brightness(.5)}.tr310 .un b{color:#a8987a}.tr310 .kn .pf267{border-color:var(--l6)}.tr310 .pw267{width:130px}
+@media (prefers-reduced-motion:reduce){.at310,.gb310 button,.gt310{transition:none}}
+/* end v310 css */
 </style>
 </body>
 </html>
