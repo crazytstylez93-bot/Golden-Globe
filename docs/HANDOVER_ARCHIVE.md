@@ -1094,3 +1094,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v297 — college:** three schools at real prices, the gift window (purse, name on the paper, AGREE), good name, opinion and loyalty for the family and La Cattedrale, the trail of the money; the older faults.
 
 **v296 — SIGN a star:** the sign window (label, stars, manager, share, gifts, 20 promises), promises kept or broken, every star's family known, songs of two labels split by fame.
+
+**Moved here on 29 December 2026 (v321c):**
+**v306 — Entertainment Business on stage:** stage lights, neon, the headliner, bars that play the beat of ten genres, records that turn (`python3 tools/codemap.py v306`).
+**v305 — the living look everywhere:** nine kinds of people with their own portrait and file (La Cattedrale over Bone 17 over a holding, only with a post), paintings on tabs, cards and buttons, light behind every pop-up, clicks that answer (`python3 tools/codemap.py v305`).

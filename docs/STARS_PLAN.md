@@ -111,6 +111,9 @@ His words while it was built: "Dead people have a skull on the lower right". Bui
 ### In between, v321b: the first hour (`docs/INTRO_PLAN.md`, his brief) (BUILT, 29 December 2026; `tools/tests/v321b.js`)
 - [x] Shop window, buyout, the tutorial in six steps, the picture prompts (`docs/INTRO_PLAN.md` › 6; the six pictures come from him)
 
+### In between, v321c: the record player (`docs/MUSIC_ENGINE.md`, his brief) (BUILT, 29 December 2026; `tools/tests/v321c.js`)
+- [x] The engine and the instruments in the file, a click on a record plays, new game and old save, the story prompts as Word file (`docs/STORY_PICTURE_PROMPTS.docx`)
+
 ### Session 6, v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md` 1, 2, 3, 4, 6)
 - [ ] Hidden files, heard of through a source
 - [ ] The early warning line: who watches what, which hole is open

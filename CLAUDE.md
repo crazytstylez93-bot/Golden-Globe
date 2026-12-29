@@ -16,7 +16,7 @@ A single-file HTML game: from a small-time hustler in South Los Angeles to a glo
 
 ## What to read for which task
 
-Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
+Look up: `python3 tools/codemap.py v121` / `… seat98`.
 
 | The task | Golden rules | Docs | Code map entries | Tests |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93, v257-9, v321b | `v260`, `v259`, `v258`, `v257`, `v112`, `v113`, `v93` |
 | **Jobs** (heists, raids, contracts), **rivals' moves**, the war | 4 | `docs/WAR_PLAN.md` | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251, v261–v286, v309–v312, v320 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144, v276-7 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
-| **Music** (label) | — | `docs/MUSIC_PLAN.md`, `docs/STARS_PLAN.md` | v290-v296, v306, v317-v319 | `v319`, `v318` |
+| **Music** (label) | — | `docs/MUSIC_PLAN.md`, `docs/STARS_PLAN.md` | v290-v296, v306, v317-v319, v321c | `v321c`, `v318` |
 | **The look** | 11, 21, 28–35 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256, v266-v282, v304-v306 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
@@ -75,7 +75,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 
 ## Recipes — "a new X is …" (all: `python3 tools/codemap.py --recipes`)
 
-**Places (golden rules 18, 24, 25)**
+**Places**
 - **Painted city** = the poster whole as `images/maps/<city>.webp` → trace with `tools/measure_city.py` and prove every label point sits in its own outline only → one `PC120` row + its zones + eight real streets a district in `ST120` + a focus a district in `FOCD119` (v120) → its links: roads `ROAD121`, sister `SIS121`, real outfits at the END of `OUT121` (+ `GEN121`, `HOMEF121`), a mother chapter `HOME121` (v121). No city by name in code (`pcCity120` / `unit28` / `place90`). In a new state: also the state's page in `LATE127`, a NEW pool key for an outfit of a new culture, a `KIN127` row when no recruit names the city (v127). **Abroad (v148, v151):** `ctry`, `cont` in the row, `country`, `cont` in the zones; a late city: a second surname page `Z146.get(c).x`, `home` of its v147 outfits; an older open city: a `PX151` row; `KIN127` rows with `pg`.
 - **Hub** = one `LATE126` row (+ its seats in `seatList90`, its outfits in `OUT121`). **`HUBS` and `DISTRICTS` are never appended.**
 - **State or country** = its page in `LATE127` (surnames that stand nowhere else in the file; first names `gender53` reads right); the v128 engine fills it and `place.js` must count 400. A country needs a page in `LATE129` only if its language has none.
@@ -83,14 +83,14 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 - **Prove it renames nobody (rule 25):** the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), `OLD=<old file> node tools/tests/same25.js`: 0 changed.
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 
-**People (golden rules 15, 19, 23)**
+**People**
 - **A pool of people** = one source line in `reg118` (its names in `nb118`, its draw in `PT196`); the rest comes by itself. **A job** = one `TAG118` row (since v132: a `NEWJ132` row + its skills in `JOBSK132` + the seat it suits in `MATCH131` / `BLD131`; golden rule 27). **People with a normal job** = a `CITY132`-style count a city, written out (source `wk`, `fill132`, names from a page of surnames that stand nowhere else — `LATE132`, abroad `late129`). **A way to meet people** = one `draw118` + `meet118` call. **A source of recruits** = its `RSRC` row + its signature in `SIG133` (+ own seats `SRCX133`); a Well job's floor = `FLOOR133`; who may stand in The Well = `ES133` (v133). **A post of the house** = a `POST134` row + `ROLES`, `FIT98`, `MATCH131` + its case in `fx134`; **a past job** = one `PAST134` row; (v134). **More people in a city** = one appended row in `BATCH135` (a new key; the lists: n normal jobs, well, pro, sp, law) — never a changed number in an older row; the comparison then runs `SKIP=none NEW="135<key>_"` (v135).
 - **A picture prompt** plays in 2026, style line and scene (rule 11; the line: `docs/PICTURES.md`).
 - **A portrait** = `images/people/<slug185(name)>.webp` → `tools/faces.js` → `python3 tools/pictures.py` (v236). **An emblem** = `python3 tools/emblems.py <folder>` (v237).
 - Every person: a place, a job, a gender, one age, a background, a tie seen from both sides. `text119.js`, `rete.js` and `place.js` must pass. An older fill at work must never see later experts (the hooks return the plain list while a fill is busy).
 - Later people: a **copy** of `allPros41` / `sp46` / `lawyers42`; each name has its own stream; a new organisation goes at the END.
 
-**Seats (golden rules 20, 26)**
+**Seats**
 - **A position** opens `seat98` — never a picker of its own. **A seat, rank or promotion:** the hand always works — a ready colour, a not-ready colour with what is missing, 👑 BY MY WORD (`word129`). **A rank page** = `cands129` + `card129` + `seat129`. **A standing order** = one `LT_SYS` row + one `LT_DO` function over `soWhere122` + its kind in `soKinds122`. **A seat that trains skills** = a `FIT98` row + a line in `seat122`. **Who may be seated (v130, v131):** `job130(n).no` — officials, specialists, professionals, lawyers and ordinary jobs never take a seat, except an ordinary job that matches the seat (`match131`); a new source that is ours to ask gets its key in `OK130`. **A new role** = a `FIT98` row + a `MATCH131` row (a building with a trade: a `BLD131` row). **A row in a picker** goes through `dress131` (age, origin, job, ✈️ `fly131`, 🍷).
 
 **Screens**
@@ -115,6 +115,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98` (`--list`, `--recipes`).
 - A Path step is renamed in its template too (`step.t113`): `relabel113` writes every name from it. `dup.js` counts a function assigned a second time whole as a superseded body — change the old body in place instead.
 - The HOW system turns `disabled` into `aria-disabled` (v107): a click handler asks for both (v269).
 - A test that pushes a bare name into `G.crew` sets `v130Fix().mig=1` first (else `mig130` sends a namesake of an official "back to the office"); a new section of a sub-tab brings `v65.js` and `v81.js` in line.
+- Never change the music engine (v321c), never print `#ggs321c` (7 MB).
 - No general CSS rule on `:has()`: every change restyles the page (v299).
 
 ## Invariants
