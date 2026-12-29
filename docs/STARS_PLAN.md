@@ -1,8 +1,90 @@
-# The stars: stories, records, Artistic Info, backstories; and 200 stories of the street (plan, not built)
+# The stars: stories, records, Artistic Info, backstories; and 200 stories of the street (decided, not built)
 
 Session 123, 29 December 2026. His words, in short: 300 more stories for artists, small to large, from fans storming an exit and a visit to a children's hospital to a podcast with a random star of the game; they bring some money, fame, chances, contacts. At least 100 hang on something that happened: gold, platinum, diamond, an award, or a record that is close to the next one. A good system for singles and albums that fits the socials, followers and fame, and ways to push one single or album. On the page of an artist STORY, FAMILY TREE and ARTISTIC INFO under each other, the tree without portraits. Artistic Info: Profession, Current Label, Level of Fame (Potential), and two tables: singles and albums (medal, title, label owner, sales, downloads, release date, high to low) and awards and companies (by date). Some artists had a label before. Backstories in the same structure as everybody, leaning to the genre, not always. 200 more stories after something happened on the street (corners, places, kills, abductions), plausible, some once, some again, another order every game. "Check this and then give me idea's."
 
-**Nothing below is built until he says yes. Every number is [PROPOSED].**
+**[DECIDED, 29 December 2026] His yes to all ideas, to new picture prompts for the stars and to `docs/CASES_PLAN.md`.** His words: "followers should slow down of course but can hit 550+ million if they bare real global stars"; for gold, platinum, diamond and awards he sent real lists as the measure: "artists can have many gold, plat and e few diamonds and then quite some huge awards (not talking about smaller ones)". **Section 0 wins over sections 2 and 3.** Every number is [PROPOSED].
+
+## 0. The lists, session by session
+
+### The measure (from his pictures)
+
+Real life: diamond singles 21 for the first, 10 for the second, 4 to 9 for the rest of the top fifteen; gold or higher 54 to more than 100 songs for a legend, up to 137 gold and platinum records together; huge awards 20 to 35 for the top twenty of all time.
+
+A whole career in the game (ten to fifteen years), songs that hold at least this medal:
+
+| Highest level | Followers | Gold or more | Platinum or more | Diamond | Huge awards |
+|-|-|-|-|-|-|
+| Rising Star | up to 1M | 0 to 2 | 0 | 0 | 0 |
+| Known Act | 1M to 5M | 2 to 8 | 0 to 2 | 0 | 0 to 1 |
+| Star | 5M to 20M | 10 to 25 | 3 to 10 | 0 | 1 to 4 |
+| Superstar | 20M to 80M | 25 to 60 | 10 to 30 | 0 to 2 | 4 to 12 |
+| Global Superstar | 80M to 550M | 60 to 110 | 30 to 60 | 3 to 10 | 12 to 30 |
+| A legend, one or two in a game | 550M to 700M | 100 to 140 | 60 to 90 | 10 to 21 | 25 to 35 |
+
+An artist makes about eight records a year, too few for this. In real life the songs of an album earn medals too, so in v317 every song on an album counts by itself, next to the album.
+
+### Session 1, v317: records and awards
+- [ ] One count of sales for level, medal and money; plays, downloads and sales kept for each record
+- [ ] The day of gold, platinum and diamond kept; several times platinum shown (3x platinum)
+- [ ] Songs of an album earn their own medals
+- [ ] Followers slow down from 100M, 550M and more only for a real global star
+- [ ] The measure above, proved by a run of fifteen years with labels of different size
+- [ ] A medal gives followers, mood, plays, dearer shows and partners
+- [ ] A bar to the next medal, with the weeks it takes at this speed
+- [ ] Six pushes for a record that is out: remix, second video, dance, radio, golden edition, film
+- [ ] The Golden Mic becomes a night of about ten huge awards, so a legend can reach 25 to 35
+- [ ] Race to number one: one week against a rival's song
+- [ ] The rival stars get medals and awards by the same measure
+- [ ] Old saves: medals already won stay; new ones follow the new count
+
+### Session 2, v318: the page and the past of an artist
+- [ ] STORY, FAMILY TREE, ARTISTIC INFO under each other; the tree is a title without portraits, a click opens it
+- [ ] Artistic Info: Profession, Current Label, Level of Fame (Potential)
+- [ ] Left table, singles and albums: medal, title, label owner, sales, downloads, released; high to low
+- [ ] Right table, awards and companies: date, name, which award or product; by date
+- [ ] The same for our artists, the stars and the unsigned; every name and title opens its page
+- [ ] An earlier label with old records for about one unsigned artist in four
+- [ ] Buy the old records back, or a feud about them
+- [ ] Backstories for ten genres: 8 + 6 + 4 like everybody, seven in ten lean to the genre, three do not
+- [ ] The text changes when somebody signs, leaves, wins or falls; no friend told twice; CHARACTER INFO copies it
+- [ ] The wall at home with the medals; a fan club name
+- [ ] The picture prompts for session 3: 150 square ones, two stories share one
+
+### Session 3, v319: 300 stories of the stars
+- [ ] 60 small, 80 middle, 60 large from daily life, by level (fans storm an exit, autographs, the children's hospital, a podcast)
+- [ ] 100 on something real: close to a medal, gold, platinum, diamond, an award won or lost, a level, a breakout, a tour, a full stadium
+- [ ] The guest star comes from the list of the game, another one every time, and can become a contact
+- [ ] Mid sized pop-up: round faces, title, six sentences, two choices where it fits, what we give and get
+- [ ] Rewards by size: money, followers, plays, name of the label, mood, chances, contacts
+- [ ] The record party, the song about Bone 17, the bad night, the family of the artist
+- [ ] Stories with a tail: some come back months or years later
+- [ ] Another order every game; never twice in one life of an artist
+- [ ] His new pictures in
+
+### Session 4, v320: 200 stories of the street
+- [ ] 40 on corners taken or lost
+- [ ] 60 on places taken: trap house, safe house, warehouse, lab, farm
+- [ ] 50 on kills, 50 on abductions
+- [ ] Only after it really happened, with the real people, street, goods and gang; never a child in it
+- [ ] 70 once in a game, 130 again after a year or more; another order every game
+- [ ] Size by our name (`scale316`), loot only from what was there
+- [ ] One queue with the asks and the small events, never two on a day
+- [ ] A corner or house keeps its own small history on its page
+
+### Session 5, v321: cases, how they start and how we are safe (`docs/CASES_PLAN.md` 1, 2, 3, 4, 6)
+- [ ] Hidden files, heard of through a source
+- [ ] The early warning line: who watches what, which hole is open
+- [ ] Protection by levels, paid by the month
+- [ ] More that leads to a case
+- [ ] Why it grew this week, and who may talk
+
+### Session 6, v322: cases, how we fight them, and fair rewards (`docs/CASES_PLAN.md` 5, 7, 8, 9, 10, 11)
+- [ ] Ways to work on a witness, a paper, a phone, a detective, a judge
+- [ ] A plea sends somebody inside
+- [ ] Respect, Image and Fear for winning people, turned round when it comes out
+- [ ] Support by rank, so a large sum does more than a dinner
+- [ ] The payroll leaves a slow trail, with a warning
+- [ ] Old files get lost, quiet months cool the police down
 
 ## 1. What the check found (measured, two labels of four artists, seven years)
 
@@ -21,7 +103,7 @@ Session 123, 29 December 2026. His words, in short: 300 more stories for artists
 - **Backstories:** 1,118 of the 1,478 people of the stage were looked at (at most 150 of a kind); all have the 8 + 6 + 4 sentences and the CHARACTER INFO button like everybody else. But the artists share about fifteen sentences, the friend is told twice, the genre is one line, and the STORY box says "No storyline".
 - **Stories now:** 200 for artists (one a month), 250 small events and 187 asks after something happened. No story hangs on a medal, an award or a tour.
 
-## 2. The build, in three versions
+## 2. The first proposal, in three versions [Superseded, 29 December 2026: section 0]
 
 **v317, the records and the page**
 1. One count for sales everywhere: plays, downloads and sales kept for each record; the day of gold, platinum and diamond kept.
@@ -45,7 +127,7 @@ Session 123, 29 December 2026. His words, in short: 300 more stories for artists
 - Only when it really happened, with the real people, street, goods and gang; 70 once in a game, 130 again after a year or more.
 - They share one queue with the asks and the small events, so two never come on one day.
 
-## 3. Ideas
+## 3. Ideas [all DECIDED, 29 December 2026; where: section 0]
 
 1. The wall at home: every medal hangs in the house of the artist, and a visit lifts the mood.
 2. A record party: throw it on the day of a medal; who we invite decides what it brings.
