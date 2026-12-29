@@ -50958,7 +50958,7 @@ function own281(){const C=[],D=[],K={front:[],safe:[],trap:[],wl:[],etc:[]},H={p
 	((G.dl24||{}).deals||[]).filter(d=>d.st==="on").forEach(d=>{const W=d.drop&&where39(d.drop);D.push(["deal",(DR242[d.prod]||["📦"])[0],kg(d),d.owed>0?money(d.owed)+" by "+short(d.due||d.next):(d.side==="buy"?"Arrives ":"Leaves ")+short(d.next+(W&&d.side==="buy"?days39("Los Angeles",W):0)),d.owed>0?"w":"t"]);});
 	((G.v36||{}).ord||[]).forEach(o=>D.push(["deal",(DR242[o.prod]||["📦"])[0],kg(o),"Next "+short(endMo281()),""]));return [["🏪","FRONTS",K.front,"ops|Holdings"],["🏠","SAFE HOUSES",K.safe,"ops|Estate"],["💣","TRAP HOUSES",K.trap,"ops|Estate"],["🧪","WAREHOUSES & LABS",K.wl,"ops|Warehouses"],["🏢","OTHER HOUSES",K.etc,"ops|Estate"]].filter((x,i)=>i<2||x[2].length).concat([["💊","CREWS",C,"crew|Street Crews"],["📒","DEALS",D,"fin|Deal Book"]]);}
 function endMo281(){const x=dateOf(G.t);return Math.floor((Date.UTC(x.y,x.m+1,0)-START)/864e5);}
-function list281(){if(MAPWIN)return;let e=document.getElementById("own281");const lv=G&&G.ui.tab==="map"?G.ui.level:"",wide=lv==="world"||lv==="cont"||lv==="usa";document.body.classList.toggle("far281",wide);let on=lv==="city";
+function list281(){if(MAPWIN)return;let e=document.getElementById("own281");const lv=G&&G.ui.tab==="map"?G.ui.level:"";let on=lv==="city";
 	if(on){const s=document.querySelector("#map"),vb=s&&(s.getAttribute("viewBox")||"").split(/[ ,]+/).map(Number);if(vb&&vb[2]&&vb[2]<1122*.85&&innerWidth/innerHeight<2.6)on=false;}
 	if(!on){if(e)e.hidden=true;return;}if(!e){e=document.createElement("aside");e.id="own281";document.body.appendChild(e);}if(e.hidden)e.hidden=false;const L=own281(),U=G.ui.ow281||{},k=JSON.stringify([L,U]);if(e._k===k||e.matches(":active"))return;e._k=k;
 	e.innerHTML=L.map(([ic,t,R,go],i)=>{const all=L.reduce((n,x)=>n+x[2].length,0),cap=U.c?0:all>14&&R.length>4?3:R.length;return `<h4 data-og281="${go}">${ic} ${t} <u>${R.length}</u>${i?"":`<button type="button" data-oc281="1">${U.c?"▼":"▲"}</button>`}</h4>${U.c?"":R.slice(0,cap).map(r=>`<button type="button" class="or281" data-or281="${esc(r[0])}"><i>${r[1]}</i><b>${esc(r[2])}</b><em class="${r[4]}">${esc(r[3])}</em></button>`).join("")+(R.length>cap?`<button type="button" class="or281 mo" data-og281="${go}">+ ${R.length-cap} more</button>`:R.length?"":`<p>None yet</p>`)}`;}).join("");}
@@ -65476,7 +65476,6 @@ body:not(.v47) #go281,body.fs81b #go281{display:none}
 .or281:hover{border-color:var(--l4)}.or281 i{font-style:normal;font-size:13px}.or281 b{font-size:12.5px;font-weight:600;line-height:1.1}
 .or281 em{font-style:normal;font-size:12px;font-weight:700;color:#9ad48c;text-align:right}.or281 em.t{color:#ffd98a}.or281 em.w{color:#ffb15e}.or281 em.b{color:#ff7f6d}
 .or281.mo{display:block;text-align:center;font-size:12px;color:#e2c271}
-body.v47.map47.far281 #mb106:not(#_):not(#_):not(#_){left:auto;right:82px;top:calc(var(--top275,170px)/var(--f275) + 36px)}
 #mo182:not(#_){pointer-events:none}
 
 #mo182:not(#_):not(#_):not(#_){left:12px;top:auto;bottom:6px;width:min(520px,var(--mw281,520px));height:98px;display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:var(--s2);transform:none;border-width:2px;overflow:hidden}
@@ -66631,6 +66630,9 @@ button.bx321b{cursor:pointer;transition:transform .16s}button.bx321b:hover{trans
 /* v325: what a song is about */
 .tn273.th325{font-family:Georgia,serif;letter-spacing:0;white-space:nowrap}.tn273.pl325{--tg:#d9c9a4;color:#d9c9a4;border-color:var(--l1);background:#ffffff0a}
 /* end v325 css */
+/* v326: the map views stand on the city map only */
+#layers.ly307:not(#_)[style*="none"]{display:none!important}
+/* end v326 css */
 </style>
 </body>
 </html>

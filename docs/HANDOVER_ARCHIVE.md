@@ -2,6 +2,10 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## v323 (moved here with v326)
+
+**v323: cases, how we fight them:** 🧰 WORK ON THE FILE (every witness, paper, phone, detective, judge: three ways with chance, price, what a miss costs), a plea sends somebody inside, winning people brings Respect, Image, Fear, Legal name and turns round when it comes out, the trail of the payroll in our books, a warning before somebody talks, old files lost, quiet months.
+
 ## v321b, v321c (moved here with v323)
 
 **v321c: the record player (`docs/MUSIC_ENGINE.md`):** a click on any record plays that song; music engine and instruments (7 MB, `#ggs321c`, never print it) stand in the file.

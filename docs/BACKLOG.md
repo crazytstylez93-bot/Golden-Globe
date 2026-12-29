@@ -565,6 +565,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v322:** A new case is a secret until a source hears of it; EARLY WARNING; seven kinds of protection.
 - [x] **v323:** WORK ON THE FILE, the plea, the trail of the payroll, the warning before somebody talks; winning people brings a name.
 - [x] **v325:** ABOUT: the theme of a song, three of five from the artist's own; Rocco is 52; 134 parish portraits.
+- [x] **v326 (Session 124):** The view buttons and their key on the Los Angeles map only; the map box left on every map.
 - [ ] The big test and `audit30` on v325; every number marked [PROPOSED]; a lighter first of the month; 34 parish portraits; 150 star pictures.
 
 ## Wishes of 28 December 2026, in this order

@@ -116,6 +116,7 @@ Look up: `python3 tools/codemap.py v121` / `… seat98`.
 - The HOW system turns `disabled` into `aria-disabled` (v107): a click handler asks for both (v269).
 - A test that pushes a bare name into `G.crew` sets `v130Fix().mig=1` first (else `mig130` sends a namesake of an official "back to the office"); a new section of a sub-tab brings `v65.js` and `v81.js` in line.
 - Never change the music engine (v324), never print `#ggs321c` (7 MB).
+- A CSS `display:…!important` beats the game's own `style.display="none"` (v326).
 - No general CSS rule on `:has()`: every change restyles the page (v299).
 
 ## Invariants

@@ -1,14 +1,14 @@
-# Golden Globe — Handover (after Session 123; **`main` holds v325**)
+# Golden Globe — Handover (Session 124; **`main` holds v325, the work branch v326**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v325 (newest):** a song has a theme, the manager takes three of five from the artist's own; Rocco is 52; 134 parish portraits. v324: his music engine (name 60 s, icon 15 s).
+**v326 (newest, on the work branch):** the view buttons and their key on the Los Angeles map only; the map box left on every map.
 
-**v323: cases, how we fight them:** 🧰 WORK ON THE FILE (every witness, paper, phone, detective, judge: three ways with chance, price, what a miss costs), a plea sends somebody inside, winning people brings Respect, Image, Fear, Legal name and turns round when it comes out, the trail of the payroll in our books, a warning before somebody talks, old files lost, quiet months.
+**v325:** a song has a theme, the manager takes three of five from the artist's own; Rocco is 52; 134 parish portraits. v324: his music engine (name 60 s, icon 15 s).
 
-**v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
+**v323:** `docs/HANDOVER_ARCHIVE.md`. **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
 
 **v321c, v321b:** the record player (`docs/MUSIC_ENGINE.md`; never print `#ggs321c`), the first hour from his brief (`docs/INTRO_PLAN.md`; tests skip it with `gg-in321` = 0): `docs/HANDOVER_ARCHIVE.md`.
 
@@ -25,7 +25,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next: the big test and `audit30` for v314 to v325 (merged on his word before they were done): `bash tools/tests/big.sh` in the background goes on where it stopped (`tools/tests/big_done.txt`: what passed).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
+**What is next: the big test and `audit30` for v314 to v325 (merged on his word before they were done): `bash tools/tests/big.sh` in the background goes on where it stopped (`tools/tests/big_done.txt`: what passed). Failed so far: `v84` (no yellow friend in that game), `v89` (a day 86 ms: measure alone).** **Another chat changes the look (UI) of the same file: start from the newest `main`.**
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
@@ -43,7 +43,7 @@
 0. **Open with the three reminders** (golden rules 18, 27 and 36): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" Then the church (golden rule 36): "Shall we make a new church with a new family in an open city? Which city?" — first look in `docs/CHURCHES.md` and name two or three open cities.
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v326** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 124**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v327** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
@@ -124,7 +124,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the three reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27) and "Shall we make a new church with a new family in an open city? Which city?" (golden rule 36; the open cities stand in `docs/CHURCHES.md`)
 >
-> Golden Globe (Session 124). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v325. The next version is v326. The big test is not finished: go on with `bash tools/tests/big.sh` in the background when no work is going on; repair what fails. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 125). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds v325. The next version is v327. The big test is not finished: go on with `bash tools/tests/big.sh` in the background when no work is going on; repair what fails. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
