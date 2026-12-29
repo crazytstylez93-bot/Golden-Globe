@@ -112,5 +112,6 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `tools/look.py` | Snaps spaces, corners and border colours of the css to one list (v272). | After every version that adds css. |
 | `tools/titles/`, `tools/backs/`, `tools/stars/`, `tools/street/`, `tools/trees/` | The texts and their checkers: song titles, the past of artists, star stories, street stories, family trees. | Change a line, run the script of the folder; `--check` only counts. |
 | `tools/music/` | A trial songwriter (hooks first, one identity per style): `writer.js` writes, `render.js` plays it on the game's own instruments, `mix.py` mixes to MP3, `check.py` checks it. Not in the game. | The engine in the game file is not touched by it. |
+| `docs/HIT_SONGS.md` | The 20 biggest songs of each music genre, how hits are built in numbers, and what the game's engine and the trial songwriter do of it. | Research only, no rule. |
 | `tools/faces.js`, `tools/faces.json` | Where the face sits in every portrait (v236). | After new portraits, before `tools/pictures.py`. |
 | `tools/mockups/` | Drafts of the artist's contract and ledger. | Not part of the game. |
