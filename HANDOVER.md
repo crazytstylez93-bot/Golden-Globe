@@ -4,7 +4,7 @@
 
 ## Where we are
 
-**v316 (newest; next is v317) — 620 asks** (`docs/ASKS.md`): as large as our name, 187 after what happened, a pop-up; `scale316` for any price asked. **Waits for his yes: `docs/CASES_PLAN.md`** (cases, bribes). v315: bonds. v314: uncles a star higher. v313: ❤️ SEDUCE, timers on gifts, talents of skipped ranks. **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
+**v316 (newest; next is v317) — 620 asks** (`docs/ASKS.md`): as large as our name, 187 after what happened, a pop-up; `scale316` for any price asked. **Wait for his yes: `docs/CASES_PLAN.md`** (cases, bribes), **`docs/STARS_PLAN.md`** (records, 500 stories). v315: bonds. v314: uncles a star higher. v313: ❤️ SEDUCE, timers on gifts, talents of skipped ranks. **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
 **v306 — Entertainment Business on stage:** stage lights, neon, the headliner, bars that play the beat of ten genres, records that turn (`python3 tools/codemap.py v306`).
 **v305 — the living look everywhere:** nine kinds of people with their own portrait and file (La Cattedrale over Bone 17 over a holding, only with a post), paintings on tabs, cards and buttons, light behind every pop-up, clicks that answer (`python3 tools/codemap.py v305`).
 **v301 to v304 — the bought officials and FLIP:** `docs/DOUBLE_PLAN.md`, `docs/HANDOVER_ARCHIVE.md`.
