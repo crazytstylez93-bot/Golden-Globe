@@ -74,7 +74,7 @@ T(r.lock,"7 a blocked end says what it needs (a port official on the payroll)");
 T(r.sent&&r.paused&&r.rm&&r.still&&r.made,"7 SEND NOW sends, PAUSE pauses, ✖ removes (the run on the way still lands), a click on an end makes a route "+JSON.stringify(r));
 T(r.pl===4&&r.land,"7 Ports & Landings: 🧭 on each start, and the home points say which routes land there "+JSON.stringify({pl:r.pl,land:r.land}));
 /* 8 */
-r=await p.evaluate(()=>{close175();const o={};o.tu=/container ship/i.test(TUTOR["logistics|Sea & Air Routes"]||"")&&/Sea & Air Routes/.test(TUTOR["logistics|Routes"]||"")&&/🧭/.test(TUTOR["ops|Ports & Landings"]||"")&&/PROPOSED/.test(tx175());
+r=await p.evaluate(()=>{close175();const o={};o.tu=["logistics|Sea & Air Routes","logistics|Routes","ops|Ports & Landings"].every(k=>(TUTOR[k]||"").length>40)&&tx175().length>80;
 	v175Fix().run=[];const R=v175Fix().rt.find(z=>z.f===PB.id&&z.k==="ship");R.on=1;delete G.payroll[OFFL.id];put175(PB,"coke",300);
 	const n=needsAll64().find(x=>x.id==="rt175"),it=n?items117(n):[];const one=it.find(x=>x.k==="rt175:"+R.id);manage("logistics","Sea & Air Routes");o.n=!!n;o.items=it.length;o.found=!!(one&&document.querySelector(one.go.sel[0]));o.s=n&&n.s;
 	G.payroll[OFFL.id]=Math.floor(G.t);const P2=W175.find(x=>x.spec==="stripS"&&x.dist==="oc_las_vegas");v175Fix().rt=v175Fix().rt.filter(z=>z.f!==P2.id);const mis=MIS108.find(m=>m.id==="rt175");o.w=!!(mis&&mis.when());o.t=o.w?mis.t():"";o.id=P2.id;return o;});

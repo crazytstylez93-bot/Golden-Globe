@@ -81,7 +81,7 @@ r=await p.evaluate(()=>new Promise(res=>{$("#modal").classList.remove("on");cons
 		const on=document.querySelector("#modal .fpp164.on");o.sw=!!on&&on.dataset.fpd164===(ch[2]&&ch[2].dataset.fp164);$("#modal").classList.remove("on");
 		const V=v164Fix();V.md.sla={k:"wave",d:G.t,u:G.t+100};G.ui.level="city";G.ui.sel="sla";G.ui.dsub="info";renderPanel();o.la=(document.querySelector("#dpanel .md164")||{}).textContent||"";
 		const C=Object.keys(PC120)[0],z=PC120[C].zones[0];V.md[z.id]={k:"church",d:G.t,u:G.t+100};enterSD55("",C);selectSD55(z.id);o.sd=(document.querySelector("#dpanel .md164")||{}).textContent||"";o.C=C;o.z=z.id;res(o);},400);},600);}));
-T(r.h>0&&r.h<90&&/month on the street/.test(r.txt),`Codex › Story › Front Pages has the one-line banner (${r.h} px)`);
+T(r.h>0&&r.h<290/* v275: the large letters */&&/month on the street/.test(r.txt),`Codex › Story › Front Pages has the one-line banner (${r.h} px)`);
 T(r.pop>=12&&r.on===1&&r.sw,`READ THE FRONT PAGE opens the paper with its ${r.pop} editions; a chip switches the edition`);
 T(/Crime wave/.test(r.la)&&/church/i.test(r.sd),`the district panel shows the mood (Los Angeles: "${r.la.slice(0,40)}…"; ${r.C}: "${r.sd.slice(0,30)}…")`);
 const zz=[r.C,r.z];await p.evaluate(([C,z])=>{const V=v164Fix();V.md[z]={k:"gent",d:G.t,u:G.t+100};V.seq++;},zz);

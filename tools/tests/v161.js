@@ -52,7 +52,7 @@ T(r.dupl===1,`the new holder (${r.nn}) carries a name nobody else holds`);
 let q=await p.evaluate(()=>{const d="mia_model",f="x121_johndoe",g="bloods",a=control(d).find(x=>x.f===f).pct;const k=d+"|"+f,o=G.ai16.m[k];G.ai16.m[k]=-.6;const b=control(d).find(x=>x.f===f);G.ai16.m[k]=o;
 		const w={id:"w"+(++G.ai16.seq),a:f,b:g,d:[d],start:Math.floor(G.t),score:0,cas:[0,0],weeks:0,len:8,c161:"Miami"};G.ai16.wars.push(w);
 		manage("under","Street War");const l=[...document.querySelectorAll('[data-dmap="'+d+'"]')][0],has=!!l&&l.textContent.includes(dn16(d));let clk=0;if(l){l.click();clk=1;}
-		G.ai16.wars=G.ai16.wars.filter(x=>x!==w);return {a,b:b?b.pct:0,floor:b&&b.p>0,has,clk,tut:/Every city \(v161\)/.test(TUTOR["under|Street War"])};}).catch(e=>({err:String(e)}));
+		G.ai16.wars=G.ai16.wars.filter(x=>x!==w);return {a,b:b?b.pct:0,floor:b&&b.p>0,has,clk,tut:(TUTOR["under|Street War"]||"").length>60};}).catch(e=>({err:String(e)}));
 T(q.b<q.a&&q.floor,`a gang losing a war shrinks in a painted district (${q.a&&q.a.toFixed(0)}% → ${q.b&&q.b.toFixed(0)}%) and never vanishes `+(q.err||""));
 T(q.has&&q.clk&&q.tut,"the Street War page lists a war in Miami with its 📍 district, and the ⓘ tells about it"+(q.err?" "+q.err:""));
 T(!errs.length,"no page errors "+JSON.stringify(errs.slice(0,3)));

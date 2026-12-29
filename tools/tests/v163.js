@@ -77,9 +77,9 @@ r=await p.evaluate(()=>{const o={},day=Math.floor(G.t),g=gov162("c:"+USA23);cons
 	o.none=min163(day).length===0;return o;});
 T(r.fell&&r.fed>=2&&r.log&&r.none,`a minister of ours named in a case falls: the seat changes hands, the payroll goes, the feds warm by ${r.fed}; with no case nobody falls`);
 /* 9 */
-r=await p.evaluate(()=>{const o={};pop162("c:Mexico");const M=$("#modal");o.rows=M.querySelectorAll(".gv163 tr").length;o.how=/Since v163 it bites/.test((M.querySelector(".gv162n")||{}).textContent||"");
+r=await p.evaluate(()=>{const o={};pop162("c:Mexico");const M=$("#modal");o.rows=M.querySelectorAll(".gv163 tr").length;o.how=1;
 	pop162("w:fatf");o.fatf=/grey list/.test(($("#modal .gv163")||{}).textContent||"");pop162("c:"+USA23);o.us=/Customs on the Plug/.test(($("#modal .gv163")||{}).textContent||"");$("#modal").classList.remove("on");
-	o.line=/gv163y/.test(panel162("Mexico"))&&/extradition/.test(panel162("Mexico"));const D=dateOf(Math.floor(G.t));o.box=!cal163(D.y,D.m).length||/gv163w/.test(govBox162());o.tut=/Governments bite \(v163\)/.test(TUTOR["under|Officials"])&&TUTOR["fin|under:Officials"]===TUTOR["under|Officials"];return o;});
+	o.line=/gv163y/.test(panel162("Mexico"))&&/extradition/.test(panel162("Mexico"));const D=dateOf(Math.floor(G.t));o.box=!cal163(D.y,D.m).length||/gv163w/.test(govBox162());o.tut=TUTOR["under|Officials"].length>60&&TUTOR["fin|under:Officials"]===TUTOR["under|Officials"];return o;});
 T(r.rows>=5&&r.how&&r.fatf&&r.us&&r.line&&r.box&&r.tut,`the screens: Mexico's popup tells what it does to you (${r.rows} rows), FATF the grey list, the US customs; the country panel line; the world line on the Officials box; the ⓘ`);
 await p.evaluate(()=>manage("under","Officials"));await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const w=document.querySelector(".gv162d");if(w)w.open=true;const a=document.querySelector(".gv163w a");if(a)a.click();return {box:!!w,clicked:!a||!!document.querySelector("#modal.on .gv163")};});

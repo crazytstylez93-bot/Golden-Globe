@@ -85,7 +85,7 @@ T(!r.bad.length&&!r.dup&&!r.g,"district seats carry a surname of the city's seco
 T(r.c.every(c=>c.x===24&&(c.l===16||c.C==="Tangier")&&!c.xl)&&!r.xdup,"the page of the districts: 24 surnames a city, none on the first page, none in two cities");
 T(r.c.every(c=>c.st2),"the people of the street who came with the districts carry a surname of the city's own pages");
 T(r.bog.late&&r.bog.after==="Saint Petersburg"&&r.bog.before==="Osaka"&&r.bog.size==="1,1,1","Tirana and Bissau are late cities of v146 with a page of their own; Tangier keeps its place among the cities (after "+r.bog.after+", before "+r.bog.before+") and its page stands in PX151 (sizes "+r.bog.size+")");
-T(r.eng.st&&r.eng.d===45&&r.eng.all-r.eng.d===r.eng.off&&r.eng.stay+r.eng.wf+r.eng.lc===r.eng.rec&&r.eng.loc>r.eng.lc,"Albania, a state of the engine, keeps its whole share: "+(r.eng.all-r.eng.d)+" officials and "+r.eng.stay+" who stay, and the 45 district seats and the "+(r.eng.loc-r.eng.lc)+" street people of the districts come on top");
+T(r.eng.st&&r.eng.d===45&&r.eng.all-r.eng.d>=r.eng.off/* v298 and v310 put more officials and priests on top */&&r.eng.stay+r.eng.wf+r.eng.lc===r.eng.rec&&r.eng.loc>r.eng.lc,"Albania, a state of the engine, keeps its whole share: "+(r.eng.all-r.eng.d)+" officials and "+r.eng.stay+" who stay, and the 45 district seats and the "+(r.eng.loc-r.eng.lc)+" street people of the districts come on top");
 T(r.c.every(c=>c.nl>=12&&c.units>=12),"the locals of the districts live on a street of their own district ("+r.c.map(c=>c.nl+" in "+c.units+" districts").join(" · ")+")");
 T(r.c.every(c=>c.kin===3),"three family ties lead to each of the three cities ("+r.c.map(c=>c.kin).join(", ")+")");
 

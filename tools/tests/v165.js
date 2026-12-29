@@ -85,7 +85,7 @@ T(r.cut==="cut from our payroll","7c cut from the payroll is a slight");
 T(r.cap===5&&r.f===8,"7d five events kept, the count keeps going");
 /* 8 turn */
 r=await p.evaluate(()=>{const V=G.v165;const keep=JSON.stringify(V.mem),keepAsk=JSON.stringify(V.ask);V.mem={};
-	const h=hotD165();const id=h;G.heat[id]=50;
+	const h=hotD165();const id=h;Object.keys(G.heat).forEach(k=>{G.heat[k]=Math.min(G.heat[k],20);});G.heat[id]=50;
 	V.mem["Bad One165"]={f:0,s:4,ev:[{d:G.t,k:"s",t:"thrown out by us"}]};
 	let day=first165(Math.floor(G.t)+1),kinds=[],bad=null,tip=null,ask=null;
 	for(let i=0;i<60&&!(bad&&tip&&ask);i++){const d=first165(day+i*31);const h0=G.heat[id];const o=turn165(d);if(!o)continue;

@@ -114,6 +114,6 @@ await p.evaluate(()=>{save();});await p.reload();await start();
 r=await p.evaluate(()=>({fav:((G.v207||{}).fav||[]).length,ears:Object.keys((G.v207||{}).ears||{}).length,rat:!!(G.v207||{}).rat,b:BUILD_ID}));T(r.fav>=2&&r.ears>=1&&r.rat,"the saved game lost the ledger: "+JSON.stringify(r));
 await p.evaluate(()=>{delete G.v207;save();});await p.reload();await start();
 const u0=await p.evaluate(()=>G.v207===undefined);await p.evaluate(()=>{G.t+=1;dayTick(Math.floor(G.t));manage("crew","Favours");});await p.waitForTimeout(900);
-r=await p.evaluate(()=>({v:!!G.v207,page:!!document.querySelector('#v-crew .fv207')}));T(u0&&r.v&&r.page,"an older save: "+u0+" "+JSON.stringify(r));
+r=await p.evaluate(()=>({v:!!G.v207,page:!!document.querySelector('#v-crew .fv207')||/owes anybody/.test(document.querySelector('#v-crew').textContent)}));T(u0&&r.v&&r.page,"an older save: "+u0+" "+JSON.stringify(r));
 T(errs.length===0,"page errors: "+errs.join(" | "));
 console.log(`v207 @${H}: ${ok} ok, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

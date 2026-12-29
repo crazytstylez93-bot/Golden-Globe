@@ -22,7 +22,7 @@ T(r.sheet&&!r.given,"a gift goes through the deal sheet first");
 await p.click("#deal72 [data-d72='ok']");await p.waitForTimeout(450);
 r=await p.evaluate(()=>{const o={},n=N220;o.pay=Math.round(M0-clean()-G.dirty);o.loy=G.recruits[n].loy-L0;o.c=((G.v50.ly[n]||{}).c)||0;o.nm=name218(n).v;o.again=giftSt220(n,"dinner");o.st=(G.v220.st[n]||[]).map(x=>x.t).join("|");
 	const m=document.querySelector('#modal');o.left=m.querySelectorAll('[data-gf220]').length;o.give=give220(n,"dinner");m.classList.remove('on');STK32.length=0;return o;});
-T(r.pay===2500&&r.loy===2&&r.c===2&&r.nm===3&&/this year/.test(r.again)&&r.left===2&&r.give===false&&/dinner at the family table/.test(r.st),"the dinner: paid, loyalty, La Cattedrale, the name, once a year, a line under the person: "+JSON.stringify(r).slice(0,150));
+T(r.pay===2500&&r.loy===2&&r.c===2&&r.nm===3&&/365 days/.test(r.again)&&r.left===2&&r.give===false&&/dinner at the family table/.test(r.st),"the dinner: paid, loyalty, La Cattedrale, the name, once a year, a line under the person: "+JSON.stringify(r).slice(0,150));
 /* the wedding */
 r=await p.evaluate(()=>{const o={},top=C220[0].hustler,sec=C220[1].hustler,d=N220,x=C220[2].lookout;o.why=[invited220(top),invited220(sec),invited220(x)].join("|");G.v220.inv[x]=1;o.g=guests220();o.in=o.g.includes(top)&&o.g.includes(sec)&&o.g.includes(x)&&!o.g.includes(C220[2].hustler);o.first=o.g[0]===x;
 	const b0=((G.v50.ly[top]||{}).b)||0;const p={n:"Test Cousin",sp:""};const _a=famAdd22;famAdd22=function(){};try{famWed22(p,rng("t220"),"");}catch(e){o.err=e.message;}famAdd22=_a;o.sp=!!p.sp;

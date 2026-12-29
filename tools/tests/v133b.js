@@ -38,7 +38,7 @@ r=await p.evaluate(()=>{const v=document.querySelector('#v-ops');const tabs=[...
 	const names=[...v.querySelectorAll('button')].filter(x=>x.offsetWidth).map(x=>x.textContent.trim());return {boxed,table:names.filter(t=>t==="Table").length,n:names.length,first:names.slice(0,14),all:names,fold:v.scrollHeight-v.clientHeight};});
 T(r.table===0&&(r.boxed===0||r.first.concat(names133b(r)).some(t=>/^Cocaine/.test(t))),"no box named “Table” on the first view: the folds stand, or a tab a drug (“Table” "+r.table+")");
 T(r.fold<=2,"Prices fits one view ("+r.fold+")");
-r=await p.evaluate(()=>{const v=document.querySelector('#v-ops');const d=[...v.querySelectorAll('details.dp36,details')].filter(x=>x.offsetWidth);const open=d.filter(x=>x.open);const vis=[...v.querySelectorAll('.dpb36')].filter(x=>x.offsetHeight>0);return {d:d.length,open:open.length,body:vis.length,hid:vis.filter(x=>x.querySelector('.h71')).length,sum:d.slice(0,3).map(x=>(x.querySelector('summary')||{}).textContent||'').map(s=>s.trim().slice(0,30))};});
+r=await p.evaluate(()=>{const v=document.querySelector('#v-ops');const d=[...v.querySelectorAll('details.dp36,details')].filter(x=>x.offsetWidth);const open=d.filter(x=>x.open);const vis=[...v.querySelectorAll('.dpb36')].filter(x=>x.offsetHeight>0);return {d:d.length,open:open.length,body:vis.length,hid:vis.filter(x=>[...x.querySelectorAll('.h71')].some(y=>!y.closest('.dg197'))||[...x.querySelectorAll('.dg197>div')].some(y=>y.scrollWidth>y.clientWidth+1)).length,sum:d.slice(0,3).map(x=>(x.querySelector('summary')||{}).textContent||'').map(s=>s.trim().slice(0,30))};});
 T(r.body>=1&&r.hid===0,"the open drug's fold shows whole — nothing of it hidden ("+r.d+" folds, "+r.open+" open; "+JSON.stringify(r.sum)+")");
 await shot('prices');
 

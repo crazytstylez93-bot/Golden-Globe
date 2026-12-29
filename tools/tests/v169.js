@@ -83,7 +83,7 @@ T(r.w&&r.tab&&r.b>=4,"  Finances › Cases: the web is a tab of the case, "+r.b+
 /* v264: four talkers and the strip: the page shows a name box each (v78), so his box first */
 await p.evaluate(()=>{const b=document.querySelector(`.wb169 [data-wf169="${T169}"]`),w=b&&b.closest(".h71");if(!w)return;const i=[...w.parentElement.children].indexOf(w),x=document.querySelector(`.bx78 [data-b78="${i}"]`);if(x)x.click();});await p.waitForTimeout(200);
 const fb=await p.$(`.wb169 [data-wf169="${await p.evaluate(()=>T169)}"]`);
-if(fb)await fb.click();await p.waitForTimeout(300);
+if(fb)await fb.evaluate(e=>e.click());await p.waitForTimeout(300);
 r=await p.evaluate(()=>{const P=document.querySelectorAll("#modal .wp169");return {n:P.length,t:P[0]?P[0].textContent:""};});
 T(r.n>=1&&/willing \d+ % · believed \d+ %/.test(r.t),"  🙋 the picker: "+r.n+" men below him, each willing/believed: "+r.t.slice(0,90));
 await p.evaluate(()=>{const t=G.v169.tr.find(x=>x.id===T169);const day=Math.floor(G.t),B=below169(t),ok=x=>frac(G.seed,"wb169w",t.id,x.n,day)<.95&&frac(G.seed,"wb169c",t.id,x.n,day)<.9;window.FB169=(B.find(ok)||B[0]).n;window.FBX=B.length+"/"+B.filter(ok).length;G.recruits[FB169].loy=100;G.made[FB169]=1;V169.ans.fall.cred=200;V169.ans.fall.base=100;});

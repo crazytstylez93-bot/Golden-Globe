@@ -29011,7 +29011,8 @@ function go107(x,i,o){const D=NEED107[x.k],w=D&&(x.w||D.ways)[i];if(!w)return;
 function vis107(e){if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&!e.closest("[hidden],.h71,.h77,.h100,.h60");}
 let SP107=null;
 function spot107(sel,txt,tries){tries=tries||0;let el=null;try{if(typeof sel==="string"){const A=[...document.querySelectorAll(sel)];el=A.find(vis107);
-		if(!el){const d=A.map(x=>x.closest("[data-pn49]")).find(Boolean),pop=d&&d.closest(".pop");if(pop&&pop._open49){pop._open49(d.dataset.pn49);el=A.find(vis107);}}}else el=sel;}catch(e){}
+		if(!el){const d=A.map(x=>x.closest("[data-pn49]")).find(Boolean),pop=d&&d.closest(".pop");if(pop&&pop._open49){pop._open49(d.dataset.pn49);el=A.find(vis107);}}
+		if(!el){const h=A.find(x=>x.closest(".view.page.on")&&x.closest(".h71")),nx=h&&[...h.closest(".view.page.on").querySelectorAll(".mr266 .nx266")].find(x=>x.parentNode.nextElementSibling&&x.parentNode.nextElementSibling.contains(h));if(nx)for(let i=0;i<40&&!vis107(h);i++)nx.click();if(h&&vis107(h))el=h;}}else el=sel;}catch(e){}
 	if(!el){if(tries<16)setTimeout(()=>spot107(sel,txt,tries+1),160);else if(sel!==".view.page.on h2")spot107(".view.page.on h2",txt,99);return;}
 	if(SP107)SP107();el.classList.add("hl107");let b=$("#hl107b");if(!b){b=document.createElement("div");b.id="hl107b";document.body.appendChild(b);}
 	b.innerHTML=`<span>👉</span> ${esc(txt||"Here")}`;const r=el.getBoundingClientRect(),W=innerWidth;b.style.left=Math.max(10,Math.min(W-380,r.left))+"px";b.style.top=(r.top>70?r.top-50:r.bottom+10)+"px";b.classList.add("on");
@@ -39156,7 +39157,7 @@ function endC190(id){try{const o=own173(id);return o?us163(ctryOf162(o.dist)||US
 				if(lost){case189(`An invoice of ${money(z.amt)} for goods that were never worth it, found with the seized load of ${z.n}.`,V190.invW);log190(`The invoice of ${money(z.amt)} was seized with ${z.n}.`);
 					alert({ic:"🧾",imp:1,cat:"money",title:`The invoice was in the seized load`,lines:[`${money(z.amt)} on paper for ${z.n} — and customs can count. The money is gone and a money file carries the invoice.`,"Finances › Cases."]});}
 				else if(V.acc[z.c]){const net=Math.round(z.amt*(1-V190.invFee));V.acc[z.c].bal+=net;log190(`${money(net)} booked in ${z.c} against the invoice of ${z.n}.`);}});}}}catch(e){console.warn("v190 invoice",e);}return r;};}
-function prjDists190(){const S=[];(G.own||[]).forEach(o=>{try{if(o.dist&&!S.includes(o.dist)&&us163(ctryOf162(o.dist)||USA23)===USA23)S.push(o.dist);}catch(e){}});return S;}
+function prjDists190(){const S=[];wo247().forEach(o=>{try{if(o.dist&&!S.includes(o.dist)&&us163(ctryOf162(o.dist)||USA23)===USA23)S.push(o.dist);}catch(e){}});return S;}
 function prjDone190(){const V=v190Fix();return PRJ190.filter(P=>V.prj[P[0]]&&V.prj[P[0]].done);}
 function start190(key,dist,src){const V=v190Fix(),P=PRJ190.find(p=>p[0]===key);if(!P||V.prj[key])return false;if(!G.v189||v189Fix().fn.on==null){toast("The Foundation builds it: found the Virelli Foundation first.");return false;}dist=dist||prjDists190()[0];if(!dist){toast("No district of ours to build in.");return false;}
 	const cost=P[3];if(src&&src!=="clean"){const A=V.acc[src],fz=frozen190(src);if(!A||A.bal<cost){toast("That account does not hold "+money(cost)+".");return false;}if(fz){toast(`🧊 ${src}: ${fz}.`);return false;}A.bal-=cost;G.launderedTotal=(G.launderedTotal||0)+cost;}
@@ -59761,7 +59762,8 @@ body.fs81b #mo182{visibility:hidden!important}
 .po192 .fx195{font:700 15px Georgia,serif;color:#e8d9a8;letter-spacing:.3px}
 /* end v195 css */
 /* v197: the rule repairs of the tab check */
-.dg197{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s5);align-items:start}
+.dg197{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:0 var(--s4);align-items:start}
+#v-ops .dg197 :is(td,th):not(#_){padding-left:var(--s1);padding-right:var(--s1)}
 .dg197>div>h4:first-child{margin-top:0}
 .pb82 u{font-size:10px}
 .rg82.w2.nb .rc82{position:relative;padding:var(--s1) var(--s2);gap:var(--s0)}
@@ -60358,7 +60360,8 @@ body.rm103 .cw107::before{animation:none!important;opacity:.6}
 #v-fin .ps229{margin:var(--s1) 0 0;font:15px Georgia,serif;color:#d8c69a;line-height:1.25}#v-fin .ps229.on{color:#cfe3a8}
 #v-fin .gr229{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4);margin-top:var(--s2)}#v-fin .ph229{margin:var(--s1) 0 var(--s1);font:700 14px Georgia,serif;letter-spacing:1px;color:#e0bd6a;white-space:nowrap}#v-fin .ph229 small{font:14px Georgia,serif;letter-spacing:0;color:#d8c69a}#v-fin .gr229 .cn229 ~ .ph229,#v-fin .gr229 .ac229 + .ph229{margin-top:var(--s3)}
 #v-fin .ac229{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:var(--s2);align-items:center;min-height:54px;border-top:1px solid var(--l0);font:15px Georgia,serif;color:#f0e2c2}#v-fin .ac229 i{font-style:normal;font-size:20px}#v-fin .ac229 span b{display:block;font:700 15px Georgia,serif;color:#f3e3b4;line-height:1.2}#v-fin .ac229 small{font-size:14px;color:#cfe3a8;white-space:nowrap}#v-fin .ac229 small b.ok{display:inline;font-size:13px;color:#e6c46c}#v-fin .ac229 em{font:14px Georgia,serif;color:#d8c69a;text-align:right;white-space:nowrap}#v-fin .ac229 em.ok{color:#a6d08f;font-weight:700}#v-fin .ac229 .buy{padding:var(--s1) var(--s2);white-space:nowrap;min-width:92px}#v-fin .ac229.up{background:#16230f88}#v-fin .ac229.ask{background:linear-gradient(90deg,#4a3312,#0000)}#v-fin .ac229.ask span b{color:#ffe9b0}
-#v-fin .cn229{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:var(--s2);align-items:center;min-height:44px;border-top:1px solid var(--l0)}#v-fin .pic229{width:36px;height:36px;border-radius:50%;overflow:hidden;cursor:pointer}#v-fin .pic229 svg,#v-fin .pic229 img{width:36px;height:36px;display:block;object-fit:cover}#v-fin .cn229 b{font:700 15px Georgia,serif;color:#f3e3b4;cursor:pointer;display:block}#v-fin .cn229 small{font-size:14px;color:#d8c69a}#v-fin .cn229 .buy{padding:var(--s1) var(--s2);white-space:nowrap}
+#v-fin .cn229{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:var(--s2);align-items:center;min-height:44px;border-top:1px solid var(--l0)}#v-fin .pic229{width:36px;height:36px;border-radius:50%;overflow:hidden;cursor:pointer}#v-fin .pic229 svg,#v-fin .pic229 img{width:36px;height:36px;display:block;object-fit:cover}#v-fin .cn229 b{font:700 15px Georgia,serif;color:#f3e3b4;cursor:pointer;display:block}#v-fin .cn229 small{font-size:14px;color:#d8c69a}#v-fin .cn229 .buy{padding:var(--s1) var(--s2);white-space:nowrap;grid-column:2;justify-self:start}
+#v-fin .cn229:not(#_){grid-template-columns:38px minmax(0,1fr);row-gap:var(--s1);padding:var(--s1) 0}
 #v-fin .lg229{display:grid;gap:var(--s1);margin-top:var(--s2);font:15px Georgia,serif;color:#d8c69a}
 /* end v229 css */
 /* v230: Generations */
