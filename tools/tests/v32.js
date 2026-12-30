@@ -18,9 +18,9 @@ console.log(JSON.stringify(r));ok(!r.bad.length,"13 skills 1–10 for "+r.n+" pe
 /* 3. a contact card: icons, skills, actions */
 r=await p.evaluate(()=>{G.met["Mason “Mase” Carter"]=1;prof24("Mason “Mase” Carter");const m=$("#modal");return {on:m.classList.contains("on"),sk:m.querySelectorAll(".si32").length,acts:[...m.querySelectorAll("[data-pa32]")].map(b=>b.dataset.pa32),ic:(m.querySelector(".ic32")||{}).textContent};});
 console.log(JSON.stringify(r));ok(r.on&&r.sk===13,"card shows 13 skills");ok(r.acts.join()==="talk,dinner,favour,convince","contact actions");ok(r.ic==="🫂","friend icon");
-r=await p.evaluate(()=>{const t0=G.trust["Mason “Mase” Carter"]||82;$("#modal [data-pa32=talk]").click();const t1=G.trust["Mason “Mase” Carter"];const dis=$("#modal [data-pa32=talk]").disabled;
+r=await p.evaluate(()=>{/* v340: near the top a talk weighs nothing */const t0=G.trust["Mason “Mase” Carter"]=50;$("#modal [data-pa32=talk]").click();const t1=G.trust["Mason “Mase” Carter"];const dis=$("#modal [data-pa32=talk]").disabled;
 	G.cash+=1e6;$("#modal [data-pa32=dinner]").click();const t2=G.trust["Mason “Mase” Carter"];return {t0,t1,t2,dis,w:($("#modal .w32")||{}).textContent};});
-console.log(JSON.stringify(r));ok(r.t1>r.t0&&r.dis,"talk: trust up, then waits a week");ok(r.t2===r.t1+4,"dinner: trust +4");
+console.log(JSON.stringify(r));ok(r.t1>r.t0&&r.dis,"talk: trust up, then waits a week");ok(r.t2>r.t1,"dinner: trust up again");
 r=await p.evaluate(()=>{const n="Nina Russo";G.met[n]=1;G.trust[n]=100;G.rep.respect=100;let tries=0;while(!G.crew.includes(n)&&tries++<30){delete ct32(n).convince;G.t+=1;act32(n,"convince");}return {in:G.crew.includes(n),tries,cs:!!CREWSTATS[n]};});
 console.log(JSON.stringify(r));ok(r.in&&r.cs,"a neutral friend can be talked into the business ("+r.tries+" tries)");
 /* 4. stacking popups */

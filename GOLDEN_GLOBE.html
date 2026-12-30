@@ -19058,7 +19058,7 @@ function trS53(x){let s=0,bad=0;Object.entries(tr44(x)).forEach(([k,l])=>{const 
 function chance53(a,b){const r=rel44(a,b).v,cha=((sk32(a)||{}).cha)||5,tr=G.crew.includes(b)?v10LoyOf(b):trustOf32(b);
 	return clamp(Math.round(V53B.pBase+r*V53B.pRel+(cha-5)*V53B.pCha+(tr-50)*V53B.pTrust+(fitP53(a,b)-50)*V53B.pFit),V53B.pMin,V53B.pMax);}
 function prCd53(a,b){const d=G.v53b.pr[key44(a,b)];return d&&d>G.t?Math.ceil(d-G.t):0;}
-function why53(a,b){if(a===b)return "Not themselves.";if(dead53(b)||!alive44(b))return "✝ Dead.";const ag=age44(b);if(ag<18)return "A child — Family Firewall.";
+function why53(a,b){if(a===b)return "Not themselves.";if(kin345(a,b))return "Family.";if(dead53(b)||!alive44(b))return "✝ Dead.";const ag=age44(b);if(ag<18)return "A child — Family Firewall.";
 	if(!single44(a))return short22(a)+" is married.";if(!single44(b))return "Married.";const da=dating44(a);if(da&&da!==b)return short22(a)+" is seeing "+short22(da)+".";
 	const d=dating44(b);if(d&&d!==a)return "Seeing "+short22(d)+".";if(!romance44(b))return ag+" — past the age for a wedding in our books (18–"+V44.maxAge+").";if(!romance44(a))return short22(a)+" is past the age for a wedding.";
 	try{if(close51(a,b))return "Close blood — never.";}catch(e){}if(gender53(a)===gender53(b)&&!canWed44(a,b))return "Not the match the family looks for.";
@@ -19168,7 +19168,7 @@ S40.propose53={ic:"💍",get l(){const a=PR53.for||"Luis Virelli";return a==="Lu
 	st:n=>{const a=PR53.for||"Luis Virelli";if(dating44(a)===n)return ["g","💞 Already courting — pick the wedding day."];const w=why53(a,n);if(w)return ["r",w,""];const cd=prCd53(a,n);if(cd)return ["r","Said no recently.","Ask again in "+cd+" days."];
 		return ["g","Chance "+chance53(a,n)+"% — yes: they start courting; no: opinion −8 and 30 days."];},
 	go:n=>{const a=PR53.for||"Luis Virelli";if(dating44(a)===n){wed53(a,n);return;}do53b("propose",a,n);}};
-function propOk53(n,K){if(!G.v44||["luis","minor","dead"].includes(K))return false;const a=PR53.for||"Luis Virelli";if(n===a||gender53(n)===gender53(a))return false;try{if(age44(n)<18||close51(a,n))return false;}catch(e){return false;}return single44(n)||dating44(a)===n;}
+function propOk53(n,K){if(!G.v44||["luis","minor","dead"].includes(K))return false;const a=PR53.for||"Luis Virelli";if(n===a||gender53(n)===gender53(a)||kin345(a,n))return false;try{if(age44(n)<18||close51(a,n))return false;}catch(e){return false;}return single44(n)||dating44(a)===n;}
 {const _s53=set40;set40=function(n,W,K){let L=_s53.apply(this,arguments).slice();try{if(["ours","legal","gang"].includes(K)&&n!=="Luis Virelli"){
 	Object.keys(SOC53).forEach(k=>{if(SOC53[k].k.includes(K))L.push("s53_"+k);});}if(propOk53(n,K))L.push("propose53");}catch(e){console.warn("v53b",e);}return L;};}
 
@@ -55428,7 +55428,7 @@ function rel313(n){const d=don195();return d==="Luis Virelli"?op267(n):rel44(n,d
 function addRel313(n,v){const d=don195();if(d==="Luis Virelli"){addOp269(n,v);return;}const c=rel44(n,d).v,k=key44(n,d);G.v44.rel[k]=(G.v44.rel[k]||0)+clamp(c+v,-100,100)-c;}
 function row313(n){return (G.v313&&G.v313.p&&G.v313.p[n])||{b:0,g:{},k:0};}
 function wed313(n){const s=spouse44(n);return s&&s!==don195()||!s&&outsideWed44(n);}
-function ok313(n){const d=don195();if(!n||n===d||!G.v44||n==="Luis Virelli")return false;try{const K=kind40(n,who24(n));if(["luis","minor","dead"].includes(K)||age44(n)<18||age44(d)<18||!alive44(n)||gender53(n)===gender53(d)||blood44(d,n)||close51(d,n)||clergy341(n))return false;return romance44(n)&&romance44(d)||spouse44(d)===n;}catch(e){return false;}}
+function ok313(n){const d=don195();if(!n||n===d||!G.v44||n==="Luis Virelli")return false;try{const K=kind40(n,who24(n));if(["luis","minor","dead"].includes(K)||age44(n)<18||age44(d)<18||!alive44(n)||gender53(n)===gender53(d)||blood44(d,n)||close51(d,n)||clergy341(n)||(fam22Is(n)&&spouse44(d)!==n))return false;return romance44(n)&&romance44(d)||spouse44(d)===n;}catch(e){return false;}}
 function met313(n){return !!(row313(n).k||(G.met||{})[n]||G.crew.includes(n)||fp44(n)||kind40(n,who24(n))==="ours");}
 function stage313(n){const d=don195(),b=row313(n).b;return spouse44(d)===n?4:dating44(d)===n?3:b>=V313.tog?2:b>=V313.see?1:0;}
 const ST313=["STRANGERS","FLIRTING","TOGETHER","ENGAGED","MARRIED"];
@@ -59893,7 +59893,7 @@ const repL345=()=>done345L().map(({x,T})=>{const [ic,c,t]=res94(x),[ki,kn]=kd345
 function rep345(){const L=repL345().slice(0,60);return L.length?`<div class="rr345 hd"><span></span><span>REPORT</span><em>KIND</em><em>DATE</em><em>RESULT</em><em>TOOK</em></div><div class="rs345">${L.map(r=>`<${r.k?`button data-jr345="${esc(r.k)}"`:"div"} class="rr345 ${r.c}" ${r.h?`data-tip="${esc(r.h)}"`:""}><span>${r.ki}</span><b>${esc(r.t)}</b><em>${r.kn}</em><em>${fmtDate(r.d,1)}</em><em class="r ${r.c}">${r.ic} ${esc(r.r)}</em><em class="v94">${r.s}</em></${r.k?"button":"div"}>`).join("")}</div>`:`<p class="em244">No report yet.</p>`;}
 {const _j=jobRaw79;jobRaw79=function(k){if(k==="rep"&&!MAPWIN){ui345().k="rep";STK32.length=0;$("#modal").classList.remove("on");return manage("missions","Completed Jobs");}return _j.apply(this,arguments);};}
 let DR345=0;
-function draw345(){const u=ui345(),H=$("#v-missions #em345");if(!H)return;DR345=1;try{if(u.k==="rep")H.innerHTML=rep345();else if(u.k==="haul")haul242();else if(u.k==="scenes")POP246.list();else if(u.t)rp308Raw(u.t);if(!H.firstChild)H.innerHTML=`<p class="em244">${u.k==="job"?"No job finished yet.":"Nothing here yet."}</p>`;}catch(e){console.warn("v345 draw",e);}finally{DR345=0;}}
+function draw345(){const u=ui345(),H=$("#v-missions #em345");if(!H)return;DR345=1;try{if(u.k==="rep")H.innerHTML=rep345();else if(u.k==="haul")haul242();else if(u.k==="scenes")POP246.list();else if(u.t)rp308Raw(u.t);if(!H.firstChild)H.innerHTML=`<div class="em345b"><b>${u.k==="job"?"📄":u.k==="rep"?"📋":u.k==="haul"?"📦":"🎬"}</b><p>${u.k==="job"?"Your finished jobs come here.":"Nothing here yet."}</p></div>`;}catch(e){console.warn("v345 draw",e);}finally{DR345=0;}}
 function bindC345(){const v=$("#v-missions");if(!v||!v.querySelector(".jc345"))return;const u=ui345(),re=()=>{u.pg=0;renderPage("missions");};
 	[["w94","w"],["ok94","ok"],["ty94","ty"],["jk345","j"],["rs345","r"]].forEach(([d,k])=>v.querySelectorAll(".cL345 [data-"+d+"]").forEach(b=>b.onclick=()=>{u[k]=b.dataset[d];re();}));
 	v.querySelectorAll("[data-sj345]").forEach(b=>b.onclick=()=>{const c=b.dataset.sj345;if(u.so===c)u.dir=-u.dir;else{u.so=c;u.dir=c==="n"||c==="r"?1:-1;}re();});draw345();}
@@ -59911,6 +59911,7 @@ const host345=c=>{const H=here345();return H&&H.querySelector(".pop."+c)?H:$("#m
 extPage26("missions","Completed Jobs",pageC345,bindC345);
 {const m=merged26("missions","Jobs");if(m&&!m[1].includes("Completed Jobs"))m[1].push("Completed Jobs");OLDSUB26["missions|Completed Jobs"]="Jobs";ICON26["Completed Jobs"]="✔";TILE26["missions|Completed Jobs"]=()=>[done345L().length+" done",v92Fix().hold.length>0,v92Fix().hold.length+" lots wait in the haul room"];}
 TUTOR["missions|Completed Jobs"]="Every job that is over. Pick one on the left and see on the right what it brought, who was there and what they know. The haul room sells the loot, the scenes hold the stories we told the police.";
+const kin345=(a,b)=>{const F=n=>n==="Luis Virelli"||fam22Is(n);return F(a)&&F(b)&&spouse44(a)!==b&&dating44(a)!==b;};
 const V345={
 	veh:{sedan:["🚗","Old sedan",3200,4,60,.12],suv:["🚙","Used SUV",9500,6,150,.07],van:["🚐","Cargo van",8500,3,700,.05],truck:["🚚","Box truck",19000,3,2600,.03],boat:["🚤","Speedboat",16000,5,900,-.03],plane:["🛩️","Old Cessna",78000,4,350,-.06]},
 	trk:[["No tracker",0,0,0],["Magnet box",45,.93,14],["Wired in",180,.975,30],["Inside the frame",650,.993,60]],
@@ -68323,6 +68324,7 @@ button.bx321b{cursor:pointer;transition:transform .16s}button.bx321b:hover{trans
 .jp94 .lb94:not(#_){grid-template-rows:auto minmax(0,1fr)}.jp94 .lb94 .tb94{align-self:start;height:100%}
 #modal .rc78 .li62 .tx62 b:not(#_){font-size:20px}
 .ow345{margin:var(--s3) 0 var(--s2);font-size:20px;color:#e6c06a}.nw345{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) var(--s3);border:1px solid var(--l1);border-radius:var(--r2);background:#0004}.nw345>span{display:flex;gap:var(--s1);flex-wrap:wrap}.nw345 .fc345{width:44px;height:44px}.nw345 b{font-size:22px;white-space:nowrap}.off345{filter:saturate(.35)}.cr345{border:1px solid var(--l2);border-radius:var(--r2);background:#0004;color:#f0dfb6;font:inherit;padding:var(--s0) var(--s3);cursor:pointer}
+#v-missions .sr59:not(#_),#modal .sr59:not(#_){grid-template-columns:28px 1.6fr 1.2fr 170px}.sr59 .g78b:not(#_){white-space:nowrap}
 /* end v345 css */
 
 </style>

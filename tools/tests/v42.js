@@ -14,7 +14,7 @@ r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.role==="cc"&&x.scope==="c:Lo
 	m.querySelector(".lv42 .lc42").click();o.one=[...$$("#modal .cc41 em")].map(e=>e.textContent);[...$$("#modal .lv42 .lc42")].slice(1).forEach(x=>x.click());o.all=[...$$("#modal .cc41 em")].map(e=>e.textContent);return o;});
 console.log(JSON.stringify(r));const n=s=>parseInt(s)||0;ok(r.chips===3&&r.none.every(x=>/Pick/.test(x)),"blackmail: three findings to pick, nothing picked = no %");ok(n(r.all[1])>n(r.one[1]),"stacking raises the % ("+r.one[1]+" → "+r.all[1]+")");
 await p.waitForTimeout(500);await p.screenshot({path:'shots/v42_material.png'});
-r=await p.evaluate(id=>{const b=bb41(id);const L0=lev42(b.n).length;let t=0;while(!onPay(id)&&t<6){G.v34.cd["b"+id]=0;G.v41.cd["n"+id]=0;if(!lev42(b.n).length)G.v41.mat[k41(b)].push({w:4,s:"money",q:3,txt:"more",t:G.t});SEL42={n:b.n,ids:[lev42(b.n)[0].id]};bmGo41(id,"env");t++;}$("#modal").classList.remove("on");
+r=await p.evaluate(id=>{const b=bb41(id);const L0=lev42(b.n).length;let t=0;while(!onPay(id)&&t<6){G.v34.cd["b"+id]=0;G.v41.cd["n"+id]=0;/* v341: pressed too often, they go to the police and somebody else sits there */if(!lev42(b.n).length)(G.v41.mat[k41(b)]=G.v41.mat[k41(b)]||[]).push({w:4,s:"money",q:3,txt:"more",t:G.t});SEL42={n:b.n,ids:[lev42(b.n)[0].id]};bmGo41(id,"env");t++;}$("#modal").classList.remove("on");
 	return {L0,L1:lev42(b.n).length,pay:onPay(id),t};},r.id);
 console.log(JSON.stringify(r));ok(r.L1<r.L0+r.t&&r.L1<=r.L0,"used findings are used up ("+r.L0+" → "+r.L1+")");
 /* fit: a money finding counts more for the envelope than an affair */
