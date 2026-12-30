@@ -51,7 +51,7 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 | Virelli Administrative Trust | $900,000 | $81,000 | $68,250 |
 
 - **Two streams bring it back, together exactly the price:** the holding pays its 91% in twelve equal months out of its pot; the co-founder's 9% of each month's profit goes to Luis until the debt is gone. A holding with $100,000 a month: a debt of $27,000 is gone in three months. Too little in the pot: it pays what it has, the rest moves to the next month.
-- It lands on La Cattedrale's CLEAN account, where the money came from. So a holding founded with dirty money washes its founding price once, in the open, without the 10% fee; the price for that is the chance on the slider.
+- **It lands on Luis's secret accounts** (› 3c), like everything that is for Luis. So a holding founded with dirty money comes back clean once, without the 10% fee; the price for that is the chance on the slider.
 - The co-founder can be anybody who may be one today; nobody has to be rich first.
 - The co-founder now earns: 9% of every payout, 5% after the bell.
 - **Papers:** one signature line for the co-founder, "bought in for $X on (date)"; every Head of Board is named with their 5%.
@@ -121,8 +121,17 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 ## 3c. Who has what: La Cattedrale, the holdings, Luis
 
 - **La Cattedrale has the first money, in two purses:** dirty (`G.dirty`) and clean (`clean()`, the shared account of today). Washing moves money from the first to the second; nothing washed ever lands in a holding.
-- **The bar on top:** DIRTY · CLEAN (both La Cattedrale) · HOLDINGS (all pots together) · then what is there now. A click on any of them opens one pop-up (today `n67|clean` / `n67|dirty`): La Cattedrale dirty and clean, Luis's own account, and a row for each holding: in the pot, and of that the part in $ and % of Luis, the co-founder, the heads together (click: each head) and the public; under it the founding money that still comes back.
-- The parts are what each would get if the pot paid out today. They become real money at a payout; Luis's part goes to his own account (`V36.luis`).
+- **The bar on top:** DIRTY · CLEAN (both La Cattedrale) · HOLDINGS (all pots together) · then what is there now. A click on any of them opens one pop-up (today `n67|clean` / `n67|dirty`): La Cattedrale dirty and clean, Luis's secret accounts, and a row for each holding: in the pot, and of that the part in $ and % of Luis, the co-founder, the heads together (click: each head) and the public; under it the founding money that still comes back.
+- The parts are what each would get if the pot paid out today. They become real money at a payout; Luis's part goes to his secret accounts.
+
+**Luis's secret accounts ("the money for Luis always goes to secret bank accounts").** "Luis's own account" of today becomes numbered accounts abroad.
+- **Everything for Luis goes there by itself:** his share of every payout and dividend, the founding money that comes back (from the holding and from the co-founder) and the monthly draw (`V36.draw`). Nothing for Luis ever lands on a clean account that others can see.
+- **The bell is not for Luis:** what the public pays goes into the pot of the holding, to build with (› 3b).
+- **`G.v36.luis` stays the one total,** so the bar, The Books and the month's closing keep working; `G.v340.sec` says how it is divided {bank: balance}. Always: the sum of the accounts = `G.v36.luis`.
+- **The first account opens by itself** with the first dollar for Luis, or in an old save with his whole balance of today. More through a lawyer, at today's price (`openCost190`: $20,000 with a lawyer for it, $40,000 without). Banks [PROPOSED], only a name in a table, no city or outfit needed there: Switzerland, Liechtenstein, Monaco, Cayman Islands, Panama, Singapore. A drop-down says where new money goes: one bank, or spread over all.
+- **BRING HOME:** a loan of the bank to La Cattedrale's clean account, the way of Banks Abroad: 2% fee, 3 days [PROPOSED]. It replaces the free and instant button "Luis → Holdings". It is clean money, so without the monthly limit of `loan190`.
+- **Secret means:** the table, the public, the co-founder and the heads see Luis's share in %, never the accounts. The organisation cannot spend from them and nobody can seize them, as today ("never spent by the organisation, never seized"). They are NOT the accounts of Banks Abroad (`G.v190.acc`): those hold parked dirty money of La Cattedrale, and the letter of the prosecutor (`subPop190`) goes only to those.
+- Shown: in Who has what, and as a block on top of Finances › Banks Abroad.
 
 **Sponsoring: La Cattedrale gives a holding clean money.**
 - One slider, 0 to 100% = the chance that it looks weird on the numbers; under it the amount. chance = 1 − e^(−1.2 × what we gave this holding in twelve months, this gift included ÷ its sales of a quarter). Many small gifts count together.
@@ -245,8 +254,8 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 
 | Version | What | Touches |
 |---|---|---|
-| **v340** | One co-founder, the shares 71 / 9 / 5, founding prices that Luis pays and gets back, the papers, old saves, Construction counts its rent and projects, the old button closed · the pots and the 10% · the bar on top and "Who has what" | `monthlyBuildings`, `sp137`, `acc36`, `ACC36`, `n67`, `hd35().f`, `founder35`, `sign35`, `trust35`, `holding35`, `drill45`, `luisShare35`, `bornB228`, the first hour (v321b) |
-| **v341** | Sponsoring with the slider · a ledger for everybody, the cut of a job by name | `month300`, `pay308`, `v9Daily`, `monthly35`, raids and `end92`, `pf40` |
+| **v340** | One co-founder, the shares 71 / 9 / 5, founding prices that Luis pays and gets back, the papers, old saves, Construction counts its rent and projects, the old button closed · the pots and the 10% · the bar on top and "Who has what" · Luis's secret accounts | `xfer36`, `xferBox36`, `V36.luis`, `monthlyBuildings`, `sp137`, `acc36`, `ACC36`, `n67`, `hd35().f`, `founder35`, `sign35`, `trust35`, `holding35`, `drill45`, `luisShare35`, `bornB228`, the first hour (v321b) |
+| **v341** | Sponsoring with the slider · a ledger for everybody, the cut of a job by name | `month300`, `pay308`, `v9Daily`, `monthly35`, the five places that book `cuts` (`resolveMission`, `hResolve`, `haul92`, `after94`, `sell242`), `pf40` |
 | **v342** | 1,500 investors, tastes, purses, their page | the late name book, `fill128`, `same25.js`, `place.js`, `rete.js` |
 | **v343** | GO PUBLIC, the three steps, the price, SHARES, dividend · the Pacific 500 | `px20`, `COMP20`, `trade20`, `stocks20Daily`, `OUT14`, `IN36`, `EV255_S` |
 | **v344** | The table, papers, voices, motions, sharks, fronts, flavours, the show | `show245`, `needsAll64`, `gift` and dinner of the person page |
@@ -264,4 +273,6 @@ The hole of fault 1 can be closed by itself today.
 7. ✔ Clean money on top by holding and by person, La Cattedrale with the first and the washed money, sponsoring with a slider (› 3c).
 8. ✔ A money ledger for everybody (› 3d). 9. ✔ The Pacific 500 (› 3e).
 
-Open: only his go for v340.
+10. ✔ Money for Luis always goes to secret accounts (› 3c). The brief for the chat that builds it: `docs/GOING_PUBLIC_BRIEF.docx`.
+
+Open: may the police ever find a secret account? Proposed: no, as today.
