@@ -148,7 +148,7 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 ## 3e. The Pacific 500
 
 - **Finances › Stock Market becomes a list of 500 companies:** the 16 of today plus 484 new invented ones (no real names), 14 sectors (food and technology are new). Number, places won or lost, share, month, year, worth; search, drop-down of sectors, "+ more".
-- **We go public: ours comes in at the place its worth gives, and number 500 drops out.** A second holding: again one out. Ours never leaves the list; the worst that can happen is number 500.
+- **We go public: ours comes in at the place its worth gives, and number 500 drops out for good.** A second holding: again one out. Ours never leaves the list; the worst that can happen is number 500.
 - **All numbers move:** theirs from the seed (their own wave, the wave of their sector, a yearly drift, and the shocks of our jobs that the game has already), ours from what we really do (› 3).
 - **Checked with a trial market:** worth by place = $300 billion ÷ place^1.48. The lowest door ($31.2M) comes in around number 490, the test holding ($56.3M) around 350, a worth of $250M is 131, one billion is 50. In a month the middle company moves 8 places. All 500 counted three times over: 3 milliseconds.
 - It is an exchange of our own: on the real Fortune 500 the last one has sales of $7.5 billion, no holding of ours would ever get in.
