@@ -190,6 +190,8 @@ Missions is where you send people to do the dirty work, and you never play the j
 | The Flow: ⇄ and the four places (v329) | A set reads from left to right: drop point, house, bagging, runner, lieutenant, his crews two by two (four at most). ⇄ on a crew or a lieutenant opens the list of who he can change with. |
 | What fits in the cars (v330) | Everybody carries a bag. When the haul is bigger than the cars, the profit says how much fits; ＋ VAN adds vans with a driver. |
 | Who takes the seat on a job (v331) | Fit is what counts: the better the fit, the more it helps. THIS JOB compares with an empty seat; the hover names who sits there now and what makes up the number. |
+| Operations › Entertainment Business › Talent Pool (v335) | Next to ARTISTS HEARD and HUNTERS TO HIRE: 📇 MANAGERS, 🎼 VOCAL TRAINERS, 📣 MARKETING EXPERTS, each a list with stars, genre, city, wage or share, time and team; PUT IN A TEAM. |
+| A studio › 👥 TEAMS (v335; the Crew tile, the button on the right, The Label) | South Central Sound: the tabs MANAGERS and VOCAL TRAINERS; Blackwave Streaming: Marketing Experts. ⇄ switches a person, ⚡ BEST TEAMS places everybody. |
 | A click on a crew (v332) | Its people, its place, its trap house, its lieutenant (CHANGE) and its product (switch to what lies in stock). Hover a trap house or SPACE for the kilos by product. |
 | ❤️ SEDUCE (v313) | On the profile of an adult of the other gender: twelve gestures from a smile to five days in Venice, each with its price, chance and days to wait; the favourites are green. Heart and bond lead to PROPOSE. |
 | ⏳ on a gift (v313) | Every gift waits by its price: a week, a month or a year; the button shows the days left. |

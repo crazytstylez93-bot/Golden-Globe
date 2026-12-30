@@ -1344,3 +1344,12 @@ Real-life facts checked on 27 December 2026. The mix of streams, radio and sales
 - [Hip-hop by city (NPR, All Rap Is Local)](https://www.npr.org/series/1193197742/hip-hop-50-all-rap-is-local)
 
 - [Dominican dembow (Wikipedia)](https://en.wikipedia.org/wiki/Dominican_dembow)
+
+## v335: the teams of the studios [numbers PROPOSED]
+
+| | Medium / small | Large / medium |
+|---|---|---|
+| South Central Sound | 2 teams and 6 artists for managers, the same for trainers | 4 teams and 14 artists for managers, the same for trainers |
+| Blackwave Streaming | 2 teams, 6 artists | 4 teams, 14 artists |
+
+A vocal trainer: talent a month +0.01, 0.02, 0.03, 0.045, 0.06 (one to five stars); own genre × 1.5; half a year together × 1.1; after a year with four or five stars in the own genre the artist can become half a star more, once. Wage a month $800, $2,000, $4,000, $7,000, $10,000, once for the whole team. Time two a star, as a manager. A Marketing Expert in a Blackwave team: popularity +1 to +6 on top of the seat. A rival calls the best trainer (four stars and more) at most once a year, 12 % a month: a bonus of three months of wage, a threat, or let them go.

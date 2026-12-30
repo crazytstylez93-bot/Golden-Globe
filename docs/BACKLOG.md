@@ -574,6 +574,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v332 (Session 124):** A click on a crew: people, place, trap house, lieutenant (CHANGE) and product (switch); hovers with the kilos by product; an inventory of what really lies there and where it came from; kept loot is repacked at once and whole; lieutenants open crews for what lies left over.
 - [x] **v333 (Session 124):** The game saves itself every game day and when the window is left or closed.
 - [x] **v334 (Session 124):** A quiet start: the first three weeks only what hits us or needs an answer comes up.
+- [x] **v335 (Session 124):** Teams in the studios: MANAGERS and VOCAL TRAINERS as two tabs in South Central Sound, MARKETING EXPERTS in Blackwave; a click on Crew opens them; ⇄ on everybody; ⚡ BEST TEAMS; half a year together works better; a rival can call the best trainer away; a retired star can train; 200 vocal trainers; MANAGERS, VOCAL TRAINERS and MARKETING EXPERTS as tabs in the Talent Pool.
 - [ ] The big test and `audit30` on v325; every number marked [PROPOSED]; a lighter first of the month; 34 parish portraits; 150 star pictures.
 
 ## Wishes of 28 December 2026, in this order

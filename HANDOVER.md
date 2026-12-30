@@ -1,10 +1,10 @@
-# Golden Globe — Handover (Session 124; **`main` holds v330, the work branch v334**)
+# Golden Globe — Handover (Session 124; **`main` holds v335**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v334 (newest, on the work branch): a quiet start** (`gg-qt334`). **v333: the game saves itself.** **v332: the crew on one page, the kilos of a house by product, no crew takes kilos.** **v331: the fit is what a job counts.** **v330: a raid pays again** (a bag each; ＋ VAN). **v329:** The Flow in one line, four crews a lieutenant, ⇄. v328: a pop-up on the other screen. v327: the free intro.
+**v335 (newest): teams in the studios** (managers, vocal trainers, Marketing Experts; ⚡ BEST TEAMS), 200 vocal trainers, recruitment tabs in the Talent Pool. **v334: a quiet start** (`gg-qt334`). **v333: the game saves itself.** **v332: the crew on one page, the kilos of a house by product, no crew takes kilos.** **v331: the fit is what a job counts.** **v330: a raid pays again**. v329: The Flow in one line, ⇄. v328: a pop-up on the other screen. v327: the free intro.
 
 **v323:** `docs/HANDOVER_ARCHIVE.md`. **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
 
@@ -23,7 +23,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next: the big test and `audit30` for v314 to v325 (merged on his word before they were done): `bash tools/tests/big.sh` in the background goes on where it stopped (`tools/tests/big_done.txt`: what passed). Failed so far: `v84` (no yellow friend), `v89` (a day 86 ms: measure alone), `v262` (hardest first), `v110` (jobs in the personal tree), `v37` (baggers); all older than v327.** **Another chat changes the look of this file: start from the newest `main`.**
+**What is next: the big test and `audit30` for v314 to v335 (merged on his word before they were done): `bash tools/tests/big.sh` in the background goes on where it stopped (`tools/tests/big_done.txt`: what passed). Failed so far: `v84` (no yellow friend), `v89` (a day 86 ms: measure alone), `v262` (hardest first), `v110` (jobs in the personal tree), `v37` (baggers); all older than v327.** **Another chat changes the look of this file: start from the newest `main`.**
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
@@ -41,22 +41,21 @@
 0. **Open with the three reminders** (golden rules 18, 27 and 36): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" Then the church (golden rule 36): "Shall we make a new church with a new family in an open city? Which city?" — first look in `docs/CHURCHES.md` and name two or three open cities.
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v335** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v336** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v335:** all numbers are [PROPOSED] (`V335`: training, wages, places, the call of a rival).
 - [ ] **v331:** how much a fit helps is [PROPOSED] (`V331`).
 - [ ] **v332:** affiliates who ride along still take kilos (`allies242`): ask him.
 - [ ] **v330:** a bag holds 0.15 crates (15 kg) [PROPOSED].
-- [ ] **v328:** does Chrome ask once to manage windows on all screens?
 - [ ] **v327:** big raids are open early: raise the targets?
 - [ ] **v323:** all numbers are [PROPOSED]: the ways and their prices, the plea, the trail of the payroll, old files.
 - [ ] **v322:** all numbers are [PROPOSED]: who hears how much, the prices of protection, how many files stay away.
 - [ ] **v324, v325:** he has to listen: do the styles sound right? The numbers of the themes are [PROPOSED].
-- [ ] **v318 to v320:** numbers [PROPOSED].
 - [ ] **v305, v306:** the colours of the nine kinds, the strength of the light and the ten beats are ours: too much, too little?
-- [ ] **v287, v288, v292, v293:** all numbers are [PROPOSED].
-- [ ] **v285, v286:** all numbers are [PROPOSED]. Is a first war (18 Respect) too slow? Is a war of a small player too long?
+- [ ] **v287, v288, v292, v293, v318 to v320:** all numbers are [PROPOSED].
+- [ ] **v285, v286:** all numbers are [PROPOSED].
 - [ ] **v280:** paying the family ($25,000, 50 % and more with a good lawyer, guilty −6 or +8, suspicion +6 when refused) is [PROPOSED]. Is a robbery without a jury right? Is there still a row of buttons he wants as a drop-down?
 - [ ] **v279:** on his own computer: is every hover quick now, on the map, a page and in a pop-up? If one place still lags: its name and what the mouse is on.
 - [ ] **v278:** in the city map of a branch: are the names large enough in New York City (35 areas, the smallest 17 px)? Is the blurred poster behind it fine?

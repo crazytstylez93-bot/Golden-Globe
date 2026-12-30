@@ -519,3 +519,7 @@ More later: a number in a new order (a new `BATCH135` key and new ids), never a 
 ## v310: 285 clergy
 
 Every church has a parish priest; every city has one monsignor and one bishop (Los Angeles an archbishop and four priests). They are men of 38 to 72, rows of `BATCH135` with `cl:1` (keys `e00` to the end of `CHS310`), known to each other (friends in a row), and are met by themselves through Mass and gifts. Outside Los Angeles the families of a parish are residents who already lived there and share a surname; nobody was added for them.
+
+## v335: 200 vocal trainers
+
+Rows of the stage (`fill287`, key `6voc`, tag `vocaltrainer`): 70 in Los Angeles, the rest in 19 other cities; one to five stars, each with an own genre (in every genre at least one of one, two, three and four stars; about one in fourteen has five). Four pages of surnames that stand nowhere else (`vblk`, `vlat`, `vwht`, `vafr`), ages 30 to 64, ties among themselves on both sides. Nobody older was renamed (`same25.js`).
