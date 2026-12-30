@@ -12,9 +12,9 @@ Golden Globe · 30 December 2026 · based on version v339 · for the chat that b
 
 4.  Every leader has a second job: La Cattedrale in the holdings, Bone 17 at the head of a raiding or scouting team. Only the City Crown has none.
 
-5.  La Cattedrale stays out of the crews. A made man has a legal job in a holding and watches over one city, beside the City Crown. A capo watches over one state.
+5.  Associates learn on the job: raids, scouting teams and heists. Once somebody becomes a made man that stops. A made man has a legal job in a holding and watches over one city, beside the City Crown. A capo watches over one state.
 
-6.  A team that goes out to kill or abduct always has one person who pulls the trigger, chosen by the owner. Only that person gets the kill.
+6.  A team that goes out to kill or abduct always has one person who pulls the trigger, chosen by the owner. That person gets the target. Everybody else who kills on a job gets that kill, and every kill stands on the ledger of the person who did it.
 
 7.  Every crew has a leader. Bagging and warehouse crews get an overseer, transport crews a Transport Muscle, security crews a head guard.
 
@@ -69,7 +69,7 @@ A crowned city fears both names more: Bone 17 and La Cattedrale. In v339 fear is
 | **The council**                    | A legal seat in the holdings: co-founder or Head of Board                                                               |
 | **Capos**                          | Head of Board of a branch                                                                                               |
 | **Made men**                       | **Head of Board of one branch, or Operational Manager.** They are younger or newer to the family, so never a co-founder |
-| **Associates**                     | Head of Board or Operational Manager, the same as a made man                                                            |
+| **Associates**                     | Head of Board or Operational Manager, and experience on jobs: safecracker, scout, hacker, muscle, driver                |
 | **The Don**                        | Managing Director of every holding, 80%. The two co-founders hold 10% each (the owner’s own holdings file)              |
 | **City Crown**                     | None. The crown is enough, with the seat on the board of La Cattedrale. No tie to a holding                             |
 | **Set Commanders and lieutenants** | Leader of a raiding team or a scouting team                                                                             |
@@ -82,27 +82,31 @@ A crowned city fears both names more: Bone 17 and La Cattedrale. In v339 fear is
 
 - A legal seat can only be taken once its holding is founded. Until then the card names the holding it waits for.
 
-## La Cattedrale stays out of the crews
+## Associates learn on jobs, made men are out
 
-La Cattedrale is never tied to the criminal crews directly. Its people watch over a place, and that is all.
+La Cattedrale is never tied to the criminal crews directly. An associate still goes along on jobs, to gain experience. From made man on, somebody watches over a place, and that is all.
 
-| **Who**       | **Watches over**                     | **Beside**                  | **In v339**                                                                     |
-|---------------|--------------------------------------|-----------------------------|---------------------------------------------------------------------------------|
-| **Capo**      | One state                            |                             | The same                                                                        |
-| **Made man**  | One city                             | The City Crown of that city | The city is there (v308), but a made man can still be put in a crew or on a job |
-| **Associate** | Learns from a made man, two for each |                             | The same, and can still be put in a crew                                        |
+| **Who**             | **Watches over**                                  | **Goes on raids, scouting and heists** | **In v339**                                                            |
+|---------------------|---------------------------------------------------|----------------------------------------|------------------------------------------------------------------------|
+| **Capo and higher** | One state (a capo)                                | No                                     | The same                                                               |
+| **Made man**        | One city, beside its City Crown                   | **No**                                 | The city is there (v308), but a made man can still be put on every job |
+| **Associate**       | Nothing yet. Learns from a made man, two for each | **Yes, for experience**                | The same                                                               |
 
-- Nobody of La Cattedrale stands in the lists for a crew, a raid, a scouting team, a heist or a security crew. In v339 only capos and higher and City Crowns are kept out; now made men and associates too.
+- **An associate** stands in the lists for raids, scouting teams, heists and killings, in every place that fits: safecracker, scout, hacker, muscle, driver. Every job trains the skills used.
 
-- **The one exception is the first kill.** For that somebody of La Cattedrale can go out, alone or with a team, and then pulls the trigger (chapter 7).
+- **A made man, a capo or anyone higher** no longer stands in those lists. In v339 only capos and higher and City Crowns are kept out; now made men too.
 
-- Becoming a made man means leaving the crew. The pop-up of the oath shows who takes over the place, with the best fit first.
+- **The fixed crews** (corner, bagging, warehouse, transport, cooking, plantation, security) are for Bone 17 and the friends of the family, not for La Cattedrale.
+
+- **One exception for a made man: the first kill.** Without one yet, a made man can go out once, alone or with a team, and then pulls the trigger (chapter 7).
+
+- Becoming a made man means leaving every team. The pop-up of the oath shows who takes over the place, with the best fit first.
 
 - A made man without a city or without a legal job shows the open place on the card. A click opens the list.
 
 # 3. The crews
 
-Every place in this chapter is for Bone 17 and the friends of the family, never for La Cattedrale.
+The places in this chapter are for Bone 17 and the friends of the family. In a raiding or scouting team an associate can go along too.
 
 | **Crew**            | **Who leads**                     | **Other places**                         | **In v339**                                             |
 |---------------------|-----------------------------------|------------------------------------------|---------------------------------------------------------|
@@ -188,9 +192,9 @@ A saved game keeps what was paid for: guards and teams at a building become its 
 
 - It stays closed for minors, for the dead, for people in prison, and for somebody who does not want to join.
 
-# 7. Killing and abducting: who pulls the trigger
+# 7. Kills: who pulls the trigger, and who gets them
 
-Both can be done alone or with a team. In v339 a team is up to three of our own people, and nobody chooses who does it: **everybody in the team gets a first kill at once.**
+Killing and abducting can be done alone or with a team. In v339 a team is up to three of our own people, and nobody chooses who does it: **everybody in the team without a first kill gets one, for the same dead man.**
 
 1.  Choose who goes: one person, or a team of up to three.
 
@@ -202,21 +206,43 @@ Both can be done alone or with a team. In v339 a team is up to three of our own 
 
 ## What the choice does
 
-| **What**                    | **Pulls the trigger**                                     | **The others in the team** |
-|-----------------------------|-----------------------------------------------------------|----------------------------|
-| **First kill**              | Gets it, with the loyalty of today (+15)                  | Do not get it              |
-| **Refusing the first kill** | Can say no, as today. Choose somebody else or call it off | Are not asked              |
-| **Dirty Ledger**            | Stands there as the killer                                | Stand there as the team    |
-| **Loyalty for dirty work**  | As today                                                  | As today                   |
-| **Police**                  | The shot is on this name                                  | Were there: a smaller part |
+| **What**                      | **Pulls the trigger**                                     | **The others in the team**                                |
+|-------------------------------|-----------------------------------------------------------|-----------------------------------------------------------|
+| **The target**                | Gets this kill                                            | Do not get this kill                                      |
+| **Other people killed there** | Can get those too                                         | **Each kill goes to the one who did it**                  |
+| **First kill**                | With the target                                           | With any other kill on the job                            |
+| **Refusing the first kill**   | Can say no, as today. Choose somebody else or call it off | Are not asked                                             |
+| **Dirty Ledger**              | Stands there as the killer of the target                  | Stand there as the team, and as killer of their own kills |
+| **Loyalty for dirty work**    | As today                                                  | As today                                                  |
+| **Police**                    | The target is on this name                                | Were there: a smaller part, and full for their own kills  |
 
-- **Abducting:** the same choice. This person takes the target, and shoots if it comes to that. Only a dead target counts as a first kill.
+- **Abducting:** the same choice. This person takes the target, and shoots if it comes to that.
 
-- **A killing or drive-by from the mission planner** asks the same. In v339 the leader gets the kill by himself.
+- **A killing or drive-by from the mission planner** asks the same. In v339 the kill goes to the leader without asking.
 
 - **PERFORM FIRST KILL** on a person page puts that person on the trigger. You can still add a team.
 
-- **La Cattedrale:** whoever has no first kill yet stands in the list, marked FIRST KILL, and can only be taken to pull the trigger. After that first kill they are gone from the list for good.
+- **A made man without a first kill** stands in the list, marked FIRST KILL, and can only be taken to pull the trigger. After that a made man is gone from the list. Associates stand in it as everybody else.
+
+## Kills on a raid, a heist or a drive-by
+
+- On every job where people die, each dead person gets a name and one of ours who did it. The report of the job shows it: who died, and by whom.
+
+- Whoever kills for the first time this way **gets the first kill from that job**, with the same loyalty (+15) and the same stamp as from an order.
+
+- More of the team can get their first kill on one job, if more people died. One dead person is never a first kill for two.
+
+- Nobody chooses these beforehand (a drive-by has its one target, all others are by chance). The ones with a gun and the best Shooting have the largest chance.
+
+## Every kill on the ledger of the person
+
+- **Every kill by one of ours stands on the ledger of that person:** the date, who died, where, on which job and how. Orders, raids, heists, drive-bys, corner fights, guards who defend a building, quarrels.
+
+- In v339 orders, contracts, drive-bys, corner fights, silenced witnesses and quarrels are written down. **Raids and heists are missing.**
+
+- The person page shows KILLS with the number. A click opens the list, with a title above each column: DATE, WHO, WHERE, JOB, HOW.
+
+- The rest of the team stands on the entry as being there, not as the killer.
 
 # 8. Rules while building
 
@@ -240,15 +266,17 @@ The owner can change each of these.
 
 - +5 fear for a crowned city.
 
-- Associates stay out of the crews too, and also take a legal job.
+- Associates go on raids, scouting, heists and killings, but do not get a place in a fixed crew. They also have a legal job.
 
-- In a saved game a made man or associate in a crew keeps the place until you choose who takes over; one alert lists them all.
+- In a saved game a made man in a crew or team keeps the place until you choose who takes over; one alert lists them all.
 
-- Somebody of La Cattedrale goes out only once: for the first kill, and pulls the trigger then.
+- A made man without a first kill can still go out once to get it.
+
+- On a raid, heist or drive-by the best shots with a gun get the most kills.
 
 - For an abduction the chosen person takes the target, and shoots if needed.
 
-- For the police the shot counts on one name, the others were there.
+- For the police the shot counts on one name, each other kill on the one who did it.
 
 - A crew without an overseer works, but gets no crew bonus.
 
