@@ -46,7 +46,7 @@ ok(r.n===12&&r.good===7&&r.bad===5,"twelve actions: "+r.good+" to win them over,
 r=await p.evaluate(()=>{const n="Alessandro Virelli",k=key44(n,"Luis Virelli"),o0=G.v44.rel[k]||0,t0=trustOf32(n),c0=clean()+G.dirty,f0=G.rep.fear||0;
 	do40("soc",n,"s53_opera");const o1=G.v44.rel[k],t1=trustOf32(n),c1=clean()+G.dirty;do40("soc",n,"s53_opera");const again=G.v44.rel[k];
 	do40("soc",n,"s53_rat");const o2=G.v44.rel[k],f2=G.rep.fear;return {op:o1-o0,cost:Math.round(c0-c1),cd:again===o1,bad:o2-o1,fear:f2-f0,lab:G.v53.rl.length?G.v53.rl[G.v53.rl.length-1][3]:""};});
-console.log(JSON.stringify(r));ok(r.op===8&&r.cost===2500,"a night at the opera: opinion +8 for $2,500");ok(r.cd,"each action has its wait");ok(r.bad===-12&&r.fear===2,"calling them a rat: opinion −12, Fear +2");
+console.log(JSON.stringify(r));ok(r.op>2&&r.cost===900,"a night at the opera: opinion up for $900");ok(r.cd,"each action has its wait");ok(r.bad===-12&&r.fear===2,"calling them a rat: opinion −12, Fear +2");
 r=await p.evaluate(()=>{const n="Nina Virelli";const W=who24(n),K=kind40(n,W),L=set40(n,W,K);return {K,s:L.filter(k=>k.startsWith("s53_")).map(k=>st40(n,k,W,K)[0]).join("")};});
 ok(r.K==="minor"?!/g/.test(r.s):!/s53_shame/.test(r.s),"Family Firewall: a child gets none of them ("+r.K+")");
 r=await p.evaluate(()=>{const n=CONTACTS[0][0];G.met[n]=1;const W=who24(n),K=kind40(n,W),L=set40(n,W,K);return {K,n:L.filter(k=>k.startsWith("s53_")).length,rat:L.includes("s53_rat")};});

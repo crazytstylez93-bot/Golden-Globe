@@ -78,8 +78,8 @@ r=await p.evaluate(()=>{const o={},P=G.fam22.p;G.cash=5e7;const L=CONTACTS.map(c
  /* a grown child living with the parents */
  const D=Object.values(P).find(x=>x.dd==null&&adult22(x)&&x.n!=="Luis Virelli"&&dep208(x)&&!x.sp);const old=hhOf44(D.n),cnt=hhMembers44(old).filter(x=>x.dd==null).length,ol=home208(D.n).line,par=D.par.find(x=>P[x]&&hhOf44(x)===old);
  g=gift208(D.n,"gard","row",1,"piz");o.dep={hh:hhOf44(D.n)!==old,left:hhMembers44(old).filter(x=>x.dd==null).length===cnt-1,alone:mates208(D.n).length===1,par:home208(par).line===ol,mine:home208(D.n).un==="Gardena",out:G.v208.out[0].n===D.n&&G.v208.out[0].why==="gift"&&G.v208.out[0].from===old,name:/household/.test(G.v44.hh[hhOf44(D.n)].n)};window.OLD=old;window.DEP=D.n;return o;});
-T(r.have&&r.in.ok&&r.in.paid&&r.in.loy===8&&r.in.fav===1&&r.in.sz===2&&r.in.key&&r.in.line==="Watts"&&r.in.name==="Standard 3BR House"&&r.in.b===1,"somebody who never asks: "+JSON.stringify(r.in));
-T(r.ask.ok===r.ask.want&&r.ask.stored&&(r.ask.ok?(r.ask.loy===5&&r.ask.fav===1&&r.ask.resp===0):(r.ask.loy===-4&&r.ask.fav===0&&r.ask.resp===-1)),"somebody who asks: the roll decides: "+JSON.stringify(r.ask));
+T(r.have&&r.in.ok&&r.in.paid&&r.in.loy===30&&r.in.fav===1&&r.in.sz===2&&r.in.key&&r.in.line==="Watts"&&r.in.name==="Standard 3BR House"&&r.in.b===1,"somebody who never asks: "+JSON.stringify(r.in));
+T(r.ask.ok===r.ask.want&&r.ask.stored&&(r.ask.ok?(r.ask.loy===30&&r.ask.fav===1&&r.ask.resp===0):(r.ask.loy===-4&&r.ask.fav===0&&r.ask.resp===-1)),"somebody who asks: the roll decides: "+JSON.stringify(r.ask));
 T(r.none.ok===false&&r.none.loy===-4&&r.none.fav===0&&r.none.resp===-1&&r.none.home&&r.none.p===0,"no reason: the keys, no thanks: "+JSON.stringify(r.none));
 T(r.belOk,"the story wears out, a dear house, a loyal ear: "+JSON.stringify(r.bel));T(r.kid===false&&r.luis===false&&r.poor===false&&r.nosale===false&&r.none2,"a child, Luis, an empty purse, a home not sold there: "+JSON.stringify([r.kid,r.luis,r.poor,r.nosale,r.none2]));
 T(Object.values(r.dep).every(Boolean),"a grown child gets a household of their own: "+JSON.stringify(r.dep));

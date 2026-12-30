@@ -24,10 +24,10 @@ ok(r[0]&&r[1]>=1,"a wedding inside the bloodline: married, Respect +1 "+JSON.str
 /* 2. blackmail outcome */
 r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.cat==="pol"&&x.rk<=3&&!onPay(x.id));const K=k41(b);G.cash=1e8;G.dirty=1e8;b.honest=false;if(G.honest)delete G.honest[b.id];
 	G.v41.mat[K]=[{w:9,s:"lens",q:4,txt:"photographs leaving a motel on Sepulveda",t:G.t},{w:6,s:"money",q:3,txt:"an offshore account",t:G.t}];
-	bmPop41(b.id);const m=$("#modal");[...m.querySelectorAll(".lv42 .lc42")].forEach(x=>x.click());const before=G.v51.out.length;
+	bmPop41(b.id);const m=$("#modal");[...m.querySelectorAll(".lv42 .lc42")].forEach(x=>x.click());const before=G.v51.out.length;v340Fix();
 	let tries=0,o=null;while(tries<8){G.v34.cd["b"+b.id]=0;G.v41.cd["n"+b.id]=0;if(G.honest)delete G.honest[b.id];if(onPay(b.id))delete G.payroll[b.id];delete G.v34.bm[b.id];delete G.v41.bm[b.id];
 		if(!lev42(b.n).filter(f=>!f.burned).length)G.v41.mat[K].push({w:9,s:"lens",q:4,txt:"photographs leaving a motel on Sepulveda",t:G.t});SEL42={n:b.n,ids:lev42(b.n).filter(f=>!f.burned).map(f=>f.id)};
-		bmGo41(b.id,"env");o=G.v51.out[0];if(o&&o.res!=="fail")break;tries++;}
+		delete G.v340.bm[bk340(b)];bmGo41(b.id,"env");o=G.v51.out[0];if(o&&o.res!=="fail")break;tries++;$("#modal").classList.remove("on");STK32.length=0;bmPop41(b.id);}
 	const P=$("#modal.on .pop.o51");return {n:G.v51.out.length-before,res:o&&o.res,s:o&&o.s.length,txt:o&&o.s.join(" "),pop:!!P,stamp:P&&P.querySelector(".st51").textContent,used:P&&P.querySelectorAll(".mu51 .pill").length,stk:STK32.length};});
 console.log(JSON.stringify(r));ok(r.n>=1&&r.s===6,"a blackmail writes a six-sentence outcome");ok(r.pop&&r.used>=1,"the outcome popup shows the findings used");
 ok(/motel|Sepulveda|offshore|photograph/i.test(r.txt||""),"the outcome is flavoured by the material");ok(!/\{\w+\}/.test(r.txt||""),"no placeholder is left in the text");

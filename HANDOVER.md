@@ -1,10 +1,10 @@
-# Golden Globe — Handover (Session 124; **`main` holds v339**)
+# Golden Globe — Handover (Session 124; **`main` holds v339, the work branch v340**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v339 (newest): the path 🍷 › 🦴 › 🩸 › 🎩 on every person page, SWEAR IN ALL, a no = ask again in 60 days, friends who help and ask to join, the night of San Sepolcro (15 July).** **v338: the blood oath for family and friends only; one job pop-up with the oath and the first kill; who kills = a drop-down.** **v337: the mouse on a state shows job, place, people; Luis starts with Adri, Silk, Vic.** **v336: repairs**, faster days. **v335: teams in the studios** (managers, vocal trainers, Marketing Experts; ⚡ BEST TEAMS), 200 vocal trainers, recruitment tabs in the Talent Pool. **v334: a quiet start** (`gg-qt334`). **v333: the game saves itself.** v327 to v332: `docs/BACKLOG.md`.
+**v340 (newest): one loyalty for everybody, one scale for every gift (price against income), the right moment, one need a person, a favour owed, free blackmail that wears out, lower envelopes, shop prices (`docs/GIFTS_PLAN.md`; v341 = its ideas 3, 4, 6, 7, 9, 10, 11, on his word).** **v339: the path to the oath, SWEAR IN ALL, friends who help and ask, the night of San Sepolcro (15 July).** **v338: the blood oath for family and friends only; one job pop-up with the oath and the first kill; who kills = a drop-down.** **v337: the mouse on a state shows job, place, people; Luis starts with Adri, Silk, Vic.** **v335: teams in the studios.** **v334: a quiet start** (`gg-qt334`). **v333: the game saves itself.** v327 to v336: `docs/BACKLOG.md`.
 
 **v323:** `docs/HANDOVER_ARCHIVE.md`. **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
 
@@ -124,7 +124,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the three reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27) and "Shall we make a new church with a new family in an open city? Which city?" (golden rule 36; the open cities stand in `docs/CHURCHES.md`)
 >
-> Golden Globe (Session 125). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The next version is v340. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 125). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The next version is v341. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

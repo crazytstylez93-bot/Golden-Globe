@@ -29,7 +29,7 @@ r=await p.evaluate(n=>{prof24(n);const red=$("#modal .sa40.r[data-a40]");if(!red
 await p.evaluate(n=>{$("#modal").classList.remove("on");prof24(n);},riv);await p.waitForTimeout(600);await p.screenshot({path:'shots/v40_gang.png'});
 await p.evaluate(n=>{$("#modal").classList.remove("on");prof24(n);},off);await p.waitForTimeout(600);await p.screenshot({path:'shots/v40_legal.png'});
 /* 3. green actions work */
-r=await p.evaluate(()=>{prof24("Tony Caruso");const l0=v10LoyOf("Tony Caruso");$('#modal [data-a40="mass"]').click();const l1=v10LoyOf("Tony Caruso");const x0=G.v40.xp["Tony Caruso"]||0;$('#modal [data-a40="train"]').click();
+r=await p.evaluate(()=>{G.recruits["Tony Caruso"]?G.recruits["Tony Caruso"].loy=50:G.trust["Tony Caruso"]=50;prof24("Tony Caruso");const l0=v10LoyOf("Tony Caruso");$('#modal [data-a40="mass"]').click();const l1=v10LoyOf("Tony Caruso");const x0=G.v40.xp["Tony Caruso"]||0;$('#modal [data-a40="train"]').click();
 	return {l0,l1,xp:(G.v40.xp["Tony Caruso"]||0)-x0,note:$("#nt40").textContent,still:!!$("#modal .pf40")};});console.log(JSON.stringify(r));ok(r.l1===r.l0+3&&r.xp===80&&r.still,"Mass (loyalty +3) and Train (XP +80), the profile redraws with the note");
 /* 4. levels: better skills and a boost slot */
 r=await p.evaluate(()=>{const n="Tony Caruso",b=skBase40(n),s0=Object.assign({},sk32(n));xp40(n,400);const s1=sk32(n),top=SK32.map(x=>x[0]).sort((a,c)=>b[c]-b[a]).slice(0,3);prof24(n);
