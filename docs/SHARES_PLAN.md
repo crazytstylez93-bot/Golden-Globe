@@ -4,7 +4,7 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 
 **His answers, 30 December 2026 (they replace the first proposal):** Luis 71%, co-founder 9%, 5% for each Head of Board; after the bell Luis never under 21%, the co-founder 5%, the public 49%, and the heads share the other 25%, a head with more profit slightly more. Worth = yearly profit × 10, if plausible: it is (› 3). **Shareholders never know that we wash, and the washing goes on.** The money of the bell builds inside the holding. Every holding has its own pot, filled by its branches; once a quarter 10% can go to another holding, counted by the game, and that lowers the profit the table sees.
 
-**Every other number here is [PROPOSED].** Pictures: `tools/mockups/going_public.html` (four screens).
+**Every other number here is [PROPOSED].** Pictures: `tools/mockups/going_public.html` (four screens) and `tools/mockups/money_and_exchange.html` (four more: who has what, sponsor, the 500, a person's ledger).
 
 ## 1. How it works today (read in the code, measured in a running game)
 
@@ -40,17 +40,19 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 - We may sell less than 49%: what is not sold stays with Luis.
 - **Luis alone no longer has the majority** (21% of 51%). So the share belongs to the SEAT, not to the person: who loses the seat, leaves or dies hands it back, and until somebody new sits there Luis votes with it. That is how the 51% stays ours for good.
 - The heads keep their monthly 10% of their own branch and the managers their 5% (`monthly35`); the share pays only when the pot pays out.
-- **Founding price**, by what the holding does. The co-founder pays 9% of it, for 9% of the shares, from their own pocket:
+- **Founding price**, by what the holding does. **Luis pays all of it first**, with the dirty / clean slider that is in the game already (`DEAL72` row, `KD300` kind "deal": the slider, the chance to be found out in a year, the ways to hide it). The co-founder's 9% is a debt.
 
-| Holding | Founding | Co-founder pays |
-|---|---|---|
-| Santo Nero Record Label | $150,000 | $13,500 |
-| Virelli Construction | $200,000 | $18,000 |
-| Sangue Verde Agrotek | $250,000 | $22,500 |
-| Del Mare Import Group | $300,000 | $27,000 |
-| Virelli Administrative Trust | $900,000 | $81,000 |
+| Holding | Founding | Co-founder owes (9%) | Back to Luis a month, 12 months, clean |
+|---|---|---|---|
+| Santo Nero Record Label | $150,000 | $13,500 | $11,375 |
+| Virelli Construction | $200,000 | $18,000 | $15,167 |
+| Sangue Verde Agrotek | $250,000 | $22,500 | $18,958 |
+| Del Mare Import Group | $300,000 | $27,000 | $22,750 |
+| Virelli Administrative Trust | $900,000 | $81,000 | $68,250 |
 
-- The picker shows what each person can pay. Not enough: we lend it, and they owe Luis (loyalty up, a favour open).
+- **Two streams bring it back, together exactly the price:** the holding pays its 91% in twelve equal months out of its pot; the co-founder's 9% of each month's profit goes to Luis until the debt is gone. A holding with $100,000 a month: a debt of $27,000 is gone in three months. Too little in the pot: it pays what it has, the rest moves to the next month.
+- It lands on La Cattedrale's CLEAN account, where the money came from. So a holding founded with dirty money washes its founding price once, in the open, without the 10% fee; the price for that is the chance on the slider.
+- The co-founder can be anybody who may be one today; nobody has to be rich first.
 - The co-founder now earns: 9% of every payout, 5% after the bell.
 - **Papers:** one signature line for the co-founder, "bought in for $X on (date)"; every Head of Board is named with their 5%.
 - **Old saves:** the first co-founder stays, the second is bought out and gets the money and a thank-you. In Virelli Cultural Holdings that is Nonna: her part goes with the $215,000 chair, Paolo stays.
@@ -101,20 +103,56 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 
 ## 3b. The pots
 
-- **One pot a holding**, from the day its papers are signed. Every month its branches put in what is left after board pay; the pop-up shows what each branch brought. The money of the bell goes into the same pot.
+- **One pot a holding**, from the day its papers are signed. First thing out of it: the founding money of Luis (› 2). Every month its branches put in what is left after board pay; the pop-up shows what each branch brought. The money of the bell goes into the same pot.
 - **Three ways out, no fourth:** 🏗️ build (buy, upgrade, open a branch of THIS holding) · 🤝 10% to a sister · 💵 a payout by the shares. A private holding pays out whenever Luis wants (71 / 9 / 5 / 5 / 5 / 5), a listed one only at the table.
 - **The 10%, once a quarter, counted by the game:** 10% of the profit of that quarter. It is taken before the dividend and the table sees the profit without it: test holding $1,407,095 → sent $140,710 → they see $1,266,386. GROWTH and DIVIDEND do not like it, CALM does not mind, and the share price feels it for that quarter.
 - **Why of the profit and not of the whole pot:** after the bell the pot holds $24M; 10% of that is more than the whole profit of the quarter, so the table would see a LOSS of $1.1M. The investors paid to build here.
 - The sister may build with it, but it never counts as HER profit: else two holdings push each other onto the exchange.
-- **What changes for the rest:** the profit no longer lands in the shared Holdings account by itself. That account lives on the washing, the rents, Luis's payouts and what else comes in. Old saves: the pots start empty, the shared account keeps every dollar.
+- **What changes for the rest:** the profit no longer lands in the shared Holdings account by itself. That account is from then on **La Cattedrale's clean account** (› 3c); it lives on the washing, the rents and what else comes in. Old saves: the pots start empty, and every clean dollar of today stays there.
 - Buying from the pot is one choice in the pay window (`sp137` / `MIX300`): FROM THE POT · CLEAN · DIRTY.
 - **Trap (measured):** what the month books for all buildings and the sum of the branches are not the same number (a test month booked $4.4M, the branches say about $3.5M). The pot must take what was really booked; the test proves shared account + pots = the same total as before.
 
-**The washing stays ours alone (measured).** $628,236 washed through a hotel: $571,694 landed in the shared account, the profit of the hotels stayed $381,362 to the dollar. So the washed money already stands outside the profit, and it never goes into a pot:
+**The washing stays ours alone (measured).** $628,236 washed through a hotel: $571,694 landed in the shared clean account (La Cattedrale's from now on), the profit of the hotels stayed $381,362 to the dollar. So the washed money already stands outside the profit, and it never goes into a pot:
 - **The open book:** sales, costs, profit, pot. That is all the table ever sees.
 - **Our own book:** the washing, for Luis and his money people. The page Laundering stays as it is: same shops, same room, same fee. A listed holding washes as much as before.
 - **The auditors of the first proposal are gone.** No shareholder asks, finds out or loses trust because of washing. One old small event does the opposite (`EV255_S`, "A shareholder asks … why {shop} earns more than it can sell"): it is taken out.
 - The police stay what they are today: they can still follow money. When a case opens, the table hears "trouble with the law", never which kind.
+
+## 3c. Who has what: La Cattedrale, the holdings, Luis
+
+- **La Cattedrale has the first money, in two purses:** dirty (`G.dirty`) and clean (`clean()`, the shared account of today). Washing moves money from the first to the second; nothing washed ever lands in a holding.
+- **The bar on top:** DIRTY · CLEAN (both La Cattedrale) · HOLDINGS (all pots together) · then what is there now. A click on any of them opens one pop-up (today `n67|clean` / `n67|dirty`): La Cattedrale dirty and clean, Luis's own account, and a row for each holding: in the pot, and of that the part in $ and % of Luis, the co-founder, the heads together (click: each head) and the public; under it the founding money that still comes back.
+- The parts are what each would get if the pot paid out today. They become real money at a payout; Luis's part goes to his own account (`V36.luis`).
+
+**Sponsoring: La Cattedrale gives a holding clean money.**
+- One slider, 0 to 100% = the chance that it looks weird on the numbers; under it the amount. chance = 1 − e^(−1.2 × what we gave this holding in twelve months, this gift included ÷ its sales of a quarter). Many small gifts count together.
+
+| Holding | Sales a month | 5% | 10% | 25% | 50% |
+|---|---|---|---|---|---|
+| Three pizzerias | $197,175 | $25,284 | $51,936 | $141,809 | $341,678 |
+| Cultural Holdings (test) | $3,120,690 | $400,176 | $821,994 | $2,244,416 | $5,407,744 |
+| Sangue Verde (test) | $6,210,040 | $796,334 | $1,635,733 | $4,466,293 | $10,761,179 |
+
+- The $821,994 that is 10% at Cultural Holdings is 81% at three pizzerias: the size of the holding decides, as he asked.
+- Looked weird: within a year the tax office finds it, like the trails of v300 (`month300`): a money case, the gift itself stays. The table hears "trouble with the law", never that it was a gift of ours (› 3b).
+- The gift is money in the pot, never profit: it lifts neither the worth nor the moment to go public.
+- **Buying a building for a holding:** the pot pays first. Too little in it: La Cattedrale pays the rest; the clean part counts as sponsoring, the dirty part keeps the slider of v300. A listed holding takes no dirty money.
+
+## 3d. What everybody earned with us
+
+- **One ledger a person**, for everybody of Bone 17, the holdings and La Cattedrale: date, for what, from whom, share, money; totals by kind; this month, this year, always. It opens from the person page (💰) and from the money pop-up; Finances › The Books has the list "who earned the most" with drop-downs (Bone 17 / Holdings / La Cattedrale, month / year / always). Names and faces open the person page.
+- **What the game knows today:** wages, the corner shares of the crew above a corner (`pay308`), the pay of heads and managers (`G.v35.pl`) and the officials (Bribe Ledger) are already counted by name when they are paid. **The crew's cut of raids (40%) and heists (30%) is one lump sum**: from now on it is divided over the people who went, the leader a double part. Artists, lawyers, specialists and gifts get their line where they are paid.
+- Kept small: totals by kind and by month for everybody, the last 40 lines a person.
+- **It starts at zero in an old save:** what was paid before was never written down by name, and we do not invent it.
+
+## 3e. The Pacific 500
+
+- **Finances › Stock Market becomes a list of 500 companies:** the 16 of today plus 484 new invented ones (no real names), 14 sectors (food and technology are new). Number, places won or lost, share, month, year, worth; search, drop-down of sectors, "+ more".
+- **We go public: ours comes in at the place its worth gives, and number 500 drops out.** A second holding: again one out. Ours never leaves the list; the worst that can happen is number 500.
+- **All numbers move:** theirs from the seed (their own wave, the wave of their sector, a yearly drift, and the shocks of our jobs that the game has already), ours from what we really do (› 3).
+- **Checked with a trial market:** worth by place = $300 billion ÷ place^1.48. The lowest door ($31.2M) comes in around number 490, the test holding ($56.3M) around 350, a worth of $250M is 131, one billion is 50. In a month the middle company moves 8 places. All 500 counted three times over: 3 milliseconds.
+- It is an exchange of our own: on the real Fortune 500 the last one has sales of $7.5 billion, no holding of ours would ever get in.
+- Nothing about them is stored (seed and day); shares can be bought in all 500, as in the 16 of today.
 
 ## 4. The 1,500 investors
 
@@ -203,14 +241,15 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 
 **The long plan:** after two listed holdings, exchanges in New York, London, Milan and Tokyo, each with its own investors; then Virelli shares in other companies up to a full takeover (Silverlake Hotels first); last the **Virelli Index**: six holdings listed at once, a legal way to the top of the world next to the street.
 
-## 9. How it is built: four versions
+## 9. How it is built: five versions
 
 | Version | What | Touches |
 |---|---|---|
-| **v340** | One co-founder who buys in, founding prices, the papers, old saves, Construction counts its rent and projects, the old button closed, **the pots and the 10%** | `monthlyBuildings`, `sp137`, `acc36`, `hd35().f`, `founder35`, `sign35`, `trust35`, `holding35`, `drill45`, `luisShare35`, `bornB228`, the first hour (v321b) |
-| **v341** | 1,500 investors, tastes, purses, their page | the late name book, `fill128`, `same25.js`, `place.js`, `rete.js` |
-| **v342** | GO PUBLIC, the three steps, the price, SHARES, Stock Market, dividend | `px20`, `trade20`, `stocks20Daily`, `OUT14`, `IN36`, `EV255_S` |
-| **v343** | The table, papers, voices, motions, sharks, fronts, flavours, the show | `show245`, `needsAll64`, `gift` and dinner of the person page |
+| **v340** | One co-founder, the shares 71 / 9 / 5, founding prices that Luis pays and gets back, the papers, old saves, Construction counts its rent and projects, the old button closed · the pots and the 10% · the bar on top and "Who has what" | `monthlyBuildings`, `sp137`, `acc36`, `ACC36`, `n67`, `hd35().f`, `founder35`, `sign35`, `trust35`, `holding35`, `drill45`, `luisShare35`, `bornB228`, the first hour (v321b) |
+| **v341** | Sponsoring with the slider · a ledger for everybody, the cut of a job by name | `month300`, `pay308`, `v9Daily`, `monthly35`, raids and `end92`, `pf40` |
+| **v342** | 1,500 investors, tastes, purses, their page | the late name book, `fill128`, `same25.js`, `place.js`, `rete.js` |
+| **v343** | GO PUBLIC, the three steps, the price, SHARES, dividend · the Pacific 500 | `px20`, `COMP20`, `trade20`, `stocks20Daily`, `OUT14`, `IN36`, `EV255_S` |
+| **v344** | The table, papers, voices, motions, sharks, fronts, flavours, the show | `show245`, `needsAll64`, `gift` and dinner of the person page |
 
 The hole of fault 1 can be closed by itself today.
 
@@ -220,4 +259,9 @@ The hole of fault 1 can be closed by itself today.
 2. ✔ Checked against real companies: $260,000 a month (› 3).
 3. ✔ × 10: plausible, on the careful side (› 3).
 4. ✔ Shareholders never see the washing and it goes on as today (› 3b).
-5. **Open:** is the 10% taken from the profit of the quarter (proposed) or from the whole pot, the money of the bell included?
+5. ✔ The 10% is taken from the profit of the quarter ("I like the rest").
+6. ✔ Luis pays the founding first, dirty and clean, and gets it back clean in 12 months; the co-founder pays from their monthly profit (› 2).
+7. ✔ Clean money on top by holding and by person, La Cattedrale with the first and the washed money, sponsoring with a slider (› 3c).
+8. ✔ A money ledger for everybody (› 3d). 9. ✔ The Pacific 500 (› 3e).
+
+Open: only his go for v340.
