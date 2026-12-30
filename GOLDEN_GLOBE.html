@@ -19084,7 +19084,7 @@ function spPop53(n,mode){mode=mode==="all"?"all":"best";const m=$("#modal"),U=G.
 		if(x.dt)act=`<button class="buy g" data-wd53="${esc(x.n)}" data-tip="They are courting — pick the wedding day.">📅 WEDDING DAY</button>`;
 		else act=`<button class="buy ${ok?"g":"r no282"}" data-pp53="${esc(x.n)}" data-tip="${esc(ok?"Chance "+x.ch+"% — yes: they start courting; no: opinion −8 and 30 days.":cd?"They said no — again in "+cd+" days.":x.why)}">💍 PROPOSE</button>`;
 		return `<tr class="${x.ok?"":"no53"}"><td><button class="nm53b" data-pf53="${esc(x.n)}" data-tip="Open ${esc(x.n)}'s page">${gender53(x.n)==="f"?"♀":"♂"} <b>${esc(short22(x.n))}</b></button><small>${esc(x.n!==short22(x.n)?x.n:"")}</small></td>
-			<td>${x.ag}</td><td>${S[0]} ${esc(x.sub||S[1])}</td><td><span class="ft53b" style="--f:${x.fit}%">${x.fit}%</span></td><td class="${x.r>=20?"ok":x.r<=-10?"bad":""}">${x.r>0?"+":""}${x.r}</td>
+			<td>${x.ag}</td><td>${S[0]} ${esc((x.sub||S[1]).replace(/^👵 /,""))}</td><td><span class="ft53b" style="--f:${x.fit}%">${x.fit}%</span></td><td class="${x.r>=20?"ok":x.r<=-10?"bad":""}">${x.r>0?"+":""}${x.r}</td>
 			<td class="tc53">${trChips44(x.n)}</td><td>${x.ok?(cd?"⏳ "+cd+"d":x.ch+"%"):"—"}</td><td class="ac53b"><button class="buy" data-pf53="${esc(x.n)}">👤 PROFILE</button>${act}</td></tr>`;};
 	const fb=(k,v,l,c)=>`<button class="btn ${U[k]===v||(v===1&&U[k])?"gold":"ghost"}" data-f53="${k}:${v}">${l}${c!=null?` <b>${num(c)}</b>`:""}</button>`;
 	let body;
@@ -30457,7 +30457,7 @@ const SPEC114={
 	cityguards(P,[city]){const t=P.textContent,men=+(t.match(/STAND DOWN\s*·\s*(\d+)/i)||[])[1]||0,rows=qa114(P,".g344:not(.gr87h)"),ok=rows.filter(r=>!r.classList.contains("no")).length;
 		return {pic:svg114("🛡️","#2f3a1e",city),rings:[[rows.length?100*ok/rows.length:0,ok+"/"+rows.length,"CAN BE PAID",RG114[1]],[Math.min(100,men*5),String(men),"MEN ON GUARD",RG114[0]]],
 			main:[...qa114(P,".bd62 > *")],rail:rail114(foot114(P),b=>b.matches("[data-py87]")).map(r=>Object.assign(r,{s:""}))};},
-	spouse(P,[n]){const v=(re)=>{const c=qa114(P,".v9sum > *").find(x=>re.test(x.textContent));return c?c.textContent:"";},can=parseInt((v(/can marry/i).match(/(\d+)\s*$/)||[])[1]||0),ch=parseInt((v(/best chance/i).match(/(\d+)\s*%/)||[])[1]||0);
+	spouse(P,[n]){const v=(re)=>{const c=qa114(P,".v9sum > *").find(x=>re.test(x.textContent));return c?c.textContent:"";},can=/^all/.test((G.ui.sp53||{}).mode||"")||!v(/can marry/i)?qa114(P,".sp53t [data-pp53].g").length&&cand53(n,"best").length:parseInt((v(/can marry/i).match(/(\d+)\s*$/)||[])[1]||0),ch=parseInt((v(/best chance/i).match(/(\d+)\s*%/)||[])[1]||0);
 		const look=qa114(P,".tp53b button"),rest=[...P.children].filter(x=>x.matches(".tp53b,.fl53,.bd53"));
 		return {pic:face114(n),rings:[[Math.min(100,can*10),String(can),"CAN MARRY NOW",RG114[0]],[ch,ch?ch+"%":"—","BEST CHANCE",RG114[1]]],nums:q114(P,".v9sum"),main:rest,
 			rail:rail114(look,b=>/look for/i.test(b.textContent)).map(r=>Object.assign(r,{s:/look for/i.test(r.b.textContent)?"everyone we know":"who we look for"}))};},
@@ -68329,6 +68329,9 @@ button.bx321b{cursor:pointer;transition:transform .16s}button.bx321b:hover{trans
 .ow345{margin:var(--s3) 0 var(--s2);font-size:20px;color:#e6c06a}.nw345{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) var(--s3);border:1px solid var(--l1);border-radius:var(--r2);background:#0004}.nw345>span{display:flex;gap:var(--s1);flex-wrap:wrap}.nw345 .fc345{width:44px;height:44px}.nw345 b{font-size:22px;white-space:nowrap}.off345{filter:saturate(.35)}.cr345{border:1px solid var(--l2);border-radius:var(--r2);background:#0004;color:#f0dfb6;font:inherit;padding:var(--s0) var(--s3);cursor:pointer}
 #v-missions .sr59:not(#_),#modal .sr59:not(#_){grid-template-columns:28px 1.6fr 1.2fr 170px}.sr59 .g78b:not(#_){white-space:nowrap}
 .page .to339 .btn62[data-all339]:not(#_):not(#__){color:#2a1608}
+#modal .sp53p .g114{grid-template-columns:330px minmax(0,1fr)}#modal .sp53p .g114>.c1-114{grid-column:1;grid-row:1}#modal .sp53p .g114>.c2-114{grid-column:2;grid-row:1/3}#modal .sp53p .g114>.rl114{grid-column:1;grid-row:2;align-self:start}#modal .sp53p .g114{grid-template-rows:auto 1fr}
+#modal .sp53t td.ac53b{white-space:nowrap}#modal .sp53t{background:rgba(18,10,8,.72)}#modal .sp53t .ac53b .buy:not(.g):not(.r):not(#_){background:var(--b3);color:#dccaa4;border:1px solid var(--l2);box-shadow:none}
+#modal .pop.fl114 .rl114>.bt114.g114{flex:0 0 auto!important;max-height:76px!important}
 /* end v345 css */
 
 </style>

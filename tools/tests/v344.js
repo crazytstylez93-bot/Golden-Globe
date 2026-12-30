@@ -40,7 +40,7 @@ r=await ev(([A,V,S])=>{v130Fix().mig=1;v339Fix();G.cash=9e6;G.dirty=9e6;G.t=30;G
  return {b:Object.keys(B),p:[2,4,5,6].map(price344)};},[A,V,S]);
 T(r.b.length===5,"five buildings "+J(r.b));T(r.p.join()==="27500,57750,98000,180000","his four prices "+J(r.p));
 await ev(()=>guardOne87(B.wh));await wait(400);r=await fit();T(r.f&&!r.c.length,"the security window fits "+J(r));await shot('crew');
-r=await ev(()=>{const b=document.querySelector('#modal [data-gp87]');return {t:b&&b.textContent,m:clean()+G.dirty,sz:document.querySelectorAll('#modal .sz344').length};});T(/A MONTH/.test(r.t||"")&&r.sz===4,"the button says the monthly price "+J(r));
+r=await ev(()=>{const b=document.querySelector('#modal [data-gp87]');return {t:b&&b.textContent,m:clean()+G.dirty,sz:document.querySelectorAll('#modal .sz344').length};});T(/MO$/.test(r.t||"")&&r.sz===4,"the button says the monthly price "+J(r));
 const m0=r.m;await click('#modal [data-s344="sz|0"]');await wait(250);await click('#modal [data-gp87]');await wait(400);T(await ev(m=>!gd87(B.wh).n&&clean()+G.dirty===m,m0),"nothing before the deal sheet is signed");await shot('deal');await click('#deal72 [data-d72="ok"]');await wait(500);
 r=await ev(m=>{const g=gd87(B.wh);return {n:g.n,h:g.h,own:g.w.length,bill:bill344(g),paid:m-clean()-G.dirty,st:g.h&&crewStatus(g.h),a:num344(B.wh)};},m0);
 T(r.n===3&&r.h&&r.st==="on guard"&&r.paid>0&&r.paid<=36000&&r.a.d>20,"a Basic crew stands there "+J(r));await shut();
