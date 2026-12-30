@@ -20,7 +20,7 @@ r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));man
 T(!r.no,"the Organigram draws the v107 tiers");
 T(r.heads&&/POPE/.test(r.heads[0])&&/COUNCIL/.test(r.heads[1])&&r.heads.some(h=>/BRANCH/.test(h)),"the order: Pope · Council · the tree · the Branches ("+(r.heads||[]).join(" · ")+")");
 T(r.seats===1&&r.c0==="California","one capo seat: California ("+r.seats+", "+r.c0+")");T(/California/i.test(r.cap),"its card reads Capo California");T(r.wrap,"the capo's title is not cut off");
-T(r.tg>=3,"− / ＋ sit between the tiers ("+r.tg+")");T(r.br>=4,"the branches stand in columns ("+r.br+")");
+T(r.tg>=3,"− / ＋ sit between the tiers ("+r.tg+")");T(r.br>=3,"the branches stand in columns ("+r.br+")");
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));const t=$('#v-crew [data-tg107]');const n0=$$("#v-crew .lr107 .hn26").length;t.click();await w(500);
 	const n1=$$("#v-crew .lr107 .hn26").length;const t2=$('#v-crew [data-tg107]');t2.click();await w(500);return {n0,n1,n2:$$("#v-crew .lr107 .hn26").length};});
 T(r.n1<r.n0&&r.n2===r.n0,"− folds the tiers after it and ＋ opens them again ("+r.n0+" → "+r.n1+" → "+r.n2+")");

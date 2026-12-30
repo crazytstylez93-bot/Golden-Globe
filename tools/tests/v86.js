@@ -54,11 +54,11 @@ r=await p.evaluate(()=>{$("#modal").classList.remove("on");const o=G.v52.own[0],
 	for(let i=0;i<20;i++){const t=mk86(o,day+i,"gang");t.str=-500;res86(t,day);if(t.res==="repelled")rep++;}
 	for(let i=0;i<20;i++){const t=mk86(o,day+40+i,"gang");t.str=900;G.dirty+=1e5;res86(t,day);if(t.res==="hit")hit++;}
 	const dmg=hq86(o).dmg>day;hq86(o).dmg=0;Object.values(hq86(o).tm).forEach(x=>x.off=0);
-	let s=0,tried=0;for(let i=0;i<10;i++){const t=mk86(o,day+80+i,"gang");t.str=-300;if(ACT86.strike(t.id))s++;tried+=t.tried?1:0;}
-	const t2=mk86(o,day+99,"gang");ACT86.strike(t2.id);const again=V.t.find(x=>x.id===t2.id);const tr=again.tried;ACT86.strike(t2.id);
+	let s=0,tried=0;/* a lost strike hurts the team: healed each time, so the chance stays 90 % */for(let i=0;i<40;i++){const t=mk86(o,day+80+i,"gang");t.str=-300;Object.values(hq86(o).tm).forEach(x=>x.off=0);if(ACT86.strike(t.id))s++;tried+=t.tried?1:0;}
+	const t2=mk86(o,day+130,"gang");ACT86.strike(t2.id);const again=V.t.find(x=>x.id===t2.id);const tr=again.tried;ACT86.strike(t2.id);
 	return {rep,hit,dmg,s,tried,tr,n:V.n};});
 ok(r.rep>=17,"a strong defence beats a weak gang back ("+r.rep+"/20)");ok(r.hit>=17&&r.dmg,"a strong gang hits a weak house: cash lost, the house damaged ("+r.hit+"/20)");
-ok(r.s>=7&&r.tried===10,"⚔️ STRIKE FIRST calls the move off when attack is high ("+r.s+"/10)");ok(r.tr,"a strike is tried once a threat");
+ok(r.s>=28&&r.tried===40,"⚔️ STRIKE FIRST calls the move off when attack is high ("+r.s+"/40)");ok(r.tr,"a strike is tried once a threat");
 /* 6. police searches: cover and the warning */
 r=await p.evaluate(()=>{const o=G.v52.own[1],day=Math.floor(G.t);let a=0,b2=0;G.heatFed=0;
 	const c=st86(o).c;let cw=0,cn=0;
