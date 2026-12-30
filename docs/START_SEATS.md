@@ -12,17 +12,21 @@ Golden Globe · 30 December 2026 · based on version v339 · for the chat that b
 
 4.  Every leader has a second job: La Cattedrale in the holdings, Bone 17 at the head of a raiding or scouting team. Only the City Crown has none.
 
-5.  Every crew has a leader. Bagging and warehouse crews get an overseer, transport crews a Transport Muscle, security crews a head guard.
+5.  La Cattedrale stays out of the crews. A made man has a legal job in a holding and watches over one city, beside the City Crown. A capo watches over one state.
 
-6.  A cooking crew is one overseer, one scientist, one cook and two guards. The pill presser is gone.
+6.  A team that goes out to kill or abduct always has one person who pulls the trigger, chosen by the owner. Only that person gets the kill.
 
-7.  One button, ADD SECURITY CREW, at every building. It replaces choosing guards one by one and the guard upgrades.
+7.  Every crew has a leader. Bagging and warehouse crews get an overseer, transport crews a Transport Muscle, security crews a head guard.
 
-8.  The Front staff crew is gone. Every front has a manager by itself.
+8.  A cooking crew is one overseer, one scientist, one cook and two guards. The pill presser is gone.
 
-9.  Somebody who is not in Bone 17 yet can always be made a runner from the job pop-up.
+9.  One button, ADD SECURITY CREW, at every building. It replaces choosing guards one by one and the guard upgrades.
 
-10. A new game starts with every seat filled (chapter 11).
+10. The Front staff crew is gone. Every front has a manager by itself.
+
+11. Somebody who is not in Bone 17 yet can always be made a runner from the job pop-up.
+
+12. A new game starts with every seat filled (chapter 12).
 
 # 1. La Cattedrale: seven chairs
 
@@ -38,7 +42,7 @@ The last two columns are for the owner to fill in.
 | **Head of Muscle** | Watchfather               | Guards stop 25% more attacks, cash runs 25% less risk, safe house guards 25% better |         |               |
 | **The Money Man**  | Il Notaio                 | Laundering fee 1% lower                                                             |         |               |
 
-Capos, made men and associates stay as they are. Every City Crown also has a seat on the board, for as long as they wear the crown.
+Capos, made men and associates keep their ranks. Every City Crown also has a seat on the board, for as long as they wear the crown.
 
 The old Italian name of a chair stands in its hover, not on the screen.
 
@@ -60,14 +64,17 @@ A crowned city fears both names more: Bone 17 and La Cattedrale. In v339 fear is
 
 # 2. Everybody in leadership has a second job
 
-| **Who**                            | **Second job**                                                                                             |
-|------------------------------------|------------------------------------------------------------------------------------------------------------|
-| **The council and the capos**      | A legal seat in the holdings: co-founder, Head of Board or Operational Manager                             |
-| **The Don**                        | Managing Director of every holding, 80%. The two co-founders hold 10% each (the owner’s own holdings file) |
-| **City Crown**                     | None. The crown is enough, with the seat on the board of La Cattedrale. No tie to a holding                |
-| **Set Commanders and lieutenants** | Leader of a raiding team or a scouting team                                                                |
-| **Hustlers**                       | Leader of their own corner crew                                                                            |
-| **Other friends of the family**    | A place in a crew: overseer, Transport Muscle, driver, head guard or scout                                 |
+| **Who**                            | **Second job**                                                                                                          |
+|------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| **The council**                    | A legal seat in the holdings: co-founder or Head of Board                                                               |
+| **Capos**                          | Head of Board of a branch                                                                                               |
+| **Made men**                       | **Head of Board of one branch, or Operational Manager.** They are younger or newer to the family, so never a co-founder |
+| **Associates**                     | Head of Board or Operational Manager, the same as a made man                                                            |
+| **The Don**                        | Managing Director of every holding, 80%. The two co-founders hold 10% each (the owner’s own holdings file)              |
+| **City Crown**                     | None. The crown is enough, with the seat on the board of La Cattedrale. No tie to a holding                             |
+| **Set Commanders and lieutenants** | Leader of a raiding team or a scouting team                                                                             |
+| **Hustlers**                       | Leader of their own corner crew                                                                                         |
+| **Other friends of the family**    | A place in a crew: overseer, Transport Muscle, driver, head guard or scout                                              |
 
 - A second job never makes somebody “busy” for the first one, and never throws them out of it. Both stand on the person page.
 
@@ -75,7 +82,27 @@ A crowned city fears both names more: Bone 17 and La Cattedrale. In v339 fear is
 
 - A legal seat can only be taken once its holding is founded. Until then the card names the holding it waits for.
 
+## La Cattedrale stays out of the crews
+
+La Cattedrale is never tied to the criminal crews directly. Its people watch over a place, and that is all.
+
+| **Who**       | **Watches over**                     | **Beside**                  | **In v339**                                                                     |
+|---------------|--------------------------------------|-----------------------------|---------------------------------------------------------------------------------|
+| **Capo**      | One state                            |                             | The same                                                                        |
+| **Made man**  | One city                             | The City Crown of that city | The city is there (v308), but a made man can still be put in a crew or on a job |
+| **Associate** | Learns from a made man, two for each |                             | The same, and can still be put in a crew                                        |
+
+- Nobody of La Cattedrale stands in the lists for a crew, a raid, a scouting team, a heist or a security crew. In v339 only capos and higher and City Crowns are kept out; now made men and associates too.
+
+- **The one exception is the first kill.** For that somebody of La Cattedrale can go out, alone or with a team, and then pulls the trigger (chapter 7).
+
+- Becoming a made man means leaving the crew. The pop-up of the oath shows who takes over the place, with the best fit first.
+
+- A made man without a city or without a legal job shows the open place on the card. A click opens the list.
+
 # 3. The crews
+
+Every place in this chapter is for Bone 17 and the friends of the family, never for La Cattedrale.
 
 | **Crew**            | **Who leads**                     | **Other places**                         | **In v339**                                             |
 |---------------------|-----------------------------------|------------------------------------------|---------------------------------------------------------|
@@ -161,13 +188,43 @@ A saved game keeps what was paid for: guards and teams at a building become its 
 
 - It stays closed for minors, for the dead, for people in prison, and for somebody who does not want to join.
 
-# 7. Rules while building
+# 7. Killing and abducting: who pulls the trigger
+
+Both can be done alone or with a team. In v339 a team is up to three of our own people, and nobody chooses who does it: **everybody in the team gets a first kill at once.**
+
+1.  Choose who goes: one person, or a team of up to three.
+
+2.  **With a team, the pop-up asks: WHO PULLS THE TRIGGER?** Every person in the team has a 🎯 beside the name. One click chooses.
+
+3.  The order can only be given once somebody is chosen. Until then the button says CHOOSE WHO PULLS THE TRIGGER.
+
+4.  Somebody who goes alone pulls the trigger. A hired hitman too.
+
+## What the choice does
+
+| **What**                    | **Pulls the trigger**                                     | **The others in the team** |
+|-----------------------------|-----------------------------------------------------------|----------------------------|
+| **First kill**              | Gets it, with the loyalty of today (+15)                  | Do not get it              |
+| **Refusing the first kill** | Can say no, as today. Choose somebody else or call it off | Are not asked              |
+| **Dirty Ledger**            | Stands there as the killer                                | Stand there as the team    |
+| **Loyalty for dirty work**  | As today                                                  | As today                   |
+| **Police**                  | The shot is on this name                                  | Were there: a smaller part |
+
+- **Abducting:** the same choice. This person takes the target, and shoots if it comes to that. Only a dead target counts as a first kill.
+
+- **A killing or drive-by from the mission planner** asks the same. In v339 the leader gets the kill by himself.
+
+- **PERFORM FIRST KILL** on a person page puts that person on the trigger. You can still add a team.
+
+- **La Cattedrale:** whoever has no first kill yet stands in the list, marked FIRST KILL, and can only be taken to pull the trigger. After that first kill they are gone from the list for good.
+
+# 8. Rules while building
 
 - Read the golden rules first. My rule first (26): a seat given by hand always works, 👑 BY MY WORD.
 
-- Family Firewall: minors never get a seat, a crew or a second job.
+- Family Firewall: minors never get a seat, a crew or a second job, and never go to a killing.
 
-- Old saves load by themselves. Whoever sat in one of the five old chairs stays a made man.
+- Old saves load by themselves. Whoever sat in one of the five old chairs stays a made man. First kills already given stay.
 
 - On screen a box shows a name and one short value. The explanation stands in the hover, one or two sentences.
 
@@ -175,13 +232,23 @@ A saved game keeps what was paid for: guards and teams at a building become its 
 
 - Places that name the old chairs must follow: the council meeting, the Path, the hall of fame, needs and alerts, the organigram, texts and hovers.
 
-- The start in v339 (Adri, Silk and Vic as the three runners) is replaced by the filled start, only when the owner has filled in chapters 1, 9 and 10 or has approved chapter 11.
+- The start in v339 (Adri, Silk and Vic as the three runners) is replaced by the filled start, only when the owner has filled in chapters 1, 10 and 11 or has approved chapter 12.
 
-# 8. Chosen here, not by the owner
+# 9. Chosen here, not by the owner
 
 The owner can change each of these.
 
 - +5 fear for a crowned city.
+
+- Associates stay out of the crews too, and also take a legal job.
+
+- In a saved game a made man or associate in a crew keeps the place until you choose who takes over; one alert lists them all.
+
+- Somebody of La Cattedrale goes out only once: for the first kill, and pulls the trigger then.
+
+- For an abduction the chosen person takes the target, and shoots if needed.
+
+- For the police the shot counts on one name, the others were there.
 
 - A crew without an overseer works, but gets no crew bonus.
 
@@ -195,24 +262,24 @@ The owner can change each of these.
 
 - The Farmer keeps only the harvest bonus, The Chemist only the lab bonus.
 
-# 9. To fill in: the men, Bone 17 and the crews
+# 10. To fill in: the men, Bone 17 and the crews
 
-Empty on purpose. A proposal with names is in chapter 11.
+Empty on purpose. A proposal with names is in chapter 12.
 
-| **La Cattedrale**      | **Who** | **Second job** |
-|------------------------|---------|----------------|
-| **Capo of California** |         |                |
-| **Capo, second state** |         |                |
-| **Made man 1**         |         |                |
-| **Made man 2**         |         |                |
-| **Made man 3**         |         |                |
-| **Made man 4**         |         |                |
-| **Made man 5**         |         |                |
-| **Made man 6**         |         |                |
-| **Made man 7**         |         |                |
-| **Associate 1**        |         |                |
-| **Associate 2**        |         |                |
-| **Associate 3**        |         |                |
+| **La Cattedrale**           | **Who** | **Second job** |
+|-----------------------------|---------|----------------|
+| **Capo of California**      |         |                |
+| **Capo, second state**      |         |                |
+| **Made man of Los Angeles** |         |                |
+| **Made man 2**              |         |                |
+| **Made man 3**              |         |                |
+| **Made man 4**              |         |                |
+| **Made man 5**              |         |                |
+| **Made man 6**              |         |                |
+| **Made man 7**              |         |                |
+| **Associate 1**             |         |                |
+| **Associate 2**             |         |                |
+| **Associate 3**             |         |                |
 
 | **Bone 17**                      | **Who** | **Second job** |
 |----------------------------------|---------|----------------|
@@ -226,6 +293,10 @@ Empty on purpose. A proposal with names is in chapter 11.
 | **Hustler, corner crew 2**       |         | Leads the crew |
 | **Hustler, corner crew 3**       |         | Leads the crew |
 | **Hustler, corner crew 4**       |         | Leads the crew |
+| **Runner 1**                     |         |                |
+| **Runner 2**                     |         |                |
+| **Runner 3**                     |         |                |
+| **Runner 4**                     |         |                |
 | **Medic**                        |         |                |
 | **Tech**                         |         |                |
 | **Locksmith**                    |         |                |
@@ -246,32 +317,34 @@ Empty on purpose. A proposal with names is in chapter 11.
 | **Scouting team 1: leader**             |            |                           |
 | **Scouting team 2: leader**             |            |                           |
 
-# 10. To fill in: the holdings
+# 11. To fill in: the holdings
 
 ## Virelli Cultural Holdings
 
-| **Seat or branch**           | **Head of Board** | **Operational Manager** |
+Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+| **Branch**                   | **Head of Board** | **Operational Manager** |
 |------------------------------|-------------------|-------------------------|
 | **Virelli Family Pizzerias** |                   |                         |
 | **Nonna's Cuts**             |                   |                         |
 | **La Pace Eternal**          |                   |                         |
 | **Éclypse Hotels**           |                   |                         |
 
-Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
 ## Virelli Administrative Trust
 
-| **Seat or branch**        | **Head of Board** | **Operational Manager** |
+Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+| **Branch**                | **Head of Board** | **Operational Manager** |
 |---------------------------|-------------------|-------------------------|
 | **Meridiana Law Offices** |                   |                         |
 | **San Sepolcro Church**   |                   |                         |
 | **The Monarch Hotel**     |                   |                         |
 
-Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
 ## Del Mare Import Group
 
-| **Seat or branch**            | **Head of Board** | **Operational Manager** |
+Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+| **Branch**                    | **Head of Board** | **Operational Manager** |
 |-------------------------------|-------------------|-------------------------|
 | **Linea Bianca Cold Storage** |                   |                         |
 | **SuiteSupply Co.**           |                   |                         |
@@ -281,11 +354,11 @@ Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\
 | **Oliva Blu Logistics**       |                   |                         |
 | **Formaggio Credente Co.**    |                   |                         |
 
-Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
 ## Sangue Verde Agrotek
 
-| **Seat or branch**           | **Head of Board** | **Operational Manager** |
+Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+| **Branch**                   | **Head of Board** | **Operational Manager** |
 |------------------------------|-------------------|-------------------------|
 | **Porco Vero Feed Yards**    |                   |                         |
 | **Capra Nera Farms**         |                   |                         |
@@ -293,20 +366,20 @@ Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\
 | **Terra Gorda Cattle Range** |                   |                         |
 | **Gallina Interna Poultry**  |                   |                         |
 
-Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
 ## Virelli Construction
 
-| **Seat or branch** | **Head of Board** | **Operational Manager** |
-|--------------------|-------------------|-------------------------|
-| **The Estate**     |                   |                         |
-| **Projects**       | The Don           |                         |
-
 Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+| **Branch**     | **Head of Board** | **Operational Manager** |
+|----------------|-------------------|-------------------------|
+| **The Estate** |                   |                         |
+| **Projects**   | The Don           |                         |
 
 ## Santo Nero Record Label
 
-| **Seat or branch**      | **Head of Board** | **Operational Manager** |
+Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+| **Branch**              | **Head of Board** | **Operational Manager** |
 |-------------------------|-------------------|-------------------------|
 | **Silk Vice**           |                   |                         |
 | **Club Santo Nero**     |                   |                         |
@@ -315,57 +388,57 @@ Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\
 | **Golden Ear Talent**   |                   |                         |
 | **Drip House**          |                   |                         |
 
-Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
-# 11. Proposal: the start and the rise
+# 12. Proposal: the start and the rise
 
 Names chosen from the skills in v339 and the owner’s own family list. The number is how well the skills fit the job, out of 100.
 
 ## A new game
 
-| **House**         | **Seat**                     | **Who**                      | **Fit** | **Second job**                           |
-|-------------------|------------------------------|------------------------------|---------|------------------------------------------|
-| **La Cattedrale** | The Don                      | Luis Virelli                 |         | Managing Director of every holding, 80%  |
-| **La Cattedrale** | Underboss                    | Vincent Virelli              | 74      | Head of Board, Nonna's Cuts              |
-| **La Cattedrale** | Consigliere                  | Gio Virelli                  | 84      | Co-founder, Virelli Administrative Trust |
-| **La Cattedrale** | The Chemist                  | Isandro “Ice” Mena           | 90      | Co-founder, Sangue Verde Agrotek         |
-| **La Cattedrale** | The Farmer                   | Dante “Bloodline” Costa      | 46      | Co-founder, Sangue Verde Agrotek         |
-| **La Cattedrale** | Head of Muscle               | Nico Virelli                 | 66      | Head of Board, Porco Vero Feed Yards     |
-| **La Cattedrale** | The Money Man                | Marco Virelli                | 50      | Co-founder, Del Mare Import Group        |
-| **La Cattedrale** | Capo of California           | Rocco Virelli                | 76      | Head of Board, Capra Nera Farms          |
-| **La Cattedrale** | Capo                         | Alessandro Virelli           | 36      | Head of Board, Anatra Lago Ponds         |
-| **La Cattedrale** | Made man                     | Lorenzo “Enzo” Virelli       | 38      | Head of Board, Silk Vice                 |
-| **La Cattedrale** | Made man                     | Armando “Mando” Virelli      | 44      | Operational Manager, Nonna's Cuts        |
-| **La Cattedrale** | Made man                     | Bruno “Ghost” Arpino         | 30      | Operational Manager, SuiteSupply Co.     |
-| **La Cattedrale** | Made man                     | Angelo Virelli               | 40      | Overseer, cooking crew                   |
-| **La Cattedrale** | Made man                     | Toni Virelli                 | 38      | Overseer, plantation crew                |
-| **La Cattedrale** | Made man                     | Luca “Bricks” Nardone        | 81      | Head guard, first security crew          |
-| **La Cattedrale** | Made man                     | Donato “Doni” Mancini        | 80      | Transport Muscle, transport crew 2       |
-| **La Cattedrale** | Associate                    | Francesco “Frankie” Virelli  | 55      | Head of Board, Terra Gorda Cattle Range  |
-| **La Cattedrale** | Associate                    | Chiara Virelli               | 32      | Operational Manager, Club Santo Nero     |
-| **La Cattedrale** | Associate                    | Renzo “Ren” Alvarez          | 76      | Operational Manager, Silk Vice           |
-| **Bone 17**       | City Crown of Los Angeles    | Adriano “Adri” Romano        | 75      | Seat on the board of La Cattedrale       |
-| **Bone 17**       | Set Commander of Los Angeles | Silvano “Silk” Grimaldi      | 93      | Leader, raiding team 1                   |
-| **Bone 17**       | Lieutenant                   | Vittorio “Vic” Bellini       | 81      | Leader, scouting team 1                  |
-| **Bone 17**       | Lieutenant                   | Rosaria “Zari” Vitti         | 80      | Leader, scouting team 2                  |
-| **Bone 17**       | Lieutenant                   | Ennio “Red Jack” Vitale      | 64      | Leader, raiding team 2                   |
-| **Bone 17**       | Lieutenant                   | Daniel “Dru” Cabrera         | 68      | Leader, raiding team 3                   |
-| **Bone 17**       | Hustler                      | Mateo “El Mago” Ramos        | 90      | Leader, corner crew 1                    |
-| **Bone 17**       | Hustler                      | Claudia Bellucci             | 90      | Leader, corner crew 2                    |
-| **Bone 17**       | Hustler                      | Emilio Rivera                | 77      | Leader, corner crew 3                    |
-| **Bone 17**       | Hustler                      | Diego “Little Saint” Morales | 58      | Leader, corner crew 4                    |
-| **Bone 17**       | Soldier                      | Mateo “Machete” Garza        | 93      | Transport Muscle, transport crew 1       |
-| **Bone 17**       | Soldier                      | Lorenzo “Zo” Peña            | 48      | Overseer, bagging crew                   |
-| **Bone 17**       | Soldier                      | Arturo “Art” Velásquez       | 36      | Overseer, warehouse crew                 |
-| **Bone 17**       | Runner                       | Alessio “Lex” Taviani        | 96      | Driver, transport crew 1                 |
-| **Bone 17**       | Runner                       | Ruben “Rook” Hernández       | 90      | Driver, transport crew 2                 |
-| **Bone 17**       | Runner                       | Javier “Javi” Delgado        | 96      | Driver for the corner crews              |
-| **Bone 17**       | Runner                       | Felix “Flick” Mendoza        | 68      | Scout, scouting team 1                   |
-| **Bone 17**       | Runner                       | Isaías “Sía” Torres          | 54      | Scout, scouting team 2                   |
-| **Bone 17**       | Medic                        | Noah Virelli                 | 70      | Head of Board, SuiteSupply Co.           |
-| **Bone 17**       | Tech                         | Leo Virelli                  | 70      |                                          |
-| **Bone 17**       | Locksmith                    | Mason “Mase” Carter          | 100     |                                          |
-| **Bone 17**       | Demolition man               | Rocco “Knives” Mariani       | 66      |                                          |
+| **House**         | **Seat**                     | **Who**                      | **Fit** | **Second job**                                 |
+|-------------------|------------------------------|------------------------------|---------|------------------------------------------------|
+| **La Cattedrale** | The Don                      | Luis Virelli                 |         | Managing Director of every holding, 80%        |
+| **La Cattedrale** | Underboss                    | Vincent Virelli              | 74      | Head of Board, Nonna's Cuts                    |
+| **La Cattedrale** | Consigliere                  | Gio Virelli                  | 84      | Co-founder, Virelli Administrative Trust       |
+| **La Cattedrale** | The Chemist                  | Isandro “Ice” Mena           | 90      | Co-founder, Sangue Verde Agrotek               |
+| **La Cattedrale** | The Farmer                   | Dante “Bloodline” Costa      | 46      | Co-founder, Sangue Verde Agrotek               |
+| **La Cattedrale** | Head of Muscle               | Nico Virelli                 | 66      | Head of Board, Porco Vero Feed Yards           |
+| **La Cattedrale** | The Money Man                | Marco Virelli                | 50      | Co-founder, Del Mare Import Group              |
+| **La Cattedrale** | Capo of California           | Rocco Virelli                | 76      | Head of Board, Capra Nera Farms                |
+| **La Cattedrale** | Capo                         | Alessandro Virelli           | 36      | Head of Board, Anatra Lago Ponds               |
+| **La Cattedrale** | Made man                     | Lorenzo “Enzo” Virelli       | 34      | Head of Board, Silk Vice                       |
+| **La Cattedrale** | Made man of Los Angeles      | Armando “Mando” Virelli      | 37      | Operational Manager, Nonna's Cuts              |
+| **La Cattedrale** | Made man                     | Bruno “Ghost” Arpino         | 36      | Operational Manager, SuiteSupply Co.           |
+| **La Cattedrale** | Made man                     | Angelo Virelli               | 41      | Operational Manager, Éclypse Hotels            |
+| **La Cattedrale** | Made man                     | Toni Virelli                 | 40      | Head of Board, Oliva Blu Logistics             |
+| **La Cattedrale** | Made man                     | Luca “Bricks” Nardone        | 47      | Operational Manager, The Estate                |
+| **La Cattedrale** | Made man                     | Donato “Doni” Mancini        | 46      | Operational Manager, Notte Bianca Distributors |
+| **La Cattedrale** | Associate                    | Francesco “Frankie” Virelli  | 55      | Head of Board, Terra Gorda Cattle Range        |
+| **La Cattedrale** | Associate                    | Chiara Virelli               | 32      | Operational Manager, Club Santo Nero           |
+| **La Cattedrale** | Associate                    | Renzo “Ren” Alvarez          | 76      | Operational Manager, Silk Vice                 |
+| **Bone 17**       | City Crown of Los Angeles    | Adriano “Adri” Romano        | 75      | Seat on the board of La Cattedrale             |
+| **Bone 17**       | Set Commander of Los Angeles | Silvano “Silk” Grimaldi      | 93      | Leader, raiding team 1                         |
+| **Bone 17**       | Lieutenant                   | Vittorio “Vic” Bellini       | 81      | Leader, scouting team 1                        |
+| **Bone 17**       | Lieutenant                   | Rosaria “Zari” Vitti         | 80      | Leader, scouting team 2                        |
+| **Bone 17**       | Lieutenant                   | Ennio “Red Jack” Vitale      | 64      | Leader, raiding team 2                         |
+| **Bone 17**       | Lieutenant                   | Daniel “Dru” Cabrera         | 68      | Leader, raiding team 3                         |
+| **Bone 17**       | Hustler                      | Mateo “El Mago” Ramos        | 90      | Leader, corner crew 1                          |
+| **Bone 17**       | Hustler                      | Claudia Bellucci             | 90      | Leader, corner crew 2                          |
+| **Bone 17**       | Hustler                      | Emilio Rivera                | 77      | Leader, corner crew 3                          |
+| **Bone 17**       | Hustler                      | Javier “Javi” Delgado        | 57      | Leader, corner crew 4                          |
+| **Bone 17**       | Soldier                      | Mateo “Machete” Garza        | 93      | Transport Muscle, transport crew 1             |
+| **Bone 17**       | Soldier                      | Lorenzo “Zo” Peña            | 48      | Overseer, bagging crew                         |
+| **Bone 17**       | Soldier                      | Arturo “Art” Velásquez       | 36      | Overseer, warehouse crew                       |
+| **Bone 17**       | Soldier                      | Diego “Little Saint” Morales | 50      | Overseer, plantation crew                      |
+| **Bone 17**       | Soldier                      | Talia Ortega                 | 38      | Overseer, cooking crew                         |
+| **Bone 17**       | Soldier                      | Carmine “Carma” DeSantis     | 60      | Transport Muscle, transport crew 2             |
+| **Bone 17**       | Runner                       | Alessio “Lex” Taviani        | 96      | Driver, transport crew 1                       |
+| **Bone 17**       | Runner                       | Ruben “Rook” Hernández       | 90      | Driver, transport crew 2                       |
+| **Bone 17**       | Runner                       | Felix “Flick” Mendoza        | 68      | Scout, scouting team 1                         |
+| **Bone 17**       | Runner                       | Isaías “Sía” Torres          | 54      | Scout, scouting team 2                         |
+| **Bone 17**       | Medic                        | Noah Virelli                 | 70      | Head of Board, SuiteSupply Co.                 |
+| **Bone 17**       | Tech                         | Leo Virelli                  | 70      |                                                |
+| **Bone 17**       | Locksmith                    | Mason “Mase” Carter          | 100     |                                                |
+| **Bone 17**       | Demolition man               | Rocco “Knives” Mariani       | 66      | Head guard, first security crew                |
 
 ## The holdings
 
@@ -375,7 +448,7 @@ Names chosen from the skills in v339 and the owner’s own family list. The numb
 |                                  | Virelli Family Pizzerias                                    | Paolo Virelli               | Marco Virelli           |
 |                                  | Nonna's Cuts                                                | Vincent Virelli             | Armando “Mando” Virelli |
 |                                  | La Pace Eternal                                             | Carla Virelli               | Lina Virelli            |
-|                                  | Éclypse Hotels                                              | Rosetta “Rosie” Virelli     | open                    |
+|                                  | Éclypse Hotels                                              | Rosetta “Rosie” Virelli     | Angelo Virelli          |
 | **Virelli Administrative Trust** | Co-founders: Gio Virelli and Elena Virelli                  |                             |                         |
 |                                  | Meridiana Law Offices                                       | Elena Virelli               | open                    |
 |                                  | San Sepolcro Church                                         | Carmela “Mel” Virelli       | open                    |
@@ -384,9 +457,9 @@ Names chosen from the skills in v339 and the owner’s own family list. The numb
 |                                  | Linea Bianca Cold Storage                                   | Marco Virelli               | Matteo “Teo” Rinaldi    |
 |                                  | SuiteSupply Co.                                             | Noah Virelli                | Bruno “Ghost” Arpino    |
 |                                  | Fedele Wines                                                | Nina Russo                  | Javier “Javi” Delgado   |
-|                                  | Notte Bianca Distributors                                   | Rosetta “Rosie” Virelli     | open                    |
+|                                  | Notte Bianca Distributors                                   | Rosetta “Rosie” Virelli     | Donato “Doni” Mancini   |
 |                                  | Truffo Nero Imports                                         | open                        | open                    |
-|                                  | Oliva Blu Logistics                                         | open                        | open                    |
+|                                  | Oliva Blu Logistics                                         | Toni Virelli                | open                    |
 |                                  | Formaggio Credente Co.                                      | open                        | open                    |
 | **Sangue Verde Agrotek**         | Co-founders: Isandro “Ice” Mena and Dante “Bloodline” Costa |                             |                         |
 |                                  | Porco Vero Feed Yards                                       | Nico Virelli                | open                    |
@@ -395,7 +468,7 @@ Names chosen from the skills in v339 and the owner’s own family list. The numb
 |                                  | Terra Gorda Cattle Range                                    | Francesco “Frankie” Virelli | open                    |
 |                                  | Gallina Interna Poultry                                     | Salvatore “Sal” Bianchi     | open                    |
 | **Virelli Construction**         | Co-founders: Silvana Virelli and Luca Ferraro               |                             |                         |
-|                                  | The Estate                                                  | open                        | open                    |
+|                                  | The Estate                                                  | open                        | Luca “Bricks” Nardone   |
 |                                  | Projects                                                    | Luis Virelli                | open                    |
 | **Santo Nero Record Label**      | Co-founders: open                                           |                             |                         |
 |                                  | Silk Vice                                                   | Lorenzo “Enzo” Virelli      | Renzo “Ren” Alvarez     |
@@ -411,9 +484,13 @@ Names chosen from the skills in v339 and the owner’s own family list. The numb
 |------------------|------------------------------|-------------------------|--------------------------------|------------------------------|--------------------------------|
 | **Rocco**        | Capo, waiting                | ″                       | Capo of California             | ″                            | ″                              |
 | **Alessandro**   | Capo, waiting                | ″                       | ″                              | Capo of New York             | ″                              |
-| **Angelo**       | Made man                     | ″                       | ″                              | Capo of Florida              | ″                              |
-| **Toni**         | Made man                     | ″                       | ″                              | ″                            | Capo of Mexico                 |
+| **Angelo**       | Made man                     | ″                       | Made man of San Francisco      | Capo of Florida              | ″                              |
+| **Toni**         | Made man                     | ″                       | Made man of San Diego          | ″                            | Capo of Mexico                 |
 | **Dante**        | The Farmer                   | ″                       | ″                              | ″                            | Capo of Italy                  |
+| **Bricks**       | Made man                     | ″                       | ″                              | Made man of San Francisco    | ″                              |
+| **Doni**         | Made man                     | ″                       | ″                              | Made man of New York         | ″                              |
+| **Ghost**        | Made man                     | ″                       | ″                              | Made man of Miami            | ″                              |
+| **Enzo**         | Made man                     | ″                       | ″                              | ″                            | Made man of San Diego          |
 | **Vic**          | Lieutenant                   | ″                       | City Crown of San Francisco    | ″                            | The Farmer                     |
 | **Silk**         | Set Commander of Los Angeles | ″                       | City Crown of San Diego        | City Crown of New York       | ″                              |
 | **Zari**         | Lieutenant                   | ″                       | Set Commander of Los Angeles   | City Crown of Miami          | ″                              |
@@ -422,10 +499,10 @@ Names chosen from the skills in v339 and the owner’s own family list. The numb
 | **El Mago**      | Hustler                      | Lieutenant              | ″                              | Set Commander of Los Angeles | ″                              |
 | **Claudia**      | Hustler                      | Lieutenant              | ″                              | Set Commander of New York    | ″                              |
 | **Emilio**       | Hustler                      | ″                       | Lieutenant                     | Set Commander of Miami       | ″                              |
-| **Little Saint** | Hustler                      | ″                       | Lieutenant                     | ″                            | Set Commander of San Francisco |
+| **Little Saint** | Soldier                      | Hustler                 | Lieutenant                     | ″                            | Set Commander of San Francisco |
 | **Machete**      | Soldier                      | ″                       | Lieutenant                     | Set Commander of San Diego   | ″                              |
 | **Zo**           | Soldier                      | ″                       | Hustler                        | Lieutenant                   | ″                              |
 | **Art**          | Soldier                      | ″                       | Hustler                        | Lieutenant                   | ″                              |
-| **Javi**         | Runner                       | Hustler                 | Lieutenant                     | ″                            | ″                              |
+| **Javi**         | Hustler                      | ″                       | Lieutenant                     | ″                            | ″                              |
 
 The sign ″ means: the same seat as before. Everybody else keeps the seat of the start.
