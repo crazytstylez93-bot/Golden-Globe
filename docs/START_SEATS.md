@@ -14,7 +14,7 @@ Golden Globe · 30 December 2026 · based on version v339 · for the chat that b
 
 5.  Associates learn on the job: raids, scouting teams and heists, and can lead a raiding or scouting team. Once somebody becomes a made man that stops. A made man has a legal job in a holding and watches over one city, beside the City Crown. A capo watches over one state.
 
-6.  A team that goes out to kill or abduct always has one person who pulls the trigger, chosen by the owner. That person gets the target. Everybody else who kills on a job gets that kill, and every kill stands on the ledger: PRINCIPAL for who did it, ACCOMPLICE for who was there.
+6.  A team that goes out to kill or abduct always has one person who pulls the trigger, chosen by the owner. That person gets the target. Everybody else who kills on a job gets that kill, and every kill stands on the ledger: PRINCIPAL for who did it, ACCOMPLICE for who was there. One person can kill more than one: skill, luck and the number of people decide.
 
 7.  In a raid or heist, ＋ ADD A CREW replaces ＋ ANOTHER CAR. A ready crew comes with its people and its own car, and every seat can still be changed and saved.
 
@@ -30,19 +30,33 @@ Golden Globe · 30 December 2026 · based on version v339 · for the chat that b
 
 13. A new game starts with every seat filled (chapter 13).
 
+## Words used in this file
+
+| **Word**                     | **What it means**                                                                               |
+|------------------------------|-------------------------------------------------------------------------------------------------|
+| **Fixed crew**               | Works in one place: corner, bagging, warehouse, transport, cooking, plantation or security crew |
+| **Raiding or scouting team** | Goes out together with its own leader, driver and car                                           |
+| **Saved team**               | A group you saved yourself in a raid or heist, to use again                                     |
+| **Order**                    | A killing or abduction of one chosen person: the target                                         |
+| **Job**                      | A raid, a heist, a drive-by or a fight. Nobody or many can die                                  |
+| **Second job**               | The work somebody does beside the seat: a legal seat or the lead of a crew                      |
+| **Principal**                | Did the kill                                                                                    |
+| **Accomplice**               | Was there when somebody else did the kill                                                       |
+| **First kill**               | The first person somebody ever killed for us. It happens once                                   |
+
 # 1. La Cattedrale: seven chairs
 
 The last two columns are for the owner to fill in.
 
-| **Chair**          | **Name in v339**          | **Bonus**                                                                           | **Who** | **Legal job** |
-|--------------------|---------------------------|-------------------------------------------------------------------------------------|---------|---------------|
-| **The Don**        | Gino il Seduto (The Pope) | Leads everything                                                                    |         |               |
-| **Underboss**      | Underboss                 | All missions 5% less risk                                                           |         |               |
-| **Consigliere**    | Consigliere               | Meetings 10% less risk                                                              |         |               |
-| **The Chemist**    | L'Alchimista              | Labs 5% more output                                                                 |         |               |
-| **The Farmer**     | Il Vettore delle Origini  | Plantations 5% more harvest                                                         |         |               |
-| **Head of Muscle** | Watchfather               | Guards stop 25% more attacks, cash runs 25% less risk, safe house guards 25% better |         |               |
-| **The Money Man**  | Il Notaio                 | Laundering fee 1% lower                                                             |         |               |
+| **Chair**          | **Name in v339**          | **Bonus**                                                                                                                           | **Who** | **Legal job** |
+|--------------------|---------------------------|-------------------------------------------------------------------------------------------------------------------------------------|---------|---------------|
+| **The Don**        | Gino il Seduto (The Pope) | Leads everything                                                                                                                    |         |               |
+| **Underboss**      | Underboss                 | All missions 5% less risk                                                                                                           |         |               |
+| **Consigliere**    | Consigliere               | Meetings 10% less risk                                                                                                              |         |               |
+| **The Chemist**    | L'Alchimista              | Labs 5% more output                                                                                                                 |         |               |
+| **The Farmer**     | Il Vettore delle Origini  | Plantations 5% more harvest                                                                                                         |         |               |
+| **Head of Muscle** | Watchfather               | Guards stop 25% more attacks, cash runs 25% less risk, safe house guards 25% better, a meeting with a rival is a trap 3% less often |         |               |
+| **The Money Man**  | Il Notaio                 | Laundering fee 1% lower                                                                                                             |         |               |
 
 Capos, made men and associates keep their ranks. Every City Crown also has a seat on the board, for as long as they wear the crown.
 
@@ -50,13 +64,13 @@ The old Italian name of a chair stands in its hover, not on the screen.
 
 ## Where the five old chairs go
 
-| **Chair that goes** | **Its bonus in v339**                     | **Goes to**       | **How it works now**                         |
-|---------------------|-------------------------------------------|-------------------|----------------------------------------------|
-| **The Brick Saint** | Street lines +3%, better product          | The hustler       | +3% on the corner crew that hustler leads    |
-| **Flow Bishop**     | Street lines +5%                          | The Set Commander | +5% on the lines of the commander’s own city |
-| **Stash Saint**     | An attack takes 10% of the stash, not 20% | The lieutenant    | For the lieutenant’s own trap house          |
-| **Il Corvo d'Oro**  | 2% less chance that a shipment is seized  | The City Crown    | For shipments to the crown’s own city        |
-| **Sanctum Keeper**  | Safe house guards 25% better              | Head of Muscle    | Everywhere, as before                        |
+| **Chair that goes** | **Its bonus in v339**                    | **Goes to**       | **How it works now**                         |
+|---------------------|------------------------------------------|-------------------|----------------------------------------------|
+| **The Brick Saint** | Street lines +3%, better product         | The hustler       | +3% on the corner crew that hustler leads    |
+| **Flow Bishop**     | Street lines +5%                         | The Set Commander | +5% on the lines of the commander’s own city |
+| **Stash Saint**     | An attack takes at most 10% of the stash | The lieutenant    | For the lieutenant’s own trap house          |
+| **Il Corvo d'Oro**  | 2% less chance that a shipment is seized | The City Crown    | For shipments to the crown’s own city        |
+| **Sanctum Keeper**  | Safe house guards 25% better             | Head of Muscle    | Everywhere, as before                        |
 
 A city without a commander or crown misses that bonus, so an empty seat really costs something. The bonuses hustlers, lieutenants and commanders already have in v339 stay.
 
@@ -174,13 +188,15 @@ From the owner’s own source file. The buildings in v339 already carry one of t
 | **Security desk (front), Perimeter men (lab), Armed guards (farm), Night guards (warehouse), Bodyguards (HQ), Lookouts (trap house)** | Walls, doors, cameras, vault, armoury, panic room: things, not people                                                                                        |
 | **Door men and Armed patrol as separate teams: they are guards of the security crew**                                                 | The other ten kinds of team (dogs, marksmen, street lookouts, strike team, escort drivers, raid lawyer and so on), as specialists you add to a security crew |
 
+**Watch the price.** In v339 a guard costs \$1,500 to hire and \$2,500 a month, so three guards cost \$7,500 a month. A Basic security crew costs \$27,500 a month. A new game can pay for one crew at most, and the button shows the monthly price first.
+
 A saved game keeps what was paid for: guards and teams at a building become its security crew, and a guard upgrade becomes one extra guard.
 
 # 5. Fronts: no more Front staff
 
 - Every front has a manager from the moment it opens. The Front staff crew leaves the crews page and the building file.
 
-- The laundering fee of a front is always 7%. In v339 it is 10% without a manager.
+- The laundering fee of a front is always 7%. In v339 it is 10% without a manager. The Money Man still takes 1% off.
 
 - One of ours can still take the manager’s place through the jobs at that front.
 
@@ -232,32 +248,70 @@ Killing and abducting can be done alone or with a team. In v339 a team is up to 
 
 - On every job where people die, each dead person gets a name and one of ours who did it. The report of the job shows it: who died, and by whom.
 
+- **One person can kill more than one.** The game decides it in two steps, see below.
+
 - Whoever kills for the first time this way **gets the first kill from that job**, with the same loyalty (+15) and the same stamp as from an order.
 
-- More of the team can get their first kill on one job, if more people died. One dead person is never a first kill for two.
+- More of the team can get their first kill on one job, if more people died. One dead person is never a first kill for two. Whoever kills two or three gets one first kill, and the loyalty for it once.
 
-- Nobody chooses these beforehand (a drive-by has its one target, all others are by chance). The ones with a gun and the best Shooting have the largest chance.
+- Nobody chooses these beforehand. Only the target of an order or a drive-by is chosen.
+
+## How many die, and who kills how many
+
+1.  **How many of them die.** That follows from how many they are, how many we are, both sides’ strength and guns, who wins, and chance. Never more than were there.
+
+2.  **Who did it.** The game goes through the dead one by one and draws who of ours did it. After each one everybody is in the draw again, so the same person can be drawn two or three times.
+
+**The draw:** everybody has a number of tickets: **Shooting (1 to 10) + 2**. In a fight without guns, Melee takes the place of Shooting. A driver, lookout, hacker or safecracker has a quarter of the tickets, because they are busy with something else. More tickets give a larger chance, but luck can always turn it.
+
+| **How many of ours, how many dead** | **Best shot (Shooting 9): at least one** | **Best shot: two or more** | **Average gun (Shooting 5): at least one** | **Average gun: two or more** |
+|-------------------------------------|------------------------------------------|----------------------------|--------------------------------------------|------------------------------|
+| **Six of ours, 1 dead**             | 28%                                      | cannot                     | 18%                                        | cannot                       |
+| **Six of ours, 3 dead**             | 63%                                      | 20%                        | 45%                                        | 9%                           |
+| **Six of ours, 5 dead**             | 81%                                      | 44%                        | 63%                                        | 22%                          |
+| **Two of ours, 3 dead**             | 94%                                      | 66%                        | 77%                                        | 34%                          |
+
+- **More of them** there: more can die, so more chance on two or three kills for one person.
+
+- **More of ours** there: the kills are shared by more people, so each one gets fewer.
+
+- Somebody who goes alone did all of them.
+
+- The target of an order is not in the draw: that kill always goes to the person who was chosen.
+
+- Only our people who come back alive are in the draw.
+
+**Example.** A raid with four of ours, and three of them die:
+
+| **Who**               | **Principal** | **Accomplice** | **First kill**          |
+|-----------------------|---------------|----------------|-------------------------|
+| **Leader, best shot** | 2             | 1              | Had one before          |
+| **Gun 1**             | 1             | 2              | **Yes, from this raid** |
+| **Gun 2**             | 0             | 3              | No                      |
+| **Driver**            | 0             | 3              | No                      |
 
 ## Every kill on the ledger of the person
 
 - **Every kill by one of ours stands on the ledger of that person:** the date, who died, where, on which job and how. Orders, raids, heists, drive-bys, corner fights, guards who defend a building, quarrels.
 
-- In v339 orders, contracts, drive-bys, corner fights, silenced witnesses and quarrels are written down. **Raids and heists are missing.**
+- In v339 orders, contracts, drive-bys, corner fights, silenced witnesses and quarrels are written down, one line for each. **Raids, heists and every fight in which we defend ourselves are missing.** A corner fight with three dead writes one line with the two best shots. It must be one line for each dead person.
 
-- The person page shows KILLS with two numbers: principal and accomplice. A click opens the list, with a title above each column: DATE, WHO DIED, WHERE, JOB, HOW, STAMP.
+- The person page shows KILLS with two numbers: principal and accomplice. A click opens the list, with a title above each column: DATE, WHO DIED, WHERE, JOB, HOW, STAMP. A job with three dead gives three lines.
 
 ## The stamp: principal or accomplice
 
 | **Stamp**      | **Who gets it**                                                       | **First kill**          |
 |----------------|-----------------------------------------------------------------------|-------------------------|
-| **PRINCIPAL**  | Did it                                                                | Yes, if it is the first |
+| **PRINCIPAL**  | Did it. On one job somebody can be it more than once                  | Yes, if it is the first |
 | **ACCOMPLICE** | Was in the same team, or at the same place, when somebody else did it | No                      |
 
-- **Everybody has one stamp for each dead person.** Three dead on a raid: somebody can be principal for one and accomplice for the other two.
+- **Everybody has one stamp for each dead person.** Three dead on a raid: somebody can be principal for one and accomplice for the other two, or principal for two and accomplice for one.
 
 - **It also counts when they come to us.** Others raid a building of ours or try to kill one of us, and one of ours kills them: that person is the principal. Everybody of ours who was at that place is an accomplice: the security crew, the crew that works there, the lieutenant, the people with the target.
 
-- In v339 that is missing. When we stop a raid or an attack on a corner, the game writes that they left bleeding, but not who of them died or who did it. So an attack that we stop needs its dead, by name.
+- In v339 that is only half there. When our corner holds, the battle report counts a dead man, without a name and without who did it. When a building holds, the game does not count their dead at all. Both need names and the same draw as above.
+
+- **When they come to us,** the draw is between the people of ours who fight: the head guard, the guards, armed crew at that place, and the person they came for.
 
 - The stamp stands beside every name on the Dirty Ledger too, and in the report of a job. The hover says what it means in one sentence.
 
@@ -335,7 +389,9 @@ The owner can change each of these.
 
 - In a saved game a made man in a crew or team keeps the place until you choose who takes over; one alert lists them all.
 
-- A made man can still go out once for a first kill. On a raid the best shots get the most kills.
+- A made man can still go out once for a first kill.
+
+- The tickets of the draw: Shooting + 2, a quarter for the driver, lookout, hacker and safecracker, and only for who comes back alive.
 
 - For an abduction the chosen person takes the target, and shoots if needed.
 
@@ -484,55 +540,55 @@ Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\
 
 # 13. Proposal: the start and the rise
 
-Names chosen from the skills in v339 and the owner’s own family list. The number is how well the skills fit the job, out of 100.
+Names chosen from the skills in v339 and the owner’s own family list. The number is how well the skills fit the job, out of 100. Two people of Bone 17 also have a legal seat: Noah and Javi. Javi’s seat at Fedele Wines comes from the owner’s own story (chapter 2).
 
 ## A new game
 
-| **House**         | **Seat**                     | **Who**                      | **Fit** | **Second job**                                          |
-|-------------------|------------------------------|------------------------------|---------|---------------------------------------------------------|
-| **La Cattedrale** | The Don                      | Luis Virelli                 |         | Managing Director of every holding, 80%                 |
-| **La Cattedrale** | Underboss                    | Vincent Virelli              | 74      | Head of Board, Nonna's Cuts                             |
-| **La Cattedrale** | Consigliere                  | Gio Virelli                  | 84      | Co-founder, Virelli Administrative Trust                |
-| **La Cattedrale** | The Chemist                  | Isandro “Ice” Mena           | 90      | Co-founder, Sangue Verde Agrotek                        |
-| **La Cattedrale** | The Farmer                   | Dante “Bloodline” Costa      | 46      | Co-founder, Sangue Verde Agrotek                        |
-| **La Cattedrale** | Head of Muscle               | Nico Virelli                 | 66      | Head of Board, Porco Vero Feed Yards                    |
-| **La Cattedrale** | The Money Man                | Marco Virelli                | 50      | Co-founder, Del Mare Import Group                       |
-| **La Cattedrale** | Capo of California           | Rocco Virelli                | 76      | Head of Board, Capra Nera Farms                         |
-| **La Cattedrale** | Capo                         | Alessandro Virelli           | 36      | Head of Board, Anatra Lago Ponds                        |
-| **La Cattedrale** | Made man                     | Lorenzo “Enzo” Virelli       | 34      | Head of Board, Silk Vice                                |
-| **La Cattedrale** | Made man of Los Angeles      | Armando “Mando” Virelli      | 37      | Operational Manager, Nonna's Cuts                       |
-| **La Cattedrale** | Made man                     | Bruno “Ghost” Arpino         | 36      | Operational Manager, SuiteSupply Co.                    |
-| **La Cattedrale** | Made man                     | Angelo Virelli               | 41      | Operational Manager, Éclypse Hotels                     |
-| **La Cattedrale** | Made man                     | Toni Virelli                 | 40      | Head of Board, Oliva Blu Logistics                      |
-| **La Cattedrale** | Made man                     | Luca “Bricks” Nardone        | 47      | Operational Manager, The Estate                         |
-| **La Cattedrale** | Made man                     | Donato “Doni” Mancini        | 46      | Operational Manager, Notte Bianca Distributors          |
-| **La Cattedrale** | Associate                    | Francesco “Frankie” Virelli  | 55      | Head of Board, Terra Gorda Cattle Range                 |
-| **La Cattedrale** | Associate                    | Chiara Virelli               | 32      | Operational Manager, Club Santo Nero                    |
-| **La Cattedrale** | Associate                    | Renzo “Ren” Alvarez          | 76      | Operational Manager, Silk Vice. Leader, scouting team 3 |
-| **Bone 17**       | City Crown of Los Angeles    | Adriano “Adri” Romano        | 75      | Seat on the board of La Cattedrale                      |
-| **Bone 17**       | Set Commander of Los Angeles | Silvano “Silk” Grimaldi      | 93      | Leader, raiding team 1                                  |
-| **Bone 17**       | Lieutenant                   | Vittorio “Vic” Bellini       | 81      | Leader, scouting team 1                                 |
-| **Bone 17**       | Lieutenant                   | Rosaria “Zari” Vitti         | 80      | Leader, scouting team 2                                 |
-| **Bone 17**       | Lieutenant                   | Ennio “Red Jack” Vitale      | 64      | Leader, raiding team 2                                  |
-| **Bone 17**       | Lieutenant                   | Daniel “Dru” Cabrera         | 68      | Leader, raiding team 3                                  |
-| **Bone 17**       | Hustler                      | Mateo “El Mago” Ramos        | 90      | Leader, corner crew 1                                   |
-| **Bone 17**       | Hustler                      | Claudia Bellucci             | 90      | Leader, corner crew 2                                   |
-| **Bone 17**       | Hustler                      | Emilio Rivera                | 77      | Leader, corner crew 3                                   |
-| **Bone 17**       | Hustler                      | Javier “Javi” Delgado        | 57      | Leader, corner crew 4                                   |
-| **Bone 17**       | Soldier                      | Mateo “Machete” Garza        | 93      | Transport Muscle, transport crew 1                      |
-| **Bone 17**       | Soldier                      | Lorenzo “Zo” Peña            | 48      | Overseer, bagging crew                                  |
-| **Bone 17**       | Soldier                      | Arturo “Art” Velásquez       | 36      | Overseer, warehouse crew                                |
-| **Bone 17**       | Soldier                      | Diego “Little Saint” Morales | 50      | Overseer, plantation crew                               |
-| **Bone 17**       | Soldier                      | Talia Ortega                 | 38      | Overseer, cooking crew                                  |
-| **Bone 17**       | Soldier                      | Carmine “Carma” DeSantis     | 60      | Transport Muscle, transport crew 2                      |
-| **Bone 17**       | Runner                       | Alessio “Lex” Taviani        | 96      | Driver, transport crew 1                                |
-| **Bone 17**       | Runner                       | Ruben “Rook” Hernández       | 90      | Driver, transport crew 2                                |
-| **Bone 17**       | Runner                       | Felix “Flick” Mendoza        | 68      | Scout, scouting team 1                                  |
-| **Bone 17**       | Runner                       | Isaías “Sía” Torres          | 54      | Scout, scouting team 2                                  |
-| **Bone 17**       | Medic                        | Noah Virelli                 | 70      | Head of Board, SuiteSupply Co.                          |
-| **Bone 17**       | Tech                         | Leo Virelli                  | 70      |                                                         |
-| **Bone 17**       | Locksmith                    | Mason “Mase” Carter          | 100     |                                                         |
-| **Bone 17**       | Demolition man               | Rocco “Knives” Mariani       | 66      | Head guard, first security crew                         |
+| **House**         | **Seat**                     | **Who**                      | **Fit** | **Second job**                                           |
+|-------------------|------------------------------|------------------------------|---------|----------------------------------------------------------|
+| **La Cattedrale** | The Don                      | Luis Virelli                 |         | Managing Director of every holding, 80%                  |
+| **La Cattedrale** | Underboss                    | Vincent Virelli              | 74      | Head of Board, Nonna's Cuts                              |
+| **La Cattedrale** | Consigliere                  | Gio Virelli                  | 84      | Co-founder, Virelli Administrative Trust                 |
+| **La Cattedrale** | The Chemist                  | Isandro “Ice” Mena           | 90      | Co-founder, Sangue Verde Agrotek                         |
+| **La Cattedrale** | The Farmer                   | Dante “Bloodline” Costa      | 46      | Co-founder, Sangue Verde Agrotek                         |
+| **La Cattedrale** | Head of Muscle               | Nico Virelli                 | 66      | Head of Board, Porco Vero Feed Yards                     |
+| **La Cattedrale** | The Money Man                | Marco Virelli                | 50      | Co-founder, Del Mare Import Group                        |
+| **La Cattedrale** | Capo of California           | Rocco Virelli                | 76      | Head of Board, Capra Nera Farms                          |
+| **La Cattedrale** | Capo                         | Alessandro Virelli           | 36      | Head of Board, Anatra Lago Ponds                         |
+| **La Cattedrale** | Made man                     | Lorenzo “Enzo” Virelli       | 34      | Head of Board, Silk Vice                                 |
+| **La Cattedrale** | Made man of Los Angeles      | Armando “Mando” Virelli      | 37      | Operational Manager, Nonna's Cuts                        |
+| **La Cattedrale** | Made man                     | Bruno “Ghost” Arpino         | 36      | Operational Manager, SuiteSupply Co.                     |
+| **La Cattedrale** | Made man                     | Angelo Virelli               | 41      | Operational Manager, Éclypse Hotels                      |
+| **La Cattedrale** | Made man                     | Toni Virelli                 | 40      | Head of Board, Oliva Blu Logistics                       |
+| **La Cattedrale** | Made man                     | Luca “Bricks” Nardone        | 47      | Operational Manager, The Estate                          |
+| **La Cattedrale** | Made man                     | Donato “Doni” Mancini        | 46      | Operational Manager, Notte Bianca Distributors           |
+| **La Cattedrale** | Associate                    | Francesco “Frankie” Virelli  | 55      | Head of Board, Terra Gorda Cattle Range                  |
+| **La Cattedrale** | Associate                    | Chiara Virelli               | 32      | Operational Manager, Club Santo Nero                     |
+| **La Cattedrale** | Associate                    | Renzo “Ren” Alvarez          | 76      | Operational Manager, Silk Vice. Leader, scouting team 3  |
+| **Bone 17**       | City Crown of Los Angeles    | Adriano “Adri” Romano        | 75      | Seat on the board of La Cattedrale                       |
+| **Bone 17**       | Set Commander of Los Angeles | Silvano “Silk” Grimaldi      | 93      | Leader, raiding team 1                                   |
+| **Bone 17**       | Lieutenant                   | Vittorio “Vic” Bellini       | 81      | Leader, scouting team 1                                  |
+| **Bone 17**       | Lieutenant                   | Rosaria “Zari” Vitti         | 80      | Leader, scouting team 2                                  |
+| **Bone 17**       | Lieutenant                   | Ennio “Red Jack” Vitale      | 64      | Leader, raiding team 2                                   |
+| **Bone 17**       | Lieutenant                   | Daniel “Dru” Cabrera         | 68      | Leader, raiding team 3                                   |
+| **Bone 17**       | Hustler                      | Mateo “El Mago” Ramos        | 90      | Leader, corner crew 1                                    |
+| **Bone 17**       | Hustler                      | Claudia Bellucci             | 90      | Leader, corner crew 2                                    |
+| **Bone 17**       | Hustler                      | Emilio Rivera                | 77      | Leader, corner crew 3                                    |
+| **Bone 17**       | Hustler                      | Javier “Javi” Delgado        | 57      | Leader, corner crew 4. Operational Manager, Fedele Wines |
+| **Bone 17**       | Soldier                      | Mateo “Machete” Garza        | 93      | Transport Muscle, transport crew 1                       |
+| **Bone 17**       | Soldier                      | Lorenzo “Zo” Peña            | 48      | Overseer, bagging crew                                   |
+| **Bone 17**       | Soldier                      | Arturo “Art” Velásquez       | 36      | Overseer, warehouse crew                                 |
+| **Bone 17**       | Soldier                      | Diego “Little Saint” Morales | 50      | Overseer, plantation crew                                |
+| **Bone 17**       | Soldier                      | Talia Ortega                 | 38      | Overseer, cooking crew                                   |
+| **Bone 17**       | Soldier                      | Carmine “Carma” DeSantis     | 60      | Transport Muscle, transport crew 2                       |
+| **Bone 17**       | Runner                       | Alessio “Lex” Taviani        | 96      | Driver, transport crew 1                                 |
+| **Bone 17**       | Runner                       | Ruben “Rook” Hernández       | 90      | Driver, transport crew 2                                 |
+| **Bone 17**       | Runner                       | Felix “Flick” Mendoza        | 68      | Scout, scouting team 1                                   |
+| **Bone 17**       | Runner                       | Isaías “Sía” Torres          | 54      | Scout, scouting team 2                                   |
+| **Bone 17**       | Medic                        | Noah Virelli                 | 70      | Head of Board, SuiteSupply Co.                           |
+| **Bone 17**       | Tech                         | Leo Virelli                  | 70      |                                                          |
+| **Bone 17**       | Locksmith                    | Mason “Mase” Carter          | 100     |                                                          |
+| **Bone 17**       | Demolition man               | Rocco “Knives” Mariani       | 66      | Head guard, first security crew                          |
 
 ## The holdings
 
@@ -600,3 +656,5 @@ Names chosen from the skills in v339 and the owner’s own family list. The numb
 | **Javi**         | Hustler                      | ″                       | Lieutenant                     | ″                            | ″                              |
 
 The sign ″ means: the same seat as before. Everybody else keeps the seat of the start.
+
+**Capo, waiting:** Rocco and Alessandro have the rank and their legal job from the start. The state comes when we hold cities there: California for Rocco, New York for Alessandro.
