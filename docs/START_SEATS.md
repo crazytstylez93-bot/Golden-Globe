@@ -12,21 +12,23 @@ Golden Globe · 30 December 2026 · based on version v339 · for the chat that b
 
 4.  Every leader has a second job: La Cattedrale in the holdings, Bone 17 at the head of a raiding or scouting team. Only the City Crown has none.
 
-5.  Associates learn on the job: raids, scouting teams and heists. Once somebody becomes a made man that stops. A made man has a legal job in a holding and watches over one city, beside the City Crown. A capo watches over one state.
+5.  Associates learn on the job: raids, scouting teams and heists, and can lead a raiding or scouting team. Once somebody becomes a made man that stops. A made man has a legal job in a holding and watches over one city, beside the City Crown. A capo watches over one state.
 
-6.  A team that goes out to kill or abduct always has one person who pulls the trigger, chosen by the owner. That person gets the target. Everybody else who kills on a job gets that kill, and every kill stands on the ledger of the person who did it.
+6.  A team that goes out to kill or abduct always has one person who pulls the trigger, chosen by the owner. That person gets the target. Everybody else who kills on a job gets that kill, and every kill stands on the ledger: PRINCIPAL for who did it, ACCOMPLICE for who was there.
 
-7.  Every crew has a leader. Bagging and warehouse crews get an overseer, transport crews a Transport Muscle, security crews a head guard.
+7.  In a raid or heist, ＋ ADD A CREW replaces ＋ ANOTHER CAR. A ready crew comes with its people and its own car, and every seat can still be changed and saved.
 
-8.  A cooking crew is one overseer, one scientist, one cook and two guards. The pill presser is gone.
+8.  Every crew has a leader. Bagging and warehouse crews get an overseer, transport crews a Transport Muscle, security crews a head guard.
 
-9.  One button, ADD SECURITY CREW, at every building. It replaces choosing guards one by one and the guard upgrades.
+9.  A cooking crew is one overseer, one scientist, one cook and two guards. The pill presser is gone.
 
-10. The Front staff crew is gone. Every front has a manager by itself.
+10. One button, ADD SECURITY CREW, at every building. It replaces choosing guards one by one and the guard upgrades.
 
-11. Somebody who is not in Bone 17 yet can always be made a runner from the job pop-up.
+11. The Front staff crew is gone. Every front has a manager by itself.
 
-12. A new game starts with every seat filled (chapter 12).
+12. Somebody who is not in Bone 17 yet can always be made a runner from the job pop-up.
+
+13. A new game starts with every seat filled (chapter 13).
 
 # 1. La Cattedrale: seven chairs
 
@@ -64,17 +66,17 @@ A crowned city fears both names more: Bone 17 and La Cattedrale. In v339 fear is
 
 # 2. Everybody in leadership has a second job
 
-| **Who**                            | **Second job**                                                                                                          |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| **The council**                    | A legal seat in the holdings: co-founder or Head of Board                                                               |
-| **Capos**                          | Head of Board of a branch                                                                                               |
-| **Made men**                       | **Head of Board of one branch, or Operational Manager.** They are younger or newer to the family, so never a co-founder |
-| **Associates**                     | Head of Board or Operational Manager, and experience on jobs: safecracker, scout, hacker, muscle, driver                |
-| **The Don**                        | Managing Director of every holding, 80%. The two co-founders hold 10% each (the owner’s own holdings file)              |
-| **City Crown**                     | None. The crown is enough, with the seat on the board of La Cattedrale. No tie to a holding                             |
-| **Set Commanders and lieutenants** | Leader of a raiding team or a scouting team                                                                             |
-| **Hustlers**                       | Leader of their own corner crew                                                                                         |
-| **Other friends of the family**    | A place in a crew: overseer, Transport Muscle, driver, head guard or scout                                              |
+| **Who**                            | **Second job**                                                                                                                                        |
+|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **The council**                    | A legal seat in the holdings: co-founder or Head of Board                                                                                             |
+| **Capos**                          | Head of Board of a branch                                                                                                                             |
+| **Made men**                       | **Head of Board of one branch, or Operational Manager.** They are younger or newer to the family, so never a co-founder                               |
+| **Associates**                     | Head of Board or Operational Manager, and experience on jobs: safecracker, scout, hacker, muscle, driver, or **leader of a raiding or scouting team** |
+| **The Don**                        | Managing Director of every holding, 80%. The two co-founders hold 10% each (the owner’s own holdings file)                                            |
+| **City Crown**                     | None. The crown is enough, with the seat on the board of La Cattedrale. No tie to a holding                                                           |
+| **Set Commanders and lieutenants** | Leader of a raiding team or a scouting team                                                                                                           |
+| **Hustlers**                       | Leader of their own corner crew                                                                                                                       |
+| **Other friends of the family**    | A place in a crew: overseer, Transport Muscle, driver, head guard or scout                                                                            |
 
 - A second job never makes somebody “busy” for the first one, and never throws them out of it. Both stand on the person page.
 
@@ -94,9 +96,11 @@ La Cattedrale is never tied to the criminal crews directly. An associate still g
 
 - **An associate** stands in the lists for raids, scouting teams, heists and killings, in every place that fits: safecracker, scout, hacker, muscle, driver. Every job trains the skills used.
 
+- **An associate can lead a raiding team or a scouting team.** The other fixed crews stay closed.
+
 - **A made man, a capo or anyone higher** no longer stands in those lists. In v339 only capos and higher and City Crowns are kept out; now made men too.
 
-- **The fixed crews** (corner, bagging, warehouse, transport, cooking, plantation, security) are for Bone 17 and the friends of the family, not for La Cattedrale.
+- **The fixed crews** (corner, bagging, warehouse, transport, cooking, plantation, security) are only for Bone 17 and the friends of the family, not for La Cattedrale.
 
 - **One exception for a made man: the first kill.** Without one yet, a made man can go out once, alone or with a team, and then pulls the trigger (chapter 7).
 
@@ -106,19 +110,19 @@ La Cattedrale is never tied to the criminal crews directly. An associate still g
 
 # 3. The crews
 
-The places in this chapter are for Bone 17 and the friends of the family. In a raiding or scouting team an associate can go along too.
+The places in this chapter are for Bone 17 and the friends of the family. An associate can lead a raiding or scouting team, or go along in one.
 
-| **Crew**            | **Who leads**                     | **Other places**                         | **In v339**                                             |
-|---------------------|-----------------------------------|------------------------------------------|---------------------------------------------------------|
-| **Corner crew**     | Hustler                           | 4 dealers, 1 lookout                     | The same                                                |
-| **Bagging crew**    | **Overseer (new)**                | 4 baggers                                | 4 baggers and 1 guard, no overseer                      |
-| **Warehouse crew**  | **Overseer (new)**                | 2 baggers, 1 runner                      | 2 baggers, 3 guards and 1 runner, no overseer           |
-| **Transport crew**  | **Transport Muscle (new)**        | 1 driver                                 | No places of its own: people sit in a vehicle           |
-| **Cooking crew**    | **Overseer (new)**                | 1 scientist, 1 cook, 2 guards            | 3 cooks, 2 pill pressers, 2 guards                      |
-| **Plantation crew** | Overseer                          | 4 harvesters, 2 guards                   | The same, but the overseer does not count as the leader |
-| **Security crew**   | **Head guard (new)**              | 2 to 6 guards, 1 or 2 surveillance leads | 3 guards, only at a safe house                          |
-| **Raiding team**    | Leader: a commander or lieutenant | 4 guns, 1 driver                         | The leader is any free crew member                      |
-| **Scouting team**   | Leader: a commander or lieutenant | 2 scouts, 1 driver                       | The leader is any free crew member                      |
+| **Crew**            | **Who leads**                                     | **Other places**                         | **In v339**                                             |
+|---------------------|---------------------------------------------------|------------------------------------------|---------------------------------------------------------|
+| **Corner crew**     | Hustler                                           | 4 dealers, 1 lookout                     | The same                                                |
+| **Bagging crew**    | **Overseer (new)**                                | 4 baggers                                | 4 baggers and 1 guard, no overseer                      |
+| **Warehouse crew**  | **Overseer (new)**                                | 2 baggers, 1 runner                      | 2 baggers, 3 guards and 1 runner, no overseer           |
+| **Transport crew**  | **Transport Muscle (new)**                        | 1 driver                                 | No places of its own: people sit in a vehicle           |
+| **Cooking crew**    | **Overseer (new)**                                | 1 scientist, 1 cook, 2 guards            | 3 cooks, 2 pill pressers, 2 guards                      |
+| **Plantation crew** | Overseer                                          | 4 harvesters, 2 guards                   | The same, but the overseer does not count as the leader |
+| **Security crew**   | **Head guard (new)**                              | 2 to 6 guards, 1 or 2 surveillance leads | 3 guards, only at a safe house                          |
+| **Raiding team**    | Leader: a commander, a lieutenant or an associate | 4 guns, 1 driver, their own car          | The leader is any free crew member                      |
+| **Scouting team**   | Leader: a commander, a lieutenant or an associate | 2 scouts, 1 driver, their own car        | The leader is any free crew member                      |
 
 - **An overseer** makes the crew better: the bonus follows Intimidation, Negotiation and Charisma. Without one the crew works, but without the crew bonus.
 
@@ -206,15 +210,15 @@ Killing and abducting can be done alone or with a team. In v339 a team is up to 
 
 ## What the choice does
 
-| **What**                      | **Pulls the trigger**                                     | **The others in the team**                                |
-|-------------------------------|-----------------------------------------------------------|-----------------------------------------------------------|
-| **The target**                | Gets this kill                                            | Do not get this kill                                      |
-| **Other people killed there** | Can get those too                                         | **Each kill goes to the one who did it**                  |
-| **First kill**                | With the target                                           | With any other kill on the job                            |
-| **Refusing the first kill**   | Can say no, as today. Choose somebody else or call it off | Are not asked                                             |
-| **Dirty Ledger**              | Stands there as the killer of the target                  | Stand there as the team, and as killer of their own kills |
-| **Loyalty for dirty work**    | As today                                                  | As today                                                  |
-| **Police**                    | The target is on this name                                | Were there: a smaller part, and full for their own kills  |
+| **What**                      | **Pulls the trigger**                                     | **The others in the team**                                   |
+|-------------------------------|-----------------------------------------------------------|--------------------------------------------------------------|
+| **The target**                | Gets this kill                                            | Do not get this kill                                         |
+| **Other people killed there** | Can get those too                                         | **Each kill goes to the one who did it**                     |
+| **First kill**                | With the target                                           | With any other kill on the job                               |
+| **Refusing the first kill**   | Can say no, as today. Choose somebody else or call it off | Are not asked                                                |
+| **Stamp on the ledger**       | **PRINCIPAL** for the target                              | **ACCOMPLICE** for the target, PRINCIPAL for their own kills |
+| **Loyalty for dirty work**    | As today                                                  | As today                                                     |
+| **Police**                    | The target is on this name                                | Were there: a smaller part, and full for their own kills     |
 
 - **Abducting:** the same choice. This person takes the target, and shoots if it comes to that.
 
@@ -240,11 +244,72 @@ Killing and abducting can be done alone or with a team. In v339 a team is up to 
 
 - In v339 orders, contracts, drive-bys, corner fights, silenced witnesses and quarrels are written down. **Raids and heists are missing.**
 
-- The person page shows KILLS with the number. A click opens the list, with a title above each column: DATE, WHO, WHERE, JOB, HOW.
+- The person page shows KILLS with two numbers: principal and accomplice. A click opens the list, with a title above each column: DATE, WHO DIED, WHERE, JOB, HOW, STAMP.
 
-- The rest of the team stands on the entry as being there, not as the killer.
+## The stamp: principal or accomplice
 
-# 8. Rules while building
+| **Stamp**      | **Who gets it**                                                       | **First kill**          |
+|----------------|-----------------------------------------------------------------------|-------------------------|
+| **PRINCIPAL**  | Did it                                                                | Yes, if it is the first |
+| **ACCOMPLICE** | Was in the same team, or at the same place, when somebody else did it | No                      |
+
+- **Everybody has one stamp for each dead person.** Three dead on a raid: somebody can be principal for one and accomplice for the other two.
+
+- **It also counts when they come to us.** Others raid a building of ours or try to kill one of us, and one of ours kills them: that person is the principal. Everybody of ours who was at that place is an accomplice: the security crew, the crew that works there, the lieutenant, the people with the target.
+
+- In v339 that is missing. When we stop a raid or an attack on a corner, the game writes that they left bleeding, but not who of them died or who did it. So an attack that we stop needs its dead, by name.
+
+- The stamp stands beside every name on the Dirty Ledger too, and in the report of a job. The hover says what it means in one sentence.
+
+- In a police case the principal stands for the killing and an accomplice for helping. The sentence of an accomplice is lower.
+
+# 8. Raids and heists: ADD A CREW
+
+Checked in v339: **it is possible.** Most of it is there already, but the parts do not know each other yet.
+
+| **Part**                   | **In v339**                                                                                          | **What must be built**                            |
+|----------------------------|------------------------------------------------------------------------------------------------------|---------------------------------------------------|
+| **The board with cars**    | Each car shows its driver and seats. Up to 12 cars                                                   | Keep it. A crew arrives in the same boxes         |
+| **＋ ANOTHER CAR**         | Brings an empty car, to fill seat by seat                                                            | Becomes **＋ ADD A CREW**                         |
+| **Raiding teams**          | Up to ten: leader, 4 guns, driver, own car, own guns. They only go out through their own RAID button | Must be choosable on the board                    |
+| **Scouting teams**         | Leader, 2 scouts, driver, own car. They only scout                                                   | Must be choosable on the board                    |
+| **Saved teams (👥 TEAMS)** | Up to 24: people, roles, guns, cars, clothes. Using one replaces the whole plan                      | Must be added beside what is there                |
+| **Seats**                  | An extra seat can be added, removed (✕) and given another role (⟳)                                   | The same for the seats of a crew                  |
+| **Limit**                  | 4 extra muscle and 2 extra lookouts                                                                  | Must go up, or a second raiding team does not fit |
+
+## How it works
+
+1.  ＋ ADD A CREW opens a list of all our crews: raiding teams, scouting teams and saved teams. Columns: CREW, LEADER, PEOPLE FREE, CAR, STRENGTH, CHANCE.
+
+2.  One click adds the crew to the board: the leader, the people, the driver and **their own car**, in the car boxes as they look now.
+
+3.  Add another crew the same way. A big target can take three teams.
+
+4.  Every seat can be changed: ✕ takes somebody out, ＋ puts somebody else in, ⟳ gives another role.
+
+5.  **💾 SAVE** keeps the changed crew: SAVE CHANGES for the same crew, or SAVE AS NEW with a name. Without saving, the change is for this job only.
+
+6.  The last row of the list is EMPTY CAR, for a car you want to fill yourself.
+
+## What must be right
+
+- **The car:** a crew’s own car costs nothing extra. In v339 every job car costs money (\$300 for a sedan).
+
+- **Seats in the car:** a raiding team is six people and a sedan has four seats. The crew takes a car with six seats, or a second car. The game says so when the team is made.
+
+- **Roles:** on a heist the job still needs its own places, such as a safecracker or a hacker. Whoever of the crew fits best takes them; what is missing stays open and red.
+
+- **Leader and guns:** the board knows muscle, lookout, hacker, safecracker, inside man and driver. LEADER, GUN and SCOUT come in.
+
+- **Somebody is hurt, away or dead:** the seat is empty with the reason, and shows the best free person to click.
+
+- **A crew can do one job at a time.** While it is out, it stands in the list as away, with the day it is back.
+
+- A made man, a capo or anyone higher never stands in the list. An associate can, also as the leader.
+
+- The RAID button of a raiding team opens this same board, with that team already in it.
+
+# 9. Rules while building
 
 - Read the golden rules first. My rule first (26): a seat given by hand always works, 👑 BY MY WORD.
 
@@ -258,9 +323,9 @@ Killing and abducting can be done alone or with a team. In v339 a team is up to 
 
 - Places that name the old chairs must follow: the council meeting, the Path, the hall of fame, needs and alerts, the organigram, texts and hovers.
 
-- The start in v339 (Adri, Silk and Vic as the three runners) is replaced by the filled start, only when the owner has filled in chapters 1, 10 and 11 or has approved chapter 12.
+- The start in v339 (Adri, Silk and Vic as the three runners) is replaced by the filled start, only when the owner has filled in chapters 1, 11 and 12 or has approved chapter 13.
 
-# 9. Chosen here, not by the owner
+# 10. Chosen here, not by the owner
 
 The owner can change each of these.
 
@@ -270,29 +335,29 @@ The owner can change each of these.
 
 - In a saved game a made man in a crew or team keeps the place until you choose who takes over; one alert lists them all.
 
-- A made man without a first kill can still go out once to get it.
-
-- On a raid, heist or drive-by the best shots with a gun get the most kills.
+- A made man can still go out once for a first kill. On a raid the best shots get the most kills.
 
 - For an abduction the chosen person takes the target, and shoots if needed.
 
-- For the police the shot counts on one name, each other kill on the one who did it.
+- For the police each kill counts on the one who did it. An accomplice gets a lower sentence.
+
+- Everybody of ours at the place is an accomplice, but never a minor. Staff of a front and family who only do legal work are witnesses, not accomplices.
+
+- In ADD A CREW: saved teams and an empty car stand in the list too, and a change is only kept with SAVE.
 
 - A crew without an overseer works, but gets no crew bonus.
 
 - The guards of bagging and warehouse crews move to the security crew. Cooking and plantation crews keep their two guards, and a security crew comes on top.
 
-- An HQ can have a security crew too.
-
-- The other ten kinds of security team stay, as specialists.
+- An HQ can have a security crew too, and the other ten kinds of security team stay.
 
 - The laundering fee of every front becomes 7%.
 
 - The Farmer keeps only the harvest bonus, The Chemist only the lab bonus.
 
-# 10. To fill in: the men, Bone 17 and the crews
+# 11. To fill in: the men, Bone 17 and the crews
 
-Empty on purpose. A proposal with names is in chapter 12.
+Empty on purpose. A proposal with names is in chapter 13.
 
 | **La Cattedrale**           | **Who** | **Second job** |
 |-----------------------------|---------|----------------|
@@ -344,8 +409,9 @@ Empty on purpose. A proposal with names is in chapter 12.
 | **Raiding team 3: leader**              |            |                           |
 | **Scouting team 1: leader**             |            |                           |
 | **Scouting team 2: leader**             |            |                           |
+| **Scouting team 3: leader**             |            |                           |
 
-# 11. To fill in: the holdings
+# 12. To fill in: the holdings
 
 ## Virelli Cultural Holdings
 
@@ -416,57 +482,57 @@ Co-founder 1: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Co-founder 2: \_\_\_\
 | **Golden Ear Talent**   |                   |                         |
 | **Drip House**          |                   |                         |
 
-# 12. Proposal: the start and the rise
+# 13. Proposal: the start and the rise
 
 Names chosen from the skills in v339 and the owner’s own family list. The number is how well the skills fit the job, out of 100.
 
 ## A new game
 
-| **House**         | **Seat**                     | **Who**                      | **Fit** | **Second job**                                 |
-|-------------------|------------------------------|------------------------------|---------|------------------------------------------------|
-| **La Cattedrale** | The Don                      | Luis Virelli                 |         | Managing Director of every holding, 80%        |
-| **La Cattedrale** | Underboss                    | Vincent Virelli              | 74      | Head of Board, Nonna's Cuts                    |
-| **La Cattedrale** | Consigliere                  | Gio Virelli                  | 84      | Co-founder, Virelli Administrative Trust       |
-| **La Cattedrale** | The Chemist                  | Isandro “Ice” Mena           | 90      | Co-founder, Sangue Verde Agrotek               |
-| **La Cattedrale** | The Farmer                   | Dante “Bloodline” Costa      | 46      | Co-founder, Sangue Verde Agrotek               |
-| **La Cattedrale** | Head of Muscle               | Nico Virelli                 | 66      | Head of Board, Porco Vero Feed Yards           |
-| **La Cattedrale** | The Money Man                | Marco Virelli                | 50      | Co-founder, Del Mare Import Group              |
-| **La Cattedrale** | Capo of California           | Rocco Virelli                | 76      | Head of Board, Capra Nera Farms                |
-| **La Cattedrale** | Capo                         | Alessandro Virelli           | 36      | Head of Board, Anatra Lago Ponds               |
-| **La Cattedrale** | Made man                     | Lorenzo “Enzo” Virelli       | 34      | Head of Board, Silk Vice                       |
-| **La Cattedrale** | Made man of Los Angeles      | Armando “Mando” Virelli      | 37      | Operational Manager, Nonna's Cuts              |
-| **La Cattedrale** | Made man                     | Bruno “Ghost” Arpino         | 36      | Operational Manager, SuiteSupply Co.           |
-| **La Cattedrale** | Made man                     | Angelo Virelli               | 41      | Operational Manager, Éclypse Hotels            |
-| **La Cattedrale** | Made man                     | Toni Virelli                 | 40      | Head of Board, Oliva Blu Logistics             |
-| **La Cattedrale** | Made man                     | Luca “Bricks” Nardone        | 47      | Operational Manager, The Estate                |
-| **La Cattedrale** | Made man                     | Donato “Doni” Mancini        | 46      | Operational Manager, Notte Bianca Distributors |
-| **La Cattedrale** | Associate                    | Francesco “Frankie” Virelli  | 55      | Head of Board, Terra Gorda Cattle Range        |
-| **La Cattedrale** | Associate                    | Chiara Virelli               | 32      | Operational Manager, Club Santo Nero           |
-| **La Cattedrale** | Associate                    | Renzo “Ren” Alvarez          | 76      | Operational Manager, Silk Vice                 |
-| **Bone 17**       | City Crown of Los Angeles    | Adriano “Adri” Romano        | 75      | Seat on the board of La Cattedrale             |
-| **Bone 17**       | Set Commander of Los Angeles | Silvano “Silk” Grimaldi      | 93      | Leader, raiding team 1                         |
-| **Bone 17**       | Lieutenant                   | Vittorio “Vic” Bellini       | 81      | Leader, scouting team 1                        |
-| **Bone 17**       | Lieutenant                   | Rosaria “Zari” Vitti         | 80      | Leader, scouting team 2                        |
-| **Bone 17**       | Lieutenant                   | Ennio “Red Jack” Vitale      | 64      | Leader, raiding team 2                         |
-| **Bone 17**       | Lieutenant                   | Daniel “Dru” Cabrera         | 68      | Leader, raiding team 3                         |
-| **Bone 17**       | Hustler                      | Mateo “El Mago” Ramos        | 90      | Leader, corner crew 1                          |
-| **Bone 17**       | Hustler                      | Claudia Bellucci             | 90      | Leader, corner crew 2                          |
-| **Bone 17**       | Hustler                      | Emilio Rivera                | 77      | Leader, corner crew 3                          |
-| **Bone 17**       | Hustler                      | Javier “Javi” Delgado        | 57      | Leader, corner crew 4                          |
-| **Bone 17**       | Soldier                      | Mateo “Machete” Garza        | 93      | Transport Muscle, transport crew 1             |
-| **Bone 17**       | Soldier                      | Lorenzo “Zo” Peña            | 48      | Overseer, bagging crew                         |
-| **Bone 17**       | Soldier                      | Arturo “Art” Velásquez       | 36      | Overseer, warehouse crew                       |
-| **Bone 17**       | Soldier                      | Diego “Little Saint” Morales | 50      | Overseer, plantation crew                      |
-| **Bone 17**       | Soldier                      | Talia Ortega                 | 38      | Overseer, cooking crew                         |
-| **Bone 17**       | Soldier                      | Carmine “Carma” DeSantis     | 60      | Transport Muscle, transport crew 2             |
-| **Bone 17**       | Runner                       | Alessio “Lex” Taviani        | 96      | Driver, transport crew 1                       |
-| **Bone 17**       | Runner                       | Ruben “Rook” Hernández       | 90      | Driver, transport crew 2                       |
-| **Bone 17**       | Runner                       | Felix “Flick” Mendoza        | 68      | Scout, scouting team 1                         |
-| **Bone 17**       | Runner                       | Isaías “Sía” Torres          | 54      | Scout, scouting team 2                         |
-| **Bone 17**       | Medic                        | Noah Virelli                 | 70      | Head of Board, SuiteSupply Co.                 |
-| **Bone 17**       | Tech                         | Leo Virelli                  | 70      |                                                |
-| **Bone 17**       | Locksmith                    | Mason “Mase” Carter          | 100     |                                                |
-| **Bone 17**       | Demolition man               | Rocco “Knives” Mariani       | 66      | Head guard, first security crew                |
+| **House**         | **Seat**                     | **Who**                      | **Fit** | **Second job**                                          |
+|-------------------|------------------------------|------------------------------|---------|---------------------------------------------------------|
+| **La Cattedrale** | The Don                      | Luis Virelli                 |         | Managing Director of every holding, 80%                 |
+| **La Cattedrale** | Underboss                    | Vincent Virelli              | 74      | Head of Board, Nonna's Cuts                             |
+| **La Cattedrale** | Consigliere                  | Gio Virelli                  | 84      | Co-founder, Virelli Administrative Trust                |
+| **La Cattedrale** | The Chemist                  | Isandro “Ice” Mena           | 90      | Co-founder, Sangue Verde Agrotek                        |
+| **La Cattedrale** | The Farmer                   | Dante “Bloodline” Costa      | 46      | Co-founder, Sangue Verde Agrotek                        |
+| **La Cattedrale** | Head of Muscle               | Nico Virelli                 | 66      | Head of Board, Porco Vero Feed Yards                    |
+| **La Cattedrale** | The Money Man                | Marco Virelli                | 50      | Co-founder, Del Mare Import Group                       |
+| **La Cattedrale** | Capo of California           | Rocco Virelli                | 76      | Head of Board, Capra Nera Farms                         |
+| **La Cattedrale** | Capo                         | Alessandro Virelli           | 36      | Head of Board, Anatra Lago Ponds                        |
+| **La Cattedrale** | Made man                     | Lorenzo “Enzo” Virelli       | 34      | Head of Board, Silk Vice                                |
+| **La Cattedrale** | Made man of Los Angeles      | Armando “Mando” Virelli      | 37      | Operational Manager, Nonna's Cuts                       |
+| **La Cattedrale** | Made man                     | Bruno “Ghost” Arpino         | 36      | Operational Manager, SuiteSupply Co.                    |
+| **La Cattedrale** | Made man                     | Angelo Virelli               | 41      | Operational Manager, Éclypse Hotels                     |
+| **La Cattedrale** | Made man                     | Toni Virelli                 | 40      | Head of Board, Oliva Blu Logistics                      |
+| **La Cattedrale** | Made man                     | Luca “Bricks” Nardone        | 47      | Operational Manager, The Estate                         |
+| **La Cattedrale** | Made man                     | Donato “Doni” Mancini        | 46      | Operational Manager, Notte Bianca Distributors          |
+| **La Cattedrale** | Associate                    | Francesco “Frankie” Virelli  | 55      | Head of Board, Terra Gorda Cattle Range                 |
+| **La Cattedrale** | Associate                    | Chiara Virelli               | 32      | Operational Manager, Club Santo Nero                    |
+| **La Cattedrale** | Associate                    | Renzo “Ren” Alvarez          | 76      | Operational Manager, Silk Vice. Leader, scouting team 3 |
+| **Bone 17**       | City Crown of Los Angeles    | Adriano “Adri” Romano        | 75      | Seat on the board of La Cattedrale                      |
+| **Bone 17**       | Set Commander of Los Angeles | Silvano “Silk” Grimaldi      | 93      | Leader, raiding team 1                                  |
+| **Bone 17**       | Lieutenant                   | Vittorio “Vic” Bellini       | 81      | Leader, scouting team 1                                 |
+| **Bone 17**       | Lieutenant                   | Rosaria “Zari” Vitti         | 80      | Leader, scouting team 2                                 |
+| **Bone 17**       | Lieutenant                   | Ennio “Red Jack” Vitale      | 64      | Leader, raiding team 2                                  |
+| **Bone 17**       | Lieutenant                   | Daniel “Dru” Cabrera         | 68      | Leader, raiding team 3                                  |
+| **Bone 17**       | Hustler                      | Mateo “El Mago” Ramos        | 90      | Leader, corner crew 1                                   |
+| **Bone 17**       | Hustler                      | Claudia Bellucci             | 90      | Leader, corner crew 2                                   |
+| **Bone 17**       | Hustler                      | Emilio Rivera                | 77      | Leader, corner crew 3                                   |
+| **Bone 17**       | Hustler                      | Javier “Javi” Delgado        | 57      | Leader, corner crew 4                                   |
+| **Bone 17**       | Soldier                      | Mateo “Machete” Garza        | 93      | Transport Muscle, transport crew 1                      |
+| **Bone 17**       | Soldier                      | Lorenzo “Zo” Peña            | 48      | Overseer, bagging crew                                  |
+| **Bone 17**       | Soldier                      | Arturo “Art” Velásquez       | 36      | Overseer, warehouse crew                                |
+| **Bone 17**       | Soldier                      | Diego “Little Saint” Morales | 50      | Overseer, plantation crew                               |
+| **Bone 17**       | Soldier                      | Talia Ortega                 | 38      | Overseer, cooking crew                                  |
+| **Bone 17**       | Soldier                      | Carmine “Carma” DeSantis     | 60      | Transport Muscle, transport crew 2                      |
+| **Bone 17**       | Runner                       | Alessio “Lex” Taviani        | 96      | Driver, transport crew 1                                |
+| **Bone 17**       | Runner                       | Ruben “Rook” Hernández       | 90      | Driver, transport crew 2                                |
+| **Bone 17**       | Runner                       | Felix “Flick” Mendoza        | 68      | Scout, scouting team 1                                  |
+| **Bone 17**       | Runner                       | Isaías “Sía” Torres          | 54      | Scout, scouting team 2                                  |
+| **Bone 17**       | Medic                        | Noah Virelli                 | 70      | Head of Board, SuiteSupply Co.                          |
+| **Bone 17**       | Tech                         | Leo Virelli                  | 70      |                                                         |
+| **Bone 17**       | Locksmith                    | Mason “Mase” Carter          | 100     |                                                         |
+| **Bone 17**       | Demolition man               | Rocco “Knives” Mariani       | 66      | Head guard, first security crew                         |
 
 ## The holdings
 
