@@ -53,11 +53,8 @@ await p.evaluate(()=>{ui92().k="gear";rd92();});await p.waitForTimeout(200);awai
 r=await p.evaluate(()=>{const v=$("#modal.on .p62")||$("#modal.on .pl94p"),R=v.getBoundingClientRect(),B=v.querySelector(".bc100").getBoundingClientRect();$("#modal").classList.toggle("on",false);return {b:R.bottom,c:B.bottom};});
 ok(r.b<=1294&&r.c<=r.b+1,"the board with its box column stays in one view (the plan window)");
 /* 6. getaway: a driver trained and a measure */
-r=await p.evaluate(id=>{const T=HSBY92[id],P=planOf92(id),e0=esc92(T,P).v;getaway92();const f=!!$("#modal .ga92p");const d0=P.vd[0];
-	const s=$("#modal [data-da92]");s.value=d0;s.onchange();$("#modal [data-dt92]").click();$('#modal [data-mb92="scan"]').click();P.ms.scan=1;const e1=esc92(T,P).v;
-	return {f,lv:G.v92.drv[d0],own:G.v92.own.scan,e0,e1,fee:costs92(T,P).rows.some(x=>/scanner/.test(x[1]))};},MID);
-ok(r.f&&r.lv===2&&r.own&&r.e1>r.e0&&r.fee,"GETAWAY: the getaway driver trained, a scanner bought; the escape "+r.e0+"% → "+r.e1+"%, its fee on the bill");
-await p.screenshot({path:__dirname+'/shots/v92_getaway.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
+/* v345: GETAWAY left the page of the jobs; the driver and the scanner stand in the plan itself */
+await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 7. GO: the popup, the money, the setup, a clean hit */
 r=await p.evaluate(id=>{const T=HSBY92[id],P=planOf92(id);go92(id);const pop=!!$("#modal .go92p"),txt=($("#modal .gn92")||{}).textContent||"";const c0=clean()+G.dirty,need=costs92(T,P).go;$('#modal [data-gn92="1"]').click();
 	const paid=Math.round(c0-(clean()+G.dirty));const busy=crewStatus(P.vd[0]);P.risk=0;const d0=G.dirty;G.t=P.d1+.01;daily92(Math.floor(G.t));const gone=!planOf92(id),done=G.v92.done.slice(-1)[0];

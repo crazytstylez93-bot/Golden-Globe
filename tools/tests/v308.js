@@ -50,12 +50,12 @@ r=await p.evaluate(()=>{const c=needsAll64().flatMap(x=>x.cs||[]);return {bad:c.
 console.log("A finished job");
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;const T=reg94().find(T=>T.loc&&T.dist&&!lock92(T).length&&org94(T).kind==="gang");if(!planOf92(T.id))plan92(T.id);const p=planOf92(T.id);p.crew=p.crew.map((n,i)=>n||C[12+i]||"");const n=people92(p).length;end92(p,T,"ok",12345,["💰 They left with the safe."]);return {n,x:G.v92.done.slice(-1)[0],nm:T.n};});await w(900);
 T(r.n>0&&r.x.pp.length===r.n&&r.x.ln.some(l=>/safe/.test(l)),"the report is kept with the job ("+r.x.ln.length+" lines, "+r.n+" people)");const NM=r.nm,NP=r.n;
-await p.evaluate(()=>{try{close245();}catch(e){}$("#modal").classList.remove("on");STK32.length=0;manage("missions","Raids");});await w(900);
-r=await p.evaluate(()=>{const b=$("#v-missions .dl94 [data-rp308]");return b&&{w:b.scrollWidth-b.clientWidth,t:b.innerText,tag:b.tagName};});T(r&&r.tag==="BUTTON"&&r.w<=1&&r.t.includes(NM),"the row in DONE is a button with its whole name");
-await p.click('#v-missions .dl94 [data-rp308]');await w(700);r=await p.evaluate(()=>{const P=$("#modal .pop.rp308");return P&&{t:P.innerText,n:P.querySelectorAll(".cr311 .cw311").length};});T(r&&r.t.includes(NM)&&/12,345/.test(r.t)&&/safe/.test(r.t)&&r.n===NP,"a click opens the report: what was taken, who went, what happened");
+await p.evaluate(()=>{try{close245();}catch(e){}$("#modal").classList.remove("on");STK32.length=0;manage("missions","Completed Jobs");});await w(900);
+r=await p.evaluate(()=>{const b=$("#v-missions .rl345 [data-jr345]");return b&&{w:b.scrollWidth-b.clientWidth,t:b.innerText,tag:b.tagName};});T(r&&r.tag==="BUTTON"&&r.w<=1&&r.t.includes(NM),"the row in Completed Jobs (v345) is a button with its whole name");
+await p.click('#v-missions .rl345 [data-jr345]');await w(700);r=await p.evaluate(()=>{const P=$("#em345 .pop.rp308");return P&&{t:P.innerText,n:P.querySelectorAll(".cr311 .cw311").length};});T(r&&r.t.includes(NM)&&/12,345/.test(r.t)&&/safe/.test(r.t)&&r.n===NP,"a click opens the report: what was taken, who went, what happened");
 if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+"/report.png"});
-await p.click('#modal .cr311 [data-p24]');await w(700);T(await p.evaluate(()=>!!$("#modal .pf40")),"a face in the report opens the person");
-await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;const x=G.v92.done.slice(-1)[0];delete x.pp;delete x.ln;rp308(x.t+"|"+x.d);});await w(400);T(await p.evaluate(()=>!!$("#modal .pop.rp308")),"an older job without a report opens too");
+await p.click('#em345 .cr311 [data-p24]');await w(700);T(await p.evaluate(()=>!!$("#modal .pf40")),"a face in the report opens the person");
+await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;const x=G.v92.done.slice(-1)[0];delete x.pp;delete x.ln;rp308(x.t+"|"+x.d);});await w(400);T(await p.evaluate(()=>!!$("#modal .pop.rp308, #em345 .pop.rp308")),"an older job without a report opens too");
 await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;});
 console.log("An old game");
 r=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(G));delete s.v308;const q=upgrade(s)||s;G=q;manage("crew","La Cattedrale");return !!$("#v-crew .tr308")&&JSON.stringify(v308Fix().mm)==="{}";});T(r,"a save without v308 opens");

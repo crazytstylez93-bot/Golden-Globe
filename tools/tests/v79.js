@@ -61,7 +61,7 @@ ok(r.has&&r.gone,"an early prisoner shows on Cells, and the block goes when nobo
 
 /* 4. Missions: eight sub-tabs in the owner's order, each its own page */
 r=await p.evaluate(()=>({m:MERGE26.missions.map(x=>x[0]).join(","),jobs:MERGE26.missions.find(x=>x[0]==="Jobs")[1].join(","),all:MERGE26.missions.map(x=>x[1].length).join("")}));
-ok(r.m==="Start here,The Path,Jobs,Quests,Expansion,Records","Missions reads "+r.m+" (v103, v159)");ok(r.jobs==="Raids,Heists,Jail Breakout,Scientist Retrieval"&&r.all==="124323","Jobs holds Raids, Heists, Jail Breakout and Scientist Retrieval (v244); the groups hold "+r.all);
+ok(r.m==="Start here,The Path,Jobs,Quests,Expansion,Records","Missions reads "+r.m+" (v103, v159)");ok(r.jobs==="Raids,Heists,Jail Breakout,Scientist Retrieval,Completed Jobs,Bait Run"&&r.all==="126323","Jobs holds Raids, Heists, Jail Breakout, Scientist Retrieval (v244), Completed Jobs and Bait Run (v345); the groups hold "+r.all);
 for(const s of ["The Path","Chapters","Conquest","Master Plans","Goals","Hall of Fame","The Ledger","Raids","Heists","Now"]){await go("missions",s);r=await p.evaluate(()=>{const v=$("#v-missions");return {on:v.classList.contains("on"),len:v.innerText.length,tiles:v.querySelectorAll(".tl26").length};});ok(r.on&&r.len>200&&(await over())<=2,"Missions › "+s+" draws and fits one view");}
 /* the Path: the road, the chapter's rows, the HOW box — nothing else */
 await go("missions","The Path");
@@ -80,9 +80,9 @@ ok(r.n>=5&&r.pop&&r.steps>=5&&r.same,"Conquest: a city opens as a popup with its
 /* Jobs: INTEL and REPORTS sit with GETAWAY and HAUL ROOM (v96: the Board left Jobs, its contracts are in Quests) */
 await go("missions","Raids");
 r=await p.evaluate(()=>{const v=$("#v-missions"),m=$("#modal");const btn=[...v.querySelectorAll("[data-j96]")].map(b=>b.dataset.j96);v.querySelector('[data-j96="intel"]').click();const pop=m.classList.contains("on")&&!!m.querySelector(".jb79p");m.classList.remove("on");try{STK32.length=0;}catch(e){}
-	$("#v-missions").querySelector('[data-j96="rep"]').click();const pop2=m.classList.contains("on")&&!!m.querySelector(".jb79p");m.classList.remove("on");try{STK32.length=0;}catch(e){}
+	manage("missions","Reports");const pop2=G.ui.sec26["missions|Jobs"]==="Completed Jobs"&&!!document.querySelector("#v-missions .jc345");m.classList.remove("on");try{STK32.length=0;}catch(e){}
 	manage("missions","Contracts");const a=ui93().w;manage("missions","Intel");const b2=G.ui.sec26["missions|Jobs"];const ip=m.classList.contains("on");m.classList.remove("on");try{STK32.length=0;}catch(e){}return {btn:btn.join(","),pop,pop2,a,b2,ip};});
-ok(r.btn==="intel,rep"&&r.pop&&r.pop2,"Jobs: 🔎 INTEL and 📋 REPORTS open as popups from OUR JOBS");ok(r.a==="ct"&&r.b2==="Raids"&&r.ip,"the old Contracts link lands on Quests › Contracts, Intel opens its popup over Raids");
+ok(r.btn==="intel"&&r.pop&&r.pop2,"Jobs: 🔎 INTEL and 📋 REPORTS : the pop-up, and Completed Jobs (v345)");ok(r.a==="ct"&&r.b2==="Raids"&&r.ip,"the old Contracts link lands on Quests › Contracts, Intel opens its popup over Raids");
 
 /* 5. the Hall of Fame by house */
 await p.evaluate(()=>{G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));});
@@ -96,9 +96,9 @@ for(const g of ["catt","b17","hold","ppl","rec"]){r=await p.evaluate(g=>{$('#v-m
 r=await p.evaluate(()=>{let mx=0,kg=0;const P=[...new Set((G.lines||[]).map(l=>l.prod))];["coke","heroin","meth","fent","crack","weed","qp","gr","lg"].concat(P).forEach(pr=>{for(let pu=0;pu<4;pu++)for(let t=0;t<4;t++){try{const I=lineInfo(pr,pu,t);if(I&&I.net>mx)mx=I.net;if(I&&I.out<1000&&I.out>kg)kg=I.out;}catch(e){}}});return {mx,kg,earn:V79.earn,k:V79.kg};});
 ok(r.mx>=r.earn[2]&&r.kg*12*3>=r.k[0],"the earner plaques can be reached: the best corner nets "+r.mx+" a month (gold asks "+r.earn[2]+"); three crews sell "+Math.round(r.kg*36)+" kg a year (bronze asks "+r.k[0]+")");
 /* a house plaque: earned → waits → collected */
-r=await p.evaluate(()=>{window._o79=ownK79;ownK79=k=>k==="wh"?1:_o79(k);AC79=null;const d0=G.dirty,u0=G.rep23.U;G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));const due=has78("hf:c_wh1"),inList=list78().some(x=>x.id==="hf:c_wh1"),held=G.dirty;renderPage("missions");$('#v-missions [data-hf79="catt"]').click();const tile=$('#v-missions [data-a79="c_wh1"]');const gold=tile&&tile.classList.contains("du79")&&/COLLECT/.test(tile.textContent);
+r=await p.evaluate(()=>{window._o79=ownK79;ownK79=k=>k==="wh"?1:_o79(k);AC79=null;const d0=G.dirty,u0=G.rep23.U;G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));const due=has78("hf:c_wh1"),inList=list78().some(x=>x.id==="hf:c_wh1"),held=G.dirty;renderPage("missions");$('#v-missions [data-hf79="catt"]').click();const tile=$('#v-missions [data-a79="c_wh1"]');const gold=tile&&tile.classList.contains("du79")&&/✔ COMPLETE/.test(tile.textContent);
 	const d1=G.dirty;tile.click();const paid=G.dirty-d1,rc=$("#modal").classList.contains("on")?$("#modal").innerText.slice(0,160):"";$("#modal").classList.remove("on");try{STK32.length=0;}catch(e){}return {due,inList,gold,paid,name:G.rep23.U-u0,rc,still:has78("hf:c_wh1"),E:G.v79.ach.c_wh1,chip:($("#ms78 i")||{}).textContent};});
-ok(r.due&&r.inList&&r.gold,"a first warehouse: the plaque turns gold with 🎁 COLLECT and waits under 🎯 MISSIONS");
+ok(r.due&&r.inList&&r.gold,"a first warehouse: the plaque turns gold with ✔ COMPLETE and waits under 🎯 MISSIONS");
 ok(r.paid===5000&&!r.still&&r.E&&r.E.paid===1&&/Hall of Fame/.test(r.rc),"a click collects it: +$5,000 dirty and a receipt (“"+r.rc.replace(/\s+/g," ").slice(0,60)+"”)");
 r=await p.evaluate(()=>{$('#v-missions [data-hf79="catt"]').click();const t=$('#v-missions [data-a79="c_wh1"]');t.click();const m=$("#modal"),pop=m.classList.contains("on")&&!!m.querySelector(".hf79p"),txt=m.innerText;m.classList.remove("on");try{STK32.length=0;}catch(e){}return {pop,earned:/Earned/.test(txt),rew:/dirty/.test(txt)};});
 ok(r.pop&&r.earned&&r.rew,"a click on a plaque opens its sheet: when it was earned and what it paid");

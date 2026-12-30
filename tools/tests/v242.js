@@ -4,7 +4,7 @@ let n=0,f=0;const ok=(c,t)=>{n++;if(!c)f++;console.log((c?"ok   ":"FAIL ")+t);};
 (async()=>{const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:2560,height:H}}),p=await ctx.newPage(),errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="warning"&&/v242/.test(m.text()))errs.push(m.text());});const wait=t=>p.waitForTimeout(t);
 await p.goto(FILE+(process.env.SEED?"#"+process.env.SEED:""));await p.waitForFunction(()=>typeof G!=="undefined"&&G);await wait(500);
 await p.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};G.cash+=4e8;G.dirty+=5e6;setName115("U",900);G.rep.fear=40;v130Fix().mig=1;
-	reg118().rows.filter(x=>x.src==="stay"||x.src==="loc").slice(0,60).forEach(x=>{if(!G.crew.includes(x.n))G.crew.push(x.n);G.trust[x.n]=90;G.made=G.made||{};G.made[x.n]=1;});});
+	reg118().rows.filter(x=>x.src==="stay"||x.src==="loc").slice(0,60).forEach(x=>{if(!G.crew.includes(x.n))G.crew.push(x.n);G.trust[x.n]=90;/* v344: a made man goes on no job, so these hands are none */});});
 let r;console.log("seed",await p.evaluate(()=>G.seed));
 /* 1. one table for both sides, filled by power alone */
 r=await p.evaluate(()=>{const h=(k,s)=>hold37({k,spec:s,id:""});return {t:["apt","row","dup","blk"].map(x=>cap242("trap",x)),o:["tapt","trow","tdup","tblk"].map(x=>h("trap",x)),s:["apt","row","dup"].map(x=>cap242("safe",x)),w:["S","M","L"].map(x=>cap242("wh",x)),l:["S","M","L"].map(x=>cap242("lab",x)),f:["S","M","L"].map(x=>cap242("farm",x))};});

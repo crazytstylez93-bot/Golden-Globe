@@ -10,7 +10,7 @@ const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t))
 /* 1. the tabs */
 const tb=await p.evaluate(()=>({r:merged26("crew","Recruiting")[1],j:merged26("missions","Jobs")[1]}));
 T(tb.r.slice(0,3).join(",")==="Recruit,The List,Prison List"&&tb.r[tb.r.length-1]==="Poaching","Recruiting: Recruit · The List · Prison List … Poaching (v103 order; "+tb.r.join(", ")+")");
-T(tb.j.join(",")==="Raids,Heists,Jail Breakout,Scientist Retrieval","Jobs: Raids · Heists · Jail Breakout · Scientist Retrieval (v244)");
+T(tb.j.join(",")==="Raids,Heists,Jail Breakout,Scientist Retrieval,Completed Jobs,Bait Run","Jobs: Raids · Heists · Jail Breakout · Scientist Retrieval (v244) · Completed Jobs · Bait Run (v345)");
 for(const s of ["The List","Prison List","Poaching"]){await p.evaluate(s=>manage("crew",s),s);await p.waitForTimeout(500);T(await p.evaluate(s=>G.ui.sec26["crew|Recruiting"]===s&&!!document.querySelector("#v-crew h2"),s),s+" opens");}
 /* 2. word of mouth on the 1st */
 const wm=await p.evaluate(()=>{const V=v99Fix();V.ls=[];G.crew.forEach(n=>{if(G.recruits&&G.recruits[n])G.recruits[n].loy=90;G.trust[n]=90;});const keep=V99.wm;V99.wm=1;const d=Math.floor(G.t)+1;let day=d;while(dateOf(day).d!==1)day++;wordMonth99(day);V99.wm=keep;
@@ -56,8 +56,8 @@ const jp=await p.evaluate(id=>{const v=$("#v-missions");return {rows:v.querySele
 T(jp.rows>=1&&jp.card&&!jp.heist,"the page: the man on the left, the prison on the card; Heists do not list him");
 const jr=await p.evaluate(id=>{unName27=()=>900;const T=HSBY92[id];{/* the hardest prisons are locked for a new boss (seed GG-mxz21z4v): the lock is not what this checks */const k=lock92;lock92=()=>[];plan92(id);lock92=k;}const pl=planOf92(id);if(!pl)return {no:1};const pn=v99Fix().pz.find(x=>x.id===T.pid).n,fill=()=>{let n=hand24("enforcer","sla");while(n===pn){G.crew.splice(G.crew.lastIndexOf(n),1);delete G.crewState[n];n=hand24("enforcer","sla");}/* v132: a hired hand can draw the name of the man in prison (about one game in twelve) — the test takes another */G.crewState[n]={st:"idle",until:0};return n;};
 	pl.crew=pl.crew.map(fill);pl.vd=(pl.vd||[]).map(fill);pl.risk=0;pl.st="setup";pl.d1=G.t;const f0=G.heatFed||0,c=v99Fix().pz.find(x=>x.id===T.pid),n=c.n;hit92(pl,T);
-	return {n,in:G.crew.includes(n),st:(G.crewState[n]||{}).st,fed:(G.heatFed||0)-f0,gone:!jails99().some(t=>t.id===id),done:(G.v92.done.slice(-1)[0]||{}).t===id,label:right94("j").includes("BREAKOUTS ON THE BOARD")};},jb.id);
-T(jr.in&&jr.st==="lying low","a clean breakout: he joins free and lies low");T(jr.fed===3,"a manhunt: federal heat +3");T(jr.gone&&jr.done&&jr.label,"he leaves the list; the job is in DONE");
+	return {n,in:G.crew.includes(n),st:(G.crewState[n]||{}).st,fed:(G.heatFed||0)-f0,gone:!jails99().some(t=>t.id===id),done:(G.v92.done.slice(-1)[0]||{}).t===id,label:done345L().some(o=>o.x.t===id)&&bar345("j").includes("ON THE BOARD")};},jb.id);
+T(jr.in&&jr.st==="lying low","a clean breakout: he joins free and lies low");T(jr.fed===3,"a manhunt: federal heat +3");T(jr.gone&&jr.done&&jr.label,"he leaves the list; the job is in Completed Jobs (v345)");
 const own=await p.evaluate(()=>{const n=G.crew.find(x=>x!=="Luis Virelli"&&crewStatus(x)==="idle");G.crewState[n]={st:"in prison",until:G.t+400};const T=jails99().find(t=>t.own&&t.who===n);return {n,id:T&&T.id,ok:T&&T.s===jsz99(prison99(ownPr99(n)))};});
 T(own.id&&own.ok,"one of ours inside is a target too, sized by his prison");
 const lim=await p.evaluate(()=>{const n=planOf92;const L=jails99();L.forEach(T=>{if(!planOf92(T.id))plan92(T.id);});const nJ=G.v92.pl.filter(isJ94).length;return nJ<=V99.jail.board;});T(lim,"two breakouts on the board at most");
@@ -77,8 +77,7 @@ T(h.n>=h.sel&&h.st,"the heist plan: a 🪑 beside every crew and job drop-down o
 await p.evaluate(()=>{$('#modal').classList.remove('on');manage("crew","Organigram");});await p.waitForTimeout(600);
 const og=await p.evaluate(()=>{const B=[...document.querySelectorAll("#v-crew .pk99")],k=new Set(B.map(b=>b.dataset.pk99));const b=B.find(x=>x.dataset.pk99==="lz");b.click();/* v131: friends of the family stand in Everyone too — take one of ours */const r=[...document.querySelectorAll("#modal [data-pk98]")].find(x=>G.crew.includes(x.closest(".r98").querySelector(".pn24").dataset.p24))||$("#modal [data-pk98]");r.click();return {k:[...k],crown:!!crown43c(cities43c()[0])};});
 T(og.k.includes("hc")&&og.k.includes("lz")&&og.crown,"the Organigram: High Command, crowns and capos have the 🪑; a pick seats the crown");
-const gd=await p.evaluate(()=>{$('#modal').classList.remove('on');guardOne87("piz1");$("#modal [data-ga99]").click();{const ta=$("#modal [data-t98='all']");if(ta)ta.click();}/* v131: the picker opens on The Well */$("#modal [data-pk98]").click();const g=G.v87.gd.piz1;return {n:g&&g.n,w:g&&g.w.length,st:g&&G.crewState[g.w[0]].st,back:!!$("#modal.on .gd87p")};});
-T(gd.n===1&&gd.st==="on guard"&&gd.back,"🪑 ADD A GUARD BY NAME puts that man on guard");
+/* v344: a building has one security crew, guards are no longer added by name (v344.js) */
 const jo=await p.evaluate(()=>{$('#modal').classList.remove('on');jobPop87("pz46b_1");$("#modal [data-pk99='wh']").click();{const ta=$("#modal [data-t98='all']");if(ta)ta.click();}const r=$("#modal [data-pk98]");const nm=r.closest(".r98").querySelector("b").dataset.p24;r.click();return {nm,v:JP87.pz46b_1,back:!!$("#modal #wh87")};});
 T(jo.v===jo.nm&&jo.back,"a front job's WHO through the picker");
 /* 10. no browser dialog */

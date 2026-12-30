@@ -34,8 +34,8 @@ r=await p.evaluate(()=>{const T=HSBY92[__T94],P=planOf92(T.id),F=frCands94(T);co
 	return {n:F.length,f,pc0,pc,paid,v0,v1,k0,k1,on:matOn94(f,"car")};});
 ok(r.n>=3&&r.pc>=20&&r.paid>0&&r.v0===0&&r.v1>0&&r.k1<r.k0&&r.on,"framing: "+r.n+" gangs to blame; with intel "+r.pc+"% their colours, a car and guns are collected ("+"$"+r.paid+"), ready after days; they believe it "+r.v1+"%, THEY KNOW "+r.k0+"→"+r.k1+"%");
 /* 5. the page in one view, sorting, the plan window, FILL THE REST, the bill, BACK */
-r=await p.evaluate(()=>{manage("missions","Raids");const v=$("#v-missions"),jp=v.querySelector(".jp94");if(!jp)return {none:1};const o={rows:v.querySelectorAll(".rw94").length,card:!!v.querySelector(".tc94"),right:!!v.querySelector(".rt94"),blk:v.querySelectorAll("[data-op94]").length};
-	const rc=jp.getBoundingClientRect();o.bot=Math.round(rc.bottom);o.h=innerHeight;o.scr=[...v.querySelectorAll(".cL94,.cM94,.cR94,.tr94,.jl94,.dl94")].filter(e=>getComputedStyle(e).overflowY!=="hidden"&&e.scrollHeight>e.clientHeight+2).length;
+r=await p.evaluate(()=>{manage("missions","Raids");const v=$("#v-missions"),jp=v.querySelector(".jp94");if(!jp)return {none:1};const o={rows:v.querySelectorAll(".rw94").length,card:!!v.querySelector(".tc94"),right:!v.querySelector(".cR94")&&!!v.querySelector(".bt345 [data-tm262]"),blk:v92Fix().pl.length};
+	const rc=jp.getBoundingClientRect();o.bot=Math.round(rc.bottom);o.h=innerHeight;o.scr=[...v.querySelectorAll(".cL94,.cM94,.tr94")].filter(e=>getComputedStyle(e).overflowY!=="hidden"&&e.scrollHeight>e.clientHeight+2).length;
 	o.vs=v.scrollHeight>v.clientHeight+2;const btn=v.querySelector('[data-so94="c"]');btn.click();const ch=()=>[...$("#v-missions").querySelectorAll(".rw94:not(.lk) .c94")].map(e=>parseInt(e.textContent)).filter(x=>!isNaN(x));
 	const a=ch();$("#v-missions").querySelector('[data-so94="c"]').click();const b=ch();o.desc=a.every((x,i)=>!i||a[i-1]>=x);o.asc=b.every((x,i)=>!i||b[i-1]<=x);
 	$("#v-missions").querySelector('[data-ok94="biker"]').click();o.bik=[...$("#v-missions").querySelectorAll(".rw94")].every(e=>org94(HSBY92[e.dataset.t94]).kind==="biker");$("#v-missions").querySelector('[data-ok94=""]').click();
@@ -61,8 +61,8 @@ ok(r.know===0&&r.fr===1&&r.bl&&r.bl.ok===1&&r.used,"they do not know it was us, 
 /* 7. it goes wrong: the cops come (the heist chase) */
 r=await p.evaluate(()=>{const T=reg94().find(T=>!T.away&&T.loc&&!lock92(T).length&&!planOf92(T.id)&&T.id!==__T94);G.known[T.loc]=1;plan92(T.id);const P=planOf92(T.id);fill94x(T,P);P.st="setup";P.risk=100;P.d1=Math.floor(G.t);
 	const of=frac;frac=function(){const k=arguments[1];return k==="hit92"?0:k==="cop94"?0:of.apply(this,arguments);};hit92(P,T);frac=of;$("#modal").classList.toggle("on",false);const o={st:P.st,cop:P.cop94,need:needsAll64().some(x=>x.id==="hs92:"+P.id)};
-	manage("missions","Raids");o.blk=!!$("#v-missions .jb94.st-chase");P.st="setup";drop92(T.id);return o;});
-ok(r.st==="chase"&&r.cop===1&&r.need&&r.blk,"a raid gone wrong with sirens: the heist chase (Needs you, 🚨 on our jobs)");
+	manage("missions","Raids");o.blk=!!$("#v-missions .bt345 .hot345");P.st="setup";drop92(T.id);return o;});
+ok(r.st==="chase"&&r.cop===1&&r.need&&r.blk,"a raid gone wrong with sirens: the heist chase (Needs you, 🚨 on the button ON THE BOARD, v345)");
 /* 8. the gang's own chase: caught, then got away */
 r=await p.evaluate(()=>{const pick=()=>reg94().find(T=>!T.away&&T.loc&&!lock92(T).length&&!planOf92(T.id)&&T.id!==__T94&&!v94Fix().hit[T.org]);const o={};
 	const T=pick();G.known[T.loc]=1;plan92(T.id);let P=planOf92(T.id);fill94x(T,P);P.st="setup";P.risk=100;P.d1=Math.floor(G.t);const crew=people92(P).slice();const r0=rel82(org94(T));
@@ -78,7 +78,7 @@ ok(r.res==="gang"&&r.hurt>=1&&r.know===1&&r.rel<0&&r.gone,"their own men catch u
 ok(r.res2==="esc"&&r.got2>0&&r.before!==false,"we get away from their cars with part of the haul ("+(r.got2/1e3).toFixed(0)+"k); a second raid on them counts the first");
 /* 9. the Heists page, the DONE block, Contracts */
 r=await p.evaluate(()=>{manage("missions","Heists");const v=$("#v-missions"),o={hs:v.querySelectorAll(".jp94 .rw94").length,raid:[...v.querySelectorAll(".rw94")].some(e=>HSBY92[e.dataset.t94].raid)};
-	o.fit=v.querySelector(".jp94").getBoundingClientRect().bottom<=innerHeight;manage("missions","Raids");o.done=$("#v-missions").querySelectorAll(".dl94 .dn94").length;
+	o.fit=v.querySelector(".jp94").getBoundingClientRect().bottom<=innerHeight;manage("missions","Raids");o.done=done345L().length;
 	o.tiles=[...document.querySelectorAll("#v-missions button")].map(b=>b.textContent.trim()).filter(t=>/Contracts|Board|Raids|Heists/.test(t)).slice(0,8);
 	const sk=()=>Object.entries(G.ui.sec26||{}).filter(([k])=>/^missions\|/.test(k)).map(([k,v])=>v).join(",");manage("missions","Board");o.board=sk();manage("missions","Contracts");o.con=ui93().w;o.conPg=!!$("#v-missions [data-q93w='ct'].on");return o;});
 ok(r.hs>20&&!r.raid&&r.fit&&r.done>=3,"Missions › Jobs › Heists in the same layout ("+r.hs+" rows, no raids); DONE shows "+r.done+" raids");
