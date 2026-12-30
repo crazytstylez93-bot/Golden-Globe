@@ -19921,7 +19921,7 @@ function v59Fix(o){const v=o.v59=o.v59||{};if(v.paid==null)v.paid=o.lad||0;v.log
 function arc59(ti){return ti<5?"b":ti<10?"c":"g";}
 function rew59(S){const ti=S.ti,cash=V59.cash[Math.min(ti,V59.cash.length-1)]*(S.last?V59.seal:1),u=(ti<10?4+ti*2:6+ti)+(S.last?V59.sealU:0),l=ti>=10?6+ti:0;return {cash,u,l,tr:S.g[2]||{}};}
 function rewTxt59(){}
-function cur59(){const i=G.lad||0,S=LSTEPS[i];if(!S)return null;let v=0,n=1;try{[v,n]=S.g[1]();}catch(e){}const T=LADDER[S.ti],first=LSTEPS.findIndex(x=>x.ti===S.ti);return {i,S,T,v,n,p:clamp(v/Math.max(1,n),0,1),si:S.si,ns:T.steps.length,first};}
+function cur59(){let i=G.lad||0;while(LSTEPS[i]&&paid344(i))i++;const S=LSTEPS[i];if(!S)return null;let v=0,n=1;try{[v,n]=S.g[1]();}catch(e){}const T=LADDER[S.ti],first=LSTEPS.findIndex(x=>x.ti===S.ti);return {i,S,T,v,n,p:clamp(v/Math.max(1,n),0,1),si:S.si,ns:T.steps.length,first};}
 function go59(t){t=String(t||"");const M=[[/Recruit/i,()=>manage("crew","Recruiting")],[/Scout|control|Hold 15%/i,()=>showTab("map")],[/safe house|safe,/i,()=>manage("ops","Safe Houses")],[/trap house/i,()=>manage("ops","Trap Houses")],[/front/i,()=>manage("ops","Catalogue")],
 	[/Raid/i,()=>manage("missions","Board")],[/street line/i,()=>manage("ops","The Flow")],[/payroll|cop|captain|judge|official|governor|Congress|general|federal|Minister|sheriff|FBI/i,()=>manage("fin","Bribes & Law")],
 	[/Launder/i,()=>manage("fin","Laundering")],[/continent|Connections/i,()=>manage("under","Connections")],[/plantation/i,()=>manage("ops","Farms")],[/lab/i,()=>manage("ops","Labs")],[/HQ|warehouse|cartel buildings|Buildings on/i,()=>manage("ops","Catalogue")],
@@ -19939,7 +19939,7 @@ function show59(S){const R=rew59(S),T=LADDER[S.ti];
 	const nx=cur59(),m=$("#modal");push32("p59:"+S.ti+":"+S.si);
 	m.innerHTML=`<div class="pop alpop w59 ${S.last?"seal":""}"><div class="head"><span class="ic">${S.last?"🔴":"🎯"}</span><div><h3>${S.last?"Chapter sealed · "+esc(T.n):"Step done · "+esc(T.n)}</h3><span class="small">${esc(T.arc)}</span></div></div><div class="lines">
 		<div class="stp59"><span class="stamp59">${S.last?"SEALED":"DONE"}</span><b>✔ ${esc(S.g[0])}</b></div>
-		<div class="rw59"><h5>REWARD</h5><div>${[["💵",money(R.cash),"dirty cash from the Council"],["🗡️","+"+R.u,"Underworld name"],R.l?["⚖️","+"+R.l,"Legal name"]:null,...Object.entries(R.tr).map(([k,n])=>["⭐","+"+n,k])].filter(Boolean).map(x=>`<span><i>${x[0]}</i><b>${x[1]}</b><u>${esc(x[2])}</u></span>`).join("")}</div></div>
+		<div class="rw59"><h5>REWARD</h5><div>${[["💵",money(R.cash),"dirty cash from the Council"],R.u?["🗡️","+"+R.u,"Underworld name"]:null,R.l?["⚖️","+"+R.l,"Legal name"]:null,...Object.entries(R.tr).map(([k,n])=>["⭐","+"+n,k])].filter(Boolean).map(x=>`<span><i>${x[0]}</i><b>${x[1]}</b><u>${esc(x[2])}</u></span>`).join("")}</div></div>
 		${S.last?`<p class="small">📰 The front page carries it tomorrow. The next chapter opens: <b>${esc((LADDER[S.ti+1]||{n:"—"}).n)}</b>.</p>`:""}
 		${nx?`<div class="nx59"><span>NEXT</span><b>${esc(nx.S.g[0])}</b><em>${esc(rewTxt59(rew59(nx.S)))}</em></div>`:`<p>Every step is done. The world answers to La Cattedrale.</p>`}
 	</div><div class="foot"><button class="btn ghost" id="pth59">🎯 The Path</button><span>${nx?`<button class="btn gold" id="go59">GO →</button> `:""}<button class="btn" id="alClose">Close</button></span></div></div>`;
@@ -19951,7 +19951,7 @@ function show59(S){const R=rew59(S),T=LADDER[S.ti];
 let PK59="";
 function pin59(){if((MAPWIN&&!window.PAR75)||!document.body.classList.contains("v47"))return;let b=$("#path59");if(!b){b=document.createElement("div");b.id="path59";document.body.appendChild(b);
 		b.onclick=e=>{const g=e.target.closest("[data-go59]");if(g){e.stopPropagation();const c=cur59();if(c)go59(c.S.g[0]);return;}manage("missions","The Path");};}
-	const c=cur59();const h=c?`<span class="ar59" style="--ac:${V59.arc[arc59(c.S.ti)]}">${c.S.ti+1}</span><div class="tx59"><span>THE PATH · ${esc(c.T.n.toUpperCase())} · STEP ${c.si+1}/${c.ns}</span><b>${esc(c.S.g[0])}</b><div class="pb59"><i style="width:${Math.round(c.p*100)}%"></i></div><em>${c.n>=1000?money(Math.min(c.v,c.n))+" / "+money(c.n):Math.min(c.v,c.n)+" / "+c.n} · reward ${esc(rewTxt59(rew59(c.S)))}</em></div><button class="btn gold" data-go59="1">GO →</button>`
+	const c=cur59();const h=c?`<span class="ar59" style="--ac:${V59.arc[arc59(c.S.ti)]}">${c.S.ti+1}</span><div class="tx59"><span>THE PATH · ${esc(c.T.n.toUpperCase())} · STEP ${c.si+1}/${c.ns}</span><b>${esc(c.S.g[0])}</b><div class="pb59"><i style="width:${Math.round(c.p*100)}%"></i></div><em>${c.n>=1000?money(Math.min(c.v,c.n))+" / "+money(c.n):Math.min(c.v,c.n)+" / "+c.n} · reward ${esc(rewTxt59(rew59(c.S)))}</em></div>${fin344(c.i)?`<button class="btn g78b" data-dn344="${c.i}">✔ COMPLETE</button>`:`<button class="btn gold" data-go59="1">GO →</button>`}`
 		:`<span class="ar59">★</span><div class="tx59"><span>THE PATH</span><b>Every chapter is sealed.</b></div>`;
 	if(h!==PK59){PK59=h;b.innerHTML=h;b.dataset.tip=c?"The Path: the next step of the empire. Click for every chapter; GO opens the place where it is done.":"";}}
 {const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{pin59();pq59();}catch(e){}return r;};}
@@ -21151,7 +21151,7 @@ function how70(){const c=cur59();if(!c)return null;const t=c.S.g[0],H=HOW70.find
 		if(S){const p=specCost(S,D),have=Math.round(clean()+G.dirty);let rent=null;try{rent=rentOf45(S,D);}catch(e){}
 			cost=`🏷️ Buy ${money(p)}`+(rent&&rent.dep?` · 🔑 Rent ${money(rent.rent)} a month, ${money(rent.dep)} down`:"")+` · 💵 You hold ${money(have)}`;}}}catch(e){}
 	if(!H&&!cost)return null;return {t,how:H?H[1]:"",cost};}
-{const _p=page59;page59=function(){let h=_p.apply(this,arguments);try{const w=how70();if(w){const box=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}</p>${w.cost?`<b class="ct268">${esc(w.cost)}</b>`:""}<button class="buy g" data-how70="1">GO →</button></div>`;const k='<div class="cols59">';h=h.includes(k)?h.replace(k,box+k):h+box;}}catch(e){console.warn("v70",e);}return h;};
+{const _p=page59;page59=function(){let h=_p.apply(this,arguments);try{const w=how70();if(w){const box=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}</p>${w.cost?`<b class="ct268">${esc(w.cost)}</b>`:""}${go344()}</div>`;const k='<div class="cols59">';h=h.includes(k)?h.replace(k,box+k):h+box;}}catch(e){console.warn("v70",e);}return h;};
 const _b=bind59;bind59=function(){const r=_b.apply(this,arguments);try{const b=$("#v-missions [data-how70]");if(b)b.onclick=()=>{const c=cur59();if(c)go59(c.S.g[0]);};}catch(e){}return r;};
 extPage26("missions","The Path",page59,bind59);
 const _pin=pin59;pin59=function(){const r=_pin.apply(this,arguments);try{const b=$("#path59"),w=how70();if(b){if(w)b.dataset.tip="HOW: "+w.how+(w.cost?" "+w.cost:"");else delete b.dataset.tip;}}catch(e){}return r;};}
@@ -21921,9 +21921,9 @@ place77=place78;path67=place78;
 		if(pn){pn.textContent=n?(n>99?"99+":n):"";pn.style.display=n?"":"none";}if(pl)pl.dataset.tip47=(more?more+" more need"+(more>1?"":"s")+" you · ":"")+rep+" report"+(rep===1?"":"s")+" behind ＋";}catch(e){}return r;};}
 document.addEventListener("click",e=>{const p=e.target.closest&&e.target.closest("#path59");if(!p||e.defaultPrevented||e.target.closest("[data-go59],.px77")||p.classList.contains("min77"))return;e.stopPropagation();e.preventDefault();$("#tip").style.display="none";const c=cur59();if(MAPWIN){manage("missions","The Path");return;}if(c)chPop59(c.S.ti);else manage("missions","The Path");},true);
 {const _cp=chPop59;chPop59=function(ti){const r=_cp.apply(this,arguments);try{const w=$("#modal .w59 .cc59");if(w)w.dataset.ti=ti;}catch(e){}return r;};}
-chap59=function(ti){const T=LADDER[ti],cur=G.lad||0;return T.steps.map((s,si)=>{const idx=LSTEPS.findIndex(x=>x.ti===ti&&x.si===si),S=LSTEPS[idx],R=rew59(S);let v=0,n=1;try{[v,n]=s[1]();}catch(e){}const due=has78("path:"+idx),st=idx<cur?"d":idx===cur?"n":v>=n?"m":"";
-	const end=st==="d"?(due?`<button class="btn g78b" data-c78="path:${idx}">🎁 REWARD</button>`:`<span class="ok78">✔ Completed</span>`):st==="m"?`<span class="ok78" data-tip="Done already. It pays when the steps before it are done.">✔ Done</span>`:`<button class="btn gold" data-g59="${esc(s[0])}">GO →</button>`;
-	return `<div class="sr59 ${st==="m"?"d":st} ${due?"du78":""}"><i>${st==="d"||st==="m"?"✔":st==="n"?"▶":"·"}</i><div><b>${esc(s[0])}</b><div class="pb59"><i style="width:${st==="d"?100:Math.round(clamp(v/Math.max(1,n),0,1)*100)}%"></i></div><span>${st==="d"?"done":(n>=1000?money(Math.min(v,n))+" / "+money(n):Math.min(v,n)+" / "+n)}</span></div><em>${esc(rewTxt59(R))}${S.last?" · 🔴 seal":""}</em>${end}</div>`;}).join("");};
+chap59=function(ti){const T=LADDER[ti],cur=G.lad||0;return T.steps.map((s,si)=>{const idx=LSTEPS.findIndex(x=>x.ti===ti&&x.si===si),S=LSTEPS[idx],R=rew59(S);let v=0,n=1;try{[v,n]=s[1]();}catch(e){}const due=has78("path:"+idx),now=cur59(),st=idx<cur||paid344(idx)?"d":now&&now.i===idx?"n":v>=n?"m":"",fin=st!=="d"&&fin344(idx);
+	const end=st==="d"?(due?`<button class="btn g78b" data-c78="path:${idx}">✔ COMPLETE</button>`:`<span class="ok78">✔ Completed</span>`):fin?`<button class="btn g78b" data-dn344="${idx}">✔ COMPLETE</button>`:st==="m"?`<span class="ok78" data-tip="Done already. It pays when the steps before it are done.">✔ Done</span>`:`<button class="btn gold" data-g59="${esc(s[0])}">GO →</button>`;
+	return `<div class="sr59 ${st==="m"||fin?"d":st} ${due||fin?"du78":""}"><i>${st==="d"||st==="m"||fin?"✔":st==="n"?"▶":"·"}</i><div><b>${esc(s[0])}</b><div class="pb59"><i style="width:${st==="d"?100:Math.round(clamp(v/Math.max(1,n),0,1)*100)}%"></i></div><span>${st==="d"?"done":(n>=1000?money(Math.min(v,n))+" / "+money(n):Math.min(v,n)+" / "+n)}</span></div><em>${esc(rewTxt59(R))}${S.last?" · 🔴 seal":""}</em>${end}</div>`;}).join("");};
 function ms78raw(noPush){const L=list78(),c=cur59();
 	const row=x=>li62({ic:x.ic,t:esc(x.t),s:esc(x.s),lv:"green",v:`<button class="btn g78b" data-c78="${esc(x.id)}">🎁 COLLECT</button>`});
 	const body=`${L.length?rews308(L,row):`<p class="e64">🕊️ Nothing waits.</p>`}
@@ -22112,7 +22112,7 @@ function pathPage79(){const c=cur59();let ti=G.ui.pt79;if(ti==null||!LADDER[ti])
 	h+=`<h3>🎯 The road ${ii("Twenty chapters: Bone 17 takes the corners and Los Angeles, La Cattedrale takes California and the country, then the world. Every step pays dirty cash and Underworld name; the last step of a chapter seals it. Click a chapter on the road to read its steps; the lit one is where you are.")}</h3>`;
 	h+=road59().replace(`data-ch59="${ti}"`,`data-ch59="${ti}" data-sel79="1"`);
 	h+=`<div class="cc59 pc79" data-ti="${ti}" style="--ac:${V59.arc[arc59(ti)]}"><div class="ch59"><span>CHAPTER ${ti+1} · ${esc(T.arc.toUpperCase())}${cur?" · YOU ARE HERE":c&&ti<c.S.ti?" · SEALED":""}</span><b>${esc(T.n)}</b></div>${chap59(ti)}</div>`;
-	if(cur){try{const w=how70();if(w)h+=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}</p>${w.cost?`<b class="ct268">${esc(w.cost)}</b>`:""}<button class="buy g" data-how70="1">GO →</button></div>`;}catch(e){}}
+	if(cur){try{const w=how70();if(w)h+=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}</p>${w.cost?`<b class="ct268">${esc(w.cost)}</b>`:""}${go344()}</div>`;}catch(e){}}
 	else if(c)h+=`<div class="how70"><span>YOU ARE IN CHAPTER ${c.S.ti+1} · ${esc(c.T.n)}</span><p>Next: <b>${esc(c.S.g[0])}</b></p><button class="buy g" data-pt79="${c.S.ti}">BACK TO IT →</button></div>`;
 	return h;}
 function pathBind79(){const v=$("#v-missions");if(!v)return;
@@ -29853,7 +29853,7 @@ function stamp112(b,k){try{if(calm112())return;const r=b.getBoundingClientRect()
 	e.innerHTML=`<b>${esc(String(k||"").toUpperCase())}</b><small>CHOSEN</small>`;layer112().appendChild(e);const off=()=>e.remove();e.addEventListener("animationend",off);setTimeout(off,1600);}catch(e){}}
 let RC112=null;
 function receipt112(C,N,c,o,k){if(MAPWIN||QUIET13())return;const f=layer112();const old=$("#rc112");if(old)old.remove();clearTimeout(RC112);
-	let goal="";try{const s=cur59();if(s)goal=`<div class="gl112"><span>🎯 YOUR GOAL NOW</span><b>${esc(s.S.g[0])}</b><button data-g112="${esc(s.S.g[0])}">GO ➜</button></div>`;}catch(e){}
+	let goal="";try{const s=cur59();if(s)goal=`<div class="gl112"><span>🎯 YOUR GOAL NOW</span><b>${esc(s.S.g[0])}</b>${fin344(s.i)?`<button class="g78b" data-dn344="${s.i}">✔ COMPLETE</button>`:`<button data-g112="${esc(s.S.g[0])}">GO ➜</button>`}</div>`;}catch(e){}
 	const nx=N.length?N.map(x=>`<div class="nl112">⏳ What comes next: <b>“${esc(x.t)}”</b> — in about ${x.days} day${x.days===1?"":"s"}. It waits as a 🕯️ candle on the map.</div>`).join("")
 		:`<div class="nl112">${k==="quest"?"🎯 The quest is closed. He will remember your answer.":"🕯️ This part of the story is told. The next one comes as a candle on the map."}</div>`;
 	const e=document.createElement("div");e.id="rc112";e.className="rc112 "+k;
@@ -50888,9 +50888,9 @@ const RWN281={drug:r=>num(r[2])+" kg "+(PRODUCTS.find(p=>p.id===r[1])||{n:r[1]})
 function rw281(L){return (L||[]).map(r=>{let t="";try{t=RWN281[r[0]](r);}catch(e){}return (GI78[r[0]]||"•")+" "+(t||r[0]);}).join(" · ")||"🎁";}
 {const D=NEED107.money,base=D.ways;Object.defineProperty(D,"ways",{configurable:true,enumerable:true,get(){let L=[];try{if(!MAPWIN)L=list78();}catch(e){}if(!L.length)return base;return [["🎁",L.length===1?"Collect your reward":"Collect "+L.length+" rewards",L.slice(0,2).map(x=>x.t.replace(/^[^—]*— /,"")+": "+x.s).join(" — "),null,null,null,"waits now",()=>{pay281();}]].concat(base);},set(v){Object.defineProperty(D,"ways",{value:v,writable:true,configurable:true,enumerable:true});}});}
 
-function pay281(){const L=list78();if(!L.length)return;if(L.length===1){ACT78.collect(L[0].id);return;}ms78();}
+function pay281(){const L=list78();if(!L.length){const c=cur59();if(c&&fin344(c.i))ACT78.done(c.i);return;}if(L.length===1){ACT78.collect(L[0].id);return;}ms78();}
 function next281(){if(!G)return null;if(on321b())return nx327();let L=[];try{L=list78();}catch(e){}if(L.length)return {k:"pay",ic:"🎁",h:L.length===1?"REWARD":L.length+" REWARDS",t:L.length===1?String(L[0].s):"Collect them",tip:L.slice(0,4).map(x=>x.t+": "+x.s).join("\n")};
-	let c=null;try{c=cur59();}catch(e){}return c?{k:"step",ic:"🎯",h:"NEXT",t:c.S.g[0],tip:"The next step of the Path. Click: the page opens and the button to press lights up."}:{k:"path",ic:"🏁",h:"THE PATH",t:"Every step is done",tip:"Click: the Path."};}
+	let c=null;try{c=cur59();}catch(e){}if(c&&fin344(c.i))return {k:"pay",ic:"✔",h:"COMPLETE",t:c.S.g[0],tip:"Click for the reward."};return c?{k:"step",ic:"🎯",h:"NEXT",t:c.S.g[0],tip:"The next step of the Path. Click: the page opens and the button to press lights up."}:{k:"path",ic:"🏁",h:"THE PATH",t:"Every step is done",tip:"Click: the Path."};}
 function draw281(){if(MAPWIN)return;let b=document.getElementById("go281");if(!b){if(!document.getElementById("dock47"))return;b=document.createElement("button");b.id="go281";b.type="button";document.body.appendChild(b);}const x=next281();if(!x)return;const k=x.k+"|"+x.h+"|"+x.t+"|"+x.tip;if(b.dataset.k===k)return;b.dataset.k=k;b.dataset.n281=x.k;b.className=x.k;b.dataset.tip=x.tip;b.innerHTML=`<i>${x.ic}</i><span><small>${esc(x.h)}</small><b>${esc(x.t)}</b></span><u>➜</u>`;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-n281]");if(!b)return;const t=$("#tip");if(t)t.style.display="none";if(b.dataset.n281==="intro"){show321b();return;}if(b.dataset.n281==="pay"){pay281();draw281();return;}const c=cur59();if(b.dataset.n281==="step"&&c)go59(c.S.g[0]);else manage("missions","The Path");});
 
@@ -59855,6 +59855,28 @@ function run344(n,o){const no=shut344(n),go=()=>{if(!word129(n,"crew"))return;to
 	pop62("rn344:"+n,{ic:"🏃",kick:"FIRST BONE 17, THEN THE JOB",title:esc(short22(n)),w:1000,cls:"sw307",body:`<div class="sb7">${face307(n)}<div class="ts307">${tl307("MISSING",no?esc(no):"Not in Bone 17 yet","bad")}${tl307("THEN",o==="b"?"The ranks of Bone 17":"The ranks of La Cattedrale")}</div></div>`,foot:btn62("🏃 MAKE RUNNER",no?"no282":"go62","",no?`data-n282="${esc(no)}" aria-disabled="true"`:`data-go344="1"`)},1);const b=$("#modal [data-go344]");if(b)b.onclick=go;try{picFill($("#modal"));}catch(e){}}
 {const _o=open205;open205=function(n,o){if(/^[bc]$/.test(o||"")&&!G.crew.includes(n)&&n!=="Luis Virelli")return run344(n,o);return _o.apply(this,arguments);};}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sj344],[data-rn344]");if(!b||!G)return;if(b.getAttribute("aria-disabled")==="true")return;e.preventDefault();e.stopPropagation();if(b.dataset.sj344)second344(b.dataset.sj344);else run344(b.dataset.rn344,"");},true);
+
+function paid344(i){return i>=(G.lad||0)&&!!(G.v78&&G.v78.pp&&G.v78.pp[i]);}
+function fin344(i){const S=LSTEPS[i];if(!S||!G.v78||G.v78.pp[i])return false;try{const [v,n]=S.g[1]();if(v<n)return false;if(!S.last)return true;for(let k=G.lad||0;k<i;k++){const [a,b]=LSTEPS[k].g[1]();if(a<b)return false;}return true;}catch(e){return false;}}
+function go344(){const c=cur59();return c&&fin344(c.i)?`<button class="btn g78b" data-dn344="${c.i}">✔ COMPLETE</button>`:`<button class="buy g" data-how70="1">GO →</button>`;}
+ACT78.done=i=>{i=+i;const S=LSTEPS[i];if(!fin344(i))return;const id="path:"+i;G.v78.due=G.v78.due.filter(d=>d.id!==id);MC78=null;G.v78.pp[i]=1;PY78(S,true);after78();save();try{show59(S);flash68();}catch(e){console.warn("v344 step",e);}};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dn344]");if(!b||!G)return;e.preventDefault();e.stopPropagation();do78("done",b.dataset.dn344);},true);
+
+let NW344=0,LN344=0;
+function off344n(){try{return localStorage.getItem("gg-nw344")==="0";}catch(e){return false;}}
+function check344(){const day=Math.floor(G.t);MC78=null;const n0=(G.v78&&G.v78.due||[]).length;
+	try{if(G.mp22&&G.mp22.init)mpCheck22();}catch(e){console.warn("v344 plans",e);}
+	try{const K=Object.assign({},G.ach20||{});ach20Daily(day);if(G.v79&&!G.v79.mig)Object.keys(G.ach20).forEach(k=>{if(!K[k])due78({k:"hf",key:"a:"+k});});if(G.v79&&!G.v79.mig)ach79Daily(day);}catch(e){console.warn("v344 medals",e);}
+	try{const V=G.v78,D=(G.story&&G.story.done)||{};if(V&&!V.mig)CH27.forEach((c,i)=>{if(!V.ch[i]&&c[2].every(id=>D[id])){V.ch[i]=1;due78({k:"ch",key:i});}});}catch(e){console.warn("v344 chapters",e);}
+	try{Object.values(v93Fix().q).forEach(q=>{if(q.st!=="open"||!alive93(q.n))return;const s=(QARCH[q.a].steps||[])[q.step];if(!s)return;if(s[0]==="choice"?!busy327():(([h,n])=>h>=n)(qProg(q)))step93(q,day);});}catch(e){console.warn("v344 quests",e);}
+	MC78=null;return (G.v78&&G.v78.due||[]).length>n0;}
+function tell344(){if(on321b()||busy327()||storyBusy||!G.story)return;const S=G.story,day=Math.floor(G.t),ch=chNow113();let P=S.pend;
+	if(!P){const L=(S.q||[]).filter(x=>x.day<=day&&!QT257.has(x.id)&&(GATE113[x.id]||0)<=ch&&STORY.some(e=>e.id===x.id));if(!L.length)return;const pri=x=>STORY.find(e=>e.id===x.id).pri||0,x=L.sort((a,b)=>pri(b)-pri(a))[0];S.q.splice(S.q.indexOf(x),1);storyShow(STORY.find(e=>e.id===x.id),x.arg);P=S.pend;if(P)P.now=1;}
+	if(P&&P.now)storyOpen();}
+function run344n(){NW344=0;if(!G||MAPWIN||Q13>0||off344n())return;LN344=performance.now();try{if(check344())renderTop();draw281();tell344();}catch(e){console.warn("v344 now",e);}}
+function soon344(){if(NW344||!G||MAPWIN||Q13>0)return;NW344=setTimeout(run344n,Math.max(150,700-(performance.now()-LN344)));}
+{const _r=renderTop;renderTop=function(){const r=_r.apply(this,arguments);soon344();return r;};}
+setTimeout(()=>{const m=document.getElementById("modal");if(m&&!MAPWIN)new MutationObserver(()=>{if(!m.classList.contains("on"))soon344();}).observe(m,{attributes:true,attributeFilter:["class"]});},0);
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -67927,6 +67949,7 @@ button.bx321b{cursor:pointer;transition:transform .16s}button.bx321b:hover{trans
 .g344{display:grid;grid-template-columns:30px minmax(0,1fr) 116px 84px 92px 92px;align-items:center;gap:var(--s2);padding:var(--s1) var(--s2);border:1px solid var(--l1);border-radius:var(--r1);background:#0004}.g344.no{opacity:.6}.g344 i,.g344 em{font-style:normal}.g344 em,.g344 span{text-align:right}.g344 b.lnk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g344.gr87h{border:0;background:none;padding:0 var(--s2);font-size:12.5px;color:#d8caa8}
 .mu344{align-items:center;display:flex;gap:var(--s2);flex-wrap:wrap}.mu344 a{cursor:pointer}
 .sj344{align-self:center;max-width:100%;padding:2px var(--s2);border:1px dashed var(--l3);border-radius:var(--r2);background:#0004;color:#f1e4c3;font:inherit;font-size:12.5px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sj344.on{border-style:solid;border-color:var(--l6)}
+.gl112 button.g78b{background:linear-gradient(#56852f,#2c4a18);border:1px solid var(--l6);color:#f4f8e4}
 /* end v344 css */
 
 </style>
