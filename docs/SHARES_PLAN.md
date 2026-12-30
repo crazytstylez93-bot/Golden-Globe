@@ -130,7 +130,7 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 - **`G.v36.luis` stays the one total,** so the bar, The Books and the month's closing keep working; `G.v340.sec` says how it is divided {bank: balance}. Always: the sum of the accounts = `G.v36.luis`.
 - **The first account opens by itself** with the first dollar for Luis, or in an old save with his whole balance of today. More through a lawyer, at today's price (`openCost190`: $20,000 with a lawyer for it, $40,000 without). Banks [PROPOSED], only a name in a table, no city or outfit needed there: Switzerland, Liechtenstein, Monaco, Cayman Islands, Panama, Singapore. A drop-down says where new money goes: one bank, or spread over all.
 - **BRING HOME:** a loan of the bank to La Cattedrale's clean account, the way of Banks Abroad: 2% fee, 3 days [PROPOSED]. It replaces the free and instant button "Luis → Holdings". It is clean money, so without the monthly limit of `loan190`.
-- **Secret means:** the table, the public, the co-founder and the heads see Luis's share in %, never the accounts. The organisation cannot spend from them and nobody can seize them, as today ("never spent by the organisation, never seized"). They are NOT the accounts of Banks Abroad (`G.v190.acc`): those hold parked dirty money of La Cattedrale, and the letter of the prosecutor (`subPop190`) goes only to those.
+- **Secret means:** the table, the public, the co-founder and the heads see Luis's share in %, never the accounts. The organisation cannot spend from them. The police can find one, but almost never (› 3f, v345); until that version nobody can seize them, as today. They are NOT the accounts of Banks Abroad (`G.v190.acc`): those hold parked dirty money of La Cattedrale, and the letter of the prosecutor (`subPop190`) goes only to those.
 - Shown: in Who has what, and as a block on top of Finances › Banks Abroad.
 
 **Sponsoring: La Cattedrale gives a holding clean money.**
@@ -162,6 +162,23 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 - **Checked with a trial market:** worth by place = $300 billion ÷ place^1.48. The lowest door ($31.2M) comes in around number 490, the test holding ($56.3M) around 350, a worth of $250M is 131, one billion is 50. In a month the middle company moves 8 places. All 500 counted three times over: 3 milliseconds.
 - It is an exchange of our own: on the real Fortune 500 the last one has sales of $7.5 billion, no holding of ours would ever get in.
 - Nothing about them is stored (seed and day); shares can be bought in all 500, as in the 16 of today.
+
+## 3f. The long hunt: can the police find a secret account? (v345)
+
+His words, 30 December 2026: "the cops could find it but it should take much linking and research? Like real life? Almost impossible?" [DECIDED: possible, almost impossible.] Everything under this line is [PROPOSED]; the picture: `tools/mockups/secret_accounts.html`.
+
+- **Six links, one after another:** a file (a federal money case at the grand jury) → the company that pays Luis → one payment that stands out → the banker → the bank → the signature of a judge abroad. No link can be skipped.
+- **They try once a month,** and only while such a file is open. Chance a month for link 1 to 6: 20, 18, 15, 13, 11, 10%. Careful Luis × 0.6, careless × 1.6. Nine months without a new link: the last one is lost. The file closes: two are lost.
+- **Tried out in a small model outside the game (30,000 runs of ten years):** careful: practically never. Normal, and never answering: 1 in 300. Normal, and answering: 1 in 1,000. Careless and never answering: 1 in 14. In the normal game somewhat under half of all players see three links or more in ten years, so there is a hunt to feel without a loss.
+- **Careful or careless is three habits, told in one word on the account (ASLEEP / QUIET / WARM):** bringing home more than a quarter of an account at once · moving money again within 90 days · more than $500,000 in one arrival. BRING HOME has two ways: IN PARTS (six months, no trace; the standard) and TONIGHT.
+- **One choice for each link, never a page to manage:** when a source of ours hears of it (the early warning of v322): CUT IT (the person of that link: talk, pay, move away; `do323`) · A FALSE TRAIL (it leads to a rival's account for a year) · WAIT.
+- **One hunter with a face:** a federal money investigator who comes back in every file, remembers, gets promoted, retires. Friend, enemy or never met.
+- **One banker with a face for each account:** a dinner once a year; a neglected banker is the weak link.
+- **What it is for:** the secret money is what is left when La Cattedrale's accounts are frozen: bail, lawyers, a ransom, a new start.
+- **The last night** (link 5): the banker calls before the bank opens its books. MOVE IT (5% lost, back to three links) · OTHER NAME (one of ours signs that it is theirs and carries the case) · BURN IT (the account is gone, the hunt ends).
+- **Found (link 6):** only that one account: half is taken, the rest frozen for 180 days (the numbers of Banks Abroad), and a money case with Luis's name.
+- **On the screen:** one line on the account, "2 of 6", nothing else. A click opens the red string.
+- Reuse: the board with threads `links144`, the hidden files `see322`, the choices `WK323`, the paper trail `spread170`, the letter `subPop190`.
 
 ## 4. The 1,500 investors
 
@@ -250,7 +267,7 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 
 **The long plan:** after two listed holdings, exchanges in New York, London, Milan and Tokyo, each with its own investors; then Virelli shares in other companies up to a full takeover (Silverlake Hotels first); last the **Virelli Index**: six holdings listed at once, a legal way to the top of the world next to the street.
 
-## 9. How it is built: five versions
+## 9. How it is built: six versions
 
 | Version | What | Touches |
 |---|---|---|
@@ -259,6 +276,7 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 | **v342** | 1,500 investors, tastes, purses, their page | the late name book, `fill128`, `same25.js`, `place.js`, `rete.js` |
 | **v343** | GO PUBLIC, the three steps, the price, SHARES, dividend · the Pacific 500 | `px20`, `COMP20`, `trade20`, `stocks20Daily`, `OUT14`, `IN36`, `EV255_S` |
 | **v344** | The table, papers, voices, motions, sharks, fronts, flavours, the show | `show245`, `needsAll64`, `gift` and dinner of the person page |
+| **v345** | The long hunt for a secret account (› 3f) | `links144`, `see322`, `WK323`, `spread170`, `subPop190` |
 
 The hole of fault 1 can be closed by itself today.
 
@@ -275,4 +293,6 @@ The hole of fault 1 can be closed by itself today.
 
 10. ✔ Money for Luis always goes to secret accounts (› 3c). The brief for the chat that builds it: `docs/GOING_PUBLIC_BRIEF.docx`.
 
-Open: may the police ever find a secret account? Proposed: no, as today.
+11. ✔ The police can find a secret account, but almost never (› 3f). The pictures he makes: `docs/BUSINESS_PICTURE_PROMPTS.docx`, for the chats `docs/PICTURE_PROMPTS_BUSINESS.md`.
+
+Open: which ideas of › 3f he wants.
