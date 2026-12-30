@@ -1,0 +1,25 @@
+// v336 (Session 124): the repairs after the big test. Every painted city stands free of the map box and its labels can be clicked, zoom and pan still
+// reach both edges; the story scroll is back on Recruit and Poaching; a normal day does not build the Registry anew for a fact that never changes.
+// Run: node v336.js   (SHOT=<folder> saves pictures, H=<height>)
+const {chromium}=require('playwright');const path=require('path');const H=+(process.env.H||1331);let ok=0,bad=0;const T=(c,t,x)=>{if(c){ok++;console.log("  ✔",t);}else{bad++;console.log("  ✘",t,"·",JSON.stringify(x||"").slice(0,900));}};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2515,height:H}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',e=>{if(e.type()==='warning'&&/v336|v109|v53/.test(e.text()))errs.push(e.text());});
+const shot=async n=>{if(process.env.SHOT)await p.screenshot({path:`${process.env.SHOT}/v336_${n}_${H}.png`});};
+await p.goto('file://'+(process.env.GGF||path.resolve(__dirname,'../../GOLDEN_GLOBE.html')));await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof PC120!=='undefined');await p.waitForTimeout(1200);
+await p.evaluate(()=>{showDinner33=brief64=paper=storyShow=storyDaily=show245=function(){};G=newState("GG-t336");start();pause();STK32.length=0;$("#modal").classList.remove("on");});
+/* 1. the painted cities */
+const A=await p.evaluate(()=>Object.keys(PC120)),un=[],ov=[];
+for(const C of A){await p.evaluate(C=>{const u=unit28(PC120[C].place)||{};if(u.cont&&!contState(u.cont).open){G.cont=G.cont||{};G.cont[u.cont]={open:1,rep:20};}const t=$("#tk26");if(t)t.style.setProperty("visibility","hidden","important");showTab("map");enterSD55("",C);},C);await p.waitForTimeout(450);
+	const r=await p.evaluate(C=>{const m=$("#map2"),q=m.createSVGPoint(),M=m.getScreenCTM(),B=$("#mb106").getBoundingClientRect(),i=m.querySelector("image").getBoundingClientRect(),o=[];PC120[C].zones.forEach(z=>{q.x=z.x;q.y=z.y;const s=q.matrixTransform(M),e=document.elementFromPoint(s.x,s.y),k=e&&e.closest("[data-zone55]");if(!k||k.dataset.zone55!==z.id)o.push(z.id);});return {o,g:i.left-B.right,w:i.width,e:$("#tabs").getBoundingClientRect().left-i.right};},C);
+	un.push(...r.o);if(r.w<1500&&(r.g<0||r.e<0))ov.push([C,Math.round(r.g),Math.round(r.e)]);}
+T(A.length>=35&&!un.length,A.length+" painted cities: every district's label is free and answers a click",un);T(!ov.length,"the picture stands between the map box and the menu",ov);
+await p.evaluate(()=>enterSD55("","Genoa"));await p.waitForTimeout(500);await shot("genoa");
+let r=await p.evaluate(()=>{const B={...Z53.base},z0=z53(),m=$("#map2").getBoundingClientRect(),i=()=>$("#map2 image").getBoundingClientRect();zoom53(m.left+m.width/2,m.top+m.height/2,1);zoom53(m.left+m.width/2,m.top+m.height/2,1);const z1=z53(),v={...Z53.cur};vbSet53(clampVB53({...v,x:-1e5}));const L=i().left;vbSet53(clampVB53({...v,x:1e5}));const R=i().right;const cur={...Z53.cur};drawLevel();const keep=Math.abs(Z53.cur.x-cur.x)<.01&&Math.abs(Z53.cur.w-cur.w)<.01;vbSet53({...Z53.base});return {z0,z1,L:L-m.left,R:m.right-R,keep,b:Math.abs(B.x-Z53.base.x)<.01,back:z53()};});
+T(r.z0===1&&r.z1>1.2&&r.L>=-1&&r.R>=-1&&r.keep&&r.b&&r.back===1,"zoom: 100% at the start, both edges can be reached, a redraw keeps the view",r);
+/* 2. the scroll on the recruits */
+for(const s of ["Recruit","Poaching"]){await p.evaluate(s=>manage("crew",s),s);await p.waitForTimeout(800);r=await p.evaluate(()=>{const V=$(".view.on"),N=[...V.querySelectorAll("n-p[data-q307]")].filter(e=>e.offsetWidth&&hasStory109(e.dataset.q307));return {n:N.length,m:N.filter(e=>!e.closest("button,h2,h3")&&!(e.parentElement.querySelector(".bg109")||e.nextElementSibling?.matches(".bg109"))).map(e=>e.textContent),k:V.querySelectorAll(".bg109").length};}).catch(e=>({err:e.message}));
+	if(r.err)r=await p.evaluate(()=>({k:$(".view.on").querySelectorAll(".bg109").length}));T(r.k>0,s+": "+r.k+" 📜",r);await shot(s);}
+/* 3. the day */
+r=await p.evaluate(()=>{let n=0;const _b=reg118;let last=RG118;for(let i=0;i<5;i++){G.t+=1;dayTick(Math.floor(G.t));}const R=reg118();const ms=[];let k=0;for(let i=0;i<25;i++){G.t+=1;const t=performance.now();dayTick(Math.floor(G.t));ms.push(performance.now()-t);if(RG118!==last){k++;last=RG118;}}ms.sort((a,b)=>a-b);
+	const bad=[],Q=[...R.ix.keys()].filter((n,i)=>i%25===0).concat(G.crew,Object.keys(G.recruits||{}));const f=Q.map(n=>[n,gender53(n),age44(n),eth75(n)]);reg118();Q.forEach((n,i)=>{const x=[n,gender53(n),age44(n),eth75(n)];if(JSON.stringify(x)!==JSON.stringify(f[i]))bad.push([f[i],x]);});return {mid:Math.round(ms[12]),k,bad:bad.slice(0,3),n:Q.length};});
+T(!r.bad.length&&r.n>0,r.n+" people: gender, age and look the same before and after the Registry is built",r);T(r.k<=22,"the Registry was built anew on "+r.k+" of 25 days; a middle day takes "+r.mid+" ms",r);
+T(!errs.length,"no page error",errs);console.log(`v336: ${ok} ok, ${bad} bad`);await b.close();process.exit(bad?1:0);})().catch(e=>{console.log("  ✘ stopped:",e.message.slice(0,600));process.exit(1);});

@@ -55,10 +55,11 @@ for(const C of CITIES){
 	const zones=await p.evaluate(C=>PC120[C].zones.map(z=>z.id),C);let clicked=0,noted=0,acts=0;const miss=[],cover=[];
 	for(const id of zones){await clean(p);
 		await p.evaluate(C=>{if(G.ui.tab!=="map")showTab("map");enterSD55("",C);},C);
+		await p.evaluate(()=>{const t=document.querySelector("#tk26");if(t)t.style.setProperty("visibility","hidden","important");});/* the news line runs over the top of the map; its names are meant to be clicked */
 		// wait until the view stops moving (a selection glides the map), then click where the label is
 		await p.waitForFunction(()=>{const m=document.querySelector('#map2').getScreenCTM(),k=[m.a,m.e,m.f].map(v=>v.toFixed(2)).join();const o=window.__ctm;window.__ctm=k;return o===k;},null,{polling:150,timeout:5000}).catch(()=>{});
 		const xy=await p.evaluate(id=>{const z=SD_BY55.get(id),s=document.querySelector('#map2'),pt=s.createSVGPoint();pt.x=z.x;pt.y=z.y;const q=pt.matrixTransform(s.getScreenCTM());
-			const top=document.elementFromPoint(q.x,q.y);return [q.x,q.y,top&&top.closest('[data-zone55]')?.dataset.zone55||(top?top.tagName+"#"+top.id+"."+(top.getAttribute("class")||""):"none")];},id);
+			const top=document.elementFromPoint(q.x,q.y);return [q.x,q.y,top&&top.closest('[data-zone55]')?.dataset.zone55||(top?(()=>{const a=[];let e=top;while(e&&e!==document.body&&a.length<5){a.push(e.tagName+"#"+e.id+"."+(e.getAttribute("class")||""));e=e.parentElement;}return a.join(" < ")+" · "+top.textContent.slice(0,60);})():"none")];},id);
 		if(xy[2]!==id)cover.push(id+" under "+xy[2]);
 		await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(300);
 		r=await p.evaluate(id=>({sel:G.ui.sdDistrict,txt:document.querySelector('#dpanel')?.textContent||"",note:SD_BY55.get(id).note.slice(0,30),
