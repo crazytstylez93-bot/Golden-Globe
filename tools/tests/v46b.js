@@ -41,8 +41,9 @@ await p.screenshot({path:'shots/v46b_jobs.png'});
 await p.evaluate(()=>{$("#modal").classList.toggle("on",false);prof24("Mike Dunn");});await p.waitForTimeout(300);
 r=await p.evaluate(()=>({ref:/refused his first kill/.test(($("#modal .dl46b")||{}).textContent||""),shop:!!$('#modal [data-a40="shop46b"]')}));ok(r.ref&&r.shop,"his profile says so and offers 🏪 Out of the business");
 /* 4. the oath refused */
-r=await p.evaluate(()=>{refP46b=()=>1;const n="Carlo Fen",l0=v10LoyOf(n),d=G.dirty;S40.oath.go(n,who24(n),"ours");return {ref:G.v46b.ref[n]&&G.v46b.ref[n].k,made:!!(G.made||{})[n],dl:v10LoyOf(n)-l0,paid:d-G.dirty,five:$$("#modal [data-ro46b]").length};});
-ok(r.ref==="oath"&&!r.made&&r.dl===-12&&r.paid===0&&r.five===5,"Carlo Fen refuses the blood oath: not made, −12, nothing paid, five ways");
+r=await p.evaluate(()=>{refP46b=()=>1;const n="Carlo Fen",l0=v10LoyOf(n),d=G.dirty;S40.oath.go(n,who24(n),"ours");return {ref:G.v46b.ref[n]&&G.v46b.ref[n].k,made:!!(G.made||{})[n],dl:v10LoyOf(n)-l0,paid:d-G.dirty,five:$$("#modal [data-ro46b]").length,w:wait339(n)};});
+ok(!r.ref&&!r.made&&r.dl===0&&r.paid===0&&r.five===0&&r.w===60,"Carlo Fen asks for time (v339): not made, no loyalty lost, nothing paid, ask again in 60 days: "+JSON.stringify(r));
+await p.evaluate(()=>{const n="Carlo Fen";G.v46b.ref[n]={k:"kill",d:Math.floor(G.t)};});
 r=await p.evaluate(()=>{$("#modal").classList.toggle("on",false);const l0=v10LoyOf("Carlo Fen");do46("ro","Carlo Fen","close");const a=v10LoyOf("Carlo Fen")-l0;do46("ro","Carlo Fen","council");$("#modal").classList.toggle("on",false);return {a,w:G.v46b.ref["Carlo Fen"].watch,ch:G.v46.ch.some(x=>x.n==="Carlo Fen"&&x.st==="open")};});
 ok(r.a===3&&r.w&&r.ch,"keep him close (+3) and before the Council (a charge)");
 /* 5. the small-time job */
