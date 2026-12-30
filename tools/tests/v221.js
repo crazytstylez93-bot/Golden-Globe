@@ -21,10 +21,10 @@ T(r.st&&r.s0===0&&r.x0===null&&r.l0===0,"two cities without a shared leader: nob
 T(r.s&&r.f==="grudge2"&&r.rev===null&&r.second===null&&r.riv==="u221_0"&&r.g===2&&r.n===1&&r.ab==='{"g":2,"i":0}'&&r.v2===7&&r.idol==="u221_0"&&r.g2===0,"one commander over two cities: the best crew of the one looks at the best of the other that earns more — a grudge or an idol: "+JSON.stringify(r).slice(60));
 /* the money line */
 r=await p.evaluate(()=>{const o={},y=G.v212.yr;const m0=money221("Los Angeles",y);o.out=m0.out;o.house=m0.house;o.cost0=m0.cost;
-	give213("t221_0","s");C221.forEach(c=>{c.earnW=10000;});G.sc24.lt[C221[0].dist]=CR;week216();const m1=money221("Los Angeles",y);o.bon=m1.bon;o.lead=m1.lead;o.net=m1.net===m1.house-m1.cost;o.other=money221(CITY2,y).bon;
+	give213("t221_0","s");C221.forEach(c=>{c.earnW=10000;});G.sc24.lt[C221[0].dist]=CR;week216();const m1=money221("Los Angeles",y);o.bon=m1.bon;/* v316 */o.want=amt213("s");o.lead=m1.lead;o.net=m1.net===m1.house-m1.cost;o.other=money221(CITY2,y).bon;
 	G.v220.dn["Los Angeles"]={y,k:"cash",a:"t221_0",b:"t221_1",va:5,vb:1,xa:0,xb:0};derbyEnd220(Math.floor(G.t));o.prize=money221("Los Angeles",y).prize;
 	G.v212.hall=[];close212(y);const m2=money221("Los Angeles",y);o.year=m2.year;o.kept=m2.out;o.now=m2.now;return o;});
-T(r.out===600000&&r.house===330000&&r.cost0===0&&r.bon===12000&&r.lead>0&&r.net&&r.other===0&&r.prize===25000,"the money line: what the crews brought in and the house kept, against bonuses, the leaders' cut and prizes — a city: "+JSON.stringify(r).slice(0,120));
+T(r.out===600000&&r.house===330000&&r.cost0===0&&r.bon===r.want&&r.lead>0&&r.net&&r.other===0&&r.prize===25000,"the money line: what the crews brought in and the house kept, against bonuses, the leaders' cut and prizes — a city: "+JSON.stringify(r).slice(0,120));
 T(r.year>0&&r.kept===600000&&r.now===false,"the year's bonuses and shares close into the year that ended: "+r.year);
 /* the screen */
 r=await p.evaluate(async()=>{const o={},V=G.v212;C221.forEach((c,i)=>{V.out[c.id]=(3-i)*100000;});E221.forEach((c,i)=>{V.out[c.id]=(5-i)*100000;});STC212=null;G.v217.inc.push({id:"d1",k:"skim",city:"Los Angeles",a:"t221_2",b:"t221_0",an:C221[2].hustler,bn:C221[0].hustler,d:0,dd:Math.floor(G.t),lvl:"table",st:"done",rule:"fine",by:don195(),just:true,x:[]});

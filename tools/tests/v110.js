@@ -67,7 +67,7 @@ T(!r.kid.length||r.kid.every(x=>x.k==="n"&&/Too young/.test(x.t)),"a child: Too 
 await p.screenshot({path:'shots/v110_tree.png'});
 r=await p.evaluate(()=>{const hh=G.v44&&G.v44.hh?Object.keys(G.v44.hh)[0]:null;const a=hh?hhTree44(hh):"";return {hh:!hh||/jb110/.test(a)&&/jl110/.test(a)};});
 T(r.hh,"a household's tree has the job colours and strips");
-await p.evaluate(()=>ptree75("Luis Virelli"));await p.waitForTimeout(400);r=await p.evaluate(()=>{const B=[...document.querySelectorAll("#modal .pt75 button.pc75")];return {n:B.length,j:B.filter(b=>b.classList.contains("jb110")&&b.querySelector(".jl110")).length};});
+await p.evaluate(()=>ptree75("Luis Virelli"));await p.waitForTimeout(400);r=await p.evaluate(()=>{const B=[...document.querySelectorAll("#modal .pt75 button.pc75:not(.dead)")]/* v321: the dead have a skull, no job */;return {n:B.length,j:B.filter(b=>b.classList.contains("jb110")&&b.querySelector(".jl110")).length};});
 T(r.n>=3&&r.j===r.n,"the personal tree (FAMILY TREE on the person page): every box shows its job ("+r.j+" of "+r.n+")");
 await p.screenshot({path:'shots/v110_ptree.png'});await shut();
 /* 4. the map window */

@@ -33,12 +33,12 @@ T(r.v==="strong"&&r.clear&&r.prop&&r.once,"a strong lieutenant in a city without
 r=await p.evaluate(async()=>{const o={};G.v213.b={};G.v217.fav={"t219_0":[mon213()-1,mon213()-2]};let d=Math.floor(G.t);while(dateOf(d).d!==V219.day)d++;G.t=d;o.b0=bud219("Los Angeles");auto219(d);o.none=Object.keys(G.v213.b).length;
 	document.querySelector('#modal').classList.remove('on');STK32.length=0;league212("Los Angeles");await new Promise(r=>setTimeout(r,300));const m=document.querySelector('#modal'),s=m.querySelector('[data-ab219]');o.line=!!m.querySelector('.ld219')&&m.querySelectorAll('.ld219 .sc219').length;o.opts=s.options.length;s.value="120000";s.dispatchEvent(new Event('change',{bubbles:true}));o.b1=bud219("Los Angeles");
 	const R=m.firstElementChild.getBoundingClientRect();o.fit=R.bottom<=innerHeight+1&&R.right<=innerWidth+1;o.wide=m.querySelector('.ld219').scrollWidth<=m.querySelector('.ld219').clientWidth+1;
-	const m0=clean()+G.dirty;auto219(d);o.paid=Object.keys(G.v213.b).sort().join(",");o.sum=Math.round(m0-clean()-G.dirty);o.sp=JSON.stringify(G.v219.sp["Los Angeles"]);o.skip=!G.v213.b["t219_0"];
+	const m0=clean()+G.dirty;auto219(d);o.paid=Object.keys(G.v213.b).sort().join(",");o.sum=Math.round(m0-clean()-G.dirty);o.sp=JSON.stringify(G.v219.sp["Los Angeles"]);o.skip=!G.v213.b["t219_0"];/* since v316 a bonus grows with the size of the house */o.want=amt213("l")+amt213("m");
 	m.querySelector('[data-abd219]').click();await new Promise(r=>setTimeout(r,300));o.def=G.v219.def+":"+Object.keys(G.v219.auto).length+":"+bud219("Chicago");
 	/* with a budget nobody asks on the 15th */G.v213.b={};G.v216&&(G.v216.ask={});while(dateOf(d).d!==V216.askDay)d++;G.t=d;ask216(d);o.noAsk=!G.v216.ask["Los Angeles"];G.v219.def=0;ask216(d);o.ask=(G.v216.ask["Los Angeles"]||{}).id;
 	document.querySelector('#modal').classList.remove('on');STK32.length=0;const s2=JSON.parse(JSON.stringify(G));delete s2.v219;try{const U=upgrade(s2);o.old=!(U||s2).v219;}catch(x){o.old="ERR "+x.message;}o.tut=/THE LEADERS ARE JUDGED/.test(TUTOR["crew|Bone 17 Tree"]);return o;});
 T(r.b0===0&&r.none===0&&r.line>=2&&r.opts===5&&r.b1===120000&&r.fit&&r.wide,"no budget, nothing happens; the league shows the leaders with their score and the budget: "+JSON.stringify(r).slice(0,90));
-T(r.paid==="t219_1,t219_2"&&r.skip&&r.sum===60000+30000,"on the 20th the Crown hands it out himself: the largest that fits, never a third month running for the same crew: "+r.paid+" "+r.sum+" "+r.sp);
+T(r.paid==="t219_1,t219_2"&&r.skip&&r.sum===r.want,"on the 20th the Crown hands it out himself: the largest that fits, never a third month running for the same crew: "+r.paid+" "+r.sum+" "+r.sp);
 T(r.def==="120000:0:120000"&&r.noAsk&&r.ask==="t219_1","for every city; with a budget he does not ask — without one he asks for the crew that waited longest: "+r.def+" "+r.ask);
 T(r.old===true&&r.tut,"an old save loads; the ⓘ explains it");
 T(errs.length===0,"page errors: "+errs.join(" | "));

@@ -26,6 +26,7 @@ ok(r.first==="fly"&&r.boxes===8&&r.ifs,"THE PICKS: first how you travel (the fli
 ok(r.fit,"the window fits one view");
 await shot("window");
 /* 2. who comes: green and yellow, the bill follows */
+/* since v315 every friend of a new game wants to come: make one of them unsure */await p.evaluate(()=>{const L=()=>who43b(BLD43B).grp.fri.av,x=L().slice(-1)[0];for(let t=60;t>0&&(L().find(y=>y.n===x.n)||{}).c!=="y";t-=2)G.trust[x.n]=t;});
 r=await p.evaluate(()=>{const m=$("#modal"),t0=cost43b(BLD43B).total;m.querySelector('[data-ov84="who:fri"]').click();const M=$("#modal"),g=M.querySelectorAll(".ov84 .pp84.g").length,y=M.querySelectorAll(".ov84 .pp84.y").length,cost=/\$/.test((M.querySelector(".ov84 .pp84.g small")||{}).textContent||"");
 	const c=M.querySelector(".ov84 .pp84.g");const n=c.dataset.pp84;c.click();const R=who43b(BLD43B);return {g,y,cost,n,in:R.go.some(x=>x.n===n),cnt:($("#modal").querySelector(".vb84 h4 em")||{}).textContent,t1:cost43b(BLD43B).total,t0,still:!!$("#modal .ov84")};});
 console.log(JSON.stringify(r));ok(r.g>0&&r.y>0,"＋ opens who wants to come (green) and who could be convinced (yellow)");ok(r.cost,"every green card shows what it adds to the bill");

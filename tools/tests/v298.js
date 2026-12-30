@@ -9,7 +9,7 @@ await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;pause();
 r=await p.evaluate(()=>{const R=reg118(),C=cities90(),c={},y={},cc={};C.forEach(x=>cc[x.ctry]=x.cont);cc.Serbia="eu";const fc={Belgrade:"eu",Marseille:"eu",Berlin:"eu",Odesa:"eu",Glasgow:"eu",Istanbul:"eu",Dublin:"eu",Beirut:"as",Caracas:"sa"};
 	R.rows.forEach(x=>{if(R.ix.get(x.n)!==x)return;let ct=x.ctry||(C.get(x.city)||{}).ctry||"",k=ct?cc[ct]:fc[x.city];if(!ct&&!k&&x.src==="off"){const [a,v]=x.ref.scope.split(":");k=a==="k"?v:a==="y"?cc[v]:"na";}k=k||"na";c[k]=(c[k]||0)+1;y[ct]=(y[ct]||0)+1;});return {c,y,n:R.ix.size};});
 console.log("  "+JSON.stringify(r.c)+"\n  "+JSON.stringify(r.y));
-const want={oc:1200,af:2500,sa:2500,as:3000,eu:5000};Object.keys(want).forEach(k=>T(Math.abs(r.c[k]-want[k])<=want[k]*.02,`${k}: ${r.c[k]} people (asked ${want[k]})`));
+const want={oc:1200,af:2500,sa:2500+14/* v335: vocal trainers */,as:3000,eu:5000};Object.keys(want).forEach(k=>T(Math.abs(r.c[k]-want[k])<=want[k]*.02,`${k}: ${r.c[k]} people (asked ${want[k]})`));
 T(r.y.Nigeria>r.y["South Africa"]&&r.y["South Africa"]>r.y.Morocco&&r.y.Morocco>r.y["Guinea-Bissau"],"Africa: the larger the country, the more people");
 r=await p.evaluate(()=>{const o={bad:[]},F=fill135(),R=reg118(),mine=F.list.concat(F.pro,F.sp,F.law).filter(x=>/135d\d/.test(x.id)),off=W2.bribes.filter(b=>b.x298);o.n=mine.length+off.length;o.off=off.length;o.wk=F.list.filter(x=>/135d\d/.test(x.id)).length;
 	const all=mine.map(x=>[x.n,x]).concat(off.map(b=>[b.n,b]));o.uniq=new Set(all.map(x=>x[0])).size;o.ids=new Set(all.map(x=>x[1].id)).size;
