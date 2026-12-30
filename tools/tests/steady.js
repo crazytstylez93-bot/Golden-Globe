@@ -20,6 +20,7 @@
 //    opened first with a real click on its own button, as a player does; then the test's click goes on as it was.
 // 9. HIDDEN FILES (Session 123, v322). A new file is a secret until somebody of ours hears of it. The older tests open files and look at them at once,
 //    so there every file is known from the start ("gg-hd322" = "0"). v322.js, v323.js and audit30 play it as it is.
+// 10. A QUIET START (Session 124, v334). The first three weeks keep reports, asks and attacks back. The older tests want them all: "gg-qt334" = "0". v334.js plays it as it is.
 // 8. A GREAT NAME (Session 123, v316). What people ask of us grows with our name (V316.sc). The older tests below check the full prices, so there the scale stands at 1.
 const FULL = /v(165|207|213|216|223|225|226|227|308)\.js$/.test(process.argv[1] || "");
 const HID = /(v32[2-9]\w?|audit30)\.js$/.test(process.argv[1] || "");
@@ -37,7 +38,7 @@ const trap268 = () => {
 const pw = require("playwright");
 const SEED = process.env.SEED || "";
 const init = (seed) => {
-  try { ["gg-sh245", "gg-as316", "gg-in321"].forEach((k) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, "0"); }); } catch (e) {}
+  try { ["gg-sh245", "gg-as316", "gg-in321", "gg-qt334"].forEach((k) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, "0"); }); } catch (e) {}
   let n = 0, seen = "";
   try {
     const P = Storage.prototype, set = P.setItem, rem = P.removeItem; let own = false;

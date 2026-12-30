@@ -24638,7 +24638,7 @@ function chance86(t){const o=own52(t.hq);if(!o)return 0;const S=st86(o);return t
 function daily86(day){const V=v86Fix(G).v86,D=dateOf(day);V.t=V.t.filter(t=>!t.done||day-t.strike<60);
 	V.t.filter(t=>!t.done&&day>=t.strike).forEach(t=>{try{res86(t,day);}catch(e){console.warn("v86",e);}});
 	hqs86().forEach(o=>{if(!isHQ86(o))return;if(hq86(o).dmg&&hq86(o).dmg<=day)hq86(o).dmg=0;});
-	if(day%7===0)hqs86().forEach(o=>{if(!isHQ86(o)||live86(o).length)return;const w=where86(o),F=foes86(o),S=ST86[hq86(o).st]||ST86.bal;
+	if(day%7===0&&!quiet334())hqs86().forEach(o=>{if(!isHQ86(o)||live86(o).length)return;const w=where86(o),F=foes86(o),S=ST86[hq86(o).st]||ST86.bal;
 		const base=w.la?V86.wk+Math.min(V86.hostMax,V86.host*F.bad.length):V86.abroad+(F.length?V86.host:0),p=base*(.7+.15*o.L.tier)*S[5];
 		if(frac(G.seed,"hq86w",o.id,day)<p)mk86(o,day,"gang");});
 	if(D.d===1){hqs86().forEach(o=>{if(!isHQ86(o)||live86(o).some(t=>t.k==="police"))return;const c=crim86(o);if(!c)return;const S=ST86[hq86(o).st]||ST86.bal,p=Math.min(V86.polMax,(G.heatFed||0)/V86.pol+c*V86.crim)*S[5];
@@ -58954,6 +58954,20 @@ if(MAIN333){const _s=start;start=function(){claim333();const r=_s.apply(this,arg
 	addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#mSave"))claim333();},true);}
 if(!MAPWIN){addEventListener("blur",()=>auto333(V333.go));document.addEventListener("visibilitychange",()=>{if(document.hidden)auto333(V333.go);});document.documentElement.addEventListener("mouseleave",()=>auto333(V333.go));}
 /* ===================== end v333 ===================== */
+
+const V334={days:21,need:3,story:7,cap:2,key:"gg-qt334",us:/\b(hit|robbed|seized|stopped|stolen|stripped|arrested|wounded|dead|died|killed|taken|kidnapped|walked out|changed sides|coming for|warrant|raid on|raided|war with|green light|unpaid|went wrong|burned)\b/i};
+let DT334=0,CT334={d:-1,n:0};
+const on334=()=>{try{return localStorage.getItem(V334.key)!=="0";}catch(e){return true;}};
+function quiet334(){return !!G&&!MAPWIN&&Math.floor(G.t)<V334.days&&on334();}
+function keep334(a){if(a.story||/^A story waits/.test(a.title||"")||a.c117==="p"||V334.us.test(a.title||""))return true;if(quiet334())return false;if(a.c117!=="n")return true;const d=Math.floor(G.t);if(CT334.d!==d)CT334={d,n:0};return ++CT334.n<=V334.cap;}
+{const _a=alert;alert=function(o){const L=G&&G.alerts,l0=L&&L[L.length-1],r=_a.apply(this,arguments);try{if(MAPWIN||!L||!on334())return r;const a=G.alerts[G.alerts.length-1];if(a&&a!==l0&&!keep334(a)){G.alerts.pop();renderAlerts();}}catch(e){console.warn("v334",e);}return r;};}
+{const _t=toast;toast=function(t){try{if(typeof t==="string"&&quiet334()&&(DT334||/^(🏅|✨ A lead)/.test(t))&&!V334.us.test(t)){log("street",t);return;}}catch(e){}return _t.apply(this,arguments);};}
+{const _d=dayTick;dayTick=function(){DT334=1;try{return _d.apply(this,arguments);}finally{DT334=0;}};}
+{const _n=new315,_m=moment316,_b=busy320;new315=function(day,force){return !force&&quiet334()?null:_n.apply(this,arguments);};moment316=function(){return quiet334()?null:_m.apply(this,arguments);};
+	busy320=function(day){return quiet334()&&(day<V334.story||v320Fix().la!=null)||_b.apply(this,arguments);};}
+{const _n=needs64;needs64=function(){const L=_n.apply(this,arguments);return quiet334()&&L.length>V334.need?L.filter(x=>x.c117==="p").concat(L.filter(x=>x.c117!=="p")).slice(0,V334.need):L;};}
+TUTOR["menu|Menu"]+="\n🤫 The first three weeks are quiet: only what hits you or needs your answer comes up. The rest stands in the LOG.";
+/* ===================== end v334 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{

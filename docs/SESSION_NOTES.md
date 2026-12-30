@@ -4430,3 +4430,5 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **v332 (29 December 2026) — where are my 11 kilos?** They were in the house, 9 of them, locked until somebody pressed REPACK IT in a pop-up he did not know, and the inventory listed only products a crew already sold. Now all 11 go in, the repacking starts by itself, and the inventory, SPACE and the hover in The Flow name the same kilos.
 
 **v333 (30 December 2026) — the lost trap house.** He closed the window and came back on 3 November without his house and raid. The game saved itself once a game week and while closing, and a browser may drop that last write. Now it saves every day and the moment he leaves the window.
+
+**v334 (30 December 2026) — a quiet start.** Counted in a played game of three weeks: 34 reports, 10 small messages, 8 tasks, most about others or about what he had just done himself. Now one report and two story windows. A trap: `storyShow` marks the last report after `alert()`, so a filter must keep "A story waits".
