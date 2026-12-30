@@ -502,7 +502,7 @@ Three labels have written back, and all three letters began with the word unfort
 {He} drives for a delivery app and plays {his} own songs to people who do not ask.
 @heard status
 One of our hunters stood at the back of a small room, and {he} noticed the one person who did not film.
-Somebody from Santo Nero wrote down {his} number, and {he} has slept badly since.
+Somebody from Virelli Records wrote down {his} number, and {he} has slept badly since.
 A hunter bought {him} a coffee and asked for nothing, and that made {him} curious.
 @old status
 {He} was with {lab} until {y}, and still knows the number of the lift.
@@ -512,24 +512,24 @@ A hunter bought {him} a coffee and asked for nothing, and that made {him} curiou
 {He} made {num} records for {lab}, and has been paid for about half of them.
 {He} walked out of {lab} in {y} in the middle of a meeting, and left the jacket there.
 @new status
-{He} signed with Santo Nero in {y}, and read the paper twice before {he} took the pen.
-The Santo Nero Record Label gave {him} a contract in {y}, and {he} bought a round for the whole street.
-{He} has been with Santo Nero since {y} and calls it the first house that picks up the phone.
-{He} signed with Santo Nero in {y} and framed the pen instead of the contract.
+{He} signed with Virelli Records in {y}, and read the paper twice before {he} took the pen.
+Virelli Records gave {him} a contract in {y}, and {he} bought a round for the whole street.
+{He} has been with Virelli Records since {y} and calls it the first house that picks up the phone.
+{He} signed with Virelli Records in {y} and framed the pen instead of the contract.
 @gold status
-With Santo Nero {he} has {med} on the wall, and {he} still counts them when nobody is looking.
-Santo Nero hung {med} on {his} wall, and {he} moved the television to make room.
-{He} came to Santo Nero in {y} with a bag of songs, and has earned {med} since.
+With Virelli Records {he} has {med} on the wall, and {he} still counts them when nobody is looking.
+Virelli Records hung {med} on {his} wall, and {he} moved the television to make room.
+{He} came to Virelli Records in {y} with a bag of songs, and has earned {med} since.
 @won status
 {He} won {aw} in {y} and thanked {his} street before {he} thanked the label.
 {He} won {aw} in {y}, dropped it on the stairs, and the dent is still {his} favourite part.
 {He} keeps {aw} of {y} in the kitchen, beside the salt.
 @gone status
-{He} sang for Santo Nero until {y}, left for {lab}, and does not like to be asked why.
-{He} left Santo Nero in {y} for {lab}, and the songs stayed behind.
+{He} sang for Virelli Records until {y}, left for {lab}, and does not like to be asked why.
+{He} left Virelli Records in {y} for {lab}, and the songs stayed behind.
 @free status
-{He} sang for Santo Nero until {y}, and has been without a label since.
-Santo Nero and {he} went separate ways in {y}, and both say it was their own idea.
+{He} sang for Virelli Records until {y}, and has been without a label since.
+Virelli Records and {he} went separate ways in {y}, and both say it was their own idea.
 @star status
 {He} sings for {lab}, and {fol} people follow every word.
 {lab} pays {his} bills, and {fol} followers pay for {lab}.

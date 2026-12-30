@@ -1,4 +1,4 @@
-// v287 (Session 123): music session 1. The holding Santo Nero Record Label (six branches, two sizes, three places for a club), focus genres,
+// v287 (Session 123): music session 1. The holding Virelli Records (six branches, two sizes, three places for a club), focus genres,
 // the signature holding, an old save with an Atelier and a statue shop, 800 people of the music world, public stars, 20 rival labels.
 // Run: node v287.js   (SHOT=<folder> saves pictures, GGF=<file> tests another copy, H=<height>)
 const {chromium}=require('playwright');const path=require('path');

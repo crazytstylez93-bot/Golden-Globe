@@ -7,6 +7,7 @@
 // 6. Not taken: all comes home. A held run, an ambush, a test of ours (clean and guilty), loud talk, a fake house.
 // 7. They remember, and it fades. Real prices; one trip is no contract.
 // 8. The inventory: set aside and take back; the old roads lead here; save and load; no page errors.
+// 9. The painted rooms, the medallions, the three round buttons, the name Virelli Records.
 const {chromium}=require('playwright');const path=require('path');
 const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
 (async()=>{const H=+(process.env.H||1440),SH=process.env.SHOT;const b=await chromium.launch();let ok=0,bad=0;const T=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL "+m);}},J=JSON.stringify;
@@ -85,5 +86,22 @@ r=await ev(()=>{const D=new345("run");bui345().D.run=D;bui345().k="run";bui345()
 r=await ev(()=>{v244Fix().bl.length=0;G.stash.coke=40;SC37=null;const b=froms345().find(b=>(stash345(b).coke||0)>=20);as345(b);const q=document.querySelector('#modal [data-bt345^="inv"]');q.click();const x=[G.stash.coke,v244Fix().bl.length,/BAIT/.test(document.querySelector('#modal').innerText)];document.querySelector('#modal [data-bt345^="back"]').click();return x.concat(G.stash.coke,v244Fix().bl.length);});T(r[0]<40&&r[1]===1&&r[2]&&r[3]===40&&r[4]===0,"the inventory sets aside and takes back "+J(r));await shut();
 r=await ev(()=>{POP244.rn("f13");return [draft345().f,bui345().vw,G.ui.tab,typeof TY285];});T(r.slice(0,3).join()==="f13,new,missions","the old road leads here "+J(r));await shut();
 r=await ev(()=>{rest();days(3);const s=JSON.stringify(G),n=v345Fix().L.length;G=upgrade(JSON.parse(s));const o=JSON.parse(s);delete o.v345;delete o.v262.no;const g=upgrade(o),k=G;G=g;const e=v345Fix().L.length;manage("missions","Bait Run");manage("missions","Completed Jobs");G=k;return [n,v345Fix().L.length,e];});T(r[0]>5&&r[1]===r[0]&&r[2]===0,"save, load, and an older save "+J(r));
+// 9
+await ev(()=>{off();manage("ops","Holdings");});await wait(800);
+r=await ev(async()=>{const W={vch:"virelli_cultural_holdings",vat:"virelli_administrative_trust",dmi:"del_mare_import_group",sva:"sangue_verde_agrotek",vcn:"virelli_construction",snr:"virelli_records"};
+  const C=[...document.querySelectorAll("#v-ops .pil45 .pl45")],V=document.querySelector("#v-ops").getBoundingClientRect();const L=[];
+  const load=u=>new Promise(k=>{const i=new Image();i.onload=()=>k(i.naturalWidth>0);i.onerror=()=>k(false);i.src=u;});
+  for(const x of Object.values(W)){L.push(await load("images/holdings/"+x+".webp"),await load("images/emblems/"+x+".webp"));}
+  for(const x of ["la_cattedrale","bone_17","holdings"])L.push(await load("images/hud/"+x+".webp"));for(const x of ["la_cattedrale","bone_17"])L.push(await load("images/emblems/"+x+".webp"));
+  return {n:C.length,room:C.every(c=>getComputedStyle(c).backgroundImage.includes("holdings/"+W[c.dataset.h45]+".webp")&&getComputedStyle(c).opacity==="1"),cap:C.every(c=>!c.querySelector(".cap45")||getComputedStyle(c.querySelector(".cap45")).display==="none"),
+    icons:C.every(c=>c.querySelectorAll(".br105 i").length>0),free:C.every(c=>{const q=c.getBoundingClientRect();return [...c.querySelectorAll(".br105 i,.fx105>*,.pulse45")].every(i=>{const z=i.getBoundingClientRect();return !z.width||z.right<=q.left+q.width*.37;});}),
+    fit:C.every(c=>c.getBoundingClientRect().bottom<=V.bottom),row:new Set(C.map(c=>c.offsetTop)).size,load:L.length+":"+L.every(Boolean),names:C.map(c=>c.querySelector(":scope>b").textContent).join("|"),old:/Santo Nero Record/.test(document.body.innerText)};});
+T(r.n===6&&r.room&&r.cap&&r.icons&&r.free&&r.fit&&r.row===2&&r.load==="17:true"&&/Virelli Records/.test(r.names)&&!r.old,"six rooms, the emblem free, all 17 pictures "+J(r));
+for(const k of ["vch","vat","dmi","sva","vcn","snr"]){await ev(()=>{G.ui.bo238=0;renderPage("ops");});await wait(350);await ev(()=>{reveal117(document.querySelector("#v-ops .pil45"));});await wait(150);const q=await p.locator(`#v-ops [data-h45="${k}"]`).boundingBox();await p.mouse.click(q.x+q.width*.5,q.y+q.height*.5);await wait(950);
+  const a=await ev(k=>{const h=document.querySelector("#v-ops .hb45"),i=h&&h.querySelector(".em345m");return [G.ui.h45===k,!!h&&vis117(h),!!i&&i.naturalWidth>0,h?h.querySelector("h3").textContent:"",H35.find(x=>x.id===k).n];},k);T(a[0]&&a[1]&&a[2]&&a[3]===a[4],"a card opens its holding "+J([k,a]));}
+r=[];for(const [i,w] of [["cc47","Organigram"],["cb47","Bone 17"],["lcHoldings","Holdings"]]){await ev(()=>{off();manage("map");});await wait(250);await click("#"+i);await wait(500);r.push(await ev(([i,w])=>{const e=document.querySelector("#"+i),c=getComputedStyle(e),s=e.querySelector("svg");return [i,Math.round(parseFloat(c.width))+"px",/images\/hud\//.test(c.backgroundImage),!s||getComputedStyle(s).display==="none",!!e.getAttribute("aria-label")||!!e.title||!!e.dataset.tip47,(G.ui.tab+" "+JSON.stringify(G.ui.sub)+" "+JSON.stringify(G.ui.sec26)).includes(w)];},[i,w]));}
+T(r.map(x=>x[1]).join()==="92px,54px,33px"&&r.every(x=>x.slice(2).every(Boolean)),"the three round buttons "+J(r));
+r=await ev(()=>{const e=document.querySelector("#cc47");e.focus();const k=document.activeElement===e;return [k,/Club Santo Nero/.test(JSON.stringify(SPECS))];});T(r[0]&&r[1],"the keyboard reaches them, Club Santo Nero keeps its name "+J(r));
+r=await ev(()=>{const o=JSON.parse(JSON.stringify(G)),q=g=>JSON.stringify([g.cash,g.dirty,g.own?Object.keys(g.own).length:Object.keys(g).length,g.hold22,g.recruits&&Object.keys(g.recruits).length]);const g=upgrade(JSON.parse(JSON.stringify(o)));return q(g)===q(o);});T(r,"a save keeps its holdings, money and people");
 T(!errs.length,"page errors "+J(errs.slice(0,4)));
 console.log(`v345: ${ok} ok, ${bad} bad`);await b.close();process.exit(bad?1:0);})();
