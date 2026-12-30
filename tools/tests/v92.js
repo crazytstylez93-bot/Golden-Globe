@@ -87,7 +87,7 @@ r=await p.evaluate(()=>{const V=G.v92;V.hold.push({id:"i92_t1",k:"j",v:100000,fr
 	fence92(["i92_t2"]);const d1=G.dirty;$('#modal [data-fs92="fence"]').click();const c=Math.round(G.dirty-d1);
 	const s0=G.stash.coke||0;fence92(["i92_t3"]);$('#modal [data-fs92="stash"]').click();return {sel,a,x1,c,st:(G.stash.coke||0)-s0,lk:v242Fix().lk.reduce((s,l)=>s+l.left,0),left:V.hold.some(i=>/i92_t/.test(i.id))};});
 ok(r.sel&&r.a===r.x1&&r.a>27000&&r.a<42000,"a click picks an item; the stone fence takes about half (his own cut since v242), the crew 25%: $"+r.a);
-ok(r.c>r.a&&r.st===0&&r.lk===10&&!r.left,"cooled goods fetch more ($"+r.c+"); product kept lies stamped and locked in our house ("+r.lk+" of 12 kg, the crew took 15%; v242)");
+ok(r.c>r.a&&r.st===0&&r.lk===12&&!r.left,"cooled goods fetch more ($"+r.c+"); product kept lies in our house ("+r.lk+" of 12 kg, the crew takes none; v332)");
 await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 11. the chase: run, fight or hide, and the moves */
 r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===1&&!t.away&&!lock92(t).length&&!planOf92(t.id));plan92(T.id);const P=planOf92(T.id),idle=()=>G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&!people92(P).includes(n));

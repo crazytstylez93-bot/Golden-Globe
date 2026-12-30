@@ -223,12 +223,12 @@ await shot(p,'orders_cmd_'+H);
 // the city's popup
 await p.click('#v-crew .sc129 [data-sob122b]');await p.waitForTimeout(600);
 r=await p.evaluate(()=>{const m=document.querySelector("#modal.on .pop");return {t:m?m.querySelector("h3").textContent:"",th:m?[...m.querySelectorAll("th")].map(x=>x.textContent.trim()).join("|"):"",rows:m?[...m.querySelectorAll("tbody tr")].map(x=>x.cells[0].textContent.trim()).join("|"):"",fit:m?m.getBoundingClientRect().bottom<=innerHeight+1&&m.scrollHeight<=m.clientHeight+2:false,inp:m?m.querySelectorAll("[data-so122]").length:0};});
-T(/Los Angeles — Set Commander Cmd LA/.test(r.t)&&r.th==="Order|What is done|When|Setting|Budget a month|This month|Order is"&&/Street\|.*Crews\|.*Scouting/.test(r.rows)&&r.inp===3&&r.fit,"a click on the box opens the city's orders: "+r.t+" · "+r.rows);
+T(/Los Angeles — Set Commander Cmd LA/.test(r.t)&&r.th==="Order|What is done|When|Setting|Budget a month|This month|Order is"&&/Street\|.*Crews\|.*Scouting/.test(r.rows)&&r.inp===1&&r.fit,"a click on the box opens the city's orders: "+r.t+" · "+r.rows);
 await shot(p,'orders_cmd_pop_'+H);
 await p.click('#modal.on [data-soo122="scout|Los Angeles"]');await p.waitForTimeout(500);
 T(await p.evaluate(()=>soGet122("scout","Los Angeles").on===0&&document.querySelector('#modal.on [data-soo122="scout|Los Angeles"]').textContent==="OFF"&&G.lt.scout.on===1),"OFF in the popup switches Scouting off for Los Angeles only");
-await p.evaluate(()=>{const x=document.querySelector('#modal.on [data-so122="street|Los Angeles|b"]');x.value="20000";x.dispatchEvent(new Event("change",{bubbles:true}));});await p.waitForTimeout(500);
-T(await p.evaluate(()=>soGet122("street","Los Angeles").b===20000&&soGet122("street","San Diego").b===50000&&document.querySelector('#modal.on [data-so122="street|Los Angeles|b"]').value==="20000"),"a budget is the city's own; another city keeps the default");
+await p.evaluate(()=>{const x=document.querySelector('#modal.on [data-so122="scout|Los Angeles|b"]');x.value="20000";x.dispatchEvent(new Event("change",{bubbles:true}));});await p.waitForTimeout(500);
+T(await p.evaluate(()=>soGet122("scout","Los Angeles").b===20000&&soGet122("scout","San Diego").b===12000&&document.querySelector('#modal.on [data-so122="scout|Los Angeles|b"]').value==="20000"),"a budget is the city's own; another city keeps the default");
 await p.click('#modal.on #soc122');await p.waitForTimeout(400);T(await p.evaluate(()=>!document.querySelector("#modal").classList.contains("on")&&/Scouting OFF/.test(document.querySelector("#v-crew .sob122").textContent.replace(/\s+/g," "))),"Close; the box shows Scouting OFF");
 // the Capos tab
 await p.evaluate(()=>manage("crew","Capos"));await p.waitForTimeout(700);
@@ -238,12 +238,12 @@ await p.click('#v-crew .sob122 [data-sw122]');await p.waitForTimeout(600);
 T(/Capo California/.test(await p.evaluate(()=>(document.querySelector("#modal.on .pop")||{}).textContent||"")),"🪑 on the red state box opens the capo's picker");
 await clr();
 r=await p.evaluate(()=>{let j=G.v43c.capo.findIndex(s=>s.c==="California");if(j<0){G.v43c.capo.push({n:"",c:"California",d:-1e4});j=G.v43c.capo.length-1;}do43c("capo",j,"Made One");
- const o={on:Object.keys(LT_SYS).filter(k=>soWhere122(k).some(z=>soRuns122(k,z))).length},d0=G.dirty,l0=(G.lines||[]).length;for(let i=0;i<10;i++){G.t+=1;dayTick(Math.floor(G.t));}
+ const o={on:Object.keys(LT_SYS).filter(k=>soWhere122(k).some(z=>soRuns122(k,z))).length},d0=G.dirty,l0=(G.lines||[]).length;G.stash.coke=30;for(let i=0;i<10;i++){G.t+=1;dayTick(Math.floor(G.t));}
  o.washed=d0-G.dirty;o.lines=(G.lines||[]).length-l0;o.log=(G.ltlog||[]).map(e=>e.k+"|"+e.n+"|"+e.w+"|"+e.x);o.names=Object.keys(LT_SYS).map(k=>G.lt[k].n);o.needs=needs13().map(x=>x.ic+" "+x.t);
  o.corner=JSON.stringify(G.lines||[])+JSON.stringify((G.sc24||{}).crews||[]);o.w=JSON.stringify((G.ltm.wash||{}).w||{});o.sp=soSpent122("street","Los Angeles");return o;});
 T(r.on===3,"with a capo and a commander the three orders that are ON run (Scouting is OFF in Los Angeles): "+r.on);
 T(r.washed>0&&r.log.some(x=>/^wash\|Made One\|California\|washed/.test(x))&&/California/.test(r.w),"the Capo of California washed through California's fronts: "+r.w);
-T(r.lines>=1&&r.log.some(x=>/^street\|Cmd LA\|Los Angeles\|opened/.test(x))&&r.sp>0&&r.sp<=20000,"the Set Commander of Los Angeles opened a starter line inside the city's budget ("+r.sp+")");
+T(r.lines>=1&&r.log.some(x=>/^street\|Cmd LA\|Los Angeles\|opened/.test(x))&&r.sp===0,"the Set Commander of Los Angeles opened a crew for the product left over in the stock, at no cost (v332)");
 T(r.log.some(x=>/^crews\|Cmd LA\|Los Angeles\|put/.test(x)),"… and filled the building crews of his city");
 T(!r.log.some(x=>/^scout/.test(x)),"Scouting stayed off");
 T(r.names.every(n=>!n)&&!r.needs.some(x=>/^🎖️|^💊/.test(x)),"nobody is picked; no lieutenant alert, no line alert where a commander works");
@@ -271,7 +271,7 @@ await p.evaluate(()=>{const b=[...document.querySelectorAll("#modal.on button")]
 r=await p.evaluate(async()=>{const j=G.v43c.capo.findIndex(s=>s.c==="California");do43c("capo",j,"");const l0=(G.ltlog||[]).length;G.dirty=500000;G.laund={};for(let i=0;i<8;i++){G.t+=1;dayTick(Math.floor(G.t));}
  manage("crew","Commanders");const a=document.querySelector("#v-crew .sob122").className;manage("crew","Capos");const b=document.querySelector("#v-crew .sob122").className;return {cmd:soCmd122("Los Angeles"),log:(G.ltlog||[]).length-l0,a,b};});
 T(!r.cmd&&r.log===0&&/ r$/.test(r.a)&&/ r$/.test(r.b),"both stepped down: red boxes again and nothing runs");
-r=await p.evaluate(()=>{G.lt.wash.n="Made Two";const g=upgrade(JSON.parse(JSON.stringify(G)));G.lt.wash.n="";return {n:g.lt.wash.n,so:JSON.stringify(g.v122.so)};});T(r.n===""&&/"wash\|California":\{"x":40000\}/.test(r.so)&&/"scout\|Los Angeles":\{"on":0\}/.test(r.so),"an old save: the picked man is freed; the per-place settings are saved "+r.so);
+r=await p.evaluate(()=>{G.lt.wash.n="Made Two";const g=upgrade(JSON.parse(JSON.stringify(G)));G.lt.wash.n="";return {n:g.lt.wash.n,so:JSON.stringify(g.v122.so)};});T(r.n===""&&/"wash\|California":\{"x":40000\}/.test(r.so)&&/"scout\|Los Angeles":\{"on":0,"b":20000\}/.test(r.so),"an old save: the picked man is freed; the per-place settings are saved "+r.so);
 });
 
 part('xp','experience, mentors, potential, the two alert comforts',true,async(p,ctx)=>{

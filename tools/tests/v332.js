@@ -1,0 +1,57 @@
+// v332 (Session 124): the crew on one page (people, place, lieutenant, product), the kilos of a trap house by product, a crew never takes kilos, lieutenants sell what lies left over.
+// Run: node v332.js   (H=1440, SEED=…, SHOT=<folder>)
+const {chromium}=require('playwright');const path=require('path');const H=+(process.env.H||1331),SH=process.env.SHOT;let ok=0,bad=0;const T=(c,m,r)=>{if(c){ok++;console.log("  ✔",m);}else{bad++;console.log("  ✘",m,"·",JSON.stringify(r===undefined?null:r).slice(0,1500));}};
+(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:2515,height:H}})).newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));const W=ms=>p.waitForTimeout(ms),shot=async n=>{if(SH)await p.screenshot({path:path.join(SH,"v332_"+n+".png")});},shut=()=>p.evaluate(()=>{STK32.length=0;$("#modal").classList.remove("on");});
+await p.goto('file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await W(500);
+let r=await p.evaluate(s=>{["gg-in321","gg-sh245"].forEach(k=>localStorage.setItem(k,"0"));G=newState(s);start();$("#modal").classList.remove("on");pause();brief64=function(){};storyShow=function(){};showDinner33=function(){};celebrate=function(){};G.cash=5e6;G.dirty=5e6;v130Fix().mig=1;
+	const sp=SPECS.find(s=>s.id==="trow"),ds=DISTRICTS.filter(d=>specFits(sp,d)[0]);[0,1].forEach(i=>buyBuilding("trow",ds[i].id));const H=G.own.filter(x=>x.k==="trap");H.forEach(o=>o.ready=0);window.H1=H[0].id;window.H2=H[1].id;window.NN=[];for(let j=0;j<20;j++){const n="Crn Man"+j;NN.push(n);G.crew.push(n);G.crewState[n]={st:"idle",until:0};}
+	startLine(H1,"meth",0,0,NN.slice(0,5));adopt24();do37("lt",[H1,NN[12]]);do37("lt",[H2,NN[13]]);G.stash={meth:4};SC37=null;window.C1=G.sc24.crews[0].id;const V=v92Fix();V.done.push({t:HS92[0].id,d:0,res:"ok",pid:"pp",got:0,r:{cash:0,cost:0,sl:[],kp:[],it:[["coke",11,572000]],ro:[],veh:[],aft:"leave",us:{},lo:{},kk:{},ev:[],cs:[],nw:[]}});
+	V.hold.push({id:"q1",k:"d",prod:"coke",pur:2,kg:11,v:572000,from:"1st Trap",org:"",d:0,pid:"pp"});return {h:H.length,m0:clean()+G.dirty};},process.env.SEED||"GG-t332");const m0=r.m0;
+/* 1. a crew never takes kilos: a real click on KEEP IT */
+await p.evaluate(()=>{HU242.on=new Set(["q1"]);HU242.h=H1;haul242();});await W(400);await p.click('#modal [data-fs92="stash"]');await W(400);
+r=await p.evaluate(()=>({l:G.v242.lk.map(l=>[l.prod,l.kg,l.left,l.st]),m:clean()+G.dirty,kp:G.v92.done[0].r.kp,rep:haul311(G.v92.done[0]).map(a=>[a.k,a.kg,a.kp,a.kh]),used:cap29(own37(H1)).used,tip:tip332(own37(H1)),flow:flow98(own37(H1),set329(own37(H1))).inWk}));
+T(JSON.stringify(r.l)==='[["coke",11,11,"work"]]'&&r.m===m0&&r.kp[0][1]===11,"KEEP IT: all 11 kg go into the house, the crew takes none, the repacking starts by itself",r);
+T(r.rep[0][1]===11&&r.rep[0][2]===11&&/11 kg in /.test(r.rep[0][3]),"the report says 11 kg taken, 11 kg kept, and where",r.rep);
+T(Math.abs(r.used-15)<.01&&/Cocaine: 11 kg · 📦 Repacking · \d+ days/.test(r.tip)&&/Methamphetamine: 4 kg · ✔ Ready/.test(r.tip),"SPACE counts what lies there: 11 kg repacking and 4 kg ready",[r.used,r.tip]);
+/* 2. the report on screen */
+await shut();await p.evaluate(()=>rp308(HS92[0].id+"|0"));await W(500);r=await p.evaluate(()=>[...document.querySelectorAll("#modal .hl311 tr:nth-child(2) td")].map(x=>[x.textContent,x.dataset.tip||""]));T(r.length===6&&r[1][0]==="11 kg"&&r[2][0]==="11 kg"&&/11 kg in/.test(r[2][1]),"KEPT names the house in its hover",r);
+/* 3. the hovers: the house in The Flow, SPACE in the file */
+await shut();await p.evaluate(()=>manage("ops","The Flow"));await W(900);await p.hover('#v-ops .fl98 .sfb29.house[data-oid="'+await p.evaluate(()=>H1)+'"] .gg29');await W(700);
+const hov=()=>p.evaluate(()=>[...document.querySelectorAll("body > div, body > aside")].filter(e=>/Cocaine: 11 kg/.test(e.textContent)&&e.id!=="app"&&!e.querySelector("#v-ops")&&getComputedStyle(e).display!=="none"&&e.getBoundingClientRect().width>0).length);
+T(await hov()>0,"hovering the trap house in The Flow names the kilos and the product");await shot("flow");
+await p.mouse.move(1200,20);await p.evaluate(()=>openLocation(H1));await W(1100);await p.hover('#modal [data-bs39b="space"]');await W(700);T(await hov()>0,"hovering SPACE in the file of the house does the same");await shot("space");await p.mouse.move(1200,20);
+/* 4. the inventory */
+await p.click('#modal .pop.bf39b button:has-text("Inventory")');await W(500);
+r=await p.evaluate(()=>{const e=[...document.querySelectorAll("#modal .iv332")].filter(x=>x.getClientRects().length),P=e[0]&&e[0].parentElement.parentElement;return {t:e.map(x=>x.innerText.replace(/\s+/g," ")),over:P?P.scrollWidth-P.clientWidth:99,wide:e.map(x=>x.scrollWidth-x.clientWidth)};});
+T(r.t.length===2&&/COCAINE|Cocaine/i.test(r.t[0])&&/FROM 1st Trap/.test(r.t[0])&&/Repacking/.test(r.t[0])&&/SOLD BY/.test(r.t[1])&&r.over<2&&r.wide.every(x=>x<2),"the inventory shows the drug, the kilos, the state, where it came from and who sells it",r);await shot("inventory");
+/* 5. days pass: repacked, the source stays, somebody can sell it */
+r=await p.evaluate(()=>{const o={},f=bagWk37;bagWk37=()=>28;for(let d=1;d<4;d++)daily242(d);bagWk37=f;SC37=null;o.lk=G.v242.lk.length;o.st=G.stash.coke;o.g=goods332(own37(H1)).map(x=>[x.p,Math.round(x.kg*10)/10,x.st,x.from]);o.h2=goods332(own37(H2)).map(x=>x.p);o.cap=cap29(own37(H1)).used;return o;});
+T(r.lk===0&&r.st===11&&r.g[0][0]==="coke"&&r.g[0][1]===11&&r.g[0][3]==="1st Trap"&&!r.h2.length&&Math.abs(r.cap-15)<.01,"after the repacking the 11 kg are ordinary stock of that house, still named after the raid",r);
+/* 6. the crew's page, by a real click in The Flow */
+await shut();await p.evaluate(()=>renderPage("ops"));await W(600);await p.click('#v-ops .fl98 .sfb29.crew',{position:{x:10,y:60}});await W(700);await p.mouse.move(1250,4);await W(500);
+r=await p.evaluate(()=>{const m=document.querySelector("#modal.on .cw122p"),P=m&&m.querySelector(".bd62"),q=s=>m.querySelector(s);return m?{lk:[...m.querySelectorAll(".lk332>div")].map(x=>x.innerText.replace(/\s+/g," ")),who:[...m.querySelectorAll(".tr122 .pc122")].map(x=>x.innerText.replace(/\s+/g," ")),p24:m.querySelectorAll(".tr122 [data-p24]").length,sc:P.scrollHeight-P.clientHeight,opt:[...q("[data-pr332]").options].map(x=>x.value),bottom:m.getBoundingClientRect().bottom<=innerHeight}:null;});
+T(r&&/LOCATION/.test(r.lk[0])&&/TRAP HOUSE/.test(r.lk[1])&&/LIEUTENANT Crn Man12 ⇄ CHANGE/.test(r.lk[2])&&/PRODUCT/.test(r.lk[3]),"a click on a crew shows its place, its trap house, its lieutenant with CHANGE and its product",r);
+T(r&&/Crn Man0 .*Hustler/.test(r.who[0])&&r.who.filter(x=>/Dealer/.test(x)).length===4&&/Lookout/.test(r.who[5])&&r.p24===5&&r.sc<3&&r.bottom,"and the people: the hustler, four dealers, the lookout, each a click to his own page",r);await shot("crew");
+/* 7. switch the product */
+await p.selectOption('#modal [data-pr332]',"coke");await W(700);r=await p.evaluate(()=>{const c=G.sc24.crews[0];return {p:c.prod,l:lineOf25(c).prod,sup:c.sup25,pur:c.pur===pur262("coke"),open:!!document.querySelector("#modal.on .cw122p"),sel:document.querySelector("#modal [data-pr332]").value,left:G.stash.coke,use:needWk25(c),m:G.stash.meth};});
+T(r.p==="coke"&&r.l==="coke"&&r.sup===1&&r.pur&&r.open&&r.sel==="coke"&&r.left<11&&r.left>11-r.use-.01&&r.m===4,"the crew sells the other product from today, out of the stock of the house",r);
+T(await p.evaluate(()=>{const c=G.sc24.crews[0],s=G.stash.meth;return !can332(c).includes("heroin")&&prod332(c.id,"heroin")===false&&c.prod==="coke"&&G.stash.meth===s;}),"a product we do not have cannot be chosen");
+r=await p.evaluate(()=>{const c=G.sc24.crews[0],a=G.stash.coke,t=G.t;G.t=Math.floor(G.t/7)*7+3.5;const g=c.got25;prod332(c.id,"meth");const x=G.stash.coke-a;G.t=t;return [x,g/2];});T(Math.abs(r[0]-r[1])<.01,"halfway through the week the unsold half goes back to the stock",r);
+/* 8. CHANGE opens the other pop-up, and it moves him */
+await p.evaluate(()=>crewPop122(C1));await W(400);await p.click('#modal .lk332 [data-sw329]');await W(500);r=await p.evaluate(()=>document.querySelector("#modal.on .pop").innerText);T(/Switch the crew of/.test(r)&&/MOVE HERE/.test(r),"CHANGE gives the switch pop-up",r.slice(0,300));await shot("change");
+await p.click('#modal tr:has-text("Crn Man13") button');await W(600);r=await p.evaluate(()=>[G.sc24.crews[0].trap===H2,ltOf37(own37(G.sc24.crews[0].trap))]);T(r[0]&&r[1]==="Crn Man13","the crew stands under the other lieutenant",r);
+/* 9. fill the empty seat from the page */
+await shut();await p.evaluate(()=>crewPop122(C1));await W(400);await p.click('#modal .tr122 .gap332');await W(800);r=await p.evaluate(()=>[!!G.sc24.crews[0].lookout,G.crew.includes(G.sc24.crews[0].lookout)]);T(r[0]&&r[1],"a click on the empty seat fills it",r);
+/* 10. lieutenants open crews only for what lies left over; stamped kilos and bait do not count */
+r=await p.evaluate(()=>{const o={},day=Math.floor(G.t/7)*7+8,roll=soRoll122,runs=soRuns122,wh=soWhere122,O1=own37(H1);soRoll122=()=>true;soRuns122=()=>true;soWhere122=k=>k==="street"?[{w:"Los Angeles",n:"Crn Man19",c:1,L:[O1]}]:[];const n=()=>G.lines.length;const n0=n();
+	G.stash={};SC37=null;G.v242.lk=[{id:"st1",b:H1,prod:"coke",pur:2,kg:20,left:20,acc:0,org:"",from:"x",raw:0,st:"lock",d:0}];v244Fix().bl.push({id:"b1",b:H1,prod:"heroin",pur:1,kg:9,d:0});LT_DO.street(day);o.none=n()-n0;o.left=left332(O1).length;
+	G.stash={meth:2,heroin:12};SC37=null;const m=clean()+G.dirty;LT_DO.street(day);o.one=n()-n0;const L=G.lines[G.lines.length-1];o.p=[L.prod,L.trap===H1,G.stash.heroin,Math.round(clean()+G.dirty-m)];
+	LT_DO.street(day);o.same=n()-n0;soRoll122=roll;soRuns122=runs;soWhere122=wh;G.v242.lk=[];v244Fix().bl=[];return o;});
+T(r.none===0&&r.left===0,"nothing in stock but stamped kilos and bait: no crew",r);T(r.one===1&&r.p[0]==="heroin"&&r.p[1]&&r.p[2]===11&&r.p[3]===0,"left over: a crew for the product with the most kilos, the first package from the stock",r);T(r.same===1,"no second crew the same day in a house that has one",r);
+r=await p.evaluate(()=>{const w=soWhere122("street")[0]||{w:"Los Angeles"};soPop122("city","Los Angeles");const t=document.querySelector("#modal.on").innerText,s=!!document.querySelector('#modal [data-so122^="street"]');return [/From the stock/.test(t),s];});T(r[0]&&!r[1],"the standing order says: from the stock",r);
+/* 11. a new crew starts with what lies in the house */
+await shut();r=await p.evaluate(()=>{crewOpen25(own37(H1).dist,{house:H1,prod:"meth"});const a=document.querySelector("#np25").value;$("#modal").classList.remove("on");crewOpen25(own37(H1).dist,{house:H1});return [a,document.querySelector("#np25").value];});T(r[0]==="meth"&&r[1]==="heroin","a new crew opens with the product of the house",r);
+/* 12. an old game: the kilos the crew took come back, what lay locked is repacked */
+await shut();r=await p.evaluate(()=>{delete G.v332;G.stash={meth:2};G.v242.lk=[{id:"o1",b:H1,prod:"coke",pur:2,kg:9,left:9,acc:0,org:"",from:"1st Trap",raw:0,st:"lock",d:0}];const x=G.v92.done[0];x.r.kp=[["coke",9]];const a=haul311(x)[0].kp;haul311(x);v332Fix();const g=JSON.parse(JSON.stringify(G));return {a,l:G.v242.lk.map(l=>[l.kg,l.left,l.st]),g:upgrade(g).v332.v};});
+T(r.a===11&&JSON.stringify(r.l)==='[[11,11,"work"]]'&&r.g===1,"an old game gets the 2 kg back, once, and the repacking runs",r);
+T(!errs.length,"no page error",errs);console.log(ok+" ok, "+bad+" bad");await b.close();process.exit(bad?1:0);})();

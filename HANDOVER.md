@@ -1,12 +1,10 @@
-# Golden Globe — Handover (Session 124; **`main` holds v330, the work branch v331**)
+# Golden Globe — Handover (Session 124; **`main` holds v330, the work branch v332**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v331 (newest, on the work branch): the fit of a person is what the job counts**, the right skills for each place. **v330: a raid pays again** (a bag each; ＋ VAN). **v329:** The Flow in one line, four crews a lieutenant, ⇄. v328: a pop-up dragged to the other screen. v327: the free intro (`docs/INTRO_PLAN.md` › 8).
-
-**v325:** a song has a theme; Rocco is 52; 134 parish portraits.
+**v332 (newest, on the work branch): the crew on one page, the kilos of a house by product, no crew takes kilos.** **v331: the fit is what a job counts.** **v330: a raid pays again** (a bag each; ＋ VAN). **v329:** The Flow in one line, four crews a lieutenant, ⇄. v328: a pop-up on the other screen. v327: the free intro (`docs/INTRO_PLAN.md` › 8). v325: song themes.
 
 **v323:** `docs/HANDOVER_ARCHIVE.md`. **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
 
@@ -19,7 +17,7 @@
 
 **v268 to v271 (Session 123)** — the row house (v268), what you get and the ledger (v269), stand behind them (v270, v271); **v261 to v266** — tempers and the rival in court; before the job (strength, nerves, teams); after the job and THEIR CASES (v263); who knows whom (v264); they were there (v265); readable (v266): `docs/HANDOVER_ARCHIVE.md`.
 
-**The full battery ran for v236 to v260;** for v301 it ran 190 of 287 tests (stopped: he finds checking too slow). Since v281: own tests and those of what changed.
+**The full battery ran for v236 to v260;** for v301 190 of 287 tests. Since v281: own tests and those of what changed.
 
 **New rule (2026-12-25): the second window height only for tests about the screen.** `BOTH=1 node run.js full` runs all at 1440 and picks the screen tests for 1294 by itself; once, when everything is finished (`docs/TESTS.md` › Two tiers).
 
@@ -43,11 +41,12 @@
 0. **Open with the three reminders** (golden rules 18, 27 and 36): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" Then the church (golden rule 36): "Shall we make a new church with a new family in an open city? Which city?" — first look in `docs/CHURCHES.md` and name two or three open cities.
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v332** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v333** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
 - [ ] **v331:** how much a fit helps is [PROPOSED] (`V331`).
+- [ ] **v332:** affiliates who ride along still take kilos (`allies242`): ask him.
 - [ ] **v330:** a bag holds 0.15 crates (15 kg) [PROPOSED].
 - [ ] **v328:** does Chrome ask once to manage windows on all screens?
 - [ ] **v327:** big raids are open early: raise the targets?
