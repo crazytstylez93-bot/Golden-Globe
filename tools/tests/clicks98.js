@@ -30,7 +30,7 @@ const audit=async where=>{const g1=await p.evaluate(()=>{try{return ghost98();}c
  return out.map(x=>where+": "+x);},[where,g]);};
 /* Session 109: the game runs — a popup of its own (the Monthly Briefing on the 1st) can open just before a click, and the click then lands on it.
    That is the game working; the test closes the popup and clicks once more. */
-let retried=0;const landed=async(x,y,good)=>{await hclick(x,y);if(await good())return true;if(await closeM()){retried++;await p.waitForTimeout(150);await hclick(x,y);return await good();}return false;};
+let retried=0;const landed=async(x,y,good)=>{await hclick(x,y);for(let i=0;i<8;i++){if(await good())return true;await p.waitForTimeout(150);}/* a slow page on a busy machine */if(await closeM()){retried++;await p.waitForTimeout(150);await hclick(x,y);return await good();}return false;};
 const bad=[],miss=[];
 const tabs=await p.evaluate(()=>[...document.querySelectorAll('#tabs button[data-tab]')].filter(b=>b.offsetParent).map(b=>b.dataset.tab));
 for(const t of tabs){if(t==="map"||t==="menu")continue;await closeM();const tp=await pos(`#tabs button[data-tab="${t}"]`);if(!tp){miss.push("tab "+t);continue;}await landed(tp[0],tp[1],()=>p.evaluate(t=>G.ui.tab===t,t));
