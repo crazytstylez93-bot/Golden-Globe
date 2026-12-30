@@ -36,7 +36,7 @@ T(r.tel>=1,"the bank's teller counts the chain's month too");
 
 console.log("3. people");
 r=await p.evaluate(()=>{const out={};v130Fix().mig=1;["Test Bookman","Test Medic"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);});setPost189("acct189","Test Bookman");const t=titles24("Test Bookman").map(x=>x[1]).join(" | ");out.t=t;out.post=/Accountant of the house/.test(t);out.weak=/A weakness a detective could use/.test(t);
- G.v189.weak["Test Bookman"]=1;out.paid=!/weakness/.test(titles24("Test Bookman").map(x=>x[1]).join("|"));out.nom=titles24("Test Nominee").map(x=>x[1]).join("|");out.none=titles24("Test Medic").length;
+ G.v189.weak["Test Bookman"]=1;out.paid=!/weakness/.test(titles24("Test Bookman").map(x=>x[1]).join("|"));out.nom=titles24("Test Nominee").map(x=>x[1]).join("|");out.none=titles24("Test Medic").filter(x=>!/Friend of the family/.test(x[1])).length;/* v340: a man of ours without a hiring record stands at 80 */
  const k=POST134[0][0];setPost134(k,"Test Bookman");out.left=!post189("acct189")&&postOf134("Test Bookman")===k;setPost189("acct189","Test Bookman");out.back=post189("acct189")==="Test Bookman"&&!postOf134("Test Bookman");
  out.k1=seat140("Test Bookman").kind;out.k2=seat140("Test Nominee").kind;out.ken=!!ken140("Test Bookman").K&&KEN140.money191.l;/* Session 113: on some seeds the days before opened a money file of their own — the check starts with none */C17().cases.forEach(c=>{if(c.kind==="money")c.closed=1;});out.det0=det191();const c=case189("A test piece of the money file.",12);let nm="";try{const P=Object.values(C17().ppl).find(x=>x.case===c.id&&x.role==="lead");nm=P?P.name:"";}catch(e){}out.nm=nm;out.det=det191();
  const PU=popup;let txt="";popup=o=>{txt=o.text.join(" ");};const s=G.v189.sh[0];nomAsk189({id:s.id});out.ask=txt;txt="";leanPop189({p:"acct189",n:"Test Bookman"});out.lean=txt;popup=PU;return out;});
@@ -76,7 +76,7 @@ T(r.a==="Shells & Foundation","a chip of the line opens its page");
 T(r.go&&r.txt>200,"the empty Banks Abroad page has a GO ("+r.to+")");
 
 console.log("8. an old save");
-r=await p.evaluate(()=>{const out={};const lm=G.v190.lm;delete G.v190.lm;G=upgrade(JSON.parse(JSON.stringify(G)));out.left=loanLeft191()===loanCap191();G.v190.lm=lm;const s=JSON.parse(JSON.stringify(G));delete s.v189;delete s.v190;G=upgrade(s);out.clean=!G.v189&&!G.v190;out.t=titles24("Test Bookman").length;out.k=seat140("Test Bookman").kind;out.l=line191();out.n=need191();try{renderPanel();manage("fin","The Books");manage("fin","Banks Abroad");out.ok=1;}catch(e){out.e=e.message;}out.still=!G.v189;return out;});
+r=await p.evaluate(()=>{const out={};const lm=G.v190.lm;delete G.v190.lm;G=upgrade(JSON.parse(JSON.stringify(G)));out.left=loanLeft191()===loanCap191();G.v190.lm=lm;const s=JSON.parse(JSON.stringify(G));delete s.v189;delete s.v190;G=upgrade(s);out.clean=!G.v189&&!G.v190;out.t=titles24("Test Bookman").filter(x=>!/Friend of the family/.test(x[1])).length;out.k=seat140("Test Bookman").kind;out.l=line191();out.n=need191();try{renderPanel();manage("fin","The Books");manage("fin","Banks Abroad");out.ok=1;}catch(e){out.e=e.message;}out.still=!G.v189;return out;});
 T(r.left&&r.clean&&r.t===0&&r.k!=="money191"&&r.l===""&&r.ok&&r.still&&!r.n.nm.length,"a save from before v191 (and from before v189) loads by itself; nothing makes state before first use "+JSON.stringify(r).slice(0,300));
 T(errs.length===0,"no page errors: "+errs.slice(0,3).join(" | "));
 console.log(`v191 @${H}: ${ok} ok, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

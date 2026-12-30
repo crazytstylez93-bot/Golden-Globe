@@ -99,4 +99,7 @@ r=await ev(()=>{const n=STR[12],_d=don195;don195=()=>MEN[0];const a=op267(n),b=r
 // 13
 await ev(()=>{const L=Object.assign({},...G.crew.map(n=>({[n]:v10LoyOf(n)})));window.L0=L;delete G.v340;save();});const was=await ev(()=>L0);await p.reload();await start();r=await ev(w=>Object.keys(w).filter(n=>Math.abs(v10LoyOf(n)-w[n])>.01),was);T(!r.length,"an older save keeps every loyalty "+J(r));
 r=await ev(()=>{G.cash=5e8;G.dirty=5e8;for(let i=0;i<370;i++){G.t+=1;dayTick(Math.floor(G.t));}document.querySelector('#modal').classList.remove('on');STK32.length=0;return [typeof G.v340,G.crew.every(n=>Number.isFinite(v10LoyOf(n)))];});T(r[0]==="object"&&r[1],"a year runs "+J(r));
+r=await p.evaluate(()=>{const o={},R=[...reg118().ix.values()],inc=t=>{const x=R.find(y=>y.tag===t);return x?inc340(x.n):0;};o.cel=inc("celebrity");o.ath=inc("athlete");let n="",x=null;v230Fix();for(const y of R){if(y.src!=="wf"||y.minor)continue;x=(famOf41(y.n)||[]).find(q=>q.rel==="Spouse"&&q.s230);if(x){n=y.n;break;}}o.n=n;if(n){const w=x.n;part231(n,w,"div",Math.floor(G.t));o.plain=!out231(n);G.v230.k[w]={};o.known=!out231(n);delete G.v230.k[w];}return o;});
+T(r.cel===40000&&r.ath===20000,"a celebrity and an athlete do not count as ordinary earners");
+T(r.n&&r.plain&&r.known,"after a divorce the old wife is no wife any more, not even when she has a file of her own");
 T(!errs.length,"errors "+J(errs.slice(0,4)));console.log(bad?"v340 FAILED "+bad:"v340 ok "+ok);await b.close();process.exit(bad?1:0);})();

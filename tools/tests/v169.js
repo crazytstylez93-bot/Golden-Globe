@@ -65,7 +65,7 @@ T(r.st==="arrested"&&r.cs==="arrested"&&r.q&&(r.branch>=1||r.nothing),"7 on the 
 r=await p.evaluate(()=>{const N=N169,V=G.v169,o={},kk=knows169;A169.length=0;V.link=null;V.luis=null;V.tr=V.tr.filter(t=>t.n!=="Luis Virelli"&&t.n!==N[9]);V169.talk.min=V169.talk.max=1;
 	[7,9,13].forEach(i=>{G.crewState[N[i]]={st:"idle",until:0};if(!G.crew.includes(N[i]))G.crew.push(N[i]);});G.sc24.cmd[N[7]]=["sla"];G.made[N[9]]=G.made[N[13]]=1;/* v264: a dispute of the month may have killed one of them */men169.k=null;
 	knows169=n=>n===N[7]?[{n:N[9],rk:5,c:"Los Angeles",w:"the link between Bone 17 and La Cattedrale"}]:n===N[13]?[{n:"Luis Virelli",rk:9,c:"Los Angeles",w:"the man at the top"}]:kk(n);
-	ask169(N[7],Math.floor(G.t));ask169(N[13],Math.floor(G.t));knows169=kk;o.link=!!V.link&&V.link.by===N[7]&&V.link.n===N[9];o.al1=A169.some(a=>a.title==="The police see the link");
+	const tk=talk169;talk169=()=>1;/* v340: both men talk, whatever tie or mute says */ask169(N[7],Math.floor(G.t));ask169(N[13],Math.floor(G.t));talk169=tk;knows169=kk;o.link=!!V.link&&V.link.by===N[7]&&V.link.n===N[9];o.al1=A169.some(a=>a.title==="The police see the link");
 	const L=V.tr.find(t=>t.n==="Luis Virelli");o.luis=!!V.luis&&!!L&&L.st==="paper";o.al2=A169.some(a=>/clean businessman/.test((a.lines||[]).join(" ")));
 	V169.arrest=1;month169();reset169();o.free=crewStatus("Luis Virelli")==="idle"&&L.st==="paper";return o;});
 T(r.link&&r.al1,"8 a Bone 17 commander names a made man: the police see the link (an alert)");
