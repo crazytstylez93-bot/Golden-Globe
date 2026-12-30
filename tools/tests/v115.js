@@ -26,7 +26,7 @@ const P3="ledger,deal sheet,number,reputation,blackmail,frame,search,risk,eviden
 	/* 2. the locks on levels */
 	console.log('2. the locks');
 	R=await p.evaluate(()=>{const o={};o.t1=txt115("Needs Underworld name 350 and Legal reputation 30.");o.parse=parse107(o.t1).map(x=>x.k+":"+x.n).join(",");
-		const b4=W2.bribes.find(x=>x.rk===4);o.bribe=b4?bribeNeed(b4).join(" | "):"";G.v115.L={lv:0,bar:0};G.v115.U={lv:0,bar:0};o.s0=[allow41("acc"),allowL42()];
+		const b4=W2.bribes.find(x=>or342(x)===4);o.bribe=b4?bribeNeed(b4).join(" | "):"";G.v115.L={lv:0,bar:0};G.v115.U={lv:0,bar:0};o.s0=[allow41("acc"),allowL42()];
 		G.v115.L={lv:5,bar:0};o.s5=[allow41("acc"),allowL42()];G.v115.U={lv:9,bar:0};o.s9=[allow41("det"),allowL42()];o.e=repUnder().earned;
 		o.ok=NEED107.under.ok(750);o.no=NEED107.under.ok(900);G.v115.L={lv:0,bar:0};G.v115.U={lv:0,bar:0};return o;});
 	T(/^Needs ☠ Underworld level 6 \(you have \d+\) and ⚖️ Legal level 6 \(you have \d+\)\.$/.test(R.t1)/* v281 */,'old texts read as levels: '+R.t1);

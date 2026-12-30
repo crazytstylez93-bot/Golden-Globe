@@ -684,3 +684,9 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [ ] **v267:** every number of `V267` and `MASS267` is [PROPOSED]. Browser zoom at 100 % (Ctrl+0), then the button in the game. Is 12 rows a page right, are the numbers large enough? Play half a year with the house at Mass: does a detective link somebody too often or never? Does opinion climb too slowly (about a year to +91 for a man at loyalty 97 to 100)?
 - [ ] **v328:** does Chrome ask once to manage windows on all screens? (moved from the handover, Session 124)
 - [ ] **v285, v286:** is a first war (18 Respect) too slow? Is a war of a small player too long? (moved from the handover, Session 124)
+
+## Moved from the handover with v343
+
+- [ ] **v335:** all numbers are [PROPOSED] (`V335`: training, wages, places, the call of a rival).
+- [ ] **v331:** how much a fit helps is [PROPOSED] (`V331`).
+- [ ] **v330:** a bag holds 0.15 crates (15 kg) [PROPOSED].

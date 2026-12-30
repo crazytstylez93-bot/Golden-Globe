@@ -325,4 +325,4 @@ The Family Firewall stays: children are never touched, watched or used in any th
 2. A romance never fails for good, it only slows down.
 3. All ideas of chapter 4 are accepted.
 
-**v341 is built.** Next: v342.
+**v341, v342 (the 100 options) and v343 (the feast) are built.** Next: his seats file (`docs/SEATS_PLAN.md`, v344 and v345), then the other ideas of chapter 4.

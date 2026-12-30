@@ -588,4 +588,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [ ] **v341 (his plan, only on his word):** ideas 3, 4, 6, 7, 9, 10 and 11 of `docs/GIFTS_PLAN.md`.
 - [ ] **v341 to v343 (proposed, `docs/OPTIONS_PLAN.md`):** prices of threats and romance, romance on the scale, threats that give something, fear that fades and has steps, church and parish on the scale; then 100 options by job, rank and trait; then the feast (people, a place, a date).
 - [x] **v341 (Session 124):** prices of threats, romance and the plate; fear with a size, a fade, four steps, a city and a crew; threats on anybody with a choice afterwards; romance ideas 1 and 2, no priests; church and parish points by price and size. Test `v341.js`.
+- [x] **v342 and v343 (Session 124):** 68 own ways by job, rank and street rank, 12 evenings, 10 threats, the words that fit; the ranks of all officials; the feast with ten kinds; no blown-up boxes. Tests `v342.js`, `v343.js`.
+- [ ] **v344 and v345: his seats file in two sessions (`docs/SEATS_PLAN.md`), without number 13.**
+- [ ] **Activities still ask silly prices** (an espresso $500, a morning run $700, a day at the food pantry): seen in Session 124, not changed; ask him.
 - [ ] **All ideas of chapter 4 of `docs/OPTIONS_PLAN.md` are accepted (30 December 2026).** Order: v342 the 100 options, v343 the feast, then the other ideas of chapter 4 and ideas 3, 4, 6, 7, 9, 10, 11 of `docs/GIFTS_PLAN.md`.
