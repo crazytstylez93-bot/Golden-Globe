@@ -14,18 +14,18 @@ console.log(JSON.stringify(r));ok(r.boxes===6&&r.closed,"six level tiles, one pi
 r=await p.evaluate(()=>{[...$$("#v-crew [data-af33]")].find(b=>b.dataset.af33==="m|party").click();const c=[...$$("#v-crew .lvb82[data-lv82] u")].map(e=>+e.textContent);return {c,s:c.reduce((a,b)=>a+b,0)};});
 ok(r.s>0&&r.s<162,"mode filter (parties: "+r.s+")");await p.evaluate(()=>{[...$$("#v-crew [data-af33]")].find(b=>b.dataset.af33==="m|all").click();});
 /* 2. a solo night */
-r=await p.evaluate(()=>{const c0=clean()+G.dirty,L0=G.rep23.L;host33("s1",[],false);return {paid:c0-(clean()+G.dirty),hosted:G.v33.hosted.length,dL:G.rep23.L-L0,al:G.alerts.slice(-1)[0].title};});
+r=await p.evaluate(()=>{const c0=clean()+G.dirty,L0=G.rep23.L;/* v344: one evening out a day */if(G.v344)delete G.v344.nt;host33("s1",[],false);return {paid:c0-(clean()+G.dirty),hosted:G.v33.hosted.length,dL:G.rep23.L-L0,al:G.alerts.slice(-1)[0].title};});
 console.log(JSON.stringify(r));ok(r.paid>0&&r.hosted===1,"a solo night costs and is logged ("+r.paid+")");
 /* 3. a party with chosen guests, open */
 r=await p.evaluate(()=>{["Nina Russo","Tyrone “Trip” Watts","Mason “Mase” Carter"].forEach(n=>G.met[n]=1);const g=["Nina Russo","Mason “Mase” Carter",PAOLO22];const t0=g.map(trustOf32);const ch0=convinceChance32("Nina Russo");
-	host33("m4",g,true);const h=G.v33.hosted[0];return {guests:h[3].length,picked:g.every(n=>h[3].includes(n)),up:g.map(trustOf32).map((t,i)=>t-t0[i]),warm:(G.v33.warm["Nina Russo"]||[]).length,ch0,ch1:convinceChance32("Nina Russo"),
+	delete G.v344.nt;host33("m4",g,true);const h=G.v33.hosted[0];return {guests:h[3].length,picked:g.every(n=>h[3].includes(n)),up:g.map(trustOf32).map((t,i)=>t-t0[i]),warm:(G.v33.warm["Nina Russo"]||[]).length,ch0,ch1:convinceChance32("Nina Russo"),
 		paolo:famOk33(G.fam22.p[PAOLO22],"U")};});
 console.log(JSON.stringify(r));ok(r.picked&&r.guests>3,"chosen guests come, an open party brings strangers ("+r.guests+")");ok(r.up.every(x=>x>=0)&&r.up.some(x=>x>0),"guests' trust goes up");ok(r.ch1>r.ch0,"a shared night makes talking them in easier ("+r.ch0+" → "+r.ch1+"%)");
 /* 4. the monthly cap on name from nights */
-r=await p.evaluate(()=>{G.cont=G.cont||{};G.cont.eu=Object.assign({},G.cont.eu||{},{open:true});for(let i=0;i<40;i++){delete G.actUse["v33x6"];host33("x6",[],false);}return {L:G.v33.rm.L,U:G.v33.rm.U};});
+r=await p.evaluate(()=>{G.cont=G.cont||{};G.cont.eu=Object.assign({},G.cont.eu||{},{open:true});for(let i=0;i<40;i++){delete G.actUse["v33x6"];delete G.v344.nt;host33("x6",[],false);}return {L:G.v33.rm.L,U:G.v33.rm.U};});
 console.log(JSON.stringify(r));ok(r.L<=40&&r.L>0,"Legal name from nights capped at 40 a month ("+r.L+"; since v115 each kind of night counts once a month)");
 /* 5. a random night picks people from the file */
-r=await p.evaluate(()=>{host33("s3",[],false);const h=G.v33.hosted[0];return {n:h[3].length,who:h[3]};});ok(r.n>=1,"a random night brings people from the file ("+r.n+")");
+r=await p.evaluate(()=>{delete G.v344.nt;host33("s3",[],false);const h=G.v33.hosted[0];return {n:h[3].length,who:h[3]};});ok(r.n>=1,"a random night brings people from the file ("+r.n+")");
 /* 6. the plan window */
 r=await p.evaluate(()=>{plan33("c3");const m=$("#modal");const gs=m.querySelectorAll("[data-g33]").length;m.querySelector("[data-g33]").click();const sel=m.querySelectorAll(".gc33.on").length;return {on:m.classList.contains("on"),gs,sel,open:!!m.querySelector("#op33")};});
 console.log(JSON.stringify(r));ok(r.on&&r.gs>3&&r.sel===1&&r.open,"plan window: guest picker and open-party switch");await p.screenshot({path:'shots/v33_plan.png'});

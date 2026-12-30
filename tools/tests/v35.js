@@ -37,12 +37,12 @@ console.log(JSON.stringify(r));ok(r.w==="h35:dmi","Close on the trust returns to
 await p.screenshot({path:'shots/v35_holding.png'});
 /* 5. buy it now: place, crew, leader, security, link */
 r=await p.evaluate(()=>{$("#alClose").click();return 1;});await new Promise(x=>setTimeout(x,100));
-r=await p.evaluate(()=>{const w=who32(),m=$("#modal"),pl=m.querySelector("#pl35"),opts=pl?pl.options.length:0;const ld=m.querySelector("#ld35"),sc=m.querySelector("#sc35");return {w,opts,ld:!!ld,sc:sc?sc.options.length:0,green:m.querySelector("#bxG").classList.contains("g")};});
-console.log(JSON.stringify(r));ok(r.w==="b35:linea"&&r.opts>0&&r.ld&&r.sc===4&&r.green,"back in the buy window: "+r.opts+" places, a leader, 4 security tiers, BUY green");
+r=await p.evaluate(()=>{const w=who32(),m=$("#modal"),pl=m.querySelector("#pl35"),opts=pl?pl.options.length:0;const ld=m.querySelector("#ld35"),sc=m.querySelector("#sc35");return {w,opts,ld:!!ld,sc:!sc,/* v344: no security level in the buy window */green:m.querySelector("#bxG").classList.contains("g")};});
+console.log(JSON.stringify(r));ok(r.w==="b35:linea"&&r.opts>0&&r.ld&&r.sc&&r.green,"back in the buy window: "+r.opts+" places, a leader, no security level (v344), BUY green");
 await p.screenshot({path:'shots/v35_buy.png'});
-r=await p.evaluate(()=>{for(let i=0;i<4;i++)v10AddRecruit("Test Guard "+i,"street",[3,3,3,3,null],["guard","runner"],80,1500);const sc=$("#modal #sc35");sc.value="2";sc.onchange({target:sc});const ld=$("#modal #ld35");ld.value=G.crew.find(n=>n.startsWith("Test Guard"));ld.onchange({target:ld});
-	const x=$("#modal .tot35").textContent;const n=G.own.length;$("#bxG").click();const o=G.own[G.own.length-1];return {made:G.own.length-n,spec:o.spec,lead:G.v35.lead[o.id],sec:G.v35.sec[o.id],crew:v9Staff(o.id).length,h:owner22(o.id),x,off:!$("#modal").classList.contains("on")};});
-console.log(JSON.stringify(r));ok(r.made===1&&r.spec==="linea"&&r.lead&&r.sec===2&&r.crew>0,"bought: leader, High-Security, "+r.crew+" crew posted");ok(r.h==="Marco Virelli","on Marco's papers");
+r=await p.evaluate(()=>{for(let i=0;i<4;i++)v10AddRecruit("Test Guard "+i,"street",[3,3,3,3,null],["guard","runner"],80,1500);buy35("linea");/* drawn again: the new people stand in the list */const ld=$("#modal #ld35");ld.value=G.crew.find(n=>n.startsWith("Test Guard"));ld.onchange({target:ld});
+	const x=$("#modal .tot35").textContent;const n=G.own.length;$("#bxG").click();const o=G.own[G.own.length-1];return {made:G.own.length-n,spec:o.spec,lead:G.v35.lead[o.id],crew:v9Staff(o.id).length,h:owner22(o.id),x,off:!$("#modal").classList.contains("on")};});
+console.log(JSON.stringify(r));ok(r.made===1&&r.spec==="linea"&&r.lead&&r.crew>0,"bought: leader, "+r.crew+" crew posted");ok(r.h==="Marco Virelli","on Marco's papers");
 /* 6. a farm needs no holding; the district panel opens the buy window */
 r=await p.evaluate(()=>{const S=SPECS.find(x=>x.id==="farmS");return need35(S)==="";});ok(r,"plantations need no holding");
 r=await p.evaluate(()=>{G.ui.sel="sla";const S=SPECS.find(x=>x.id==="cuts");const d=document.createElement("div");d.id="dpanel_t";d.innerHTML='<div id="dpanel"><button class="buy g" data-buy="cuts">BUY</button></div>';const real=$("#dpanel");const keep=real?real.innerHTML:null;

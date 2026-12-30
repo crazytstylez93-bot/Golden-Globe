@@ -28,18 +28,18 @@ ok(r.n===4&&r.cards===4&&r.meters,"every HQ has a card with 🛡️ defence, ⚔
 ok(!r.cut&&r.side,"the cards and the threats panel fit the view");
 /* 3. the popup: Security tab, hire, stance, head, fire */
 r=await p.evaluate(()=>{const o=G.v52.own[0];G.ui.t52="sec";est52("o:"+o.id);const M=$("#modal");const tab=!!M.querySelector('[data-tb52="sec"]'),kick=(M.querySelector(".p62 .kick,.k62,[class*=kick]")||{}).textContent||M.textContent;
-	const before=st86(o);const hb=M.querySelector('[data-hr86="door"]');if(hb)hb.click();const t1=teams86(o).slice();
-	ACT86.hire(o.id,"patrol");ACT86.hire(o.id,"strike");Object.values(hq86(o).tm).forEach(x=>x.d1=0);const after=st86(o);
+	const before=st86(o);const hb=M.querySelector('[data-hr86="k9"]');if(hb)hb.click();const t1=teams86(o).slice();
+	ACT86.hire(o.id,"nest");ACT86.hire(o.id,"strike");Object.values(hq86(o).tm).forEach(x=>x.d1=0);const after=st86(o);
 	ACT86.stance(o.id,"fort");const fort=st86(o);ACT86.stance(o.id,"war");const war=st86(o);ACT86.stance(o.id,"bal");
-	const n=G.crew.find(x=>crewStatus(x)!=="dead");ACT86.head(o.id,n);const hd=st86(o);
-	return {tab,our:/OUR HQ/.test(M.textContent),t1,b:before,a:after,fort,war,hd,head:hq86(o).head===n,men:men86(o),wage:wage86(o)};});
+	const n=G.crew.find(x=>crewStatus(x)!=="dead");G.crewState[n]={st:"idle",until:0};/* v344: the head guard leads the security crew of the HQ */do87("sec344",o.id,Object.assign(auto344(o.id,2),{h:n}));const hd=st86(o);
+	return {tab,our:/OUR HQ/.test(M.textContent),t1,b:before,a:after,fort,war,hd,head:(gd87(o.id).h||"")===n,men:men86(o),wage:wage86(o)};});
 ok(r.tab&&r.our,"the HQ popup is the estate popup with a 🛡️ Security tab (kicker OUR HQ)");
-ok(r.t1.includes("door"),"HIRE in the popup stations a team");
+ok(r.t1.includes("k9"),"HIRE in the popup stations a team");
 ok(r.a.d>r.b.d&&r.a.a>r.b.a,"teams on guard raise defence ("+r.b.d+" → "+r.a.d+") and attack ("+r.b.a+" → "+r.a.a+")");
 ok(r.fort.d>r.a.d&&r.fort.a<r.a.a&&r.war.a>r.a.a,"a Fortress stance trades attack for defence; a War base the other way");
-ok(r.head&&r.hd.d>=r.a.d,"a Head of Security is set ("+r.a.d+" → "+r.hd.d+")");ok(r.men>0&&r.wage>0,r.men+" men cost "+r.wage+" a month");
+ok(r.head&&r.hd.d>=r.a.d,"a security crew with a head guard stands at the HQ ("+r.a.d+" → "+r.hd.d+")");ok(r.men>0&&r.wage>0,r.men+" men cost "+r.wage+" a month");
 await p.evaluate(()=>{G.ui.t52="sec";est52("o:"+G.v52.own[0].id);});await p.waitForTimeout(200);await shot("sec");
-r=await p.evaluate(()=>{const o=G.v52.own[3];const n=SEC86.length;SEC86.forEach(T=>ACT86.hire(o.id,T[0]));const got=teams86(o).length,k=teams86(o)[0];ACT86.hire(o.id,k);ACT86.hire(o.id,k);const c=()=>(hq86(o).tm[k]||{}).n||1,x=c();ACT86.fire(o.id,k);return {n,got,x,after:c()};});
+r=await p.evaluate(()=>{const o=G.v52.own[3];const n=TM344().length;TM344().forEach(T=>ACT86.hire(o.id,T[0]));const got=teams86(o).length,k=teams86(o)[0];ACT86.hire(o.id,k);ACT86.hire(o.id,k);const c=()=>(hq86(o).tm[k]||{}).n||1,x=c();ACT86.fire(o.id,k);return {n,got,x,after:c()};});
 ok(r.got===r.n&&r.x===3&&r.after===2,"an HQ holds every class and several teams of one (v244: "+r.n+" classes, "+r.x+" of one); SEND HOME takes one");
 /* 4. the upgrades in groups */
 r=await p.evaluate(()=>{const o=G.v52.own[0];G.ui.t52="up";G.ui.ug86="def";est52("o:"+o.id);const M=$("#modal"),pn=M.querySelector(".pn52");
@@ -83,7 +83,7 @@ r=await p.evaluate(()=>{const o=G.v52.own[2],t=mk86(o,Math.floor(G.t),"gang");NC
 	return {N:!!N,go:N&&N.go[0],open:M.classList.contains("on")&&!!M.querySelector('[data-tb52="sec"]'),t52:G.ui.t52};});
 ok(r.N&&r.go==="hq86","a coming threat is a Needs-you card");ok(r.open&&r.t52==="sec","GO opens the HQ on its Security tab");
 /* 10. letting an HQ sends the teams home */
-r=await p.evaluate(()=>{$("#modal").classList.remove("on");const o=G.v52.own[3];if(!teams86(o).length){G.cash=Math.max(G.cash,1e6);ACT86.hire(o.id,"door");}const n=teams86(o).length;ACT52.use(o.id,"rent");   /* v138: the HQ may have lost its teams on the way (an unpaid month, a hit) — the check is about letting */const m=teams86(o).length;ACT86.hire(o.id,"door");return {n,m,h:teams86(o).length,isHQ:isHQ86(o)};});
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");const o=G.v52.own[3];if(!teams86(o).length){G.cash=Math.max(G.cash,1e6);ACT86.hire(o.id,"k9");}const n=teams86(o).length;ACT52.use(o.id,"rent");   /* v138: the HQ may have lost its teams on the way (an unpaid month, a hit) — the check is about letting */const m=teams86(o).length;ACT86.hire(o.id,"k9");return {n,m,h:teams86(o).length,isHQ:isHQ86(o)};});
 ok(r.n>0&&r.m===0&&r.h===0&&!r.isHQ,"a let HQ sends its teams home and takes no new ones "+JSON.stringify(r));
 /* 11. a month of play, the page and the Homes abroad page */
 r=await p.evaluate(()=>{for(let i=0;i<40;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");manage("ops","HQs");const a=$$("#v-ops .hc86").length;manage("crew","Homes abroad");const t=$("#v-crew").textContent;return {a,our:/HOMES ABROAD/i.test(t)};});

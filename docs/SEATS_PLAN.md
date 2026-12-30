@@ -9,7 +9,7 @@ From the owner's file of 30 December 2026 (`docs/SEATS_SOURCE.md`, chapters 1 to
 - The file was written on v339. Before each step: check the claim "in v339" against the game as it is now (v340 to v343 came after it).
 - A box shows a name and one short value; every name and picture opens the person; every list has column titles; no blown-up boxes (v343).
 
-## Session 125: v344, the seats and the crews (chapters 1 to 6)
+## Session 125: v344, the seats and the crews (chapters 1 to 6) — ✅ built 30 December 2026
 
 | Step | What | Where in the game | Done when |
 |---|---|---|---|

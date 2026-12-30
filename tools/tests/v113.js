@@ -21,13 +21,13 @@ T(R.sizes.every(n=>n>=3&&n<=7),'every chapter has 3–7 steps: '+R.sizes.join(',
 T(R.c0.some(t=>/corner crew/.test(t))&&R.c0.some(t=>/first kilo/i.test(t)),'Corner Crew asks for a corner crew and the first kilo: '+R.c0.join(' · '));
 T(R.c1.some(t=>/lieutenant/.test(t))&&R.c1.some(t=>/^Raid/.test(t))&&R.c1.some(t=>/^Deal \d+ kg of (Cocaine|Heroin|Methamphetamine|Crack) in one month/.test(t)),'Block Hold: a lieutenant, a raid, kilos of a common drug: '+R.c1.join(' · '));
 T(R.c3.some(t=>/heist/.test(t))&&R.c3.some(t=>/^Deal \d+ kg/.test(t)),'Power Play: a heist and kilos of a second drug: '+R.c3.join(' · '));
-T(R.c7.some(t=>/research lab with a scientist/.test(t))&&R.c7.some(t=>/L'Alchimista/.test(t))&&R.c7.some(t=>/Discover a designer drug/.test(t)),'The Alchemist: a research lab with a scientist, L\'Alchimista, a discovery');
+T(R.c7.some(t=>/research lab with a scientist/.test(t))&&R.c7.some(t=>/The Chemist/.test(t))&&R.c7.some(t=>/Discover a designer drug/.test(t)),'The Alchemist: a research lab with a scientist, The Chemist, a discovery');
 T(R.mp.length===14,'all 14 Master Plan steps of Los Angeles and La Cattedrale Ascends are on the Path ('+R.mp.join(', ')+')');
 /* 2. the plans in seven steps, the right roles */
 R=await p.evaluate(()=>{const txt=P=>P.steps.map((S,i)=>mpItems22(S).map(I=>I.t).join(" | ")).join(" || ");return {la:MP22.la.steps.length,ca:MP22.ca.steps.length,laT:txt(MP22.la),caT:txt(MP22.ca),tier:/Empire ladder/.test(txt(MP22.la)+txt(MP22.ca))};});
 T(R.la===7&&R.ca===7,'Los Angeles 7 steps, La Cattedrale Ascends 7 steps');
 T(!/capo|made m|blood oath/i.test(R.laT)&&/lieutenant/i.test(R.laT)&&/Set Commander/.test(R.laT)&&/City Crown/.test(R.laT),'the LA plan is Bone 17: lieutenants, the Set Commander, the City Crown — no capo, no made men');
-T(/Capo of California/.test(R.caT)&&/made men/i.test(R.caT)&&/research lab with a scientist/.test(R.caT)&&/L'Alchimista/.test(R.caT),'Ascends is the cartel: the capo over the state, made men, the research lab, L\'Alchimista');
+T(/Capo of California/.test(R.caT)&&/made men/i.test(R.caT)&&/research lab with a scientist/.test(R.caT)&&/The Chemist/.test(R.caT),'Ascends is the cartel: the capo over the state, made men, the research lab, The Chemist');
 T(!R.tier,'no plan waits for the Path any more (no "Empire ladder" lines)');
 /* 3. the chapter poster waits; it never opens by itself */
 await p.evaluate(()=>{for(let d=1;d<=4;d++){G.t=d;dayTick(d);$("#modal").classList.remove("on");}});

@@ -44,13 +44,13 @@ T(r.branch===0,"4 an upgrade the target does not have is left out");
 // 5. the lab
 const B=await p.evaluate(()=>B180);
 r=await p.evaluate(()=>{const o={},L1=own38(B180.l1),L2=own38(B180.l2);L1.make="gr";L2.make="meth";do180("copy",B180.l1);o.h0=hand180(L2).map(h=>h.k);const P=plan180(L2);o.mk=P.mk;o.seats=P.S.map(x=>x.r);
-	do180("paste",B180.l2);o.make=L2.make;o.cooks=v9Staff(B180.l2).filter(n=>v9RoleOf(B180.l2,n)==="cook").length;o.max=CREWT.lab.slots.cook;NC64={};const N=all117().find(x=>x.id==="sci180");o.need=N?{t:N.t,it:(N.it||[]).map(i=>({k:i.k,bld:i.bld,ic:i.ic}))}:null;
+	do180("paste",B180.l2);o.make=L2.make;o.cooks=v9Staff(B180.l2).filter(n=>v9RoleOf(B180.l2,n)==="cook").length;o.max=CREWT.lab.slots.cook;o.free=!v9Staff(B180.l2).some(n=>v9RoleOf(B180.l2,n)==="scientist"&&!sci25(n));/* v344: a scientist and a cook, one each; the plan may hire a real scientist, never somebody without the science */NC64={};const N=all117().find(x=>x.id==="sci180");o.need=N?{t:N.t,it:(N.it||[]).map(i=>({k:i.k,bld:i.bld,ic:i.ic}))}:null;
 	o.bub=anchors178().filter(a=>a.X.id==="sci180").map(a=>a.key);openLocation(B180.l1);o.s=strip();cl180();
-	v130Fix().mig=1;G.crew.push("Doc Test180");G.recruits["Doc Test180"]={loy:70,src:"chem",roles:["cook"]};G.v25.sci["Doc Test180"]=3;v9Assign(B180.l1,"Doc Test180","cook");o.sat=v9RoleOf(B180.l1,"Doc Test180");o.h1=hand180(L1).map(h=>h.k);NC64={};const N2=all117().find(x=>x.id==="sci180");o.left=N2?(N2.it||[]).filter(i=>i.bld===B180.l1).length:0;return o;});
+	v130Fix().mig=1;G.crew.push("Doc Test180");G.recruits["Doc Test180"]={loy:70,src:"chem",roles:["cook","scientist"]};G.v25.sci["Doc Test180"]=3;v9Assign(B180.l1,"Doc Test180","scientist");o.sat=v9RoleOf(B180.l1,"Doc Test180");o.h1=hand180(L1).map(h=>h.k);NC64={};const N2=all117().find(x=>x.id==="sci180");o.left=N2?(N2.it||[]).filter(i=>i.bld===B180.l1).length:0;return o;});
 T(r.mk==="gr"&&r.make==="gr","5 a lab takes the product of the blueprint ("+r.make+")");
-T(r.h0.includes("sci")&&r.cooks===r.max-1,"5 one cook's chair stays free for the scientist ("+r.cooks+" of "+r.max+" cooks seated)");
+T(r.h0.includes("sci")&&r.cooks===r.max&&r.free,"5 a cook is seated, and in the scientist's chair nobody without the science ("+r.cooks+" of "+r.max+" cooks seated)");
 T(r.need&&r.need.it.some(i=>i.bld===B.l1)&&r.bub.includes("b:"+B.l1)&&r.s.hand.includes("sci"),"5 the lab without a scientist is a need with its bubble, and the file says BY YOUR HAND — “"+(r.need&&r.need.t)+"”");
-T(r.sat==="cook"&&!r.h1.includes("sci")&&r.left===0,"5 with a scientist seated by hand the need is gone");
+T(r.sat==="scientist"&&!r.h1.includes("sci")&&r.left===0,"5 with a scientist seated by hand the need is gone");
 // 6. the lieutenant and the commander
 r=await p.evaluate(()=>{const o={},A=own38(B180.a);const N=[0,1,2,3,4].map(j=>"Pol Man"+j);N.forEach(x=>{G.crew.push(x);G.recruits[x]={loy:70,src:"street"};});startLine(B180.a,"coke",0,0,N);cl180();adopt24();const c0=G.sc24.crews.find(c=>c.trap===B180.a);o.crew=!!c0;o.h1=hand180(A).map(h=>h.k);
 	[1,2].forEach(j=>G.sc24.crews.push(Object.assign({},c0,{id:c0.id+"x"+j,dealers:[],lookout:"",hustler:c0.hustler})));try{CN37=null;}catch(e){}o.h3=hand180(A).map(h=>h.k);NC64={};const L=all117();const lt=L.find(x=>x.id==="lt180"),cm=L.find(x=>x.id==="cmd180");
@@ -76,12 +76,12 @@ T(r.pol==="push"&&r.on===1&&Math.abs(r.f[1]/r.f[0]-1.12)<.02&&/push hard/.test(r
 T(Math.abs(r.fq/r.fb-.9)<.02&&Math.abs(r.hQuiet-29.4)<.01&&r.lift,"7 🤫 Keep it quiet: ×"+(r.fq/r.fb).toFixed(2)+", heat −0.6 a day; a second click lifts it");
 T(r.pop&&r.pop.rows===r.ours&&r.pop.hd>=1&&r.cityN===r.ours&&r.still&&r.onN===r.ours&&r.cleared===0,"7 the sheet lists our "+r.ours+" districts; a city's chip sets them all, ✕ none lifts them all");
 // 8. no blood, recruit locals
-r=await p.evaluate(()=>{const o={},A=own38(B180.a),f=Object.keys(FAC).find(k=>k!=="bone17"&&FAC[k]&&FAC[k].n);const hit=(id)=>{G.heat[A.dist]=20;const before=JSON.stringify(G.crewState);try{strikeBack({id,own:A.id,f,dist:A.dist,strike:G.t},Math.floor(G.t));}catch(e){o.e=String(e);}cl180();const h=G.heat[A.dist]-20;G.crewState=JSON.parse(before);return h;};
+r=await p.evaluate(()=>{const o={},A=own38(B180.a),f=Object.keys(FAC).find(k=>k!=="bone17"&&FAC[k]&&FAC[k].n);const hit=(id)=>{G.heat[A.dist]=20;const before=JSON.stringify(G.crewState);const F=frac;frac=()=>.999;/* nobody drives them off: no dice */try{strikeBack({id,own:A.id,f,dist:A.dist,strike:G.t},Math.floor(G.t));}catch(e){o.e=String(e);}frac=F;cl180();const h=G.heat[A.dist]-20;G.crewState=JSON.parse(before);return h;};
 	delete v180Fix().pol[A.dist];o.h0=hit("t180a");do180("pol",A.dist,"calm");o.h1=hit("t180a");o.hist=(G.hist[A.id]||[]).some(h=>/No blood/.test(h.t));delete G.v180.pol[A.dist];
-	const S=G.own.find(x=>x.k==="safe"&&v10Ready(x));(G.staff[S.id]||[]).slice().forEach(n=>v9Unassign(S.id,n));o.empty=Object.values(miss122(S)).reduce((s,v)=>s+v,0);do180("pol",S.dist,"loc");const m0=clean()+G.dirty;locals180();o.took=v9Staff(S.id).length;o.others=G.own.filter(x=>x.dist===S.dist&&x.id!==S.id&&CREWT[x.k]).length;o.paid=m0-(clean()+G.dirty);
+	const S=G.own.find(x=>x.k==="trap"&&v10Ready(x));/* v344: a safe house has a security crew only */(G.staff[S.id]||[]).slice().forEach(n=>v9Unassign(S.id,n));o.empty=Object.values(miss122(S)).reduce((s,v)=>s+v,0);do180("pol",S.dist,"loc");const m0=clean()+G.dirty;locals180();o.took=v9Staff(S.id).length;o.others=G.own.filter(x=>x.dist===S.dist&&x.id!==S.id&&CREWT[x.k]).length;o.paid=m0-(clean()+G.dirty);
 	o.al=(G.alerts||[]).some(a=>/Locals took/.test(a.title||""));delete G.v180.pol[S.dist];return o;});
 T(r.h0>0&&Math.abs(r.h1-r.h0*.5)<.01&&r.hist,"8 🕊️ No blood: a hit makes half the heat ("+r.h0+" → "+r.h1+")"+(r.e?" — "+r.e:""));
-T(r.empty>=3&&r.took<=2&&(r.took===2||r.others>0)&&r.al,"8 🤝 Recruit locals: of "+r.empty+" empty seats two a month are filled in the district ("+r.took+" in the safe house), with an alert");
+T(r.empty>=3&&r.took<=2&&(r.took===2||r.others>0)&&r.al,"8 🤝 Recruit locals: of "+r.empty+" empty seats two a month are filled in the district ("+r.took+" in the trap house), with an alert");
 // 9. the fly-out, the map window, an old save
 r=await p.evaluate(()=>{showTab("map");setLevel("city");G.ui.dp47=1;fold47();const row0=document.querySelector('#dpanel [data-fb28="ops"]');if(!row0||!row0.getClientRects().length){const f=document.querySelector('#dpanel [data-fo53="filt"] .fh53');if(f)f.click();}openFilter56("ops",true);
 	const row=document.querySelector("#fly28 .plr180");const o={row:!!row,txt:row?row.textContent.replace(/\s+/g," ").slice(0,80):"",n:document.querySelectorAll("#fly28 .plr180").length};closeFilter56();G.ui.dp47=0;fold47();do180("pol","sla","push");return o;});

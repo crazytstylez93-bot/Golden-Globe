@@ -18,7 +18,7 @@ r=await p.evaluate(()=>{const t0=performance.now(),W=well133(),ms=Math.round(per
 		for(let i=1;i<Math.min(e.L.length,V133.top);i++)if(e.L[i][1]>e.L[i-1][1])o.bad.push("order "+n);});
 	o.want=[...W.mem.values()].filter(e=>e.in===1).length;o.pull=[...W.mem.values()].filter(e=>e.in===2).length;o.stay=[...W.mem.values()].filter(e=>e.x.src==="stay").length;
 	const cour=[...W.mem.values()].filter(e=>e.x.tag==="courier"),chem=[...W.mem.values()].filter(e=>e.x.tag==="chemist"),bnc=[...W.mem.values()].filter(e=>e.x.tag==="bouncer");
-	o.cour=cour.length&&cour.every(e=>e.L.some(l=>l[0]==="runner"||l[0]==="driver"));o.chem=chem.length&&chem.every(e=>e.L.some(l=>l[0]==="cook"||l[0]==="presser"||l[0]==="bagger"));o.bnc=!bnc.length||bnc.every(e=>e.L.some(l=>l[0]==="guard"||l[0]==="enforcer"));
+	o.cour=cour.length&&cour.every(e=>e.L.some(l=>l[0]==="runner"||l[0]==="driver"));o.chem=chem.length&&chem.every(e=>e.L.some(l=>l[0]==="cook"||l[0]==="scientist"||l[0]==="bagger"));o.bnc=!bnc.length||bnc.every(e=>e.L.some(l=>l[0]==="guard"||l[0]==="enforcer"));
 	o.trade=[...W.mem.values()].filter(e=>e.L[0][2]).length;const a=[...W.mem.keys()].join("|");W133=null;const W2=well133();o.same=[...W2.mem.keys()].join("|")===a;o.keys=Object.keys(G).filter(k=>/133/.test(k)).length;
 	o.none=R=>0;const doc=reg118().rows.find(x=>x.src==="off");o.off=doc?!W2.mem.has(doc.n):true;return o;});
 T(r.ok&&r.n>=600,"The Well of the world stands: "+r.n+" people with a normal job want in, out of "+r.E+" who could ("+r.ms+" ms; "+JSON.stringify(r.src)+")");
@@ -49,7 +49,7 @@ T(r.n>0&&!r.bad.length,"every recruit of the pool ("+r.n+") is offered for the t
 T(!r.vis.length,"and his first seat is one he truly fits (within the source's own bonus of the best) "+r.vis.slice(0,3).join(","));
 T(r.src&&r.all>=22&&!r.sig.length,"every source has a signature and its recruits carry it ("+r.all+" sources) "+r.sig.slice(0,3).join(","));
 T(r.four===4,"dealer, lookout, driver and scout have joined the sources");
-T(r.chem&&/cook|presser/.test(r.chem.roles)&&r.chem.chm>=7,"a chemist of the sources knows Chemistry and stands for the cook's seat ("+JSON.stringify(r.chem)+")");
+T(r.chem&&/cook|scientist/.test(r.chem.roles)&&r.chem.chm>=7,"a chemist of the sources knows Chemistry and stands for the cook's seat ("+JSON.stringify(r.chem)+")");
 
 console.log("4. what you see in The Well is what you get after hiring");
 r=await p.evaluate(()=>{G.cash=5e6;const o={},P=(v9Pool()||[]).filter(c=>{const R=RSRC.find(s=>s.id===c.src);if(!R||R.story)return false;try{if(R.lock&&R.lock())return false;}catch(e){}return true;}),c=P[0];

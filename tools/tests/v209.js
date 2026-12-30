@@ -26,7 +26,7 @@ let r=await p.evaluate(async()=>{const o={st:G.v209===undefined,h:[head209(),don
 	const P=document.querySelector("#modal.on .pop.p209");o.pop=!!P;if(P){const R=P.getBoundingClientRect();o.fit=R.top>=0&&R.bottom<=innerHeight&&R.right<=innerWidth;
 		o.small=[...P.querySelectorAll("*")].filter(e=>e.children.length===0&&e.textContent.trim()&&!e.closest(".k62,.ii")&&parseFloat(getComputedStyle(e).fontSize)<12).length;
 		o.txt=P.innerText;o.ii=P.querySelectorAll(".sl209 h4 [data-tip],.sl209 h4 .ii,.sl209 h4 *").length;o.gv=!!P.querySelector("[data-gv209]");}
-	o.tut=/PAPAL SEAT/.test(TUTOR["crew|Organigram"]||"")&&!!TUTOR["main|The Papal seat"];return o;});
+	o.tut=/THE DON'S CHAIR/.test(TUTOR["crew|Organigram"]||"")&&!!TUTOR["main|The Don's chair"];return o;});
 T(r.st&&r.st2,"a new game carries v209 state: "+JSON.stringify([r.st,r.st2]));T(r.h==="Luis Virelli|Luis Virelli|Luis Virelli|Luis Virelli","Luis leads a new game: "+r.h);
 T(r.btn&&r.pop&&r.fit&&r.gv,"the button and the popup: "+JSON.stringify({b:r.btn,p:r.pop,f:r.fit,g:r.gv}));T(r.small===0,"text under 12 px in the popup: "+r.small);
 T(/SITS IN THE CHAIR/.test(r.txt||"")&&/OLDEST GROWN SON/.test(r.txt)&&/THE REGENT/.test(r.txt)&&/COUNCIL VOTES/.test(r.txt)&&/STEPPING DOWN/.test(r.txt),"the popup's four parts: "+(r.txt||"").slice(0,200));
@@ -52,7 +52,7 @@ r=await p.evaluate(async()=>{const o={},N=N209,L="Luis Virelli";famAdd22({n:"Pin
 	o.back=give209(L);o.h2=seated209()+"|"+G.v209.luis;return o;});
 T(r.child===false&&r.self===false&&r.dead===false&&r.still==="Luis Virelli","a child, himself and a dead man never sit: "+JSON.stringify(r));
 T(r.ok===true&&r.h==="Rocco Prova|Rocco Prova|Rocco Prova|Rocco Prova"&&r.luis==="ret","the new head leads everywhere: "+r.h+" "+r.luis);
-T(r.ub===""&&/Seduto/.test(r.rk)&&/stepped down/.test(r.rl)&&r.tt,"he left his seat and carries the title: "+JSON.stringify([r.ub,r.rk,r.rl,r.tt]));
+T(r.ub===""&&/^The Don/.test(r.rk)&&/stepped down/.test(r.rl)&&r.tt,"he left his seat and carries the title: "+JSON.stringify([r.ub,r.rk,r.rl,r.tt]));
 T(r.hist==="Luis Virelli:stepped down"&&r.tree&&/Rocco Prova/.test(r.pop)&&/by word/.test(r.pop)&&r.pick,"the record, the tree, the popup, the picker: "+JSON.stringify([r.hist,r.tree,r.pop,r.pick]));
 T(r.back===true&&r.h2==="Luis Virelli|","Luis can be given the chair back: "+r.h2);
 // 4

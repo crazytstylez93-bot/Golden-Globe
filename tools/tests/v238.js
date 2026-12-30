@@ -71,6 +71,6 @@ r=await p.evaluate(()=>({a:HAVE181.m_meeting_bone17,b:HAVE181.m_table_cattedrale
 /* 12. an old save, twenty months, and the map window */
 r=await p.evaluate(()=>{delete G.v238;const g=JSON.parse(JSON.stringify(G));G=upgrade(g)||g;const V=v238Fix();return {k:Math.round(k238("piz","Los Angeles")),n:Object.keys(V.k).length,op:Object.keys(V.op).length};});ok(r.k>=40&&r.n>=3,"a save from before gets its names by itself "+JSON.stringify(r));
 r=await p.evaluate(()=>{const d0=Math.floor(G.t);for(let i=1;i<=300;i++){G.t=d0+i;dayTick(d0+i);const m=$("#modal");m.classList.remove("on");}const V=G.v238;return {k:Math.round(k238("piz","Los Angeles")),h:(V.h.piz||[]).length,nan:/null|NaN/.test(JSON.stringify([V.k,V.cl,V.h])),cash:isFinite(G.cash)&&isFinite(G.dirty),op:Object.values(V.op)};});ok(r.k>50&&r.h>=9&&!r.nan&&r.cash,"ten months run: the name "+r.k+", "+r.h+" months kept, openings "+r.op.join());
-r=await p.evaluate(()=>{const S=SPECS.find(x=>x.id==="apt"),m=secOpts35(S,0).match(/\$[\d,]+/)[0];return {m,w:money(specMonthly(S,{w:2,t:[]}).sec),c:secOpts35(SPECS.find(x=>x.id==="club"),1).match(/\$[\d,]+/)[0]};});ok(r.m===r.w&&r.m!==r.c,"the list of guards shows what a house pays: "+JSON.stringify(r));
+/* v344: the buy window has no list of guards any more; a security crew is hired at the building */
 ok(!errs.length,"no errors "+errs.slice(0,3).join(" | "));
 console.log(`${n-f} passed, ${f} failed`);await b.close();process.exit(f?1:0);})().catch(e=>{console.log("FAIL "+e.message.slice(0,600));process.exit(1);});

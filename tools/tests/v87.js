@@ -56,15 +56,15 @@ ok(r.r===r.top||r.up,"over the months they climb to the top rank ("+r.prom+" pro
 /* 5. the family pizzeria's file */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");openLocation("piz1");const M=$("#modal");const ff=!!M.querySelector(".ff87"),rows=[...M.querySelectorAll(".bxl39b")].map(x=>x.textContent.trim());
 	M.querySelector("[data-ba39b^='jb87']").click();const jb=!!$("#modal .jb87p");const t=$("#modal h3").textContent;return {ff,rows,jb,t};});
-ok(r.ff&&["The family","Jobs","Guards","Vehicles"].every(k=>r.rows.some(x=>x.includes(k))),"the family pizzeria opens a real file: "+r.rows.join(" · "));
+ok(r.ff&&["The family","Jobs","Security crew","Vehicles"].every(k=>r.rows.some(x=>x.includes(k))),"the family pizzeria opens a real file: "+r.rows.join(" · "));
 ok(r.jb&&/Pizzeria/.test(r.t),"its ＋ opens the pizzeria's jobs ("+r.t+")");
 await p.evaluate(()=>{$("#modal").classList.remove("on");openLocation("piz1");});await p.waitForTimeout(300);await shot("piz");
 /* 6. guards on one building */
 r=await p.evaluate(id=>{const c0=clean()+G.dirty,ok1=ACT87.guard(id,2,1),c1=clean()+G.dirty,g=gd87(id),h1=gHold87(id);ACT87.guard(id,2,4);const h2=gHold87(id);
-	openLocation(id);const row=$("#modal [data-ba39b^='gd87']");row.click();const pop=!!$("#modal .gd87p"),chips=$$("#modal [data-ge87]").length;
-	return {ok1,paid:Math.round(c0-c1),n:g.n,h1,h2,pop,chips,slots:gSlots87(id)};},ids.trap);
-ok(r.ok1&&r.paid===2*2000,"two guards from our idle crew cost only the Low gear ("+r.paid+")");
-ok(r.h2>r.h1,"better gear stops more ("+Math.round(r.h1*100)+"% → "+Math.round(r.h2*100)+"%)");ok(r.pop&&r.chips===5,"the guard popup picks the men and the five gear levels");
+	openLocation(id);const row=$("#modal [data-ba39b^='gd87']");row.click();const pop=!!$("#modal .gd87p"),chips=$$("#modal .sz344").length;/* v344: one security crew, four sizes */
+	return {pr:price344(1),ok1,paid:Math.round(c0-c1),n:g.n,h1,h2,pop,chips,slots:gSlots87(id)};},ids.trap);
+ok(r.ok1&&r.paid>0&&r.paid<=r.pr,"a head guard and one guard cost at most a month ("+r.paid+" of "+r.pr+")");
+ok(r.h2>r.h1,"better gear stops more ("+Math.round(r.h1*100)+"% → "+Math.round(r.h2*100)+"%)");ok(r.pop&&r.chips===4,"the security window picks the men and the four sizes");
 await p.waitForTimeout(200);await shot("guard");
 /* 7. a strike on a guarded building */
 r=await p.evaluate(id=>{let rep=0,hit=0;const keep=strikeBack;for(let i=0;i<30;i++){G.v87.gd[id]={n:3,eq:4,d:0};const t={id:"tx87"+i,f:laGangs()[0],dist:G.own.find(o=>o.id===id).dist,own:id,strike:Math.floor(G.t),made:0};const d0=G.dirty;strikeBack(t,Math.floor(G.t));if((G.v87.gd[id]||{n:0}).n===3)rep++;else hit++;}
@@ -74,10 +74,10 @@ ok(r.rep>15&&r.hit>0,"guards drive off most strikes ("+r.rep+" held, "+r.hit+" g
 /* 8. GUARD ALL per city: priority, the bill, pay, stand down; other cities untouched */
 r=await p.evaluate(()=>{const lab=G.own.find(o=>o.k==="lab");const city=city87(lab.id);ACT87.guard(lab.id,1,0);ACT87.down("Los Angeles");
 	ACT87.pri("Los Angeles","stock");const P=plan87("Los Angeles",2),first=grp87(P.rows[0].bid);ACT87.pri("Los Angeles","fam");const P2=plan87("Los Angeles",2),f2=grp87(P2.rows[0].bid);
-	guardPop87("Los Angeles");const M=$("#modal"),pop=!!M.querySelector(".gc87p"),rows=M.querySelectorAll(".gr87").length;
+	guardPop87("Los Angeles");const M=$("#modal"),pop=!!M.querySelector(".gc87p"),rows=M.querySelectorAll(".g344:not(.gr87h)").length;
 	/* short of money: only the first buildings get guards */
 	const kc=G.cash,kb=G.bank,kd=G.dirty;G.cash=P2.rows[0].c+P2.rows[1].c+10;G.bank=0;G.dirty=0;const P3=plan87("Los Angeles",2);const okN=P3.rows.filter(x=>x.ok).length;G.cash=kc;G.bank=kb;G.dirty=kd;
-	M.querySelector("[data-py87]").click();const all=bldIn87("Los Angeles").every(b=>gd87(b).n===gSlots87(b));const lab1=gd87(lab.id).n;
+	const py=!!M.querySelector("[data-py87]");ACT87.all("Los Angeles",2);const all=py&&bldIn87("Los Angeles").every(b=>gd87(b).n>1);const lab1=gd87(lab.id).n;
 	ACT87.down("Los Angeles");const down=bldIn87("Los Angeles").every(b=>!gd87(b).n);return {city,first,f2,pop,rows,okN,all,lab1,down,lab2:gd87(lab.id).n,n:bldIn87("Los Angeles").length};});
 ok(r.first==="stock"&&r.f2==="fam","the city's priority decides the order (stock first → "+r.first+", family first → "+r.f2+")");
 ok(r.pop&&r.rows===r.n,"GUARD ALL shows the bill for every building in the city first ("+r.rows+")");

@@ -54,16 +54,17 @@ r=await p.evaluate(()=>{const m=document.querySelector("#modal .cw122p");return 
 await shot(p,'crew122');
 await p.evaluate(()=>back110());await p.waitForTimeout(500);
 r=await p.evaluate(()=>!!document.querySelector("#modal.on .pop.bf39b"));T(r,"BACK returns to the file");
-// the missing guard: the picker
-await p.evaluate(l=>open284(document.querySelector("#modal .pop.bf39b"),l),"Guards");await p.click('#modal .bxr39b .vac122[data-vac122]');await p.waitForTimeout(600);
-r=await p.evaluate(()=>({pk:!!document.querySelector("#modal [data-pk98]"),n:document.querySelectorAll("#modal [data-pk98]").length,title:(document.querySelector("#modal h3")||{}).textContent}));T(r.pk,"the guard picker opens "+JSON.stringify(r));
+// alert: MISSING + GO
+r=await p.evaluate(()=>{const x=needsAll64().find(z=>z.id==="n13:👥");return x?(x.it||[]).map(i=>i.s+" || "+((i.go||{}).txt||"")):null;});T(r&&/MISSING: 1 overseer, 1 bagger/.test(r[0]),"the alert says MISSING "+JSON.stringify(r));
+// the missing bagger: the picker (v344: guards stand in the security crew)
+const crew0=await p.evaluate(()=>v9Staff("own_h24").length);
+await p.evaluate(l=>open284(document.querySelector("#modal .pop.bf39b"),l),"Bagging crew");await p.click('#modal .bxr39b .vac122[data-vac122]');await p.waitForTimeout(600);
+r=await p.evaluate(()=>({pk:!!document.querySelector("#modal [data-pk98]"),n:document.querySelectorAll("#modal [data-pk98]").length,title:(document.querySelector("#modal h3")||{}).textContent}));T(r.pk,"the picker opens "+JSON.stringify(r));
 await shot(p,'pick122');
 /* v131: a simple seat opens on The Well when it holds someone for the seat (it depends on the seed) — the family stands under Everyone */
 await p.evaluate(()=>{const t=document.querySelector("#modal [data-t98='all']");if(t&&!t.classList.contains('on'))t.click();});await p.waitForTimeout(600);
 await p.evaluate(()=>{const r=[...document.querySelectorAll('#modal [data-pk98]')].find(x=>/Alessandro/.test((x.closest('[class*=rw98],.r98,div')||x).textContent)&&/PICK/.test(x.textContent))||[...document.querySelectorAll('#modal [data-pk98]')].find(x=>/^\s*PICK/.test(x.textContent));r.click();});await p.waitForTimeout(900);
-r=await p.evaluate(()=>({file:!!document.querySelector("#modal.on .pop.bf39b"),g:v9Staff("own_h24").filter(n=>v9RoleOf("own_h24",n)==="guard"),need:(document.querySelector("#modal .nd122")||{}).textContent,toast:document.querySelector("#toast").textContent.slice(-120)}));T(r.g.length===1&&r.file,"a guard is seated and the file is back "+JSON.stringify(r));
-// alert: MISSING + GO
-r=await p.evaluate(()=>{const x=needsAll64().find(z=>z.id==="n13:👥");return x?(x.it||[]).map(i=>i.s+" || "+((i.go||{}).txt||"")):null;});T(r&&/MISSING: 1 bagger/.test(r[0]),"the alert says MISSING "+JSON.stringify(r));
+r=await p.evaluate(()=>({file:!!document.querySelector("#modal.on .pop.bf39b"),g:v9Staff("own_h24"),need:(document.querySelector("#modal .nd122")||{}).textContent,toast:document.querySelector("#toast").textContent.slice(-120)}));T(r.g.length===crew0+1&&r.file,"a bagger is seated and the file is back "+JSON.stringify(r));
 await shot(p,'file3');
 });
 
@@ -238,13 +239,13 @@ await p.click('#v-crew .sob122 [data-sw122]');await p.waitForTimeout(600);
 T(/Capo California/.test(await p.evaluate(()=>(document.querySelector("#modal.on .pop")||{}).textContent||"")),"🪑 on the red state box opens the capo's picker");
 await clr();
 r=await p.evaluate(()=>{let j=G.v43c.capo.findIndex(s=>s.c==="California");if(j<0){G.v43c.capo.push({n:"",c:"California",d:-1e4});j=G.v43c.capo.length-1;}do43c("capo",j,"Made One");
- const o={on:Object.keys(LT_SYS).filter(k=>soWhere122(k).some(z=>soRuns122(k,z))).length},d0=G.dirty,l0=(G.lines||[]).length;G.stash.coke=30;for(let i=0;i<10;i++){G.t+=1;dayTick(Math.floor(G.t));}
+ const o={on:Object.keys(LT_SYS).filter(k=>soWhere122(k).some(z=>soRuns122(k,z))).length},d0=G.dirty,l0=(G.lines||[]).length;G.stash.coke=30;for(let i=0;i<3;i++)v10AddRecruit("Bag Test122"+i,"street",[3,3,3,3,null],["bagger","runner"],80,1500);/* v344: the guards of the other houses are gone, so give him people to place */o.sh=G.own.filter(soShort122).map(x=>x.id+" "+x.k+" "+JSON.stringify(miss122(x)));o.idle=G.crew.filter(n=>!G.crewState[n]).length;for(let i=0;i<10;i++){G.t+=1;dayTick(Math.floor(G.t));}
  o.washed=d0-G.dirty;o.lines=(G.lines||[]).length-l0;o.log=(G.ltlog||[]).map(e=>e.k+"|"+e.n+"|"+e.w+"|"+e.x);o.names=Object.keys(LT_SYS).map(k=>G.lt[k].n);o.needs=needs13().map(x=>x.ic+" "+x.t);
  o.corner=JSON.stringify(G.lines||[])+JSON.stringify((G.sc24||{}).crews||[]);o.w=JSON.stringify((G.ltm.wash||{}).w||{});o.sp=soSpent122("street","Los Angeles");return o;});
 T(r.on===3,"with a capo and a commander the three orders that are ON run (Scouting is OFF in Los Angeles): "+r.on);
 T(r.washed>0&&r.log.some(x=>/^wash\|Made One\|California\|washed/.test(x))&&/California/.test(r.w),"the Capo of California washed through California's fronts: "+r.w);
 T(r.lines>=1&&r.log.some(x=>/^street\|Cmd LA\|Los Angeles\|opened/.test(x))&&r.sp===0,"the Set Commander of Los Angeles opened a crew for the product left over in the stock, at no cost (v332)");
-T(r.log.some(x=>/^crews\|Cmd LA\|Los Angeles\|put/.test(x)),"… and filled the building crews of his city");
+T(r.log.some(x=>/^crews\|Cmd LA\|Los Angeles\|put/.test(x)),"… and filled the building crews of his city: "+JSON.stringify([r.sh,r.idle]));
 T(!r.log.some(x=>/^scout/.test(x)),"Scouting stayed off");
 T(r.names.every(n=>!n)&&!r.needs.some(x=>/^🎖️|^💊/.test(x)),"nobody is picked; no lieutenant alert, no line alert where a commander works");
 T(!/Cmd LA|Made One/.test(r.corner),"the commander and the capo are not put on a corner themselves");
@@ -335,7 +336,7 @@ let r=await p.evaluate(()=>{const m=document.querySelector("#modal"),P=m.querySe
   veh:[...P.querySelectorAll(".vh122")].map(e=>e.textContent.trim()),last:bx.length?bx[bx.length-1].textContent.trim():"",zones:[...P.querySelectorAll(".pz122")].map(z=>z.dataset.pz122),
   fit:P.getBoundingClientRect().bottom<=innerHeight+1&&P.scrollHeight-P.clientHeight<=2,need:(P.querySelector(".nd122")||{}).textContent,
   small:[...P.querySelectorAll("*")].filter(e=>e.children.length===0&&e.textContent.trim()&&e.offsetHeight&&!/^(sup|svg|text|tspan)$/i.test(e.tagName)&&!e.classList.contains("ii")&&parseFloat(getComputedStyle(e).fontSize)*z<11.9).map(e=>e.className+":"+e.textContent.trim().slice(0,20)).slice(0,5)};});
-T(r.rows.join("|")==="Upgrades|Crews|Bagging crew|Guards|Drivers|Parking","the rows: "+r.rows.join(" · "));
+T(r.rows.join("|")==="Upgrades|Crews|Bagging crew|Security crew|Drivers|Parking","the rows: "+r.rows.join(" · "));
 T(/HEAT THIS HOUSE MAKES/.test(r.ht)&&/a month/.test(r.tip)&&/selling on the corner/.test(r.tip),"the heat box and its list: "+r.tip.slice(0,120));
 T(r.veh.length>=3&&r.veh.every(v=>/\d+ kg/.test(v)&&/🔥/.test(v)),"every vehicle box shows kilos a trip and heat: "+r.veh[0]);
 T(r.zones.join()==="street,gar"&&/EMERGENCY/.test(r.last),"parking is one row: street, garage, EMERGENCY last");

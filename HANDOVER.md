@@ -1,10 +1,10 @@
-# Golden Globe — Handover (Session 124; **`main` holds v339, the work branch v343**)
+# Golden Globe — Handover (Session 125; **`main` holds v339, the work branch v344**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v343 (newest): the feast (people, a place, a day); no box is blown up to fill a window. v342: 100 options by job, rank and trait; the ranks of 52 offices corrected (`RK342`; prices read the old rank, `or342`). Next: his seats file in two sessions, v344 and v345 (`docs/SEATS_PLAN.md`; never its number 13: he fills the seats himself).** **v341: fear grows and fades, threats that give something, a romance only slows down.** **v340: one loyalty, one scale for every gift (`docs/GIFTS_PLAN.md`).** **v339: the path to the oath, SWEAR IN ALL, friends who help and ask, the night of San Sepolcro (15 July).** **v338: the blood oath for family and friends only; one job pop-up with the oath and the first kill; who kills = a drop-down.** **v337: Luis starts with Adri, Silk, Vic.** **v335: teams in the studios.** **v334: a quiet start** (`gg-qt334`). **v333: the game saves itself.** v327 to v336: `docs/BACKLOG.md`.
+**v344 (newest): seven chairs, a leader in every crew, one security crew a building, made men off the street, second jobs, MAKE RUNNER; activities at real prices. Next: v345, the kills (`docs/SEATS_PLAN.md`; never number 13 of his file).** **v343: the feast; no blown-up boxes. v342: 100 options; ranks of 52 offices (`RK342`, `or342`).** **v341: fear grows and fades, threats that give something, a romance only slows down.** **v340: one loyalty, one scale for every gift (`docs/GIFTS_PLAN.md`).** **v339: the path to the oath, SWEAR IN ALL, friends who help and ask, the night of San Sepolcro (15 July).** **v338: the blood oath for family and friends only; one job pop-up with the oath and the first kill; who kills = a drop-down.** **v337: Luis starts with Adri, Silk, Vic.** **v335: teams in the studios.** **v334: a quiet start** (`gg-qt334`). **v333: the game saves itself.** v327 to v336: `docs/BACKLOG.md`.
 
 **v323:** `docs/HANDOVER_ARCHIVE.md`. **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
 
@@ -40,11 +40,11 @@
 0. **Open with the three reminders** (golden rules 18, 27 and 36): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" Then the church (golden rule 36): "Shall we make a new church with a new family in an open city? Which city?" — first look in `docs/CHURCHES.md` and name two or three open cities.
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v344** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 125**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built; the action plan (`docs/ACTION_PLAN.md`) and the crime systems plan are built too. The next version is **v345** (wishes: end of `docs/BACKLOG.md`): a new block just before `boot();` at the end of the last game script. The next session note is **Session 126**. No poster waits; six farm towns need a map (Homestead, Guatemala City, Cusco, Cochabamba, Pedro Juan Caballero, Vancouver).
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **v341 to v343:** all numbers are [PROPOSED]. The two questions at the end of `docs/SEATS_PLAN.md`. Activities ask silly prices (espresso $500): change them?
+- [ ] **v341 to v344:** all numbers are [PROPOSED]. The upkeep of a building still holds $17,000 to $180,000 for alarms and night watch beside the new crew: take it out?
 - [ ] **v332:** affiliates who ride along still take kilos (`allies242`): ask him.
 - [ ] **v327:** big raids are open early: raise the targets?
 - [ ] **v323:** all numbers are [PROPOSED]: the ways and their prices, the plea, the trail of the payroll, old files.
@@ -121,7 +121,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the three reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs), List 3 (the experts) or List 4 (the stage: artists, hunters, managers, stars)? How many, and where?" (golden rule 27) and "Shall we make a new church with a new family in an open city? Which city?" (golden rule 36; the open cities stand in `docs/CHURCHES.md`)
 >
-> Golden Globe (Session 125). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The next version is v344. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 126). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The next version is v345. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
