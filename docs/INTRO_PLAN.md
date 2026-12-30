@@ -55,7 +55,7 @@ Add to the END of every prompt:
 ### Step 1: The First Score
 **Prompt:** A young man and two friends in a parked 2026 sedan at night in South Los Angeles, watching a loading door, a phone glowing on the dashboard.
 
-Four hundred dollars is all you have. The ovens are cold and the rent does not care. Your friends wait in the car with the engine off. Across the street a door is left open every night at the same hour. You have watched it long enough. Tonight you stop watching.
+Four hundred dollars is all you have. The ovens are cold and the rent does not care. Adri, Silk and Vic wait in the car with the engine off. Across the street a door is left open every night at the same hour. You have watched it long enough. Tonight you stop watching.
 
 ### Step 2: No Going Back
 **Prompt:** A crew in dark hoodies moving through a back alley at night toward a lit stash house, one carrying a duffel bag, a lookout on the corner with a phone.
@@ -130,7 +130,7 @@ A young man at a window of a dark upstairs room at night, three street corners v
 ## 7. How it was built (v321b), and where it differs from the brief
 - The cheapest car the game sells is $3,500, so the stock car costs that instead of $4,000. The guards cost what the game asks (about $1,900 to $2,400).
 - A job can fail: the chance stands on the button's row. Never the first job, never two in a row, nobody is hurt, only the price of the job is lost.
-- What a job does to gangs, police files and heat does not carry over into the game: the game starts clean. What stays is the money, the friends, the trap house, the guards, the bagging crew, the car, three corner crews and the weekly order.
+- What a job does to gangs, police files and heat does not carry over into the game: the game starts clean. What stays is the money, the friends (since v337 Adri, Silk and Vic, nobody else), the trap house, the guards, the bagging crew, the car, three corner crews and the weekly order.
 - SKIP THE INTRO was added (not in the brief). The chair can also be bought later, in the file of a shop or of the holding.
 - The money boxes INCOME, COSTS and TOTAL stand in every building file, not only in the three shops, so all files look the same.
 

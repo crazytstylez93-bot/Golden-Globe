@@ -581,3 +581,4 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 ## Wishes of 28 December 2026, in this order
 
 - **Waiting for him:** ~~203 portraits; do the uncles get higher skills~~ (both done: v321, v314); who gets which seat.
+- [x] **v337 (Session 124):** The mouse on "on a job", "hurt", "on vacation" and every other state, in any list, shows which job, where, with whom, back when; job, place, person and vacation are clickable; the card stays until a click elsewhere. A new game starts with Luis, Adri, Silk and Vic (runners of Bone 17), no unknown men, nobody joins by himself. A new trap house no longer takes the three for the bagging table. GO with an empty place opens the list for it. The People page no longer breaks when somebody is on vacation; faces fill their rings. The box beside the map is always there after loading a save (an old fault: about half the time it was not).
