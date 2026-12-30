@@ -1,6 +1,6 @@
 # People, church, fear and romance: the check and the plan
 
-Golden Globe · 30 December 2026 · measured on v340 · the two repairs in chapter 2 are built, nothing else is
+Golden Globe · 30 December 2026 · measured on v340 · the two repairs in chapter 2 are built, v341 (chapter 7) is built too
 
 # 1. The short answer
 
@@ -319,8 +319,10 @@ The Family Firewall stays: children are never touched, watched or used in any th
 
 > Build v341 from this document.
 
-# 8. Questions for you
+# 8. Your answers (30 December 2026)
 
-1. May fear fade by 1 a month? Without this, threats keep getting easier for ever.
-2. May a romance fail for good, or only slow down?
-3. Which ideas of chapter 4 do you *not* want?
+1. Fear may fade by 1 a month, and the size of the empire gives fear by itself.
+2. A romance never fails for good, it only slows down.
+3. All ideas of chapter 4 are accepted.
+
+**v341 is built.** Next: v342.

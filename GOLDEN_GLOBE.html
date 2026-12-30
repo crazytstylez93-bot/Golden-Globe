@@ -7066,7 +7066,7 @@ PAGES.rep=function(s){
 	let h=`<h2>Reputation</h2>`+subBar("rep");
 	if(s==="Standing by place"){const L=Object.entries(G.stand||{}).sort((a,b)=>b[1]-a[1]);return h+(L.length?T(["Place","Standing",""],L.map(([k,v])=>[esc(placeName(k)),`<div class="bar g" style="width:240px;display:inline-block;vertical-align:middle"><i style="width:${v}%"></i></div> ${Math.round(v)}`,k.startsWith("d:")?`<a class="lnk" data-dmap="${k.slice(2)}">📍</a>`:""])):lockbox("Nobody knows your name anywhere yet. Activities and projects build standing."));}
 	h+=`<div class="v10two">${repBar("Legal reputation",repLegal(),LEGAL_ST,"⚖️")}${repBar("Underworld reputation",repUnder(),UNDER_ST,"☠")}</div>`;
-	h+=`<h3 style="margin-top:12px">The five traits ${ii("The building blocks both reputations are made of. Many locks in the game ask for one of these (Respect for payroll ranks and wholesale, Image for veterans, Fear for defectors…).")}</h3><div class="v12traits">${[["fear","😨 Fear","Violence: kills, drive-bys, raids. Up on the street, down in the legal world."],["respect","🤝 Respect","Deals kept, goals reached, the people you command."],["honour","🕊️ Honour","Keeping your word, the Family Firewall, the Church."],["cred","🧢 Street cred","The corners, the lines, the nights out."],["image","📸 Public image","Virelli Cultural Holdings: fronts, charity, projects."]].map(([k,n,d])=>`<div class="card"><div class="v9bh"><b>${n} ${ii(d)}</b><b>${Math.round(G.rep[k])}</b></div><div class="bar g"><i style="width:${clamp(G.rep[k],0,100)}%"></i></div></div>`).join("")}</div>`;
+	h+=`<h3 style="margin-top:12px">The five traits ${ii("The building blocks both reputations are made of. Many locks in the game ask for one of these (Respect for payroll ranks and wholesale, Image for veterans, Fear for defectors…).")}</h3><div class="v12traits">${[["fear","😨 Fear","Violence: kills, drive-bys, raids. Up on the street, down in the legal world."],["respect","🤝 Respect","Deals kept, goals reached, the people you command."],["honour","🕊️ Honour","Keeping your word, the Family Firewall, the Church."],["cred","🧢 Street cred","The corners, the lines, the nights out."],["image","📸 Public image","Virelli Cultural Holdings: fronts, charity, projects."]].map(([k,n,d])=>`<div class="card"${k==="fear"?' data-fr341="1"':""}><div class="v9bh"><b>${n} ${ii(d)}</b><b>${Math.round(G.rep[k])}</b></div><div class="bar g"><i style="width:${clamp(G.rep[k],0,100)}%"></i></div></div>`).join("")}</div>`;
 	return h;
 };
 PAGE_BIND.rep=function(){v10Common("rep");};
@@ -14506,7 +14506,7 @@ const S40 = {
 	flip:{ic:"🔄",l:"Flip his crew",st:(n,W)=>W.riv?["g","Street Crews: buy or lean on his crew."]:G.crew.includes(n)?["x","Already ours.",""]:["x","He runs no corner.",""],go:(n,W)=>{G.ui.f39={g:W.riv.fac,d:W.riv.dist};manage("under","Street Crews");}},
 	ask:{ic:"🗂️",l:"Ask around · $2,500",st:(n,W)=>{const o=org40(n,W);if(!o)return ["x","No organisation behind them.",""];if(((G.v34||{}).xk||{})[o])return ["x","You know who runs it already.",""];return cash40(2500)?["g","Learn who runs their organisation."]:["r","$2,500 needed.",""];},go:(n,W)=>{ask34(org40(n,W));prof24(n);}},
 	org:{ic:"📂",l:"Their organisation",st:(n,W)=>org40(n,W)?["g","Open the file: allies, enemies, ranks."]:["x","No organisation behind them.",""],go:(n,W)=>{keep40(n);org34(org40(n,W));}},
-	threaten:{ic:"😠",l:"Threaten",st:n=>wt40(n,"threaten")||["g","Fear +1; their trust −8; their organisation −3."],go:(n,W)=>{setCd40(n,"threaten",30);addTrust32(n,-8);G.rep.fear=(G.rep.fear||0)+1;const o=org40(n,W);if(o&&FAC[o])addRel(o,-3);G.v40.rp[n]=(G.v40.rp[n]||0)-2;say40(n,"😠 The message is delivered. Fear +1.");prof24(n);}},
+	threaten:{ic:"😠",l:"Threaten",st:n=>can341(n)?["g","Choose how, who goes and what you want."]:["x","Not for this person.",""],go:n=>{keep40(n);threat269(n);}},
 	abduct:{ic:"🚐",l:"Abduct",st:(n,W)=>W.riv?["g","Pick how, where and the team."]:["x","Only a known rival member.",""],go:(n,W)=>{keep40(n);hit25(n,"abduct",W);}},
 	kill:{ic:"🗡️",l:"Kill attempt",st:(n,W)=>W.riv?["g","Pick how, where and the team."]:["x","Only a known rival member.",""],go:(n,W)=>{keep40(n);hit25(n,"kill",W);}},
 	appoint:{ic:"🎖️",l:"Appoint",st:(n,W,K)=>K==="ours"&&(W.crew||(G.made||{})[n]||W.fam)?["g","A seat in Bone 17, La Cattedrale or a holding."]:["r","Only our own people hold our seats.","Talk them into the business first."],go:n=>{keep40(n);appoint24(n);}},
@@ -23061,7 +23061,7 @@ extPage26("crew","Hearts",heartsPage81,bind44);
 {const _b=ORIG26.bind.crew;ORIG26.bind.crew=function(s){const r=_b?_b.apply(this,arguments):undefined;try{if(s==="Hearts"){const v=$("#v-crew");prof24Scan&&prof24Scan(v);}}catch(e){}return r;};}
 TUTOR["crew|Family"]+=" HEARTS: ☰ Everything shows six lanes — weddings ahead, seeing each other, married, like each other, can't stand each other, born under the dice. Every pair is one small box: two faces, between them the one fact that matters (the wedding day, since when, the feeling from −100 to +100), and a ring, heart or spark in the corner; red boxes are pairs that have turned sour. A lane shows what fits and ends in ＋ n; the lane's name or the ＋ opens its full table (the buttons above do the same).";
 
-const DON81=[["🚫","Nothing",0],["🪙","A few coins",50],["✉️","An envelope",250],["🕯️","A generous hand",1000],["⛪","A benefactor",5000],["👑","Patron of the parish",20000]];
+const DON81=[["🚫","Nothing",0],["🪙","A few coins",10],["✉️","An envelope",100],["🕯️","A generous hand",1000],["⛪","A benefactor",5000],["👑","Patron of the parish",20000]];
 const DFX81=[{},{nonna:1},{nonna:1,L:1},{nonna:1,L:1,heat:1,fam:1},{nonna:1,L:2,heat:2,fam:1},{nonna:1,L:3,heat:3,fam:1}];
 const MS81=[
 	["w1","w",4,"📿","A month of Sundays","Nonna trust +2",{nonna:2}],
@@ -50032,9 +50032,9 @@ const ACT269={
 	envelope(id){approach(id);save();}};
 function do269(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act269",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT269[k];if(f)return f(...a);}
 CMDS.act269=(k,...a)=>{const f=ACT269[k]||({gift1:gift269,dine1:dine269,win1:win269})[k];if(f)f(...a);};
-function tcost269(b,o){return Math.round(V269.thr.cost*b.rk*(T269.get(o)||T269.get("door"))[3]);}
-function tch269(b,o){const T=V269.thr;return Math.round(clamp(T.base-T.rk*b.rk+(T269.get(o)||T269.get("door"))[4]+Math.min(T.fmax,(G.rep.fear||0)/T.fear)+T.mat*Math.min(T.mmax,matW41(b)),5,90));}
-function tst269(b,o){const R=rec269(b);if(R.th>G.t)return ["x","They are scared until "+fmtDate(R.th,1)+"."];if(R.tc>G.t)return ["r","On guard until "+fmtDate(R.tc,1)+"."];const c=tcost269(b,o);return cash40(c)?["g",""]:["r",money(c)+" needed."];}
+function tcost269(b,o){const p=V341.pr[o]||V341.pr.door,v=p[0]+(p[1]-p[0])*(clamp(b.rk,1,6)-1)/5;return Math.round(v/(v>=200?50:10))*(v>=200?50:10);}
+function tch269(b,o,w){const T=V269.thr,t=T269.get(o)||T269.get("door");return Math.round(clamp(T.base-T.rk*b.rk+t[4]+Math.min(T.fmax,fcity341(city341(b.n))/T.fear)+(b.pz?0:T.mat*Math.min(T.mmax,matW41(b)))+score341(w)+nerve341(b.n),5,90));}
+function tst269(b,o){const R=rec341(b),E=em341(b.n);if(R.th>G.t)return ["x","They are scared until "+fmtDate(R.th,1)+"."];if(R.tc>G.t&&!(E&&V341.lv[o]>E.l))return ["r",E?"Only a harder way helps now.":"On guard until "+fmtDate(R.tc,1)+"."];const c=tcost269(b,o);return !c||cash40(c)?["g",""]:["r",money(c)+" needed."];}
 {const _a=approach;approach=function(id){const b=bb41(id),was=onPay(id),v=b?rec269(b).v:0;const r=_a.apply(this,arguments);try{if(b&&!was&&onPay(id)){const to=Math.max(v,Math.min(V269.cap.pay,v+V269.start));if(b.arr)arrP22(id).loy=to;setLo269(b,to);}}catch(e){console.warn("v269 pay",e);}return r;};}
 {const _g=goLev42;goLev42=function(kind,id){const b=bb41(id),n=b&&b.n,cid=arguments[2],M0=b?lev42(n,b):[],o0=b?rel313(n):0,l0=b?lo269(b):0,m0=clean()+G.dirty;const r=_g.apply(this,arguments);try{if(!b)return r;const c=bb41(id),M1=c&&c.n===n?lev42(n,c):[],used=M0.filter(f=>!M1.some(x=>x.id===f.id)),paid=Math.max(0,m0-clean()-G.dirty);if(!paid&&!used.length&&c&&c.n===n&&rel313(n)===o0&&lo269(b)===l0)return r;const C=(kind==="bm"?BMC41:FRC41).find(x=>x.id===cid)||{ic:"🗂️",n:""},no=!!(G.honest||{})[id]||!!BMF340,done=()=>{used.forEach(f=>w269(n,"mat","📂 Used: "+f.txt,0,0,0));w269(n,"prs",`${C.ic} ${kind==="bm"?"Blackmail":"Framed"}: ${C.n}, ${no?"it failed":"it worked"}`,paid,rel313(n)-o0,(c&&c.n===n?lo269(c):l0)-l0,no);};if(!c||kind!=="bm"||c.n!==n){done();return r;}const X=V269.bm[cid];
 	if((G.honest||{})[id])addRel313(n,V269.bmBad);else if(X&&onPay(id)){setLo269(c,Math.max(X[0],lo269(c)));addRel313(n,X[1]);}done();}catch(e){console.warn("v269 blackmail",e);}return r;};}
@@ -50081,11 +50081,11 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 	if(d.gv269){const q=d.gv269.split("|");do269("gift",q[0],q[1],purse270());redo269();}else if(d.dv269){const q=d.dv269.split("|");do269("dinner",q[0],q[1]);redo269();}
 	else if(d.led269){const p=$("#modal .pop.pf40");if(p&&p.dataset.n40)keep40(p.dataset.n40);led269(d.led269);}else if(d.g269){const q=d.g269.split("|"),p=$("#modal .pop.pf40");if(p&&p.dataset.n40)keep40(p.dataset.n40);open269(q[0],q[1]);}else if(d.bv269){const q=d.bv269.split("|");do269("money",q[0],q[1]);redo269();}else if(d.k269){const q=d.k269.split("|");k269(q[0],q[1]);}else if(d.win269)MAPWIN?do269("win1",d.win269):win269(d.win269);else if(d.dn269)dine269(d.dn269);else if(d.gi269)gift269(d.gi269);
 	else if(d.mt269){payAny(100);book14("acts",100);G.met[d.mt269]=1;give340(d.mt269,x340(d.mt269,"meet"));toast("🤝 Drinks with "+short22(d.mt269)+".");redo269();}
-	else if(d.ev269){do269("envelope",d.ev269);redo269();}else if(d.of269){dropPay(d.of269);redo269();}else if(d.th269){{const q=d.th269.split("|");do269("threat",q[0],q[1]);}redo269();}else if(d.bw269)bmPop41(d.bw269);else if(d.dg269)srchPop41({b:d.dg269});});
+	else if(d.ev269){do269("envelope",d.ev269);redo269();}else if(d.of269){dropPay(d.of269);redo269();}else if(d.th269){{const q=d.th269.split("|");do269("threat",q[0],q[1],wgo341(q[0]));}redo269();}else if(d.bw269)bmPop41(d.bw269);else if(d.dg269)srchPop41({b:d.dg269});});
 function dl269(n,o,x,k,mo){const r=real269(n,x),X=who269(n),z=sz340(n,x);return {ic:o[1],kick:k,title:short22(n),who:o[2],lines:[[o[2],o[3]]],pay:o[3],tiles:[["♥ Opinion",sg269(X.o)+" → "+sg269(r[0])],["⚜️ Loyalty",Math.round(X.l)+" → "+Math.round(r[1])+(r[2]<100?" (max "+r[2]+")":"")]].concat(z?[["🤝 They owe you",SZ207[z][1]]]:[]),ok:k==="DINNER"?"BOOK THE TABLE":mo?"PAY":"GIVE IT"};}
 function de269(b){const p=bprice(b),v=Math.round(lo269(b)),to=Math.max(v,Math.min(V269.cap.pay,v+V269.start)),kn=G.v41.kn[k41(b)];return {ic:"💼",kick:"PAYROLL",title:b.n,who:b.t+(b.place?" · "+b.place:""),lines:[["The first envelope",p]],pay:p,tiles:[["Every month","−"+money(p)],["You get",effTxt(b)],["⚜️ Loyalty",v+" → "+to+" (max "+V269.cap.pay+")"],["Talks, a month",pct269(Math.max(0,(V269.cap.gift-to)*V269.risk))],["Takes money",kn?(buy41(b)?"yes":"no"):"not known"]],ok:"SEND THE ENVELOPE"};}
 DEAL72.push(["[data-gv269]",b=>{const q=b.dataset.gv269.split("|"),g=G269.get(q[1]);if(!g||no269(q[0],"gift",q[1])[0]!=="g"||!rich270(g[3],purse270()))return null;const D=dl269(q[0],g,gain269(q[0],q[1]),"A GIFT"),dy=purse270(),T=dt270(q[0],g[3],gv270(g[3],V270.gift)*(dy?V270.dirty:1),dy);D.tiles.push(...(off269(q[0])?T:T.slice(0,1)));return D;}],["[data-dv269]",b=>{const q=b.dataset.dv269.split("|"),g=DIN269.find(x=>x[0]===q[1]);return g&&no269(q[0],"dinner")[0]==="g"?dl269(q[0],g,dgain269(q[0],q[1]),"DINNER"):null;}],
-	["[data-th269]",b=>{const q=b.dataset.th269.split("|"),x=bb41(q[0]),t=T269.get(q[1]),c=tcost269(x,q[1]),v=Math.round(lo269(x));return tst269(x,q[1])[0]!=="g"?null:{ic:t[1],kick:"A THREAT",title:x.n,who:x.t+" · "+x.place,lines:[[t[2],c]],pay:c,tiles:[["Chance",tch269(x,q[1])+"%"],["⚜️ Loyalty",v+" → "+Math.max(v,Math.min(V269.cap.fear,Math.max(t[6],v+t[5])))],["♥ Opinion",sg269(t[7])],["Lasts",t[10]+" days"],["If it fails","federal heat +"+t[9]*x.rk]],ok:"DO IT"};}],
+	["[data-th269]",b=>{const q=b.dataset.th269.split("|"),x=th341(q[0]),o=T269.get(q[1]),c=tcost269(x,q[1]),w=wgo341(q[0]),z=x.pz,v=z?0:Math.round(lo269(x));return !c||tst269(x,q[1])[0]!=="g"?null:{ic:o[1],kick:"A THREAT",title:x.n,who:z?sub269(x.n):x.t+" · "+x.place,lines:[[o[2],c]],pay:c,tiles:[["Chance",tch269(x,q[1],w)+"%"],["Who goes",short22(w)],z?["🎯 It works","you choose what you want"]:["⚜️ Loyalty",v+" → "+Math.max(v,Math.min(V269.cap.fear,Math.max(o[6],v+o[5])))],["♥ Opinion",sg269(op341(o[7],w))],["Lasts",o[10]+" days"],["If it fails",z?"♥ "+sg269(op341(o[8],w)):"federal heat +"+o[9]*x.rk]],ok:"DO IT"};}],
 	["[data-bv269]",b=>{const q=b.dataset.bv269.split("|"),m=row340(q[0],q[1]),n=q[0],o=off269(n);if(!m||nom269(n)[0]!=="g")return null;const D=dl269(n,[m[0],m[1],m[2],mprice269(n,q[1])],mgain269(n,q[1]),"A BRIBE",1);if(o)D.tiles.push(["Takes money",G.v41.kn[k41(o)]?"yes":"not known"]);return D;}],
 	["[data-k269]",b=>{const q=b.dataset.k269.split("|"),X=kinfo269(q[0],q[1]);if(!X||X.s[0]!=="g"||!X.c)return null;return {ic:X.ic,kick:"SOCIAL",title:short22(q[0]),who:X.l,lines:[[X.l,X.c]],pay:X.c,tiles:X.fx.map(t=>{const m=/^(\S+) (.*)$/.exec(t);return [m[1]+(m[1]==="♥"?" Opinion":m[1]==="⚜️"?" Loyalty":m[1]==="⚖️"?" Legal name":""),m[2]];}),ok:"PAY"};}],
 	["[data-ev269],[data-b41^='appr|'],[data-a34^='appr|'],[data-ap91]",b=>{if(b.classList.contains("r"))return null;const id=b.dataset.ev269||b.dataset.ap91||(b.dataset.b41||b.dataset.a34).split("|")[1],x=bb41(id);return !x||onPay(id)||bribeNeed(x).length?null:de269(x);}]);
@@ -50150,13 +50150,13 @@ function nom269(n){const X=who269(n),b=off269(n);if(n==="Luis Virelli"||X.K==="m
 ACT269.money=function(n,id){const s=nom269(n),m=row340(n,id);if(s[0]!=="g"||!m){toast(s[1]);return;}const c=mprice269(n,id),b=off269(n);if(!cash40(c)){toast(money(c)+" needed.");return;}
 	if(b&&!buy41(b)){G.v41.kn[k41(b)]=1;addRel313(n,-10);w269(n,"pay",m[1]+" "+m[2]+": refused",0,-10,0,1);toast("🚫 "+short22(n)+" does not take money. ♥ −10");save();return;}
 	const x=mgain269(n,id);payAny(c);book14("acts",c);if(b)G.v41.kn[k41(b)]=1;give340(n,x);mark340(n,id);paid340(n,id);setCd40(n,"cash269",14);w269(n,"pay",m[1]+" "+m[2],c,x.o,x.l);if(b)ent270(n,"cash",m[1],m[2],c,1,14,gv270(c,V270.cash),id);say40(n,`${m[1]} ${m[2]}: ${res340(x)}.`);toast(`${m[1]} ${short22(n)}: ${res340(x)}`);save();};
-function kinfo269(n,k){const W=who24(n),K=kind40(n,W),A=S40[k];if(!A||k==="threaten"&&off269(n))return null;const s=st40(n,k,W,K),m=/^(.*?) · (\$[\d,.KM]+)$/.exec(A.l),S=k.startsWith("s53_")?SOC53[k.slice(4)]:null;return {s,ic:A.ic,l:m?m[1]:A.l,c:m?+m[2].replace(/[$,]/g,""):k==="bonus"?bonus40(n):k==="famhelp"?V40.famHelp:0,fx:S&&!S.g?[`♥ ${sg269(S.op)}`,`⚜️ ${sg269(S.ly)}`]:(fx340(n,k)||FX269[k]||"").split(" · ").filter(Boolean)};}
+function kinfo269(n,k){const W=who24(n),K=kind40(n,W),A=S40[k];if(!A||k==="threaten")return null;const s=st40(n,k,W,K),m=/^(.*?) · (\$[\d,.KM]+)$/.exec(A.l),S=k.startsWith("s53_")?SOC53[k.slice(4)]:null;return {s,ic:A.ic,l:m?m[1]:A.l,c:m?+m[2].replace(/[$,]/g,""):k==="bonus"?bonus40(n):k==="famhelp"?V40.famHelp:0,fx:S&&!S.g?[`♥ ${sg269(S.op)}`,`⚜️ ${sg269(S.ly)}`]:(fx340(n,k)||FX269[k]||"").split(" · ").filter(Boolean)};}
 function kcard269(n,k){const X=kinfo269(n,k);if(!X||X.s[0]==="x")return "";const g=X.s[0]==="g",w=X.s[1]+(X.s[2]?" "+X.s[2]:"");return `<div class="gc269" data-tip="${esc("“"+(FL269[k]||"")+"”"+(g?"":"\n"+w))}"><i>${X.ic}</i><b>${esc(X.l)}</b><div class="pl269">${X.fx.map(t=>`<span>${t}</span>`).join("")}</div><button class="buy ${g?"g":"r no282"}" data-k269="${esc(n+"|"+k)}"${g?"":` disabled data-tip="${esc(w)}"`}>${X.c?money(X.c):"DO IT"}</button></div>`;}
 function mcard269(n,id,no){const m=row340(n,id);return gcard269(n,[id,m[1],m[2],mprice269(n,id)],mgain269(n,id),"bv",no);}
 function dostat269(n,g){const b=off269(n),W=who24(n),K=kind40(n,W);if(g==="black")return b?["g","What we have on them, and what we do with it."]:["x",""];
-	const own=g==="gift"||g==="dinner"?no269(n,g):g==="bribe"?nom269(n):g==="threat"&&b?["g",""]:["x",""],L=[own,...DO269[g].k.map(k=>st40(n,k,W,K))];if(g==="bribe"&&b)L.push(["g",""]);const s=L.find(x=>x[0]==="g")||L.find(x=>x[0]==="r");return s?[s[0],s[0]==="g"?"":s[1]+(s[2]?" "+s[2]:"")]:["x",""];}
+	const own=g==="gift"||g==="dinner"?no269(n,g):g==="bribe"?nom269(n):g==="threat"&&(b||can341(n))?["g",""]:["x",""],L=[own,...DO269[g].k.map(k=>st40(n,k,W,K))];if(g==="bribe"&&b)L.push(["g",""]);const s=L.find(x=>x[0]==="g")||L.find(x=>x[0]==="r");return s?[s[0],s[0]==="g"?"":s[1]+(s[2]?" "+s[2]:"")]:["x",""];}
 function dofx269(n,g){const b=off269(n),mx=(L,k)=>Math.max(0,...L.map(x=>x[k])),F=DO269[g].k.map(k=>k.startsWith("s53_")&&st40(n,k,who24(n),kind40(n,who24(n)))[0]!=="x"?x340(n,k)||{o:SOC53[k.slice(4)].op,l:SOC53[k.slice(4)].ly}:null).filter(Boolean);
-	if(g==="black")return "📂 "+Math.round(matW41(b)*10)/10+" · ⚜️ to "+V269.bm.mole[0];if(g==="threat")return b?"⚜️ to "+V269.cap.fear+" · "+Math.max(...THR269.map(t=>tch269(b,t[0])))+"%":F.length?`♥ to ${sg269(Math.min(...F.map(x=>x.o)))}`:DO269.threat.k.map(k=>kinfo269(n,k)).filter(x=>x&&x.s[0]!=="x"&&x.fx.length).map(x=>x.fx.join(" · "))[0]||"";
+	if(g==="black")return "📂 "+Math.round(matW41(b)*10)/10+" · ⚜️ to "+V269.bm.mole[0];if(g==="threat")return b?"⚜️ to "+V269.cap.fear+" · "+Math.max(...THR269.map(t=>tch269(b,t[0])))+"%":can341(n)?"🎯 to "+Math.max(...ways341(n).map(t=>tch269(th341("@"+n),t[0],goes341(n))))+"%":F.length?`♥ to ${sg269(Math.min(...F.map(x=>x.o)))}`:DO269.threat.k.map(k=>kinfo269(n,k)).filter(x=>x&&x.s[0]!=="x"&&x.fx.length).map(x=>x.fx.join(" · "))[0]||"";
 	const L=g==="gift"?fav269(n).g.map(i=>gain269(n,i)):g==="dinner"?[...DIN269.map(d=>dgain269(n,d[0])),...F]:g==="bribe"?[...rows340(n).map(m=>mgain269(n,m[0])),...F]:F;return `♥ to +${mx(L,"o")} · ⚜️ to +${mx(L,"l")}`;}
 function door269(n,g){const D=DO269[g],s=dostat269(n,g);if(s[0]==="x")return "";const f=FL269[g==="threat"?"threaten":g==="black"?"blackmail":g];return `<button class="sa40 fx dr269 ${s[0]}" data-g269="${esc(n+"|"+g)}" data-door269="${g}" data-tip="${esc("“"+f+"”"+(s[1]?"\n"+s[1]:""))}"><i>${D.ic}</i><span>${D.l}</span><em class="fx269">${dofx269(n,g)}</em><em class="pr269">›</em></button>`;}
 function up269(){const p=$("#modal .pop.pf40"),w=p&&p.querySelector(".gw53"),n=p&&p.dataset.n40;if(!w||!n)return;const minor=kind40(n,who24(n))==="minor",q=k=>w.querySelector(`.sa40[data-a40="${k}"]`),box=(c,t)=>{let d=w.querySelector(".gs53."+c);if(!d){d=document.createElement("div");d.className="gs53 "+c;d.innerHTML=`<h5>${t} <small></small></h5><div class="sas40 g53"></div>`;c==="good"?w.prepend(d):w.insertBefore(d,w.querySelector(".gs53.biz"));}return d.querySelector(".sas40");};
@@ -50173,8 +50173,11 @@ function talk269(n){win2269(n,"talk",{top:off269(n)?gcap269(off269(n)):0,tip:"Wo
 function bribe269(n){const b=off269(n),s=nom269(n),no=s[0]==="g"?"":s[1]+(s[2]?" "+s[2]:""),on=b&&onPay(b.id),un=b&&!G.v41.kn[k41(b)];let mo="";if(b){const pr=bprice(b),v=Math.round(lo269(b)),to=Math.max(v,Math.min(V269.cap.pay,v+V269.start)),A=bribeNeed(b),hn=(G.honest||{})[b.id]||!un&&!buy41(b),why=hn?"They will not take money.":A.length?"Needs "+A.join(", ")+".":cash40(pr)?"":"Not enough money.";
 		mo=`<div class="mo2269 ${on?"on":""}" data-tip="${esc("“"+FG269.month+"”")}"><i>💼</i><div><b>${on?"On the payroll":"Every month"}</b><span>🛡️ ${esc(effTxt(b))}</span></div><div><u>⚜️ LOYALTY</u><strong>${on?v:v+" → "+to}</strong></div><div data-tip="The chance each month that they talk. At loyalty ${V269.cap.gift} it is gone."><u>🗣️ TALKS</u><strong>${pct269(on?talks269(b):Math.max(0,(V269.cap.gift-to)*V269.risk))}</strong></div>${on?`<button class="buy r" data-of269="${b.id}">STOP PAYING</button>`:`<button class="buy ${why?"r no282":"g"}" data-ev269="${b.id}"${why?` disabled data-tip="${esc(why)}"`:""}>${money(pr)} A MONTH</button>`}</div>`;}
 	win2269(n,"bribe",{tip:"Everything that is money. Money alone never brings loyalty over "+V269.cap.pay+", and rank 4 and higher take none from a stranger. Green is what they need most.",bar:(b?`<span class="ok269">💼 Takes money: ${un?"not known yet":buy41(b)?"yes":"no"}</span>`:"")+(no?`<span class="no269">⏳ ${esc(no)}</span>`:""),body:mo+`<div class="gg269 q">${rows340(n).map(m=>mcard269(n,m[0],no)).join("")}${DO269.bribe.k.map(k=>kcard269(n,k)).join("")}</div>`});}
-function threat269(n){const b=off269(n),R=b&&rec269(b),s=b&&tst269(b),v=b?Math.round(lo269(b)):0;win2269(n,"threat",{top:b?V269.cap.fear:0,tip:"The higher the rank, the harder. Every point of material adds "+V269.thr.mat+"% and is not used up; our Fear counts too.",bar:b?`<span class="ok269">📂 Material ${matW41(b)}</span><span class="ok269">😨 Fear ${Math.round(G.rep.fear||0)}</span>${s[0]!=="g"&&(R.th>G.t||R.tc>G.t)?`<span class="no269">⏳ ${esc(s[1])}</span>`:""}`:"",
-	body:(b?`<div class="ww269 t">${THR269.map(t=>{const c=tcost269(b,t[0]),x=tst269(b,t[0]);return `<div class="wc269 red" data-tip="${esc("“"+FG269[t[0]]+"”")}"><i>${t[1]}</i><b>${t[2]}</b><em>${R.th>G.t?"SCARED":tch269(b,t[0])+"%"}</em><ul><li>⚜️ ${v} → ${Math.max(v,Math.min(V269.cap.fear,Math.max(t[6],v+t[5])))}</li><li>♥ ${sg269(t[7])}</li><li>⏳ ${t[10]} days</li>${!onPay(b.id)&&V269.need[b.rk]?"<li>💼 Opens the envelope</li>":""}<li><span class="bad">Fails: ♥ ${sg269(t[8])} · 🦅 +${t[9]*b.rk}${onPay(b.id)?" · 💼 leaves":""}${b.rk>=4?" · 📂 a case":""}</span></li></ul><button class="buy ${x[0]==="g"?"g":"r no282"}" data-th269="${b.id}|${t[0]}"${x[0]==="g"?"":` disabled data-tip="${esc(x[1])}"`}>${money(c)}</button></div>`;}).join("")}</div>`:"")+kgrid269(n,"threat")});}
+function threat269(n){const b=off269(n),ot=b||(can341(n)?th341("@"+n):null);if(!ot){win2269(n,"threat",{tip:"",body:kgrid269(n,"threat")});return;}
+	const R=rec341(ot),w=goes341(n),E=em341(n),L=free341(),v=b?Math.round(lo269(b)):0,wi=v341Fix().w[n]&&wants341(n).length,busy=R.th>G.t||R.tc>G.t;
+	win2269(n,"threat",{w:2100,top:b?V269.cap.fear:0,tip:"The higher they stand, the harder. Our Fear in their city, who goes and what they are like count too"+(b?"; every point of material adds "+V269.thr.mat+"%":"")+". When it works, you choose what you want.",
+		bar:`<button class="btn fb341" data-fr341="1">😨 Fear ${fcity341(city341(n))}</button>${b?`<span class="ok269">📂 Material ${matW41(b)}</span>`:""}<label class="wl341">WHO GOES <select data-wg341="${esc(n)}">${L.map(x=>`<option value="${esc(x[0])}"${x[0]===w?" selected":""}>${esc(short22(x[0]))} · ${sg269(x[1])}%</option>`).join("")}</select></label>${wi?`<button class="btn gold" data-ws341="${esc(n)}">🎯 WHAT DO YOU WANT?</button>`:""}${E?`<span class="no269" data-tip="They laughed at us. A harder way still counts; without it Fear drops by ${V341.emF}.">😤 HARDER BY ${fmtDate(E.d,1)}</span>`:busy?`<span class="no269">⏳ ${esc(tst269(ot,"word")[1])}</span>`:""}`,
+		body:`<div class="ww269 t t341">${ways341(n).map(t=>{const c=tcost269(ot,t[0]),x=tst269(ot,t[0]),lv=V341.lv[t[0]];return `<div class="wc269 red" data-tip="${esc("“"+FG269[t[0]]+"”")}"><i>${t[1]}</i><b>${t[2]}</b><em>${R.th>G.t?"SCARED":tch269(ot,t[0],w)+"%"}</em><ul>${b?`<li>⚜️ ${v} → ${Math.max(v,Math.min(V269.cap.fear,Math.max(t[6],v+t[5])))}</li>`:`<li>💵 to ${money(Math.max(50,Math.round(Math.min(V341.takeMax,inc340(n)*V341.take[lv])/50)*50))}</li>`}<li>♥ ${sg269(op341(t[7],w))}</li><li>⏳ ${t[10]} days</li>${b&&!onPay(b.id)&&V269.need[b.rk]?"<li>💼 Opens the envelope</li>":`<li>😨 +${V341.fear[lv]}</li>`}<li><span class="bad">Fails: ♥ ${sg269(op341(t[8],w))}${b?` · 🦅 +${t[9]*b.rk}${onPay(b.id)?" · 💼 leaves":""}${b.rk>=4?" · 📂 a case":""}`:V341.case[lv]?` · 📂 ${Math.round(V341.case[lv]*100)}%`:""}</span></li></ul><button class="buy ${x[0]==="g"?"g":"r no282"}" data-th269="${esc(ot.id)}|${t[0]}"${x[0]==="g"?"":` disabled data-tip="${esc(x[1])}"`}>${c?money(c):"FREE"}</button></div>`;}).join("")}</div>`+kgrid269(n,"threat")});}
 function k269(n,k){const g=Object.keys(DO269).find(x=>DO269[x].k.includes(k)||x===k);do40("soc",n,k);const m=$("#modal"),p=m.querySelector(".pop");if(k==="talk"&&S40.talk||m.classList.contains("on")&&p&&(p.classList.contains("pf40")||p.classList.contains("w269")))open269(n,g);}
 const WGET269={quiet:"💵 half price",env:"💵 a quarter of the price",resign:"🪑 the next man in rank",mole:`💵 free · 📂 cases −${V41.moleCut} a month`};
 {const _c=cards42;cards42=function(kind,id){const r=_c.apply(this,arguments);try{const b=bb41(id),m=$("#modal"),box=m.querySelector(kind==="bm"?".bm41:not(.fr41) .ch41":".fr41 .ch41");if(!box)return r;const L=kind==="bm"?BMC41:FRC41;
@@ -51128,7 +51131,7 @@ const DO282={
 function do282(t){const s=sec69(t),a=String(s||"").split(":").pop(),b=G.ui.sub[t];return DO282[t+"|"+a]||DO282[(String(s||"").includes(":")?String(s).split(":")[0]:t)+"|"+a]||DO282[t+"|"+b]||"";}
 {const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);if(!MAPWIN&&G)try{const x=do282(t),v=document.querySelector("#v-"+t),h=v&&v.querySelector("h2");if(x&&h){let i=h.querySelector(".ii.tut")||h.querySelector(".ii");if(!i){h.insertAdjacentHTML("beforeend",ii(""));i=h.querySelector(".ii");}i.classList.add("tut");i.dataset.tip=x;}}catch(e){console.warn("v282",e);}return r;};}
 {const _f=full53;full53=function(sc){const r=_f.apply(this,arguments);try{const p=document.querySelector("#modal.on .bd53");if(p&&String(sc).indexOf("name|")===0){p.querySelectorAll(".tr67").forEach(x=>x.remove());p.insertAdjacentHTML("afterbegin",traits282());}}catch(e){console.warn("v282",e);}return r;};}
-function traits282(){return `<div class="tr282"><h4>The five traits</h4><div>${[["fear","😨","Fear","Kills, drive-bys and raids raise it."],["respect","🎩","Respect","Deals kept, goals reached and the people you lead raise it."],["honour","🤝","Honour","Keeping your word and the church raise it."],["cred","🔥","Street Cred","Corners, lines and nights out raise it."],["image","📸","Public Image","Fronts, charity and projects raise it."]].map(([k,i,n,d])=>`<span data-tip="${esc(d)}">${i} ${n} <b>${Math.round(tr107(k))}</b><i><u style="transform:scaleX(${clamp(tr107(k),0,100)/100})"></u></i></span>`).join("")}</div></div>`;}
+function traits282(){return `<div class="tr282"><h4>The five traits</h4><div>${[["fear","😨","Fear","Kills, drive-bys and raids raise it."],["respect","🎩","Respect","Deals kept, goals reached and the people you lead raise it."],["honour","🤝","Honour","Keeping your word and the church raise it."],["cred","🔥","Street Cred","Corners, lines and nights out raise it."],["image","📸","Public Image","Fronts, charity and projects raise it."]].map(([k,i,n,d])=>`<span${k==="fear"?' data-fr341="1"':""} data-tip="${esc(k==="fear"?stn341()+". It grows with us and fades by itself, 1 a month. Click for the steps.":d)}">${i} ${n} <b>${Math.round(tr107(k))}</b><i><u style="transform:scaleX(${clamp(tr107(k),0,100)/100})"></u></i></span>`).join("")}</div></div>`;}
 function lv282(){const C=((G.sc24&&G.sc24.crews)||[]).slice().sort((a,b)=>b.xp-a.xp);pop62("lv282",{ic:"🧗",kick:"BONE 17",title:"Crew levels",w:1100,body:`<div class="lv282">${LVL24.map((xp,i)=>`<div class="card"><b>${"⭐".repeat(i+1)} Level ${i+1}</b><span>${xp?num(xp)+" good weeks":"the start"}</span><em>+${Math.round(LVLB24[i]*100)}% income</em><strong>${C.filter(c=>c.lvl===i+1).length}</strong></div>`).join("")}</div>`
 	+(C.length?T(["Crew","District","Level","Experience"],C.map(c=>[`<u data-p24="${esc(c.hustler)}">${esc(c.hustler)}</u>`,esc(dn16(c.dist)),"⭐".repeat(c.lvl),num(Math.round(c.xp))+(LVL24[c.lvl]?" / "+LVL24[c.lvl]:"")])):`<p class="no282p">No crew yet.</p>`),foot:btn62("🦴 STREET CREWS","gd62","c282")+btn62("Close","","x282")});
 	const m=$("#modal"),x=$("#x282"),g=$("#c282");if(x)x.onclick=()=>m.classList.remove("on");if(g)g.onclick=()=>{m.classList.remove("on");manage("crew","Street Crews");};}
@@ -55193,11 +55196,11 @@ function lvF310(F){return F.la?love267(F.id):F.m.length?Math.round(F.m.reduce((a
 function lov310(id,v){fams310(id).forEach(F=>{if(F.la)lovAdd267(F.id,v*warm267(F.id));});}
 function meet310(F,n,S){if(F.la)v88Fix(G).v88.met[n]=Math.floor(G.t);else{const R=reg118();meet118(R.ix.get(n),"through the "+F.sur+" family of "+S.n,true);}addOp269(n,V310.op);}
 function spread310(id,L){const S=row310(id),K=ch310(id),A=fams310(id).map((F,i)=>({F,i,k:kn310(F)})).filter(x=>x.k<x.F.m.length).sort((a,b)=>b.k/b.F.m.length-a.k/a.F.m.length||a.i-b.i),n=Math.min(A.length,1+Math.floor(GI310.p.filter(g=>has310(id,"p",g.id)).length/V310.slot)),out=[];
-	L.forEach(g=>{const j=GI310.p.indexOf(g);if(n){const F=A[j%n].F;K.k[F.id]=(K.k[F.id]||0)+g.pt;}all340(id,g.pt);});
+	L.forEach(g=>{const j=GI310.p.indexOf(g);if(n){const F=A[j%n].F;K.k[F.id]=(K.k[F.id]||0)+pt341(id,g);}all340(id,pt341(id,g));});
 	A.slice(0,n).forEach(({F})=>{while((K.k[F.id]||0)>=V310.meet){const x=F.m.find(x=>!knows310(F,x.n));if(!x)break;K.k[F.id]-=V310.meet;meet310(F,x.n,S);out.push([F,x.n]);}if(kn310(F)>=F.m.length&&!v310Fix().done[F.id]){v310Fix().done[F.id]=Math.floor(G.t);fx81({nonna:1});alert({ic:"🔔",imp:0,cat:"crew",title:"The "+F.sur+" family is ours",lines:["Everybody of the "+F.sur+"s in "+S.n+" knows us now: "+F.m.length+" people."]});}});
 	if(out.length)log81("🔔 "+S.n+": "+out.map(([F,x])=>x).join(", ")+" met us through the parish.");return out;}
 function give310(id,k,L){const K=ch310(id),t=Math.floor(G.t),sum=L.reduce((a,g)=>a+g.a,0);if(!L.length||clean()<sum)return false;payClean(sum);book14("church81",sum);K.tot+=sum;v81Fix(G).don.tot+=sum;
-	L.forEach(g=>{const first=K[k][g.id]==null;K[k][g.id]=t;if(g.per==="p"&&first)fx81(g.E);});if(k==="c")clergy310(id,L.reduce((a,g)=>a+g.pt,0),"a gift to "+row310(id).n);else spread310(id,L);if(v310Fix().bad){v310Fix().bad=0;}return true;}
+	L.forEach(g=>{const first=K[k][g.id]==null;K[k][g.id]=t;if(g.per==="p"&&first)fx81(g.E);});if(k==="c")clergy310(id,L.reduce((a,g)=>a+pt341(id,g),0),"a gift to "+row310(id).n);else spread310(id,L);if(v310Fix().bad){v310Fix().bad=0;}return true;}
 function renew310(day){const V=v310Fix();let miss=0;Object.keys(V.c).forEach(id=>["c","p"].forEach(k=>{const K=V.c[id];if(!K||!K[k])return;const L=GI310[k].filter(g=>K[k][g.id]!=null&&day-K[k][g.id]>=V310.per[g.per]);if(!L.length)return;L.filter(g=>g.per==="p").forEach(g=>delete K[k][g.id]);const D=L.filter(g=>g.per!=="p").sort((a,b)=>a.a-b.a),ok=[];let c=clean();D.forEach(g=>{if(c>=g.a){c-=g.a;ok.push(g);}else miss+=g.a;});if(ok.length)give310(id,k,ok);}));
 	if(miss&&!V.bad){V.bad=1;alert({ic:"⛪",cat:"money",title:"The church waits for our gifts",lines:[money(miss)+" of clean money is missing.","The gifts go on as soon as it is there."]});}}
 function mon310(){const R=reg118(),L=open310().filter(S=>{const K=(v310Fix().c||{})[S.id];return K&&(K.tot>0||S.id===((G.v33||{}).ch||{}).id)||round310().includes(S.id);}),seen=new Set();L.forEach(S=>altarOf310(S).forEach(([k,n])=>{if(seen.has(n))return;seen.add(n);const l=lv310(n);if(!l)return;
@@ -55216,7 +55219,7 @@ const GD310={};
 function now310(){const D=GD310;return GI310[D.k].filter(g=>D.on[g.id]&&!has310(D.id,D.k,g.id));}
 function gift310(id,k,keep){const S=row310(id),D=GD310;if(!keep||D.id!==S.id||D.k!==k){D.id=S.id;D.k=k;D.on={};GI310[k].forEach(g=>{if(has310(S.id,k,g.id))D.on[g.id]=1;});}
 	const col=p=>{const L=GI310[k].filter(g=>g.per===p),all=L.every(g=>D.on[g.id]),free=L.filter(g=>!(p==="p"&&has310(id,k,g.id)));return `<div class="co310"><h4><b>${PER310[p][0]}</b><button class="btn" data-ga310="${p}" ${free.length?"":"disabled"}>${all&&p!=="p"?"✕ NONE":"✔ ALL"}</button></h4>${L.map(g=>{const has=has310(id,k,g.id),on=D.on[g.id],perm=p==="p"&&has,l=has?left310(id,k,g):0,fx=[g.E.plate?"Luis at Mass counts double":"",g.E.image?"Public Image +"+g.E.image:"",g.E.L?"Legal name +"+g.E.L:"",g.E.honour?"Honour +"+g.E.honour:"",g.E.heat?"heat −"+g.E.heat:""].filter(Boolean).join(" · ");
-		return `<button class="gt310${on?" on":""}${has?" has":""}${perm?" perm":""}" data-gt310="${g.id}" data-tip="${esc((k==="c"?"The priest's opinion +"+g.pt+(p==="p"?"":" each time")+".":"Brings "+g.pt+" of the "+V310.meet+" that one more person of a family needs.")+(fx?"\n"+fx+".":""))}"><i>${g.ic}</i><b>${esc(g.n)}</b><u>${money(g.a)}</u><em>${perm?"✔ until "+dateOf(ch310(id)[k][g.id]+V310.per.p).y:has&&on?"✔ again in "+l+" d":has?"✕ stops":on?"● new":(k==="c"?"♥ +":"🔗 +")+g.pt}</em></button>`;}).join("")}</div>`;};
+		return `<button class="gt310${on?" on":""}${has?" has":""}${perm?" perm":""}" data-gt310="${g.id}" data-tip="${esc((k==="c"?"The priest's opinion +"+pt341(id,g)+(p==="p"?"":" each time")+".":"Brings "+pt341(id,g)+" of the "+V310.meet+" that one more person of a family needs.")+(fx?"\n"+fx+".":""))}"><i>${g.ic}</i><b>${esc(g.n)}</b><u>${money(g.a)}</u><em>${perm?"✔ until "+dateOf(ch310(id)[k][g.id]+V310.per.p).y:has&&on?"✔ again in "+l+" d":has?"✕ stops":on?"● new":(k==="c"?"♥ +":"🔗 +")+pt341(id,g)}</em></button>`;}).join("")}</div>`;};
 	const N=now310(),sum=N.reduce((a,g)=>a+g.a,0),mo=GI310[k].reduce((a,g)=>a+(g.per!=="p"&&D.on[g.id]?g.a*30.44/V310.per[g.per]:0),0),off=GI310[k].some(g=>has310(id,k,g.id)&&!D.on[g.id]),poor=sum>clean();
 	const m=pop62("gf310",{ic:k==="c"?"⛪":"🔔",kick:esc(S.n+" · "+S.city).toUpperCase(),title:k==="c"?"GIFTS TO THE CHURCH":"GIFTS TO THE PARISH",w:2300,cls:"gf310",body:`<div class="gg310">${["w","m","y","p"].map(col).join("")}</div>`,
 		foot:`<button class="btn" data-gs310="${k==="c"?"p":"c"}">${k==="c"?"🔔 TO THE PARISH":"⛪ TO THE CHURCH"}</button><span class="sm310"><i>NOW</i><b class="${poor?"bad":""}">${money(sum)}</b></span><span class="sm310"><i>A MONTH</i><b>${money(Math.round(mo))}</b></span><button class="buy ${poor||(!N.length&&!off)?"r":"g"}" data-ag310="1" ${poor?`disabled data-tip="Not enough clean money."`:!N.length&&!off?`disabled data-tip="Choose a gift first."`:""}>✔ AGREE</button>`});
@@ -55484,20 +55487,20 @@ if(TAB312){document.documentElement.classList.add("tab312");const K=TAB312.k,MW=
 {const _s=start;start=function(){const r=_s.apply(this,arguments);if(!TAB312&&!MAPWIN&&LK312&&LK312.tabs.length&&G&&!PX312.has(G)){LK312.raw=base312();LK312.ver++;ME312.ver=LK312.ver;}return r;};}
 /* ===================== end v312 ===================== */
 /* ===== v313 ===== */
-const V313={small:7,mid:30,big:365,p1:1000,p2:10000,home:365,tro:30,cha:3,bond:.7,op:.25,fav:10,favX:1.5,wed:-25,gap:12,gapP:2,no:-2,min:3,max:97,see:12,tog:40,ask:75,prop:.4,hear:.15,hearV:-12,fade:3};
+const V313={small:7,mid:30,big:365,p1:1000,p2:10000,home:365,tro:30,cha:3,bond:.7,op:.25,fav:10,favX:1.5,wed:-25,gap:12,gapP:2,no:0,min:3,max:97,see:12,tog:40,ask:75,prop:.4,hear:.15,hearV:-12,fade:3};
 const GES313=[
 	["smile","🙂","A smile",0,2,2,2,75,"","Said slowly, as if there were nobody else in the room."],
 	["msg","🌙","A message at night",0,3,2,2,65,"s","Four words. They read it six times."],
 	["walk","🌇","A walk at sunset",0,5,3,4,45,"","The long way home, along the water."],
 	["coffee","☕","Coffee and cannoli",25,5,3,4,50,"","Powdered sugar on a dark suit, and somebody laughing."],
 	["film","🎬","Two cinema seats",60,7,4,5,40,"","Neither of them could say how it ended."],
-	["cook","🍝","A home-cooked dinner",80,10,6,7,28,"","Nonna's recipe, his own burnt fingers."],
+	["cook","🍝","A home-cooked dinner",40,10,6,7,28,"","Nonna's recipe, his own burnt fingers."],
 	["roses","🌹","A dozen red roses",90,7,5,4,45,"s","On the doorstep before the street wakes up."],
-	["candle","🕯️","Candlelight dinner",350,14,7,8,25,"","The corner table, and the violin knows when to stop."],
-	["dance","💃","A night of dancing",600,14,8,9,20,"","The band plays one more, because he asked."],
-	["sea","🌊","A weekend by the sea",2200,30,12,14,-5,"","Two phones left in a drawer."],
-	["chain","📿","A gold necklace",4800,45,14,10,5,"s","So small that only one person knows what it means."],
-	["venice","🛶","Five days in Venice",18000,90,20,20,-15,"","A city that sinks slowly, and nobody in a hurry."]];
+	["candle","🕯️","Candlelight dinner",300,14,7,8,25,"","The corner table, and the violin knows when to stop."],
+	["dance","💃","A night of dancing",250,14,8,9,20,"","The band plays one more, because he asked."],
+	["sea","🌊","A weekend by the sea",1500,30,12,14,15,"","Two phones left in a drawer."],
+	["chain","📿","A gold necklace",1200,45,14,10,15,"s","So small that only one person knows what it means."],
+	["venice","🛶","Five days in Venice",8000,90,20,20,0,"","A city that sinks slowly, and nobody in a hurry."]];
 const GBY313=new Map(GES313.map(g=>[g[0],g])),LIK313={walk:["quiet","calm","pious","patient"],msg:["shrewd","honest","romantic"],smile:["cheerful","charming"],coffee:["kind","street"],cook:["cook","kind","honest"],roses:["romantic","oldsch","jealous"],candle:["charming","calm","shrewd"],film:["genius","numbers"],dance:["cheerful","drinker","reckless","flirt"],chain:["greedy","vain","jealous"],sea:["quiet","patient","kind"],venice:["romantic","leader","vain"]};
 function v313Fix(){const V=G.v313&&typeof G.v313==="object"?G.v313:G.v313={};["p","y","h","t"].forEach(k=>{if(!V[k])V[k]={};});return V;}
 function day313(c){return c<V313.p1?V313.small:c<V313.p2?V313.mid:V313.big;}
@@ -55509,20 +55512,20 @@ function rel313(n){const d=don195();return d==="Luis Virelli"?op267(n):rel44(n,d
 function addRel313(n,v){const d=don195();if(d==="Luis Virelli"){addOp269(n,v);return;}const c=rel44(n,d).v,k=key44(n,d);G.v44.rel[k]=(G.v44.rel[k]||0)+clamp(c+v,-100,100)-c;}
 function row313(n){return (G.v313&&G.v313.p&&G.v313.p[n])||{b:0,g:{},k:0};}
 function wed313(n){const s=spouse44(n);return s&&s!==don195()||!s&&outsideWed44(n);}
-function ok313(n){const d=don195();if(!n||n===d||!G.v44||n==="Luis Virelli")return false;try{const K=kind40(n,who24(n));if(["luis","minor","dead"].includes(K)||age44(n)<18||age44(d)<18||!alive44(n)||gender53(n)===gender53(d)||blood44(d,n)||close51(d,n))return false;return romance44(n)&&romance44(d)||spouse44(d)===n;}catch(e){return false;}}
+function ok313(n){const d=don195();if(!n||n===d||!G.v44||n==="Luis Virelli")return false;try{const K=kind40(n,who24(n));if(["luis","minor","dead"].includes(K)||age44(n)<18||age44(d)<18||!alive44(n)||gender53(n)===gender53(d)||blood44(d,n)||close51(d,n)||clergy341(n))return false;return romance44(n)&&romance44(d)||spouse44(d)===n;}catch(e){return false;}}
 function met313(n){return !!(row313(n).k||(G.met||{})[n]||G.crew.includes(n)||fp44(n)||kind40(n,who24(n))==="ours");}
 function stage313(n){const d=don195(),b=row313(n).b;return spouse44(d)===n?4:dating44(d)===n?3:b>=V313.tog?2:b>=V313.see?1:0;}
 const ST313=["STRANGERS","FLIRTING","TOGETHER","ENGAGED","MARRIED"];
 function fav313(n){const t=tr44(n)||{};return [0,1,2].map(i=>{const L=GES313.slice(i*4,i*4+4),w=g=>(LIK313[g[0]]||[]).reduce((s,k)=>s+(t[k]?1:0),0)+frac(G.seed,"fav313",n,g[0])*.9;return L.sort((a,b)=>w(b)-w(a))[0][0];});}
-function wait313(n,id){const d=row313(n).g[id];return d==null?0:Math.max(0,Math.ceil(d+GBY313.get(id)[4]-G.t));}
-function gain313(n,id){const g=GBY313.get(id),d=don195(),R=row313(n),f=fav313(n).includes(id),m=f?V313.favX:1,gap=Math.max(0,Math.abs(age44(n)-age44(d))-V313.gap),v=g[7]+R.b*V313.bond+rel313(n)*V313.op+(((sk32(d)||{}).cha||5)-5)*V313.cha+(f?V313.fav:0)+(wed313(n)?V313.wed:0)-gap*V313.gapP;return {o:Math.round(g[5]*m),b:Math.round(g[6]*m),f,p:clamp(Math.round(v),V313.min,V313.max)};}
-function no313(n,id){const g=GBY313.get(id);if(!ok313(n))return "Not for this person.";const w=wait313(n,id);if(w)return "⏳ "+w;if(id!=="smile"&&!met313(n))return "First a smile.";const st=crewStatus(n);if(!g[8]&&/custody|prison|jail|hospital|held|taken/.test(st))return cap258(st)+".";return "";}
+function wait313(n,id){const d=row313(n).g[id];return Math.max(gap341(n),d==null?0:Math.max(0,Math.ceil(d+GBY313.get(id)[4]-G.t)));}
+function gain313(n,id){const g=GBY313.get(id),d=don195(),R=row313(n),f=fav313(n).includes(id),m=(f?V313.favX:1)*mul341(n,g[3]),gap=Math.max(0,Math.abs(age44(n)-age44(d))-V313.gap),v=g[7]+R.b*V313.bond+rel313(n)*V313.op+(((sk32(d)||{}).cha||5)-5)*V313.cha+(f?V313.fav:0)+(wed313(n)?V313.wed:0)-gap*V313.gapP;return {o:Math.round(g[5]*m),b:Math.round(g[6]*m),f,p:clamp(Math.round(v),V313.min,V313.max)};}
+function no313(n,id){const g=GBY313.get(id);if(!ok313(n))return "Not for this person.";const w=wait313(n,id);if(w)return "⏳ "+w;if(id!=="smile"&&!met313(n))return "First a smile.";const g8=gate341(n,id);if(g8)return "Bond "+g8;const st=crewStatus(n);if(!g[8]&&/custody|prison|jail|hospital|held|taken/.test(st))return cap258(st)+".";return "";}
 ACT269.love=(n,id)=>{const g=GBY313.get(id),no=g?no313(n,id):"?";if(no){toast(no.startsWith("⏳")?no+" days.":no);return;}if(g[3]&&!cash40(g[3])){toast(money(g[3])+" needed.");return;}
-	const V=v313Fix(),R=V.p[n]=V.p[n]||{b:0,g:{},k:0},x=gain313(n,id),day=Math.floor(G.t),yes=frac(G.seed,"sed313",n,id,day)*100<x.p,pay=g[3]&&(yes||g[8]),sh=short22(n),s0=stage313(n),b0=R.b;R.g[id]=day;(G.met=G.met||{})[n]=1;
+	const V=v313Fix(),R=V.p[n]=V.p[n]||{b:0,g:{},k:0},x=gain313(n,id),day=Math.floor(G.t),yes=frac(G.seed,"sed313",n,id,day)*100<x.p,pay=g[3]&&(yes||g[8]),sh=short22(n),s0=stage313(n),b0=R.b;R.g[id]=day;R.ls=day;(G.met=G.met||{})[n]=1;
 	if(pay){payAny(g[3]);book14("acts",g[3]);}
 	if(yes){R.k++;R.b=Math.min(100,R.b+x.b);addRel313(n,x.o);w269(n,"lov",g[1]+" "+g[2],pay?g[3]:0,x.o,0);toast(`❤️ ${sh} says yes: ❤️ +${x.o} · 💞 +${x.b}`);if(stage313(n)>s0)toast(`💞 ${sh}: ${ST313[stage313(n)].toLowerCase()}`);
 		if(b0<V313.ask&&R.b>=V313.ask&&single44(n)&&!dating44(don195()))alert({ic:"💍",imp:0,cat:"crew",title:`${sh} waits for the question`,lines:[`The bond with ${short22(don195())} is ${R.b} of 100.`]});}
-	else{addRel313(n,V313.no);w269(n,"lov",g[1]+" "+g[2],pay?g[3]:0,V313.no,0,1);toast(`💔 ${sh}: not this time. ❤️ ${V313.no}`);}
+	else{addRel313(n,V313.no);w269(n,"lov",g[1]+" "+g[2],pay?g[3]:0,V313.no,0,1);toast(`💔 ${sh}: not this time.`);}
 	[spouse44(don195()),spouse44(n)].forEach((w,i)=>{if(!w||w===n||w===don195()||frac(G.seed,"hear313",n,id,day,i)>=V313.hear)return;addRel313(w,V313.hearV);alert({ic:"💔",imp:1,cat:"crew",title:`${short22(w)} heard about ${sh}`,lines:[`What ${gender53(w)==="f"?"she":"he"} thinks of ${short22(don195())}: ${V313.hearV}.`]});});save();};
 LK269.lov=["❤️","Seduce"];
 DO269.love={ic:"❤️",l:"Seduce",k:[]};FL269.love="A look that stays one second too long.";
@@ -55532,16 +55535,16 @@ DO269.love={ic:"❤️",l:"Seduce",k:[]};FL269.love="A look that stays one secon
 {const _c=chance53;chance53=function(a,b){const v=_c.apply(this,arguments);return a===don195()&&row313(b).b?Math.min(V313.max,Math.round(v+row313(b).b*V313.prop)):v;};}
 {const _u=up269;up269=function(){const r=_u.apply(this,arguments);try{const p=$("#modal .pop.pf40"),n=p&&p.dataset.n40;if(!n||!ok313(n))return r;const w=p.querySelector(".gw53");if(!w)return r;let d=w.querySelector(".gs53.hrt");if(!d){d=document.createElement("div");d.className="gs53 hrt";d.innerHTML=`<h5></h5><div class="sas40 g53"></div>`;}w.prepend(d);const L=d.querySelector(".sas40");if(!L.querySelector('[data-door269="love"]'))L.insertAdjacentHTML("afterbegin",door269(n,"love"));d.classList.add("l313");d.querySelector("h5").innerHTML=`❤️ SEDUCE <small>${L.querySelectorAll(".sa40").length}</small> ${ii(HOW313)}`;
 	const so=p.querySelector(".so110 small"),A=[...w.querySelectorAll(".sa40")];if(so&&A.length)so.textContent=A.filter(b=>b.classList.contains("g")).length+" of "+A.length+" open now";}catch(e){console.warn("v313 door",e);}return r;};}
-const HOW313="Twelve gestures, free to expensive, each with its own ⏳. A yes raises the heart ❤️ and the bond 💞; the bond makes a yes to the ring likelier and fades when nothing happens.";
+const HOW313="Twelve gestures, free to expensive, each with its own ⏳; the dear ones open at bond 25, 50 and 75. A yes raises the heart ❤️ and the bond 💞, a rich heart is harder to impress. Three days between two gestures; a no costs only time.";
 function card313(n,g){const x=gain313(n,g[0]),no=no313(n,g[0]),w=no.startsWith("⏳"),c=g[3],rich=!c||cash40(c);
-	return `<div class="gc269 g313 ${x.f?"fav":""} ${no&&!w?"lk":""}" data-tip="${esc("“"+g[9]+"”"+(x.f?"\nWhat they like most.":"")+(!g[8]&&c?"\nA no costs nothing.":""))}"><i>${g[1]}</i><b>${esc(g[2])}</b><div class="ln270"><span class="pc313 ${col276(x.p,1)}">${x.p}%</span><span class="gn313">❤️+${x.o}</span><span class="gn313">💞+${x.b}</span><span data-tip="Again after ${g[4]} days.">⏳ ${g[4]} d</span></div><button class="buy ${!no&&rich?"g":"r no282"}" data-lv313="${esc(n+"|"+g[0])}"${no?` disabled data-tip="${esc(w?"Again on "+fmtDate(Math.floor(G.t)+wait313(n,g[0]),1)+".":no)}"`:rich?"":` data-p282="${c}"`}>${w?no+" DAYS":no?"🔒 FIRST A SMILE":c?money(c):"FREE"}</button></div>`.replace("🔒 FIRST A SMILE",no.startsWith("First")?"🔒 FIRST A SMILE":"🔒 "+no.toUpperCase());}
+	return `<div class="gc269 g313 ${x.f?"fav":""} ${no&&!w?"lk":""}" data-tip="${esc("“"+g[9]+"”"+(x.f?"\nWhat they like most.":"")+(g[8]?"":"\nA no costs nothing."))}"><i>${g[1]}</i><b>${esc(g[2])}</b><div class="ln270"><span class="pc313 ${col276(x.p,1)}">${x.p}%</span><span class="gn313">❤️+${x.o}</span><span class="gn313">💞+${x.b}</span><span data-tip="Again after ${g[4]} days.">⏳ ${g[4]} d</span></div><button class="buy ${!no&&rich?"g":"r no282"}" data-lv313="${esc(n+"|"+g[0])}"${no?` disabled data-tip="${esc(w?"Again on "+fmtDate(Math.floor(G.t)+wait313(n,g[0]),1)+".":no)}"`:rich?"":` data-p282="${c}"`}>${w?no+" DAYS":no?"🔒 FIRST A SMILE":c?money(c):"FREE"}</button></div>`.replace("🔒 FIRST A SMILE",no.startsWith("First")?"🔒 FIRST A SMILE":"🔒 "+no.toUpperCase());}
 function love313(n){if(!ok313(n)){toast("Not for this person.");return;}const d=don195(),R=row313(n),st=stage313(n),w=st>=3?"":why53(d,n),cd=st>=3?0:prCd53(d,n),ch=st<3&&!w?chance53(d,n):0;
 	const ask=st===4?"":st===3?`<button class="buy g as313" data-as313="${esc(n)}">📅 THE WEDDING DAY</button>`:`<button class="buy ${w||cd?"r":"g"} as313" data-as313="${esc(n)}"${w||cd?` disabled data-tip="${esc(w||"Again in "+cd+" days.")}"`:""}>💍 ${cd?"⏳ "+cd+" DAYS":w?"PROPOSE":"PROPOSE · "+ch+"%"}</button>`;
 	win2269(n,"love",{w:1900,tip:HOW313,bar:`<div class="st313">${ST313.map((t,i)=>`<span class="${i<=st?"on":""}">${t}</span>`).join("<i>›</i>")}</div><div class="bd313" data-tip="The bond, 0 to 100."><b>💞 ${R.b}</b><u><i style="transform:scaleX(${R.b/100})"></i></u></div>${ask}`,body:`<div class="gg269 q g3313">${GES313.map(g=>card313(n,g)).join("")}</div>`});
 	const p=$("#modal .pop");if(p){p.classList.add("p313");const o=p.querySelector(".rg269 b");if(o){o.textContent=sg269(Math.round(rel313(n)));o.previousElementSibling.textContent="❤️";o.nextElementSibling.textContent="HEART";}}}
 DEAL72.push(["[data-lv313]",b=>{const q=b.dataset.lv313.split("|"),g=GBY313.get(q[1]);if(!g||!g[3]||no313(q[0],q[1])||!cash40(g[3]))return null;const x=gain313(q[0],q[1]),v=Math.round(rel313(q[0]));return {ic:g[1],kick:"SEDUCE",title:short22(q[0]),who:g[2],lines:[[g[2],g[3]]],pay:g[3],tiles:[["Chance",x.p+"%"],["❤️ Heart",sg269(v)+" → "+sg269(Math.min(100,v+x.o))],["💞 Bond",row313(q[0]).b+" → "+Math.min(100,row313(q[0]).b+x.b)],["⏳ Again in",g[4]+" days"]],ok:"PAY"};}]);
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-lv313],[data-as313]");if(!t||!G||t.disabled||t.getAttribute("aria-disabled")==="true")return;const d=t.dataset;if(d.lv313){const q=d.lv313.split("|");do269("love",q[0],q[1]);redo269();}else if(dating44(don195())===d.as313)wed53(don195(),d.as313);else do53b("propose",don195(),d.as313);});
-{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);if(MAPWIN||!G||!G.v313||!G.v313.p||day%7!==2)return r;Object.keys(G.v313.p).forEach(n=>{const R=G.v313.p[n];if(R.b>0&&spouse44(don195())!==n&&!GES313.some(g=>wait313(n,g[0])))R.b=Math.max(0,R.b-V313.fade);});return r;};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);if(MAPWIN||!G||!G.v313||!G.v313.p||day%7!==2)return r;Object.keys(G.v313.p).forEach(n=>{const R=G.v313.p[n];if(R.b>0&&spouse44(don195())!==n&&!GES313.some(g=>wait313(n,g[0])))R.b=Math.max(rest341(R.b),R.b-V313.fade);});return r;};}
 /* ===================== end v313 ===================== */
 const V314={star:1,fit:4,tree:160,ease:6,tail:{min:12,max:.4,near:26,wide:.85,rows:5,row:.5,box:.2,again:4,step:5},fl:{
 	"Uncle Paolo Virelli":{neg:8,cha:7,itm:8,str:6,mel:6,sho:6,snk:5,loc:5,drv:6},
@@ -59462,6 +59465,131 @@ function all340(id,pt){fams310(id).forEach(F=>{if(F.la){lovAdd267(F.id,pt*V310.l
 TUTOR["crew|People"]+="\n⚜️ Words bring loyalty to 60 and money to 80; deeds and help at the right moment go higher. Without us for 60 days it cools a point a month down to 60, and above 80 our own men also need an opinion of +25.\n🎁 A gift, a visit or a bill within 7 days of a hospital stay, an arrest, a release, a wedding, a birth, a birthday or a funeral counts three times. A talk or a dinner tells what somebody needs, and paying that counts double.";
 TUTOR["fin|Bribes & Law"]+="\n🗂️ BLACKMAIL costs nothing, but each time within a year lowers the chance by "+V340.bm[0]+"%. When it fails after an earlier time, they resign or go to the police.";
 /* ===================== end v340 ===================== */
+/* ===== v341 ===== */
+const V341={top:150,k:85,g:{crew:1.5,dist:3,city:5,men:.3,made:1,bld:.4},up:7,down:1,third:3,st:[[20,"👁️","Known","The shops pay on time: +3% from every building"],[45,"🎩","Respected","A witness thinks twice: half of what they say, one in three"],[80,"😨","Feared","A rival crew leaves a corner every month"],[130,"☠️","Dreaded","Street crews near us pay before we ask"]],
+	shop:.03,wit:[0,0,.33,.45,.6],leave:60,pay:400,payMax:20000,friend:.8,heat:[0,0,0,1,2],away:.5,crew:.5,shy:[45,250,.35,14],
+	pr:{word:[0,0],door:[400,1000],car:[1500,5000],glass:[200,800],lic:[50,300],name:[300,2000],corner:[300,900],job:[0,0]},lv:{word:0,job:1,lic:1,name:1,glass:1,corner:1,door:1,car:2},
+	fear:{0:.5,1:1,2:2},seen:.5,again:180,case:[0,.15,.4],guard:60,em:14,emF:2,take:[.25,.5,1],takeMax:25000,brk:[3,.2],press:4,wish:30,
+	tr:{brave:-10,tough:-8,stubborn:-6,calm:-4,leader:-4,coward:15,paranoid:6,kind:4},go:{cruel:8,tough:5,leader:2,coward:-8,kind:-4},soft:["charming","calm"],soften:.6,
+	love:{gap:3,ref:5500,pow:.3,min:.55,max:1.35,gate:{candle:25,dance:25,chain:50,sea:50,venice:75},stop:[0,12,25,40,50,75]},church:{pow:.65,c:.022,p:.075,ref:34,cath:1.6,min:.6,max:1.2}};
+[["glass","🪟","Their shop windows",0,8,22,45,-15,-22,1,150],["lic","📜","A letter to their board",0,10,20,45,-10,-16,1,150],["name","📰","Their good name",0,8,24,45,-12,-22,2,150],["corner","🚶","Our men on their corner",0,8,22,45,-10,-18,1,150],["job","🧰","A word with their boss",0,6,18,42,-10,-14,1,120]].forEach(t=>T269.set(t[0],t));
+Object.assign(FG269,{glass:"Three in the morning, one brick, and no note. They know.",lic:"One sheet of paper that has not been posted yet.",name:"A photograph, a name, and a newspaper that opens at six.",corner:"Five men, five coffees, and nobody buys a thing.",job:"Their boss owes somebody a favour, and that somebody is us."});
+function v341Fix(){const V=G.v341&&typeof G.v341==="object"?G.v341:G.v341={};["r","c","g","w","sk"].forEach(k=>{if(!V[k])V[k]={};});if(V.pk==null)V.pk=G.rep.fear||0;return V;}
+
+function grow341(){const W=V341.g,C=((G.sc24||{}).crews||[]).length,B=G.own||[],ct=new Set(B.map(o=>city79(o.dist)).filter(Boolean)),men=(G.crew||[]).filter(n=>(G.crewState[n]||{}).st!=="dead").length,made=Object.keys(G.made||{}).filter(n=>G.crew.includes(n)&&!fam22Is(n)).length;return C*W.crew+held228().length*W.dist+Math.max(0,ct.size-1)*W.city+Math.max(0,men-8)*W.men+made*W.made+Math.max(0,B.length-4)*W.bld;}
+let BS341={};
+function base341(){const d=Math.floor(G.t),k=G.seed+"|"+d+"|"+(G.crew||[]).length+"|"+(G.own||[]).length+"|"+((G.sc24||{}).crews||[]).length;if(BS341.k!==k){const x=grow341();BS341={k,v:Math.round(V341.top*x/(x+V341.k))};}return BS341.v;}
+function low341(){return Math.max(base341(),Math.floor((v341Fix().pk||0)/V341.third));}
+function step341(f){f=f==null?G.rep.fear||0:f;return V341.st.filter(x=>f>=x[0]).length;}
+const stn341=()=>{const s=step341();return s?V341.st[s-1][2]:"Unknown";};
+function fcity341(c){const V=(G&&G.v341)||{},h=c==="Los Angeles"||own123(c).length>0;return Math.round((G.rep.fear||0)*(h?1:V341.away)+((V.c||{})[c]||0));}
+function fcrew341(f){const V=(G&&G.v341)||{};return Math.round((G.rep.fear||0)*V341.crew+((V.g||{})[f]||0));}
+function city341(n){const x=rg118(n);if(x&&x.city)return x.city;try{const b=off269(n);if(b)return city270(b)||"Los Angeles";const W=who24(n);if(W.riv)return cityOf139(W.riv.fac)||"Los Angeles";}catch(e){}return "Los Angeles";}
+function addC341(c,v){const V=v341Fix();if(c)V.c[c]=clamp((V.c[c]||0)+v,0,60);}
+function addG341(f,v){const V=v341Fix();if(f&&FAC[f])V.g[f]=clamp((V.g[f]||0)+v,0,80);}
+const friend341=n=>(G.rep.fear||0)>=V341.st[2][0]&&!who269(n).ours?V341.friend:1;
+
+function th341(id){id=String(id);if(id[0]!=="@")return bb41(id);const n=id.slice(1);return {id,n,pz:1,rk:rk341(n),t:"",place:""};}
+function rk341(n){const W=who24(n);if(W.riv)return clamp(1+(FAC[W.riv.fac]?FAC[W.riv.fac].tier||1:1),2,5);const i=inc340(n);return i<5000?1:i<12000?2:i<40000?3:i<150000?4:5;}
+function rec341(b){return b.pz?v341Fix().r[b.n]||{}:rec269(b);}
+function keep341(b){if(!b.pz)return keep269(b);const V=v341Fix();return V.r[b.n]=V.r[b.n]||{};}
+function memo341(n){const V=v341Fix();return V.r[n]=V.r[n]||{};}
+function can341(n){if(!n||n==="Luis Virelli")return false;try{const K=kind40(n,who24(n));return (K==="legal"||K==="gang")&&!out125(n)&&!((G.v165||{gone:{}}).gone||{})[n]&&!held265(n);}catch(e){return false;}}
+const FIT341=[[["shop","barowner","jeweller","cardealer","barber","baker","butcher","vendor","mechanic","artdealer","agent","landlord","casino"],"glass"],[["doctor","nurse","lawyer","accountant","notary","pharmacist","chemist","paramedic","teacher","broker","banker","bankmgr","bookkeeper","pilot","captain"],"lic"],[["priest","celebrity","athlete","journalist","investor","curator","politician","union","aide"],"name"],[["dealer","muscle","shooter","gangster","soldier","smuggler","fence","bookie","armsdealer","cook","driver","cracker","forger","hacker","cleaner","charmer"],"corner"]];
+function fit341(n){try{if(off269(n))return "name";const x=rg118(n),t=x&&x.tag,F=FIT341.find(f=>f[0].includes(t));if(F)return F[1];if(kind40(n,who24(n))==="gang")return "corner";}catch(e){}return "job";}
+const ways341=n=>[THR269[0],T269.get(fit341(n)),THR269[1],THR269[2]];
+
+const U341={n:"",w:""};
+function score341(w){if(!w)return 0;const t=tr44(w)||{};let v=(((sk32(w)||{}).itm||5)-5)*2;Object.keys(V341.go).forEach(k=>{if(t[k])v+=V341.go[k];});return Math.round(v);}
+function free341(){const L=crewFree46().filter(n=>crewStatus(n)==="idle"||crewStatus(n)==="on the corner").map(n=>[n,score341(n)]).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,14);L.push(["Luis Virelli",score341("Luis Virelli")]);return L;}
+function goes341(n){const L=free341();if(U341.n!==n)Object.assign(U341,{n,w:""});return (L.find(x=>x[0]===U341.w)||L.slice().sort((a,b)=>b[1]-a[1])[0])[0];}
+const soft341=w=>{const t=tr44(w)||{};return V341.soft.some(k=>t[k]);};
+function op341(v,w){return Math.round(v*(w&&soft341(w)?V341.soften:1));}
+function nerve341(n){const t=tr44(n)||{};let v=0;Object.keys(V341.tr).forEach(k=>{if(t[k])v+=V341.tr[k];});return v;}
+function em341(n){const E=((G.v341&&G.v341.r&&G.v341.r[n])||{}).em;return E&&E.d>=G.t?E:null;}
+function fear341x(n,v){const R=memo341(n),day=Math.floor(G.t);if(R.f!=null&&day-R.f<V341.again)return 0;R.f=day;G.rep.fear=Math.round(((G.rep.fear||0)+v)*10)/10;return v;}
+
+ACT269.threat=function(id,o,w){const b=th341(id),t=T269.get(o)||T269.get("door");if(!b)return;o=t[0];if(b.pz&&!can341(b.n)){toast("Not for this person.");return;}const s=tst269(b,o);if(s[0]!=="g"){toast(s[1]);return;}
+	const c=tcost269(b,o),V=v269Fix(),n=b.n,lv=V341.lv[o],day=Math.floor(G.t),city=city341(n),ch=tch269(b,o,w),R=keep341(b),M=memo341(n),l0=b.pz?0:lo269(b),o0=rel313(n),nm=t[1]+" "+t[2],org=org40(n,who24(n));if(c){payAny(c);book14("acts",c);}R.tc=day+V341.guard;delete M.em;(G.met=G.met||{})[n]=1;
+	if(rng(G.seed+"|thr269|"+id+"|"+(++V.seq))()*100<ch){const seen=lv>1&&frac(G.seed,"seen341",n,day)<V341.seen,f=fear341x(n,V341.fear[lv]+(seen?1:0));R.th=day+t[10];if(!b.pz)setLo269(b,Math.max(l0,Math.min(V269.cap.fear,Math.max(t[6],l0+t[5]))));addRel313(n,op341(t[7],w));addC341(city,(lv+1)*2+(seen?4:0));if(org){addG341(org,3);if(FAC[org])addRel(org,-3);}
+		if(seen)try{heatAdd46(tg46(n).dist,3);}catch(e){}w269(n,"prs",nm+": it worked",c,rel313(n)-o0,b.pz?0:lo269(b)-l0);log41("😠 "+n+" got the message.");v341Fix().w[n]={o,d:day};
+		if(!brk341(b,day))alert({ic:"😠",cat:"law",title:n+" got the message",lines:[`${b.pz?"":"⚜️ Loyalty "+lo269(b)+" · "}♥ ${op341(t[7],w)} · until ${fmtDate(R.th,1)}${f?" · 😨 +"+f:""}${seen?" · 👀 the whole street saw it":""}`]});save();renderAll();if(!MAPWIN&&v341Fix().w[n])wish341(n);return;}
+	const was=!b.pz&&onPay(id);if(was)delete G.payroll[id];addRel313(n,op341(t[8],w));if(!b.pz)setLo269(b,l0-V269.thr.loss);const h=t[9]*b.rk,rep=b.pz?frac(G.seed,"cs341",n,day)<V341.case[lv]:b.rk>=4;if(!b.pz)G.heatFed=(G.heatFed||0)+h;if(w==="Luis Virelli")G.heatSelf=(G.heatSelf||0)+3;
+	if(rep)try{case17Add("violent",`${b.pz?"":b.t+" "}${n} reported a threat.`,b.pz?6:10,b.pz?tg46(n).dist:dist41(b),b.pz?{}:{att:20});}catch(e){}if(org&&FAC[org])addRel(org,-4);if(lv<2)M.em={d:day+V341.em,l:lv,o};
+	w269(n,"prs",nm+": it failed",c,rel313(n)-o0,b.pz?0:lo269(b)-l0,1);log41("😠 The threat on "+n+" failed.");
+	alert({ic:"🚨",imp:1,cat:"law",title:n+" was not afraid",lines:[`${b.pz?"":"🦅 Federal heat +"+h+" · "}♥ ${op341(t[8],w)}${was?" · off the payroll":""}${rep?" · a new case":""}`,...(M.em?[`😤 Come back harder by ${fmtDate(M.em.d,1)}, or Fear −${V341.emF}.`]:[])]});brk341(b,day);save();renderAll();};
+
+function gone341(n,day,city){v125Fix().mv[n]={k:"gone",d:day,until:0,c:city};const x=rg118(n);if(x)x.out="gone";delete v341Fix().w[n];}
+function town341(n){const x=rg118(n);return !!x&&["loc","wf","nc"].includes(x.src)&&!x.minor&&!off269(n)&&!star340(n)&&!((G.payroll||{})[n]);}
+function brk341(b,day){const R=memo341(b.n),n=b.n,B=V341.brk;R.k=(R.k||[]).filter(d=>day-d<365);R.k.push(day);if(R.k.length<B[0]||frac(G.seed,"brk341",n,day)>=B[1]*(R.k.length-B[0]+1))return false;
+	const city=city341(n),L=["police"];if(b.pz&&town341(n))L.push("run","run");const g=gangs139().filter(f=>cityOf139(f)===city&&relOf(f)<0&&f!==org40(n,who24(n))).sort((a,c)=>relOf(a)-relOf(c))[0],h=(G.own||[]).filter(o=>gBld87(o.id)&&!found138(o.id,g));if(g&&h.length)L.push("rival");
+	const k=L[Math.floor(frac(G.seed,"brk341k",n,day)*L.length)];R.k=[];delete R.em;delete v341Fix().w[n];
+	if(k==="run"){gone341(n,day,city);alert({ic:"🧳",imp:1,cat:"law",title:n+" ran",lines:["Scared once too often. The rooms are empty and nobody knows where."]});}
+	else if(k==="rival"){const o=h[Math.floor(frac(G.seed,"brk341h",n,day)*h.length)],F=v138Fix().fd;(F[o.id]=F[o.id]||{})[g]={d:day,kn:1};addRel(g,-4);alert({ic:"🐍",imp:1,cat:"law",title:n+" ran to "+FAC[g].n,lines:["Scared once too often. They told them about "+gName87(o.id)+"."]});}
+	else{G.heatFed=(G.heatFed||0)+2;try{case17Add("violent",`${n} went to the police about the threats.`,9,b.pz?tg46(n).dist:dist41(b),{att:10});}catch(e){}alert({ic:"👮",imp:1,cat:"law",title:n+" went to the police",lines:["Scared once too often. 🦅 Federal heat +2 · a new case."]});}
+	return true;}
+
+function names341(n){return openCases().flatMap(c=>c.ppl.filter(p=>p.name===n&&p.st==="free").map(p=>[c,p]));}
+function know341(n){const R=reg118(),ok=x=>x&&!x.minor&&!x.out&&!met118(x)&&R.ix.get(x.n)===x;for(const t of ties118(n)){const x=R.ix.get(t.x);if(ok(x)&&t.k!=="enemy")return x;}return null;}
+function corner341(n){return who24(n).riv||rg118(n)&&rg118(n).src==="riv"?streetCrews39().find(c=>c.boss===n&&!down283(c.key))||null:null;}
+function wants341(n){const w=v341Fix().w[n],b=off269(n),out=[];if(!w)return out;const lv=V341.lv[w.o]||0,rk=b?b.rk:rk341(n);
+	if(!b){const v=Math.max(50,Math.round(Math.min(V341.takeMax,inc340(n)*V341.take[lv])/50)*50);out.push(["cash","💵","Money","+"+money(v),v]);}
+	const N=names341(n),A=b?openCases().filter(c=>inScope41(b,c.dist)):[];if(N.length)out.push(["hush","🤐","Silence","They forget what they saw",N.length]);else if(A.length)out.push(["hush","🤐","Silence",A.length+(A.length>1?" cases −":" case −")+V341.press,A.length]);
+	out.push(["name","🗣️","A name","👤 Somebody they know",1]);
+	if(okWho207(n)){const z=clamp((rk>=5?2:rk>=3?1:0)+(lv?1:0),1,3);out.push(["owe","🤝","A favour",SZ207[z][0]+" "+SZ207[z][1],z]);}
+	const c=corner341(n);if(c)out.push(["corner","🚶","Their corner","Empty for "+V341.leave+" days",c.key]);if(!b&&town341(n))out.push(["town","🧳","Leave town","Never seen here again",1]);return out;}
+function empty341(key,day){v283Fix().dn[key]={till:day+V341.leave,d:day,ran:1};}
+ACT269.wish=function(n,id){const x=wants341(n).find(y=>y[0]===id),day=Math.floor(G.t),b=off269(n),sh=short22(n);if(!x)return;delete v341Fix().w[n];let t="";
+	if(id==="cash"){G.dirty+=x[4];recordIncome36("fear341",x[4]);t=`💵 ${sh} pays ${money(x[4])}.`;}
+	else if(id==="hush"){const N=names341(n);if(N.length){N.forEach(([c,p])=>{p.st="scared";clog17(c,`${n} remembers nothing any more.`);});t=`🤐 ${sh} remembers nothing any more.`;}else{press41(b,V341.press,"looks the other way");t=`🤐 ${sh} looks the other way.`;}}
+	else if(id==="name"){const R=reg118(),y=know341(n)||draw118({city:city341(n),met:false,not:[n]},rng(G.seed+"|nm341|"+n+"|"+day));if(y){meet118(y,sh+" gave the name",true);t=`🗣️ ${sh} gives a name: ${y.n}, ${jobOf118(y).toLowerCase()}.`;}else t=`🗣️ ${sh} knows nobody new.`;}
+	else if(id==="owe"){add207(n,"in",x[4],"we let them be");t=`🤝 ${sh} owes us.`;}
+	else if(id==="corner"){empty341(x[4],day);t=`🚶 ${sh}'s corner is empty for ${V341.leave} days.`;}
+	else if(id==="town"){gone341(n,day,city341(n));t=`🧳 ${sh} left on the night bus.`;}
+	w269(n,"prs","🎯 "+x[2],0,0,0);log41(t);toast(t);save();if(G.ui.tab)renderAll();};
+function wish341(n){const L=wants341(n);if(!L.length)return;pop62("wish341:"+n,{ic:"🎯",kick:"THEY ARE SCARED",title:"WHAT DO YOU WANT?",w:1500,cls:"wish341",body:`<div class="wb341"><div class="who341">${pw267(n,"","pa")}</div><div class="wg341">${L.map(x=>`<button class="wc341" data-wi341="${esc(n+"|"+x[0])}"><i>${x[1]}</i><b>${x[2]}</b><span>${esc(x[3])}</span></button>`).join("")}</div></div>`,foot:btn62("Later","","x341")});const x=$("#x341");if(x)x.onclick=()=>$("#modal").classList.remove("on");}
+
+function wgo341(id){const b=th341(id);return b?goes341(b.n):"";}
+
+{const _s=scale340;scale340=function(n){const x=_s.apply(this,arguments);if(x&&x.O>1&&friend341(n)<1){x.O=Math.max(1,Math.round(x.O*V341.friend));return fit340(n,x);}return x;};}
+function tick341(day){const V=v341Fix(),b=base341(),D=G.rep;D.fear=D.fear||0;if(D.fear>V.pk)V.pk=D.fear;
+	Object.keys(V.r).forEach(n=>{const E=V.r[n].em;if(!E||day<=E.d)return;delete V.r[n].em;D.fear=Math.max(low341(),D.fear-V341.emF);addC341(city341(n),-4);alert({ic:"🙄",imp:0,cat:"law",title:"An empty threat",lines:[`${n} tells everybody that nothing happened. Fear −${V341.emF}.`]});});
+	Object.keys(V.w).forEach(n=>{if(day-V.w[n].d>V341.wish)delete V.w[n];});
+	if(D.fear<b)D.fear=Math.min(b,Math.round((D.fear+1/V341.up)*100)/100);if(day%7===3&&step341()>1)wit341(day);
+	if(dateOf(day).d!==1)return;const L=low341();if(D.fear>L)D.fear=Math.max(L,Math.round((D.fear-V341.down)*100)/100);["c","g"].forEach(k=>Object.keys(V[k]).forEach(x=>{V[k][x]-=V341.down;if(V[k][x]<=0)delete V[k][x];}));
+	const s=step341();if(s!==V.st){if(V.st!=null)alert({ic:s?V341.st[s-1][1]:"🌫️",imp:0,cat:"law",title:"Fear: "+stn341(),lines:[s?V341.st[s-1][3]+".":"Nobody steps aside for us any more."]});V.st=s;}
+	if(V341.heat[s])G.heatFed=(G.heatFed||0)+V341.heat[s];if(s<3)return;
+	const C=streetCrews39(),mine=new Set(((G.sc24||{}).crews||[]).map(c=>c.dist)),N=C.filter(c=>mine.has(c.dist)&&!down283(c.key));
+	if(N.length){const x=N[Math.floor(frac(G.seed,"lv341",day)*N.length)];empty341(x.key,day);alert({ic:"🚶",imp:0,cat:"ops",title:FAC[x.f].n+" left a corner",lines:[`${x.boss}'s crew in ${x.dn} is gone until ${fmtDate(day+V341.leave,1)}. The corner is empty.`]});}
+	if(s>3&&N.length>1){const v=Math.min(V341.payMax,(N.length-1)*V341.pay);G.dirty+=v;recordIncome36("fear341",v);}}
+function wit341(day){const p=V341.wit[step341()]||0;openCases().forEach(c=>c.ev.forEach(e=>{if(e.f341||e.st!=="open"||pk142(e,c)!=="wit")return;e.f341=1;if(frac(G.seed,"wit341",c.id,e.id)>=p)return;const w=Math.round((e.w||0)/2);c.prog=Math.max(0,(c.prog||0)-((e.w||0)-w));e.w=w;clog17(c,"A witness thinks twice: they know who we are.");}));}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&G&&G.rep)tick341(Math.floor(day));}catch(e){console.warn("v341 day",e);}return r;};}
+IN36.fear341="😨 Paid out of fear";
+{const _m=monthlyBuildings;monthlyBuildings=function(){const r=_m.apply(this,arguments);try{if(!MAPWIN&&G&&r&&r[0]>0&&step341()){const v=Math.round(r[0]*V341.shop);G.bank+=v;recordIncome36("fear341",v);}}catch(e){console.warn("v341 shops",e);}return r;};}
+{const _m=mkMove138;mkMove138=function(f,day){const S=V341.shy,V=v341Fix();if((V.sk[f]||0)>day)return null;const p=clamp((fcrew341(f)-S[0])/S[1],0,S[2]);if(p&&frac(G.seed,"shy341",f,day)<p){V.sk[f]=day+S[3];return null;}return _m.apply(this,arguments);};}
+{const _r=resolve138;resolve138=function(m){const r=_r.apply(this,arguments);try{if(m&&m.res==="held"&&!m.f341){m.f341=1;addG341(m.f,6);addC341(cityOf139(m.f),2);}}catch(e){}return r;};}
+{const _f=flipCrew39;flipCrew39=function(key,how){const f=String(key).split("|")[1],n=((G.sc24||{}).crews||[]).length,r=_f.apply(this,arguments);try{if(how==="lean"&&((G.sc24||{}).crews||[]).length>n){addG341(f,8);addC341("Los Angeles",3);}}catch(e){}return r;};}
+{const _f=fight283;fight283=function(key){const R=_f.apply(this,arguments);try{if(R&&R.win)addG341(String(key).split("|")[1],6);}catch(e){}return R;};}
+{const _d=dead46;dead46=function(n){let f="",c="";try{f=org40(n,who24(n));c=city341(n);}catch(e){}const r=_d.apply(this,arguments);try{addG341(f,10);addC341(c,5);if(G.v341.r[n])delete G.v341.r[n];delete G.v341.w[n];}catch(e){}return r;};}
+{const _r=ACT46.rough;ACT46.rough=function(n){const c0=G.v46.bc[n],r=_r.apply(this,arguments);try{if(G.v46.bc[n]!==c0){addG341(org40(n,who24(n)),4);addC341(city341(n),3);const R=v341Fix().r[n];if(R)delete R.em;}}catch(e){}return r;};}
+
+function pop341(){const f=G.rep.fear||0,s=step341(),V=v341Fix(),mx=V341.st[3][0]*1.15,C=ourCities125().map(c=>[c,fcity341(c)]),X=Object.keys(V.c).filter(c=>!C.some(y=>y[0]===c)).map(c=>[c,fcity341(c)]),G9=Object.keys(FAC).filter(k=>FAC[k].kind==="gang"&&(V.g[k]||relOf(k)<0)).map(k=>[FAC[k].n,fcrew341(k)]),tb=(h,L)=>T([h,"Fear"],L.sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>[esc(x[0]),`<b>${x[1]}</b>`]));
+	pop62("fear341",{ic:"😨",kick:"REPUTATION",title:"FEAR "+Math.round(f)+" · "+stn341().toUpperCase(),w:1900,cls:"fear341",body:`<div class="fb0341"><u style="transform:scaleX(${clamp(f/mx,0,1)})"></u>${V341.st.map(x=>`<i style="left:${x[0]/mx*100}%" class="${f>=x[0]?"on":""}">${x[0]}</i>`).join("")}</div><div class="fs341"><span data-tip="Every corner, district, city, man and building of ours. Fear climbs to it by itself, about one a week.">🌱 From our size <b>${base341()}</b></span><span data-tip="On the first of the month, down to the floor.">⏬ Fades <b>1 a month</b></span><span data-tip="Our size, or a third of the highest it ever was.">🧱 Never under <b>${low341()}</b></span></div>
+		<div class="fg341">${V341.st.map((x,i)=>`<div class="fc341${f>=x[0]?" on":""}"><i>${x[1]}</i><b>${x[2]}</b><em>${f>=x[0]?"✔":x[0]}</em><span>${esc(x[3])}</span>${i===2?`<span class="bad">New friends come slower, the police look harder</span>`:""}</div>`).join("")}</div><div class="ft341">${tb("City",C.concat(X))}${G9.length?tb("Crew",G9):""}</div>`,foot:btn62("Close","","x341")});const x=$("#x341");if(x)x.onclick=()=>$("#modal").classList.remove("on");}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-fr341],[data-wi341],[data-ws341]");if(!t||!G)return;const d=t.dataset;if(d.fr341)pop341();else if(d.ws341)wish341(d.ws341);else{const i=d.wi341.lastIndexOf("|"),n=d.wi341.slice(0,i);$("#modal").classList.remove("on");do269("wish",n,d.wi341.slice(i+1));}});
+document.addEventListener("change",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-wg341]");if(!t)return;Object.assign(U341,{n:t.dataset.wg341,w:t.value});threat269(t.dataset.wg341);});
+
+function mul341(n,c){const L=V341.love;return c?clamp(Math.pow(L.ref/Math.max(500,inc340(n)),L.pow),L.min,L.max):1;}
+function clergy341(n){const x=rg118(n);return !!x&&(x.tag==="priest"||!!(x.ref&&x.ref.cl310));}
+function gate341(n,id){const g=V341.love.gate[id]||0;return row313(n).b<g?g:0;}
+function gap341(n){const d=row313(n).ls;return d==null?0:Math.max(0,Math.ceil(d+V341.love.gap-G.t));}
+function rest341(b){return V341.love.stop.filter(x=>x<=b).pop()||0;}
+
+["c","p"].forEach(k=>GI310[k].forEach(g=>{const v=V341.church[k]*Math.pow(g.a,V341.church.pow);g.pt=Math.round(v*(v<10?100:1))/(v<10?100:1);}));
+const SZ341=new Map();
+function sz341(id){const S=row310(id),k=S.id+"|"+G.seed+"|"+Math.floor(G.t/30);if(!SZ341.has(k)){if(SZ341.size>200)SZ341.clear();const m=fams310(S.id).reduce((a,F)=>a+F.m.length,0)*(/cathedral|basilica|duomo|notre-dame/i.test(S.n)?V341.church.cath:1),C=V341.church;SZ341.set(k,Math.round(clamp(Math.pow(C.ref/Math.max(1,m),.5),C.min,C.max)*100)/100);}return SZ341.get(k);}
+function pt341(id,g){return Math.round(g.pt*sz341(id)*100)/100;}
+/* ===================== end v341 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -67423,6 +67551,43 @@ button.bx321b{cursor:pointer;transition:transform .16s}button.bx321b:hover{trans
 .nt339 .lb307{max-height:640px;overflow:auto}
 /* end v339 css */
 
+/* v341: fear, what do you want */
+#modal .t341.t341{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#modal .wl341{display:flex;align-items:center;gap:var(--s2);font-size:16px;color:#e8d9b8}
+#modal .fb341{font-size:16px;font-weight:700}
+#modal .wg341{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+#modal .wb341{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4);align-items:center}
+#modal .wc341{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s1) var(--s3);align-items:center;text-align:left;padding:var(--s4) var(--s3);border:1px solid var(--l5);border-radius:var(--r3);background:linear-gradient(180deg,#361512,#1b0c0a);color:#f4e6c4;cursor:pointer}
+#modal .wc341:hover{border-color:var(--l6);filter:brightness(1.2)}
+#modal .wc341 i{font-style:normal;font-size:34px;grid-row:1/3}
+#modal .wc341 b{font-size:20px}
+#modal .wc341 span{font-size:16px;color:#ffe7a3}
+#modal .fb0341{position:relative;height:26px;margin:var(--s3) 0 34px;border:1px solid var(--l2);border-radius:var(--r2);background:var(--b0)}
+#modal .fb0341 u{position:absolute;inset:0;background:linear-gradient(90deg,#7a1f18,#d8503c);transform-origin:left;border-radius:var(--r2)}
+#modal .fb0341 i{position:absolute;top:0;height:100%;border-left:2px solid var(--l2);font-style:normal;font-size:16px;color:#b9a57c;padding-top:var(--s5);text-indent:-10px}
+#modal .fb0341 i.on{color:#ffe7a3;border-color:var(--l4)}
+#modal .fs341{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-bottom:var(--s3)}
+#modal .fs341 span{display:flex;justify-content:space-between;align-items:center;padding:var(--s3);border:1px solid var(--l2);border-radius:var(--r3);background:var(--card);font-size:18px;color:#e8d9b8}
+#modal .fs341 b{font-size:22px;color:#ffe7a3}
+#modal .fg341{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+#modal .fc341{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:center;padding:var(--s3);border:1px solid var(--l2);border-radius:var(--r3);background:var(--card);opacity:.75}
+#modal .fc341.on{opacity:1;border-color:var(--l6)}
+#modal .fc341 i{font-style:normal;font-size:30px}
+#modal .fc341 b{font-size:20px;color:#f4e6c4}
+#modal .fc341 em{font-style:normal;font-size:22px;font-weight:700;color:#ffe7a3}
+#modal .fc341 span{grid-column:1/-1;font-size:16px;color:#e8d9b8}
+#modal .fc341 .bad{color:#f0978a}
+#modal .ft341{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);margin-top:var(--s3);align-items:start}
+[data-fr341]{cursor:pointer}
+#modal .t341~.gg269 .buy{letter-spacing:0}
+#modal .who341 .pw267{display:flex;align-items:center;gap:var(--s3);width:auto;font-size:20px}
+#modal .who341 .pw267 .pf267{width:110px;height:110px;flex:none;border-radius:var(--r3);overflow:hidden}
+#modal .who341 .pw267 .pf267>*{width:100%;height:100%;object-fit:cover}
+#modal .who341 .pw267>:not(.pf267){font-size:20px}
+#modal .g313 .ln270{gap:var(--s2)}
+#modal .g313 .pc313{font-size:calc(26px)}
+#modal .g313 .ln270 .gn313,#modal .g313 .ln270 span:last-child{font-size:calc(18px)}
+/* end v341 css */
 </style>
 </body>
 </html>
