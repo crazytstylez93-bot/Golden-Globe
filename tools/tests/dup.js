@@ -13,7 +13,7 @@ let h=fs.readFileSync(P,'utf8');
 const blocks=[];const re=/<script([^>]*)>([\s\S]*?)<\/script>/g;let m;
 while((m=re.exec(h))){if(/src=/.test(m[1]))continue;const start=m.index+m[0].indexOf('>')+1;blocks.push({start,code:m[2]});}
 /* events in load order: decl(name,a,b) · ref(name,pos) (a value read at load) · set(name,pos) (a plain reassignment at load) */
-const ev=[];let skipped=0;
+const ev=[];let skipped=0;const twice=new Map();/* v345: two `function x` of one name: the last one silently wins */
 const COND=new Set(["IfStatement","ConditionalExpression","LogicalExpression","ForStatement","ForInStatement","ForOfStatement","WhileStatement","DoWhileStatement","SwitchStatement","CatchClause"]);
 const walk=(n,load,base,parentFnCalled)=>{if(!n||typeof n.type!=="string")return;
 	const isFn=n.type==="FunctionDeclaration"||n.type==="FunctionExpression"||n.type==="ArrowFunctionExpression";
@@ -40,7 +40,7 @@ const walk=(n,load,base,parentFnCalled)=>{if(!n||typeof n.type!=="string")return
 		if(Array.isArray(v))v.forEach(x=>x&&typeof x.type==="string"&&walk(x,nl,base));else if(v&&typeof v.type==="string")walk(v,nl,base);}};
 for(const B of blocks){let ast;try{ast=espree.parse(B.code,{ecmaVersion:"latest",range:true});}catch(e){skipped++;continue;}
 	/* hoisting: function declarations of a block exist from the block's start */
-	ast.body.forEach(s=>walk(s,true,B.start));}
+	ast.body.forEach(s=>{if(s.type==="FunctionDeclaration"&&s.id){const n=s.id.name;twice.set(n,(twice.get(n)||0)+1);}walk(s,true,B.start);});}
 /* the identifier inside a declaration's own body references and the decl name itself are not "uses" */
 const byName=new Map();ev.forEach(e=>{if(!byName.has(e.name))byName.set(e.name,[]);byName.get(e.name).push(e);});
 const dead=[];
@@ -64,6 +64,7 @@ for(const [name,L] of byName){L.sort((x,y)=>x.pos-y.pos);
 dead.sort((x,y)=>y.bytes-x.bytes);
 const tot=dead.reduce((s,x)=>s+x.bytes,0);
 console.log("blocks",blocks.length,"unparsed",skipped,"superseded bodies",dead.length,"bytes",tot);
+{const tw=[...twice].filter(x=>x[1]>1).map(x=>x[0]+" ×"+x[1]);if(tw.length)console.log("DECLARED TWICE",tw.length,tw.slice(0,60).join(", "));}
 if(!process.env.APPLY){dead.slice(0,+(process.env.N||400)).forEach(x=>console.log(String(x.bytes).padStart(7),x.name,"line",x.dline,"→ replaced at",x.line));process.exit(0);}
 /* apply: from the end backwards; a function declaration keeps an empty body (the binding may be needed), a `let x=function…` keeps `function(){}` */
 dead.sort((x,y)=>y.a-x.a);

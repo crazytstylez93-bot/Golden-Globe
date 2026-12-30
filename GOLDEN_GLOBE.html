@@ -34403,11 +34403,12 @@ function proles133(c){const o=sk32(c.n),S=RSRC.find(s=>s.id===c.src),own=new Set
 {const _v=v9Pool;v9Pool=function(){const L=_v.apply(this,arguments);try{if(L&&L.length&&!BUILD118){LAST133=L;L.forEach(c=>{if(!c||c.r133||!c.st||!c.n)return;const R=RSRC.find(s=>s.id===c.src);c.r133=1;if(!R||R.story)return;c.roles=proles133(c);});}}catch(e){console.warn("v133 pool",e);}return L;};}
 let W133=null;
 function wkey133(){return G.seed+"|"+mk125(G.t)+"|"+G.crew.length+"|"+Object.keys((G.v125&&G.v125.hd)||{}).length;}
+let RO345=null;function rol345(x){const k=G.seed+"|"+mk125(G.t);if(!RO345||RO345.k!==k||RO345.g!==G)RO345={k,g:G,m:new Map()};let A=RO345.m.get(x.n);if(!A)RO345.m.set(x.n,A=roles133(x.n,x.tag));return A;}
 function well133(){const k=wkey133();if(W133&&W133.k===k)return W133;const W={k,mem:new Map(),by:{},ok:false,ids:new Map(),cd:new Map(),rows:new Map(),city:new Map(),pl:new Set(),E:0};Object.keys(ROLES).forEach(r=>W.by[r]=[]);
 	if(BUILD118||well133.busy)return W;well133.busy=1;try{const R=reg118();if(!R){return W;}
 		const y=Math.floor(G.t/365.25),crew=new Set(G.crew),E=[],cnt={};Object.keys(ROLES).forEach(r=>cnt[r]=0);
 		R.rows.forEach(x=>{if(!ord133(x)||R.ix.get(x.n)!==x||x.out||x.dead||crew.has(x.n)||(G.recruits||{})[x.n])return;const a=yr231(x,30)/* v231 (in place) */;if(a<V133.age[0]||a>V133.age[1])return;
-			const A=roles133(x.n,x.tag);if(!A.length)return;E.push({x,A,L:A.slice(0,V133.top),w:frac(G.seed,"want133",x.n),in:0});});
+			const A=rol345(x);if(!A.length)return;E.push({x,A,L:A.slice(0,V133.top),w:frac(G.seed,"want133",x.n),in:0});});
 		E.forEach(e=>{if(e.x.src==="stay"||(e.x.ref&&e.x.ref.in135)/* v135 (in place): the people ordered for The Well want in */||e.w<V133.share){e.in=1;e.L.forEach(l=>cnt[l[0]]++);}});
 		Object.keys(ROLES).forEach(r=>{let need=floor133(r)-cnt[r];if(need<=0)return;
 			E.filter(e=>!e.in&&e.L.some(l=>l[0]===r)).sort((a,b)=>a.w-b.w).slice(0,need).forEach(e=>{e.in=2;e.L.forEach(l=>cnt[l[0]]++);});need=floor133(r)-cnt[r];if(need<=0)return;
@@ -39747,7 +39748,7 @@ function fix196(){try{return v196Fix().fix;}catch(e){return 0;}}
 function ps196(s){const g=G.seed;if(!g)return s;const i=s.indexOf(g);if(i<0)return s;const j=i+g.length;if(s.charCodeAt(j)!==124)return s;let e=s.indexOf("|",j+1);if(e<0)e=s.length;return PT196.has(s.slice(j+1,e))?s.slice(0,i)+V186.seed+s.slice(j):s;}
 /* ===================== end v196 ===================== */
 /* ===== v197: the rule repairs of the tab check (Session 114) — no state, no numbers. */
-TUTOR["menu|Menu"]="⚙️ Menu: the game itself, not the empire.\n💾 Save: the game saves itself every game day and when you leave or close the window; Save now does it at once. Export save writes one file with your pictures in it, Import save reads it back.\n⏱️ Settings: how many seconds a day lasts at ×1, and the text size of every page (100 / 115 / 130 %).\n🤵 Comfort: how often the consigliere whispers, reduced motion, and the tutorials once more.\n🖼️ Pictures: the picture book and 🎞️ Moments, every moment card you have seen.\n🆕 New game starts over on 1 November 2025 — export first if you want to keep this one.\nAbout shows the build and this game's seed.";
+TUTOR["menu|Menu"]="⚙️ Menu: the game itself, not the empire.\n💾 Save: the game saves itself every game day and when you leave or close the window; Save now does it at once. Export save writes one file with your pictures in it, Import save reads it back. With both comes a text file: the prompt and the file name of everybody of ours without a picture.\n⏱️ Settings: how many seconds a day lasts at ×1, and the text size of every page (100 / 115 / 130 %).\n🤵 Comfort: how often the consigliere whispers, reduced motion, and the tutorials once more.\n🖼️ Pictures: the picture book and 🎞️ Moments, every moment card you have seen.\n🆕 New game starts over on 1 November 2025 — export first if you want to keep this one.\nAbout shows the build and this game's seed.";
 {const _p=PAGES.menu;PAGES.menu=function(){let h=_p.apply(this,arguments);try{if(typeof h==="string"&&!/<h2>[^<]*<span class="ii/.test(h))h=h.replace(/<h2>([^<]*)<\/h2>/,(m,t)=>"<h2>"+t+ii(TUTOR["menu|Menu"]).replace('class="ii','class="ii tut')+"</h2>");}catch(e){console.warn("v197",e);}return h;};}
 /* ===================== end v197 ===================== */
 /* ===== v198: the quiet rooms (Session 114) — a page with nothing on it yet shows its place: a painted picture (v181), what brings it to life, and GO. */
@@ -60141,6 +60142,46 @@ const rm345=id=>RM345[id]?`style="--rm345:url('images/holdings/${RM345[id]}.webp
 const med345=(id,ic)=>RM345[id]?`<img class="em345m" src="images/emblems/${RM345[id]}.webp" alt="" data-ic345="${ic}">`:ic;
 document.addEventListener("error",e=>{const i=e.target;if(i&&i.matches&&i.matches("img.em345m"))i.replaceWith(i.dataset.ic345||"");},true);
 [["la_cattedrale","hc345"],["bone_17","hb345"],["holdings","hh345"]].forEach(([f,c])=>{const i=new Image();i.onload=()=>document.body.classList.add(c);i.src="images/hud/"+f+".webp";});
+const PP345={max:4000,style:"Paint it as a realistic, finely detailed cinematic oil painting, like a still from an expensive new crime series: crisp modern detail, deep shadow, warm light with a little cold city light, in dark espresso brown, bordeaux red and antique gold.",
+	crowd:{crew:"Family & Crew",stage:"The stage: artists and the people around them",law:"Our lawyers",fam:"The Virelli family",off:"On our payroll"}};
+function ours345(){const M=new Map(),T=f=>{try{f();}catch(e){console.warn("v345 ours",e);}},add=(n,g,r)=>{if(typeof n!=="string"||!n||n==="Luis Virelli"||M.has(n))return;let a=0;try{a=age44(n);}catch(e){}if(a<V185.adult)return;try{if(crewStatus(n)==="dead"||dead53(n)||dead288(n))return;}catch(e){}
+		let R=null;try{R=rg118(n);}catch(e){}const f=G.fam22&&G.fam22.p&&G.fam22.p[n];if(f&&!adult22(f))return;let c=R&&R.city||"";if(!c)try{const b=G.recruits&&G.recruits[n];c=b&&b.home&&placeName(b.home)||"";}catch(e){}
+		M.set(n,{n,g:f?"fam":g,r:r||"",a,c:c||"Los Angeles",s:R&&R.g||(()=>{try{return gender53(n);}catch(e){return "m";}})()});},
+	job=n=>{let r="";try{r=rank25(n,who24(n))[1];}catch(e){}if(!r||r==="—")try{r=jobOf118(rg118(n));}catch(e){}return r&&r!=="—"?r:"";};
+	T(()=>{if(!G.v288)return;arts288().forEach(a=>{const g=(GEN287[(mu287(a)||{}).gn]||["",""])[1];add(a,"stage",(g?g+" ":"")+"artist");const A=art288(a);Object.keys(SEAT288).forEach(k=>{if(A[k])seats288(A,k).forEach(n=>add(n,"stage",SEAT288[k].n));});if(A.voc)add(A.voc,"stage","Vocal Trainer");});huns288().forEach(n=>add(n,"stage","Talent hunter"));
+		Object.values(v335Fix().t).forEach(L=>L.forEach(t=>add(t[t.k],"stage",t.k==="voc"?"Vocal Trainer":(SEAT288[t.k]||{}).n)));});
+	T(()=>Object.keys((G.v42||{}).law||{}).forEach(id=>{const L=law42(id);if(L)add(L.n,"law","Lawyer");}));
+	T(()=>(G.crew||[]).forEach(n=>add(n,"crew",job(n))));T(()=>Object.values((G.v134||{}).post||{}).forEach(n=>add(n,"crew",job(n))));
+	T(()=>jobs337().forEach(J=>J.who.forEach(n=>{if((G.recruits||{})[n]||(G.fam22&&G.fam22.p[n]))add(n,"crew",job(n));})));
+	T(()=>Object.keys((G.fam22&&G.fam22.p)||{}).forEach(n=>add(n,"fam","")));
+	T(()=>payB97().forEach(b=>add(b.n,"off",job(b.n))));return [...M.values()];}
+async function none345(){const L=ours345();let up=new Set();try{up=new Set((await GGPics.keys()).map(String));}catch(e){}return L.filter(p=>!up.has("person:"+p.n)&&!pic185(p.n));}
+function look345(L){const fresh=[];return Promise.all(L.map(p=>new Promise(k=>{const s=slug185(p.n),im=new Image();im.onload=()=>{fresh.push(s);k();};im.onerror=()=>k();im.src=urlP185(s);}))).then(()=>{if(fresh.length){knowP185(fresh);keepP185();}return fresh.length;});}
+const SC345=[
+	[/artist|rapp|sing/i,["the recording booth of a studio, a microphone and warm foam walls","the side of a stage before the show, coloured light in the smoke","a rooftop at dusk with the city lights behind"]],
+	[/hunter|talent/i,["the back row of a small club, a singer far off in the light"]],[/trainer|vocal/i,["a rehearsal room with an upright piano and sheet music"]],[/produc|sound/i,["the mixing desk of a studio, small lights and two large speakers"]],
+	[/manager|market|social/i,["a bright label office at night, gold records on the wall, a laptop open"]],[/lawyer|counsel|notary|advoc/i,["a law office with full bookshelves and a green desk lamp"]],
+	[/judge|court|prosecut|district attorney/i,["a wood-panelled courtroom, empty benches"]],[/police|detective|sergeant|captain|sheriff|officer|agent|federal/i,["a police office at night, desks and a glass wall","a parking garage under cold tube light, a dark sedan"]],
+	[/mayor|council|senat|governor|minister|politic|congress/i,["the steps of a city hall at dusk"]],[/customs|port|dock|harbour/i,["a container port at night, cranes under floodlights"]],
+	[/doctor|medic|nurse|surgeon/i,["a small private clinic, a steel table and a lamp"]],[/chemi|lab|cook|scien/i,["a laboratory with glassware and steel tables"]],[/driv|wheel|getaway|truck/i,["a car at the kerb on a wet street, its lights on","a truck yard at dawn, rows of trailers"]],
+	[/pilot/i,["a small airfield at dusk, a propeller plane"]],[/mechanic/i,["a garage, a car on the lift and tools on the wall"]],[/hack|tech|elect/i,["a dark room with three screens and cables"]],[/guard|security|muscle|bouncer/i,["the gate of a warehouse at night, a camera above it","the door of a club, a rope and warm light"]],
+	[/account|book|bank|launder/i,["a back office with ledgers, a cash counter and a desk lamp"]],[/farm|grow/i,["a greenhouse at dawn, rows of green plants"]],[/priest|church/i,["a church with candles and stained glass"]],
+	[/capo|boss|lieutenant|don|director|chair|founder|head/i,["a panelled back room, a long table and leather chairs","a private table in an Italian restaurant, a candle and red wine"]],
+	[/soldier|runner|dealer|hustler|lookout|leader|street|associate|recruit/i,["a street corner of the city at night, a lit corner shop","a low house with a porch light, a car in the drive","a basketball court under one street lamp","a barbershop after closing, mirrors and warm bulbs","an alley with murals, wet asphalt","a diner window at night, neon on the glass"]]],
+	SF345=["the family pizzeria, the oven glowing","the dining room of a family house, old photographs on the wall","a church square at dusk"],SO345=["a city street at dusk, windows lighting up","a quiet bar, bottles in warm light","a hotel lobby with marble and brass"];
+function behind345(p){const L=p.g==="fam"?SF345:((SC345.find(x=>x[0].test(p.r))||[])[1]||SO345);return L[hstr("s345|"+p.n)%L.length];}
+function prompt345(p){let L=[];try{L=lk4_119(p.n)||[];}catch(e){}const w=p.s==="f",ink=L.some(x=>/^The ink gives/.test(x)),r=p.r?", "+p.r.replace(/^[^\p{L}]+/u,"").split(" · ")[0]:"";
+	return `Portrait of a fictional adult ${w?"woman":"man"}, ${p.a} years old${r}, in ${p.c}. ${L.slice(0,3).join(" ")}${ink?` ${w?"She":"He"} has plain tattoos on the hands and the neck, without letters or signs.`:""} From the waist up, the face turned to the viewer and clearly lit. Behind, out of focus: ${behind345(p)}.`;}
+function text345(L){const o=["GOLDEN GLOBE — portraits still to paint: "+L.length,"Game day "+(Math.floor(G.t)+1)+" · "+fmtDate(Math.floor(G.t)),"",
+	"FOR CHATGPT — READ THIS FIRST","1. Make one separate picture for every person below. Every face is different; nobody looks like a real person.","2. "+PP345.style,
+	"3. Everything plays in 2026: clothes, haircuts, phones, cars, buildings. Nothing retro.","4. Upright format 5:6, "+V185.w+" × "+V185.h+" pixels, saved as WebP. One person in each picture. No text, letters, logos or flags.",
+	"5. Save every picture under exactly the FILE of that person: same letters, same underscores, same folder.","6. Give the pictures back in one zip that holds the folder "+V185.dir+" so that it can be unpacked straight into the game folder.",
+	"","AFTERWARDS: unpack the zip into the folder of GOLDEN_GLOBE.html, then press Save now in the Menu. The game shows the new portraits and this list gets shorter.",""];let i=0;
+	Object.entries(PP345.crowd).forEach(([g,t])=>{const Q=L.filter(p=>p.g===g).sort((a,b)=>a.n.localeCompare(b.n));if(!Q.length)return;o.push("","=== "+t.toUpperCase()+" ("+Q.length+") ===","");Q.forEach(p=>o.push(++i+". "+p.n,"FILE: "+urlP185(slug185(p.n)),"PROMPT: "+prompt345(p),""));});return o.join("\r\n");}
+async function save345(){if(MAPWIN||!G)return 0;let L=await none345();const f=await look345(L.slice(0,PP345.max));if(f){L=await none345();toast("🖼️ "+f+" new portrait"+(f===1?"":"s")+" found");try{renderAll();}catch(e){}}
+	if(!L.length)return 0;dl119("golden-globe-portraits-day"+(Math.floor(G.t)+1)+".txt",text345(L));toast("📄 "+L.length+(L.length===1?" person has":" people have")+" no picture yet: the prompts are in the text file");return L.length;}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#mSave,#mExport"))setTimeout(()=>save345().catch(x=>console.warn("v345 prompts",x)),300);});
+{const _s=scanP185;scanP185=function(){const r=_s.apply(this,arguments);none345().then(L=>look345(L)).then(n=>{if(n)toast("🖼️ "+n+" new portrait"+(n===1?"":"s")+" of our own people");}).catch(()=>{});return r;};}
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{

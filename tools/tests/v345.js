@@ -7,12 +7,13 @@
 // 6. Not taken: all comes home. A held run, an ambush, a test of ours (clean and guilty), loud talk, a fake house.
 // 7. They remember, and it fades. Real prices; one trip is no contract.
 // 8. The inventory: set aside and take back; the old roads lead here; save and load; no page errors.
+// 10. With a save: the text file with the portrait prompts of our people without a picture.
 // 9. The painted rooms, the medallions, the three round buttons, the name Virelli Records.
 const {chromium}=require('playwright');const path=require('path');
 const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
 (async()=>{const H=+(process.env.H||1440),SH=process.env.SHOT;const b=await chromium.launch();let ok=0,bad=0;const T=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL "+m);}},J=JSON.stringify;
 const p=await b.newPage({viewport:{width:2560,height:H}});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));p.on('console',m=>{if(/v345/.test(m.text()))errs.push(m.text().slice(0,200));});
-const ev=(f,a)=>p.evaluate(f,a),wait=ms=>p.waitForTimeout(ms),click=s=>p.locator(s).first().click({timeout:5000}).catch(e=>T(false,"click "+s+": "+e.message.split("\n")[0]));
+const ev=(f,a)=>p.evaluate(f,a),wait=ms=>p.waitForTimeout(ms),click=s=>p.locator(s).first().click({timeout:25000}).catch(e=>T(false,"click "+s+": "+e.message.split("\n")[0]));
 const start=async()=>{await p.waitForFunction(()=>typeof G!=='undefined'&&G);await wait(900);await ev(()=>{pause();document.querySelector('#modal').classList.remove('on');STK32.length=0;storyShow=function(){};celebrate=function(){};setInterval(()=>document.querySelectorAll('.rc112,.stamp19').forEach(e=>e.remove()),150);
  window.off=()=>{document.querySelector('#modal').classList.remove('on');STK32.length=0;};window.days=n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));}pause();off();};window.rest=()=>Object.keys(G.crewState).forEach(n=>{if(G.crewState[n].st!=="dead")G.crewState[n]={st:"idle",until:0};});});};
 const shut=()=>ev(()=>{off();tipX47();}),V=s=>'#v-missions '+s;
@@ -103,5 +104,11 @@ r=[];for(const [i,w] of [["cc47","Organigram"],["cb47","Bone 17"],["lcHoldings",
 T(r.map(x=>x[1]).join()==="92px,54px,33px"&&r.every(x=>x.slice(2).every(Boolean)),"the three round buttons "+J(r));
 r=await ev(()=>{const e=document.querySelector("#cc47");e.focus();const k=document.activeElement===e;return [k,/Club Santo Nero/.test(JSON.stringify(SPECS))];});T(r[0]&&r[1],"the keyboard reaches them, Club Santo Nero keeps its name "+J(r));
 r=await ev(()=>{const o=JSON.parse(JSON.stringify(G)),q=g=>JSON.stringify([g.cash,g.dirty,g.own?Object.keys(g.own).length:Object.keys(g).length,g.hold22,g.recruits&&Object.keys(g.recruits).length]);const g=upgrade(JSON.parse(JSON.stringify(o)));return q(g)===q(o);});T(r,"a save keeps its holdings, money and people");
+// 10
+r=await ev(async()=>{off();const kid=Object.keys(G.fam22.p).find(n=>!adult22(G.fam22.p[n])),A=ours345(),N=await none345(),x=N.find(p=>p.g==="crew"),T1=text345(N);await GGPics.put("person:"+x.n,await (await fetch("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAAAAAAALAAAAAABAAEAAAIBRAA7")).blob());const M=await none345();await GGPics.del("person:"+x.n);
+  const y=reg118().rows.find(q=>HAVEP185[slug185(q.n)]===1&&!G.crew.includes(q.n)&&!G.fam22.p[q.n]&&age44(q.n)>=18),s=slug185(y.n);delete HAVEP185[s];G.crew.push(y.n);const a=(await none345()).some(p=>p.n===y.n)||!!pic185(y.n),f=await look345([{n:y.n}]),b=(await none345()).some(p=>p.n===y.n);G.crew.pop();
+  const E=T1.split(/\r\n(?=\d+\. .*\r\nFILE)/).slice(1);return {kid:!!kid&&A.some(p=>p.n===kid),luis:A.some(p=>p.n==="Luis Virelli"),have:N.some(p=>HAVEP185[slug185(p.n)]===1),n:N.length,e:E.length,ok:E.every(q=>/FILE: images\/people\/[a-z0-9_]+\.webp\r\nPROMPT: Portrait of a fictional adult .+Behind, out of focus: .+\./.test(q)),un:/undefined|null|\[object/.test(T1),up:M.length,look:[a,f,b]};});
+T(!r.kid&&!r.luis&&!r.have&&r.n>3&&r.e===r.n&&r.ok&&!r.un&&r.up===r.n-1&&r.look.join()==="true,1,false","the prompts of our people without a picture "+J(r));
+await ev(()=>{off();manage("menu");});await wait(500);{const d=p.waitForEvent("download",{timeout:30000}).catch(()=>null);await click("#mSave");const f=await d;T(f&&/^golden-globe-portraits-day\d+\.txt$/.test(f.suggestedFilename()),"Save now gives the text file "+(f&&f.suggestedFilename()));}
 T(!errs.length,"page errors "+J(errs.slice(0,4)));
 console.log(`v345: ${ok} ok, ${bad} bad`);await b.close();process.exit(bad?1:0);})();

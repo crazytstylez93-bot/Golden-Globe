@@ -1,5 +1,7 @@
 # Golden Globe — the banner pictures (v181, v182)
 
+**Portraits of our own people (v345):** Save now or Export save in the Menu gives `golden-globe-portraits-day<N>.txt`: a prompt and the file place for everybody of ours without a picture. Unpack what comes back into the game folder and press Save now again: the game finds them; `tools/pictures.py` and `tools/faces.js` make it lasting in the repo.
+
 The game shows a painted picture where one is in the folder `images/banners/`, and draws the scene itself where none is. This file is the list of what to paint: **206 pictures** — all in the folder since Session 112. **What comes after them (13 more banners and the people's portraits, v185): `docs/PICTURES_2.md` and the checklist `docs/PICTURE_TRACKER_2.md`.** The same list, always up to date, is in the game: **Menu › Pictures › ⬇ THE LIST**.
 
 ## How
