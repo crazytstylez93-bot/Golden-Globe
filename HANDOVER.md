@@ -23,7 +23,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next: whatever he names. The big test ran for v314 to v336 (all tests, both heights; what failed is repaired or, where the test was old, brought in line); `audit30` comes after it.** **Another chat changes the look of this file: start from the newest `main`.**
+**What is next: whatever he names. The big test ran for v314 to v336 (all tests, both heights; what failed is repaired or, where the test was old, brought in line). Merged on his word while the map test (`city.js`, both heights) ran once more and before `audit30`: `docs/SESSION_NOTES.md` › v336 says how they ended.** **Another chat changes the look of this file: start from the newest `main`.**
 0b. **Who gets which seat:** a proposal with names went to him (family: Consigliere, Underboss, capos, made men; friends: City Crowns, Commanders, Lieutenants). His answer: not yet, keep it in mind (`docs/BACKLOG.md`).
 0a. **The story plan is built whole** (v257, v258, v259).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
