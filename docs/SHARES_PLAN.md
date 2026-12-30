@@ -1,8 +1,10 @@
-# Going public: one co-founder, investors, the shareholders' table (🔲 PLAN, waits for his go)
+# Going public: one co-founder, investors, the shareholders' table (🔲 PLAN, his answers worked in, waits for his go)
 
 Session 125, 30 December 2026. His words, in short: one co-founder only (also on the signed papers), who buys himself in; founding a new holding costs money; a holding that makes enough a month can go public with a button to the right of the founders; a click tells what it means, the price of a share and the investment it needs; at most ten major shareholders meet every quarter, their opinion rises and falls, the share moves every month; founder, co-founder and heads always keep 51%; about 1,500 investors from small to very large, each drawn by the kinds of branches and how much of the holding they are.
 
-**Every number here is [PROPOSED].** Pictures: `tools/mockups/going_public.html` (three screens).
+**His answers, 30 December 2026 (they replace the first proposal):** Luis 71%, co-founder 9%, 5% for each Head of Board; after the bell Luis never under 21%, the co-founder 5%, the public 49%, and the heads share the other 25%, a head with more profit slightly more. Worth = yearly profit × 10, if plausible: it is (› 3). **Shareholders never know that we wash, and the washing goes on.** The money of the bell builds inside the holding. Every holding has its own pot, filled by its branches; once a quarter 10% can go to another holding, counted by the game, and that lowers the profit the table sees.
+
+**Every other number here is [PROPOSED].** Pictures: `tools/mockups/going_public.html` (four screens).
 
 ## 1. How it works today (read in the code, measured in a running game)
 
@@ -24,34 +26,40 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 
 ## 2. One co-founder who buys in
 
-| | Share before | Share after the bell |
-|---|---|---|
-| Luis, founder | 85% | 36% |
-| Co-founder | 10% | 10% |
-| Heads of Board together | 5% | 5% |
-| The public | 0 | 49% at most |
+| Holding | Heads | Luis | Co-founder | Heads together | After: Luis | Co-founder | Heads together | Public |
+|---|---|---|---|---|---|---|---|---|
+| Cultural Holdings | 4 | 71% | 9% | 20% | 21% | 5% | 25% | 49% |
+| Administrative Trust | 3 | 76% | 9% | 15% | 21% | 5% | 25% | 49% |
+| Del Mare | 7 | 56% | 9% | 35% | 21% | 5% | 25% | 49% |
+| Sangue Verde | 5 | 66% | 9% | 25% | 21% | 5% | 25% | 49% |
+| Construction | 1 + Luis | 86% | 9% | 5% | 33.5% | 5% | 12.5% | 49% |
+| Santo Nero | 6 | 61% | 9% | 30% | 21% | 5% | 25% | 49% |
 
-- The 49% comes out of Luis's part alone. **Ours stays 51% for good:** no button sells it, no shareholder can vote it away. An empty seat or a death: that share goes to Luis.
-- **Founding price**, by what the holding does. The co-founder pays 10% of it from their own pocket:
+- His rule read literally: 5% a head, so Luis is what is left. In Construction Luis is the head of the Projects branch himself, so that part is his as well.
+- **After the bell, "slightly more":** the heads stand in order of their branch's profit, half a per cent between two places, together always 25%. Cultural Holdings: hotels 7 · funerals 6.5 · pizzerias 6 · butchers 5.5. The order is made again every January.
+- We may sell less than 49%: what is not sold stays with Luis.
+- **Luis alone no longer has the majority** (21% of 51%). So the share belongs to the SEAT, not to the person: who loses the seat, leaves or dies hands it back, and until somebody new sits there Luis votes with it. That is how the 51% stays ours for good.
+- The heads keep their monthly 10% of their own branch and the managers their 5% (`monthly35`); the share pays only when the pot pays out.
+- **Founding price**, by what the holding does. The co-founder pays 9% of it, for 9% of the shares, from their own pocket:
 
 | Holding | Founding | Co-founder pays |
 |---|---|---|
-| Santo Nero Record Label | $150,000 | $15,000 |
-| Virelli Construction | $200,000 | $20,000 |
-| Sangue Verde Agrotek | $250,000 | $25,000 |
-| Del Mare Import Group | $300,000 | $30,000 |
-| Virelli Administrative Trust | $900,000 | $90,000 |
+| Santo Nero Record Label | $150,000 | $13,500 |
+| Virelli Construction | $200,000 | $18,000 |
+| Sangue Verde Agrotek | $250,000 | $22,500 |
+| Del Mare Import Group | $300,000 | $27,000 |
+| Virelli Administrative Trust | $900,000 | $81,000 |
 
 - The picker shows what each person can pay. Not enough: we lend it, and they owe Luis (loyalty up, a favour open).
-- The co-founder now earns: 10% of every dividend.
-- **Papers:** one signature line for the co-founder, "bought in for $X on (date)"; Heads of Board are named with their 5%.
+- The co-founder now earns: 9% of every payout, 5% after the bell.
+- **Papers:** one signature line for the co-founder, "bought in for $X on (date)"; every Head of Board is named with their 5%.
 - **Old saves:** the first co-founder stays, the second is bought out and gets the money and a thank-you. In Virelli Cultural Holdings that is Nonna: her part goes with the $215,000 chair, Paolo stays.
 
 ## 3. Going public
 
 **Where:** Operations › Business › Holdings. In the page and in the window of a holding, to the right of the co-founder: 🔔 GO PUBLIC. Not ready: a grey button that says what is missing.
 
-**When:** $250,000 a month left after board pay (average of 3 months) · 2 branches open · 3 months without a loss · Legal name level 3 · a co-founder and all heads seated.
+**When:** $260,000 a month left after board pay (average of 3 months) · 2 branches open · 3 months without a loss · Legal name level 3 · a co-founder and all heads seated.
 
 **What it is worth:** profit a month × 12 × 10. The holding of the test (19 buildings) leaves $469,032 a month after board pay:
 
@@ -64,16 +72,49 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 | Auditors, lawyers, the exchange, paid first | −$1,500,000 |
 | **Left, clean** | **$24,148,529** |
 
-Why × 10 and not today's rule (8 × yearly SALES): that rule would say $299M for these 19 shops. At × 10 the bell pays about what the 16 bought buildings cost ($30M): once enough to build the holding a second time, never a jackpot.
+**Checked against real companies (searched 30 December 2026):**
 
-**Three steps:** ① the papers (30 days; the auditors look first, dirty money in the tills makes them ask) → ② the tour (three dinners in three cities, choose whom to charm; each good one lifts the price up to 15%) → ③ the bell (a show, the first price on the board).
+| | Places | Profit a year | Raised |
+|---|---|---|---|
+| Lowest door of Nasdaq (Capital Market, net income rule) | | $750,000 | the public part must be worth $15M (since January 2026) |
+| Kura Sushi, 2019 | 22 | $1.7M | 2.9M shares × $14 = $40.6M |
+| GEN Korean BBQ, 2023 | 34 | $11.4M | $43.2M |
+| Portillo's, 2021 | 67 | $12.3M | $405M |
+| **Ours at the lowest door** | about 11 | $3.1M | **$15.3M** |
+| **The test holding** | 19 | $5.6M | **$27.6M** |
+
+- **Why $260,000:** at × 10 and 49% the public part is then worth $15,288,000, just over the real $15M. The first proposal ($250,000) gave $14.7M: just under. After the bank and the papers $12.7M is left. A holding of only small shops needs about 11 buildings, four hotels reach it alone (the second branch is still needed).
+- **× 10 is plausible, on the careful side:** GEN sold at about 34 times its yearly profit (4.14M shares were 12.8% of the company, × $12); listed restaurants and hotels stand near 30 times the profit expected next year, food makers 17 (Damodaran). Ours is a small family business that keeps the last word, so it starts lower and can climb to 18.
+- **Costs:** a bank took 7% on more than 90% of the IPOs of $20–80M (1995–98); all costs together averaged 7.2% in 2025, over 20% for some small ones. Ours: 12.4%.
+- Real companies sell less at once (GEN about 13%). 49% is his choice; the slider may stand lower.
+- Today's rule (8 × yearly SALES) would say $299M for these 19 shops.
+- Not read: Ritter's tables of all IPOs (the site is blocked in this session).
+
+**Three steps:** ① the papers (30 days; the auditors read the open book, › 3b) → ② the tour (three dinners in three cities, choose whom to charm; each good one lifts the price up to 15%) → ③ the bell (a show, the first price on the board).
 
 **The price each month:** it walks a third of the way to "profit × 12 × how much they believe in us". That last number starts at 10 and lives between 6 and 18: growth −3 to +4 · the table −2 to +2 · the name of the branches 0 to +2 · trouble (raid, closure, case, death) −4 to 0 · the wind of the sector ±1 (hotels, media, pharma … the sectors of our Stock Market).
 
 **What it costs us, so that it is a choice:**
-- A dividend every quarter (0, 25, 50 or 75% of the profit). Luis's 36% goes to his OWN account.
-- **The books are open.** Every quarter auditors read how much a shop washes. Above 60% of its room a question comes at the table, above 85% it can become a case. A holding that stays private washes in peace.
+- A dividend every quarter (0, 25, 50 or 75% of the profit), and Luis gets 21% of it instead of 71%. A quarter of the test holding, 10% sent away, half paid out: Luis $132,970, the co-founder $31,660, the heads $158,298, the public $310,264.
+- The shareholders look at growth and trouble, **never at the washing** (› 3b).
 - Bad news is public: a raid costs money and price.
+
+## 3b. The pots
+
+- **One pot a holding**, from the day its papers are signed. Every month its branches put in what is left after board pay; the pop-up shows what each branch brought. The money of the bell goes into the same pot.
+- **Three ways out, no fourth:** 🏗️ build (buy, upgrade, open a branch of THIS holding) · 🤝 10% to a sister · 💵 a payout by the shares. A private holding pays out whenever Luis wants (71 / 9 / 5 / 5 / 5 / 5), a listed one only at the table.
+- **The 10%, once a quarter, counted by the game:** 10% of the profit of that quarter. It is taken before the dividend and the table sees the profit without it: test holding $1,407,095 → sent $140,710 → they see $1,266,386. GROWTH and DIVIDEND do not like it, CALM does not mind, and the share price feels it for that quarter.
+- **Why of the profit and not of the whole pot:** after the bell the pot holds $24M; 10% of that is more than the whole profit of the quarter, so the table would see a LOSS of $1.1M. The investors paid to build here.
+- The sister may build with it, but it never counts as HER profit: else two holdings push each other onto the exchange.
+- **What changes for the rest:** the profit no longer lands in the shared Holdings account by itself. That account lives on the washing, the rents, Luis's payouts and what else comes in. Old saves: the pots start empty, the shared account keeps every dollar.
+- Buying from the pot is one choice in the pay window (`sp137` / `MIX300`): FROM THE POT · CLEAN · DIRTY.
+- **Trap (measured):** what the month books for all buildings and the sum of the branches are not the same number (a test month booked $4.4M, the branches say about $3.5M). The pot must take what was really booked; the test proves shared account + pots = the same total as before.
+
+**The washing stays ours alone (measured).** $628,236 washed through a hotel: $571,694 landed in the shared account, the profit of the hotels stayed $381,362 to the dollar. So the washed money already stands outside the profit, and it never goes into a pot:
+- **The open book:** sales, costs, profit, pot. That is all the table ever sees.
+- **Our own book:** the washing, for Luis and his money people. The page Laundering stays as it is: same shops, same room, same fee. A listed holding washes as much as before.
+- **The auditors of the first proposal are gone.** No shareholder asks, finds out or loses trust because of washing. One old small event does the opposite (`EV255_S`, "A shareholder asks … why {shop} earns more than it can sell"): it is taken out.
+- The police stay what they are today: they can still follow money. When a case opens, the table hears "trouble with the law", never which kind.
 
 ## 4. The 1,500 investors
 
@@ -130,7 +171,7 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 | Place | What |
 |---|---|
 | Operations › Business › Holdings | 🔔 GO PUBLIC; after the bell a brass plate there: price, arrow, 🏛️ TABLE |
-| The same page, a listed holding | two views: BRANCHES · SHARES (who owns it as a bar, the ten, the price of 24 months, dividend, buy back) |
+| The same page, a listed holding | two views: BRANCHES · SHARES (who owns it as a bar, the ten, the price of 24 months, dividend, buy back) and in the window of every holding 🏦 THE POT |
 | Finances › Stock Market | our listed holdings on top of the list, with a real price; the old button goes |
 | Finances › The Books | dividends, the bell, the cost of the papers |
 | Family & Crew › People › 💼 Investors | the 1,500, drop-downs for kind, purse, city, wants |
@@ -166,16 +207,17 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 
 | Version | What | Touches |
 |---|---|---|
-| **v340** | One co-founder who buys in, founding prices, the papers, old saves, Construction counts its rent and projects, the old button closed | `hd35().f`, `founder35`, `sign35`, `trust35`, `holding35`, `drill45`, `luisShare35`, `bornB228`, the first hour (v321b) |
+| **v340** | One co-founder who buys in, founding prices, the papers, old saves, Construction counts its rent and projects, the old button closed, **the pots and the 10%** | `monthlyBuildings`, `sp137`, `acc36`, `hd35().f`, `founder35`, `sign35`, `trust35`, `holding35`, `drill45`, `luisShare35`, `bornB228`, the first hour (v321b) |
 | **v341** | 1,500 investors, tastes, purses, their page | the late name book, `fill128`, `same25.js`, `place.js`, `rete.js` |
-| **v342** | GO PUBLIC, the three steps, the price, SHARES, Stock Market, dividend, auditors | `px20`, `trade20`, `stocks20Daily`, `OUT14`, `IN36`, cases |
+| **v342** | GO PUBLIC, the three steps, the price, SHARES, Stock Market, dividend | `px20`, `trade20`, `stocks20Daily`, `OUT14`, `IN36`, `EV255_S` |
 | **v343** | The table, papers, voices, motions, sharks, fronts, flavours, the show | `show245`, `needsAll64`, `gift` and dinner of the person page |
 
 The hole of fault 1 can be closed by itself today.
 
-## 10. What he decides
+## 10. What he decided, and what is open
 
-1. Is 85 / 10 / 5 before and 36 / 10 / 5 / 49 after right?
-2. Is $250,000 a month the right moment? (About 10 buildings, half the test holding.)
-3. Worth = yearly profit × 10, instead of today's rule on sales?
-4. Open books: may auditors look at what a listed shop washes?
+1. ✔ 71 / 9 / 5 a head before; 21 / 5 / 25 / 49 after (› 2).
+2. ✔ Checked against real companies: $260,000 a month (› 3).
+3. ✔ × 10: plausible, on the careful side (› 3).
+4. ✔ Shareholders never see the washing and it goes on as today (› 3b).
+5. **Open:** is the 10% taken from the profit of the quarter (proposed) or from the whole pot, the money of the bell included?
