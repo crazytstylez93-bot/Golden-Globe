@@ -575,7 +575,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v333 (Session 124):** The game saves itself every game day and when the window is left or closed.
 - [x] **v334 (Session 124):** A quiet start: the first three weeks only what hits us or needs an answer comes up.
 - [x] **v335 (Session 124):** Teams in the studios: MANAGERS and VOCAL TRAINERS as two tabs in South Central Sound, MARKETING EXPERTS in Blackwave; a click on Crew opens them; ⇄ on everybody; ⚡ BEST TEAMS; half a year together works better; a rival can call the best trainer away; a retired star can train; 200 vocal trainers; MANAGERS, VOCAL TRAINERS and MARKETING EXPERTS as tabs in the Talent Pool.
-- [x] **v336 (Session 124):** Repairs after the big test: a game day is about four times faster; 📜 is back on Recruit and Poaching; every painted city stands free of the map box (Voltri in Genoa was under it); the Board Feast is wider; the record player no longer scrolls while the record turns.
+- [x] **v336 (Session 124):** Repairs after the big test: a game day is about four times faster; 📜 is back on Recruit and Poaching; every painted city stands free of the map box (Voltri in Genoa was under it); the Board Feast is wider; the record player no longer scrolls while the record turns. A newborn no longer gets her mother's exact name.
 - [ ] The big test and `audit30` on v325; every number marked [PROPOSED]; a lighter first of the month; 34 parish portraits; 150 star pictures.
 
 ## Wishes of 28 December 2026, in this order

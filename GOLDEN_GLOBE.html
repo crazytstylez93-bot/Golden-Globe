@@ -33648,7 +33648,7 @@ function hire125(c,o){if(!c)return false;const ok=hire99(c,Object.assign({how:c.
 {const _h=hire98;hire98=function(x){if(x&&x.c&&/^c125_/.test(String(x.c.id))){const c=findRec125(x.c.id);if(!c){toast("No longer looking for work.");return false;}return hire125(c,{quiet:1});}return _h.apply(this,arguments);};}
 
 const NCT125=["recruit","recruit","dealer","muscle","driver","mechanic","cook","nurse","builder","dock","trucker","shop","barowner","taxi","security","accountant","teacher","doctor","hacker","fence","landlord","agent","photographer","chemist"];
-function newcomer125(city,r,day,tag0){const V=v125Fix(),R=reg118(),C=city90(city);if(!R||!C)return null;const used=new Set(R.ix.keys());Object.keys((G.v230||{k:{}}).k||{}).forEach(k=>used.add(k));const o=un118(r,C.ctry||USA23,C.cont||"",null,used);if(!o||!o.n||G.fam22.p[o.n]||G.crew.includes(o.n))return null;
+function newcomer125(city,r,day,tag0){const V=v125Fix(),R=reg118(),C=city90(city);if(!R||!C)return null;const used=new Set(R.ix.keys());Object.keys((G.v230||{k:{}}).k||{}).forEach(k=>used.add(k));let o=un118(r,C.ctry||USA23,C.cont||"",null,used);for(let t=0;t<9&&o&&vir321(o.n);t++)o=un118(r,C.ctry||USA23,C.cont||"",null,used);if(!o||!o.n||G.fam22.p[o.n]||G.crew.includes(o.n))return null;
 	const tag=tag0||pick(r,NCT125),unit=pick(r,C.units),A=age118(r,tag);let street="";try{street=pick(r,streets91(unit));}catch(e){}
 	let from="out of town";try{const Rd=roads121(city);if(Rd.length)from=pick(r,Rd).to;}catch(e){}
 	let tie=null;{const L=R.rows.filter(x=>x.city===city&&(x.src==="loc"||x.src==="wf")&&!x.minor&&!x.out&&R.ix.get(x.n)===x);if(L.length)tie=[pick(r,L).n,r()<.4?"family":"friend"];}
@@ -37234,7 +37234,7 @@ function fam165(day){const V=v165Fix(),mk=mk165(day),R=reg118(),P=v125Fix().par,
 		alert({ic:"💍",imp:0,cat:"crew",title:short22(n)+" married "+short22(x.n),lines:[`${n} married ${x.n} (${x.tag?TBY118[x.tag]?TBY118[x.tag].n.toLowerCase():x.tag:"of "+city}) at the parish. Bone 17 sent flowers.`]});log165("💍 "+n+" married "+x.n);});
 	fam231()/* v231 (in place) */.forEach(n=>{if(out.kid.length)return;const W=mate231(n);if(!W||day-W.d<V165.fam.kidAfter)return;const K=V.kids[n]||[];const a=age44(n);if(a<V165.fam.kidAge[0]||a>V165.fam.kidAge[1])return;
 		if(K.length&&day-K[K.length-1].d<V165.fam.kidAfter)return;if(frac(G.seed,"kid165",n,mk)>=V165.fam.pKid)return;const g=frac(G.seed,"kidg165",n,mk)<.5?"m":"f",L=g==="m"?KIDM165:KIDF165;
-		const i0=Math.floor(frac(G.seed,"kidn165",n,mk)*L.length),sn=sur231(n,W.to);let f=null;for(let i=0;i<L.length&&!f;i++){const c=L[(i0+i)%L.length];if(!K.some(k=>k.f===c)&&!R.ix.has(c+" "+sn)&&free230(c+" "+sn))f=c;}if(!f)return;K.push(sn===sur165(n)?{g,f,d:day,mo:W.to}:{g,f,d:day,mo:W.to,sn});V.kids[n]=K;out.kid.push([n,f,g]);
+		const i0=Math.floor(frac(G.seed,"kidn165",n,mk)*L.length),sn=sur231(n,W.to),KF=famOf41(n)||[];let f=null;for(let i=0;i<L.length&&!f;i++){const c=L[(i0+i)%L.length];if(!K.some(k=>k.f===c)&&!R.ix.has(c+" "+sn)&&c+" "+sn!==n&&c+" "+sn!==W.to&&!KF.some(x=>x.n===c+" "+sn)&&free230(c+" "+sn))f=c;}if(!f)return;K.push(sn===sur165(n)?{g,f,d:day,mo:W.to}:{g,f,d:day,mo:W.to,sn});V.kids[n]=K;out.kid.push([n,f,g]);
 		alert({ic:"👶",imp:0,cat:"crew",title:`${short22(n)} has a ${g==="m"?"son":"daughter"}`,lines:[`${f} ${sn}, born ${fmtDate(day)} to ${n} and ${W.to}. Family only: a child never comes near the business.`]});log165("👶 "+f+" "+sn+" born to "+n);});
 	return out;}
 function mem165(n,k,amt,t){if(!n||!G)return;const V=v165Fix(),M=V.mem[n]=V.mem[n]||{f:0,s:0,ev:[]};M[k]=(M[k]||0)+amt;M.ev.push({d:Math.floor(G.t),k,t});if(M.ev.length>5)M.ev.splice(0,M.ev.length-5);}
@@ -67020,6 +67020,7 @@ button.bx321b{cursor:pointer;transition:transform .16s}button.bx321b:hover{trans
 .bx321c{overflow:clip;overflow-clip-margin:14px}
 .pop.fe35:not(#_){width:min(1060px,100%)}
 @media (max-height:1320px){#modal .pop.k112.ti267 > .body{padding-top:var(--s1)!important}}
+@media (max-height:1320px){#modal .c1-114 > .pn114 > .pw91 > svg.np91{max-height:400px}}
 /* end v336 css */
 </style>
 </body>
