@@ -16574,7 +16574,7 @@ sk32=function(n){const o=skBase40(n);if(!G||!G.v40)return o;const L=lv40(n);if(L
 function spouse44(n){const p=fp44(n);if(p&&p.sp&&alive44(p.sp))return p.sp;const s=G.v44.sp[n];if(s&&alive44(s))return s;if(!p&&G.crew.includes(n)===false){}return "";}
 function outsideWed44(n){if(fp44(n)||G.v44.sp[n])return false;try{const F=famOf41(n);return !!(F&&F.some(x=>x.rel==="Spouse"));}catch(e){return false;}}
 function adult44(n){const p=fp44(n);if(p)return adult22(p);const s=G.v44.su[n];if(s)return true;return true;}
-function age44(n){const p=fp44(n);if(p)return age22(p);const s=G.v44.su[n];if(s)return s.age+Math.floor((G.t-s.d)/365.25);const R=(G.recruits||{})[n];if(R&&R.age)return R.age;globalThis.AGB230=n;/* v230 (in place): this answer has no clock; the last wrapper adds it */return 22+Math.floor(frac(sd186(),"age44",n)/* v186 (in place) */*24);}
+function age44(n){const p=fp44(n);if(p)return age22(p);const s=G.v44.su[n]||su345(n);if(s)return s.age+Math.floor((G.t-s.d)/365.25);const R=(G.recruits||{})[n];if(R&&R.age)return R.age;globalThis.AGB230=n;/* v230 (in place): this answer has no clock; the last wrapper adds it */return 22+Math.floor(frac(sd186(),"age44",n)/* v186 (in place) */*24);}
 function single44(n){return n!=="" && alive44(n)&&adult44(n)&&!spouse44(n)&&!outsideWed44(n);}
 function dating44(n){const D=G.v44.dt;for(const k in D){const x=D[k];if(x.a===n)return x.b;if(x.b===n)return x.a;}return "";}
 function anc44(n,depth){const out=new Set(),P=G.fam22.p;let cur=[n];for(let i=0;i<depth;i++){const nx=[];cur.forEach(c=>{const p=P[c];(p&&p.par||[]).forEach(x=>{if(!out.has(x)){out.add(x);nx.push(x);}});});cur=nx;}return out;}
@@ -18148,7 +18148,7 @@ function close51(a,b){const P=G.fam22&&G.fam22.p;if(!P||!P[a]||!P[b]||a===b)retu
 	const pa=P[a].par||[],pb=P[b].par||[];if(pa.some(x=>pb.includes(x)))return true;
 	return SIB51.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));}
 function line51(a,b){const P=G.fam22&&G.fam22.p;return !!(P&&P[a]&&P[b]&&!P[a].inl&&!P[b].inl&&blood44(a,b)&&!close51(a,b));}
-canWed44=function(a,b){if(a===b||!single44(a)||!single44(b)||!romance44(a)||!romance44(b))return false;if(close51(a,b))return false;return Math.abs(age44(a)-age44(b))<=V44.ageGap+6;};
+canWed44=function(a,b){if(a===b||kin345(a,b)||!single44(a)||!single44(b)||!romance44(a)||!romance44(b))return false;if(close51(a,b))return false;return Math.abs(age44(a)-age44(b))<=V44.ageGap+6;};
 let H51=0;const _bl51=blood44;blood44=function(a,b){return H51?close51(a,b):_bl51(a,b);};
 const _hr51=hearts44;hearts44=function(){H51=1;try{return _hr51.apply(this,arguments);}finally{H51=0;}};
 const _cd51=cands44;cands44=function(n){const out=_cd51.apply(this,arguments);try{const me=fp44(n);if(!me||me.inl)return out;const seen=new Set(out.map(x=>x.n));
@@ -19065,7 +19065,7 @@ function why53(a,b){if(a===b)return "Not themselves.";if(kin345(a,b))return "Fam
 	const gap=Math.abs(age44(a)-ag),mx=V44.ageGap+6;if(gap>mx)return gap+" years apart — at most "+mx+".";return canWed44(a,b)?"":"Not possible now.";}
 function cand53(n,mode){const g=gender53(n),L=[];
 	pool53(n).forEach(o=>{const x=o.n;if(gender53(x)===g||dead53(x)||!alive44(x))return;let ag;try{ag=age44(x);}catch(e){return;}if(!(ag>=18)||!adult44(x))return;
-		try{if(close51(n,x))return;}catch(e){}if(!single44(x))return;const ok=canWed44(n,x)&&!(dating44(x)&&dating44(x)!==n);if(mode==="best"&&!ok)return;
+		try{if(close51(n,x)||kin345(n,x))return;}catch(e){}if(!single44(x))return;const ok=canWed44(n,x)&&!(dating44(x)&&dating44(x)!==n);if(mode==="best"&&!ok)return;
 		const r=rel44(n,x).v,t=trS53(x);L.push(Object.assign({},o,{ag,ok,why:ok?"":why53(n,x),r,fit:fitP53(n,x),ch:ok?chance53(n,x):0,ts:t.s,bad:t.bad,cd:prCd53(n,x),dt:dating44(n)===x}));});
 	return L;}
 const AGE53=[["all","All ages"],["18","18–25",18,25],["26","26–35",26,35],["36","36–45",36,45],["46","46–65",46,65],["66","66+",66,200]];
@@ -25048,7 +25048,7 @@ guardOne87=function(bid,keep){const o=gBld87(bid);if(!o)return;const x=gd87(bid)
 		body:`<div class="s344" data-on344="${x.n}/${gSlots87(bid)}" ${o.hq52?`data-hq344="1"`:""} data-st344="${B.d}"><div class="z344">${V344.sz.map((z,i)=>`<button class="sz344 ${D.g===z[1]?"sl343":""}" data-s344="sz|${i}" ${z[1]>mx?"disabled":""} data-tip="${esc(z[1]>mx?"This building holds "+mx+" guards at most.":`A head guard, ${z[1]} guards, ${z[2]} on the cameras: ${money(z[4]+z[5])} a month. ${z[6]}.`)}">${z[0]} · ${z[1]}</button>`).join("")}${ii("The head guard is one of ours or a professional; hired guards are in the monthly price, and the wages of our own people come off it. A guard of ours keeps his skills: Shooting counts for all, Strength for the head guard too.")}${x.n&&free.length?`<select data-mv344="1" aria-label="Move the crew"><option value="">🚚 MOVE TO…</option>${free.map(b=>`<option value="${esc(b)}">${esc(gName87(b))}</option>`).join("")}</select>`:""}</div>
 			<div class="p344">${cards.join("")}</div>
 			<div class="gb87 n344">${tl344("🛡️",B.hq?"DEFENCE":"STOPS A RAID",x.n||A.d?A.d:null,B.d,B.hq?"":"%",B.T?`Against the ${B.T.men} men who come around ${fmtDate(B.T.due,1)}.`:B.hq?"Against drive-bys and raids on this HQ.":`Against ${V244.men[2]} armed men.`)}${tl344("⚔️",B.hq?"ATTACK":"LESS TAKEN",x.n||A.a?A.a:null,B.a,B.hq?"":"%",B.hq?"What this HQ strikes back with.":"If it comes to a fight anyway: raiders lose men and carry this much less away.")}${tl344("💵","NOW",null,money(C.now),"",(C.fee?money(C.fee)+" to hire the head guard, ":"")+"the rest of this month.",poor?"bad":"")}${tl344("📅","A MONTH",x.n&&C.was!==C.mo?money(C.was):null,money(C.mo),"","Due on the 1st, on top of the building's own upkeep.")}</div></div>`,
-		foot:`${x.n?`<button class="buy r nt282" data-gx87="1">STAND DOWN</button>`:""}${o.hq52?"":`<button class="btn ghost" data-ga87="1">🏙️ ALL IN ${esc(String(city).toUpperCase())}</button>`}<span style="flex:1"></span>${C.same?"":`<button class="buy ${poor?"r no282":"g"}" data-gp87="${esc(bid)}" ${poor?`data-p282="${C.now}"`:""}>${(x.n?"✔ CHANGE":"🛡️ ADD SECURITY CREW")+" · "+money(C.mo)+" A MONTH"}</button>`}`});
+		foot:`${x.n?`<button class="buy r nt282" data-gx87="1">STAND DOWN</button>`:""}${o.hq52?"":`<button class="btn ghost" data-ga87="1">🏙️ ALL IN ${esc(String(city).toUpperCase())}</button>`}<span style="flex:1"></span>${C.same?"":`<button class="buy ${poor?"r no282":"g"}" data-gp87="${esc(bid)}" ${poor?`data-p282="${C.now}"`:""}>${(x.n?"✔ CHANGE":"🛡️ ADD")+" · "+money(C.mo)+" / MO"}</button>`}`});
 	const set=(g,w)=>{g=clamp(g,1,mx);D.g=g;if(w)D.w=w;D.w=D.w.slice(0,g);D.eq=sz344(g)+1;if(!D.h)D.h=auto344(bid,g).h;re();};
 	m.querySelectorAll("[data-s344]").forEach(b=>b.onclick=e=>{e.stopPropagation();const [k,a]=b.dataset.s344.split("|");
 		if(k==="sz"){const g=V344.sz[+a][1],N=auto344(bid,g);return set(g,D.w.concat(N.w.filter(n=>!D.w.includes(n)&&n!==h)));}
@@ -59912,6 +59912,9 @@ extPage26("missions","Completed Jobs",pageC345,bindC345);
 {const m=merged26("missions","Jobs");if(m&&!m[1].includes("Completed Jobs"))m[1].push("Completed Jobs");OLDSUB26["missions|Completed Jobs"]="Jobs";ICON26["Completed Jobs"]="✔";TILE26["missions|Completed Jobs"]=()=>[done345L().length+" done",v92Fix().hold.length>0,v92Fix().hold.length+" lots wait in the haul room"];}
 TUTOR["missions|Completed Jobs"]="Every job that is over. Pick one on the left and see on the right what it brought, who was there and what they know. The haul room sells the loot, the scenes hold the stories we told the police.";
 const kin345=(a,b)=>{const F=n=>n==="Luis Virelli"||fam22Is(n);return F(a)&&F(b)&&spouse44(a)!==b&&dating44(a)!==b;};
+let SQ345={k:"",m:new Map(),b:0};
+function su345(n){if(BUILD118||SQ345.b||!G||!G.v44)return null;const k=G.seed+"|"+Math.floor(G.t/30.44);if(SQ345.k!==k){SQ345.b=1;const m=new Map();try{suitors44().forEach(x=>{if(!rg118(x.n))m.set(x.n,{age:x.age,d:G.t});});}catch(e){}SQ345={k,m,b:0};}return SQ345.m.get(n)||null;}
+{const _s=suitors44;suitors44=function(){return _s.apply(this,arguments).map(x=>{try{if(SQ345.b||BUILD118||(G.v44.su||{})[x.n]||!rg118(x.n))return x;return Object.assign({},x,{age:age44(x.n)});}catch(e){return x;}});};}
 const V345={
 	veh:{sedan:["🚗","Old sedan",3200,4,60,.12],suv:["🚙","Used SUV",9500,6,150,.07],van:["🚐","Cargo van",8500,3,700,.05],truck:["🚚","Box truck",19000,3,2600,.03],boat:["🚤","Speedboat",16000,5,900,-.03],plane:["🛩️","Old Cessna",78000,4,350,-.06]},
 	trk:[["No tracker",0,0,0],["Magnet box",45,.93,14],["Wired in",180,.975,30],["Inside the frame",650,.993,60]],
@@ -68325,6 +68328,7 @@ button.bx321b{cursor:pointer;transition:transform .16s}button.bx321b:hover{trans
 #modal .rc78 .li62 .tx62 b:not(#_){font-size:20px}
 .ow345{margin:var(--s3) 0 var(--s2);font-size:20px;color:#e6c06a}.nw345{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) var(--s3);border:1px solid var(--l1);border-radius:var(--r2);background:#0004}.nw345>span{display:flex;gap:var(--s1);flex-wrap:wrap}.nw345 .fc345{width:44px;height:44px}.nw345 b{font-size:22px;white-space:nowrap}.off345{filter:saturate(.35)}.cr345{border:1px solid var(--l2);border-radius:var(--r2);background:#0004;color:#f0dfb6;font:inherit;padding:var(--s0) var(--s3);cursor:pointer}
 #v-missions .sr59:not(#_),#modal .sr59:not(#_){grid-template-columns:28px 1.6fr 1.2fr 170px}.sr59 .g78b:not(#_){white-space:nowrap}
+.page .to339 .btn62[data-all339]:not(#_):not(#__){color:#2a1608}
 /* end v345 css */
 
 </style>
