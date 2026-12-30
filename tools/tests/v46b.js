@@ -11,12 +11,12 @@ const fits=()=>p.evaluate(()=>{const e=$("#modal .pop");if(!e)return false;const
 const TG=await p.evaluate(()=>{const P=W.people.find(x=>x.rank!=="crown"&&!gone(x));G.known[P.id]=1;return P.name;});
 /* 1. left our people, right the specialists */
 await p.evaluate(n=>blood46(n,"kill"),TG);await p.waitForTimeout(300);
-r=await p.evaluate(()=>({box:!!$("#modal .who46b"),left:$$("#modal [data-pc46b]").length,checked:$$("#modal [data-pc46b]:checked").length,right:$$("#modal .who46b>div:last-child .pk46b, #modal [data-gosp46b]").length,first:$$("#modal .fk46b").length,sel:!!$("#bw46")}));
-ok(r.box&&r.left>=3&&r.checked>=1&&r.right>=1&&!r.sel,"WHO: our people on the left (checkboxes), specialists on the right ("+r.left+" of ours, "+r.first+" first kills)");ok(await fits(),"the popup still fits");
+r=await p.evaluate(()=>({box:!!$("#modal .who46b"),left:$$("#modal [data-pc46b]").length,checked:$$('#modal .pk46b [data-on338="1"]').length,right:$$('#modal [data-gr338] option[value="p"]').length,first:$$("#modal .sp338").length,sel:!!$("#bw46")}));
+ok(r.box&&r.left>=3&&r.checked>=1&&r.right>=1&&!r.sel,"WHO (since v338 one drop-down): our people with a button, the professionals in the same drop-down ("+r.left+" of ours, "+r.first+" first kills)");ok(await fits(),"the popup still fits");
 await p.screenshot({path:'shots/v46b_who.png'});
 await p.evaluate(n=>{BL46.w.kill="crew:Tony Russo";blood46(n);},TG);await p.waitForTimeout(200);
-await p.evaluate(()=>{const c=$('#modal [data-pc46b="Sal Greco"]')||$$("#modal [data-pc46b]:not(:checked)")[0];c.checked=true;c.dispatchEvent(new Event("change"));});await p.waitForTimeout(200);
-r=await p.evaluate(()=>({w:BL46.w.kill,on:$$("#modal .pk46b.on").length,ch:($("#modal .bl46c b")||{}).textContent}));const TEAM=r.w.slice(5).split("|");
+await p.evaluate(()=>{const c=$('#modal .pk46b [data-pc46b="Sal Greco"][data-on338="0"]')||$$('#modal .pk46b [data-pc46b][data-on338="0"]')[0];c.click();});await p.waitForTimeout(200);
+r=await p.evaluate(()=>({w:BL46.w.kill,on:$$("#modal button.ch338").length,ch:($("#modal .bl46c b")||{}).textContent}));const TEAM=r.w.slice(5).split("|");
 ok(/^crew:/.test(r.w)&&TEAM.length===2&&r.on===2&&/%/.test(r.ch),"two of ours picked by hand ("+TEAM.join(" & ")+", "+r.ch+")");
 /* 2. the order: they make their bones */
 r=await p.evaluate(([n,team])=>{refP46b=()=>0;const l0=team.map(v10LoyOf);G.v44.rel[key44(team[0],"Joey Bats")]=100;$("#bgo46").click();$("#modal").classList.remove("on");const J=G.v46.jobs.find(j=>j.n===n);if(J)J.ch=100;return {J:!!J,team:J&&J.team,l0};},[TG,TEAM]);
