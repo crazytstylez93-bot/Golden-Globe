@@ -572,6 +572,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v330 (Session 124):** A raid or heist no longer loses its whole haul because the gear fills the cars; ＋ VAN in the profit.
 - [x] **v331 (Session 124):** The best fit gives the best bonus on a raid or heist; a lookout is ranked on sneaking, a hacker on hacking, a safecracker on locks.
 - [x] **v332 (Session 124):** A click on a crew: people, place, trap house, lieutenant (CHANGE) and product (switch); hovers with the kilos by product; an inventory of what really lies there and where it came from; kept loot is repacked at once and whole; lieutenants open crews for what lies left over.
+- [x] **v333 (Session 124):** The game saves itself every game day and when the window is left or closed.
 - [ ] The big test and `audit30` on v325; every number marked [PROPOSED]; a lighter first of the month; 34 parish portraits; 150 star pictures.
 
 ## Wishes of 28 December 2026, in this order

@@ -4428,3 +4428,5 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **v331 (29 December 2026) — the best fit gives the best bonus.** A driver with fit 71 showed "escape −2%": the job read another number than the list, and the list compared with whoever sat there without saying so. Now fit is the one number and the comparison is an empty seat. Also wrong before: a lookout was ranked on driving, a hacker and a safecracker on a mix of six skills.
 
 **v332 (29 December 2026) — where are my 11 kilos?** They were in the house, 9 of them, locked until somebody pressed REPACK IT in a pop-up he did not know, and the inventory listed only products a crew already sold. Now all 11 go in, the repacking starts by itself, and the inventory, SPACE and the hover in The Flow name the same kilos.
+
+**v333 (30 December 2026) — the lost trap house.** He closed the window and came back on 3 November without his house and raid. The game saved itself once a game week and while closing, and a browser may drop that last write. Now it saves every day and the moment he leaves the window.

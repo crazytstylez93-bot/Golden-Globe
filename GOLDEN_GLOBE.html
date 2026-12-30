@@ -2820,7 +2820,7 @@ codex(s){
 },
 menu(){
 	return `<h2>Menu</h2><div class="grid">
-	<div class="card"><h3>Save</h3><p class="small muted">The game saves itself every in-game week.</p><p><button class="btn" id="mSave">Save now</button> <button class="btn ghost" id="mExport">Export save</button> <label class="btn ghost">Import save<input type="file" id="mImport" accept=".json" hidden></label></p></div>
+	<div class="card"><h3>Save</h3><p class="small" id="at333">${at333()}</p><p><button class="btn" id="mSave">Save now</button> <button class="btn ghost" id="mExport">Export save</button> <label class="btn ghost">Import save<input type="file" id="mImport" accept=".json" hidden></label></p></div>
 	<div class="card"><h3>Settings</h3><p>Seconds per day at ×1: ${[2,3,4,6,8].map(n=>`<button class="btn ${G.secPerDay===n?"gold":"ghost"}" data-spd="${n}">${n}s${n===4?" (normal)":""}</button>`).join(" ")}</p></div>
 	<div class="card"><h3>New game</h3><p class="small muted">Starts over on 1 November 2025.</p><p><button class="buy r" id="mNew">New game</button></p></div>
 	<div class="card"><h3>About</h3><p class="small">Golden Globe ${BUILD_ID}<br>Seed: ${esc(G.seed)}</p></div></div>`;
@@ -12224,10 +12224,10 @@ function b64e31(u8){let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCha
 function b64d31(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;}
 async function gz31(str){return new Uint8Array(await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());}
 async function gunz31(u8){return await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}
-addEventListener("beforeunload",()=>{UNLOAD31=1;});
+addEventListener("beforeunload",()=>{UNLOAD31=1;setTimeout(()=>{UNLOAD31=0;},3000);});
 const _sv31=save; save=function(quiet){if(!G||MAPWIN||!ZOK31||UNLOAD31)return _sv31(quiet);
 	const t0=performance.now(),json=JSON.stringify(G);ZINFO31.plainKb=Math.round(json.length/1024);
-	SQ31=SQ31.then(()=>gz31(json)).then(u=>{const z="GZ1:"+b64e31(u);localStorage.setItem(ZK31,z);try{localStorage.removeItem(SAVE_KEY);}catch(e){}ZINFO31.kb=Math.round(z.length/1024);ZINFO31.ms=Math.round(performance.now()-t0);if(!quiet)toast("💾 Game saved");})
+	SQ31=SQ31.then(()=>gz31(json)).then(u=>{if(UNLOAD31&&localStorage.getItem(SAVE_KEY))return;const z="GZ1:"+b64e31(u);localStorage.setItem(ZK31,z);done333();try{localStorage.removeItem(SAVE_KEY);}catch(e){}ZINFO31.kb=Math.round(z.length/1024);ZINFO31.ms=Math.round(performance.now()-t0);if(!quiet)toast("💾 Game saved");})
 		.catch(e=>{console.warn("packed save failed",e);try{_sv31(quiet);}catch(x){}});return SQ31;};
 const _ld31=load; load=function(){if(ZPRE31!=null){const t=ZPRE31;ZPRE31=null;try{return upgrade(JSON.parse(t));}catch(e){console.warn(e);}}return _ld31();};
 const _bt31=boot; boot=function(){if(MAPWIN||!ZOK31)return _bt31();let z=null,p=null;try{z=localStorage.getItem(ZK31);p=localStorage.getItem(SAVE_KEY);}catch(e){}
@@ -39810,7 +39810,7 @@ function fix196(){try{return v196Fix().fix;}catch(e){return 0;}}
 function ps196(s){const g=G.seed;if(!g)return s;const i=s.indexOf(g);if(i<0)return s;const j=i+g.length;if(s.charCodeAt(j)!==124)return s;let e=s.indexOf("|",j+1);if(e<0)e=s.length;return PT196.has(s.slice(j+1,e))?s.slice(0,i)+V186.seed+s.slice(j):s;}
 /* ===================== end v196 ===================== */
 /* ===== v197: the rule repairs of the tab check (Session 114) — no state, no numbers. */
-TUTOR["menu|Menu"]="⚙️ Menu: the game itself, not the empire.\n💾 Save: the game saves itself every in-game week; Save now does it at once. Export save writes one file with your pictures in it, Import save reads it back.\n⏱️ Settings: how many seconds a day lasts at ×1, and the text size of every page (100 / 115 / 130 %).\n🤵 Comfort: how often the consigliere whispers, reduced motion, and the tutorials once more.\n🖼️ Pictures: the picture book and 🎞️ Moments, every moment card you have seen.\n🆕 New game starts over on 1 November 2025 — export first if you want to keep this one.\nAbout shows the build and this game's seed.";
+TUTOR["menu|Menu"]="⚙️ Menu: the game itself, not the empire.\n💾 Save: the game saves itself every game day and when you leave or close the window; Save now does it at once. Export save writes one file with your pictures in it, Import save reads it back.\n⏱️ Settings: how many seconds a day lasts at ×1, and the text size of every page (100 / 115 / 130 %).\n🤵 Comfort: how often the consigliere whispers, reduced motion, and the tutorials once more.\n🖼️ Pictures: the picture book and 🎞️ Moments, every moment card you have seen.\n🆕 New game starts over on 1 November 2025 — export first if you want to keep this one.\nAbout shows the build and this game's seed.";
 {const _p=PAGES.menu;PAGES.menu=function(){let h=_p.apply(this,arguments);try{if(typeof h==="string"&&!/<h2>[^<]*<span class="ii/.test(h))h=h.replace(/<h2>([^<]*)<\/h2>/,(m,t)=>"<h2>"+t+ii(TUTOR["menu|Menu"]).replace('class="ii','class="ii tut')+"</h2>");}catch(e){console.warn("v197",e);}return h;};}
 /* ===================== end v197 ===================== */
 /* ===== v198: the quiet rooms (Session 114) — a page with nothing on it yet shows its place: a painted picture (v181), what brings it to life, and GO. */
@@ -58939,6 +58939,21 @@ addEventListener("click",e=>{if(!G||!e.target.closest)return;let id=crewOf332(e)
 {const _c=cap29;cap29=function(o){const C=_c.apply(this,arguments);if(!C||!o||SP31||(o.k!=="trap"&&o.k!=="safe")||!v10Ready(o))return C;return Object.assign({},C,{used:((stock37().get(o.id)||{}).sum||0)+sum332(lots332(o.id))+sum332(bait332(o.id))});};}
 TUTOR["ops|The Flow"]+=" Hover a trap house for the kilos and the products in it. Click a crew for its people, its lieutenant and its product.";
 /* ===================== end v332 ===================== */
+
+const V333={gap:4000,go:250,own:SAVE_KEY+".own",bad:SAVE_KEY+".bad",warn:120000},MAIN333=!MAPWIN&&!TAB312&&!/^#tab/.test(location.hash),ME333=(performance.timeOrigin*1000).toString(36);
+let TM333=0,TS333=-1e9,AT333=0,WN333=-1e9,BAD333=0;
+function claim333(){if(MAIN333)try{localStorage.setItem(V333.own,ME333);}catch(e){}}
+function other333(){if(!MAIN333)return false;try{const w=localStorage.getItem(V333.own);return !!w&&w!==ME333;}catch(e){return false;}}
+function at333(){return AT333?"💾 Saved at "+new Date(AT333).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"💾 Not saved yet";}
+function done333(){AT333=Date.now();const e=document.getElementById("at333");if(e)e.textContent=at333();}
+function auto333(gap){if(MAPWIN||!G)return;const w=(gap||V333.gap)-(performance.now()-TS333);if(w>0&&TM333&&!gap)return;clearTimeout(TM333);TM333=0;if(w>0){TM333=setTimeout(()=>{TM333=0;auto333(gap);},w);return;}TS333=performance.now();return save(true);}
+{const _s=save;save=function(quiet){if(!MAIN333)return _s.apply(this,arguments);if(!quiet)claim333();else if(other333()){const n=performance.now();if(!UNLOAD31&&n-WN333>V333.warn){WN333=n;toast("⚠️ The game is open in a newer window, so this one is not saved. Menu › Save now keeps this one.");}return SQ31;}return _s.apply(this,arguments);};}
+{const _d=dayTick;dayTick=function(){const r=_d.apply(this,arguments);auto333();return r;};}
+if(MAIN333){const _s=start;start=function(){claim333();const r=_s.apply(this,arguments);if(BAD333){BAD333=0;toast("⚠️ The saved game did not open. A copy of it is kept in this browser.");}return r;};
+	const _l=load;load=function(){let z=null;try{z=localStorage.getItem(SAVE_KEY)||localStorage.getItem(ZK31);}catch(e){}const r=_l.apply(this,arguments);if(!r&&z){BAD333=1;try{localStorage.setItem(V333.bad,z);}catch(e){}}return r;};
+	addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#mSave"))claim333();},true);}
+if(!MAPWIN){addEventListener("blur",()=>auto333(V333.go));document.addEventListener("visibilitychange",()=>{if(document.hidden)auto333(V333.go);});document.documentElement.addEventListener("mouseleave",()=>auto333(V333.go));}
+/* ===================== end v333 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
