@@ -235,7 +235,7 @@ Twelve shows from small to huge, and our own podcast in Blackwave. All names are
 
 | | Show | What it is | Viewers | Asks | Travel and clothes |
 |---|---|---|---|---|---|
-| – | 🎧 Our own podcast, Blackwave rooms | Podcast | 6,000 | 4 | $300 |
+| – | 🎧 Our own podcast, Blackwave rooms *(superseded 31 December 2026: › 21, hosts and stars make the score)* | Podcast | 6,000 | – | – |
 | 1 | 📱 The Kitchen Table Live | Livestream | 8,000 | 8 | – |
 | 2 | 📻 Corner Store Radio | Radio | 25,000 | 15 | $250 |
 | 3 | 📺 Good Morning, Southside | Local morning TV | 90,000 | 22 | $800 |
@@ -551,23 +551,52 @@ Together $1.50 for 1,000, as in chapter 17. The money goes through the ledger of
   - **The name for the fans exists already** (FAN CLUB on ARTISTIC INFO, `fan318`): a group gets one in the same way, nothing new.
   - No answer yet: contracts of all members that end on the same day.
 
-## 21. 👥 TEAMS starts from the artist (his words 31 December 2026) [DECIDED]
+## 21. 👥 TEAMS after his sketch, two experts an artist, the podcast (his words 31 December 2026) [DECIDED]
 
-"when clicking on teams it should start from an artist in a studio. Like who is the [manager], vocal trainer, marketing specialist. And that's one team." His "yes" to: managers, trainers and experts stay shared between artists.
+"when clicking on teams it should start from an artist in a studio. Like who is the [manager], vocal trainer, marketing specialist. And that's one team." · "look at the sketch … Ask the sketch is important to follow" · "social media experts should be like max 3 per streaming Building" · "lets make a max of two social media experts per per artist, otherwise its to much" · the podcast lives from "the social media experts/ marketing combined with stars present". The four experts an artist of an earlier message are superseded by two. His sketch and the clickable screen: `tools/mockups/videos_and_groups.html`, tab The teams. The layout "one row an artist" of the same day is superseded.
 
-**Today (v360, `teamP335`):** a team is one leader with artists behind: MANAGERS and VOCAL TRAINERS are two tabs in South Central Sound, MARKETING EXPERTS stand in Blackwave Streaming, the producer only on the page of the artist. Nowhere does one see who works for one artist.
+**The page (`teamP335`), exactly the sketch:**
+- **Top line:** STUDIO (all or one) · ARTISTS x / x (ours / room) · TEAMS x / x (complete / all). **No wages.**
+- **ARTISTS:** all artists of the studio as cards with face, name, level and 6 / 6. A click opens the team below.
+- **TEAM:** a tree with lines: ARTIST – MANAGER – PRODUCER – fork: DIRECTOR on top, VOCAL below – fork: SOCIAL MEDIA on top and below (two places).
+- A card: face, name, stars, genre, the time as a bar (7 / 8), 👥 for how many artists; an expert also 📍 the building. ⇄ = somebody else for this artist only; an empty place is ＋. A name or face opens the person, 👥 the list of their artists (`leadS335`).
+- ⚡ BEST TEAMS and 🎧 PODCAST stand on the bottom line, with HOUSE CREW and TALENT POOL as today, not in the top line. Many artists: the cards wrap in two lines, then "+ more".
+- Before the director exists (› 17) his place shows ＋ and does not count.
 
-**New:** one row = one artist = one team: ARTIST ➜ MANAGER · VOCAL TRAINER · MARKETING EXPERT · PRODUCER · VIDEO DIRECTOR (with `dir`, › 17) · TEAM 4 / 5. The biggest artist on top. A group (› 18) is one row.
+**What changes in the rules**
+- **Marketing experts ("social media"):** at most **2 an artist**; at most **3 a building** (Blackwave medium 3, was 4; small stays 2 [PROPOSED]). Both may sit in one building or in two. `V288.need` becomes 0, 0, 1, 1, 2, 2, 2, 2. The teams of experts must allow an artist in two of them: `team335(a,"mkt")` finds only the first today, `join335` / `wire335` / `wave335` / `sync335` follow it; `wave335` counts the stronger one.
+- **Popularity [PROPOSED]:** five-star experts give 8 and 6 × 5 / 3 = 23 % together; three and four gave 30 and 35 %. For a Superstar and a Global Superstar the two count half more (35 %), so that nobody drops.
+- **Old save:** the two best stay with the artist, the others stay in our building, free for other artists. A fourth expert in a medium building stays until they leave; no new one comes.
+- **The producer gets time too [DECIDED "Yes"]:** 2 for each star (`cap288` said 99). Too many artists: FULL in red, records take half as long again; no new artist until there is time. Nobody loses their producer in an old save. BEST TEAMS spreads them.
+- Managers, trainers, directors: 2 for each star; experts 2 more. A bigger artist takes more (`V288.time`).
 
-- **Only the page turns around.** The state `G.v335.t` (a leader with artists), `room335`, time, training, wages and popularity stay; a cell reads `team335(a,k)` or the seat of v288. No save changes.
-- **An empty place** is a ＋ button: the picker the page of the artist uses (`seat98`, `mu288`), our own people with time left first; `home335` puts them in the team. **⇄ on a person** = somebody else for this artist only. **⇄ on the artist** = another studio (`artS335`).
-- **👥 2** = this person works for two artists; a click shows them all, with the switch of the whole team (`leadS335`). The bar is the time (2 for each star, an expert 2 more; a bigger artist takes more).
-- **Marketing experts:** an artist needs none, one or more by level (`V288.need`: Buzzing and Rising Star 1, Known Act and Star 2, Superstar 3, Global Superstar 4). The cell shows the best one and 1 / 2, a click shows all.
-- **TEAM** counts only what the level needs, green when complete. Bodyguards stay on the page of the artist.
-- **STUDIO** on top: ALL STUDIOS or one. With one studio its room stands beside it (medium: 2 managers, 2 trainers, 6 artists; large: 4, 4, 14; Blackwave small 2 experts and 6 artists, medium 4 and 14).
-- **No room or no building:** the reason is solved in place (move somebody, another studio, buy one: `hire335`).
-- **⚡ BEST TEAMS** works for all studios at once and also fills producers and directors, own genre first; it takes only people who work for us and never leaves an artist with fewer people than before.
-- 👥 TEAMS opens the same page from the label, the charts and both buildings; from a building with that studio chosen.
+**🎧 The podcast of a Blackwave building** (takes the place of "Our own podcast" in › 10; the talk shows stay)
+- **Hosts** = the marketing experts, in that building, of the artists at the table; three at most. **Stars** = one to three artists of ours. So two experts in one building make one strong podcast, two buildings give two podcasts with their own listeners.
+- **Score 1 to 100 [PROPOSED]:** hosts 40 (4 × the best one's stars + 2 × the stars of the others) · stars at the table 40 (5, 2 and 1 × their stars) · a host with the genre of a guest 10 · mood and friends 10. No expert there: no podcast.
+
+| Result | Score | Popularity, steps | Plays that week |
+|---|---|---|---|
+| Weak | under 35 | 1 (as a podcast today) | + 2 % + score ÷ 10 |
+| Fine | 35 | 1 | the same |
+| Good | 55 | 2 | the same |
+| Great | 75 | 3 | the same |
+
+- **Followers:** 1.2 % of the listeners, 5 % of the own followers at most. A beginner beside a Star gets a room full of new people.
+- **Listeners** belong to the building and stay: they start at 6,000 and move a fifth of the way to 6,000 + 3 % of the followers at the table × score ÷ 100; a weak evening costs little (a twentieth of the way down). No maximum.
+- **Money:** adverts $25 for 1,000 listeners, to Blackwave.
+- One podcast a month for an artist, one day. BOOK opens the calendar; all at the table must be free. Another building counts as another activity (no half popularity for the same thing twice). The manager and the experts plan it by themselves.
+
+Checked by sum, one podcast a month for a year, two hosts in the same building:
+
+| Artist | Hosts | Score | Listeners after a year | New followers each | Adverts each |
+|---|---|---|---|---|---|
+| Local Name, 12,000 followers | ★ 2 and 2 | 34 Weak | 6,100 | 73 | $153 |
+| Rising Star, 500,000 followers | ★ 3 and 3 | 44 Fine | 12,100 | 146 | $304 |
+| Known Act, 2,200,000 followers | ★ 3.5 and 3.5 | 50 Fine | 36,700 | 441 | $918 |
+| Star, 10,000,000 followers | ★ 4 and 4 | 58 Good | 168,000 | 2,017 | $4,201 |
+| Global Superstar, 80,000,000 followers | ★ 5 and 5 | 69 Good | 1,548,000 | 18,578 | $38,705 |
+
+Real life in size: the giant podcast in › 10 has 7,000,000 listeners; only a Global Superstar gets near a quarter of it.
 
 ## 14. Order of building
 
@@ -576,7 +605,7 @@ Together $1.50 for 1,000, as in chapter 17. The money goes through the ledger of
 1. **The artist:** the faults 1, 2, 4 and 5 of chapter 0; popularity without a maximum; the page of the artist with traits, boosts and mood; the calendar with booking, stores, together, 🔁, 🚌, days off, the release plan and the manager who fills it; signing sessions and the medium Drip House (picture `b_dripm`).
 2. **The world around:** events and awards with nominees; podcasts and talk shows; activities of the branches; on tour together; the people around the artists earn stars; the whole label; the family calendar.
 
-3. **Videos** (› 17, 19), first of all TEAMS from the artist (› 21), so that the director has a place.
+3. **Videos** (› 17, 19), first of all TEAMS after the sketch and the podcast (› 21), so that the director has a place.
 4. **Groups** (› 18, 20). Brief of 3 and 4: `docs/briefs/videos_groups_two_sessions.docx`.
 
 Old records, events and tours of a save go into the agenda on loading; nothing is cancelled. Traits come from the seed, so an old save has them at once; boosts of levels already reached are open to choose.
