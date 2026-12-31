@@ -31,7 +31,7 @@ Look up: `python3 tools/codemap.py seat98`.
 | **Alerts**, Needs you | §3 an alert names the thing | `docs/ALERTS.md` | v64, v117 | `v117` |
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93, v257-9, v321b | `v260`, `v259`, `v258`, `v257`, `v112`, `v113`, `v93` |
 | **Jobs** (heists, raids, contracts), **rivals' moves**, the war | 4 | `docs/WAR_PLAN.md` | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251, v261–v286, v309–v312, v320, v345 | group `jobs` |
-| **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144, v276-7, v322-3, v354 (cases), v173-5 (abroad), v347-8 (holdings), v355 | groups `money`, `jobs` |
+| **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144, v276-7, v322-3, v354 (cases), v173-5 (abroad), v347-8 (holdings), v355-6 | groups `money`, `jobs` |
 | **Music** (label) | — | `docs/MUSIC_PLAN.md`, `docs/STARS_PLAN.md` | v290-v296, v306, v317-v319, v321c, v325, v346 | `v346`, `v325`, `v318` |
 | **The look** | 11, 21, 28–35 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256, v266-v282, v304-v306 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
