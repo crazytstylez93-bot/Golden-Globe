@@ -52,14 +52,18 @@ The game has **six kinds** (`CK`): 💊 drug · 🩸 murder · 🔥 violent crim
 
 Rules: children never hang on a board; every name and picture opens the person page; no timer redraws the board; the lines are drawn once per opening.
 
-## 6. Extra ideas [PROPOSED, he has not chosen]
+## 6. The five extra ideas
 
-1. **What if?** Hold the mouse on a polaroid: the board shows what falls away without it, before you pay.
-2. **The big moment:** a case that reaches the grand jury pauses the game once, with an alert, a stamp and the picture of its kind. Never for smaller steps.
-3. **▶ Play:** the case builds itself from day one in ten seconds.
-4. **The drawer:** closed cases hang grey in a drawer; a new link pulls one back on the wall (cold cases of v170).
-5. **Their wall:** with a detective of ours on the payroll, we see the wall of a rival and hang a proof there.
+31 December 2026, his words: "I like all five ideas, add them to the brief". [DECIDED: all five] How each one works: [PROPOSED].
+
+1. **What if?** The mouse on a polaroid: its lines and everything that hangs on it alone fade, and the new % stands beside the old one ("78% › 62%"). Nothing is paid or changed. The number comes from the same sum as `caseRows(c)`, run once without that person or proof; never written to the case.
+2. **The big moment.** The day a case reaches the grand jury (`c.stage` becomes 3, in the daily step of `c.prog>=100`): `pause()`, an alert, a stamp GRAND JURY and the picture of its kind, one button that opens the board. Once for each case, one a day, not for a hidden case (`hd322`), not in the first three quiet weeks (`V334`). Through `show245` with its own `SC245` row.
+3. **▶ Play.** The board builds itself from day one in ten seconds: polaroids in the order of `ev[].d`, strings after them, the steps on top move along. A click stops it. With `prefers-reduced-motion` it goes step by step.
+4. **The drawer.** On the wall, one button "🗄️ Closed (7)": the closed cases (`c.closed`, `c.why`) hang in grey with their end as a stamp (FILED AWAY, WON, GUILTY). A closed file lives two years already (`V170.mem`), and the police can reopen one (COLD CASE REOPENED): then its polaroid flies from the drawer to the wall with the new string.
+5. **Their wall.** With a bribed or blackmailed detective or better in the city of a rival (`onPay`), the wall gets a second page: the cases against that rival. HANG PROOF puts a proof on one: their case rises, ours loses that proof. If it comes out: the rival knows (as in `frameDaily16`), our case gets the proof back and more. **New:** the game keeps no cases against rivals. They are derived from the seed and from what the rival really did in the war, never stored; only what we hung there is stored.
 
 ## 7. Order
 
-**v345** the boards and the wall, **v346** the long hunt (it uses the same board). The boards do not need the holdings and can be built earlier.
+Sessions 3 and 4 of `docs/SHARES_PLAN.md` › 9; the briefs: `docs/briefs/`.
+
+**v345** the boards, the wall and ideas 1 to 4 · **v346** the long hunt (it uses the same board) · **v347** their wall. The boards do not need the holdings and can be built earlier.

@@ -191,7 +191,7 @@ Everything under this line is [PROPOSED].
 - **They try once a month,** and only while such a file is open. Chance a month for link 1 to 6: 20, 18, 15, 13, 11, 10%. Careful Luis × 0.6, careless × 1.6. Nine months without a new link: the last one is lost. The file closes: two are lost.
 - **Tried out in a small model outside the game (30,000 runs of ten years):** careful: practically never. Normal, and never answering: 1 in 300. Normal, and answering: 1 in 1,000. Careless and never answering: 1 in 14. In the normal game somewhat under half of all players see three links or more in ten years, so there is a hunt to feel without a loss.
 - **Careful or careless is three habits, told in one word on the account (ASLEEP / QUIET / WARM):** bringing home more than a quarter of an account at once · moving money again within 90 days · more than $500,000 in one arrival. BRING HOME has two ways: IN PARTS (six months, no trace; the standard) and TONIGHT.
-- **One choice for each link, never a page to manage:** when a source of ours hears of it (the early warning of v322): CUT IT (the person of that link: talk, pay, move away; `do323`) · A FALSE TRAIL (it leads to a rival's account for a year) · WAIT.
+- **One choice for each link, never a page to manage:** when a source of ours hears of it (the early warning of v322): CUT IT (the person of that link: talk, pay, move away; `do323`) · WAIT. The false trail goes by itself (his answer 5 above).
 - **One hunter with a face:** a federal money investigator who comes back in every file, remembers, gets promoted, retires. Friend, enemy or never met.
 - **One banker with a face for each account:** a dinner once a year; a neglected banker is the weak link.
 - **What it is for:** the secret money is what is left when La Cattedrale's accounts are frozen: bail, lawyers, a ransom, a new start.
@@ -287,7 +287,9 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 
 **The long plan:** after two listed holdings, exchanges in New York, London, Milan and Tokyo, each with its own investors; then Virelli shares in other companies up to a full takeover (Silverlake Hotels first); last the **Virelli Index**: six holdings listed at once, a legal way to the top of the world next to the street.
 
-## 9. How it is built: seven versions
+## 9. How it is built: eight versions in four sessions
+
+His word, 31 December 2026: "in 4 separate sessions" [DECIDED]; the split [PROPOSED]: **1** v340 + v341 the money of the holdings · **2** v342 to v344 the stock exchange · **3** v345 the case boards · **4** v346 + v347 the long hunt and their wall. One after the other. The briefs: `docs/briefs/`.
 
 | Version | What | Touches |
 |---|---|---|
@@ -296,8 +298,9 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 | **v342** | 1,500 investors, tastes, purses, their page | the late name book, `fill128`, `same25.js`, `place.js`, `rete.js` |
 | **v343** | GO PUBLIC, the three steps, the price, SHARES, dividend · the Pacific 500 | `px20`, `COMP20`, `trade20`, `stocks20Daily`, `OUT14`, `IN36`, `EV255_S` |
 | **v344** | The table, papers, voices, motions, sharks, fronts, flavours, the show | `show245`, `needsAll64`, `gift` and dinner of the person page |
-| **v345** | The case boards: every kind of case and the wall of all cases (`docs/CASE_BOARD_PLAN.md`) | `board42`, `dress144`, `links144`, `sus42`, `GEO21` |
+| **v345** | The case boards: every kind of case, the wall of all cases, what if, the big moment, play, the drawer (`docs/CASE_BOARD_PLAN.md`) | `board42`, `dress144`, `links144`, `sus42`, `GEO21` |
 | **v346** | The long hunt for a secret account (› 3f) | `links144`, `see322`, `WK323`, `spread170`, `subPop190` |
+| **v347** | Their wall: the cases against a rival (`docs/CASE_BOARD_PLAN.md` › 6) | `onPay`, `frameDaily16`, the rivals' war |
 
 The hole of fault 1 can be closed by itself today.
 
@@ -312,10 +315,10 @@ The hole of fault 1 can be closed by itself today.
 7. ✔ Clean money on top by holding and by person, La Cattedrale with the first and the washed money, sponsoring with a slider (› 3c).
 8. ✔ A money ledger for everybody (› 3d). 9. ✔ The Pacific 500 (› 3e).
 
-10. ✔ Money for Luis always goes to secret accounts (› 3c). The brief for the chat that builds it: `docs/GOING_PUBLIC_BRIEF.docx`.
+10. ✔ Money for Luis always goes to secret accounts (› 3c). The brief for the chat that builds it: `docs/briefs/` (one for each session).
 
 11. ✔ The police can find a secret account, but almost never (› 3f). The pictures he makes: `docs/BUSINESS_PICTURE_PROMPTS.docx`, for the chats `docs/PICTURE_PROMPTS_BUSINESS.md`.
 
 12. ✔ All six ideas of › 3f, with his changes. 13. ✔ The look for every case and one wall for all cases: `docs/CASE_BOARD_PLAN.md`.
 
-Open: the extra ideas of the case boards (› 6 there).
+14. ✔ All five extra ideas of the case boards (› 6 there). Nothing is open; the [PROPOSED] numbers wait for his play-test.
