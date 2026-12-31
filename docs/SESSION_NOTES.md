@@ -4497,6 +4497,10 @@ He sent three pictures of text in narrow columns and then the district panel on 
 
 **v356 — a rival's wall.** The gangs' wars were in the game with their dead by name, so their cases come from what really happened: a war opens a file for each side, a killing one with the victim, a hit on us one with our corner. The old boards did not have to be written again: a case with a sign of its own (`rv:`) goes through the same functions. The new test caught that looking at a board leaves a small note on the derived case (the kind of a proof), harmless because it is made again every day.
 
+## Session 133 (31 December 2026) — v359, gifts that live on
+
+**v359.** The seven gift ideas that waited for his yes. The only trap was the size of the lists: at 1331 the page wants two rows of two cards, so the helped stand beside the Underboss and the two lists under them. The chip "after the threat" stood on every card first; it is one fact, so it stands once in the bar of the window.
+
 ## Session 132 (31 December 2026) — v358, Cases on the rail, the Travel Album, phase pictures, no name twice
 
 **v358.** His question was whether Marcus Carter's double happens elsewhere. It did: 246 members of gangs and cartels had the name of somebody else, the same 246 in every game, because the contacts of the cartels take a seat in the tree without looking at the names in use. 33 times the member is a leader: there the ordinary person got a new first name. 213 times the member got one. The comparison with the old game (`same25.js`) shows 279 changed rows and every one is on the list; the 246 "new" rows are the members who finally have a row of their own.

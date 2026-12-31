@@ -13,7 +13,7 @@ const close=()=>p.evaluate(()=>{$("#modal").classList.remove("on");});
 r=await p.evaluate(()=>{let lo=99,hi=0;PL43B.forEach(a=>{const P=picks43b(a[0]);GR43B.forEach(([g])=>{lo=Math.min(lo,P[g].length);hi=Math.max(hi,P[g].length);});});
 	return {v:!!G.v43b,places:PL43B.length,voy:VY43B.length,groups:GR43B.length,tiers:PT43B.length,lo,hi,ports:VY43B.every(v=>v[4].split(" ").every(x=>pl43b(x))),/* v65: Trips and Voyages moved to Family & Crew › Social life */sub:SUBS.crew.includes("Social life")&&/* v67: Our Estates joined them; the Reputation tab is gone */!SUBS.crew.includes("Reputation"),secs:MERGE26.crew.find(m=>m[0]==="Social life")[1].filter(x=>/^rep:/.test(x)).map(x=>x.slice(4))};});
 console.log(JSON.stringify(r));ok(r.v&&r.places===50&&r.voy===30&&r.groups===7&&r.tiers===6,"G.v43b · 50 places · 30 voyages · 7 groups · 6 packages");
-ok(r.lo>=15&&r.hi<=30,"every place has 15–30 picks in each group ("+r.lo+"–"+r.hi+")");ok(r.ports,"every voyage port is known");ok(r.sub&&r.secs.join()==="Trips,Voyages,Our Estates","Trips · Voyages · Our Estates in Social life");
+ok(r.lo>=15&&r.hi<=30,"every place has 15–30 picks in each group ("+r.lo+"–"+r.hi+")");ok(r.ports,"every voyage port is known");ok(r.sub&&/^Trips,Voyages,Our Estates/.test(r.secs.join()),"Trips · Voyages · Our Estates in Social life");
 /* 1. the Trips page */
 await p.evaluate(()=>manage("rep","Trips"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const v=$("#v-crew");const o={cards:v.querySelectorAll("[data-pl43b]").length,tiles:v.querySelectorAll(".tl26").length,sum:v.querySelectorAll(".v9sum .card").length,wide:document.documentElement.scrollWidth>window.innerWidth,ii:!!TUTOR["crew|Social life"]};

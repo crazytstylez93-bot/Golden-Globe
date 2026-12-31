@@ -216,7 +216,7 @@ The deal sheet, the message and the ledger all show what will really happen, lim
 
 **Where in the code:** bmCost34, bmCh34 12955 to 12956, BMC41 14838, cases case17Add.
 
-# 6. Build in v341
+# 6. Build in v341 (built as v359, 31 December 2026)
 
 | **Idea**                                   | **What it does**                                                                                                  | **Where to start**                              |
 |--------------------------------------------|-------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|
