@@ -4497,6 +4497,10 @@ He sent three pictures of text in narrow columns and then the district panel on 
 
 **v356 — a rival's wall.** The gangs' wars were in the game with their dead by name, so their cases come from what really happened: a war opens a file for each side, a killing one with the victim, a hit on us one with our corner. The old boards did not have to be written again: a case with a sign of its own (`rv:`) goes through the same functions. The new test caught that looking at a board leaves a small note on the derived case (the kind of a proof), harmless because it is made again every day.
 
+## Session 136 (31 December 2026) — v362, the calendar
+
+**v362.** Session 1 of his brief, second half; session 1 is complete. A year of 390 days with four artists: not one day with two things, no manager in two places, the days off kept every month. Small events only: popularity 57 to 87 %, $29.6M against $27.4M in v357; with tours, clubs and a Marketing Expert 92 to 122 %. Traps met: `look.py` turns a coloured border into `var(--l2)`, a gold frame is a `box-shadow`; the grow pass blows up a bare number in a frame (class `nogrow267` on the tile itself); the drop-down of `v280` folds twelve buttons in a row (`no280`); the pop-up is zoomed 1.5, sizes in the CSS are divided by it. Brought in line: `v292` (BOOK opens the calendar), `v335` (training on training days).
+
 ## Session 135 (31 December 2026) — v361, the artist
 
 **v361.** Session 1 of his brief, first half. The four faults of the brief were one: a trainer of five stars makes 4.5 stars possible, and tables read with 4.5 give NaN; the cash became NaN with the ledger. Traps met: a number inside a ring carried the same `data-` name as the boost tiles, so a click in the middle of a ring did nothing (found by a real click in the test); a locked tile opens the HOW pop-up by itself (good: it says how to get the skill). A year with small events only, 400 days: v360 stands at 50 % for all, v361 between 55 and 88 %, the money 0 to 10 % higher.

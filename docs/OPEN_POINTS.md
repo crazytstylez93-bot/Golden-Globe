@@ -690,3 +690,8 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [ ] **v335:** all numbers are [PROPOSED] (`V335`: training, wages, places, the call of a rival).
 - [ ] **v331:** how much a fit helps is [PROPOSED] (`V331`).
 - [ ] **v330:** a bag holds 0.15 crates (15 kg) [PROPOSED].
+
+## Moved from the handover with v362
+
+- [ ] **v275:** Is any page, pop-up or hover still too small, or one too large? Is $50.1M in the bar enough (the exact sum in the hover)? The two large trees and small raid labels are 19 px: fine?
+- [ ] **v362:** the picture `b_dripm.webp` (a medium Drip House) is not made yet; `b_drip` stands in its place.

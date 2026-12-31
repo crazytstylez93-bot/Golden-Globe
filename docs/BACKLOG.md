@@ -618,3 +618,4 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v359 (Session 133):** The Care, a gift above the pay, envy and pride, the stick and the gift, the helped come back, guests of our places, friends of the road.
 - [x] **v360 (Session 134):** chapter 4 of `docs/OPTIONS_PLAN.md`: gifts, bribes, church, families, blackmail, frames, romance, talk.
 - [x] **v361 (Session 135):** the artist: traits, boosts, rings, relations, no maximum on popularity.
+- [x] **v362 (Session 136):** the calendar of an artist, signing sessions, the release plan, a medium Drip House. **Waits for his word:** session 2 (the Golden Night with ten awards, talk shows, activities of the branches, on tour together, the whole label).
