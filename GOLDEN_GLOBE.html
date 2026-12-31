@@ -1996,7 +1996,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 "use strict";
 const TAB312=window.LINK312||null,HEAD312=[...document.head.querySelectorAll("style")],BODY312=TAB312?TAB312.b:[...document.body.children].filter(e=>e.tagName!=="SCRIPT").map(e=>e.outerHTML).join("");
-const BUILD_ID = "v370 (2026-12-31)";
+const BUILD_ID = "v371 (2026-12-31)";
 
 const PRODUCTS = [
 	{id:"coke", n:"Cocaine", unit:"g", tiers:[[24000,90000,90],[36000,140000,140],[52000,200000,200],[78000,300000,300,"Fishscale"]]},
@@ -18923,7 +18923,7 @@ const FEM53=new Set(("Amina Ana Angela Anna Brenda Camila Carla Carmela Carmen C
 const MAS53=new Set("Luca Nicola Andrea Elia Mattia Joshua Juma Tama Rosario Michele Kwame Chukwu Battista Gianluca Santo".split(" "));
 const TF53=new Set(["aunt","nonna","mamma","mrs","miss","ms","sister","signora","madame","zia","mother","grandma","señora","sra","dott.ssa"]),TM53=new Set(["uncle","don","father","mr","brother","zio","padre","nonno","grandpa","papa","señor","sr"]);
 const PRE53=/^(dott\.?|dr\.?|big|lil|el|la|il|old|young|judge|det\.?|sgt\.?|capt\.?|chief|rev\.?|councilman|senator|mayor)$/i;
-const GC53=new Map();
+const GC53=new Map(),WOM371=new Set("Linh Aaliyah Mei Guadalupe Vivian Shanice Kate Rocío Imani Ellen Jasmine Monique Danielle Mary Soo-ah Ebony Jenny Beatriz Fang Yan Qing Hui Jing Lin Esther Sanne Femke Ingrid Mirjam Imane Meryem Emi Akiko Sayuri Keiko Mali Nok Reem Amal Anouk Joke Aiko Naomi Malee Mariam Ling Xiu Siriporn Zineb Lan Mai Lotte".split(" "));
 function words53(n){return String(n||"").replace(/[“"][^”"]*[”"]/g," ").trim().split(/\s+/).filter(Boolean);}
 function gName53(n){const w=words53(n);if(!w.length)return "";const t=w[0].toLowerCase().replace(/\.$/,"");if(TF53.has(t))return "f";if(TM53.has(t))return "m";
 	let i=0;while(i<w.length-1&&PRE53.test(w[i]))i++;const f=w[i]||"";if(FEM53.has(f))return "f";if(MAS53.has(f))return "m";return "";}
@@ -18933,7 +18933,7 @@ function gender53(n){if(!n)return "m";if(n==="Luis Virelli")return "m";try{const
 		if(!g&&p&&p.sp){const o=gName53(p.sp);if(o)g=o==="f"?"m":"f";}
 		if(!g&&p&&p.who){const t=p.who.toLowerCase(),m=(t.match(/\b(son|brother|father|uncle|husband|nephew|grandson)\b/g)||[]).length,f=(t.match(/\b(daughter|sister|mother|aunt|wife|niece|granddaughter)\b/g)||[]).length;if(m!==f)g=m>f?"m":"f";}
 		if(!g){const b=(typeof BIO32==="object"&&BIO32[n])||"";if(b){const m=(b.match(/\b(he|his|him|himself)\b/gi)||[]).length,f=(b.match(/\b(she|her|hers|herself)\b/gi)||[]).length;if(m!==f&&Math.max(m,f)>=2)g=m>f?"m":"f";}}}catch(e){}
-	if(!g){const w=words53(n),f=(w.find(x=>!PRE53.test(x))||"");g=/a$/i.test(f)&&f.length>2?"f":"m";}
+	if(!g){const w=words53(n),f=(w.find(x=>!PRE53.test(x))||"");g=WOM371.has(f)||/a$/i.test(f)&&f.length>2?"f":"m";}
 	GC53.set(n,g);return g;}
 function him53(n){return gender53(n)==="f"?"her":"him";}ACT53B.sex=n=>{const V=G.v53b;V.g[n]=gender53(n)==="m"?"f":"m";GC53.delete(n);log53b("⚥ "+n+" set as "+(V.g[n]==="f"?"a woman":"a man")+".");save();};
 
@@ -25243,7 +25243,7 @@ function fams88(){const sd=G.seed;if(FC88&&FC88.s===sd)return FC88.L;PB88.clear(
 			const csur=son?S:spS,n3=1+sh88(t+"n3",3);for(let j=0;j<n3;j++){const u=t+"|g"+j,m=sh88(u+"x",2)===0,a3=Math.max(18,a-24-sh88(u+"a",8)),mar=sh88(u+"mr",100)<35&&a3>=24;
 				const c=add({n:(m?AMM88[sh88(u+"n",AMM88.length)]:AMF88[sh88(u+"n",AMF88.length)])+" "+csur,g:m?"m":"f",a0:a3,gen:3,fam:F.id,her:ital?"Italian-American":"half Italian, half "+mix[0],mar,job:JOB88[sh88(u+"j",JOB88.length)].replace(/\b(his|her) own\b/,(m?"his":"her")+" own")});
 				F.g3.push(c);if(mar)F.kids+=1+sh88(u+"k",2);}}
-		{const top=Math.max(...F.g2.map(q=>q.p.a0));F.g1[0].a0=Math.max(F.g1[0].a0,top+20);F.g1[1].a0=Math.max(F.g1[1].a0,top+18);}L.push(F);});
+		{const top=Math.max(...F.g2.map(q=>q.p.a0));F.g1[0].a0=Math.max(F.g1[0].a0,top+20);F.g1[1].a0=Math.max(F.g1[1].a0,top+18);F.came=Math.min(2025-top-1,Math.max(F.came,2025-Math.min(F.g1[0].a0,F.g1[1].a0)+18));}L.push(F);});
 	FC88={s:sd,L};return L;}
 const JOB88=["a nurse at Good Samaritan","an accountant downtown","a schoolteacher in Westchester","a paralegal in Century City","a pharmacist","a firefighter with LAFD","a dental hygienist","an architect's assistant","a pastry chef","a court stenographer","a bank teller","an engineer at the port","a physical therapist","a realtor","a music teacher","an insurance adjuster","a city planner","a deli owner's right hand","a sommelier","a florist with her own shop","a mechanic with his own garage","a junior lawyer","a city bus mechanic","a translator at the consulate"];
 function age88(p){return p.a0+yr88();}

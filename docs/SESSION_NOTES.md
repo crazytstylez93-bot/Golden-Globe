@@ -4584,3 +4584,7 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Older tests brought in line:** `v290` (a row more in the ledger), `v291` (23 awards), `v317` (11 winners), `v293` (two keys more), `v362` (eleven things to book), `v368` (the tally), `v292` (the artist is never away in the step of the kilos).
 
 **Merged:** v347 to v370 into `main` on 31 December 2026, on the owner's word ("Merge into main now"). The big check, `audit30` and the second map window have not run on them.
+
+**v371 (31 December 2026): his last 34 portraits of Los Angeles.** All 168 living people of the 14 families have a face of their own. Found while checking the links: about 250 women in office, at the bar and in professions were men in their files (Shanice Ford, Mary Carter); eight of the 14 grandparent couples had crossed the ocean as children. Both repaired. **Tested:** `v371` 9 of 9, `same25` 0 renamed. The big check was started and stopped on his word ("stop the big test") after 11 of 599 parts; `v32` failed there on speed only (2 seconds with four tests side by side) and passes alone. **Seen, not changed:** Assunta Russo, a dealer in Naples, is a man with a woman's name and has a portrait of a man.
+
+**The proposal for show business** (levels, skills, traits, bonuses, skill trees): `docs/SHOWBIZ_SKILLS_PLAN.md`. Not built, waits for his word.
