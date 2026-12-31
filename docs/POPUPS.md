@@ -273,3 +273,4 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 **v360 (Session 134):** `rise360(id)` an official wants more · `sac360(sid)` sacraments · `san360(sid)` sanctuary · `fam360(sid,fid)` a family of the parish · `sell360(id)` sell what we know · `eve360(n)` an evening. All `pop62` with the portrait left (`dn269 w269`). The gift window has drop-downs for quality and for whom, and ENGRAVED; the dinner window BRING; the bribe window AS and THROUGH; the frame window AFTER, HOW and LOOKS LIKE.
 - **v362:** `ai318:<artist>` with the tab CALENDAR (`calD362`), `sg362` the signing session (`signP362`).
 - **v363:** `led363` the ledger of a holding or of all.
+- **v364:** the events and the talk shows of an artist, the nominees, the bill, the podcast of a house. **v365:** `ac365` in one of our houses, `wl365` the whole label.
