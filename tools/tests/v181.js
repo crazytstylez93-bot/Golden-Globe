@@ -67,8 +67,8 @@ T(r.svg&&r.im===0&&r.hp===false&&r.have===0&&!r.ls,"a picture named but not ther
 await shut(p);await p.evaluate(()=>{showTab("menu");});await p.waitForTimeout(300);
 r=await p.evaluate(()=>{const b=document.querySelector('#v-menu #mPic181');if(!b)return {none:1};const R=b.getBoundingClientRect();b.click();const P=document.querySelector('#modal.on .pop.bk-181');if(!P)return {noPop:1,vis:R.height>10};
  const tiles=P.querySelectorAll('.tl181').length,y=P.querySelectorAll('.tl181.y').length,R2=P.getBoundingClientRect();document.querySelector('#list181').click();
- return {vis:R.height>10,tiles,rows:rows181().length,y,cnt:P.querySelector('.bn181').textContent,fit:R2.bottom<=innerHeight+1,dl:DL119.last,size:DL119.size,h4:P.querySelectorAll('.bw181 h4').length,ii:!!P.querySelector('.bh181 .ii, .bh181 [data-ii], .bh181 i, .bh181 button')};});
-T(r.vis&&r.tiles===r.rows&&r.y===4&&/^4 of /.test(r.cnt)&&r.fit&&r.h4===9,"Menu › Pictures: the book shows a tile for every picture and counts those in the folder "+JSON.stringify(r));
+ return {vis:R.height>10,tiles,rows:rows181().length,kinds:cat181().length,y,cnt:P.querySelector('.bn181').textContent,fit:R2.bottom<=innerHeight+1,dl:DL119.last,size:DL119.size,h4:P.querySelectorAll('.bw181 h4').length,ii:!!P.querySelector('.bh181 .ii, .bh181 [data-ii], .bh181 i, .bh181 button')};});
+T(r.vis&&r.tiles===r.rows&&r.y===4&&/^4 of /.test(r.cnt)&&r.fit&&r.h4===r.kinds,"Menu › Pictures: the book shows a tile for every picture and counts those in the folder "+JSON.stringify(r));
 T(r.dl==="golden_globe_pictures.txt"&&r.size>8000,"⬇ THE LIST gives the text "+JSON.stringify([r.dl,r.size]));
 await p.evaluate(()=>{document.querySelector('#scan181').click();});await p.waitForTimeout(2500);await p.waitForFunction(()=>Object.values(HAVE181).filter(x=>x===1).length>=rows181().length-1,null,{timeout:12000}).catch(()=>{});await p.waitForTimeout(300);
 r=await p.evaluate(()=>({y:document.querySelectorAll('#modal.on .bk-181 .tl181.y').length,rows:rows181().length,have:Object.values(HAVE181).filter(x=>x===1).length}));

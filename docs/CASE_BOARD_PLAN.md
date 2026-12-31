@@ -1,6 +1,6 @@
 # The case boards (plan, 31 December 2026)
 
-> **Version numbers (31 December 2026):** the game stood at v346 when the building began, so every number in this plan and in `docs/briefs/` moves by seven: v340 = **v347**, v341 = **v348**, v342 to v344 = v349 to v351, v345 = v353, v346 and v347 = v354 and v355 (v352 became the pay bar of a hit).
+> **Version numbers (31 December 2026):** the game stood at v346 when the building began, so every number in this plan and in `docs/briefs/` moves by seven: v340 = **v347**, v341 = **v348**, v342 to v344 = v349 to v351, v345 = **v354**, v346 and v347 = v355 and v356 (v352 became the pay bar of a hit, v353 the pictures).
 
 Nothing is built. The picture that you can click: `tools/mockups/case_boards.html` (10 example cases). Belongs to `docs/SHARES_PLAN.md` › 3f: the secret account is one of the boards.
 
