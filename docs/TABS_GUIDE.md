@@ -2,6 +2,8 @@
 
 Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 85 sub-tabs. v25 added Connections, Recruit Well, Farm Atlas and Press Room; v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
 
+**v363 (Session 137) — 📒 LEDGER of the holdings:** from a holding, a pot and The Books. Drop-downs HOLDING and TIME, profit, against before, a bar a month (a click opens it), the pot before and after, what the board sees; right where it comes from with IN, COSTS, PROFIT, PART, TREND, GROWTH; a line opens its parts.
+
 **v362 (Session 136) — ARTISTIC INFO:** two tabs, RECORDS and CALENDAR (drop-down for the artist, who fills it, the days off, twelve months; left the month, right the thing to book or the day clicked, below WHAT TO DO). Every BOOK of an artist opens it. The signing page: from the file of a Drip House.
 
 **v361 (Session 135) — the page of an artist:** three rings on the picture (MOOD opens what is wrong, POPULARITY the artistic info, OPINION the relations), TRAITS with level I to III, four places for BOOSTS that open in place, RELATIONS with HOW THEY GET ON. Clicked, everything opens inside the card.

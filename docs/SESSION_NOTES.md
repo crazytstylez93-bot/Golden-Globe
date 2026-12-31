@@ -4497,6 +4497,10 @@ He sent three pictures of text in narrow columns and then the district panel on 
 
 **v356 — a rival's wall.** The gangs' wars were in the game with their dead by name, so their cases come from what really happened: a war opens a file for each side, a killing one with the victim, a hit on us one with our corner. The old boards did not have to be written again: a case with a sign of its own (`rv:`) goes through the same functions. The new test caught that looking at a board leaves a small note on the derived case (the kind of a proof), harmless because it is made again every day.
 
+## Session 137 (31 December 2026) — v363, the ledgers
+
+**v363.** Measured first: in six months with four artists the label took in $36.0M and paid $19.2M, and nothing of it reached a holding, its ledger or the board; also the names of the owners, the league, campaigns, sales and the mood of a district passed by. After: every pot follows its ledger to the dollar, month by month. Traps met: a table longer than the window is folded into two by the pop-up engine: a list in a pop-up = rows of `div`; `mon347` is emptied on the 1st, so profit booked during the month must be read back from the ledger.
+
 ## Session 136 (31 December 2026) — v362, the calendar
 
 **v362.** Session 1 of his brief, second half; session 1 is complete. A year of 390 days with four artists: not one day with two things, no manager in two places, the days off kept every month. Small events only: popularity 57 to 87 %, $29.6M against $27.4M in v357; with tours, clubs and a Marketing Expert 92 to 122 %. Traps met: `look.py` turns a coloured border into `var(--l2)`, a gold frame is a `box-shadow`; the grow pass blows up a bare number in a frame (class `nogrow267` on the tile itself); the drop-down of `v280` folds twelve buttons in a row (`no280`); the pop-up is zoomed 1.5, sizes in the CSS are divided by it. Brought in line: `v292` (BOOK opens the calendar), `v335` (training on training days).
