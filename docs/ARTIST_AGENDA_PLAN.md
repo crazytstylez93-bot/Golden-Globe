@@ -498,8 +498,26 @@ One year of the real game (v357), eight singles, one run each; "normal" = 5 % we
 
 Without the money of the views and the bills. Fans win most, money comes from the songs. A beginner loses money on a $5,000 video (views of a year about $11,000 for eight): the phone at $500 is right there. The lift of the plays was counted for the whole life of a song, so income is a little high.
 
-### › 8 More ideas [PROPOSED]
-Own look (five good videos with the same kind of card = + 5 % with that kind) · dance challenge · making-of clip · choose the cover frame · star directors poached by rival labels · a wall of polaroids of all videos on the page of the artist and in the studio.
+### › 8 The extra ideas (his choice 31 December 2026, third round)
+**No [DECIDED]:** dance challenge, making-of clip. **Yes [DECIDED],** numbers [PROPOSED]:
+
+- **Personal style:** "yes it should be like their personal style". Counts the cards of the videos of an artist from Good on; five of one kind (place, moment, look) = their STYLE, shown on ARTISTIC INFO; cards of that kind + 5 % fit. It can change: the last ten good videos decide.
+- **The cover:** after the storyboard one of the three polaroids is chosen as the cover (by itself: the one with the best fit). The best-fitting one + 5 % views. No new pictures.
+- **The page of a single** (`song317`) gets two tabs on top, "when clicking on a single there should be a top with video": **🎵 SONG** (as today) and **🎬 VIDEO**: the cover large, result, director, places, brands, awards, and the four platforms with column titles (PLATFORM · VIEWS · THIS WEEK · PER 1,000 · EARNED). Four platforms, invented, not in v357:
+
+| Platform | What | Part of the views | For 1,000 views | A video of 65M views |
+|---|---|---|---|---|
+| Vidoro | whole videos | 55 % | $2.10 | $75,000 |
+| Night Channel | music television | 10 % | $3.00 | $19,500 |
+| Glimpz | stories | 10 % | $0.30 | $1,950 |
+| Snipz | short clips | 25 % | $0.05 | $800 |
+
+Together $1.50 for 1,000, as in chapter 17. The money goes through the ledger of the artist as a new income row "Video views" (`IN290`), shared by the contract. For a group and a duet the same.
+
+- **Directors have a contract** ("they have a contract so they need to stay untill they want to leave"): two years. Rival labels talk to them: chance a year 40 % at loyalty 0 to 5 % at 100, × 1.5 for four and five stars and for the winner of The Long Take.
+  - **Nobody talked to them:** renews by itself; a loyal one (70 and more) asks 5 to 10 % more and gets it by itself (a line in the log, no window).
+  - **They talked to another label:** a question of kind `QK293`: the offer of the other label, and ours: pay, years, a bonus now, free choice of storyboards; AGREES % live. Too low = they stay until the last day of the contract and then leave.
+- **The wall at home** (`wall318`, today only records with a medal): tabs **🎵 SINGLES · 🎬 VIDEOS · 💿 ALBUMS**. Videos hang as polaroids with their cover. Each tab from the best (plays, views, sales) to the lowest; a click opens the single on the tab that was clicked. Albums stay as a third tab so that no medal gets lost.
 
 ## 20. 👥 Groups, second round (his answers 31 December 2026)
 
@@ -514,7 +532,22 @@ Own look (five good videos with the same kind of card = + 5 % with that kind) ·
 - **Split:** equal, leader more, by fame, or by hand. Each member wants a share: halfway between equal and the own pull. Agrees = 100 % − 4 for each point too little.
 - **Someone wants to leave:** a window with a slider for each member (together 100 %), the AGREES % of each, and ten offers: equal split · more for them · cash now · a solo single · a solo album · more voice in the songs · their name on the songs · own merch line · a month off · a talk with the one they cannot stand. Or LET GO.
 - **Check:** $1,000,000 profit at level Star: a solo artist 40 % = $400,000; a group of four 49 % = $490,000 = $122,500 each. The label keeps $510,000 instead of $600,000 and has four voices, four families, four risks.
-- **More ideas [PROPOSED]:** a casting as a show over six weeks with votes · two members as a duo beside the group · a fan favourite with an own fan club · a rival group of another label · a name for the fans · contracts that end on the same day, all or nothing.
+- **The extra ideas (his choice 31 December 2026, third round) [DECIDED],** numbers [PROPOSED]:
+  - **The casting show:** "the famous the group the better artists"; "this should block their agenda". Six weeks. For a member of an existing group, the group sits on the jury: one show day a week and the whole last week are blocked in the calendars of all members (12 days); for a new group the artist we choose as jury. Who comes: free artists of the genre and its neighbours (`free288`, `FIT287`), no new people; the level of the group decides the stars.
+
+| Level of the group | Stars of who comes | Best fit |
+|---|---|---|
+| Nobody, Local | 1 to 2 | 45 to 65 % |
+| Buzzing, Rising | 1.5 to 3 | 55 to 75 % |
+| Known, Star | 2.5 to 4 | 70 to 90 % |
+| Superstar, Global | 3 to 5 | 80 to 99 % |
+
+  - **The end:** a window with the **top 10** and the fit in %: genre 30 · the part that is missing (voice, rap, dance) 30 · chemistry with the members 25 · votes of the public 15. The best ones for the free places are marked as selected, with a choice to take another. Everyone else of the ten: **SOLO CONTRACT** · **ANOTHER GROUP** (with their AGREES %) · **NEW GROUP** (two to six of the ten).
+  - **A duo beside the group:** two members make records as a duo; a day of the duo blocks the group.
+  - **A fan favourite:** the member with the biggest own fan club (`fan318`); pull + 10 % of the own pull, and the group loses more when they leave.
+  - **Rivals and disses, always possible** ("group to group or solo artist to group or otherwise around"): the name of a group stands in `pool346` like an artist. By hand every genre and every difference of level; the beefs that come by themselves keep the rules of v346 (four genres, three levels). A beef of one member counts half for the group.
+  - **The name for the fans exists already** (FAN CLUB on ARTISTIC INFO, `fan318`): a group gets one in the same way, nothing new.
+  - No answer yet: contracts of all members that end on the same day.
 
 ## 14. Order of building
 
