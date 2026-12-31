@@ -294,3 +294,5 @@ One picture: `images/banners/story_table.webp`, 1920 × 1080: the family table. 
 ## The pictures of v353 and v354 (Session 129)
 
 In `images/banners/`, square or 16:9 as he made them: `biz_` 36 (the holdings and their big days), `hom_` 43 (homes, projects), `voy_` 30 (voyages), `case_` and `jury_` (the backs of the case boards and the grand jury, `CP354`), `ev_` 26 (the proof on a polaroid, `TH354`). `act_` 162 (activities) and `trv_` 50 (trips) since v357; prompts in `docs/PICTURE_PROMPTS_TRIPS_ACTIVITIES_HOMES.md`. A new file under its name, then `python3 tools/pictures.py`.
+
+**Project phases (v358):** `prj_<type>_<1-5>.webp`, square, 16 types and 5 phases = 80, prompts in `docs/PROJECT_PHASE_PROMPTS.html`; none is in yet, the window shows a ＋ for his own. The last 34 portraits of Los Angeles: `docs/LA_PORTRAIT_PROMPTS.html`. Since the renaming, Roland Carter, Edoardo Lombardo and Enzo Lombardo keep the file names of their old names (`marcus_carter`, `ciro_lombardo`, `salvatore_lombardo`).

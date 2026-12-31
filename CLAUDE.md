@@ -80,7 +80,7 @@ Look up: `python3 tools/codemap.py seat98`.
 - **Hub** = one `LATE126` row (+ its seats in `seatList90`, its outfits in `OUT121`). **`HUBS` and `DISTRICTS` are never appended.**
 - **State or country** = its page in `LATE127` (surnames that stand nowhere else in the file; first names `gender53` reads right); the v128 engine fills it and `place.js` must count 400. A country needs a page in `LATE129` only if its language has none.
 - **Open city** = a `Z146` row (16 surnames found nowhere else) + a `CQ146` / `NEW146` row + `FOC119`; `place.js` 0 gaps; `NEWF=same146.json` (v146); its parish trees `tools/trees/` (v321). **Its outfit** = a row at the END of `OUT121` (`v:147`, `nk:"z"`, `pat`; `home` with its map) + `CART147`; `NEWF=same147.json` (v147).
-- **Prove it renames nobody (rule 25):** the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), `OLD=<old file> node tools/tests/same25.js`: 0 changed.
+- **Two people never share a name:** a row in `REN358` / `TRE358` (v358). **Prove it renames nobody (rule 25):** the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), `OLD=<old file> node tools/tests/same25.js`: 0 changed.
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 
 **People**

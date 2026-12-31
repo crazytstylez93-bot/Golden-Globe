@@ -10,7 +10,7 @@ T((await p.evaluate(()=>ghost98())).length===0,"no invisible layer catches click
 await p.click('#tabs button[data-tab="crew"]');await p.waitForTimeout(400);
 const xy=await p.evaluate(()=>{const e=[...document.querySelectorAll('.view.page.on button')].find(b=>b.textContent.trim()==="La Cattedrale");const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2];});
 await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(400);T(await p.evaluate(()=>G.ui.sub.crew==="La Cattedrale"),"La Cattedrale opens with a mouse click after a newspaper");
-await p.click('#tabs button[data-tab="menu"]');await p.waitForTimeout(300);await p.click('#mNew');await p.waitForTimeout(200);
+await p.click('#opt47');await p.waitForTimeout(300);await p.click('#mNew');await p.waitForTimeout(200);
 T(await p.evaluate(()=>!!$("#modal.on .ask98")),"New game asks in a game popup");await p.click('#no98');
 T(await p.evaluate(()=>/v9[89]|v[1-9]\d\d/.test(document.querySelector('#v-menu').textContent)),"the Menu shows the build (v98 or later)");
 /* 2. a story does not pull us to the map */

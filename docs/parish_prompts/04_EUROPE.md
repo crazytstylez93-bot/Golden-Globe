@@ -3041,7 +3041,7 @@ PLACE: the workplace of a salesman, Naples, out of focus; grey daylight with one
 | Amato | Vincenzo Amato (68), Giuseppe Amato (56), Pasquale Amato (47), Salvatore Amato (43), Assunta Amato (29), Gennaro Amato (27), Teresa Amato (26), Rosario Amato (25) |
 | Ferrara | Antonio Ferrara (63), Assunta Ferrara (61), Rosario Ferrara (59), Anna Ferrara (56), Immacolata Ferrara (39), Rosaria Ferrara (28), Giovanna Ferrara (25) |
 | Greco | Assunta Greco (60), Ciro Greco (58), Teresa Greco (50), Salvatore Greco (44), Rosario Greco (23) |
-| Lombardo | Giuseppe Lombardo (71), Salvatore Lombardo (62), Antonio Lombardo (39), Giovanna Lombardo (32), Teresa Lombardo (25) |
+| Lombardo | Giuseppe Lombardo (71), Enzo Lombardo (62), Antonio Lombardo (39), Giovanna Lombardo (32), Teresa Lombardo (25) |
 | Russo | Ciro Russo (62), Giuseppe Russo (50), Lucia Russo (46), Pasquale Russo (46), Antonio Russo (36) |
 | Esposito | Giuseppe Esposito (59), Concetta Esposito (43), Carmine Esposito (38), Giovanna Esposito (31) |
 
@@ -3318,10 +3318,10 @@ POSE: seated, forearms on the table, waist up.
 PLACE: a bar with glowing bottles, Palermo, out of focus; late sun behind the shoulder.
 ```
 
-**P2249 · Salvatore Lombardo** · `salvatore_lombardo.webp`
+**P2249 · Enzo Lombardo** · `salvatore_lombardo.webp`
 
 ```text
-WHO: Salvatore Lombardo, 62, man, Italian; casino boss. Lives in Palermo, Italy. The Lombardo family, Maria Santissima Assunta.
+WHO: Enzo Lombardo, 62, man, Italian; casino boss. Lives in Palermo, Italy. The Lombardo family, Maria Santissima Assunta.
 FACE: broad face with low flat cheekbones; short sparse brows; hazel eyes, downturned at the outer corners; a strong nose, wide at the root; a crooked mouth, one corner higher; tan skin. No scars.
 EXPRESSION: thoughtful, looking past the camera.
 HAIR: buzz-cut grey hair; clean-shaven.
@@ -3491,7 +3491,7 @@ PLACE: an empty classroom with chairs on the tables, Palermo, out of focus; gold
 
 | Family | People |
 |---|---|
-| Lombardo | Rosario Lombardo (57), Immacolata Lombardo (41), Ciro Lombardo (40), Domenico N. Lombardo (32), Carmine Lombardo (31), Assunta Lombardo (30) |
+| Lombardo | Rosario Lombardo (57), Immacolata Lombardo (41), Edoardo Lombardo (40), Domenico N. Lombardo (32), Carmine Lombardo (31), Assunta Lombardo (30) |
 | Romano | Carmela Romano (58), Concetta Romano (58), Domenico T. Romano (58), Lucia Romano (55), Teresa Romano (42), Rosario G. Romano (26) |
 | Ferrara | Giuseppe Ferrara (66), Carmine Ferrara (52), Ciro A. Ferrara (44), Vincenzo Ferrara (34), Gennaro Ferrara (25) |
 | Ricci | Salvatore Ricci (70), Filomena Ricci (68), Giuseppe W. Ricci (44), Lucia Ricci (32), Giovanna Ricci (28) |
@@ -3524,10 +3524,10 @@ POSE: seated, forearms on the table, waist up.
 PLACE: a hospital corridor, Milan, out of focus; golden light through blinds.
 ```
 
-**P2264 · Ciro Lombardo** · `ciro_lombardo.webp`
+**P2264 · Edoardo Lombardo** · `ciro_lombardo.webp`
 
 ```text
-WHO: Ciro Lombardo, 40, man, Italian; landlord. Lives in Milan, Italy. The Lombardo family, The Duomo.
+WHO: Edoardo Lombardo, 40, man, Italian; landlord. Lives in Milan, Italy. The Lombardo family, The Duomo.
 FACE: oval face with high cheekbones; bushy brows that almost meet; large round hazel eyes; a long thin nose; a full lower lip; olive skin. No scars.
 EXPRESSION: curious, head slightly tilted.
 HAIR: wavy dark brown hair; a few days of stubble.

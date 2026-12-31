@@ -1196,7 +1196,7 @@ PLACE: a newsroom at night, Santa Ana, out of focus; low evening sun from the le
 
 | Family | People |
 |---|---|
-| Carter | Michael D. Carter (71), Marcus Carter (66), Sarah J. Carter (50), Daniel D. Carter (44), Grace N. Carter (41), Kate G. Carter (41), Kate P. Carter (40), Ruth M. Carter (33), Samuel C. Carter (25) |
+| Carter | Michael D. Carter (71), Roland Carter (66), Sarah J. Carter (50), Daniel D. Carter (44), Grace N. Carter (41), Kate G. Carter (41), Kate P. Carter (40), Ruth M. Carter (33), Samuel C. Carter (25) |
 | Doyle | Owen D. Doyle (61), Grace L. Doyle (43), Mary G. Doyle (39), George H. Doyle (38), Ellen C. Doyle (25), Claire D. Doyle (24) |
 | Turner | Michael D. Turner (67), Thomas F. Turner (53), Emma A. Turner (48), George N. Turner (29), Mary G. Turner (26) |
 | Herrera | Rodrigo G. Herrera (50), Marisol J. Herrera (47), Ernesto M. Herrera (36), Ernesto N. Herrera (24) |
@@ -1216,10 +1216,10 @@ POSE: leaning on a door frame, waist up.
 PLACE: a casino floor out of focus, San Bernardino, out of focus; warm lamp light from the right.
 ```
 
-**P0259 · Marcus Carter** · `marcus_carter.webp`
+**P0259 · Roland Carter** · `marcus_carter.webp`
 
 ```text
-WHO: Marcus Carter, 66, man, Black American; accountant. Lives in San Bernardino, United States of America. The Carter family, Our Lady of the Rosary.
+WHO: Roland Carter, 66, man, Black American; accountant. Lives in San Bernardino, United States of America. The Carter family, Our Lady of the Rosary.
 FACE: broad face with low flat cheekbones; thin arched brows; large round dark brown eyes; a nose that leans slightly to the left; a full lower lip; deep brown skin. No scars.
 EXPRESSION: shy, eyes almost at the camera.
 HAIR: short black hair; a goatee.
@@ -2995,7 +2995,7 @@ PLACE: an empty stadium tribune, Miami, out of focus; warm lamp light from the r
 
 | Family | People |
 |---|---|
-| Price | Marcus J. Price (62), Mary S. Price (60), Emma T. Price (54), Daniel P. Price (52), Liam J. Price (48), Darnell Price (25) |
+| Price | Marcus J. Price (62), Mary S. Price (60), Emma T. Price (54), Daniel P. Price (52), Liam J. Price (48), Tyrell Price (25) |
 | Bennett | Robert W. Bennett (57), Emma N. Bennett (56), Emma H. Bennett (50), Laura K. Bennett (49), Michael B. Bennett (38) |
 | Shaw | Laura S. Shaw (63), Megan M. Shaw (44), Emma D. Shaw (32), Ellen K. Shaw (29), James E. Shaw (28) |
 | Byrne | Kate W. Byrne (69), Grace C. Byrne (49), Michael P. Byrne (46), Liam Byrne (39) |
@@ -3067,10 +3067,10 @@ POSE: standing straight, hands folded in front, waist up.
 PLACE: a casino floor out of focus, Detroit, out of focus; golden light through blinds.
 ```
 
-**P0398 · Darnell Price** · `darnell_price.webp`
+**P0398 · Tyrell Price** · `tyrell_price.webp`
 
 ```text
-WHO: Darnell Price, 25, man, Black American; landlord. Lives in Detroit, United States of America. The Price family, Most Blessed Sacrament.
+WHO: Tyrell Price, 25, man, Black American; landlord. Lives in Detroit, United States of America. The Price family, Most Blessed Sacrament.
 FACE: oval face with high cheekbones; long soft brows; clear, very open dark brown eyes; a nose with a small bump on the bridge; soft lips with fine lines around them; brown skin. No scars.
 EXPRESSION: stern, as if a child has just lied.
 HAIR: buzz-cut black hair; a moustache.

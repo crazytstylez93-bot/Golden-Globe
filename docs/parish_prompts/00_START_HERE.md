@@ -40,4 +40,4 @@ Answer "ready" and wait for the first prompt.
 - Age, height, build, skin, hair, beard, eyes and glasses are those of the game; a scar the game rolled is left out (golden rule 17: ordinary people have none). Face shape, clothes, pose, place and the small family thing are written for the picture.
 - The 716 rows under "Group 16 — The parish families" in `docs/PICTURES_2.md` are other people: recruits of Los Angeles whom a friend or relative knows, no families.
 - Three pairs of names give one file name, so one picture serves both: Armando Cassama / Cassamá, Baciro Cassama / Cassamá, Hessa Al-Mazrouei / Al Mazrouei.
-- Marcus Carter (San Bernardino), Darnell Price (Detroit) and Ciro Lombardo (Milan) share their name with a gang or syndicate leader; they have their own look here.
+- Since v358 nobody shares a name with a leader: Roland Carter (San Bernardino, was Marcus), Tyrell Price (Detroit, was Darnell), Edoardo Lombardo (Milan, was Ciro) and Enzo Lombardo (Palermo, was Salvatore). The pictures that are in keep their old file name.

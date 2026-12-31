@@ -4497,6 +4497,12 @@ He sent three pictures of text in narrow columns and then the district panel on 
 
 **v356 — a rival's wall.** The gangs' wars were in the game with their dead by name, so their cases come from what really happened: a war opens a file for each side, a killing one with the victim, a hit on us one with our corner. The old boards did not have to be written again: a case with a sign of its own (`rv:`) goes through the same functions. The new test caught that looking at a board leaves a small note on the derived case (the kind of a proof), harmless because it is made again every day.
 
+## Session 132 (31 December 2026) — v358, Cases on the rail, the Travel Album, phase pictures, no name twice
+
+**v358.** His question was whether Marcus Carter's double happens elsewhere. It did: 246 members of gangs and cartels had the name of somebody else, the same 246 in every game, because the contacts of the cartels take a seat in the tree without looking at the names in use. 33 times the member is a leader: there the ordinary person got a new first name. 213 times the member got one. The comparison with the old game (`same25.js`) shows 279 changed rows and every one is on the list; the 246 "new" rows are the members who finally have a row of their own.
+
+**Trap found:** asking `gender53` while the world is being built starts the building again too early; `nm358` only writes the gender it already has.
+
 ## Session 131 (31 December 2026) — v357, the kills, the crews on a job, the pictures of activities and trips, faster pages
 
 **v357 — the kills.** Every dead person now has one who did it. On an order you click 🎯 beside a name; until then the button says CHOOSE WHO PULLS THE TRIGGER. On a raid, a heist, a corner or a building the dead are drawn one by one, better shots more often; the test counts 4,000 draws against the table of his file. The kill ledger existed already with everybody of the team in it, so old lines are read with the first name as the one who shot. A made man without a first kill always shoots when he is on the team, else his oath would never be finished. While building, the owner sent a picture: the people list belongs on the right of the pay bars at the same height; the test measures it.

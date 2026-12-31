@@ -2,6 +2,8 @@
 
 Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 85 sub-tabs. v25 added Connections, Recruit Well, Farm Atlas and Press Room; v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
 
+**v358 (Session 132) — Cases has its own button on the rail:** 📁 between Finances and Codex, with its six parts (Cases, Evidence Board, Rats, Raids & Taps, Police Picture, Protection) and the number of open cases. Finances no longer shows it; inside the code it is still `fin|Cases`. Menu left the rail: the gear in the bar below opens it. **Family & Crew › Social life › 📔 Travel Album** (after Homes abroad): every journey with its picture, filters YEAR, KIND, WITH; a click opens it, GO AGAIN plans it once more.
+
 **v26 (Session 8) — compact tabs:** the old sub-tabs below are now sections inside fewer sub-tabs (84 → 39). Each merged sub-tab opens with a row of brass tiles — one per section, with a live number; a red pulsing tile needs you — and the sub-tab buttons carry a red badge with the count. The tables below still describe every section.
 
 | Tab | Sub-tab → its sections |

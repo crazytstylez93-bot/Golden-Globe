@@ -267,3 +267,5 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 **v355 (Session 130):** `sec355` the board of a secret account (`.bd354.bd355`), `link355` a link with three ways, `hunter355` the investigator, `din355` a dinner with the banker, `find355` a lawyer or official to hire in place (all `pop62` + `stack32`); `night355` is no pop-up but a layer of its own (`#ln355`) that waits for a choice.
 **v356 (Session 130):** `wall356` the wall against a rival (`.bd354.wl354.wr356`), `info356` a polaroid on it, `pick356` HANG PROOF (`.p322.hg356`).
 **v357 (Session 131):** `kills357` KILLS of a person (ALL, PRINCIPAL, ACCOMPLICE), `dead357` one of the dead, `list357` ADD A CREW, `save357` SAVE CHANGES or SAVE AS NEW (all `pop62` + `stack32`).
+
+**v358 (Session 132):** `trip358` a journey from the album, `phase358` one phase of a project large (both `pop62`).

@@ -607,6 +607,8 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v355: the long hunt for a secret account** (session 4 of 4): six links, the habits, the investigator, CUT IT or WAIT, banker dinners, the false trail, the last night.
 - [x] **v356: a rival's wall**: their cases with a detective of ours inside, HANG PROOF.
 - [x] **v357: the kills**: 🎯 who pulls the trigger, one killer for each of the dead, helpers half the sentence, KILLS on the person page, the dead have a file.
+- [x] **v358 (Session 132):** Cases on the rail and Menu off it; pictures on trips and voyages; the Travel Album; a picture for each phase of a project we hold; 246 double names.
+- [ ] **80 pictures of project phases** (`docs/PROJECT_PHASE_PROMPTS.html`): into `images/banners/`, then `python3 tools/pictures.py`.
 - [x] **v357: ＋ ADD A CREW** on the board of a raid and a heist: whole teams in their own car, LEADER, GUN, SCOUT, SAVE CHANGES or SAVE AS NEW, why a seat is empty and the best free person.
 - [x] **v357:** affiliates are paid in cash only; THE FIRST OATH stamps once; the heavy pages about 30 % faster; 162 pictures of activities and 50 of trips.
 - [ ] **Going public (30 December 2026):** one co-founder who buys in, founding prices, GO PUBLIC, 1,500 investors, the quarterly shareholders' table: the plan waits for his go, `docs/SHARES_PLAN.md` (v340 to v347), with the case boards `docs/CASE_BOARD_PLAN.md`; four sessions, the briefs in `docs/briefs/`. Until then the old button in the Stock Market can sell all of our own shares.
