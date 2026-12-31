@@ -414,7 +414,7 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 - **Sets:** South Central Sound medium 1 indoor set, large 2; upgrades for the kind of set (green screen, wall of screens, water stage, street set). A closet booth has none: outdoor only. Outdoor needs no set but a place: our clubs, shops, estates, streets of our districts, a city on tour.
 - **The order:** booth → shoot (1 to 3 days, in the last week of the booth) → edit (14 days less 2 a star, at least 4) → release with the video. In the calendar as days of artist and director.
 - **Director:** a sixth seat `dir` in `SEAT288`, a team in the studio as v335 (`TK335.sound`), time for 2 artists a star. 200 people as the 200 vocal trainers: own surnames, key of their own in `ADD287`; stars about 40, 66, 50, 30, 14 from one to five; a favourite genre (+10) and one or two near (+5); one signature out of ten; past jobs; levels up as chapter 13.
-- **Video score 1 to 100:** director 10 a star · favourite genre 10 · budget 0 to 20 · set or place that fits the song 8 · mood and traits (The Camera Loves Them) up to 8 · luck 8.
+- **Video score 1 to 100** *(superseded the same day: with the storyboard of chapter 19)*: director 8 a star · favourite genre 8 · **storyboard 0 to 25** · budget 0 to 15 · place 5 · mood and traits 5 · luck 4 up or down.
 
 | Video | Score | Views | Song plays | 
 |---|---|---|---|
@@ -435,7 +435,7 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 
 **What v357 has:** no groups. Everything of an artist hangs on a name (`art288(n)`).
 
-- **A group is one artist for the whole system:** one row in `G.v288.a` under the name of the group with `gp:[members]`: one contract, calendar, manager, level, followers, records, videos, tours, signings, shows, awards, traits of the chemistry and four boosts. So nothing has to be built twice.
+- **A group is one artist for the whole system:** one row in `G.v288.a` under the name of the group with `mbr:[members]`: one contract, calendar, manager, level, followers, records, videos, tours, signings, shows, awards, traits of the chemistry and four boosts. So nothing has to be built twice.
 - **The members are people:** own page, skills, traits, mood, loyalty, family, estate, secrets, health. Two to six.
 - **Money:** the artists' share of the contract (20 to 50 % by level, `V290.sh`) is one part, + 3 points for each member after the first, + 10 at most; the group divides it. Three ways: equal (mood best) · the leader more (40, the rest equal) · by fame. Example: $1,000,000 profit a month, level Star (40 %), four members: + 9 = 49 %: $122,500 each, the label $510,000. Travel and hotels + 20 % a member.
 - **Quality** = average of the members + chemistry (pairs of chapter 12, −6 to +6).
@@ -443,6 +443,78 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 - **Solo beside it:** a member may make solo records; a day of the group takes all members, a solo day of one blocks the group. A new group of known artists starts with the fans of the biggest + 40 % of the others.
 - **Trouble:** a member who is unhappy leaves with a part of the fans; one is in prison or dies: the rest goes on, a new member by casting; a split; a reunion tour years later.
 - **Order:** videos = session 3, groups = session 4. Session 1 and 2 stay as they are: bookings hang on a name, and the name of a group fits there.
+
+## 19. 🎞️ Videos, second round (his answers 31 December 2026)
+
+**[DECIDED]** all nine ideas of the chat: storyboard, budgets, our crews and buildings, signatures, trouble on set, teaser, brands, dirty money, awards. Sessions 3 (videos) and 4 (groups) come after the two artist sessions. Numbers [PROPOSED].
+
+### › 1 The storyboard
+- **His words:** "make like 15 picture card per genre to chose from (and some can even be across genres …)"; "the sub genres make the best combinated picture cards shine gold but when cliking one the ones best fit go gold"; "small scene inside (i thinking of polaroids)"; "selecting each one 3/3 gives a % towards how much it fits the song".
+- **Deck:** `docs/briefs/polaroids.json`: 174 cards = 15 a genre + 24 for every genre, so 39 to choose from. A card has a kind (place, moment, look), three sub-genres and two themes, with the names of `GGMusic.styles` and `TH321C`.
+- **Points of a card:** its genre 5 · the sub-genre of the song 10 (a card for every genre 5) · the theme of the song (`s.th`) 10 · shares a theme or sub-genre with a chosen card 5 (the first card has them) · one of each kind + 10 for the three. **Fit = points ÷ the best three of that song × 100**, so every song can reach 100 %.
+- **Gold:** the three cards that add most now; after each click counted again. Each card shows its + %.
+- **Measured** (100 sub-genres, own themes): following the gold 92 to 100 %, three at random 47 % (33 to 69 %).
+- A card used in the last three videos of this artist counts half ("seen before").
+- **By itself:** the director picks: five stars from the gold, one star from the best twelve.
+- Pictures: 29 sheets of six (`docs/briefs/polaroid_prompts.docx`), cut by `tools/polaroids.py`; the frame, title and glow are drawn by the game, as the polaroids of `TH354`.
+
+### › 2 Places, cars and crews
+- Legal places and our own buildings; crews, cars. More of ours in the picture = more respect, more chance that faces become evidence (`vid293`).
+- **Places of others:** only targets we have fully scouted (`v244Fix().full`) of a gang, cartel or MC. Street respect up, + 5 on the score. An artist linked to them (`org346`; 65 % of the stars have such a link) can start a beef through `v346Fix().L`: neutral 15 %, rival 35 %, war 70 %, friend never. Asking them first costs money or trust and brings no beef.
+
+### › 3 Teaser and premiere
+Teaser in the week before the release: + 15 % views of the video and + 5 % plays of the first week. Premiere night in our own club or online.
+
+### › 4 Brands in the video
+- **Who:** the 100 brands of `MK293` and the 500 companies of `list350`. A brand up to the level of the artist (`b.l`); companies: places 251 to 500 from level Known, 101 to 250 from Star, 1 to 100 from Superstar.
+- **What they pay:** once the monthly pay of `payB293` (a company: the brand of its size). One brand up to Rising, two at Known and Star, three above; together at most 75 % of the bill. Every brand after the first − 2 on the score.
+- **A deal after it:** in `brand293` a brand that was in a Good video weighs × 1.25, Great × 1.5, and the next offer comes 30 days earlier.
+
+### › 5 The dirty money bar
+Always there, starting at the **safe** place, so it works by itself. Safe = the highest share (50 % at most) whose chance to be found out in a year (`risk300("serv",…)`) stays under 0.5 % + 0.1 % for each star of the manager, the Marketing Expert and the director (0.8 to 2.0 %).
+
+| Bill, new game | weak team (3 stars) | best team (15 stars) |
+|---|---|---|
+| $25,000 | 41 % | 50 % |
+| $100,000 | 17 % | 48 % |
+| $1,000,000 | 4 % | 10 % |
+
+More legal income makes it higher by itself (`legal300`).
+
+### › 6 Awards
+Seven in the awards of today, two exist: **small** First Frame `ff` (has) and Street Lens · **medium** The Long Take (the director), Two in the Frame (a duet or a group), The World Screen (most viewed) · **large** The Silver Frame `sf` (has) and A Million Eyes. `ff` and `sf` look at the video score. The director earns stars and a price with it.
+
+### › 7 The check
+One year of the real game (v357), eight singles, one run each; "normal" = 5 % weak, 30 % fine, 45 % good, 20 % great; "strong" = only good and great, with viral hits.
+
+| Start | Followers after a year: now | normal | strong | Income from music now → normal |
+|---|---|---|---|---|
+| 12K | 78K | 140K | 163K | $85K → $92K |
+| 110K | 424K | 691K | 922K | $490K → $834K |
+| 500K | 3.8M | 5.0M | 10.7M | $6.4M → $8.1M |
+| 2.2M | 11.9M | 20.5M | 25.1M | $7.6M → $8.9M |
+| 10M | 40.5M | 54.9M | 85.7M | $60.1M → $63.7M |
+| 40M | 157M | 194M | 223M | $58.7M → $61.7M |
+
+Without the money of the views and the bills. Fans win most, money comes from the songs. A beginner loses money on a $5,000 video (views of a year about $11,000 for eight): the phone at $500 is right there. The lift of the plays was counted for the whole life of a song, so income is a little high.
+
+### › 8 More ideas [PROPOSED]
+Own look (five good videos with the same kind of card = + 5 % with that kind) · dance challenge · making-of clip · choose the cover frame · star directors poached by rival labels · a wall of polaroids of all videos on the page of the artist and in the studio.
+
+## 20. 👥 Groups, second round (his answers 31 December 2026)
+
+**[DECIDED]** three ways to a group, 60 existing groups, a choice of split, six members at most, solo and group contracts beside each other.
+
+- **Screen:** Golden Ear Talent › tab **GROUPS**; its pop-up has three tabs: OUR OWN · CASTING · SIGN A GROUP.
+- **60 groups = 226 new people:** 12 duos, 14 of three, 16 of four, 12 of five, 6 of six; at the END of the lists with an own key, own surnames, nobody renamed (rule 25).
+- **Members:** each has the own followers and a **pull** in %: root of the own followers × role (leader 1.5), all together 100 %. Leaders: one up to four members, two from five.
+- **Joining:** the group gets 40 % of the followers of the new member. **Leaving:** the group loses half of the pull in followers (pull 40 % = 20 % of the fans) and the member takes those along.
+- **Chemistry** counts for the quality (−6 to + 6). A pair under −4 for 60 days: one of the two wants to leave. New artists of ours with the same genre ask to join a group with a higher level.
+- **Two contracts:** group contract (days of all members) and solo contract (own records, own share). Who leaves the group: sign solo or let go. The solo contract stays when the group ends.
+- **Split:** equal, leader more, by fame, or by hand. Each member wants a share: halfway between equal and the own pull. Agrees = 100 % − 4 for each point too little.
+- **Someone wants to leave:** a window with a slider for each member (together 100 %), the AGREES % of each, and ten offers: equal split · more for them · cash now · a solo single · a solo album · more voice in the songs · their name on the songs · own merch line · a month off · a talk with the one they cannot stand. Or LET GO.
+- **Check:** $1,000,000 profit at level Star: a solo artist 40 % = $400,000; a group of four 49 % = $490,000 = $122,500 each. The label keeps $510,000 instead of $600,000 and has four voices, four families, four risks.
+- **More ideas [PROPOSED]:** a casting as a show over six weeks with votes · two members as a duo beside the group · a fan favourite with an own fan club · a rival group of another label · a name for the fans · contracts that end on the same day, all or nothing.
 
 ## 14. Order of building
 
