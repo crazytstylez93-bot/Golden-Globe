@@ -251,7 +251,7 @@ Twelve shows from small to huge, and our own podcast in Blackwave. All names are
 
 - **The score** (fame, followers and sales together) = 6 × level + 5 × log10(followers ÷ 1,000) + 5 × log10(units sold ÷ 10). Examples: Local Name 14, Rising Star 47, Known Act 58, Star 71.
 - **The chance** = 50 + (score − what the show asks) × 3 + expert ★ × 3, + 8 in the 30 days after a record, + 15 with Born for Television; 2 to 95 %. No Marketing Expert: no chance.
-- **What it brings:** followers = 1.2 % of the viewers, at most 5 % of the own followers; the plays of that week + 2 % + a quarter of what the show asks; popularity 1, 2 or 3 steps.
+- **What it brings:** followers = 1.2 % of the viewers, at most 5 % of the own followers; the plays of that week + 2 % + a quarter of what the show asks; popularity 1 step (shows 1 to 4), 3 (5 to 8) or 6 (9 to 12).
 - **No:** the day stays free, ask again after 30 days. The same show once in 180 days, two shows a month at most.
 - Real life: the big shows take few musicians now (one late show went to two musical guests a week in 2026), so the top four stay hard. No source gives a number of new followers for a visit; those numbers are ours.
 - A talk show on tour is allowed on a travel day.
@@ -336,8 +336,8 @@ The boosts of the crew (Marksman, Demolition, Wheelman …) are not offered to a
 |---|---|---|---|---|---|
 | Booth, single, album | records | on release | plays, charts | voice (Charisma) | producer |
 | Vocal training | through quality | – | – | half a star (v335), Charisma | vocal trainer |
-| Socials, clips | + 2 % a week | holds it for 7 days | followers | Hacking | Marketing Expert |
-| Podcast, talk show | plays of the week | 1 to 3 steps | chapter 10 | Charisma, Negotiation | Marketing Expert |
+| Socials, clips | + 2 % a week | 1 step | followers | Hacking | Marketing Expert |
+| Podcast, talk show | plays of the week | 1, 3 or 6 steps | chapter 10 | Charisma, Negotiation | Marketing Expert |
 | Signing, merch day | merch | 1 step from 500 fans | + 5 % of the queue | Charisma | manager |
 | Club activity, club night | the house and the artist | 1 step | chapter 4 | Intimidation (on a stage) | manager |
 | Tour | tickets, merch | every show | fans of each city | Strength | manager |
@@ -356,7 +356,7 @@ The boosts of the crew (Marksman, Demolition, Wheelman …) are not offered to a
 |---|---|---|
 | TRAITS (`.tc49`, `.ti49`) | the artist traits, green, red for a flaw | the same: so Luis sees before signing who fits |
 | BOOSTS (`.bss40`) | the boosts; ＋ opens the choice; 🔒 with the level that opens it | the boosts they have, not to change |
-| The three rings (`.bds40`) | **MOOD** (`mood288`) · **POPULARITY** (`bt292`, of 50) · TRUST | OPINION · POPULARITY · TRUST |
+| The three rings (`.bds40`) | **MOOD** (`mood288`) · **POPULARITY** (`bt292`, no maximum; the ring is full at 100 % and goes round again in gold above it) · TRUST | OPINION · POPULARITY · TRUST |
 | The yellow chip | 🛌 FRESH or TIRED, days off | nothing |
 | The chip "Best used as" | the sound and what they are born for (studio, stage, television, socials) | the same |
 
@@ -371,7 +371,7 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 
 | Found | Change |
 |---|---|
-| **Popularity is full (50 of 50) after three months** and stays there with small events alone. "Popularity +" would do nothing, tours and awards neither. | Ceilings: small things lift it to 2 steps (18 %), middle ones to 3 (25 %), big ones (tour, award, major event, shows 9 to 12) to the top (36 to 50 %). One step goes every 14 days. |
+| **Popularity is full (50 of 50) after three months** and stays there with small events alone. "Popularity +" would do nothing, tours and awards neither. | **No maximum any more** (his word, below). |
 | Club night: my profit was far too high ($109,000 for a Rising Star, $21,000 for a Local Name). A large club sells $254,400 a month. And "One night only" loses about $104,000 today: it pays an outside star. | People who come × what they spend; our own artist needs no outside star, so 35 % of the cost. |
 | Tour night: a Known Act earns $26,100, not $63,000; a Star $153,000, not $189,000. | The numbers of `stop292`. |
 | Signing: I showed sales as if they were profit. | 45 % of it is profit; two pulls lower. |
@@ -379,21 +379,27 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 | +4 quality lifts the chance of a hit by 20 points. | Boost and traits + 2 or 3, together + 6 at most. |
 | Managers would have had five stars in under two years. | 6½ years. |
 
-**Popularity with the ceilings, tried in the game:** with small events only it moves between 10 and 18 % instead of 50; the followers after a year stay the same (−0 to −6 %), the income of such an artist falls by 19 to 31 % (a Known Act from $691,000 to $516,000 a month on average). Talk shows, club nights, tours and awards bring it back up. So what we add matters.
+**Popularity has no maximum [DECIDED 31 December 2026: "i think popularity can go very high, i do not want to limit my artists"].** *Superseded, the same day: ceilings of 18, 25 and 50 % by the size of the event.* How it works [PROPOSED]:
+
+- Up to 50 % (12 steps) nothing changes: the same steps, the same days (`V292.bst`, `V292.bd`).
+- Above it runs on, 2 % a step: `V292.bmax` and the `Math.min(12,…)` in `boost292` go. There a small event counts a quarter of its steps, a medium one half, a large one all.
+- The steps: socials, podcast, club night, signing from 500 fans, shows 1 to 4: 1 · shows 5 to 8: 3 · shows 9 to 12: 6 · tour small 3, medium 5, large 8, world 12 · award small 3, medium 5, Golden Night 12 · major event 8 · the other events as in the game. Twice the same after each other: half, as now.
+- It cools by itself: each week 5 % of what stands above the 12 steps. So it never stops at a wall; it goes as high as what the artist does. Fan Army makes it 3 %, Trend Chaser 6 %.
+- **Tried in v357, six artists, one run of a year:** with small events only 56 to 64 % after a year and the income 1 to 8 % higher than today; with a big year (a middle or a big show each month, four major events, one Golden Night award) 109 to 118 % at the end, 126 % at the peak, and the income 30 to 93 % higher. Followers the same. **Nobody earns less than today.** Two large tours and a full award night bring a Superstar higher still.
 
 **What the new things bring (profit for us, no traits, speciality "other")**
 
-| Level | A month now, average of the year → with the ceilings | Signing, medium shop | One night only | Talk show about 50 % sure | New followers of it | Tour night |
+| Level | A month now, average of the year → small things only → a big year | Signing, medium shop | One night only | Talk show about 50 % sure | New followers of it | Tour night |
 |---|---|---|---|---|---|---|
-| Local Name | $7,700 → $6,200 | $1,935 | −$38,088 | Good Morning, Southside | 600 (5 %) | $330 |
-| Buzzing | $44,500 → $31,500 | $7,290 | −$14,657 | La Sobremesa | 5,500 (5 %) | $2,000 |
-| Rising Star | $579,000 → $402,000 (about $60,000 to $100,000 in the first half year, then grown) | $26,145 | $24,699 | The Noon Sofa | 24,000 (4.8 %) | $4,680 |
-| Known Act | $691,000 → $516,000 | $58,388 | $94,507 | Too Hot to Talk | 48,000 (2.2 %) | $26,100 |
-| Star | $5.5 million → $4.1 million | $89,550 | $190,315 | Late with Desmond Hale | 108,000 (1.1 %) | $153,000 |
-| Superstar | $5.3 million → $4.3 million | $128,700 | $359,671 | One on One with Adelaide Marsh | 360,000 (0.9 %) | $326,000 |
+| Local Name | $7,700 → $7,800 → $10,100 | $1,935 | −$38,088 | Good Morning, Southside | 600 (5 %) | $330 |
+| Buzzing | $44,500 → $45,900 → $71,600 | $7,290 | −$14,657 | La Sobremesa | 5,500 (5 %) | $2,000 |
+| Rising Star | $579,000 → $626,000 → $1.12 million (about $60,000 to $100,000 in the first half year, then grown) | $26,145 | $24,699 | The Noon Sofa | 24,000 (4.8 %) | $4,680 |
+| Known Act | $691,000 → $734,000 → $1.0 million | $58,388 | $94,507 | Too Hot to Talk | 48,000 (2.2 %) | $26,100 |
+| Star | $5.5 → $5.7 → $7.3 million | $89,550 | $190,315 | Late with Desmond Hale | 108,000 (1.1 %) | $153,000 |
+| Superstar | $5.3 → $5.6 → $7.4 million | $128,700 | $359,671 | One on One with Adelaide Marsh | 360,000 (0.9 %) | $326,000 |
 | Global Superstar | not measured | $179,100 | $698,027 | One on One with Adelaide Marsh | 360,000 (0.3 %) | $1,344,000 |
 
-- **Money:** signing and club night once in 60 days each: about 25 % on top for a Rising Star in the first half year, 11 to 15 % for a Known Act, 3 to 5 % for the big ones. They help the small ones, the big ones live from records and tours: as in life.
+- **Money:** signing and club night once in 60 days each: about 25 % on top for a Rising Star in the first half year, 11 % for a Known Act, 3 to 5 % for the big ones. They help the small ones, the big ones live from records and tours: as in life.
 - **Followers:** the game grows an artist four to seven times in a year, one level or a little more. One talk show a month at even chances adds 0.5 to 2.5 % a month to the 12 to 18 % that are there.
 - **The club night:** profit = people × what they spend ($20, 30, 40, 50, 70, 130, 250, 500 by level) × 65 % + what stays in the months after × 70 % − costs. Room of a large club 2,000. What stays = the per cent of the campaign × 0.2 to 1.3 by the level of the artist. The manager never books a night that loses money. The same artist in the same club once in 60 days.
 - **Fixed events** pay what the event table pays (`money292`); an award pays as built. No money twice.
@@ -403,7 +409,7 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 
 **Two sessions [DECIDED: "we will do this in two sessions"].** The brief: `docs/briefs/artists_two_sessions.docx`.
 
-1. **The artist:** the faults 1, 2, 4 and 5 of chapter 0; the ceilings of popularity; the page of the artist with traits, boosts and mood; the calendar with booking, stores, together, 🔁, 🚌, days off, the release plan and the manager who fills it; signing sessions and the medium Drip House (picture `b_dripm`).
+1. **The artist:** the faults 1, 2, 4 and 5 of chapter 0; popularity without a maximum; the page of the artist with traits, boosts and mood; the calendar with booking, stores, together, 🔁, 🚌, days off, the release plan and the manager who fills it; signing sessions and the medium Drip House (picture `b_dripm`).
 2. **The world around:** events and awards with nominees; podcasts and talk shows; activities of the branches; on tour together; the people around the artists earn stars; the whole label; the family calendar.
 
 Old records, events and tours of a save go into the agenda on loading; nothing is cancelled. Traits come from the seed, so an old save has them at once; boosts of levels already reached are open to choose.
