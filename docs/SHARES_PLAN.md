@@ -1,6 +1,6 @@
 # Going public: one co-founder, investors, the shareholders' table (🔲 PLAN, his answers worked in, waits for his go)
 
-> **Version numbers (31 December 2026):** the game stood at v346 when the building began, so every number in this plan and in `docs/briefs/` moves by seven: v340 = **v347**, v341 = **v348**, v342 to v344 = v349 to v351, v345 = **v354**, v346 and v347 = v355 and v356 (v352 became the pay bar of a hit, v353 the pictures).
+> **Version numbers (31 December 2026):** the game stood at v346 when the building began, so every number in this plan and in `docs/briefs/` moves by seven: v340 = **v347**, v341 = **v348**, v342 to v344 = v349 to v351, v345 = **v354**, v346 = **v355** (built), v347 = v356 (v352 became the pay bar of a hit, v353 the pictures).
 
 Session 125, 30 December 2026. His words, in short: one co-founder only (also on the signed papers), who buys himself in; founding a new holding costs money; a holding that makes enough a month can go public with a button to the right of the founders; a click tells what it means, the price of a share and the investment it needs; at most ten major shareholders meet every quarter, their opinion rises and falls, the share moves every month; founder, co-founder and heads always keep 51%; about 1,500 investors from small to very large, each drawn by the kinds of branches and how much of the holding they are.
 

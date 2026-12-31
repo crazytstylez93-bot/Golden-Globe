@@ -264,3 +264,4 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | Tied for good (v258) | `show245("knot",o)` | two cords tie themselves between the faces, and what it left |
 
 **v354 (Session 129):** `board42` draws the new board (`.bd42.bd354`, the whole window, not a paper: it is no longer in `KIND114` and `SPEC114`); `wall354` (`.wl354`) all cases, `drawer354` the closed ones, `info354` (`pop62`, `.p322.p323`) a suspect, the victim, the hidden links, the lawyer; `way323` carries the strip `.sr354` on top. `dress144` is gone.
+**v355 (Session 130):** `sec355` the board of a secret account (`.bd354.bd355`), `link355` a link with three ways, `hunter355` the investigator, `din355` a dinner with the banker, `find355` a lawyer or official to hire in place (all `pop62` + `stack32`); `night355` is no pop-up but a layer of its own (`#ln355`) that waits for a choice.
