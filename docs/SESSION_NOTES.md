@@ -4497,6 +4497,10 @@ He sent three pictures of text in narrow columns and then the district panel on 
 
 **v356 — a rival's wall.** The gangs' wars were in the game with their dead by name, so their cases come from what really happened: a war opens a file for each side, a killing one with the victim, a hit on us one with our corner. The old boards did not have to be written again: a case with a sign of its own (`rv:`) goes through the same functions. The new test caught that looking at a board leaves a small note on the derived case (the kind of a proof), harmless because it is made again every day.
 
+## Session 134 (31 December 2026) — v360, the rest of the options
+
+**v360.** Everything of chapter 4 of the options plan that was still open. Most of it hangs on one small thing, a card that acts (`Z360`), so that a new way of dealing with somebody is one row. Traps met: cash is the fitting form for the low ranks, so rewarding "fits" changed the balance of every small bribe (now plain cash stays 1); the HOW system rewrites the text of a `no282` button, so a card with its own short reason leaves that class out; a pop-up needs the class `w269` to get the portrait beside the cards.
+
 ## Session 133 (31 December 2026) — v359, gifts that live on
 
 **v359.** The seven gift ideas that waited for his yes. The only trap was the size of the lists: at 1331 the page wants two rows of two cards, so the helped stand beside the Underboss and the two lists under them. The chip "after the threat" stood on every card first; it is one fact, so it stands once in the bar of the window.

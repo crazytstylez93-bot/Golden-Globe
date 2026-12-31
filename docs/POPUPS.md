@@ -269,3 +269,5 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 **v357 (Session 131):** `kills357` KILLS of a person (ALL, PRINCIPAL, ACCOMPLICE), `dead357` one of the dead, `list357` ADD A CREW, `save357` SAVE CHANGES or SAVE AS NEW (all `pop62` + `stack32`).
 
 **v358 (Session 132):** `trip358` a journey from the album, `phase358` one phase of a project large (both `pop62`).
+
+**v360 (Session 134):** `rise360(id)` an official wants more · `sac360(sid)` sacraments · `san360(sid)` sanctuary · `fam360(sid,fid)` a family of the parish · `sell360(id)` sell what we know · `eve360(n)` an evening. All `pop62` with the portrait left (`dn269 w269`). The gift window has drop-downs for quality and for whom, and ENGRAVED; the dinner window BRING; the bribe window AS and THROUGH; the frame window AFTER, HOW and LOOKS LIKE.

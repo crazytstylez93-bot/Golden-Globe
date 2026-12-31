@@ -74,7 +74,7 @@ A gift does not weigh itself. The small ones give hundreds of times more for you
 | A weekend by the sea (romance) | \$2,200 | \$1,500 |
 | Five days in Venice (romance) | \$18,000 | \$8,000 |
 
-# 4. Five ideas for every part
+# 4. Five ideas for every part (built: v341 to v343 and v360, 31 December 2026)
 
 ## Gifts
 
