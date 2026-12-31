@@ -35,3 +35,11 @@ cars = sorted(f[:-5] for f in os.listdir(CDIR) if f.lower().endswith(".webp"))
 with open(os.path.join(CDIR, "cars.js"), "w", encoding="utf-8") as f:
     f.write("/* The car pictures that are in this folder. tools/pictures.py writes this list. */\nwindow.CARS367=" + json.dumps(cars) + ";\n")
 print(len(cars), "car pictures listed in images/cars/cars.js")
+
+# v369: the polaroids of the music videos (images/polaroids/pol_<genre>_<nr>.webp)
+PDIR = os.path.join(ROOT, "images", "polaroids")
+os.makedirs(PDIR, exist_ok=True)
+pols = sorted(f[:-5] for f in os.listdir(PDIR) if f.lower().endswith(".webp"))
+with open(os.path.join(PDIR, "polaroids.js"), "w", encoding="utf-8") as f:
+    f.write("/* The polaroids that are in this folder. tools/pictures.py writes this list. */\nwindow.POLAROIDS369=" + json.dumps(pols) + ";\n")
+print(len(pols), "polaroids listed in images/polaroids/polaroids.js")
