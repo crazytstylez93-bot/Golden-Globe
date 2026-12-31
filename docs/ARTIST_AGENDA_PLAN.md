@@ -273,6 +273,8 @@ Twelve shows from small to huge, and our own podcast in Blackwave. All names are
 - The tour stands in both calendars with 🚌 and the same day numbers. On travel days they can do signings and talk shows together.
 - Never the same money twice: one ledger line for each, `add292(A,"sh",…)` with the share.
 
+**The title of a tour [DECIDED 31 December 2026: "A tour should have a title also (editable and once confirmed it stays"].** Today a tour takes the small field "Name of the route" at the bottom of the planner (`tn292`, `P.nm`, kept in `A.tr.n`), else "Clubs 2026". New: a large field TITLE OF THE TOUR on top, filled with a suggestion (a song or album of the artist, a line, the group), 🎲 for another, freely typed up to 40 letters. **With the confirm button it is fixed for good** (🔒): on the poster, in the calendars, on the page of the artist, in the list of tours, at the awards (The Full House) and in the news. The name of a saved route stays a thing of its own. A tour together has one title for both.
+
 ## 12. 🧬 Thirty traits and sixteen boosts for artists
 
 **Traits.** One to three for each artist, levels I to III, from the seed, never two that oppose. **[DECIDED] They stand on the page of the artist itself** ("the traits and moods should also be on the artist page itself, where the traits and boosts are, so make sure its linked"): in TRAITS and BOOSTS of `pf40`, in the place of those of the crew; chapter 15. The number stands for level I; II = × 1.5, III = × 2. **All traits and boosts together give at most +6 quality and +25 % on any one number.**
@@ -450,13 +452,13 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 
 ### › 1 The storyboard
 - **His words:** "make like 15 picture card per genre to chose from (and some can even be across genres …)"; "the sub genres make the best combinated picture cards shine gold but when cliking one the ones best fit go gold"; "small scene inside (i thinking of polaroids)"; "selecting each one 3/3 gives a % towards how much it fits the song".
-- **Deck:** `docs/briefs/polaroids.json`: 174 cards = 15 a genre + 24 for every genre, so 39 to choose from. A card has a kind (place, moment, look), three sub-genres and two themes, with the names of `GGMusic.styles` and `TH321C`.
-- **Points of a card:** its genre 5 · the sub-genre of the song 10 (a card for every genre 5) · the theme of the song (`s.th`) 10 · shares a theme or sub-genre with a chosen card 5 (the first card has them) · one of each kind + 10 for the three. **Fit = points ÷ the best three of that song × 100**, so every song can reach 100 %.
+- **Deck:** `docs/briefs/polaroids.json`: 204 cards = 18 a genre + 24 for every genre, so 42 to choose from *(first version: 174; more and different scenes on his word "make your cards per genre different")*. **Every genre has its own scenes, its own colours and light in the picture and its own polaroid frame** (hip-hop amber with tape, trap black with a red line, Spanglish striped, reggaeton neon, R&B violet with round corners, Latin coral, corridos stitched leather, Afrobeats printed cloth, house black light, pop pastel; the 24 for all in classic white). A card has a kind (place, moment, look), three sub-genres and two themes, with the names of `GGMusic.styles` and `TH321C`.
+- **Points of a card:** its genre 5 · the sub-genre of the song 10 (a card for every genre 5) · the theme of the song (`s.th`) 10 · shares a theme or sub-genre with a chosen card 5 (the first card has them) · + 5 for each new kind among the three. **Fit = points ÷ the best three of that song × 100**, so every song can reach 100 %.
 - **Gold:** the three cards that add most now; after each click counted again. Each card shows its + %.
-- **Measured** (100 sub-genres, own themes): following the gold 92 to 100 %, three at random 47 % (33 to 69 %).
+- **Measured** (100 sub-genres, own themes): always taking the best gold card 100 %, three at random 50 % (35 to 72 %).
 - A card used in the last three videos of this artist counts half ("seen before").
 - **By itself:** the director picks: five stars from the gold, one star from the best twelve.
-- Pictures: 29 sheets of six (`docs/briefs/polaroid_prompts.docx`), cut by `tools/polaroids.py`; the frame, title and glow are drawn by the game, as the polaroids of `TH354`.
+- Pictures: 34 sheets of six, a sheet holds one genre (`docs/briefs/polaroid_prompts.docx`), cut by `tools/polaroids.py`; the frame, title and glow are drawn by the game, as the polaroids of `TH354`.
 
 ### › 2 Places, cars and crews
 - Legal places and our own buildings; crews, cars. More of ours in the picture = more respect, more chance that faces become evidence (`vid293`).
@@ -467,7 +469,7 @@ Teaser in the week before the release: + 15 % views of the video and + 5 % plays
 
 ### › 4 Brands in the video
 - **Who:** the 100 brands of `MK293` and the 500 companies of `list350`. A brand up to the level of the artist (`b.l`); companies: places 251 to 500 from level Known, 101 to 250 from Star, 1 to 100 from Superstar.
-- **What they pay:** once the monthly pay of `payB293` (a company: the brand of its size). One brand up to Rising, two at Known and Star, three above; together at most 75 % of the bill. Every brand after the first − 2 on the score.
+- **What they pay:** once the monthly pay of `payB293` (it follows the level of the artist; a company: as a brand of its size). One brand up to Rising, two at Known and Star, three above; together at most 75 % of the bill. Every brand after the first − 2 on the score.
 - **A deal after it:** in `brand293` a brand that was in a Good video weighs × 1.25, Great × 1.5, and the next offer comes 30 days earlier.
 
 ### › 5 The dirty money bar
