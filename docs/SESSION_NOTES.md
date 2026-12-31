@@ -4634,3 +4634,15 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Covers.** Every song and album has a cover that opens large. 205 pictures of the game to choose from, or a file of his own; it shows on the record, in the lists, on the page and on a video without a polaroid. The page of a song now shows the sleeve with the record half out of it.
 
 **A small choice of ours:** a car in the garage takes options too, and its colour can be changed there for free.
+
+## Session 148 (31 December 2026) — v376, the whole fleet
+
+**His words:** pictures for every vehicle outside and inside, "so we can also buy them like the cars of the stars (and put those cars also in the buy list of us with their defence bonus for during raids and heists and heat etc (same mechanics)", options for all of them, "when choosing cars i want to be able to chose from the whole car list", "when clicking buy you get our new pop up", and the 22 new vehicles "all linked correctly to where they need to be linked".
+
+**The prompts:** 160 (80 vehicles, outside and inside), `docs/FLEET_PICTURES.md` and `docs/FLEET_PICTURES_INSIDE.md`. His 80 outside pictures came the same day and are in `images/fleet/`; the 80 inside ones wait.
+
+**v376.** 22 new vehicles and the 58 star cars in the Fleet Shop (13 types), a new buy window with the picture, colours and options, an options window for every vehicle, the whole car list on a job (ours, hired, stolen), and the links: tours, sea, air, escapes, pick-ups, cash runs, theft, men dressed as police.
+
+**Small choices of ours:** a car of our own that drives on a job costs nothing but is lost when the crew is caught; it must stand in the city of the job; a hired car goes back after the job. A tour in an own bus pays 35% of the price of that bus (the driver and the fuel). Prices of the new vehicles follow the real market of 2026.
+
+**Tests brought in line:** `v43`, `v80` (thirteen types, 16 cars, 11 planes), `v242` (ANOTHER CAR opens the list), `v357` (a crew comes in its own real car).

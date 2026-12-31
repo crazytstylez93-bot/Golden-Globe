@@ -1,0 +1,170 @@
+# v376: the options for everything in our own fleet. key | tab | group (one of a group at a time) | where | price | safety | escape | heat | comfort | hidden kg | name | hover
+# tab: A safety, E escape, L low profile, I inside, K hidden space (a star car keeps its own list of tools/car_options.txt and gets K from here)
+# where: * all; a kind (two car suv van truck bus boat plane heli star); a vehicle key; -x = not x (the last word that fits decides)
+ar1|A|armour|car suv van -armsedan -armsuv|65000|10|0|.5|0|0|Armour level 1 (B4)|Stops handguns.
+ar2|A|armour|car suv van -armsedan -armsuv|130000|20|-1|1|0|0|Armour level 2 (B6)|Stops rifles.
+ar3|A|armour|car suv van|230000|30|-2|1|0|0|Armour level 3 (B7)|Stops armour-piercing rifle rounds.
+at1|A|armour|truck bus -armtruck|85000|10|0|0|0|0|Steel plates round the cab|Stops handguns.
+at2|A|armour|truck bus|190000|20|-1|.5|0|0|Armoured cab and tank (B6)|Stops rifles.
+ab1|A|armour|boat -jetski|70000|10|0|0|0|0|Kevlar panels round the helm|Stops handguns.
+ab2|A|armour|boat -jetski -skiff -rib|260000|20|-1|.5|0|0|Steel wheelhouse|Stops rifles.
+ap1|A|armour|plane heli -ultralight|48000|10|0|0|0|0|Kevlar floor|Shots from the ground stop under the seats.
+ap2|A|armour|plane heli -ultralight -prop|210000|20|-1|0|0|0|Armoured cockpit|Stops rifles.
+film|A||car suv van truck bus|900|2|0|0|0|0|Window film that holds broken glass|A thrown stone does not come through.
+flat|A||car suv van truck bus|3500|4|2|0|0|0|Run-flat tyres|Drives on for 50 miles with four flat tyres.
+tank|A||* -two -ultralight|5500|3|0|0|0|0|Self-sealing fuel tank|A hole closes by itself.
+fire|A||* -two -ultralight|2600|2|0|0|0|0|Fire extinguishers that go off by themselves|
+batt|A||car suv van truck bus|2800|2|0|0|0|0|Armoured battery and engine computer|One shot under the bonnet does not stop it.
+bump|A||car suv van truck -sports -convert|4800|3|2|0|0|0|Reinforced bumpers|Pushes a car out of the way.
+med|A||*|1900|2|0|0|0|0|Trauma bag|Buys time until the doctor is there.
+vest|A||two|700|4|0|0|0|0|Kevlar jacket and helmet|
+lock|A||two car suv van -bike|350|1|0|0|0|0|Hidden switch that cuts the engine|A thief gets nowhere.
+raft|A||boat -jetski|2400|2|0|0|0|0|Life raft and beacon|
+para|A||plane|28000|4|0|0|0|0|Parachute for the whole plane|
+flot|A||heli|42000|4|0|0|0|0|Floats that blow up on water|
+flare|A||plane heli -ultralight|95000|4|2|0|0|0|Flares against missiles|
+crash|A||heli|36000|3|0|0|0|0|Seats that take the blow|
+cam|A||car suv van truck bus boat|2400|2|1|0|0|0|Cameras all round that record|
+eng|E|engine|car suv van|7500|0|4|.3|0|0|Tuned engine|
+eng2|E|engine|car suv|26000|0|7|.7|0|0|Racing engine and gearbox|
+engt|E|engine|truck bus|14000|0|3|0|0|0|Stronger turbo|
+engb|E|engine|boat -semisub|38000|0|6|.5|0|0|Bigger engines|
+engm|E|engine|two -bike|1400|0|4|.3|0|0|Tuned engine|
+susp|E||car suv van|4900|1|2|0|0|0|Police springs and brakes|
+smoke|E||car suv van truck|9000|2|6|.3|0|0|Smoke screen|A wall of smoke behind the car.
+oil|E||car suv van|3200|0|3|.2|0|0|Nails that drop behind the car|
+scan|E||*|480|0|3|0|0|0|Police scanner|We hear them before they come.
+night|E||* -two|5500|2|3|0|0|0|Thermal night vision|
+radio|E||*|1600|1|2|0|0|0|Coded radio|Nobody listens in.
+jam|E||car suv van truck boat|14000|2|3|0|0|0|Signal jammer|
+siren|E||car suv van|2600|0|4|.3|0|0|Hidden blue lights and siren|The traffic makes way.
+radar|E||boat|6500|1|4|0|0|0|Radar that sees the coast guard|
+trim|E||boat|3800|0|2|0|0|0|Racing propellers|
+fuelp|E||plane heli|22000|0|3|0|0|0|Extra fuel tank|
+low|E||plane heli|34000|0|5|-.3|0|0|Radar for flying low|Under the eyes of the towers.
+plate|L||two car suv van truck bus -bike|400|0|1|-.5|0|0|Turning number plates|One press and the plate is another one.
+grey|L|paint|two car suv -bike|3200|0|0|-.6|0|0|Dull grey wrap|Nobody remembers it.
+firm|L|paint|van truck bus|1800|0|0|-.7|0|0|Name of a real firm on the side|
+fishp|L|paint|boat|4200|0|0|-.6|0|0|Paint of a fishing boat|
+farmp|L|paint|plane heli|9500|0|0|-.6|0|0|Paint of a crop duster|
+paper|L||* -two|2500|0|0|-.5|0|0|Clean papers in another name|
+quiet|L||two car suv van truck|1200|0|0|-.3|0|0|Quiet exhaust|
+quieb|L||boat|7800|0|0|-.4|0|0|Quiet exhaust under water|
+quiep|L||plane heli -ultralight|46000|0|0|-.5|0|0|Quiet blades|
+bulb|L||car suv van truck bus boat|180|0|0|-.2|0|0|Lights that go out one by one|At night it looks like another car.
+trans|L||plane heli boat -jetski|3200|0|1|-.6|0|0|Transponder with another number|
+tint|L||car suv van bus|450|0|0|-.2|1|0|Dark windows|
+reg|L||boat plane heli|18000|0|0|-.6|0|0|Registered to a company in Panama|
+seat|I||car suv van truck bus|2200|0|0|0|2|0|Heated leather seats|
+snd|I||car suv van bus boat|3500|0|0|0|2|0|Good sound|
+cool|I||* -two|700|0|0|0|1|0|Fridge|
+cof|I||truck van bus boat plane|900|0|0|0|1|0|Coffee machine|
+bed|I||truck van|1600|0|0|0|3|0|Bunk behind the seats|
+clim|I||truck van bus boat -jetski -skiff|1900|0|0|0|2|0|Air conditioning when it stands still|
+net|I||* -two -ultralight|1600|0|0|0|1|0|Satellite internet|
+kit|I||bus boat -jetski -skiff -gofast -rib|14000|0|0|0|4|0|Real kitchen|
+bath|I||bus boat -jetski -skiff -gofast -rib|18000|0|0|0|4|0|Bathroom with a shower|
+lea|I||plane heli bus boat|45000|0|0|.2|5|0|Leather club seats|
+cab|I||plane boat -ultralight -prop -jetski -skiff -rib|120000|0|0|.3|8|0|Bedroom|
+grip|I||two -bike|160|0|0|0|2|0|Heated grips|
+noise|I||plane heli|3800|0|0|0|3|0|Silent headsets for everyone|
+crew|I||truck boat plane|2600|0|0|0|2|0|Better chairs for the crew|
+hid1|K|hide|car suv van star|4200|0|0|0|0|15|Hidden compartment behind the seats|
+hid2|K|hide|car suv van star|12500|0|0|0|0|35|Compartment that opens with a code|The radio, the belt and the window at once.
+hidt|K|hide|truck bus|26000|0|0|0|0|400|Double wall in the box|
+hidf|K||truck bus van|9500|0|0|0|0|120|Double floor|
+hidu|K||car suv star|3400|0|0|0|0|8|Room in the spare wheel and doors|
+hidk|K||truck|16000|0|0|0|0|180|Second fuel tank that is no tank|
+hidb|K|hide|boat -jetski|24000|0|0|0|0|300|Double hull|
+hids|K||boat -jetski -skiff|32000|0|0|0|0|500|Steel box under the keel|
+hidp|K|hide|plane -ultralight|38000|0|0|0|0|150|Space behind the cabin wall|
+hidh|K|hide|heli|29000|0|0|0|0|60|Space under the floor|
+hidm|K||two -bike|450|0|0|0|0|2|Box under the seat|
+lead|K||* -two|2800|0|0|-.2|0|0|Lining that an X-ray cannot read|
+dog|K||*|350|0|0|-.2|0|0|Sealed bags against the dogs|
+arm|K||car suv van truck boat star|3900|2|0|0|0|0|Hidden rack for the guns|
+kscan|K||star|480|0|3|0|0|0|Police scanner|We hear them before they come.
+kpap|K||star|2500|0|0|-.5|0|0|Clean papers in another name|
+knail|K||star|3200|0|3|.2|0|0|Nails that drop behind the car|
+keng|K||star|26000|0|6|.3|0|0|Racing engine computer|
+## only this one: key | option~price~safety~escape~heat~comfort~kg;
+civic|The seat covers of Luis's mother~40~0~0~0~3~0
+bike|Delivery box on the back~60~0~0~-.3~0~4
+moped|Pizza box with a false floor~120~0~0~-.3~0~5
+moto|Track tyres~620~0~3~0~0~0
+beater|Good engine under the rust~4800~0~5~0~0~0
+hatch|Baby on board sticker and a child seat~140~0~0~-.4~0~0
+sedan|Taxi light on a magnet~90~0~0~-.4~0~0
+hybrid|Drives the last mile on the battery~2100~0~2~-.3~0~0
+taxi|Real taxi licence~6500~0~0~-.6~0~0
+wagon|Third row of seats that folds over a box~1500~0~0~0~0~20
+hcsedan|Second compartment in the dashboard~3800~0~0~0~0~10
+pickup|Steel toolbox with a false floor~1300~0~0~-.2~0~30
+minivan|School run stickers~30~0~0~-.4~0~0
+lowrider|Pumps that make it dance~7800~0~0~.4~6~0
+muscle|Supercharger~8900~0~6~.4~0~0
+sports|Carbon brakes~8200~1~4~0~0~0
+convert|Steel roof that folds~9800~3~0~0~2~0
+luxury|Glass wall behind the driver~6500~1~0~0~4~0
+limo|Bar with crystal glasses~4200~0~0~0~6~0
+armsedan|Gun ports in the doors~11000~4~0~.3~0~0
+csuv|Roof box with skis~900~0~0~-.3~0~25
+msuv|Ram bar at the front~1700~2~1~0~0~0
+blacksuv|Side steps for the guards~1900~3~0~.2~0~0
+hcsuv|Compartment under the third row~5200~0~0~0~0~25
+armsuv|Roof hatch~6500~4~1~.3~0~0
+offroad|Winch and snorkel~4300~1~4~0~0~0
+panel|Ladder rack and a plumber's sign~650~0~0~-.4~0~0
+highroof|Racks with parcels in front~1400~0~0~-.3~0~60
+florist|Fresh flowers every week~800~0~0~-.4~0~40
+plumber|Water tank that is half a tank~1700~0~0~0~0~70
+icecream|The song and a freezer with a false back~2300~0~0~-.4~0~50
+ambulance|Real hospital markings~3800~0~4~-.5~0~0
+hearse|Coffin with a double bottom~4600~0~0~-.3~0~90
+camper|Awning, bikes and a family sticker~1200~0~0~-.4~2~0
+box12|Moving firm on the side~900~0~0~-.4~0~0
+box16|Lift at the back~4900~0~2~0~0~0
+box26|Wall of furniture in front~3500~0~0~-.4~0~200
+reefer|Frozen fish in front~2800~0~0~-.5~0~250
+flatbed|Container with a false end~7800~0~0~0~0~500
+tanker|Tank with a dry middle~19000~0~0~0~0~900
+semi|Wine cases four rows deep~6500~0~0~-.4~0~600
+double|Second driver's cabin~12000~0~0~0~4~0
+jetski|Tow rope and life jackets of a rental~400~0~0~-.4~0~0
+skiff|Nets and bait on deck~600~0~0~-.4~0~0
+panga|Third outboard~24000~0~5~.2~0~0
+gofast|Fourth engine~62000~0~8~.4~0~0
+sportfish|Marlin tower~28000~0~3~0~2~0
+trawler|Real nets and a catch~9500~0~0~-.6~0~0
+semisub|Exhaust cooled by sea water~85000~0~3~-.6~0~0
+freighter|Containers welded shut at the back~26000~0~0~0~0~4000
+ultralight|Fold-up wings~2400~0~2~-.2~0~0
+prop|Big tyres for grass~4800~1~2~0~0~0
+bush|Skis and floats~38000~0~3~0~0~0
+twinprop|Cargo door in the side~32000~0~2~0~0~60
+float|Fishing charter paint~7500~0~0~-.5~0~0
+kingair|Medical flight papers~24000~0~0~-.7~0~0
+caravan|Hatch in the floor~18000~0~4~0~0~0
+lightjet|Conference seats~65000~0~0~0~8~0
+armtruck|Second vault behind the first~34000~3~0~0~0~300
+utilvan|Cones, vests and a work order~350~0~0~-.5~0~0
+cleanvan|Trolleys with a false bottom~900~0~0~-.3~0~40
+parcelvan|Route of a real parcel firm~2200~0~0~-.5~0~0
+catervan|Warm boxes with a second layer~1300~0~0~-.3~0~45
+towtr|Orders of the city tow yard~1900~0~3~-.5~0~0
+cruiser|Push bar and partition~2400~4~2~0~0~0
+tour1|Mattress on the gear boxes~300~0~0~0~4~0
+tour2|Reclining seats~12000~0~0~0~7~0
+tour3|Double beds in place of bunks~38000~0~0~0~9~0
+tour4|Studio in the back lounge~95000~0~0~0~10~0
+tour5|Roof terrace with a hot tub~180000~0~0~.3~14~0
+rib|Shock-proof seats~18000~3~3~0~2~0
+myacht|Garage with a jet ski~85000~0~4~0~6~0
+syacht|Submarine for four~4500000~4~10~0~20~400
+cship|One row of containers nobody lists~60000~0~0~-.4~0~20000
+cargo|Door that opens in the air~140000~0~6~0~0~0
+bigjet|Shower and a dining room~900000~0~0~0~14~0
+airliner|Gym, office and two bedrooms~6500000~0~0~.2~20~0
+helis|Doors off and a searchlight~7500~0~3~.2~0~0
+helim|Winch for a man or a crate~165000~2~6~0~0~0
+helil|Second engine kit for the sea~420000~5~4~0~0~0
