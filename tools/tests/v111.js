@@ -9,7 +9,7 @@ await rich(p);
 /* 1. the audit over every popup */
 const A=await audit(p);const got=A.filter(a=>a.r),AL=got.filter(a=>a.r.kind==="AL");
 T(got.length>=140,"popups opened: "+got.length+" ("+AL.length+" old boxes)");
-let L=AL.filter(a=>!a.r.kick);T(!L.length,"every old box has a kicker over its title"+(L.length?" — missing: "+L.map(a=>a.n).join(", "):""));
+let L=AL.filter(a=>!a.r.kick&&a.n!=="evidence board"/* v354: the case board has a head of its own */);T(!L.length,"every old box has a kicker over its title"+(L.length?" — missing: "+L.map(a=>a.n).join(", "):""));
 L=got.filter(a=>a.r.kind!=="ART"&&!(a.r.x&&a.r.xTop));T(!L.length,"every popup has one ✕ in its top right corner"+(L.length?" — not: "+L.map(a=>a.n).join(", "):""));
 L=got.filter(a=>!a.r.fit);T(!L.length,"every popup fits the view at 2560×"+H+(L.length?" — out: "+L.map(a=>a.n+" "+a.r.w+"×"+a.r.h).join(", "):""));
 L=got.filter(a=>a.r.small);T(!L.length,"no text under 12 px in any popup"+(L.length?" — "+L.map(a=>a.n+": "+a.r.sm.join(" | ")).join("; "):""));

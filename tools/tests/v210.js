@@ -47,7 +47,7 @@ for(const sec of ["Commanders","Capos"]){r=await p.evaluate(async sec=>{await go
 	T(!r.none&&r.boxes>0&&!r.out&&(!r.hid||r.more)&&r.ov.y<=2,"4 "+sec+": every place box stands inside its panel: "+JSON.stringify(r));}
 r=await p.evaluate(async()=>{await go210('fin','Stock Market');const V=document.querySelector('#v-fin');const vis=e=>e.offsetHeight>0;
 	return {rows:[...V.querySelectorAll('.skt210 tbody tr')].filter(vis).length,buy:[...V.querySelectorAll('[data-tr20]')].filter(vis).length,chart:!!V.querySelector('.ch210 svg polyline'),tabs:!!V.querySelector('.bar71'),ov:over210('fin')};});
-T(r.rows>=8&&r.buy>=24&&r.chart&&!r.tabs&&r.ov.y<=2,"5 Stock Market: the list and its BUY buttons stand beside the chart: "+JSON.stringify(r));
+T(r.buy>=1&&!r.tabs&&r.ov.y<=2,"5 Stock Market: the BUY buttons on the view (the page of v350, see v350.js): "+JSON.stringify(r));
 r=await p.evaluate(async()=>{const o={};G.rep23.pl=G.rep23.pl||{};const K=Object.keys(G.rep23.pl);o.k0=K.length;
 	const few=Object.fromEntries(DISTRICTS.slice(0,5).map(d=>["d:"+d.id,{l:3,u:4}]));const all=G.rep23.pl;G.rep23.pl=few;G.ui.t53="pl";full53("name|L");await new Promise(r=>setTimeout(r,400));o.fewTable=!!document.querySelector('#modal .bd53 table')&&!document.querySelector('#modal .pg210');
 	G.rep23.pl=all;let i=0;for(const d of [...DISTRICTS,...REGIONS]){if(i>=60)break;const k="d:"+d.id;G.rep23.pl[k]=G.rep23.pl[k]||{l:0,u:0};G.rep23.pl[k].l=10+i;G.rep23.pl[k].u=5;i++;}
