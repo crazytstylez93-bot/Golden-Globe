@@ -235,7 +235,7 @@ Twelve shows from small to huge, and our own podcast in Blackwave. All names are
 
 | | Show | What it is | Viewers | Asks | Travel and clothes |
 |---|---|---|---|---|---|
-| – | 🎧 Our own podcast, Blackwave rooms | Podcast | 6,000 | 4 | $300 |
+| – | 🎧 Our own podcast, Blackwave rooms *(superseded 31 December 2026: › 21, hosts and stars make the score)* | Podcast | 6,000 | – | – |
 | 1 | 📱 The Kitchen Table Live | Livestream | 8,000 | 8 | – |
 | 2 | 📻 Corner Store Radio | Radio | 25,000 | 15 | $250 |
 | 3 | 📺 Good Morning, Southside | Local morning TV | 90,000 | 22 | $800 |
@@ -272,6 +272,8 @@ Twelve shows from small to huge, and our own podcast in Blackwave. All names are
 - The guest wins fans: 4, 7 or 9 % of the hall each night. Friends + 5 % profit, a beef: it cannot be made. They fall out on the way (opposite traits, 3 % a week): the guest goes home, the hall is 10 % emptier.
 - The tour stands in both calendars with 🚌 and the same day numbers. On travel days they can do signings and talk shows together.
 - Never the same money twice: one ledger line for each, `add292(A,"sh",…)` with the share.
+
+**The title of a tour [DECIDED 31 December 2026: "A tour should have a title also (editable and once confirmed it stays"].** Today a tour takes the small field "Name of the route" at the bottom of the planner (`tn292`, `P.nm`, kept in `A.tr.n`), else "Clubs 2026". **The planner PLAN A TOUR (`tourD292`: size, tickets, start, BEST ROUTE, a stadium for every stop, saved routes) and the page of the running tour with its poster exist and stay as they are; no new planner.** New is one line on top, TITLE OF THE TOUR, filled with a suggestion (a song or album of the artist, a line, the group), 🎲 for another, freely typed up to 40 letters. **START THE TOUR fixes it for good**: on the poster, in the calendars, on the page of the artist, in the list of tours, at the awards (The Full House) and in the news. The name of a saved route stays a thing of its own. A tour together has one title for both.
 
 ## 12. 🧬 Thirty traits and sixteen boosts for artists
 
@@ -405,11 +407,205 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 - **Fixed events** pay what the event table pays (`money292`); an award pays as built. No money twice.
 - **The first week** of a record: release plan and talk shows together + 50 % at most.
 
+## 17. 🎬 Music videos and the video director (his words 31 December 2026, ideas [PROPOSED])
+
+**His words [DECIDED]:** "the hq's for the record studios should also have video shooting rooms (and so before a single releases they do video shooting indoor and outdoor)"; "a new video director who gets linked to artists the same way as the rest (i need 200 of these to choose from with experiences, background, full profile and genres they like most and give boosts) and they boost the videos and so songs"; "what a song with a good video can accumulate in profits, followers and views"; "when a single has 2 artists then two artists together".
+
+**What v357 has:** every single gets a video by itself that nobody films: a fixed cost in the month of the release (`V290.cv`: $50 to $200,000 by level, line `vi`), views from followers and the quality of the song (`done290`: `vt`, `nf`, spread over 14 days). **The views earn nothing** ("profit from views" in `need291` is streaming). First Frame and The Silver Frame look at the quality of the song (`one("ff")` sorts on `s.q`). The event `vs` lifts the last song a little and may give the police faces (`vid293`). The push `v2` is a second video. A duet of two of ours already shares the money by the square root of the followers, 15 to 85 % (`share296`, `parts296`).
+
+- **Sets:** South Central Sound medium 1 indoor set, large 2; upgrades for the kind of set (green screen, wall of screens, water stage, street set). A closet booth has none: outdoor only. Outdoor needs no set but a place: our clubs, shops, estates, streets of our districts, a city on tour.
+- **The order:** booth → shoot (1 to 3 days, in the last week of the booth) → edit (14 days less 2 a star, at least 4) → release with the video. In the calendar as days of artist and director.
+- **Director:** a sixth seat `dir` in `SEAT288`, a team in the studio as v335 (`TK335.sound`), time for 2 artists a star. 200 people as the 200 vocal trainers: own surnames, key of their own in `ADD287`; stars about 40, 66, 50, 30, 14 from one to five; a favourite genre (+10) and one or two near (+5); one signature out of ten; past jobs; levels up as chapter 13.
+- **Video score 1 to 100** *(superseded the same day: with the storyboard of chapter 19)*: director 8 a star · favourite genre 8 · **storyboard 0 to 25** · budget 0 to 15 · place 5 · mood and traits 5 · luck 4 up or down.
+
+| Video | Score | Views | Song plays | 
+|---|---|---|---|
+| Weak | under 35 | × 0.7 | as now |
+| Fine (as the automatic one of today) | 35 | × 1 | as now |
+| Good | 55 | × 1.5 | + 10 % |
+| Great | 75 | × 2.5 | + 20 % |
+| Goes viral | from Good, 3 to 12 % | × 6 | + 40 % for eight weeks |
+
+- **Money of the views, new:** $1.50 for 1,000 (blogs name $1 to $2 for music; YouTube gives no official number). New followers go with the views as now. To be measured in the game before it goes into a brief.
+- **Budget:** phone $500 · street $5,000 · studio $25,000 · big $100,000 · film $400,000 · blockbuster $1,000,000; the director takes 10 %.
+- **Two artists:** both in the shoot and in both calendars; views of the bigger one + half of the other; followers for both; costs and money by `share296`; friends + 8 on the score, a beef − 8.
+- The awards First Frame and The Silver Frame look at the video score.
+
+## 18. 👥 Groups (his question 31 December 2026, the answer [PROPOSED])
+
+**His words:** "we need groups and not only solo artists so tell me how we do this (do we do everything we have with the group at once and split the profits between artists)".
+
+**What v357 has:** no groups. Everything of an artist hangs on a name (`art288(n)`).
+
+- **A group is one artist for the whole system:** one row in `G.v288.a` under the name of the group with `mbr:[members]`: one contract, calendar, manager, level, followers, records, videos, tours, signings, shows, awards, traits of the chemistry and four boosts. So nothing has to be built twice.
+- **The members are people:** own page, skills, traits, mood, loyalty, family, estate, secrets, health. Two to six.
+- **Money:** the artists' share of the contract (20 to 50 % by level, `V290.sh`) is one part, + 3 points for each member after the first, + 10 at most; the group divides it. Three ways: equal (mood best) · the leader more (40, the rest equal) · by fame. Example: $1,000,000 profit a month, level Star (40 %), four members: + 9 = 49 %: $122,500 each, the label $510,000. Travel and hotels + 20 % a member.
+- **Quality** = average of the members + chemistry (pairs of chapter 12, −6 to +6).
+- **Where groups come from:** put our own artists together · a casting at Golden Ear Talent · sign one that exists.
+- **Solo beside it:** a member may make solo records; a day of the group takes all members, a solo day of one blocks the group. A new group of known artists starts with the fans of the biggest + 40 % of the others.
+- **Trouble:** a member who is unhappy leaves with a part of the fans; one is in prison or dies: the rest goes on, a new member by casting; a split; a reunion tour years later.
+- **Order:** videos = session 3, groups = session 4. Session 1 and 2 stay as they are: bookings hang on a name, and the name of a group fits there.
+
+## 19. 🎞️ Videos, second round (his answers 31 December 2026)
+
+**[DECIDED]** all nine ideas of the chat: storyboard, budgets, our crews and buildings, signatures, trouble on set, teaser, brands, dirty money, awards. Sessions 3 (videos) and 4 (groups) come after the two artist sessions. Numbers [PROPOSED].
+
+### › 1 The storyboard
+- **His words:** "make like 15 picture card per genre to chose from (and some can even be across genres …)"; "the sub genres make the best combinated picture cards shine gold but when cliking one the ones best fit go gold"; "small scene inside (i thinking of polaroids)"; "selecting each one 3/3 gives a % towards how much it fits the song".
+- **Deck:** `docs/briefs/polaroids.json`: 204 cards = 18 a genre + 24 for every genre, so 42 to choose from *(first version: 174; more and different scenes on his word "make your cards per genre different")*. **Every genre has its own scenes, its own colours and light in the picture and its own polaroid frame** (hip-hop amber with tape, trap black with a red line, Spanglish striped, reggaeton neon, R&B violet with round corners, Latin coral, corridos stitched leather, Afrobeats printed cloth, house black light, pop pastel; the 24 for all in classic white). A card has a kind (place, moment, look), three sub-genres and two themes, with the names of `GGMusic.styles` and `TH321C`.
+- **Points of a card:** its genre 5 · the sub-genre of the song 10 (a card for every genre 5) · the theme of the song (`s.th`) 10 · shares a theme or sub-genre with a chosen card 5 (the first card has them) · + 5 for each new kind among the three. **Fit = points ÷ the best three of that song × 100**, so every song can reach 100 %.
+- **Gold:** the three cards that add most now; after each click counted again. Each card shows its + %.
+- **Measured** (100 sub-genres, own themes): always taking the best gold card 100 %, three at random 50 % (35 to 72 %).
+- A card used in the last three videos of this artist counts half ("seen before").
+- **By itself:** the director picks: five stars from the gold, one star from the best twelve.
+- Pictures: 34 sheets of six, a sheet holds one genre (`docs/briefs/polaroid_prompts.docx`), cut by `tools/polaroids.py`; the frame, title and glow are drawn by the game, as the polaroids of `TH354`.
+
+### › 2 Places, cars and crews
+- Legal places and our own buildings; crews, cars. More of ours in the picture = more respect, more chance that faces become evidence (`vid293`).
+- **Places of others:** only targets we have fully scouted (`v244Fix().full`) of a gang, cartel or MC. Street respect up, + 5 on the score. An artist linked to them (`org346`; 65 % of the stars have such a link) can start a beef through `v346Fix().L`: neutral 15 %, rival 35 %, war 70 %, friend never. Asking them first costs money or trust and brings no beef.
+
+### › 3 Teaser and premiere
+Teaser in the week before the release: + 15 % views of the video and + 5 % plays of the first week. Premiere night in our own club or online.
+
+### › 4 Brands in the video
+- **Who:** the 100 brands of `MK293` and the 500 companies of `list350`. A brand up to the level of the artist (`b.l`); companies: places 251 to 500 from level Known, 101 to 250 from Star, 1 to 100 from Superstar.
+- **What they pay:** once the monthly pay of `payB293` (it follows the level of the artist; a company: as a brand of its size). One brand up to Rising, two at Known and Star, three above; together at most 75 % of the bill. Every brand after the first − 2 on the score.
+- **A deal after it:** in `brand293` a brand that was in a Good video weighs × 1.25, Great × 1.5, and the next offer comes 30 days earlier.
+
+### › 5 The dirty money bar
+Always there, starting at the **safe** place, so it works by itself. Safe = the highest share (50 % at most) whose chance to be found out in a year (`risk300("serv",…)`) stays under 0.5 % + 0.1 % for each star of the manager, the Marketing Expert and the director (0.8 to 2.0 %).
+
+| Bill, new game | weak team (3 stars) | best team (15 stars) |
+|---|---|---|
+| $25,000 | 41 % | 50 % |
+| $100,000 | 17 % | 48 % |
+| $1,000,000 | 2 % | 10 % |
+
+More legal income makes it higher by itself (`legal300`).
+
+### › 6 Awards
+Seven in the awards of today, two exist: **small** First Frame `ff` (has) and Street Lens · **medium** The Long Take (the director), Two in the Frame (a duet or a group), The World Screen (most viewed) · **large** The Silver Frame `sf` (has) and A Million Eyes. `ff` and `sf` look at the video score. The director earns stars and a price with it.
+
+### › 7 The check
+One year of the real game (v357), eight singles, one run each; "normal" = 5 % weak, 30 % fine, 45 % good, 20 % great; "strong" = only good and great, with viral hits.
+
+| Start | Followers after a year: now | normal | strong | Income from music now → normal |
+|---|---|---|---|---|
+| 12K | 78K | 140K | 163K | $85K → $92K |
+| 110K | 424K | 691K | 922K | $490K → $834K |
+| 500K | 3.8M | 5.0M | 10.7M | $6.4M → $8.1M |
+| 2.2M | 11.9M | 20.5M | 25.1M | $7.6M → $8.9M |
+| 10M | 40.5M | 54.9M | 85.7M | $60.1M → $63.7M |
+| 40M | 157M | 194M | 223M | $58.7M → $61.7M |
+
+Without the money of the views and the bills. Fans win most, money comes from the songs. A beginner loses money on a $5,000 video (views of a year about $11,000 for eight): the phone at $500 is right there. The lift of the plays was counted for the whole life of a song, so income is a little high.
+
+### › 8 The extra ideas (his choice 31 December 2026, third round)
+**No [DECIDED]:** dance challenge, making-of clip. **Yes [DECIDED],** numbers [PROPOSED]:
+
+- **Personal style:** "yes it should be like their personal style". Counts the cards of the videos of an artist from Good on; five of one kind (place, moment, look) = their STYLE, shown on ARTISTIC INFO; cards of that kind + 5 % fit. It can change: the last ten good videos decide.
+- **The cover:** after the storyboard one of the three polaroids is chosen as the cover (by itself: the one with the best fit). The best-fitting one + 5 % views. No new pictures.
+- **The page of a single** (`song317`) gets two tabs on top, "when clicking on a single there should be a top with video": **🎵 SONG** (as today) and **🎬 VIDEO**: the cover large, result, director, places, brands, awards, and the four platforms with column titles (PLATFORM · VIEWS · THIS WEEK · PER 1,000 · EARNED). Four platforms, invented, not in v357:
+
+| Platform | What | Part of the views | For 1,000 views | A video of 65M views |
+|---|---|---|---|---|
+| Vidoro | whole videos | 55 % | $2.10 | $75,000 |
+| Night Channel | music television | 10 % | $3.00 | $19,500 |
+| Glimpz | stories | 10 % | $0.30 | $1,950 |
+| Snipz | short clips | 25 % | $0.05 | $800 |
+
+Together $1.50 for 1,000, as in chapter 17. The money goes through the ledger of the artist as a new income row "Video views" (`IN290`), shared by the contract. For a group and a duet the same.
+
+- **Directors have a contract** ("they have a contract so they need to stay untill they want to leave"): two years. Rival labels talk to them: chance a year 40 % at loyalty 0 to 5 % at 100, × 1.5 for four and five stars and for the winner of The Long Take.
+  - **Nobody talked to them:** renews by itself; a loyal one (70 and more) asks 5 to 10 % more and gets it by itself (a line in the log, no window).
+  - **They talked to another label:** a question of kind `QK293`: the offer of the other label, and ours: pay, years, a bonus now, free choice of storyboards; AGREES % live. Too low = they stay until the last day of the contract and then leave.
+- **The wall at home** (`wall318`, today only records with a medal): tabs **🎵 SINGLES · 🎬 VIDEOS · 💿 ALBUMS**. Videos hang as polaroids with their cover. Each tab from the best (plays, views, sales) to the lowest; a click opens the single on the tab that was clicked. Albums stay as a third tab so that no medal gets lost.
+
+## 20. 👥 Groups, second round (his answers 31 December 2026)
+
+**[DECIDED]** three ways to a group, 60 existing groups, a choice of split, six members at most, solo and group contracts beside each other.
+
+- **Screen:** Golden Ear Talent › tab **GROUPS**; its pop-up has three tabs: OUR OWN · CASTING · SIGN A GROUP.
+- **60 groups = 226 new people:** 12 duos, 14 of three, 16 of four, 12 of five, 6 of six; at the END of the lists with an own key, own surnames, nobody renamed (rule 25).
+- **Members:** each has the own followers and a **pull** in %: root of the own followers × role (leader 1.5), all together 100 %. Leaders: one up to four members, two from five.
+- **Joining:** the group gets 40 % of the followers of the new member. **Leaving:** the group loses half of the pull in followers (pull 40 % = 20 % of the fans) and the member takes those along.
+- **Chemistry** counts for the quality (−6 to + 6). A pair under −4 for 60 days: one of the two wants to leave. New artists of ours with the same genre ask to join a group with a higher level.
+- **Two contracts:** group contract (days of all members) and solo contract (own records, own share). Who leaves the group: sign solo or let go. The solo contract stays when the group ends.
+- **Split:** equal, leader more, by fame, or by hand. Each member wants a share: halfway between equal and the own pull. Agrees = 100 % − 4 for each point too little.
+- **Someone wants to leave:** a window with a slider for each member (together 100 %), the AGREES % of each, and ten offers: equal split · more for them · cash now · a solo single · a solo album · more voice in the songs · their name on the songs · own merch line · a month off · a talk with the one they cannot stand. Or LET GO.
+- **Check:** $1,000,000 profit at level Star: a solo artist 40 % = $400,000; a group of four 49 % = $490,000 = $122,500 each. The label keeps $510,000 instead of $600,000 and has four voices, four families, four risks.
+- **The extra ideas (his choice 31 December 2026, third round) [DECIDED],** numbers [PROPOSED]:
+  - **The casting show:** "the famous the group the better artists"; "this should block their agenda". Six weeks. For a member of an existing group, the group sits on the jury: one show day a week and the whole last week are blocked in the calendars of all members (12 days); for a new group the artist we choose as jury. Who comes: free artists of the genre and its neighbours (`free288`, `FIT287`), no new people; the level of the group decides the stars.
+
+| Level of the group | Stars of who comes | Best fit |
+|---|---|---|
+| Nobody, Local | 1 to 2 | 45 to 65 % |
+| Buzzing, Rising | 1.5 to 3 | 55 to 75 % |
+| Known, Star | 2.5 to 4 | 70 to 90 % |
+| Superstar, Global | 3 to 5 | 80 to 99 % |
+
+  - **The end:** a window with the **top 10** and the fit in %: genre 30 · the part that is missing (voice, rap, dance) 30 · chemistry with the members 25 · votes of the public 15. The best ones for the free places are marked as selected, with a choice to take another. Everyone else of the ten: **SOLO CONTRACT** · **ANOTHER GROUP** (with their AGREES %) · **NEW GROUP** (two to six of the ten).
+  - **A duo beside the group:** two members make records as a duo; a day of the duo blocks the group.
+  - **A fan favourite:** the member with the biggest own fan club (`fan318`); pull + 10 % of the own pull, and the group loses more when they leave.
+  - **Rivals and disses, always possible** ("group to group or solo artist to group or otherwise around"): the name of a group stands in `pool346` like an artist. By hand every genre and every difference of level; the beefs that come by themselves keep the rules of v346 (four genres, three levels). A beef of one member counts half for the group.
+  - **The name for the fans exists already** (FAN CLUB on ARTISTIC INFO, `fan318`): a group gets one in the same way, nothing new.
+  - No answer yet: contracts of all members that end on the same day.
+
+## 21. 👥 TEAMS after his sketch, two experts an artist, the podcast (his words 31 December 2026) [DECIDED]
+
+"when clicking on teams it should start from an artist in a studio. Like who is the [manager], vocal trainer, marketing specialist. And that's one team." · "look at the sketch … Ask the sketch is important to follow" · "social media experts should be like max 3 per streaming Building" · "lets make a max of two social media experts per per artist, otherwise its to much" · the podcast lives from "the social media experts/ marketing combined with stars present". The four experts an artist of an earlier message are superseded by two. His sketch and the clickable screen: `tools/mockups/videos_and_groups.html`, tab The teams. The layout "one row an artist" of the same day is superseded.
+
+**The page (`teamP335`), exactly the sketch:**
+- **Top line:** STUDIO (all or one) · ARTISTS x / x (ours / room) · TEAMS x / x (complete / all). **No wages.**
+- **ARTISTS:** all artists of the studio as cards with face, name, level and 6 / 6. A click opens the team below.
+- **TEAM:** a tree with lines: ARTIST – MANAGER – PRODUCER – fork: DIRECTOR on top, VOCAL below – fork: SOCIAL MEDIA on top and below (two places).
+- A card: face, name, stars, genre, the time as a bar (7 / 8), 👥 for how many artists; an expert also 📍 the building. ⇄ = somebody else for this artist only; an empty place is ＋. A name or face opens the person, 👥 the list of their artists (`leadS335`).
+- ⚡ BEST TEAMS and 🎧 PODCAST stand on the bottom line, with HOUSE CREW and TALENT POOL as today, not in the top line. Many artists: the cards wrap in two lines, then "+ more".
+- Before the director exists (› 17) his place shows ＋ and does not count.
+
+**What changes in the rules**
+- **Marketing experts ("social media"):** at most **2 an artist**; at most **3 a building** (Blackwave medium 3, was 4; small stays 2 [PROPOSED]). Both may sit in one building or in two. `V288.need` becomes 0, 0, 1, 1, 2, 2, 2, 2. The teams of experts must allow an artist in two of them: `team335(a,"mkt")` finds only the first today, `join335` / `wire335` / `wave335` / `sync335` follow it; `wave335` counts the stronger one.
+- **Popularity [PROPOSED]:** five-star experts give 8 and 6 × 5 / 3 = 23 % together; three and four gave 30 and 35 %. For a Superstar and a Global Superstar the two count half more (35 %), so that nobody drops.
+- **Old save:** the two best stay with the artist, the others stay in our building, free for other artists. A fourth expert in a medium building stays until they leave; no new one comes.
+- **The producer gets time too [DECIDED "Yes"]:** 2 for each star (`cap288` said 99). Too many artists: FULL in red, records take half as long again; no new artist until there is time. Nobody loses their producer in an old save. BEST TEAMS spreads them.
+- Managers, trainers, directors: 2 for each star; experts 2 more. A bigger artist takes more (`V288.time`).
+
+**🎧 The podcast of a Blackwave building** (takes the place of "Our own podcast" in › 10; the talk shows stay)
+- **Hosts** = the marketing experts, in that building, of the artists at the table; three at most. **Stars** = one to three artists of ours. So two experts in one building make one strong podcast, two buildings give two podcasts with their own listeners.
+- **Score 1 to 100 [PROPOSED]:** hosts 40 (4 × the best one's stars + 2 × the stars of the others) · stars at the table 40 (5, 2 and 1 × their stars) · a host with the genre of a guest 10 · mood and friends 10. No expert there: no podcast.
+
+| Result | Score | Popularity, steps | Plays that week |
+|---|---|---|---|
+| Weak | under 35 | 1 (as a podcast today) | + 2 % + score ÷ 10 |
+| Fine | 35 | 1 | the same |
+| Good | 55 | 2 | the same |
+| Great | 75 | 3 | the same |
+
+- **Followers:** 1.2 % of the listeners, 5 % of the own followers at most. A beginner beside a Star gets a room full of new people.
+- **Listeners** belong to the building and stay: they start at 6,000 and move a fifth of the way to 6,000 + 3 % of the followers at the table × score ÷ 100; a weak evening costs little (a twentieth of the way down). No maximum.
+- **Money:** adverts $25 for 1,000 listeners, to Blackwave.
+- One podcast a month for an artist, one day. BOOK opens the calendar; all at the table must be free. Another building counts as another activity (no half popularity for the same thing twice). The manager and the experts plan it by themselves.
+
+Checked by sum, one podcast a month for a year, two hosts in the same building:
+
+| Artist | Hosts | Score | Listeners after a year | New followers each | Adverts each |
+|---|---|---|---|---|---|
+| Local Name, 12,000 followers | ★ 2 and 2 | 34 Weak | 6,100 | 73 | $153 |
+| Rising Star, 500,000 followers | ★ 3 and 3 | 44 Fine | 12,100 | 146 | $304 |
+| Known Act, 2,200,000 followers | ★ 3.5 and 3.5 | 50 Fine | 36,700 | 441 | $918 |
+| Star, 10,000,000 followers | ★ 4 and 4 | 58 Good | 168,000 | 2,017 | $4,201 |
+| Global Superstar, 80,000,000 followers | ★ 5 and 5 | 69 Good | 1,548,000 | 18,578 | $38,705 |
+
+Real life in size: the giant podcast in › 10 has 7,000,000 listeners; only a Global Superstar gets near a quarter of it.
+
 ## 14. Order of building
 
 **Two sessions [DECIDED: "we will do this in two sessions"].** The brief: `docs/briefs/artists_two_sessions.docx`.
 
 1. **The artist:** the faults 1, 2, 4 and 5 of chapter 0; popularity without a maximum; the page of the artist with traits, boosts and mood; the calendar with booking, stores, together, 🔁, 🚌, days off, the release plan and the manager who fills it; signing sessions and the medium Drip House (picture `b_dripm`).
 2. **The world around:** events and awards with nominees; podcasts and talk shows; activities of the branches; on tour together; the people around the artists earn stars; the whole label; the family calendar.
+
+3. **Videos** (› 17, 19), first of all TEAMS after the sketch and the podcast (› 21), so that the director has a place.
+4. **Groups** (› 18, 20). Brief of 3 and 4: `docs/briefs/videos_groups_two_sessions.docx`.
 
 Old records, events and tours of a save go into the agenda on loading; nothing is cancelled. Traits come from the seed, so an old save has them at once; boosts of levels already reached are open to choose.

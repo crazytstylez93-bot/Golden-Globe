@@ -1,0 +1,662 @@
+ONE PICTURE PER POLAROID: 204 prompts. Only needed to paint one again that came out badly.
+Square, 1024×1024. Paste the scene, then the look of its genre, then the style line.
+
+STYLE LINE:
+Square picture, 1024×1024, one clear subject in the middle, readable at a small size. Set in the present day, the year 2026. Realistic, finely detailed cinematic oil painting, crisp modern detail. Phones, clothes, haircuts, lamps and rooms are of 2026; old cars or old buildings only where the scene names them; nothing faded, no sepia. No text, letters, numbers, logos, watermark or flags. No recognisable real people, adults only, nothing gory, everybody dressed. No border.
+
+
+--- Hip-hop ---
+THE LOOK OF THIS SET (hip-hop): amber street lamps and golden evening sun, bordeaux red, worn brick and wet asphalt, thick visible brush strokes, camera low near the ground.
+
+pol_hip_01 · The Stoop
+Four friends on the front steps of a worn brick apartment house at dusk, one rapping, a small speaker on the step, steam from a street grate.
+
+pol_hip_02 · Lowrider Sunday
+A candy-red lowrider on three wheels at a sunny Los Angeles crossing, palm trees, neighbours cheering on the kerb.
+
+pol_hip_03 · Corner at Midnight
+A group in dark hoodies under one street lamp by a closed liquor store, wet asphalt, a car rolling by slowly.
+
+pol_hip_04 · Candles for a Friend
+Adults standing silently around a street memorial of candles and flowers by a mural wall at night.
+
+pol_hip_05 · The Cypher
+A tight circle of rappers in a parking garage, one in the middle with the microphone, phones held up as lights.
+
+pol_hip_06 · Bassment Party
+A packed basement party, sweat on the walls, red bulbs, huge speakers, everybody jumping at once.
+
+pol_hip_07 · Jazz Cellar
+A rapper beside an upright bass and a trumpet in a small smoky jazz cellar, warm lamp light on brass.
+
+pol_hip_08 · Gold Teeth
+Extreme close portrait of a grinning rapper with gold teeth and tinted glasses, light flaring on a chain.
+
+pol_hip_09 · Pool in the Hills
+A glass villa pool above the lights of Los Angeles at blue hour, guests in good clothes, floating lamps.
+
+pol_hip_10 · Cloud Walk
+A rapper standing on a high rooftop with fog below like a sea of clouds, coat blowing in the wind.
+
+pol_hip_11 · Church Choir
+A robed gospel choir singing behind a rapper in a small wooden church, sun through dusty windows.
+
+pol_hip_12 · Barbershop
+A busy neighbourhood barbershop, clippers in the air, old men laughing, the rapper in the chair.
+
+pol_hip_13 · Back Seat Counting
+Two men in the back seat of a moving car at night counting banknotes, neon sliding over their faces.
+
+pol_hip_14 · Block Barbecue
+A street barbecue on a South Los Angeles block, smoke, folding tables, dominoes, an old car with open doors.
+
+pol_hip_15 · Stage Dive
+A rapper falling back into the hands of a wild club crowd, strobe light, water in the air.
+
+pol_hip_16 · Chess Park
+Old chess players at stone tables in a park, the rapper thinking over the last move, autumn leaves.
+
+pol_hip_17 · Drive-In Screen
+A rapper standing small before a huge glowing empty drive-in screen, a row of parked cars.
+
+pol_hip_18 · Swap Meet
+A crowded swap meet hall with airbrushed shirts, sneakers and gold under glass, the rapper pushing through.
+
+
+--- Trap and drill ---
+THE LOOK OF THIS SET (trap): night only, cold steel blue and black with one hard signal red light, wet surfaces, breath and smoke, sharp silhouettes, very few details in the dark.
+
+pol_trap_01 · The Kitchen
+A bare night kitchen with stacks of cash on a steel table, a counting machine, steam and one hanging bulb.
+
+pol_trap_02 · Penthouse Alone
+A lone rapper on a huge sofa in a dark penthouse, city lights behind the glass, an untouched dinner for two.
+
+pol_trap_03 · Broken Phone
+A cracked phone glowing on a bathroom floor, a hand with rings reaching for it, blue light.
+
+pol_trap_04 · Red Pit
+A raging mosh pit under red light and smoke, an open circle in the middle, a masked rapper above it.
+
+pol_trap_05 · Black Horses
+A rapper in a long black coat holding two black horses in an empty warehouse, breath in the cold air.
+
+pol_trap_06 · Iron Mask
+Close portrait of an artist in a dark metal mask, sparks from a grinder raining behind.
+
+pol_trap_07 · Tower Blocks
+A hooded group on the walkway of a grey tower block in the rain, dozens of lit windows behind.
+
+pol_trap_08 · Winter Block
+Friends in puffer jackets on a snowy block by a burning oil barrel, elevated train tracks above.
+
+pol_trap_09 · Bridge Lights
+A crew on a rooftop with a great steel bridge glittering behind, wind, white sneakers on the ledge.
+
+pol_trap_10 · Handball Court
+A dance battle on a city handball court in late sun, big speakers, a crowd on the fence.
+
+pol_trap_11 · Diner at Four
+Three rappers in a bright all-night diner before dawn, plates of food, tired and proud faces.
+
+pol_trap_12 · Last Rollercoaster
+A couple alone in the front car of a wooden rollercoaster at night, coloured bulbs, jackets flying.
+
+pol_trap_13 · White Tiger
+A rapper on a velvet chair with a calm white tiger at the feet, heavy gold curtains.
+
+pol_trap_14 · Studio at Dawn
+A rapper asleep on the mixing desk as the first sun falls on empty coffee cups.
+
+pol_trap_15 · Smoke Colours
+A dancer and a rapper inside thick violet and green smoke, only outlines and eyes visible.
+
+pol_trap_16 · Frozen Truck
+Three masked men breathing steam in the back of a cold storage truck, one swinging lamp.
+
+pol_trap_17 · Arcade Rage
+A neon arcade taken over by a crowd in designer jackets, machines flashing, somebody dancing on a table.
+
+pol_trap_18 · Glass Lift
+A rapper alone in a glass lift rising above a dark city, the reflection looking the other way.
+
+
+--- Spanglish rap ---
+THE LOOK OF THIS SET (Spanglish rap): hot orange, turquoise and marigold yellow, painted walls, cut paper garlands, late sun and coloured bulbs, crowded and joyful.
+
+pol_span_01 · Bodega Cat
+A rapper leaning on the counter of a crowded bodega, a fat cat on the bread, afternoon light through the door.
+
+pol_span_02 · Fire Escape
+Two lovers talking from fire escape to fire escape across a New York alley, laundry between them.
+
+pol_span_03 · Mural of the Mother
+A rapper standing before a giant mural of an older woman with roses, a grandmother beside with a proud look.
+
+pol_span_04 · Cruise on the Boulevard
+A slow line of chrome lowriders on an East Los Angeles boulevard at golden hour, arms out of windows.
+
+pol_span_05 · Backyard Family Band
+A family garden party with string lights, a live band, grandparents dancing, long tables of food.
+
+pol_span_06 · Night Market Tacos
+A smoky taco stand at night, sparks from the grill, a rapper eating with the crew on the hood of a truck.
+
+pol_span_07 · Speedboat
+A white speedboat cutting through turquoise water before the Miami skyline, people dancing on the deck.
+
+pol_span_08 · Neon Domino
+Old men and young dancers around a domino table on a pastel Miami street under neon light.
+
+pol_span_09 · Candy Paint
+A mirror-bright orange slab car with long spoke wheels, the rapper reflected in the door.
+
+pol_span_10 · Motel Rain
+A couple on the edge of a motel bed looking apart, rain and pink light on the window.
+
+pol_span_11 · Silk and Smoke
+A singer in a red satin shirt and a woman in an evening dress, faces close, a slow curl of smoke.
+
+pol_span_12 · Boogaloo Hall
+A trumpet section in white jackets on an old dance hall stage, a young rapper in the middle in 2026 clothes.
+
+pol_span_13 · Letter from Home
+Hands holding an old family photo and a folded letter on a bus seat, a passing desert behind the window.
+
+pol_span_14 · Two Flags of Light
+A crowd in a square lit half in red and half in blue, the rapper exactly on the line between the two.
+
+pol_span_15 · First Big Cheque
+A young rapper laughing on a kitchen floor with the parents, a new set of keys on the table.
+
+pol_span_16 · Wrestling Masks
+A singer in a wrestling ring between two masked wrestlers in gold capes, smoke and lamps.
+
+pol_span_17 · Border Radio
+A late-night host and a young singer in a tiny radio station in the desert, one red lamp.
+
+pol_span_18 · Flower Truck
+A pick-up bed full of marigolds and roses at a dawn market, the singer asleep between the flowers.
+
+
+--- Reggaeton and dembow ---
+THE LOOK OF THIS SET (reggaeton): neon pink, violet and sea green at dusk, humid tropical air, shining skin and wet floors, glossy smooth paint, everything in motion.
+
+pol_reg_01 · Marquesina
+A sweaty garage party in San Juan, couples dancing between a parked car and a wall of speakers.
+
+pol_reg_02 · La Perla
+A bright painted hillside quarter above a dark blue sea, a singer on a rooftop, waves breaking below.
+
+pol_reg_03 · Tape Seller
+A young singer handing out records from an open car boot at night, a small crowd bending in.
+
+pol_reg_04 · Balcony Roses
+A singer below a balcony with an armful of roses, rain on the cobblestones, one lit window.
+
+pol_reg_05 · Last Dance
+One person dancing alone in an emptied club, lights on, confetti and broken glass on the floor.
+
+pol_reg_06 · Beach Volley Sunset
+Dancers in bright clothes on a Caribbean beach at sunset, a boat with lamps, sand in the air.
+
+pol_reg_07 · Throne of Speakers
+A woman in a sharp white suit sitting on a throne made of loudspeakers, ten women standing behind her.
+
+pol_reg_08 · Women on Motorbikes
+A dozen women riding motorbikes through a tunnel of orange light, hair and jackets flying.
+
+pol_reg_09 · Chrome Garden
+A singer in chrome make-up in a greenhouse of glowing plants, wet leaves, cold violet light.
+
+pol_reg_10 · Colmadón
+A corner shop in Santo Domingo turned into a street party, plastic chairs, dancers on the pavement, speakers on a van.
+
+pol_reg_11 · Motoconcho
+Dancers on the backs of parked mopeds in a narrow street, dust and evening sun.
+
+pol_reg_12 · Flower Boats
+A party on painted flat wooden boats on the canals of Mexico City, trumpets, lamps, hundreds of flowers.
+
+pol_reg_13 · Villa Football Night
+A floodlit dirt football pitch in Buenos Aires, players and dancers mixed, smoke flares.
+
+pol_reg_14 · Mango Stand
+Dancers in bright linen around a roadside fruit stand under giant palms, cut mangoes, hard noon shadows.
+
+pol_reg_15 · Water on the Floor
+A dance crew moving on a black floor covered with water, every step a splash, one white lamp.
+
+pol_reg_16 · Pink Salt
+A singer in white alone on a pink salt lake, a long train of cloth on the mirror of water.
+
+pol_reg_17 · Taxi of Speakers
+A taxi with loudspeakers bursting out of boot and doors, dancers on the roof in a narrow street.
+
+pol_reg_18 · Storm Party
+A small wooden bar full of dancers while a tropical storm bends the palms outside, candles on the counter.
+
+
+--- Latin ---
+THE LOOK OF THIS SET (Latin): coral red, ivory white and deep palm green in warm daylight or candlelight, soft romantic brushwork, swirling cloth, elegant and timeless clothes of 2026.
+
+pol_lat_01 · Salsa Club
+A full brass band and spinning couples in a red New York salsa club, skirts flying.
+
+pol_lat_02 · Havana Porch
+Old musicians with guitar and bongos on a crumbling colonial porch in Havana, late sun, a dog asleep.
+
+pol_lat_03 · Procession of the Sea
+Fishermen carrying a flower-covered saint through the surf at dawn, a singer walking beside them.
+
+pol_lat_04 · Bachata Doorway
+A couple dancing slowly in the doorway of a small bar, a guitar player in the shadow, warm rain.
+
+pol_lat_05 · Letter Unsent
+A singer at a hotel desk with a crumpled letter, one lamp, a silver microphone in the mirror.
+
+pol_lat_06 · Carnival Truck
+A music truck pushing through a carnival street, feathers and sequins, hands in the air, confetti.
+
+pol_lat_07 · Cumbia Ring
+Dancers in long white skirts with candles in a circle on a village square at night.
+
+pol_lat_08 · Accordion River
+A man with an accordion on a wooden boat on a brown wide river, green banks, friends singing along.
+
+pol_lat_09 · Tango at Closing
+Two dancers in dark clothes alone in an old Buenos Aires ballroom, chairs already on the tables.
+
+pol_lat_10 · Card Table
+A singer losing a hand of cards at a green table, smoke, a wedding ring among the coins.
+
+pol_lat_11 · Cable Car over Rio
+Dancers packed in a cable car gliding over the bright houses of a hillside in Rio at dusk, drums between them.
+
+pol_lat_12 · Ocean Drive
+A singer in a white open-top car along a pastel beach avenue, evening light, palm shadows.
+
+pol_lat_13 · Orange Grove
+A couple running between rows of orange trees in gold light, fruit rolling on the ground.
+
+pol_lat_14 · Red Dress
+A dancer in a red dress frozen in the middle of a turn on a black stage, one hard light.
+
+pol_lat_15 · Drum School
+Fifty drummers marching down a steep street of painted houses, hands blurred, neighbours dancing at the windows.
+
+pol_lat_16 · Red Velvet Theatre
+A singer alone on the stage of a faded red velvet theatre, one spotlight, one listener in the third row.
+
+pol_lat_17 · Horned Mask
+A face half covered by a horned carnival mask of feathers and mirrors, confetti falling.
+
+pol_lat_18 · Coffee Hills
+Coffee pickers singing with full baskets on steep green hills at first light, a guitar between them.
+
+
+--- Corridos ---
+THE LOOK OF THIS SET (corridos): red dust, agave blue and leather brown, huge open sky, low sun with very long shadows, dry rough paint, wide western framing.
+
+pol_cor_01 · The Ranch Room
+An old ranch room with an accordion on the table and hats on the wall, four men listening to a singer.
+
+pol_cor_02 · Cantina Request
+A singer reading a folded paper handed up from the crowd in a dim cantina, every face turned to him.
+
+pol_cor_03 · Desert Convoy
+A line of dusty dark pick-up trucks driving through a red desert at sunset, a band playing in the first.
+
+pol_cor_04 · Private Runway
+Young musicians with guitars beside a small plane on a desert runway, designer clothes, long shadows.
+
+pol_cor_05 · Empty Bullring
+Three young players with twelve-string guitar, bass and horn alone in the sand of an empty bullring at blue hour.
+
+pol_cor_06 · Empty Saddle
+A riderless horse with a black ribbon led through a village street, men holding their hats.
+
+pol_cor_07 · Tequila Fields
+Rows of blue agave at dawn, a singer in an embroidered jacket walking with an old father.
+
+pol_cor_08 · Banda in the Plaza
+Sixteen brass players in matching suits on a village square, fireworks tower burning behind them.
+
+pol_cor_09 · Serenade
+Musicians with guitars under a window at night, a woman behind the curtain, petals on the street.
+
+pol_cor_10 · Rain on the Truck
+A young man alone in a parked truck, rain on the glass, a guitar on the empty seat.
+
+pol_cor_11 · Dance Hall Boots
+Couples in boots and hats turning through a wide dance hall, dust in the light beams.
+
+pol_cor_12 · Gold Belt Buckle
+Close view of a carved gold belt buckle, a ringed hand on it, a white hat held at the side.
+
+pol_cor_13 · Horse Race
+Two horses at full speed on a dirt track, a shouting crowd with banknotes in raised hands.
+
+pol_cor_14 · Mountain Fire
+Two friends with one guitar at a camp fire high in the Sierra, a million stars.
+
+pol_cor_15 · Mansion Gate
+A young singer seen from behind at the open gate of a white mansion, a small old car parked before it.
+
+pol_cor_16 · Hundred Candles
+A singer in a black hat among hundreds of candles and paper flowers, close and still.
+
+pol_cor_17 · Rodeo Night
+A rider on a dancing horse under floodlights in a small rodeo, a brass band on the wooden stand.
+
+pol_cor_18 · Train Roof
+Young men with a guitar on the roof of a slow freight train in the desert dawn, blankets and wind.
+
+
+--- R&B, soul and jazz ---
+THE LOOK OF THIS SET (R&B, soul and jazz): violet, old rose and candle gold, soft focus and velvet shadows, one gentle light from the side, intimate and slow, close to the faces.
+
+pol_rnb_01 · Sunday Service
+A singer with closed eyes before a swaying choir, white gloves in the air, sun through coloured glass.
+
+pol_rnb_02 · Kitchen Slow Dance
+An older couple dancing in a small kitchen, a pot on the stove, a singer smiling in the doorway.
+
+pol_rnb_03 · Matching Suits
+Four singers in matching pale suits in a perfect step on a round stage, warm spotlights.
+
+pol_rnb_04 · Mothership
+A singer in silver boots stepping out of a glowing round stage machine, coloured steam.
+
+pol_rnb_05 · Blue Club
+A singer in a midnight-blue dress at an old microphone, small tables, a pianist in the shadow.
+
+pol_rnb_06 · Saxophone Window
+A saxophone player in a high window at night, the river and the city lights below.
+
+pol_rnb_07 · Subway Dancers
+A dance group in bright loose clothes flying through a subway car, passengers clapping.
+
+pol_rnb_08 · Beach House Rain
+A singer in a white shirt on the porch of a beach house, warm rain, a figure walking away on the sand.
+
+pol_rnb_09 · Her Name in Lights
+A woman alone on a huge empty stage looking up at rows of bright bulbs, a coat over her shoulder.
+
+pol_rnb_10 · Velvet Lounge
+A couple on a green velvet sofa in a candle-lit lounge, a record turning, smoke in the lamp.
+
+pol_rnb_11 · Four in the Morning
+A singer on the edge of a bathtub in a suit, wet tiles, a phone without an answer.
+
+pol_rnb_12 · Drowned Room
+A bedroom filled with clear water to the waist, floating photographs, moonlight through a window.
+
+pol_rnb_13 · March in the Rain
+Hundreds of adults walking arm in arm through the rain on a city avenue, a singer in the first row.
+
+pol_rnb_14 · Roller Rink
+Roller skaters in a line under coloured lamps, a singer skating backwards in the middle.
+
+pol_rnb_15 · Champagne Elevator
+Two people in evening clothes in a mirrored golden elevator, looking at each other in the glass.
+
+pol_rnb_16 · First Snow
+A couple under one streetlamp in the first snow of a quiet avenue, music from an open window.
+
+pol_rnb_17 · Glass Flowers
+A singer's face between tall glass flowers lit from inside, violet shadows.
+
+pol_rnb_18 · Drum Line
+A university marching drum line dancing in step under stadium lights, a singer in front.
+
+
+--- Afrobeats and dancehall ---
+THE LOOK OF THIS SET (Afrobeats): saturated sun yellow, leaf green and indigo blue, bold printed cloth, bright midday or blue evening, clear strong shapes, big smiles.
+
+pol_afro_01 · Lagoon Canoes
+A singer standing in a long painted canoe between houses on stilts in the Lagos lagoon, bright cloth, sunset.
+
+pol_afro_02 · Danfo Bus
+A singer hanging from the door of a crowded yellow city bus, traffic, market women laughing.
+
+pol_afro_03 · Shrine Night
+A long horn band and painted dancers on a low hot stage, a singer with a raised fist.
+
+pol_afro_04 · Red Dust Football
+Barefoot adult players in a cloud of red dust at sunset, a singer in the middle of the team.
+
+pol_afro_05 · Desert Rave
+Dancers around a tall glowing sculpture in pale desert sand at night, lasers in the dust.
+
+pol_afro_06 · Log Drum Yard
+A Johannesburg yard party, a dance circle with quick footwork, grill smoke, plastic crates.
+
+pol_afro_07 · Wedding of a Thousand
+An enormous Nigerian wedding in blue and gold cloth, banknotes raining on the dancing couple.
+
+pol_afro_08 · Rain on Zinc
+A singer under a tin roof in heavy rain, one bulb, water running down the wall behind.
+
+pol_afro_09 · Palm Wine Porch
+An old guitarist and a young singer on a wooden porch under palms, slow evening light.
+
+pol_afro_10 · Canary Wharf Night
+A singer in a long coat walking between wet glass towers in London, headlights and umbrellas.
+
+pol_afro_11 · Tracksuit Kings
+Five friends in matching pale tracksuits on a marble staircase, proud faces, gold watches.
+
+pol_afro_12 · Sound System
+A wall of hand-built speakers in a Kingston street at night, dancers in a circle of dust and light.
+
+pol_afro_13 · Dancehall Queen
+A dancer with bright orange hair and a glittering costume in mid-jump, a video light on her.
+
+pol_afro_14 · Waterfall
+A couple in light clothes under a green jungle waterfall, sun breaking through the spray.
+
+pol_afro_15 · Cliff Jump
+Friends in bright clothes leaping from a cliff into turquoise water at sunset, loudspeakers on the rocks.
+
+pol_afro_16 · Coral Beads
+A singer in heavy indigo cloth and coral beads holding a talking drum, close and proud.
+
+pol_afro_17 · Night Barber of Accra
+A tiny hand-painted barber shop in Accra at night, green light, friends dancing in the doorway.
+
+pol_afro_18 · Motorbike Kings
+Dozens of riders on decorated motorbikes circling a singer on a dusty square, bright cloth in the wind.
+
+
+--- House and electronic ---
+THE LOOK OF THIS SET (house and electronic): near black with beams of ultraviolet, acid green and ice white, haze, repeating shapes and symmetry, people as outlines of light.
+
+pol_house_01 · Warehouse Sunrise
+The big doors of a dark warehouse party opening to a pink sunrise, tired happy dancers in the light.
+
+pol_house_02 · Hands of a Stranger
+Two strangers holding hands in a dense crowd, eyes closed, one warm ray of light on them.
+
+pol_house_03 · Mirror Helmets
+Two DJs in mirrored helmets behind a glass desk, the whole crowd reflected in them.
+
+pol_house_04 · Seine Barge
+A small dance party on a barge sliding under the bridges of Paris at blue hour, a desk with records on deck.
+
+pol_house_05 · The Booth
+A DJ seen from behind, hands on the faders, a sea of raised arms in low red light.
+
+pol_house_06 · Dune Ceremony
+Dancers in white on a high dune at sunset, drummers on both sides, long shadows.
+
+pol_house_07 · Night Bus Home
+Two people in party clothes on the top deck of a red night bus, rain and neon on the windows.
+
+pol_house_08 · Champagne Garage
+A well-dressed crowd in a brick railway arch club, sparkling glasses, a singer on the stairs.
+
+pol_house_09 · Concrete Cathedral
+A huge empty power station lit by one white beam, a few hundred dancers like shadows.
+
+pol_house_10 · Laser Heaven
+A festival crowd lifting their arms into a roof of green lasers, one person crying with joy.
+
+pol_house_11 · Fifty Thousand
+A stadium stage exploding in fire and paper, a tiny DJ with both arms up.
+
+pol_house_12 · Jungle Tunnel
+Dancers running through a long graffiti tunnel with torches, dust shaking from the ceiling.
+
+pol_house_13 · Bass Wall
+A person leaning into a wall of black speakers, clothes and hair blown back by the sound.
+
+pol_house_14 · White Courtyard
+A white walled courtyard club at noon, cloth roofs, barefoot dancers in a haze of water mist.
+
+pol_house_15 · Robot Heart
+A dancer opposite a tall rusty robot with a glowing chest, hands almost touching.
+
+pol_house_16 · Empty Pool Rave
+A party in an empty tiled indoor swimming pool, blue light, a DJ on the diving board.
+
+pol_house_17 · Light Tunnel
+A single runner in a corridor of white neon rings that never ends.
+
+pol_house_18 · Forest Dawn
+Dancers between tall trees with hanging lamps as the first sun cuts through the mist.
+
+
+--- Pop, rock and country ---
+THE LOOK OF THIS SET (pop, rock and country): pastel pink, lemon and sky blue, clean bright studio light, glossy and playful, large empty surfaces, sharp edges.
+
+pol_pop_01 · Pastel Diner
+A pastel diner with dancers on the tables, milkshakes, a singer sliding along the counter.
+
+pol_pop_02 · Neon Drive
+A singer driving at night through a neon city, pink light on the face, wet empty road.
+
+pol_pop_03 · Bedroom Posters
+A young adult singer on a bed among photographs and fairy lights, a guitar, mascara under the eyes.
+
+pol_pop_04 · Arena Fire
+A rock band before a wall of flame, thousands of lights in a dark arena, a guitar held high.
+
+pol_pop_05 · Brothers in the Van
+A band asleep on each other in an old tour van, instruments packed to the roof, dawn outside.
+
+pol_pop_06 · Flooded Garage
+A band playing furiously in a garage ankle-deep in water, one swinging bulb.
+
+pol_pop_07 · Skate Bowl
+Adult skaters flying out of an empty pool, a band playing on the edge, hard summer light.
+
+pol_pop_08 · Small Venue Kiss
+Two people kissing in a packed tiny club while the band plays, beer in the air, flash light.
+
+pol_pop_09 · Rainy Record Shop
+A singer alone between shelves of vinyl, rain on the shop window, a hand on one record.
+
+pol_pop_10 · Porch Guitar
+A singer with a guitar on a farmhouse porch at dusk, a wooden church on the hill, fireflies.
+
+pol_pop_11 · Long Freight Train
+A singer walking beside an endless freight train in flat golden land, a small suitcase.
+
+pol_pop_12 · Tailgate Night
+Pick-up trucks in a circle in a field, lamps, dancing on the tailgates, a big moon.
+
+pol_pop_13 · Rhinestone
+A singer in a glittering pink fringe jacket and white hat on a mirror horse, slow sparkles.
+
+pol_pop_14 · Mud and Chrome
+A shining black truck throwing mud in a night field, a rapper in a cowboy hat on the roof.
+
+pol_pop_15 · Paper Moon
+A singer and a dancer on a giant paper moon on a stage, painted stars, silver dust in the air.
+
+pol_pop_16 · Bubblegum Motel
+A pink motel with a heart-shaped pool, a singer on the diving board in big sunglasses.
+
+pol_pop_17 · Broken Mirror Ball
+A singer lying among the pieces of a fallen mirror ball, spots of light on the ceiling.
+
+pol_pop_18 · Small Town Parade
+A singer waving from the back of a red truck in a small-town parade, paper streamers.
+
+
+--- For every genre ---
+THE LOOK OF THIS SET (fits every genre): dark espresso brown, bordeaux red and antique gold, deep shadow, warm light with a little cold city light, like a still from an expensive crime series.
+
+pol_all_01 · Our Own Club
+The inside of a glamorous dark club with gold balconies and a round stage, an artist walking down the stairs, a full dance floor.
+
+pol_all_02 · Private Jet Steps
+An artist on the steps of a small private jet at dusk, two suitcases, wind in the coat.
+
+pol_all_03 · Rooftop at Blue Hour
+An artist alone on the edge of a Los Angeles rooftop, helicopters far away, the first lights below.
+
+pol_all_04 · Courthouse Steps
+An artist walking down wide courthouse steps between lawyers and cameras, head high.
+
+pol_all_05 · Prison Gate
+A person with a paper bag walking out of a steel gate in the early morning, one car waiting.
+
+pol_all_06 · Old Neighbourhood
+An artist sitting on the porch of a small worn house, a mother in the doorway, evening sun.
+
+pol_all_07 · Wedding at the Villa
+A long table under lemon trees, a wedding couple dancing, an old band, candles.
+
+pol_all_08 · Church at Dawn
+An artist on the last bench of an empty baroque church, a single candle, dust in the light.
+
+pol_all_09 · Boxing Gym
+An artist with taped hands at a heavy bag in an old gym, sweat, a trainer in the corner.
+
+pol_all_10 · Casino Floor
+An artist throwing dice at a crowded green table, gold light, everyone leaning in.
+
+pol_all_11 · Dirt Road Funeral
+A line of black cars and people in black on a dusty road, white flowers, a horn player.
+
+pol_all_12 · First Contract
+An artist signing a paper on the hood of a car at night, friends holding phones as lamps.
+
+pol_all_13 · Crew of Fifty
+An artist in front of fifty silent people in dark clothes on a wide street, everybody looking at the camera.
+
+pol_all_14 · Slow Motion Rain
+An artist with open arms in heavy rain under one lamp, drops standing still in the air.
+
+pol_all_15 · Dance Crew on Black
+A tight dance group in one colour on a black stage, sharp low light from the side.
+
+pol_all_16 · Wall of Flowers
+An artist half hidden in a wall of white and red roses, petals falling.
+
+pol_all_17 · Desert Mirror
+An artist standing before a tall mirror in empty salt flats, the sky doubled in it.
+
+pol_all_18 · Market Street
+An artist walking against the crowd through a loud street market, fruit, fish, hands and steam.
+
+pol_all_19 · Island Boat Day
+A wooden boat full of friends in a turquoise bay, someone jumping from the mast.
+
+pol_all_20 · Backstage Mirror
+An artist alone at a mirror with bulbs one minute before the show, hands on the table.
+
+pol_all_21 · Night Laundromat
+An artist sitting on a washing machine in an empty bright laundromat at night, a friend asleep on a bench, rain outside.
+
+pol_all_22 · Gas Station
+An artist leaning on a dusty car at a lonely desert gas station at dusk, one lamp, a long straight road.
+
+pol_all_23 · Hotel Corridor
+A long red hotel corridor, an artist with a jacket over the shoulder before one half-open door with warm light.
+
+pol_all_24 · Birthday Table
+Adults of three generations around a table with a cake and candles, an artist blowing them out, everybody laughing.
+
