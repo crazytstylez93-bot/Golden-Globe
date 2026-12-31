@@ -176,6 +176,8 @@ Tags: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** 
 
 **31 December 2026, v373 (Session 145), his words:** "Build the skill trees" [DECIDED]: every trade of show business, artists and public stars have their own tree. [PROPOSED]: two points a star, the great moments, the price of starting over, every number of `V373` and `TREE373`.
 
+**31 December 2026, v374 (Session 146), his words:** "from now on this engine runs all the music. This is my word against the old rule "never change the music engine (v324)"" [DECIDED]: the engine of v324 is replaced; the rule holds for the new one from here on.
+
 ## 3. Story hooks (from the old chapters; used or left)
 
 - **Used (v7):** the viral video (The Clip), the pizzeria hit (Glass on the Floor), Adri's warehouse, the broker's price, hidden compartments (Wax and Bibles), the war by proxy, the crypt council (The Crypt), the 9 Latin Kings raid targets (named spots with high loot).

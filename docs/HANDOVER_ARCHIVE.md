@@ -1122,3 +1122,5 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **Moved from the handover (Session 144).** v360: the rest of `docs/OPTIONS_PLAN.md`. v359: 💐 The Care. v358: 🗂️ CASES on the rail, the TRAVEL ALBUM, 80 project phase prompts (`docs/PROJECT_PHASE_PROMPTS.html`). v357: the kills, ＋ ADD A CREW, faster pages.
 
 **Moved from the handover with v373:** v371: his 34 portraits. v348: sponsoring, a money ledger for everybody (`earn348`). v364: the plan is `docs/ARTIST_AGENDA_PLAN.md`.
+
+**Moved from the handover with v374:** v361: 30 traits, 16 boosts, popularity without a maximum.

@@ -635,3 +635,4 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [ ] **Session 4, the groups:** on his word.
 - [x] **Show business (v372, Session 144):** twelve skills, traits, a bonus a star, the job pop-up, bling.
 - [x] **The skill trees of show business (v373, Session 145):** twelve trades, 185 steps, points out of stars and great moments, crowns once a year; artists and public stars too.
+- [x] **The new music engine (v374, Session 146):** 100 styles, every song in the game new, old saves too; the short beat is the song itself.

@@ -1,6 +1,6 @@
 # The music build brief (his, 29 December 2026), built in v321c
 
-**Since v324 the game runs his newer engine** (a full song with intro, verses, choruses, bridge and outro; the clip is the chorus alone). The record on the pop-up behind a song's name = 60 seconds, a record icon = 15.
+**Since v374 the game runs the engine of `docs/NEW_MUSIC_ENGINE.md`. Before that, since v324, his newer engine** (a full song with intro, verses, choruses, bridge and outro; the clip is the chorus alone). The record on the pop-up behind a song's name = 60 seconds, a record icon = 15.
 
 As built, and where it differs: `docs/CODE_MAP.md` › v321c, `docs/DECISIONS.md`. The real artists in the tables are references for the sound only and never stand in the game.
 

@@ -32,7 +32,7 @@ Look up: `python3 tools/codemap.py seat98`.
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93, v257-9, v321b | `v260`, `v259`, `v258`, `v257`, `v112`, `v113`, `v93` |
 | **Jobs** (heists, raids, contracts), **rivals' moves**, the war | 4 | `docs/WAR_PLAN.md` | v92, v94–v96, v99, v138–v144, v242–v246, v249–v251, v261–v286, v309–v312, v320, v345, v357 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v252, v253 (washing), v41, v42, v140, v142–v144, v276-7, v322-3, v354 (cases), v173-5 (abroad), v347-8 (holdings), v355-6 | groups `money`, `jobs` |
-| **Music** (label) | — | `docs/MUSIC_PLAN.md`, `docs/STARS_PLAN.md` | v290-v296, v306, v317-v319, v321c, v325, v346, v361-v373 | `v373`, `v372`, `v346`, `v325`, `v318` |
+| **Music** (label) | — | `docs/MUSIC_PLAN.md`, `docs/STARS_PLAN.md` | v290-v296, v306, v317-v319, v321c, v325, v346, v361-v374 | `v374`, `v373`, `v372`, `v346`, `v325`, `v318` |
 | **The look** | 11, 21, 28–35 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105, v245, v254-v256, v266-v282, v304-v306 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
@@ -115,7 +115,7 @@ Look up: `python3 tools/codemap.py seat98`.
 - A Path step is renamed in its template too (`step.t113`): `relabel113` writes every name from it. `dup.js` counts a function assigned a second time whole as a superseded body — change the old body in place instead.
 - The HOW system turns `disabled` into `aria-disabled` (v107): a click handler asks for both (v269).
 - A test that pushes a bare name into `G.crew` sets `v130Fix().mig=1` first (else `mig130` sends a namesake of an official "back to the office"); a new section of a sub-tab brings `v65.js` and `v81.js` in line.
-- Never change the music engine (v324), never print `#ggs321c` (7 MB).
+- The music engine is `tools/music/engine.js` (v374, put in by `put_engine.py`): never change how it writes a song, never print `#ggs321c` (7 MB).
 - A CSS `display:…!important` beats the game's own `style.display="none"` (v326).
 - No `:has()` rule (v299). Read all sizes and styles of a page first, then write (v357).
 - Day 0 is a day: test `!=null`, never truth (v357).
