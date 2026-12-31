@@ -628,6 +628,8 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v367 (Session 141):** the convoy: 58 real cars in five lists, a driver and guards by the seats, armed or not, hired by themselves.
 - [ ] **58 car pictures** (`docs/CAR_PICTURES.md`): into `images/cars/`, then `python3 tools/pictures.py`.
 - [x] **v368 (Session 142):** professional upgrades for the six of Virelli Records (`docs/PRO_UPGRADES_PLAN.md`), all upgrades, specialities and activities as tables, ten upgrades for defence and offence, the tours by Golden Ear Talent, 8 to 50 cities with travel times and the bus, the plane and the rest in the calendar.
-- [ ] **v369:** the music videos (rest of session 3).
+- [x] **v369 (Session 143):** the music videos: storyboard of 204 polaroids, the shoot, brands, places, score, views on four platforms, the wall, five awards.
+- [x] **v370 (Session 143):** hotel, bus, seats and food of a tour from cheap to extreme, changed on the road from tomorrow on; loyalty of the artist and the team.
+- [ ] **204 polaroids** (his `polaroid_prompts.zip`): into `images/polaroids/`, then `python3 tools/pictures.py`.
 - [x] **Professional upgrades:** only the six of Virelli Records, not the other holdings (his word, v368). Still so: the three family shops have no upgrades (`own38` knows only `G.own`); the older upgrades cost a share of the building price (`cost38`).
 - [ ] **Session 4, the groups:** on his word.

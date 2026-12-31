@@ -4572,3 +4572,13 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Older tests brought in line:** `v293` (50 cities on the last tour), `v365` (a guest can only fall out on a tour of a week), `v38 v86 v87 v238 v239 v240 v284 v289 v293b v361` (cards → rows), `v290` (the manager is paid from the income without the companies; it failed before v368 too).
 
 **Tested on the final file:** `v368` 57 of 57 at 1331 and at 1294 high; `v38 v87 v238 v239 v240 v241 v254 v284 v288 v289 v290 v292 v293 v293b v300 v306 v318 v319 v335 v361 v362 v364 v365`; `same25` 0 renamed; `dup` 0; `reach` only the kept names. `v86 v180 v282 v287 v347 v363` passed on the build before the road of the tours. **Not tested:** the big check, `audit30`, the second map window, a whole year of play with tours of 50 cities. **Found by a test:** the 🎤 button in the table of activities sat under the title bar (`wa365` had the place of the old card).
+
+## Session 143 (31 December 2026) — v369 the music videos, v370 the comfort of a tour
+
+**v369**, the rest of session 3 of his zip. Everything goes by itself (the director plans, books and shoots) and he can take over each step. The six artists played one year on three seeds each: table below. Traps: a button row with a label folds into the toolbar (BUDGET became a drop-down); `stud290` is a const, so the 🎬 VIDEO button stands in place; `KEY290` got two rows, old months keep theirs.
+
+**v370**, two messages of his while v368 was built: "I want ho chose how expensive from cheap to extreme the accomodations, the raveling bus and airplain seats and food"; "when I change them while the tour is going then it only counts for the upcoming days … the more expensive the more loyalty an artist and the team around it gets". The road was a share of the fee before (4, 10 or 18%); that share is gone and the four choices took its place, paid day by day. First numbers made the tours of small names lose money (20 people for a Known Act), so fewer people travel and the cheapest step is an old van and a motel.
+
+**Found on the way:** the row of Golden Ear Talent counted what was paid at the start of a tour partly twice (the sum of the house was right, the share of the artists too small): repaired in `flush363` / `move368`.
+
+**Older tests brought in line:** `v290` (a row more in the ledger), `v291` (23 awards), `v317` (11 winners), `v293` (two keys more), `v362` (eleven things to book), `v368` (the tally), `v292` (the artist is never away in the step of the kilos).
