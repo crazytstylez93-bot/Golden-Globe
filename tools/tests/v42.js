@@ -57,7 +57,7 @@ console.log(JSON.stringify(r));ok(r.lock&&r.w<=2560&&r.tut,"Lawyers page (Recrui
 /* 5. the case file and the board */
 r=await p.evaluate(cid=>{G.ui.sub.fin="Cases";G.ui.sec26["fin|Cases"]="Cases";G.ui.c17=cid;showTab("fin");renderPage("fin");const v=$("#v-fin");return {panel:!!v.querySelector(".cs42"),sus:v.querySelectorAll(".cs42 table tr").length,fr:v.querySelectorAll("[data-fw42]").length,w:document.documentElement.scrollWidth};},CID);
 console.log(JSON.stringify(r));ok(r.panel&&r.sus>=2&&r.fr>0&&r.w<=2560,"the case file: source, court, lawyer, merge, suspects");await p.evaluate(()=>{const x=$("#v-fin .cs42");if(x)x.scrollIntoView();});await p.screenshot({path:'shots/v42_case.png'});
-r=await p.evaluate(cid=>{board42(cid);return new Promise(res=>setTimeout(()=>{const m=$("#modal");res({on:m.classList.contains("on"),cards:m.querySelectorAll(".bc42").length,lines:m.querySelectorAll("#ln42 path").length});},200));},CID);
+r=await p.evaluate(cid=>{board42(cid);return new Promise(res=>setTimeout(()=>{const m=$("#modal");res({on:m.classList.contains("on"),cards:m.querySelectorAll(".bc42").length,lines:m.querySelectorAll(".sg354").length});},200));},CID);
 console.log(JSON.stringify(r));ok(r.on&&r.cards>=3&&r.lines>=0,"the evidence board with strings ("+r.lines+")");await p.screenshot({path:'shots/v42_board.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 6. frame into the spot */
 r=await p.evaluate(cid=>{const c=caseOf(cid);const i=sus42(c).findIndex(s=>!s.fr&&s.n!=="Luis Virelli");if(i<0)return {skip:1};let t=0;while(!sus42(c)[i].fr&&t<10){G.t+=1;frSpot42(cid,i,"buy");t++;}return {fr:sus42(c)[i].fr,t};},CID);
@@ -82,7 +82,7 @@ console.log(JSON.stringify(r));ok(r.placed&&r.row&&r.ab===2&&r.off==="off","wire
 /* 11. rats: closeness and who told them; grill */
 r=await p.evaluate(()=>{const c=openCases().find(x=>x.kind==="drug");const g=Object.keys(FAC)[0];const rat=addRat(c,{gang:g});if(rat)delete rat.src42;const R=rats42();const x=R.find(y=>y.p===rat)||R[0];if(!x)return {n:0};const src=x.s.ch[x.s.ch.length-1];const w0=x.p.w;grill42(x.p.id);$("#modal").classList.remove("on");return {n:R.length,cl:x.s.cl,ch:x.s.ch,done:!!x.s.done};});
 console.log(JSON.stringify(r));ok(r.n>0&&r.ch&&r.ch.length>=2&&r.done,"rats: how close, who told them, grill the source");
-r=await p.evaluate(()=>{G.ui.sec26["fin|Cases"]="Rats";renderPage("fin");const a=/Who could talk next/.test($("#v-fin").innerText);G.ui.sec26["fin|Cases"]="Raids & Taps";renderPage("fin");const b=/Anti-bug/.test($("#v-fin").innerText);G.ui.sec26["fin|Cases"]="Evidence Board";renderPage("fin");const c=!!$("#v-fin .cs42");return {a,b,c,w:document.documentElement.scrollWidth};});
+r=await p.evaluate(()=>{G.ui.sec26["fin|Cases"]="Rats";renderPage("fin");const a=/Who could talk next/.test($("#v-fin").innerText);G.ui.sec26["fin|Cases"]="Raids & Taps";renderPage("fin");const b=/Anti-bug/.test($("#v-fin").innerText);G.ui.sec26["fin|Cases"]="Evidence Board";renderPage("fin");const c=!!$("#v-fin .wp354");return {a,b,c,w:document.documentElement.scrollWidth};});
 console.log(JSON.stringify(r));ok(r.a&&r.b&&r.c&&r.w<=2560,"pages: Evidence Board, Rats, Raids & Taps");await p.screenshot({path:'shots/v42_raids.png'});
 /* 12. merge */
 r=await p.evaluate(()=>{const o=(G.own||[]).find(x=>x.k==="trap");const a=case17Add("drug","x",8,o.dist,{o42:o.id});const b2=case17Add("violent","y",8,o.dist,{});delete a.tr140;delete b2.tr140;a.stage=1;b2.stage=1;a.sus42=[{n:"Tony X",why:"",fr:"",lk:[]}];b2.sus42=[{n:"Tony X",why:"",fr:"",lk:[]}];a.lk42={};b2.lk42={};

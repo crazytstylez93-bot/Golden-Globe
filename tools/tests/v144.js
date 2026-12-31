@@ -30,12 +30,11 @@ r=await p.evaluate(()=>{const o={},c=file("murder","sla",2),c2=file("drug","sla"
 	const e1=evd(c,10),e2=evd(c,6,{st:"gone",txt:"A glove from the yard"});window.E2=e2.id;
 	o.lk=links144(c)[rat.id];o.st=[stamp144(L),stamp144(inv),stamp144(paid),stamp144(dead)];board42(c.id);const B=document.querySelector("#modal .bd42"),q=s=>B.querySelector(s),all=s=>[...B.querySelectorAll(s)];
 	const card=id=>q(`.bc42[data-bc42="${id}"]`);o.or=card(rat.id).classList.contains("or144");o.chip=(card(rat.id).querySelector(".go144")||{dataset:{}}).dataset.go144;
-	o.shadow=getComputedStyle(card(rat.id)).boxShadow;o.xd=!!card(dead.id).querySelector(".xx144")&&card(dead.id).classList.contains("x144");o.xe=!!(card(e2.id)&&card(e2.id).querySelector(".xx144"));
-	o.stroke=getComputedStyle(card(dead.id).querySelector(".xx144 path")).stroke;o.op=getComputedStyle(card(dead.id)).opacity;
-	o.sp={pd:!!card(paid.id).querySelector(".sp144.pd"),br:!!card(L.id).querySelector(".sp144.br"),bm:!!card(inv.id).querySelector(".sp144.bm")};o.law=all(".bc42.l144").length;o.lg=!!q(".lg144")&&/BLACKMAILED/.test(q(".lg144").textContent);o.open=!!q("[data-cs144]");
-	o.plain=all(".bc42").filter(x=>!x.classList.contains("or144")&&!x.classList.contains("x144")&&!x.querySelector(".sp144")).length;return o;});
+	o.shadow=getComputedStyle(card(rat.id)).boxShadow;/* v354: the end of a person or a proof is a stamp on a grey picture */const st=x=>x&&x.classList.contains("out")?x.querySelector(".stp354").textContent:"";o.xd=st(card(dead.id));o.xe=st(card(e2.id));
+	o.sp={pd:!!card(paid.id).querySelector(".sp144.pd"),br:!!card(L.id).querySelector(".sp144.br"),bm:!!card(inv.id).querySelector(".sp144.bm")};o.law=all(".bc42.s-cop").length;o.lg=!!q(".if354 [data-tip]");o.open=!!q("[data-cs144]");
+	o.plain=all(".bc42").filter(x=>!x.classList.contains("or144")&&!x.classList.contains("out")&&!x.querySelector(".stp354")).length;return o;});
 T(r.lk&&r.lk[0]===r.chip&&r.or&&/232, 135, 42/.test(r.shadow),"one of ours who stands in two files is bordered orange on the board, with a chip to the other file");
-T(r.xd&&r.xe&&/213, 38, 28/.test(r.stroke)&&r.op==="1","a dead witness and a piece that is gone carry a drawn red cross");
+T(r.xd==="DEAD"&&r.xe==="GONE","a dead witness and a piece that is gone hang in grey with their stamp");
 T(r.st.join()==="br,bm,pd,"&&r.sp.pd&&r.sp.br&&r.sp.bm,"the stamps: BRIBED on a lead on our ledger, BLACKMAILED on one we hold an envelope on, PAID on a bought witness");
 T(r.law===2&&r.lg&&r.open&&r.plain>0,`the board pins the law on the file (${r.law}) and explains the marks; a card without a mark stays plain`);
 r=await p.evaluate(async()=>{const o={},B=()=>document.querySelector("#modal .bd42");B().querySelector(`.bc42[data-bc42="${RAT}"] .go144`).click();await new Promise(z=>setTimeout(z,80));
@@ -143,7 +142,7 @@ T(r.st&&r.h&&r.jt===12&&r.cards===3&&r.row&&r.over<=2,`the trial stands on the f
 T(r.tut&&r.go&&r.kind&&r.need,"the ⓘ explains the marks and the court; Needs you opens the file");
 await shut();
 r=await p.evaluate(()=>{let e="";const o={};try{const g=JSON.parse(JSON.stringify(G));g.cs17.cases.forEach(c=>{["tr144","past144","dj144","tw144","tn144","vd144","lk144","tp144"].forEach(k=>delete c[k]);});Object.values(g.cs17.ppl).forEach(q=>{delete q.sk144;delete q.out144;});
-	Object.keys(g.crewState).forEach(n=>{if(g.crewState[n].st==="in custody")delete g.crewState[n];});G=upgrade(g);o.before=!C17().cases.some(c=>c.tr144);const c=caseOf(C8);c.prog=70;c.stall=0;days(1);o.tr=!!c.tr144&&c.tr144.who==="Page Test";board42(c.id);o.board=!!document.querySelector("#modal .bd42 .lg144");document.querySelector("#modal").classList.remove("on");days(35);o.done=!c.tr144&&(c.past144||[]).length===1;}catch(x){e=x.message;}document.querySelector("#modal").classList.remove("on");o.e=e;return o;});
+	Object.keys(g.crewState).forEach(n=>{if(g.crewState[n].st==="in custody")delete g.crewState[n];});G=upgrade(g);o.before=!C17().cases.some(c=>c.tr144);const c=caseOf(C8);c.prog=70;c.stall=0;days(1);o.tr=!!c.tr144&&c.tr144.who==="Page Test";board42(c.id);o.board=!!document.querySelector("#modal .bd42 .pc354");document.querySelector("#modal").classList.remove("on");days(35);o.done=!c.tr144&&(c.past144||[]).length===1;}catch(x){e=x.message;}document.querySelector("#modal").classList.remove("on");o.e=e;return o;});
 T(!r.e&&r.before&&r.tr&&r.board&&r.done,"a save from before loads by itself: a ripe file goes to court the next day, the board opens, and 35 days bring the verdict");
 console.log(`\nv144: ${ok} passed, ${bad} failed`+(errs.length?" · page errors: "+errs.slice(0,3).join(" | "):""));
 await b.close();process.exit(bad||errs.length?1:0);})();

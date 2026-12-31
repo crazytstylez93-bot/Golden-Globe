@@ -603,6 +603,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v351: the shareholders' table, the shark, fronts, buying back** (session 2 of 4, done).
 - [x] **v352: the pay bar of a hit and an abduction, who talks and when, the cell.**
 - [x] **v353: the pictures beside the text, the fan of own pictures, PULL INFO** (183 of his pictures; the 162 activities and 50 trips still come).
-- [ ] Session 3 of 4: v354, the case boards. Session 4 of 4: v355 the long hunt for a secret account, v356 a rival's wall. Then v357, the kills of `docs/SEATS_PLAN.md`.
+- [x] **v354: the case boards** (session 3 of 4): eight looks, the wall, what if, play, the drawer, the grand jury.
+- [ ] Session 4 of 4: v355 the long hunt for a secret account, v356 a rival's wall. Then v357, the kills of `docs/SEATS_PLAN.md`.
 - [ ] **Going public (30 December 2026):** one co-founder who buys in, founding prices, GO PUBLIC, 1,500 investors, the quarterly shareholders' table: the plan waits for his go, `docs/SHARES_PLAN.md` (v340 to v347), with the case boards `docs/CASE_BOARD_PLAN.md`; four sessions, the briefs in `docs/briefs/`. Until then the old button in the Stock Market can sell all of our own shares.
 - [ ] **Pictures for activities, trips, homes and projects (31 December 2026):** a square picture on the left of every activity, trip, voyage and stay; a fan of own pictures with a + on every estate and project; PULL INFO writes the ChatGPT prompt. The try-out runs on v349 (`tools/mockups/pictures_block.js`), the plan is `docs/PICTURE_PLAN.md`, the brief `docs/briefs/pictures_directions.docx`; he makes the 285 pictures meanwhile.

@@ -262,3 +262,5 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 | What sleeps in a chapter or a city, one matter (v259) | `POP257.grp(g)`, `POP257.see(id)` | `rd257p`: the picture, what you said then, the cards; call it back with a table, one of ours or a favour |
 | Crews with a name, one crew (v260) | `POP260.list()`, `POP260.crew(id)` | `p260`: the banner, who they are, what the name does, the last jobs; the player may change the name |
 | Tied for good (v258) | `show245("knot",o)` | two cords tie themselves between the faces, and what it left |
+
+**v354 (Session 129):** `board42` draws the new board (`.bd42.bd354`, the whole window, not a paper: it is no longer in `KIND114` and `SPEC114`); `wall354` (`.wl354`) all cases, `drawer354` the closed ones, `info354` (`pop62`, `.p322.p323`) a suspect, the victim, the hidden links, the lawyer; `way323` carries the strip `.sr354` on top. `dress144` is gone.
