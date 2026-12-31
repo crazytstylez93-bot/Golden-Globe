@@ -627,4 +627,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v366 (Session 140):** teams after his sketch, 200 video directors, the podcast table, records that shine and spin.
 - [x] **v367 (Session 141):** the convoy: 58 real cars in five lists, a driver and guards by the seats, armed or not, hired by themselves.
 - [ ] **58 car pictures** (`docs/CAR_PICTURES.md`): into `images/cars/`, then `python3 tools/pictures.py`.
-- [ ] **v368:** professional equipment with real prices for every branch of the holdings (his word of 31 December 2026). **v369:** the music videos (rest of session 3). Then session 4, the groups, on his word.
+- [x] **v368 (Session 142):** professional upgrades for the six of Virelli Records (`docs/PRO_UPGRADES_PLAN.md`), all upgrades, specialities and activities as tables, ten upgrades for defence and offence, the tours by Golden Ear Talent, 8 to 50 cities with travel times and the bus, the plane and the rest in the calendar.
+- [ ] **v369:** the music videos (rest of session 3).
+- [x] **Professional upgrades:** only the six of Virelli Records, not the other holdings (his word, v368). Still so: the three family shops have no upgrades (`own38` knows only `G.own`); the older upgrades cost a share of the building price (`cost38`).
+- [ ] **Session 4, the groups:** on his word.

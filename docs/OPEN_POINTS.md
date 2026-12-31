@@ -695,3 +695,4 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 - [ ] **v275:** Is any page, pop-up or hover still too small, or one too large? Is $50.1M in the bar enough (the exact sum in the hover)? The two large trees and small raid labels are 19 px: fine?
 - [ ] **v362:** the picture `b_dripm.webp` (a medium Drip House) is not made yet; `b_drip` stands in its place.
+- [ ] **v327:** big raids are open early: raise the targets?

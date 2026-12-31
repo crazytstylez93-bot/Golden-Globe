@@ -22,10 +22,10 @@ r=await p.evaluate(()=>{const want={trap:["watts","sla","compton"],safe:["sla","
 const ids=r;ok(["trap","safe","wh","lab","front"].every(k=>ids[k]),"a trap house, safe house, warehouse, lab and front ("+JSON.stringify(ids)+")");
 /* 1. the HQ popup: the estate's tabs, no Upgrades tab, the upgrades as a column on the right */
 r=await p.evaluate(()=>{const L=market52().filter(l=>isLA52(l)).slice(0,2);L.forEach(l=>ACT52.buy(l.id));$("#modal").classList.remove("on");const o=G.v52.own[0];G.ui.t52="up";est52("o:"+o.id);const M=$("#modal"),P=M.querySelector(".es52"),noCol=!M.querySelector(".c3-87"),v87=P.classList.contains("v87"),w=P.getBoundingClientRect().width;
-	const tabs=[...M.querySelectorAll("[data-tb52]")].map(x=>x.dataset.tb52);M.querySelector("[data-up284]").click();const col=M.querySelector(".c3-87"),cr=col&&col.getBoundingClientRect(),cards=[...M.querySelectorAll(".uc87")];
+	const tabs=[...M.querySelectorAll("[data-tb52]")].map(x=>x.dataset.tb52);M.querySelector("[data-up284]").click();const col=M.querySelector(".hq368"),cr=col&&col.getBoundingClientRect(),cards=[...M.querySelectorAll(".tb368 td:first-child")];
 	const cut=cards.some(c=>{const a=c.getBoundingClientRect();return a.bottom>cr.bottom+2||a.right>cr.right+2;});
-	const chips=M.querySelectorAll(".c3-87 [data-ug86]").length;const bt=M.querySelector(".c3-87 [data-up86]");const k=bt&&bt.dataset.up86;if(bt)bt.click();const built=!!(o.up[k]);
-	M.querySelector('.c3-87 [data-ug86="atk"]').click();const atk=G.ui.ug86==="atk"&&$$("#modal .uc87").length===UP52.filter(U=>grp86(U[0])==="atk").length;
+	const chips=M.querySelectorAll("[data-hq368] option").length;const bt=M.querySelector(".hq368 [data-up86]");const k=bt&&bt.dataset.up86;if(bt)bt.click();const built=!!(o.up[k]);
+	(()=>{const e=$("#modal [data-hq368]");e.value="atk";e.dispatchEvent(new Event("change",{bubbles:true}));})();const atk=G.ui.ug86==="atk"&&$$("#modal .tb368 td:first-child").length===UP52.filter(U=>grp86(U[0])==="atk").length;
 	return {tabs,v87,col:!!col&&noCol,n:cards.length,cut,w,chips,built,atk,t52:G.ui.t52,sec:tabs.includes("sec")};});
 ok(!r.tabs.includes("up")&&r.sec&&["desc","rooms","feat","staff","area"].every(t=>r.tabs.includes(t)),"the HQ popup keeps Description · Rooms · Features · Staff · Areas · Security and drops Upgrades ("+r.tabs.join(", ")+")");
 ok(r.col&&r.v87&&r.chips===4&&r.n>=10&&!r.cut,"the upgrades sit behind one button, in a pop-up (v284), grouped, all "+r.n+" cards in view");

@@ -276,3 +276,4 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 - **v364:** the events and the talk shows of an artist, the nominees, the bill, the podcast of a house. **v365:** `ac365` in one of our houses, `wl365` the whole label.
 - **v366:** `tm335` the teams, `pd366` the podcast table, `dr366` the directors, the contract of a director, `sw335` the people of a team or "no room".
 - **v367:** `cv367:<artist>` the convoy, `sh367` the car shop and our garage.
+- **v368:** `upg29` (two lists), the table of all upgrades `all368`, `spec239` / `loc238` / `camp239` as tables with two tabs, `tours368` the tours of Golden Ear Talent.

@@ -2,6 +2,8 @@
 
 Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 85 sub-tabs. v25 added Connections, Recruit Well, Farm Atlas and Press Room; v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
 
+**v368 (Session 142) — tables and tours:** the file of a building: ⬆ UPGRADES (a list for upgrades, defence and offence, and for the six of Virelli Records a list PROFESSIONAL), 🏷️ SPECIALITIES & ACTIVITIES (two tabs; an activity for this place or for the whole city), and in a Golden Ear Talent 🚌 TOURS (offices, tours on the road, income, expenses, profit, who plans, where every artist is today and the next show). The calendar of an artist on tour shows 🚌 🎤 a show, 🚌 ➜ a day in the bus, ✈️ ➜ a day in the plane, 🚌 🛌 rest, each with the city.
+
 **v367 (Session 141) — the convoy:** Artist › AROUND THE STAR › 🚘 Convoy: the cars drive in a line, the star car in the middle; ⇄ CAR changes one, − ＋ sets guards and armed guards, ✕ takes it out (ours goes to the garage).
 
 **v366 (Session 140) — the teams:** 👥 TEAMS shows one artist at a time: artist, manager, producer, director and vocal trainer, two for social media; ＋ or ⇄ on a card opens the picker, 👥 the other artists of that person. Below: 🎧 PODCAST, 🎥 DIRECTORS, HOUSE CREW, ⚡ BEST TEAMS. The Talent Pool has a tab 🎥 DIRECTORS.

@@ -1,0 +1,126 @@
+# silk
+🔊|Quiet sound, zone by zone|18000|140000|A
+🧱|Acoustic walls|22000|160000|P
+🧊|Clear-ice machine|6000|45000|I
+🥶|Cooled back bar|4100|32000|E|one cooler of 90 inches $4,100 to $6,400; top = five in steel
+🍷|Dispensing cabinets for fine wine|17000|70000|E|dealer price of a cabinet
+🌸|Scented air system|200|12000|I|machines for 5,000 sq ft $60 to $200; top = in the air ducts, estimate
+💨|Smoke extraction|35000|190000|L
+⚗️|Cocktail laboratory|14000|85000|E
+📏|Pour control|9000|65000|C
+📱|Reservation software|6000|55000|E
+💳|Card tills at the table|7000|48000|E
+🎭|Rising stage|45000|260000|E
+💡|Moving heads and haze|12000|95000|A|one lamp $5,600 to $15,100; two to eight of them
+🚪|Walk-in humidor|15000|100000|E|built in a business $15,000 to over $100,000
+💄|Artists' dressing room|15000|90000|A
+🍽️|Kitchen for small plates|28000|160000|E
+🚒|Fire curtains and sprinklers|40000|260000|L
+🪟|Glass that turns milky|12000|95000|P|$85 to $150 a square foot installed
+🫧|Glass washing machine|5100|24000|C|one machine $5,100 to $12,000; top = two
+🪪|Passport and ID scanner|1900|24000|L|one scanner from $1,895; top = every door, estimate
+# club
+🎛️|DJ decks and mixer|7600|45000|E|shop price of a full set
+🌫️|CO₂ jets|1500|20000|A|one jet $100 to $1,725; top = ten with control
+🔦|Laser show|12000|180000|E|one club laser $11,900; top = ten and more
+🌌|Moving ceiling|120000|1400000|E|one winch about $700 to $800; basic = 150 of them
+👥|Crowd counting cameras|8000|70000|L
+🧱|Sound insulation|90000|650000|H
+💨|Fresh air plant|80000|520000|L
+🍺|Automatic pouring system|45000|320000|C
+🛢️|Keg cellar with python lines|18000|120000|C|$1,200 to $1,500 a tap; 12 to 80 taps
+⌚|Pay by wristband|14000|130000|E
+🩻|Body scanner at the entrance|10000|170000|P|metal detector $10,000, airport scanner $170,000
+🪪|Passport and ID scanner|1900|24000|L|one scanner from $1,895; top = every door, estimate
+🧥|Coat carousel|3200|40000|C|250 coats $3,200, large conveyor over $40,000
+🎊|Confetti and snow machines|3000|35000|A|one stadium machine about $3,000; top = estimate
+🎪|Flying rig for acrobats|35000|260000|E
+⛑️|First-aid room|8000|55000|L
+⬆️|Stage lifts|90000|750000|E
+🔋|Backup generator|65000|380000|P|dealer price by size
+🫧|Glass washing line|7600|70000|C|one rotary machine $7,600 to $9,800; top = estimate
+📹|Broadcast cameras|28000|240000|N
+# sound
+🎛️|Large mixing console|87000|245000|G|dealer price by size
+🔈|Main monitors in the wall|37000|95000|G|pairs of Genelec: $18,400 and $47,100 a piece
+🧰|Rack of compressors and EQs|18000|190000|G|one LA-2A new $4,700 to $6,000, old $15,000; top = estimate
+📼|Two-inch tape machine|12500|58000|G|used $12,500, once new $58,000
+🔁|Converters and master clock|7000|65000|G|one large interface $7,000; top = estimate
+🌐|Surround mixing room|45000|380000|E
+💻|Plug-ins and licences|4000|38000|E
+🎹|Synthesizer wall|10000|150000|G|one Moog One $10,000; top = estimate
+🥁|Drum kits and cymbals|3800|60000|G|one studio kit $3,800 to $4,500; top = estimate
+🎸|Guitars and tube amps|10000|95000|G
+🌊|Echo chamber and plates|5000|75000|G|one EMT 140 plate $5,000 to $7,000; top = with a chamber, estimate
+🎧|Headphone mix for each player|5000|42000|E
+⚡|Clean power|12000|85000|G
+🌬️|Silent air conditioning|28000|190000|G
+🔌|Patchbay and new cabling|9000|60000|C
+🚛|Mobile recording truck|180000|1600000|E
+💾|Session storage with backup|8000|75000|P
+🔧|Repair bench and technician|7000|50000|C
+🎥|Cameras for session videos|18000|140000|E
+🪘|Percussion of five continents|9000|80000|G
+# atel
+🧠|AI lab with eight GPUs|300000|500000|E|dealer price of one machine
+🔋|Battery backup hall|60000|750000|P
+⚡|One-megawatt generator|260000|380000|P|dealer price
+🌐|Own fibre ring|45000|900000|E
+💾|Storage array|80000|1200000|E
+🛰️|Relay boxes in forty cities|120000|2400000|E
+🧯|Gas fire suppression|25000|120000|L|$5 to $12 a square foot; 5,000 to 10,000 sq ft
+🔀|Core switches|58000|850000|E|about $1,800 a port, 32 ports; top = estimate
+🛡️|Shield against attacks|36000|480000|P
+🎚️|Encoding farm|40000|260000|E
+🎛️|Broadcast desks|5200|60000|K|one desk with 8 faders $5,200; top = estimate
+✂️|Editing suites|18000|140000|K
+🎯|Recommendation engine|150000|3000000|E
+🧾|Royalty accounting system|25000|280000|L
+🚐|Live broadcast van|65000|1200000|K|used with four cameras about $65,000, new up to $1.2M
+🖥️|Control room|35000|320000|C
+🔎|Song fingerprint system|60000|650000|L
+🗄️|Raised floor and locked cages|45000|380000|P
+💬|Subtitles and translation AI|20000|190000|E
+🏙️|Twin site in a second city|400000|6000000|P
+# talent
+🎥|Cinema camera, Alexa 35|54600|67800|I|shop price of two sets
+🌆|LED volume stage|350000|6000000|E
+🕺|Motion capture studio|78000|440000|E|one camera $6,500 to $11,000; 12 to 40 cameras
+📸|Flash and backdrop studio|9000|85000|E
+🗃️|Casting database|8000|95000|E
+📼|Self-tape booths|8000|34000|E|sound booths of 16 to 112 sq ft
+🎙️|Voice analysis lab|6000|55000|U
+🔊|Rehearsal sound rig|8000|65000|U
+💄|Make-up and hair room|9000|80000|I
+👗|Wardrobe store|14000|120000|E
+📊|Fan data platform|12000|150000|E
+🏋️|Gym and physiotherapy room|18000|140000|U
+🗒️|Teleprompters and press room|1300|28000|U|one set $1,300 to $11,300; top = with the room, estimate
+🚚|Folding stage on a truck|70000|480000|E|new from overseas $70,000, used 35 ft $85,000; top = estimate
+💡|Stage light rig|12000|130000|U|one lamp $5,600 to $15,100; two to ten of them
+✂️|Edit suites for showreels|12000|90000|E
+🗣️|Accent and language lab|5000|45000|U
+🖋️|Contract software|3000|36000|L
+🧍|3D body scanner|30000|60500|E|booths $30,000, $39,000 and $60,500
+🎧|In-ear monitors|2100|45000|U|custom pair $1,100 and a wireless set $1,000; top = estimate
+# saints
+🧵|Six-head embroidery machine|14000|85000|E|used from $8,900, new with eight heads $85,000
+✂️|Automatic fabric cutter|10000|260000|E|used $10,000 to $30,000; top = new, estimate
+🪡|Industrial sewing line|12000|150000|E|one Juki $2,400 to $3,200; five to fifty of them
+💻|3D pattern software|4000|40000|C
+🫧|Stone-wash machines|18000|190000|I
+🎨|Dye kettles|14000|160000|I
+🔦|Denim laser|24000|240000|E|used about $24,000; top = new, estimate
+♨️|Heat presses|8500|21000|E|one dual press $8,550, two with projection $20,800
+📏|Body size scanner|12000|95000|E
+🏷️|Chips in every label|8000|42000|P|readers for a shop $8,000 to $22,000, labels $0.03 to $0.15
+🪞|Smart fitting mirrors|6000|60000|E
+📷|Turntable photo studio|1300|55000|E|one turntable $1,300 to $3,200; top = estimate
+🛡️|Web shop with bot shield|6000|90000|E
+🔬|Sneaker authentication lab|9000|80000|I
+📦|Parcel packing machine|3000|140000|C|small baggers $3,000 to $15,000; top = estimate
+🛤️|Moving garment rail|11000|90000|C|sorting system $11,000, with conveyor over $40,000; top = estimate
+🧶|Label weaving loom|22000|170000|C
+🧥|Quilting and down filling machine|16000|120000|E
+💨|Steam finishing tunnel|14000|95000|I
+🪟|Ram-proof shop window|9000|75000|P

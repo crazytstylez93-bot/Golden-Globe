@@ -4560,3 +4560,15 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **v367.** The row Bodyguards is the row Convoy. `A.bg` stays as the list of names, written from the seats, so promises, signings, the hostile shows and the ledger needed no change. Klassen's two cars were found by looking them up and are much dearer than first written.
 
 **Tested:** `v367` at both heights, `v288 v293 v335 v362 v364 v318`. **Not tested:** the big check, a year of play with five cars for everybody.
+
+## Session 142 (31 December 2026) — v368, professional equipment, tables everywhere, the tours of Golden Ear Talent
+
+**His words:** the plan of another chat (`docs/PRO_UPGRADES_PLAN.md`, branch `claude/nifty-hopper-i89j6d`): "Build it as written"; on the first picture of the table: "i want all upgrades, everywhere to be listed and tracked like this"; "the talent recruitment branch should be responsible of making the tours"; "The golden ear talents all over the world work together on the tours".
+
+**v368.** The five windows with cards were rewritten in place as one table (`tab368`), 9 KB of dead styles went out. One icon of the plan changed (🔒 made the HOW button, now 🗄️). Traps met: a class `buy` gets the brown skin with !important, so price buttons use `pb368`; `pre` of a tour comes back as "money back" in the ledger and must leave together with the show costs, or the sum breaks.
+
+**The road:** "make sure that tours CSN go from small 8 locations to a huge list of 50 locations with … auto travel time included": 8 to 50 cities, `way368` / `plan368` / `day368`. A world tour of a Star: 50 shows, 86 days, 22 flights, 82,440 km. Trap: twelve places had no point of their own and stood on another city of their country (Kuala Lumpur on Ipoh), so the first distances were wrong: `LL368`.
+
+**Older tests brought in line:** `v293` (50 cities on the last tour), `v365` (a guest can only fall out on a tour of a week), `v38 v86 v87 v238 v239 v240 v284 v289 v293b v361` (cards → rows), `v290` (the manager is paid from the income without the companies; it failed before v368 too).
+
+**Tested on the final file:** `v368` 57 of 57 at 1331 and at 1294 high; `v38 v87 v238 v239 v240 v241 v254 v284 v288 v289 v290 v292 v293 v293b v300 v306 v318 v319 v335 v361 v362 v364 v365`; `same25` 0 renamed; `dup` 0; `reach` only the kept names. `v86 v180 v282 v287 v347 v363` passed on the build before the road of the tours. **Not tested:** the big check, `audit30`, the second map window, a whole year of play with tours of 50 cities. **Found by a test:** the 🎤 button in the table of activities sat under the title bar (`wa365` had the place of the old card).

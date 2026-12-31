@@ -44,15 +44,15 @@ r=await p.evaluate(()=>{const fit=(spec)=>DISTRICTS.find(d=>GEO.dist[d.id]&&spec
 	f.up38={lv:{cashb:2,"piz.oven":3,"piz.delivery":1},job:[]};w.up38={lv:{fleet:2,racks:1,papers:2},job:[]};G.v38.seq++;
 	const L1=launderCap(f),cap1=v10Cap(w),st1=cap29(w).space,sz1=seizePct(),bo=bonus38(f),bw=Math.round(specMonthly(SPECS.find(x=>x.id===f.spec),findPlace(f.dist)).rev*.24)/* v238: of the sales of its place */,f1=fx38(w).store||0;
 	return {n:ups38(f).length,L0,L1,cap0,cap1,st0,st1,sz0,sz1,bo,bw,fid:f.id,df:+(f1-f0).toFixed(3),want:Math.round(st0/(1+f0)*(1+f1))};});
-console.log(JSON.stringify(r));ok(r.n===15,"a pizzeria: 9 front upgrades + 6 Virelli Pizzerias upgrades");ok(r.L1===Math.round(r.L0*1.6),"Cash business ★★ + Cash delivery ★: washing +60%");
+console.log(JSON.stringify(r));ok(r.n===25,"a pizzeria: 9 front upgrades + 6 of Virelli Pizzerias + 10 for defence and offence");ok(r.L1===Math.round(r.L0*1.6),"Cash business ★★ + Cash delivery ★: washing +60%");
 ok(r.cap1&&r.cap1.car===r.cap0+2&&r.cap1.truck>=1,"Fleet bay ★★: +2 cars, +1 truck");ok(r.df===.25&&Math.abs(r.st1-r.want)<=1,"High racks: storage +25% of the base (on top of the district's focus, v119: "+r.st0+" → "+r.st1+")");ok(r.sz1===Math.min(90,r.sz0+1),"Customs papers ★★: seizure protection +1%");ok(r.bo===r.bw,"Wood-fired ovens ★★★: revenue +24% ("+r.bo+" a month)");
 /* 5. the window */
-r=await p.evaluate(fid=>{upg29(fid);const n=$$("#modal .uc38").length,h5=$$("#modal .h5_38").length,w=$("#modal .up38m").getBoundingClientRect().width;$$("#modal [data-gg38]").find(b=>b.dataset.gg38==="Money").click();const m=$$("#modal .uc38").length;
-	$$("#modal [data-gg38]").find(b=>b.dataset.gg38==="All").click();const c0=G.v38.spent;$$("#modal [data-ub38]").find(b=>b.dataset.ub38==="piz.sunday").click();return {n,h5,w,m,bought:G.v38.spent>c0,job:G.own.find(o=>o.id===fid).up38.job.map(j=>j.u).join()};},r.fid);
-console.log(JSON.stringify(r));ok(r.n===15&&r.h5===2&&r.w<=2560,"the window: 9 + 6 cards in two blocks, fits the screen");ok(r.m>0&&r.m<16,"group filter: Money shows "+r.m);ok(r.bought&&/piz.sunday/.test(r.job),"BUY in a card starts the work");
+r=await p.evaluate(fid=>{upg29(fid);/* v368: one table, the ten of defence and offence with it */const n=$$("#modal .tb368 td:first-child").length,h5=ups38(own38(fid)).filter(x=>x.br===2).length,w=$("#modal .up38m").getBoundingClientRect().width;(()=>{const e=$("#modal [data-gs368]");e.value="Money";e.dispatchEvent(new Event("change",{bubbles:true}));})();const m=$$("#modal .tb368 td:first-child").length;
+	(()=>{const e=$("#modal [data-gs368]");e.value="All";e.dispatchEvent(new Event("change",{bubbles:true}));})();const c0=G.v38.spent;$$("#modal [data-ub38]").find(b=>b.dataset.ub38==="piz.sunday").click();return {n,h5,w,m,bought:G.v38.spent>c0,job:G.own.find(o=>o.id===fid).up38.job.map(j=>j.u).join()};},r.fid);
+console.log(JSON.stringify(r));ok(r.n===25&&r.h5===10&&r.w<=2560,"the window: 9 + 6 + 10 rows in one table, fits the screen");ok(r.m>0&&r.m<16,"group filter: Money shows "+r.m);ok(r.bought&&/piz.sunday/.test(r.job),"BUY in a card starts the work");
 await p.waitForTimeout(100);await shot("window",true);
 /* 6. the page: gone since v87 (the owner: upgrades always in the building's own file) — the file's ⬆ row opens the window */
-r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");openLocation(h.id);const b=$("#modal [data-ba39b^='up|']");const has=!!b;if(b)b.click();const w=!!$("#modal [data-ub38],#modal [data-gg38]");$("#modal").classList.remove("on");return {has,w};});
+r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");openLocation(h.id);const b=$("#modal [data-ba39b^='up|']");const has=!!b;if(b)b.click();const w=!!$("#modal [data-ub38],#modal [data-gs368]");$("#modal").classList.remove("on");return {has,w};});
 ok(r.has&&r.w,"the building file's ⬆ row opens the upgrades window");
 /* 7. the building file */
 r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");OLD39B=1;try{openLocation(h.id);}finally{OLD39B=0;}const L=$("#modal .lfu29");const x=L?L.textContent:"";$("#modal").classList.remove("on");return x;});
