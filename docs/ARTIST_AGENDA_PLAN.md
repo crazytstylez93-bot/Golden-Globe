@@ -477,7 +477,7 @@ Always there, starting at the **safe** place, so it works by itself. Safe = the 
 |---|---|---|
 | $25,000 | 41 % | 50 % |
 | $100,000 | 17 % | 48 % |
-| $1,000,000 | 4 % | 10 % |
+| $1,000,000 | 2 % | 10 % |
 
 More legal income makes it higher by itself (`legal300`).
 
