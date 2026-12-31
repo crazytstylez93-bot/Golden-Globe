@@ -405,6 +405,45 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 - **Fixed events** pay what the event table pays (`money292`); an award pays as built. No money twice.
 - **The first week** of a record: release plan and talk shows together + 50 % at most.
 
+## 17. 🎬 Music videos and the video director (his words 31 December 2026, ideas [PROPOSED])
+
+**His words [DECIDED]:** "the hq's for the record studios should also have video shooting rooms (and so before a single releases they do video shooting indoor and outdoor)"; "a new video director who gets linked to artists the same way as the rest (i need 200 of these to choose from with experiences, background, full profile and genres they like most and give boosts) and they boost the videos and so songs"; "what a song with a good video can accumulate in profits, followers and views"; "when a single has 2 artists then two artists together".
+
+**What v357 has:** every single gets a video by itself that nobody films: a fixed cost in the month of the release (`V290.cv`: $50 to $200,000 by level, line `vi`), views from followers and the quality of the song (`done290`: `vt`, `nf`, spread over 14 days). **The views earn nothing** ("profit from views" in `need291` is streaming). First Frame and The Silver Frame look at the quality of the song (`one("ff")` sorts on `s.q`). The event `vs` lifts the last song a little and may give the police faces (`vid293`). The push `v2` is a second video. A duet of two of ours already shares the money by the square root of the followers, 15 to 85 % (`share296`, `parts296`).
+
+- **Sets:** South Central Sound medium 1 indoor set, large 2; upgrades for the kind of set (green screen, wall of screens, water stage, street set). A closet booth has none: outdoor only. Outdoor needs no set but a place: our clubs, shops, estates, streets of our districts, a city on tour.
+- **The order:** booth → shoot (1 to 3 days, in the last week of the booth) → edit (14 days less 2 a star, at least 4) → release with the video. In the calendar as days of artist and director.
+- **Director:** a sixth seat `dir` in `SEAT288`, a team in the studio as v335 (`TK335.sound`), time for 2 artists a star. 200 people as the 200 vocal trainers: own surnames, key of their own in `ADD287`; stars about 40, 66, 50, 30, 14 from one to five; a favourite genre (+10) and one or two near (+5); one signature out of ten; past jobs; levels up as chapter 13.
+- **Video score 1 to 100:** director 10 a star · favourite genre 10 · budget 0 to 20 · set or place that fits the song 8 · mood and traits (The Camera Loves Them) up to 8 · luck 8.
+
+| Video | Score | Views | Song plays | 
+|---|---|---|---|
+| Weak | under 35 | × 0.7 | as now |
+| Fine (as the automatic one of today) | 35 | × 1 | as now |
+| Good | 55 | × 1.5 | + 10 % |
+| Great | 75 | × 2.5 | + 20 % |
+| Goes viral | from Good, 3 to 12 % | × 6 | + 40 % for eight weeks |
+
+- **Money of the views, new:** $1.50 for 1,000 (blogs name $1 to $2 for music; YouTube gives no official number). New followers go with the views as now. To be measured in the game before it goes into a brief.
+- **Budget:** phone $500 · street $5,000 · studio $25,000 · big $100,000 · film $400,000 · blockbuster $1,000,000; the director takes 10 %.
+- **Two artists:** both in the shoot and in both calendars; views of the bigger one + half of the other; followers for both; costs and money by `share296`; friends + 8 on the score, a beef − 8.
+- The awards First Frame and The Silver Frame look at the video score.
+
+## 18. 👥 Groups (his question 31 December 2026, the answer [PROPOSED])
+
+**His words:** "we need groups and not only solo artists so tell me how we do this (do we do everything we have with the group at once and split the profits between artists)".
+
+**What v357 has:** no groups. Everything of an artist hangs on a name (`art288(n)`).
+
+- **A group is one artist for the whole system:** one row in `G.v288.a` under the name of the group with `gp:[members]`: one contract, calendar, manager, level, followers, records, videos, tours, signings, shows, awards, traits of the chemistry and four boosts. So nothing has to be built twice.
+- **The members are people:** own page, skills, traits, mood, loyalty, family, estate, secrets, health. Two to six.
+- **Money:** the artists' share of the contract (20 to 50 % by level, `V290.sh`) is one part, + 3 points for each member after the first, + 10 at most; the group divides it. Three ways: equal (mood best) · the leader more (40, the rest equal) · by fame. Example: $1,000,000 profit a month, level Star (40 %), four members: + 9 = 49 %: $122,500 each, the label $510,000. Travel and hotels + 20 % a member.
+- **Quality** = average of the members + chemistry (pairs of chapter 12, −6 to +6).
+- **Where groups come from:** put our own artists together · a casting at Golden Ear Talent · sign one that exists.
+- **Solo beside it:** a member may make solo records; a day of the group takes all members, a solo day of one blocks the group. A new group of known artists starts with the fans of the biggest + 40 % of the others.
+- **Trouble:** a member who is unhappy leaves with a part of the fans; one is in prison or dies: the rest goes on, a new member by casting; a split; a reunion tour years later.
+- **Order:** videos = session 3, groups = session 4. Session 1 and 2 stay as they are: bookings hang on a name, and the name of a group fits there.
+
 ## 14. Order of building
 
 **Two sessions [DECIDED: "we will do this in two sessions"].** The brief: `docs/briefs/artists_two_sessions.docx`.
