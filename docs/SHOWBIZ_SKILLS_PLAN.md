@@ -1,5 +1,7 @@
 # Show business: levels, skills, traits, bonuses and skill trees (proposal, 31 December 2026)
 
+> **State (v372, 31 December 2026): built, on his later words, and different from the text below:** the same page for everybody in a colour a trade (no page layouts of their own), twelve skills (six left, six right) in place of six, 38 traits a trade, 17 to 34 bonuses to choose from (one a star), and GIVE A JOB = a pop-up with their artists, days and work. **Not built: the skill trees (point 3.5 and the tables of trees below). They come next.**
+
 **Nothing here is built. Every number is [PROPOSED].** His words: "look at how we will give each of these their own traits, bonuses (when they level up from 1 - 5 so those who have 5 stars or advanced should have them already) and even skill trees because i think some of the skill trees are useful but we need another skill tree for all in the showbizz. now i know traits and bonuses for the stars are already different so we can keep those but the skill tree still needs to be different … keep in mind that we have the public stars also … these should be directly linked to their skill level and how they perform in the entertainment world (all of these)".
 
 ## 1. What is wrong today (seen in the game, v370)

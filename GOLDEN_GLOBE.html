@@ -1996,7 +1996,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 "use strict";
 const TAB312=window.LINK312||null,HEAD312=[...document.head.querySelectorAll("style")],BODY312=TAB312?TAB312.b:[...document.body.children].filter(e=>e.tagName!=="SCRIPT").map(e=>e.outerHTML).join("");
-const BUILD_ID = "v371 (2026-12-31)";
+const BUILD_ID = "v372 (2026-12-31)";
 
 const PRODUCTS = [
 	{id:"coke", n:"Cocaine", unit:"g", tiers:[[24000,90000,90],[36000,140000,140],[52000,200000,200],[78000,300000,300,"Fishscale"]]},
@@ -52072,11 +52072,11 @@ function sign288(n){const w=no288(n);if(w){toast(w);return false;}const V=v288Fi
 const mood288=n=>clamp(Math.round(G.v293&&G.v293.own[n]&&(G.recruits||{})[n]&&G.crew.includes(n)?G.recruits[n].loy||50:trustOf32(n)),0,100),MW288=[[75,"Happy","g"],[55,"Content","g"],[V288.low,"Restless","y"],[V288.run,"Unhappy","o"],[0,"Leaving","r"]],moodW288=v=>MW288.find(x=>v>=x[0]);
 function star288(n,k){const p=mu287(n),K=SEAT288[k];if(p&&p.k==="crew"&&p.tag===K.tag)return p.st;if(k==="voc"&&leg335(n))return clamp(Math.round((v288Fix().tl[n]||{}).st||4),1,5);const f=fit98(n,K.role);return clamp(Math.round(f/20),1,k==="bg"?5:3);}
 const seats288=(A,k)=>SEAT288[k].many?A[k]:A[k]?[A[k]]:[];
-const cap288=(n,k)=>{const s=star288(n,k);return k==="man"||k==="voc"||k==="dir"||k==="prod"?2*s:k==="mkt"?2*s+2:k==="bg"?s:99;};
+const cap288=(n,k)=>{const s=star288(n,k),x=xt372(n,k);return k==="man"||k==="voc"||k==="dir"||k==="prod"?Math.max(1,2*s+x):k==="mkt"?2*s+2+x:k==="bg"?s:99;};
 function used288(n,k){const V=v288Fix();return arts288().reduce((s,a)=>s+(seats288(V.a[a],k).includes(n)?V288.time[rk291(V.a[a])-1]:0),0);}
 const full288=(n,k)=>k!=="bg"&&k!=="dir"&&k!=="voc"&&!lead335(n)&&used288(n,k)>cap288(n,k);
 function roleOf288(n){const V=G&&G.v288;if(!V)return null;for(const a in V.a){const A=V.a[a];if(A.out)continue;for(const k in SEAT288)if(seats288(A,k).includes(n))return {k,a};}return null;}
-const pay288=(n,k,a)=>{const A=art288(a);if(k==="voc")return wage335(n);if(k==="dir")return wage366(n);if(k==="bg")return pay367(n);if(k==="man")return A?Math.round(inc290(a)*V290.man[star288(n,"man")-1]/100):0;if(k==="prod")return A?Math.round(wk296(a)*4.35*V290.rate*(1+V290.rec+V290.rad)*V290.prod):0;return Math.max(50,V290.half*Math.round(V288.pay[k][star288(n,k)-1]*V288.rkPay[rk291(A)-1]/50)*50);};
+const pay288=(n,k,a)=>{const A=art288(a);if(k==="voc")return wage335(n);if(k==="dir")return wage366(n);if(k==="bg")return pay367(n);if(k==="man")return A?Math.round(inc290(a)*man372(n)/100):0;if(k==="prod")return A?Math.round(wk296(a)*4.35*V290.rate*(1+V290.rec+V290.rad)*V290.prod):0;return Math.max(50,V290.half*Math.round(V288.pay[k][star288(n,k)-1]*V288.rkPay[rk291(A)-1]*(k==="mkt"?xw372(n):1)/50)*50);};
 function put288(a,k,n){const V=v288Fix(),A=V.a[a];if(!A||A.out)return false;const r=roleOf288(n);if(r&&r.k!==k){toast(short22(n)+" is "+SEAT288[r.k].n+" already.");return false;}if(n===a||art288(n)){toast("An artist sings.");return false;}if(V.hu[n]){toast(short22(n)+" hunts for talent already.");return false;}
 	if(SEAT288[k].many){if(A[k].includes(n)){toast(short22(n)+" stands there already.");return false;}if(k==="mkt"&&A.mkt.length>=V366.max){toast("Two Marketing Experts are the most.");return false;}A[k].push(n);}else A[k]=n;const x=rg118(n);if(x&&!met118(x))meet118(x,"works for our label",1);return true;}
 function off288(a,k,n){const A=art288(a);if(!A)return;if(SEAT288[k].many)A[k]=A[k].filter(x=>x!==n);else A[k]="";}
@@ -52088,12 +52088,12 @@ function socN288(n){const A=art288(n);return Math.round(A.fo/1000*V288.soc*(1+bo
 const buy288=n=>{const A=art288(n),L=A.ls.slice(-3),m=L.length?L.reduce((s,x)=>s+x.p,0)/L.length:0;return Math.max(Math.round(A.bon*1.5/1000)*1000,Math.round(m*V288.buy/1000)*1000);};
 const huns288=()=>Object.keys(v288Fix().hu);
 function noHire288(n){const V=v288Fix(),p=mu287(n);if(!p||p.tag!=="hunter")return "Not a talent hunter.";if(!signed35("snr"))return "Found the label first";if(V.hu[n])return "Works for us already.";if(roleOf288(n))return "Stands beside an artist already.";if(dead288(n))return "Dead.";if(huns288().length>=maxHu288())return ["One hunter at most","Three hunters at most","Six hunters at most"][ear288()];if(!ear288()&&p.city!=="Los Angeles")return "Los Angeles only";return "";}
-const wageH288=n=>V288.hw[(mu287(n)||{st:1}).st-1];
+const wageH288=n=>Math.round(V288.hw[(mu287(n)||{st:1}).st-1]*xw372(n)/10)*10;
 function hire288(n){const w=noHire288(n),c=wageH288(n);if(w){toast(w);return false;}if(clean()+G.dirty<c){toast("Not enough money: "+money(c)+" needed.");return false;}payAny(c);book14("mus288",c,"hunt");earn348(n,c,"wage","Talent hunter, the month","Virelli Records");const V=v288Fix();V.hu[n]={d:ev288(),tr:null};const x=rg118(n);if(x)meet118(x,"hunts talent for our label",1);log("crew",`👂 ${n} hunts for talent for us, ${money(c)} a month.`);return true;}
 function fire288(n){const V=v288Fix();if(!V.hu[n])return;if(V.hu[n].tr&&!V.hu[n].tr.back2){toast("Away on a trip.");return;}delete V.hu[n];toast(short22(n)+" hunts for us no more.");}
 const state288=n=>{const H=v288Fix().hu[n];return !H?"":H.tr?(H.tr.back2?["Back","g"]:["Scouting","y"]):["Ready","g"];};
 function noScout288(h,city){const V=v288Fix(),H=V.hu[h];if(!H)return "Not one of our hunters.";if(H.tr)return H.tr.back2?"Read the report first.":"Away on a trip.";if(!ear288()&&city&&city!=="Los Angeles")return "Without a Golden Ear office only Los Angeles.";return "";}
-function scout288(h,city,i){const w=noScout288(h,city),I=V288.inv[i];if(w){toast(w);return false;}if(clean()+G.dirty<I[0]){toast("Not enough money: "+money(I[0])+" needed.");return false;}payAny(I[0]);book14("mus288",I[0],"hunt");const d=ev288();v288Fix().hu[h].tr={c:city,d,back:d+I[1],i};log("crew",`🔭 ${h} looks for artists in ${city}, back on ${fmtDate(d+I[1],1)}.`);return true;}
+function scout288(h,city,i){const w=noScout288(h,city),I=inv372(h,i);if(w){toast(w);return false;}if(clean()+G.dirty<I[0]){toast("Not enough money: "+money(I[0])+" needed.");return false;}payAny(I[0]);book14("mus288",I[0],"hunt");const d=ev288();v288Fix().hu[h].tr={c:city,d,back:d+I[1],i};log("crew",`🔭 ${h} looks for artists in ${city}, back on ${fmtDate(d+I[1],1)}.`);return true;}
 function back288(h){const V=v288Fix(),H=V.hu[h],t=H.tr,r=rng(G.seed+"|ct288|"+h+"|"+t.d),N=hear288(h,t.c,V288.inv[t.i][2],h+"|"+t.d);const ct=[],not=new Set(N);for(let k=0;k<1+(r()<.5?1:0);k++){const x=draw118({city:t.c,met:false,not},r);if(x&&x.city===t.c){not.add(x.n);meet118(x,"through "+short22(h)+" in "+t.c,1);ct.push(x.n);}}
 	t.back2=1;t.f=N;t.ct=ct;log("crew",`🔭 ${h} is back from ${t.c} with ${N.length} name${N.length===1?"":"s"}.`);}
 function leave288(n,lb,paid){const V=v288Fix(),A=V.a[n];if(!A)return;A.out={d:ev288(),lb,p:paid||0};A.ask=null;V.ex[n]={d:A.d,x:ev288(),lb,tot:A.tot,st:A.st,mx:A.mx,fo:A.fo};if(lb!=null&&lb>=0)V.gone[n]={lb,d:ev288()};else V.cd[n]=G.t+V288.cold;V.tl[n]={st:A.st,mx:A.mx,fo:A.fo};delete V.a[n];
@@ -52176,12 +52176,12 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 	const [k,n]=t.dataset.mu288.split("|"),w=t.dataset.n282;if(w&&t.classList.contains("no282")){toast(w);return;}({scout:scoutP288,rep:repP288,con:conP288,tal:talP288,ask:askP288})[k](n);});
 const U288={h:"",c:"",i:0,co:"",q:"",g:"",p:0};
 const scoutP288=stack32(h=>{if(U288.h!==h)Object.assign(U288,{h,c:"",i:0,co:"",q:"",g:"",p:0});return scoutD288(h);},h=>"sc288:"+h);
-function scoutD288(h){const p=mu287(h),H=v288Fix().hu[h];if(!p||!H)return null;const U=U288,I=V288.inv[U.i],only=!ear288(),C9=cities90();
+function scoutD288(h){const p=mu287(h),H=v288Fix().hu[h];if(!p||!H)return null;const U=U288,I=inv372(h,U.i),only=!ear288(),C9=cities90();
 	let L=[...mx287("city").keys()].filter(c=>C9.has(c)&&(!only||c==="Los Angeles")).map(c=>{const s=score288(h,c,I[2]),O=odds288(s),S=sound288(c),C=C9.get(c)||{};return {c,s,O,S,ctry:C.ctry||"",co:C.cont||"",g3:100-O[0]};}).sort((a,b)=>b.s-a.s||(b.c==="Los Angeles")-(a.c==="Los Angeles")||a.c.localeCompare(b.c));
 	const cs=[...new Set(L.map(x=>x.co))].filter(Boolean).sort(),q=norm98(U.q),A=L.filter(x=>(!U.co||x.co===U.co)&&(!U.g||x.S.m===U.g||x.S.s===U.g)&&(!q||norm98(x.c).includes(q)));if(!L.some(x=>x.c===U.c))U.c=L[0].c;const cur=L.find(x=>x.c===U.c),per=10,np=Math.max(1,Math.ceil(A.length/per));U.p=clamp(U.p,0,np-1);
 	const w=noScout288(h,U.c),can=!w&&clean()+G.dirty>=I[0],m=V288.many[band288(cur.s)],od=["1–2 ★","3 ★","4 ★","5 ★"];
 	pop62("sc288:"+h,{ic:"🔭",kick:"SCOUTING TRIP",title:esc(h),w:2100,cls:"p288 sc288",right:ii("The best cities for this hunter stand on top. More money buys more days, and more ears at the bar."),
-		body:`<div class="sh288 nogrow267"><span class="sf287">${face75(h)}</span><div>${st288(p.st,1)}<span class="gs288">${gl288(p.gs)}</span></div><div class="iv288">${V288.inv.map((x,i)=>`<button class="${i===U.i?"on":""}" data-iv288="${i}"><b>${money(x[0])}</b><span>⏳ ${x[1]} days</span></button>`).join("")}</div></div>
+		body:`<div class="sh288 nogrow267"><span class="sf287">${face75(h)}</span><div>${st288(p.st,1)}<span class="gs288">${gl288(p.gs)}</span></div><div class="iv288">${V288.inv.map((_,i)=>inv372(h,i)).map((x,i)=>`<button class="${i===U.i?"on":""}" data-iv288="${i}"><b>${money(x[0])}</b><span>⏳ ${x[1]} days</span></button>`).join("")}</div></div>
 		<div class="sb288"><div><div class="pb287 no280"><input class="q98" placeholder="🔎 a city" value="${esc(U.q)}"><label class="pf287">CONTINENT<select data-us288="co"><option value="">Everywhere</option>${cs.map(c=>`<option ${c===U.co?"selected":""}>${esc(c)}</option>`).join("")}</select></label><label class="pf287">GENRE<select data-us288="g">${genSel288(new Set(Object.keys(GEN287)),U.g).map(([a,b])=>`<option value="${a}" ${a===U.g?"selected":""}>${esc(b)}</option>`).join("")}</select></label></div>
 			<div class="cl288 nogrow267">${A.slice(U.p*per,U.p*per+per).map(x=>`<button class="${x.c===U.c?"on":""}" data-uc288="${esc(x.c)}"><b>${esc(x.c)}</b><span>${esc(SH287[x.S.m])} · ${esc(SH287[x.S.s])}</span><em class="${col276(x.g3,1)}">${x.g3}%</em></button>`).join("")||"<p>No city by that name.</p>"}</div>${np>1?`<div class="mr288"><button class="btn62" data-up288="-1" ${U.p?"":"disabled"}>‹</button><span>${U.p*per+1}–${Math.min(A.length,U.p*per+per)} of ${A.length}</span><button class="btn62" data-up288="1" ${U.p<np-1?"":"disabled"}>+ ${Math.max(0,A.length-(U.p+1)*per)} more ›</button></div>`:""}</div>
 		<div class="so288 nogrow267"${pick181(["mus_scout"])?` style="background-image:linear-gradient(#1b110ce8,#1b110cd0 60%,#1b110c66),url(${url181("mus_scout")})"`:""}><h4>${esc(cur.c)}</h4><p>${esc(cur.S.o||"")}</p>${od.map((t,i)=>`<div class="ob288"><b>${t}</b><div><u style="width:${cur.O[i]}%"></u></div><em>${cur.O[i]}%</em></div>`).join("")}<div class="of288">${big288("ARTISTS",m[0]+"–"+m[1])}${big288("BACK ON",fmtDate(ev288()+I[1],1))}</div></div></div>`,
@@ -52189,7 +52189,7 @@ function scoutD288(h){const p=mu287(h),H=v288Fix().hu[h];if(!p||!H)return null;c
 	const M=$("#modal"),re=()=>scoutD288(h),on=(s,f)=>M.querySelectorAll(s).forEach(f);on("[data-iv288]",b=>b.onclick=()=>{U.i=+b.dataset.iv288;re();});on("[data-uc288]",b=>b.onclick=()=>{U.c=b.dataset.uc288;re();});on("[data-us288]",s=>s.onchange=()=>{U[s.dataset.us288]=s.value;U.p=0;re();});on("[data-up288]",b=>b.onclick=()=>{U.p+= +b.dataset.up288;re();});
 	const qi=M.querySelector(".sc288 .q98");if(qi)qi.oninput=()=>{U.q=qi.value;U.p=0;re();const n=$("#modal .sc288 .q98");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}};
 	const lg=$("#lg288");if(lg)lg.onclick=()=>{if(H.tr)return;fire288(h);M.classList.remove("on");renderAll();};const g=$("#sg288");if(g)g.onclick=()=>{if(scout288(h,U.c,U.i)){M.classList.remove("on");celebrate("ON THE ROAD");renderAll();}};return M;}
-DEAL72.push(["#modal .sc288 #sg288",b=>{const h=b.dataset.h288,c=b.dataset.c288,I=V288.inv[+b.dataset.i288];if(noScout288(h,c))return null;const s=score288(h,c,I[2]),O=odds288(s);return {ic:"🔭",kick:"SCOUTING TRIP",title:c,who:short22(h)+" goes",lines:[["The trip",I[0]]],pay:I[0],tiles:[["Back on",fmtDate(ev288()+I[1],1)],["Three stars or more",100-O[0]+"%"],["Artists",V288.many[band288(s)].join("–")]],ok:"GO SCOUT"};}]);
+DEAL72.push(["#modal .sc288 #sg288",b=>{const h=b.dataset.h288,c=b.dataset.c288,I=inv372(h,+b.dataset.i288);if(noScout288(h,c))return null;const s=score288(h,c,I[2]),O=odds288(s);return {ic:"🔭",kick:"SCOUTING TRIP",title:c,who:short22(h)+" goes",lines:[["The trip",I[0]]],pay:I[0],tiles:[["Back on",fmtDate(ev288()+I[1],1)],["Three stars or more",100-O[0]+"%"],["Artists",V288.many[band288(s)].join("–")]],ok:"GO SCOUT"};}]);
 const repP288=stack32(h=>{const V=v288Fix(),H=V.hu[h],t=H&&H.tr;if(!t||!t.back2){toast("No report yet.");return null;}const N=(t.f||[]).filter(n=>V.tl[n]);
 	pop62("rp288:"+h,{ic:"📜",kick:"THE REPORT",title:esc(h)+" · "+esc(t.c),w:2000,cls:"p288 rp288",right:ii("How far they can go is the hunter's guess; a better hunter guesses closer. The names stay thirty days."),
 		body:sh285(pick181(["mus_scout","m_back","m_contact"])||"m_back",N.length+" HEARD","g",(t.ct||[]).length?"🤝 New in our book: "+t.ct.map(n=>esc(short22(n))).join(", "):"",`<div class="rl288 nogrow267">${N.map(n=>{const p=mu287(n),T=V.tl[n],F=V.fi[n],w=no288(n);return `<div class="rc288"><span class="sf287" data-p24="${esc(n)}">${face75(n)}</span><div><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b><i>${GEN287[p.gn][0]} ${esc(SH287[p.gn])} · ${esc(p.city)}</i><i>${F?stR288(F):st288(T.st)}</i><i>${fn288(T.fo)} followers</i></div>${F?`<button class="buy ${w?"r no282":"g"}" data-mu288="con|${esc(n)}" ${w?`data-n282="${esc(w)}"`:""}>📜 ${money(ask288(n))}</button>`:`<em class="tn273 ${V.a[n]?"g":"r"}">${V.a[n]?"SIGNED":V.gone[n]?"WITH "+esc(LABEL287[V.gone[n].lb].n).toUpperCase():"GONE"}</em>`}</div>`;}).join("")||"<p>Not one voice worth the ticket.</p>"}</div>`),
@@ -52199,7 +52199,7 @@ const bh288=()=>{const s=["talent","sound","club","silk","atel","saints"].find(x
 const conP288=stack32(n=>con291(n),n=>"co288:"+n);
 DEAL72.push(["#modal .co288 #cs288",b=>{const n=b.dataset.n288;if(no288(n)||(C290.n===n&&noNm290(C290.t,n)))return null;const c=ask288(n),p=mu287(n);return {ic:"✍️",kick:"THE CONTRACT",title:n,who:GEN287[p.gn][1],lines:[["Signing bonus",c]],pay:c,tiles:(t=>[["Years",t.y],["For us",100-t.sh+"%"],["Artist name",C290.n===n&&C290.t||n],["Singles",t.si],["Net profit a year",money(t.pr)]])(side291(n).t),ok:"SIGN"};}]);
 function signed288(n){const A=art288(n);if(!A)return;const t=(a,b)=>`<div class="r62"><span>${a}</span><b>${b}</b></div>`;pop62("si288:"+n,{ic:"🎵",kick:"SANTO NERO RECORD LABEL",title:esc(n),w:1500,cls:"p288 si288",body:sh285(pick181(["mus_signed","pop_contract"]),"SIGNED","g",esc(GEN287[A.gn][1]),`<div class="of288 nogrow267">${big288("STARS",st288(A.st))}${big288("LEVEL",RANK288[rk291(A)-1])}${big288("FOLLOWERS",fn288(A.fo))}${big288("ENDS",fmtDate(A.end,1))}</div>`),foot:`<button class="buy g go288" data-mu288="tal|${esc(n)}">🎵 TALENT</button>`});}
-function per288(a,k,n){const s=star288(n,k),f=used288(n,k)+" / "+cap288(n,k),F=full288(n,k);return `<div class="ps288"><span class="sf288" data-p24="${esc(n)}">${face75(n)}</span><div><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b><span>${SEAT288[k].n}${f?` · <em class="${F?"tn273 r":""}">${F?"FULL ":""}${f}</em>`:""}</span></div><div class="pw288">${st288(s)}<span>${k==="man"?V290.man[star288(n,k)-1]+"% · ":k==="prod"?"4% · ":""}${money(pay288(n,k,a))} a month</span></div><button class="btn62" ${swb335(a,k,n)||`data-sw288="${k}|${esc(n)}"`} data-tip="Somebody else">⇄</button><button class="btn62" data-sx288="${k}|${esc(n)}" data-tip="Stands down">✕</button></div>`;}
+function per288(a,k,n){const s=star288(n,k),f=used288(n,k)+" / "+cap288(n,k),F=full288(n,k);return `<div class="ps288"><span class="sf288" data-p24="${esc(n)}">${face75(n)}</span><div><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b><span>${SEAT288[k].n}${f?` · <em class="${F?"tn273 r":""}">${F?"FULL ":""}${f}</em>`:""} ${CREW372.has(tr372(n))?word372(n,a):""}</span></div><div class="pw288">${st288(s)}<span>${k==="man"?man372(n)+"% · ":k==="prod"?"4% · ":""}${money(pay288(n,k,a))} a month</span></div><button class="btn62" ${swb335(a,k,n)||`data-sw288="${k}|${esc(n)}"`} data-tip="Somebody else">⇄</button><button class="btn62" data-sx288="${k}|${esc(n)}" data-tip="Stands down">✕</button></div>`;}
 function around288(n){const A=art288(n),one=k=>A[k]?per288(n,k,A[k]):`<div class="ps288 no"><span class="sf288">${SEAT288[k].ic}</span><div><b>${SEAT288[k].n}</b><span class="bad">nobody</span></div><button class="buy g" data-se288="${k}">CHOOSE</button></div>`,S=short288(A),r=rk291(A)-1,nd={mkt:V288.need[r],bg:V288.guard[r]};
 	const many=k=>{const L=A[k],K=SEAT288[k],cnt=`<em class="tn273 ${S[k]?(L.length?"y":"r"):"g"}">${L.length} / ${nd[k]}</em>`;if(!L.length&&!nd[k])return "";const fold=A.mkt.length+A.bg.length>3&&L.length>1;return L.length&&!fold?L.map((x,i)=>per288(n,k,x)).join("")+(S[k]?`<div class="ps288 no"><span class="sf288">${K.ic}</span><div><b>${K.n}s</b><span>${cnt}</span></div></div>`:""):`<div class="ps288 no"><span class="sf288">${K.ic}</span><div><b>${K.n}s</b><span>${cnt}</span></div>${L.length?`<button class="btn62" data-li288="${k}">SHOW</button>`:`<button class="buy g" data-se288="${k}">CHOOSE</button>`}</div>`;};
 	return one("man")+one("prod")+row366(n,"dir")+row366(n,"voc")+many("mkt")+row367(n);}
@@ -52220,7 +52220,7 @@ const plusP288=stack32(n=>{const A=art288(n),S=short288(A);pop62("pl288:"+n,{ic:
 function cands288(S){const k=S.mu288,K=SEAT288[k];if(!K||!K.tag)return [];if(S.t335)return cands335(S);if(S.t366)return cands366(S);const A=art288(S.for288);return fill287().list.filter(p=>p.tag===K.tag&&!dead288(p.n)&&!v288Fix().hu[p.n]&&!(A&&seats288(A,k).includes(p.n))).map(p=>{const u=used288(p.n,k),c=cap288(p.n,k);return {n:p.n,fit:p.st*20,loy:mood288(p.n),c:k!=="prod"&&u>=c?"o":"g",why:"★".repeat(p.st)+" · "+SH287[p.gs?p.gs[0]:"hip"]+" · "+p.city,u:k==="prod"?0:u/c};}).sort((a,b)=>(a.u>=1)-(b.u>=1)||b.fit-a.fit||(mu287(b.n).city==="Los Angeles")-(mu287(a.n).city==="Los Angeles")||a.n.localeCompare(b.n));}
 const time288=(n,k)=>{const u=used288(n,k),c=cap288(n,k);return k==="prod"?"":u>=c?["FULL","r"]:u?[u+" / "+c,"y"]:["FREE","g"];};
 function seat288(a,k,old){const K=SEAT288[k];seat98({id:"mu288:"+k+":"+hstr(a),ic:K.ic,title:K.n+" of "+esc(short22(a)),sub:"",role:K.role,nj99:1,mu288:k,for288:a,put:n=>{if(old&&n!==old)off288(a,k,old);const r=put288(a,k,n);if(!r&&old)put288(a,k,old);return r;},after:()=>{renderAll();talP288(a);},back:()=>talP288(a)},K.tag?"mus":"crew");}
-{const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{const S=CUR131;if(S&&S.mu288&&x&&x.n){const t=time288(x.n,S.mu288),c=kind==="rec"?0:pay288(x.n,S.mu288,S.for288);h=h.replace('<span class="ly98"',`${t?`<span class="ti288 tn273 ${t[1]}">${t[0]}</span>`:""}${c?`<span class="tp288">${S.mu288==="man"?V290.man[star288(x.n,"man")-1]+"% · ":S.mu288==="prod"?"4% · ":""}${money(c)} a month</span>`:""}<span class="ly98"`);}}catch(e){}return h;};}
+{const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{const S=CUR131;if(S&&S.mu288&&x&&x.n){const t=time288(x.n,S.mu288),c=kind==="rec"?0:pay288(x.n,S.mu288,S.for288);h=h.replace('<span class="ly98"',`${t?`<span class="ti288 tn273 ${t[1]}">${t[0]}</span>`:""}${c?`<span class="tp288">${S.mu288==="man"?man372(x.n)+"% · ":S.mu288==="prod"?"4% · ":""}${money(c)} a month</span>`:""}<span class="ly98"`);}}catch(e){}return h;};}
 {const _f=first131;first131=function(S){return S&&S.mu288?SEAT288[S.mu288].tag?"mus":"crew":_f.apply(this,arguments);};}
 const askP288=stack32(n=>{const A=art288(n);if(!A||!A.ask){toast("Nothing to answer.");return null;}if(A.ask.k==="new")return conP288(n);const K=A.ask,N=anw288(n),B=K.lb!=null?LABEL287[K.lb]:null,fv=A.fav&&ev288()-A.fav<365,b=(k,ic,t,v,cls,x)=>`<button class="an288 ${cls||""}" data-an288="${k}" data-n288="${esc(n)}" ${x||""}><i>${ic}</i><b>${t}</b><em>${v}</em></button>`;
 	pop62("as288:"+n,{ic:ic288(K.k),kick:K.k==="call"?"A RIVAL LABEL CALLS":"A TALK WITH "+esc(short22(n)).toUpperCase(),title:B?esc(B.n)+" wants "+esc(short22(n)):esc(short22(n))+" is not happy",w:1700,cls:"p288 as288",right:ii("Money lifts the mood most. A favour works once a year. A threat can keep an artist quiet, or make them run without a cent for us."),
@@ -52323,7 +52323,7 @@ const ch290=()=>{const c=v290Fix().ch;return c&&c.g?c:chart290(ev288());},at290=
 const IN290=[["st","🎧","Streaming"],["rc","💿","Records and downloads"],["ra","📻","Radio and songwriting"],["so","📱","Socials"],["sh","🎤","Shows and tours"],["me","👕","Merch"],["fi","🎬","Films, series and games"],["fc","💌","Fan club, online"],["pa","🤝","Partnership contracts"],["co","🏢","Companies"],["vw","👁️","Video views"]],OU290=[["ma","📇","Manager"],["pr","🎚️","Producer"],["mk","📣","Marketing Experts"],["bg","🚘","Convoy and guards"],["re","🎙️","Recording"],["vi","🎞️","Videos and covers"],["po","📢","Promotion"],["sc","🚚","Show costs"],["mm","🏭","Making the merch"],["bo","🗓️","Booking agent"],["gp","🥇","Gold premiums"]],KEY290=IN290.slice(0,10).concat(OU290,IN290.slice(10)).map(x=>x[0]);
 const sh290=n=>{const A=art288(n);return A?A.sh||(A.sh=V290.sh[rk291(A)-1]):20;},owe290=n=>{const A=art288(n);if(A.ow==null)A.ow=Math.max(0,Math.round((A.bon||0)-(A.tot||0)));return A.ow;};
 function led290(n,pl){const A=art288(n),lv=rk291(A)-1,L={},day=ev288();if(pl==null)pl=wk296(n)*4.35;const st=pl*V290.rate,R=Math.round;L.st=R(st);L.rc=R(st*V290.rec);L.ra=R(st*V290.rad);L.so=socN288(n);const go=A.man&&mood288(n)>=V288.run;const M=em292(A);L.sh=M.sh||0;L.me=R((go?V290.mer[lv]*V292.on:0)+(M.me||0));L.fi=R((go?V290.film[lv]*V292.fl:0)+(M.fi||0));L.so+=M.so||0;L.rc+=M.rc||0;L.vw=R(M.vw||0);L.fc=R(A.fo/2000*V292.club);L.pa=R(pay293(n));L.co=co293(n);led361(n,L);if(A.sp)IN290.forEach(x=>{L[x[0]]=R(L[x[0]]*mul291(A,x[0]));});
-	L.sh+=M.st||0;L.me+=M.tm||0;const inc=IN290.reduce((s,x)=>s+L[x[0]],0)-L.co,half=k=>seats288(A,k).reduce((s,x)=>s+pay288(x,k,n),0);L.ma=A.man?R(inc*V290.man[star288(A.man,"man")-1]/100):0;L.pr=A.prod?R((L.st+L.rc+L.ra)*V290.prod):0;L.mk=half("mkt");L.bg=half("bg")+cvm367(n);const rec=A.rec||A.mr;L.re=rec?V290.cr[lv]*((A.rec&&A.rec.k==="al")||A.mr===2?2:1):0;L.vi=(A.mv?V290.cv[lv]:0)+R(M.vi||0);L.po=A.lr!=null&&day-A.lr<90?V290.cp[lv]:0;L.sc=R((M.sc||0)*mul291(A,"sc")+(M.tc||0));L.gp=A.gp||0;L.mm=R(L.me*V290.mk);L.bo=R(L.sh*V290.bk);
+	L.sh+=M.st||0;L.me+=M.tm||0;const inc=IN290.reduce((s,x)=>s+L[x[0]],0)-L.co,half=k=>seats288(A,k).reduce((s,x)=>s+pay288(x,k,n),0);L.ma=A.man?R(inc*man372(A.man)/100):0;L.pr=A.prod?R((L.st+L.rc+L.ra)*V290.prod):0;L.mk=half("mkt");L.bg=half("bg")+cvm367(n);const rec=A.rec||A.mr;L.re=rec?V290.cr[lv]*((A.rec&&A.rec.k==="al")||A.mr===2?2:1):0;L.vi=(A.mv?V290.cv[lv]:0)+R(M.vi||0);L.po=A.lr!=null&&day-A.lr<90?V290.cp[lv]:0;L.sc=R((M.sc||0)*mul291(A,"sc")+(M.tc||0));L.gp=A.gp||0;L.mm=R(L.me*V290.mk);L.bo=R(L.sh*V290.bk);
 	let c=OU290.reduce((s,x)=>s+L[x[0]],0),cut=0;for(const k of ["po","vi","re"]){const x=k==="vi"?R(M.vi||0):0;if(inc-c<0&&L[k]>x){c-=L[k]-x;L[k]=x;cut=1;}}const p0=inc-c,ow=owe290(n),sh=sh290(n),s=A.np&&bad293(n)?0:R(Math.max(0,p0-ow)*sh/100);return {L,i:inc+L.co,c,s,p:p0-s+L.co,sh,ow:Math.max(0,ow-p0),cut};}
 const inc290=n=>{const A=art288(n);if(!A)return 0;const E=led290(n);return E.i-E.L.co-(E.x||0);};
 function sig290(n){const A=art288(n),M=A&&A.vm||[];if(M.length<4)return ["NORMAL","y",1];const a=(M[M.length-1]+M[M.length-2])/2,P=M.slice(0,-2),b=P.reduce((s,x)=>s+x,0)/P.length,x=b?a/b:1;return x<.5?["COOLING DOWN","r",x]:x<2?["NORMAL","y",x]:x<3?["HOT","g",x]:["READY TO BREAK OUT","g",x];}
@@ -58810,7 +58810,7 @@ function day335(day){if(!G.v288)return;first335();sync335();all335().forEach(({h
 	const g=gain335(T,a);if(g){A.tv=(A.tv||0)+g*tr362(a,day)/30;const z=Math.floor(A.tv*100+1e-6)/100;if(z>0){A.tv-=z;A.st=Math.min(A.mx,Math.round((A.st+z)*100)/100);}}
 	if(s>=V335.top[0]&&same335(T.voc,a)&&!A.vu&&A.mx<5){A.vt=(A.vt||0)+1;if(A.vt>=V335.top[1]){A.vu=1;const u=x=>Math.min(5,x+V335.top[2]);A.mx=u(A.mx);A.lo=u(A.lo);A.hi=Math.max(A.lo,u(A.hi));log("crew",`🎼 A year with ${T.voc}, and ${a} can become more than anybody heard at first: ${A.mx} stars.`);toast(short22(a)+" can become "+A.mx+" stars now.");}}});});
 	if(G.v293)G.v293.qs.filter(q=>q.k==="voc"&&!lead335(q.n)).forEach(drop293);}
-const wage335=n=>V335.pay[star288(n,"voc")-1];
+const wage335=n=>Math.round(V335.pay[star288(n,"voc")-1]*xw372(n)/10)*10;
 function wages335(){let s=0;all335().forEach(({T})=>{const n=T.voc||T.dir;if(!n)return;const c=wg335(T);if(clean()+G.dirty<c){log("crew",`${SEAT288[T.k].ic} ${n} left: no wage.`);set335(T,T.k,"");return;}payAny(c);book14("mus288",c,T.dir?"dr":"tr");s+=c;});return s;}
 function month335(day){const V=v335Fix(),S=V335.steal;if(!G.v293||day-(V.sd||-1e9)<S[2]||G.v293.qs.some(q=>q.k==="voc"))return;const L=all335().filter(x=>x.T.voc&&x.T.a.length&&star288(x.T.voc,"voc")>=S[0]).sort((a,b)=>star288(b.T.voc,"voc")-star288(a.T.voc,"voc")||b.T.a.length-a.T.a.length);if(!L.length||frac(G.seed,"vt335",day)>=S[1])return;V.sd=day;ask293("voc",L[0].T.voc,{lb:lab288(L[0].T.a[0]),p:wage335(L[0].T.voc)*S[4]},21);}
 {const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&G.v288){day335(day);if(dateOf(day).d===1)month335(day);}}catch(e){console.warn("v335 day",e);}return r;};}
@@ -58829,9 +58829,9 @@ function seat335(h,t,k){if(own335(h))seat98(s335(h,t,k,()=>back335(h)),"mus");}
 const ST335={man:["📇","MANAGERS"],voc:["🎼","TRAINERS"],mkt:["📣","MARKETING"],dir:["🎥","DIRECTORS"]};
 const pool335=k=>{const V=v335Fix(),L=fill287().list.filter(p=>p.tag===SEAT288[k].tag);if(k==="voc")(G.v293&&G.v293.hall||[]).forEach(h=>L.push(Object.assign({},mu287(h.n),{n:h.n})));return L.filter(p=>!dead288(p.n)&&!v288Fix().hu[p.n]&&!(V.gv[p.n]&&ev288()-V.gv[p.n].d<V335.steal[3]));};
 const tabs335=U=>Object.keys(ST335).map(k=>`<button class="btn62 ${U.v===k?"on":""}" data-tv288="${k}">${ST335[k][0]} ${ST335[k][1]} <b>${pool335(k).length}</b></button>`).join("");
-const pay335=(k,n)=>k==="man"?V290.man[star288(n,k)-1]+"%":money(pay288(n,k,""));
+const pay335=(k,n)=>k==="man"?man372(n)+"%":money(pay288(n,k,""));
 function staff335(U){const k=U.v,D=k==="dir",L=pool335(k).map(p=>({p,s:star288(p.n,k),g:gen335(p.n)[0],c:home131(p.n),L:lead335(p.n)})).filter(x=>(!U.g||x.g===U.g)&&(!U.c||x.c===U.c)).sort((a,b)=>!!b.L-!!a.L||b.s-a.s||(b.c==="Los Angeles")-(a.c==="Los Angeles")||a.p.n.localeCompare(b.p.n));
-	return `<div class="tw tp287 sf335"><table class="v9t"><thead><tr><th>NAME</th><th>STARS</th><th>GENRE</th>${D?"<th>SIGNATURE</th><th>VIDEOS</th>":""}<th>LIVES IN</th><th>${k==="man"?"SHARE":"WAGE A MONTH"}</th><th data-tip="A bigger artist takes more time.">TIME</th><th>TEAM</th><th></th></tr></thead><tbody>${L.map(({p,s,g,c,L})=>{const n=p.n,T=L&&L.T;return `<tr><td><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b></td><td>${st288(s)}</td><td>${D?gen335(n).map(z=>esc(SH287[z])).join(", "):g?GEN287[g][0]+" "+esc(SH287[g]):"—"}</td>${D?`<td>${SG366[dir366(n).s][0]} ${SG366[dir366(n).s][1]}</td><td>${vid366(n)}</td>`:""}<td>${esc(c)}</td><td>${pay335(k,n)}</td><td>${used288(n,k)} / ${cap288(n,k)}</td><td>${T?esc(nm29(own335(L.h)||{}))+" · "+T.a.length+" artist"+(T.a.length===1?"":"s"):"—"}</td><td>${D?`<button class="btn62" data-t335="dirp|${esc(n)}">📄 PROFILE</button> `:""}${T?`<button class="btn62" data-t335="who|${k}|${esc(n)}" data-tip="The artists, another team or another studio">⇄</button>`:`<button class="buy g" data-t335="hire|${k}|${esc(n)}">${ST335[k][0]} PUT IN A TEAM</button>`}</td></tr>`;}).join("")}</tbody></table></div>`;}
+	return `<div class="tw tp287 sf335"><table class="v9t"><thead><tr><th>NAME</th><th>STARS</th><th>BEST AT</th><th>GENRE</th>${D?"<th>SIGNATURE</th><th>VIDEOS</th>":""}<th>LIVES IN</th><th>${k==="man"?"SHARE":"WAGE A MONTH"}</th><th data-tip="A bigger artist takes more time.">TIME</th><th>TEAM</th><th></th></tr></thead><tbody>${L.map(({p,s,g,c,L})=>{const n=p.n,T=L&&L.T;return `<tr><td><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b></td><td>${st288(s)}</td><td>${(x=>x?SKD372[x[0]][1]+" "+SKD372[x[0]][2]+" "+x[1]:"—")(top372(n)[0])}</td><td>${D?gen335(n).map(z=>esc(SH287[z])).join(", "):g?GEN287[g][0]+" "+esc(SH287[g]):"—"}</td>${D?`<td>${SG366[dir366(n).s][0]} ${SG366[dir366(n).s][1]}</td><td>${vid366(n)}</td>`:""}<td>${esc(c)}</td><td>${pay335(k,n)}</td><td>${used288(n,k)} / ${cap288(n,k)}</td><td>${T?esc(nm29(own335(L.h)||{}))+" · "+T.a.length+" artist"+(T.a.length===1?"":"s"):"—"}</td><td>${D?`<button class="btn62" data-t335="dirp|${esc(n)}">📄 PROFILE</button> `:""}${T?`<button class="btn62" data-t335="who|${k}|${esc(n)}" data-tip="The artists, another team or another studio">⇄</button>`:`<button class="buy g" data-t335="hire|${k}|${esc(n)}">${ST335[k][0]} PUT IN A TEAM</button>`}</td></tr>`;}).join("")}</tbody></table></div>`;}
 function hire335(k,n){const S=studios335().filter(o=>has335(o,k)),K=SEAT288[k],sp=k==="mkt"?"atel":"sound",R=[],f=fly131(n,{id:"mu288"});if(!S.length){pv335("sw335",{ic:"🏗️",title:"No studio for "+esc(short22(n))},`<div class="em329"><b>${esc(bn238(sp))}</b><button class="buy g" id="bs335">🏗️ BUY ONE</button></div>`);$("#bs335").onclick=()=>buy35(sp);return;}
 	const bt=(t,o,T,w)=>`<button class="btn62 ${w?"no282":"g"}" ${w?`data-n282="${esc(w)}" data-tip="${esc(w)}"`:f?`data-fl335="${esc(n)}"`:""} data-t335="put|${o.id}|${T}|${k}|${esc(n)}">${t}</button>`;
 	S.forEach(o=>{const L=list335(o.id,k);L.forEach(T=>R.push(`<tr><td>${who329(T[k])}</td><td>${T[k]?st288(star288(T[k],k)):"—"}</td><td>${esc(nm29(o))}</td><td>${T.a.length?T.a.map(a=>who329(a)).join(", "):"—"}</td><td class="r">${bt(T[k]?"TAKES OVER":"LEADS THIS TEAM",o,T.id,noLead335(T,k,n))}</td></tr>`));if(L.length<room335(o)[0])R.push(`<tr><td class="no329">—</td><td>—</td><td>${esc(nm29(o))}</td><td>—</td><td class="r">${bt("A NEW TEAM",o,"new",noLead335({k,a:[]},k,n))}</td></tr>`);});
@@ -61792,7 +61792,7 @@ function v361Fix(){if(!G.v361||typeof G.v361!=="object"){G.v361={bo:{},op:{},rl:
 const TC361=new Map();
 function tra361(n){if(!G||!n||!mu287(n)&&!art288(n))return [];const k=G.seed+"|"+n;let L=TC361.get(k);if(L)return L;const u=frac(G.seed,"tr361",n),c=u<V361.n[0]?1:u<V361.n[1]?2:3,Q=TRA361.map(t=>[t[0],frac(G.seed,"tr361",n,t[0])]).sort((a,b)=>a[1]-b[1]);L=[];for(const [id] of Q){if(L.length>=c)break;if(L.some(x=>x[0]===T361[id][4]))continue;const w=frac(G.seed,"tl361",n,id);L.push([id,w<V361.lv[0]?1:w<V361.lv[1]?2:3]);}if(TC361.size>4000)TC361.clear();TC361.set(k,L);return L;}
 const slots361=r=>V361.slot.filter(x=>r>=x).length,lab361=n=>{const p=mu287(n);return !!p&&p.kd==="music"&&lbOf293(n)>=0&&!mine293(lbOf293(n));};
-const skB361=(n,id)=>(sk32(n)||{})[B361[id][4]]||1,can361=(n,id)=>skB361(n,id)>=B361[id][5];
+const skB361=(n,id)=>FX372.off?(sk32(n)||{})[B361[id][4]]||1:sk372(n,NB372[id]),can361=(n,id)=>skB361(n,id)>=B361[id][5];
 const rank361=(n,no)=>BOO361.map(b=>b[0]).filter(id=>!no.includes(id)&&can361(n,id)).sort((a,b)=>skB361(n,b)-B361[b][5]-skB361(n,a)+B361[a][5]||frac(G.seed,"bo361",n,a)-frac(G.seed,"bo361",n,b));
 const SB361=new Map();
 function boo361(n){if(!G||!n)return [];if(art288(n))return v361Fix().bo[n]||[];if(!lab361(n))return [];const r=slots361(lv296(n)),k=G.seed+"|"+n+"|"+r;let L=SB361.get(k);if(!L){L=rank361(n,[]).slice(0,r);if(SB361.size>2000)SB361.clear();SB361.set(k,L);}return L;}
@@ -61804,20 +61804,20 @@ function rel361(a,b){const L=[];let v=0;tra361(a).forEach(([x])=>tra361(b).forEa
 	const d=((G.v361||{}).rl||{})[kr361(a,b)]||0;if(d){v+=d;L.push([d>0?"g":"r",`${d>0?"Days together":"Quarrels"} ${d>0?"+":"−"}${Math.abs(d)}`]);}const B=G.v346?on346(a).find(x=>ot346(x,a)===b):null;if(B)L.push(["r","🥊 A beef on records"]);const w=B||v<=V361.be?-1:v>=V361.fr?1:0;return {v,L,w,t:w>0?"FRIENDS":w<0?"BEEF":"IN BETWEEN",c:w>0?"g":w<0?"r":"y",m:w>0?1+V361.plus:w<0?1-V361.minus:1};}
 const on361=(a,b)=>{const w=rel361(a,b).w;return w>0?" · FRIENDS":w<0?" · BEEF":"";};
 const add361=(a,b,v)=>{const R=v361Fix().rl,k=kr361(a,b);R[k]=clamp((R[k]||0)+v,-12,12);if(!R[k])delete R[k];};
-function addQ361(o,L){if(!L.length)return o;const s=L.reduce((a,x)=>a+x[1],0),c=clamp(s,-V361.q,V361.q);if(c!==s)L.push(["🎚️ Never more than "+V361.q,c-s]);L.forEach(x=>o.L.push(x));o.q=clamp(o.L.reduce((a,x)=>a+x[1],0),1,o.top||100);return o;}
+function addQ361(o,L,n,ks){const tm=n?row372(n,ks):[];if(!L.length&&!tm.length)return o;const s=L.reduce((a,x)=>a+x[1],0),c=clamp(s,-V361.q,V361.q);if(c!==s)L.push(["🎚️ Never more than "+V361.q,c-s]);L.concat(tm).forEach(x=>o.L.push(x));o.q=clamp(o.L.reduce((a,x)=>a+x[1],0),1,o.top||100);return o;}
 const rows361=(n,ks)=>{const O=[];tra361(n).forEach(([id,l])=>{const t=T361[id],v=Math.round(ks.reduce((s,k)=>s+(t[3][k]||0),0)*V361.mul[l-1]);if(v)O.push([t[1]+" "+t[2],v]);});boo361(n).forEach(id=>{const b=id&&B361[id],v=b?ks.reduce((s,k)=>s+(b[3][k]||0),0):0;if(v)O.push([b[1]+" "+b[2],v]);});return O;};
-{const _q=qual290;qual290=function(n,r,f,k,th){const o=_q.apply(this,arguments);if(!art288(n)||!o.L.length)return o;try{const ks=["q"];if(!f)ks.push("qs");if(k&&k!=="s")ks.push("qa");if(th==="Love"||th==="Heartbreak")ks.push("ql");const S=v290Fix().sg,l=S.filter(s=>s.a===n).pop();if(l&&res290(l.q)===0)ks.push("qc");return addQ361(o,rows361(n,ks));}catch(e){console.warn("v361 song",e);return o;}};}
-{const _q=qual292;qual292=function(n,E,c){const o=_q.apply(this,arguments);try{return addQ361(o,rows361(n,E==="t"?["qn","qt"]:["qn"]));}catch(e){console.warn("v361 night",e);return o;}};}
+{const _q=qual290;qual290=function(n,r,f,k,th){const o=_q.apply(this,arguments);if(!art288(n)||!o.L.length)return o;try{const ks=["q"];if(!f)ks.push("qs");if(k&&k!=="s")ks.push("qa");if(th==="Love"||th==="Heartbreak")ks.push("ql");const S=v290Fix().sg,l=S.filter(s=>s.a===n).pop();if(l&&res290(l.q)===0)ks.push("qc");return addQ361(o,rows361(n,ks),n,ks);}catch(e){console.warn("v361 song",e);return o;}};}
+{const _q=qual292;qual292=function(n,E,c){const o=_q.apply(this,arguments);try{{const ks=E==="t"?["qn","qt"]:["qn"];return addQ361(o,rows361(n,ks),n,ks);}}catch(e){console.warn("v361 night",e);return o;}};}
 {const _d=days290;days290=function(n,k,r){const d=_d.apply(this,arguments);return k==="co"?d:Math.max(7,Math.round(d*(1+fx361(n,"bt"))));};}
-{const _d=done290;done290=function(n,day){const A=art288(n),R=A&&A.rec,df=!!(R&&R.d346),S=_d.apply(this,arguments);try{if(S){let m=1;if(S.f)m*=(1+clamp(fx361(n,"tg")+fx361(n,"du"),-V361.cap,V361.cap))*rel361(n,S.f).m;if(df||S.ds)m*=1+fx361(n,"ds");if(has361(n,"hook")&&!S.br&&S.k==="s"&&res290(S.q)>=2&&frac(G.seed,"hk361",n,S.id)<V361.hook){m*=V361.hookx;S.hk=1;log("money",`🪝 “${S.t}” by ${n}: the hook sits, and nobody gets it out of their head.`);}if(m!==1)["w","w0","vt","nf"].forEach(f=>{if(S[f])S[f]=Math.round(S[f]*m);});if(S.f&&art288(S.f))add361(n,S.f,1);}}catch(e){console.warn("v361 record",e);}return S;};}
+{const _d=done290;done290=function(n,day){const A=art288(n),R=A&&A.rec,df=!!(R&&R.d346),S=_d.apply(this,arguments);try{if(S){let m=1;if(S.f)m*=(1+clamp(fx361(n,"tg")+fx361(n,"du"),-V361.cap,cap372()))*rel361(n,S.f).m;if(df||S.ds)m*=1+fx361(n,"ds");if(has361(n,"hook")&&!S.br&&S.k==="s"&&res290(S.q)>=2&&frac(G.seed,"hk361",n,S.id)<V361.hook){m*=V361.hookx;S.hk=1;log("money",`🪝 “${S.t}” by ${n}: the hook sits, and nobody gets it out of their head.`);}if(m!==1)["w","w0","vt","nf"].forEach(f=>{if(S[f])S[f]=Math.round(S[f]*m);});if(S.f&&art288(S.f))add361(n,S.f,1);}}catch(e){console.warn("v361 record",e);}return S;};}
 {const _b=brk291;brk291=function(n){const o=_b.apply(this,arguments);if(o.v&&has361(n,"hook")){const v=Math.round(V361.hook*100);o.L.push(["🪝 Hook Machine",v]);o.v+=v;}return o;};}
 {const _g=gain335;gain335=function(T,a){return _g.apply(this,arguments)*(1+fx361(a,"tr"));};}
 {const _g=grow317;grow317=function(n,A){const r=_g.apply(this,arguments),x=fx361(n,"nf");return x&&r>A.fp?Math.min(Math.max(A.fp,Math.round(ceil317(n))),Math.round(A.fp+(r-A.fp)*(1+x))):r;};}
 function led361(n,L){[["ra","ra"],["fc","fc"],["so","so"],["me","me"],["fi","vi"]].forEach(([a,k])=>{const x=fx361(n,k);if(x&&L[a])L[a]=Math.round(L[a]*(1+x));});}
 {const _p=payB293;payB293=function(A){const v=_p.apply(this,arguments),n=v&&nm361(A),x=n?fx361(n,"pa"):0;return x?Math.round(v*(1+x)/10)*10:v;};}
 {const _t=term291;term291=function(A,r,k,b,x){const o=_t.apply(this,arguments),n=nm361(A);if(n&&has361(n,"biz"))o.sh=clamp(o.sh+2,10,60);return o;};}
-{const _s=stop292;stop292=function(n,id,p,k,o){const r=_s.apply(this,arguments),v=vn292(id),A=art288(n);if(!A||!v)return r;const ha=1+fx361(n,"ha"),pp=Math.min(v.cap,Math.round(r.pp*ha)),y=r.pp?pp/r.pp:1,x=y*(1+clamp(fx361(n,"ti")+fx361(n,"tu")+(v.c===A.home?fx361(n,"hm"):0),-V361.cap,V361.cap)),i=Math.round(r.i*x),me=Math.round(r.me*y*(1+fx361(n,"me")));let c0=r.c0;if(!(o&&o.c0!=null)&&has361(n,"diva")){const F=lg292(A.fo,V290.fee),D=lg292(A.fo,V292.draw),a=V292.rent*Math.pow(v.cap/D,V292.rx),b=V292.crew+V292.road[zone292(n,v)];c0=Math.round(c0*(1+fx361(n,"ro")*b/(a+b)));}const co=c0+Math.round(i*V290.bk)+Math.round(me*V290.mk);return Object.assign(r,{pp,full:pp>=v.cap,pct:Math.max(1,Math.round(pp/v.cap*100)),i,me,c0,co,pr:i+me-co});};}
-const ev361=(n,E,c)=>{const A=art288(n);let x=0;if(["cl","re"].includes(E.id))x+=fx361(n,"cl");if(E.id==="xss"||E.st&&A&&c===A.home)x+=fx361(n,"st");if(["vs","mc"].includes(E.id))x+=fx361(n,"vi");if(["po","xpc","xtv","do"].includes(E.id))x+=fx361(n,"tk");if(E.z==="l")x+=fx361(n,"bg");if(["xoa","xgv"].includes(E.id))x+=fx361(n,"oa");return clamp(x,-V361.cap,V361.cap);};
+{const _s=stop292;stop292=function(n,id,p,k,o){const r=_s.apply(this,arguments),v=vn292(id),A=art288(n);if(!A||!v)return r;const ha=1+fx361(n,"ha"),pp=Math.min(v.cap,Math.round(r.pp*ha)),y=r.pp?pp/r.pp:1,x=y*(1+clamp(fx361(n,"ti")+fx361(n,"tu")+(v.c===A.home?fx361(n,"hm"):0),-V361.cap,cap372())),i=Math.round(r.i*x),me=Math.round(r.me*y*(1+fx361(n,"me")));let c0=r.c0;if(!(o&&o.c0!=null)&&fx361(n,"ro")){const F=lg292(A.fo,V290.fee),D=lg292(A.fo,V292.draw),a=V292.rent*Math.pow(v.cap/D,V292.rx),b=V292.crew+V292.road[zone292(n,v)];c0=Math.round(c0*(1+fx361(n,"ro")*b/(a+b)));}const co=c0+Math.round(i*V290.bk)+Math.round(me*V290.mk);return Object.assign(r,{pp,full:pp>=v.cap,pct:Math.max(1,Math.round(pp/v.cap*100)),i,me,c0,co,pr:i+me-co});};}
+const ev361=(n,E,c)=>{const A=art288(n);let x=0;if(["cl","re"].includes(E.id))x+=fx361(n,"cl");if(E.id==="xss"||E.st&&A&&c===A.home)x+=fx361(n,"st");if(["vs","mc"].includes(E.id))x+=fx361(n,"vi");if(["po","xpc","xtv","do"].includes(E.id))x+=fx361(n,"tk");if(E.z==="l")x+=fx361(n,"bg");if(["xoa","xgv"].includes(E.id))x+=fx361(n,"oa");return clamp(x,-V361.cap,cap372());};
 {const _m=money292;money292=function(n,E){const o=_m.apply(this,arguments),x=["cl","re"].includes(E.id)?fx361(n,"cl"):E.id==="xss"?fx361(n,"st"):0;if(!x||!(o.p>0))return o;const p=o.p*(1+x);return Object.assign({},o,{p,i:Math.round(o.c+p),at:k=>Math.round(p*V292.pro[k])});};}
 {const _r=run292;run292=function(n,b,day){const R=_r.apply(this,arguments);try{const E=R&&ev292(n,b.id),A=art288(n);if(E&&A){const x=ev361(n,E,b.c);let f=Math.round((R.f||0)*x);if(["po","xpc","xtv","do"].includes(E.id)&&has361(n,"loud")&&frac(G.seed,"lo361",n,day)<V361.wrong){f=-(R.f||0);rep288(-2,"Said too much: "+n);log("crew",`📢 ${n} said too much on the air. Nobody new follows.`);}if(f){R.f+=f;A.fo+=f;}}}catch(e){console.warn("v361 event",e);}return R;};}
 {const _p=play292;play292=function(n,s,day){const r=_p.apply(this,arguments);try{if(has361(n,"home"))addTrust32(n,-1);else if(has361(n,"road"))addTrust32(n,1);}catch(e){}return r;};}
@@ -61839,7 +61839,7 @@ function heal361(o){if(!o||typeof o!=="object")return;const ok=v=>typeof v==="nu
 	((o.v290||{}).sg||[]).forEach(s=>{["w","w0","pl","m","vt","nf","vd"].forEach(k=>{if(k in s&&!ok(s[k]))s[k]=0;});});if(o.mstat&&"mus288" in o.mstat&&!ok(o.mstat.mus288))o.mstat.mus288=0;}
 {const _u=upgrade;upgrade=function(o){try{heal361(o);}catch(e){console.warn("v361 heal",e);}const x=_u.apply(this,arguments)||o;try{heal361(x);}catch(e){}return x;};}
 const U361={n:"",p:"",b:""},BORN361={studio:["🎙️","studio",["perf","onet","wolf","pen","art","heart"],["pitch","quick","hook"],["neg","chm"]],stage:["🎤","stage",["stage","road","home","block","diva","party","night"],["show","sold","lung","close"],["itm","str"]],television:["📺","television",["cam","loud","biz","clean"],["tv","jury","boss"],["cha","neg"]],socials:["📱","socials",["online","trend","fan","keep"],["viral","army"],["hak","cha"]]};
-const born361=n=>{const s=sk32(n)||{};return Object.keys(BORN361).map(k=>{const X=BORN361[k];return [k,X[2].filter(t=>has361(n,t)).length*4+X[3].filter(t=>has361(n,t)).length*3+(s[X[4][0]]||0)+(s[X[4][1]]||0)*.5+frac(G.seed,"bn361",n,k)];}).sort((a,b)=>b[1]-a[1])[0][0];};
+const born361=n=>{const s=sk32(n)||{};const v=k=>FX372.off?s[k]||0:sk372(n,k);return Object.keys(BORN361).map(k=>{const X=FX372.off?BORN361[k]:[...BORN361[k].slice(0,4),NR372[k]];return [k,X[2].filter(t=>has361(n,t)).length*4+X[3].filter(t=>has361(n,t)).length*3+v(X[4][0])+v(X[4][1])*.5+frac(G.seed,"bn361",n,k)];}).sort((a,b)=>b[1]-a[1])[0][0];};
 const need361=n=>Math.max(1,(has361(n,"clean")?3:has361(n,"party")?7:5)-(has361(n,"lung")?2:0));
 const fresh361=n=>{const k=mk362(ev288()),o=off362(n,k),need=need361(n);return {off:o,need,ok:o>=need&&!low362(n)};};
 const cal361=n=>cal362(n);
@@ -61853,7 +61853,7 @@ function pan361(n){const k=U361.p;if(!k)return "";const [a,id]=k.split(":"),hd=(
 	if(a==="t"){const t=T361[id],l=(tra361(n).find(x=>x[0]===id)||[0,1])[1],W=t[4]&&T361[t[4]],Q=LIKE361.filter(p=>p.includes(id)).map(p=>T361[p[0]===id?p[1]:p[0]]),R=arts288().filter(x=>x!==n&&!dead288(x)).map(x=>{const J=tra361(x).map(y=>y[0]);return [x,J.includes(id)?["The same trait","g"]:t[4]&&J.includes(t[4])?["The opposite","r"]:Q.some(q=>J.includes(q[0]))?["Likes it","g"]:["–","mu"]];}).sort((p,q)=>(p[1][1]==="mu")-(q[1][1]==="mu")).slice(0,6);
 		return hd(`${t[1]} ${t[2].toUpperCase()} ${["I","II","III"][l-1]}`)+`<div class="ef361">${TX361(t[3],V361.mul[l-1]).concat(t[6]||[]).map(x=>`<span>${x}</span>`).join("")}</div><div class="tw361"><div><u>CLASHES WITH</u><p class="r">${W?W[1]+" "+W[2]:"–"}</p></div><div><u>LIKES</u><p class="g">${Q.map(q=>q[1]+" "+q[2]).join(" · ")||"–"}</p></div></div><h4>ON OUR LABEL</h4>${R.length?`<div class="tb361"><div class="hd"><u>ARTIST</u><u>THIS TRAIT</u><u>TOGETHER</u></div>${R.map(([x,y])=>{const r=rel361(n,x);return `<div>${face361(x)}<span class="${y[1]}">${y[0]}</span><span class="wd361 ${r.c}">${r.t}</span></div>`;}).join("")}</div>`:`<p class="no361">Nobody else yet</p>`}`;}
 	if(a==="b"){const b=B361[id];return hd(`${b[1]} ${b[2].toUpperCase()}`)+`<div class="ef361">${TX361(b[3],1).concat(b[6]||[]).map(x=>`<span>${x}</span>`).join("")}</div>`;}
-	if(a==="c"){const L=boo361(n),s=U361.s,b=s&&B361[s];return hd(`CHOOSE BOOST ${+id+1}`,b?`<span class="ef361 one">${sayB361(s)}</span><button class="btn gold" data-ok361="${esc(n)}|${id}|${s}">✔ ${b[2].toUpperCase()}</button>`:"")+`<div class="gr361">${BOO361.map(x=>{const h=L.includes(x[0]),o=can361(n,x[0]),K=SK32.find(q=>q[0]===x[4]);return `<button class="bx361 ${h?"has":o?"ok":"no"}${s===x[0]?" sel":""}" data-c361="${x[0]}" aria-pressed="${s===x[0]}" data-tip="${esc(x[2]+"\n"+sayB361(x[0])+(h||o?"":"\n"+K[2]+" is "+skB361(n,x[0])+" now"))}"><i>${x[1]}</i><b>${x[2]}</b><small>${h?"has it":`${K[2]} ${x[5]}`}</small></button>`;}).join("")}</div>`;}
+	if(a==="c"){const L=boo361(n),s=U361.s,b=s&&B361[s];return hd(`CHOOSE BOOST ${+id+1}`,b?`<span class="ef361 one">${sayB361(s)}</span><button class="btn gold" data-ok361="${esc(n)}|${id}|${s}">✔ ${b[2].toUpperCase()}</button>`:"")+`<div class="gr361">${BOO361.map(x=>{const h=L.includes(x[0]),o=can361(n,x[0]),K=kn372(x[0]);return `<button class="bx361 ${h?"has":o?"ok":"no"}${s===x[0]?" sel":""}" data-c361="${x[0]}" aria-pressed="${s===x[0]}" data-tip="${esc(x[2]+"\n"+sayB361(x[0])+(h||o?"":"\n"+K[2]+" is "+skB361(n,x[0])+" now"))}"><i>${x[1]}</i><b>${x[2]}</b><small>${h?"has it":`${K[2]} ${x[5]}`}</small></button>`;}).join("")}</div>`;}
 	if(a==="m"){const A=art288(n),S=short288(A),P=((G.v296||{}).pr||{})[n]||[],W=[];if(!A.man)W.push(["No manager","man"]);if(S.mkt)W.push([S.mkt===1?"A Marketing Expert short":S.mkt+" Marketing Experts short","mkt"]);if(S.bg)W.push([S.bg===1?"A guard short":S.bg+" guards short","bg"]);if((A.sp||[]).includes("tired")||!fresh361(n).ok)W.push(["Tired","cal"]);if((A.sp||[]).includes("scan"))W.push(["A scandal this month",""]);if(ev288()-Math.max(A.lr||0,A.d)>200&&!A.rec)W.push(["No record for a long time","rec"]);
 		return hd(`🙂 MOOD ${mood288(n)}`,`<button class="btn" data-mu288="tal|${esc(n)}">🎵 TALENT</button>`)+`<h4>WHAT IS WRONG</h4>${W.length?`<div class="tb361 two">${W.map(([t,g])=>`<div><b class="r">${t}</b>${g?g==="cal"?`<button class="btn gold" data-cal361="${esc(n)}">📅 CALENDAR</button>`:`<button class="btn gold" data-mu288="tal|${esc(n)}">SOLVE IT</button>`:"<span></span>"}</div>`).join("")}</div>`:`<p class="no361 g">Nothing</p>`}<h4>PROMISES</h4>${P.length?`<div class="tb361"><div class="hd"><u>PROMISE</u><u>UNTIL</u><u>STATE</u></div>${P.map(x=>{const o=x.s===1,q=x.s===2,m=!x.s&&met296(n,x);return `<div><b>${esc(nm296(x))}</b><span>${fmtDate(x.till,1)}</span><span class="wd361 ${o||m?"g":q?"r":"y"}">${o?"KEPT":q?"BROKEN":m?"DONE":"OPEN"}</span></div>`;}).join("")}</div>`:`<p class="no361">None</p>`}`;}
 	return "";}
@@ -61876,7 +61876,7 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 	if(D.x361){open361(n,"");return;}if(D.t361){open361(n,"t:"+D.t361);return;}
 	if(D.r361){if(!art288(n)){if(D.r361!=="p")rel49o(n);return;}if(D.r361==="m")open361(n,"m:1");else if(D.r361==="p")cal361(n);else rel49o(n);return;}
 	if(D.b361!=null){const i=+D.b361,L=boo361(n);if(L[i])open361(n,"b:"+L[i]);else if(art288(n)&&i<slots361(rk291(art288(n)))){const f=free361(n);open361(n,"c:"+(f>=0?f:i));}else toast(t.dataset.tip||"");return;}
-	if(D.c361){const id=D.c361;if(boo361(n).includes(id))return;if(!can361(n,id)){const b=B361[id];toast(`${b[2]} needs ${SK32.find(q=>q[0]===b[4])[2]} ${b[5]}.`);return;}U361.s=U361.s===id?"":id;const g=$("#modal .pop.pf49 .pg49");if(g)draw361(n,g);return;}
+	if(D.c361){const id=D.c361;if(boo361(n).includes(id))return;if(!can361(n,id)){const b=B361[id];toast(`${b[2]} needs ${kn372(id)[2]} ${b[5]}.`+(FX372.off?"":" Vocal training gives stars, and stars make the skills grow."));if(!FX372.off&&art288(n))cal362(n,{k:"tr"});return;}U361.s=U361.s===id?"":id;const g=$("#modal .pop.pf49 .pg49");if(g)draw361(n,g);return;}
 	if(D.ok361){const [x,i,id]=D.ok361.split("|");if(put361(x,+i,id)){U361.b=x+"|"+i;U361.p="";U361.s="";const g=$("#modal .pop.pf49 .pg49");if(g)draw361(x,g);setTimeout(()=>{U361.b="";},900);}}});
 function rel49o(n){const b=$('#modal .pop.pf49 [data-t49="rel"]');if(b){open361(n,"");b.click();}}
 /* ===================== end v361 ===================== */
@@ -62088,7 +62088,7 @@ function flush363(day){const V=v363Fix(),q=V.q,i=sum363(q.i),o=sum363(q.o),L={},
 {const _m=month347;month347=function(day){try{flush363(day);H35.forEach(H=>{if(on347(H.id)){const R=(v363Fix().m[H.id]||{})[mk36(day-1)];mon347[H.id]=R?R.p:0;}});}catch(e){console.warn("v363 month",e);}const r=_m.apply(this,arguments);try{if(!on347("vcn")){const e=net347("estate"),p=prj347();if(e.n&&(e.rev||e.cost))rec363("vcn","estate",e.rev,e.cost);if(p)rec363("vcn","proj",p,0);}H35.forEach(H=>{if(on347(H.id))row363(H.id,mk36(day-1));const M=v363Fix().m[H.id],R=M&&M[mk36(day-1)];if(R&&on347(H.id)){R.e=pot347(H.id);mon347[H.id]=R.p;if(!M[mk36(day)])M[mk36(day)]={p:0,L:{},X:{},s:R.e};}});v363Fix().c=mk36(day-1);}catch(e){console.warn("v363 close",e);}return r;};}
 
 {const _d=deal72;deal72=function(D,b){try{if(D&&!D.pot&&!MAPWIN&&b&&b.matches&&on347("snr")&&pot347("snr")>0&&b.matches(DM363))D=Object.assign({},D,{pot:"snr",mus363:1});}catch(e){}return _d.call(this,D,b);};}
-const DM363="[data-hi288],.sc288 #sg288,.co288 #cs288,.as288 [data-an288],.re290 #go290,.co288 [data-rv291],.hi291 [data-an291],.pu291 [data-an291],.aw291 [data-id291],.to292 #tg292,.sl293p [data-sl293],.lb287p [data-v293^=blab],.sg296 #go296,.so290 [data-pu317],.sy319 [data-st319],.ai318 #pok362";
+const DM363="[data-hi288],.sc288 #sg288,.co288 #cs288,.as288 [data-an288],.re290 #go290,.co288 [data-rv291],.hi291 [data-an291],.pu291 [data-an291],.aw291 [data-id291],.to292 #tg292,.sl293p [data-sl293],.lb287p [data-v293^=blab],.sg296 #go296,.so290 [data-pu317],.sy319 [data-st319],.ai318 #pok362,.jb372 [data-do372],.jb372 [data-hi288]";
 {const _o=dealOk72;dealOk72=function(){const P=PUT347;if(!P||!G||MAPWIN)return _o.apply(this,arguments);const hid=P.hid,m=P.D&&P.D.mus363,V=v363Fix(),a=pot347(hid),q0=Object.assign({},V.q.o),S=v347Fix().sp[hid],n0=S?S.length:0,r=_o.apply(this,arguments);try{const used=a-pot347(hid),t="🏗️ "+String(P.D.title).slice(0,40);if(used>0){let u=0;if(m){Object.keys(V.q.o).forEach(k=>{const d=Math.min(V.q.o[k]-(q0[k]||0),used-u);if(d>0){V.q.o[k]-=d;u+=d;rec363(hid,k==="tour"?"talent|trs":"mus|"+k,0,d);}});const Q=q347(hid);if(u){Q.p-=u;mon347[hid]=(mon347[hid]||0)-u;Q.o[t]=(Q.o[t]||0)-u;if(Q.o[t]<=0)delete Q.o[t];Q.o["🎤 The artists"]=(Q.o["🎤 The artists"]||0)+u;}const s=v347Fix().sp[hid];if(s&&s.length>n0)s.length=n0;}if(used>u)mv363(hid,m?"🎵 "+String(P.D.title).slice(0,40):t,u-used);}}catch(e){console.warn("v363 deal",e);}return r;};}
 {const _l=left347;left347=function(hid){return _l.apply(this,arguments)+(hid==="snr"?avg363():0);};}
 function avg363(){const M=v363Fix().m.snr||{},K=Object.keys(M).map(Number).filter(k=>k<=mk363()&&M[k].e!=null).sort((a,b)=>b-a).slice(0,3);return K.length?Math.round(K.reduce((s,k)=>s+Object.entries(M[k].L).filter(x=>x[0].startsWith("mus|")||x[0]==="talent|trs").reduce((t,x)=>t+x[1][0]-x[1][1],0),0)/K.length):0;}
@@ -62329,7 +62329,7 @@ F287=null;RG118=null;
 {const _t=ties287;ties287=function(F){if(F.an||!F.c366)return _t(F);const P=_t(F);return F.an=P.concat(_t({city:F.c366,list:F.list}));};}
 function v366Fix(){const V=G.v366||(G.v366={});["dc","lo"].forEach(k=>{if(!V[k])V[k]={};});if(!V.m&&G.v288){V.m=1;arts288().forEach(a=>{const A=art288(a);if(A.mkt.length<=V366.max)return;const v=n=>star288(n,"mkt")*(same335(n,a)?V335.genre:1),L=A.mkt.slice().sort((x,y)=>v(y)-v(x)),out=L.slice(V366.max);A.mkt=L.slice(0,V366.max);all335().forEach(({T})=>{if(out.includes(T.mkt)){T.a=T.a.filter(z=>z!==a);if(T.j)delete T.j[a];}});out.filter(n=>!lead335(n)&&!roleOf288(n)).forEach(n=>{const o=studios335().find(o=>has335(o,"mkt")&&list335(o.id,"mkt").length<room335(o)[0]);if(o)new335(o,"mkt").mkt=n;});log("crew",`📣 Two Marketing Experts for ${a} now: ${A.mkt.map(short22).join(" and ")}. ${out.map(short22).join(", ")} ${out.length>1?"are":"is"} free for others.`);});}return V;}
 const dir366=n=>{const p=mu287(n);return p&&p.dr||null;},dc366=n=>v366Fix().dc[n]||null,lo366=n=>clamp(((dir366(n)||{}).lo||50)+(v366Fix().lo[n]||0),0,100),yrs366=n=>{const p=mu287(n);return p&&p.dr?Math.max(1,Math.min(p.dr.y,(p.age||30)-19)):0;},base366=n=>V335.pay[star288(n,"dir")-1];
-const wage366=n=>{const c=dc366(n);return c?Math.max(c.p,base366(n)):base366(n);},wg335=T=>T.voc?wage335(T.voc):T.dir?wage366(T.dir):0;
+const wage366=n=>{const c=dc366(n),b=Math.round(base366(n)*xw372(n)/10)*10;return c?Math.max(c.p,b):b;},wg335=T=>T.voc?wage335(T.voc):T.dir?wage366(T.dir):0;
 function deal366(n){const D=v366Fix().dc;if(!D[n]&&dir366(n))D[n]={s:ev288(),e:ev288()+V366.ct.d,p:base366(n),fr:0};}
 const say366=n=>{const K=V366.ct,l=lo366(n);return Math.min(.95,(K.t[0]-K.t[1]*l/100)*(star288(n,"dir")>=4?K.hi:1));};
 function day366(day){const V=v366Fix(),K=V366.ct;Object.keys(V.dc).forEach(n=>{const L=lead335(n),c=V.dc[n];if(!L||L.T.k!=="dir"){delete V.dc[n];return;}
@@ -62365,7 +62365,7 @@ const full366=(o,k,a)=>!list335(o.id,k).some(T=>T.a.includes(a))&&sing335(o,k)>=
 const pickS366=(a,k,old)=>{const K=SEAT288[k];return {id:"mu288:t366:"+k+":"+hstr(a)+(old?":o":""),ic:K.ic,title:K.n+" for "+esc(short22(a)),sub:"",role:K.role,nj99:1,mu288:k,for288:a,t366:1,old366:old||"",put:n=>seatA366(a,k,n,old),after:()=>{renderAll();back335();},back:()=>back335()};};
 function pick366(a,k,old){if(!art288(a))return null;return seat98(pickS366(a,k,old),"mus");}
 function cands366(S){const k=S.mu288,a=S.for288,A=art288(a),t=V288.time[rk291(A)-1],N=seats288(A,k);return pool335(k).filter(p=>!away288(p.n)&&!N.includes(p.n)&&!art288(p.n)&&(k!=="mkt"||N.length<V366.max||S.old366)).map(p=>{const n=p.n,s=star288(n,k),r=roleOf288(n),L=lead335(n),u=used288(n,k),c=cap288(n,k),bad=r&&r.k!==k||L&&L.T.k!==k,o=L&&own335(L.h),W=for366(k,n),f=bad||u+t>c||o&&!!noJoin335(L.T,o,a);
-	return {n,st:s,fit:Math.min(100,s*16+(same335(n,a)?20:0)),loy:k==="dir"?lo366(n):mood288(n),c:f?"o":"g",why:"★".repeat(s)+" · "+gen335(n).slice(0,2).map(g=>SH287[g]).join(", ")+" · ⏳ "+u+" / "+c+(W.length?" · "+W.slice(0,2).map(short22).join(", "):"")+(k==="mkt"&&o?" · 📍 "+nm29(o)+" "+list335(o.id,k).length+" / "+room335(o)[0]:""),u:W.length?u/c:.5,w:f?1:0,own:W.length||L?1:0};}).sort((x,y)=>x.w-y.w||y.own-x.own||y.fit-x.fit||(home131(y.n)==="Los Angeles")-(home131(x.n)==="Los Angeles")||x.n.localeCompare(y.n));}
+	const Rl=CREW372.has(tr372(n))?rel372(n,a):null;return {n,st:s,fit:clamp(s*16+(same335(n,a)?20:0)+(Rl?Rl.w*10:0),0,100),loy:k==="dir"?lo366(n):mood288(n),c:f?"o":"g",why:"★".repeat(s)+(Rl&&Rl.w?" · "+Rl.t:"")+" · "+gen335(n).slice(0,2).map(g=>SH287[g]).join(", ")+" · ⏳ "+u+" / "+c+(W.length?" · "+W.slice(0,2).map(short22).join(", "):"")+(k==="mkt"&&o?" · 📍 "+nm29(o)+" "+list335(o.id,k).length+" / "+room335(o)[0]:""),u:W.length?u/c:.5,w:f?1:0,own:W.length||L?1:0};}).sort((x,y)=>x.w-y.w||y.own-x.own||y.fit-x.fit||(home131(y.n)==="Los Angeles")-(home131(x.n)==="Los Angeles")||x.n.localeCompare(y.n));}
 function room366(a,k,n,old){const S=studios335().filter(o=>has335(o,k)),sp=k==="mkt"?"atel":"sound",f=fly131(n,{id:"mu288"}),R=S.flatMap(o=>list335(o.id,k).map(T=>`<tr><td>${who329(T[k])}</td><td>${T[k]?st288(star288(T[k],k)):"—"}</td><td>${esc(nm29(o))}</td><td>${T.a.length?T.a.map(x=>who329(x)).join(", "):"—"}</td><td class="r"><button class="btn62 g" ${f?`data-fl335="${esc(n)}"`:""} data-t335="puta|${esc(a)}|${k}|${esc(n)}|${esc(old||"")}|${o.id}|${T.id}">TAKES OVER</button></td></tr>`));
 	pv335("sw335",{ic:"🏗️",title:(S.length?"No room for ":"No studio for ")+esc(short22(n))},(R.length?tab335("THE ROOMS WE HAVE",[SEAT288[k].n.toUpperCase()+" NOW","STARS","STUDIO","ARTISTS"],R):"")+`<div class="em329"><b>${esc(bn238(sp))}</b><button class="buy g" id="bs366">🏗️ BUY ${S.length?"ANOTHER":"ONE"}</button></div>`);$("#bs366").onclick=()=>buy35(sp);}
 function who366(k,n){const L=for366(k,n),x=tm366(k,n),K=SEAT288[k],R=[];if(x)studios335().filter(o=>has335(o,k)).forEach(o=>{const Q=list335(o.id,k);Q.forEach(T=>{if(T===x.T)return;const m=T[k];R.push(`<tr><td>${who329(m)}</td><td>${m?st288(star288(m,k)):"—"}</td><td>${m?gen335(m).map(g=>esc(SH287[g])).join(", "):"—"}</td><td>${esc(nm29(o))}</td><td>${T.a.length?T.a.map(a=>who329(a)).join(", "):"—"}</td><td class="r">${do335(m?"⇄ SWITCH":"MOVE HERE","lsw|"+x.h+"|"+x.T.id+"|"+T.id+"|"+k)}</td></tr>`);});if(Q.length<room335(o)[0])R.push(`<tr><td class="no329">—</td><td>—</td><td>—</td><td>${esc(nm29(o))}</td><td>—</td><td class="r">${do335("MOVE HERE","lsw|"+x.h+"|"+x.T.id+"|new:"+o.id+"|"+k)}</td></tr>`);});
@@ -62377,7 +62377,7 @@ function best366(){sync335();const was=JSON.stringify(arts288().map(n=>{const A=
 		if(k==="mkt"){go(P.filter(a=>need(a)>0));go(P.filter(a=>need(a)>1));go(P.filter(a=>!plan[a].length));go(P.filter(a=>plan[a].length<V366.max));}else go(P);if(P.reduce((s,a)=>s+plan[a].length,0)<n0)return;
 		P.forEach(a=>seats288(art288(a),k).slice().forEach(n=>{if(!plan[a].includes(n))off366(a,k,n);}));P.forEach(a=>plan[a].forEach(n=>{if(seats288(art288(a),k).includes(n))return;const x=k==="prod"||k==="man"?null:lead335(n);if(x)join335(x.T,own335(x.h),a,1);else put288(a,k,n);}));if(cnt()<n0)bk();});
 	sync335();return JSON.stringify(arts288().map(n=>{const A=art288(n);return [A.man,A.prod,A.voc,A.dir||"",A.mkt.slice().sort()];}))!==was?1:0;}
-function card366(a,k,n){const K=LB366[k];if(!n)return `<button class="tc366 no" data-t335="pick|${esc(a)}|${k}|"><b>＋</b><span>${K[1]}</span></button>`;const u=used288(n,k),c=cap288(n,k),x=k==="mkt"?tm366(k,n):null,o=x&&own335(x.h),g=gen335(n)[0],T=k==="mkt"||k==="voc"?(x||team335(a,k)||{}).T:null,ad=k==="man"?V290.man[star288(n,"man")-1]+"% of the profit":k==="voc"&&T?"+"+gain335(T,a).toFixed(2)+" talent a month":k==="mkt"?"+"+pop335(a,n)+"% popularity":k==="dir"?SG366[dir366(n).s][1]+": "+SG366[dir366(n).s][2]:"";
+function card366(a,k,n){const K=LB366[k];if(!n)return `<button class="tc366 no" data-t335="pick|${esc(a)}|${k}|"><b>＋</b><span>${K[1]}</span></button>`;const u=used288(n,k),c=cap288(n,k),x=k==="mkt"?tm366(k,n):null,o=x&&own335(x.h),g=gen335(n)[0],T=k==="mkt"||k==="voc"?(x||team335(a,k)||{}).T:null,ad=k==="man"?man372(n)+"% of the profit":k==="voc"&&T?"+"+gain335(T,a).toFixed(2)+" talent a month":k==="mkt"?"+"+pop335(a,n)+"% popularity":k==="dir"?SG366[dir366(n).s][1]+": "+SG366[dir366(n).s][2]:"";
 	return `<div class="tc366"><button class="btn62 sw366" data-t335="pick|${esc(a)}|${k}|${esc(n)}" data-tip="Somebody else for ${esc(short22(a))}" aria-label="Somebody else">⇄</button><span class="fc366" data-p24="${esc(n)}">${face75(n)}</span><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b><span class="sr366" data-tip="${esc(ad)}">${st288(star288(n,k))} <em class="${same335(n,a)?"g364":""}">${g?esc(SH287[g]):""}</em></span><span class="tb366 ${u>c||u===c?"fu":""}"><u data-tip="Time: a bigger artist takes more."><i style="transform:scaleX(${clamp(u/c,0,1)})"></i></u><b>${u>c?"FULL ":""}${u} / ${c}</b><button data-t335="who|${k}|${esc(n)}" data-tip="The artists of ${esc(short22(n))}">👥 ${for366(k,n).length}</button></span>${k==="mkt"?o?`<span class="lc366">📍 ${esc(nm29(o))}</span>`:`<button class="lc366 no" data-t335="hire|mkt|${esc(n)}">🏗️ NO BUILDING</button>`:""}</div>`;}
 const teamP335=stack32(h=>{BK335="";RT366=null;v366Fix();first335();sync335();const U=U366,S=studios335().filter(o=>o.spec==="sound"),o=S.find(x=>x.id===h);U.h=o?o.id:"";const in366=a=>["man","voc","dir"].some(k=>(team335(a,k)||{}).h===U.h),L=arts288().filter(a=>!o||in366(a)).sort((a,b)=>art288(b).fo-art288(a).fo),mx=(o?[o]:S).reduce((s,x)=>s+room335(x)[1],0),ok=arts288().filter(a=>(!o||in366(a))&&have366(a)>=need366(a)).length;
 	if(!L.includes(U.a))U.a=L[0]||"";const pg=Math.max(1,Math.ceil(L.length/V366.page)),at=L.indexOf(U.a);if(U.go!==U.a){U.go=U.a;U.p=Math.max(0,Math.floor(at/V366.page));}U.p=clamp(U.p,0,pg-1);const a=U.a,A=art288(a),nd=(k,n,c)=>`<div class="nd366 ${c}"><span class="tl366">${LB366[k][1]}</span>${card366(a,k,n)}</div>`,ln=(d,c)=>`<svg class="ln366 ${c}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -62599,15 +62599,15 @@ const dum369=l=>(Object.values(BRN293).find(b=>b.l===l)||{}).n;
 function brs369(n){const A=art288(n),r=lvl369(n),L=[];MK293.forEach(m=>m.b.forEach(b=>{if(b.l<=r)L.push({id:"b:"+b.n,ic:m.ic,n:b.n,v:payB293(A,{b:b.n})});}));if(r>=5){const V={};list350(ev288()).forEach(x=>{const p=x.no,l=p>250?5:p>100?6:7;if(x.us||p>500||l>r)return;if(V[l]==null)V[l]=payB293(A,{b:dum369(l)});L.push({id:"c:"+x.id,ic:"📈",n:x.n,v:V[l],no:p});});}return L.filter(x=>x.v>0).sort((a,b)=>b.v-a.v||(a.n<b.n?-1:1));}
 const cost369=(b,sg)=>BU369[b][1]*(sg==="nb"&&BU369[b][1]<=5000?.5:1);
 function eff369(n){const R=rec369(n),A=art288(n);if(!R)return null;const F=R.vf||{c:[]},dr=drc369(n),D=dir366(dr),sg=D?D.s:"",fr=dr&&(dc366(dr)||{}).fr?1:0,c=dr?draw369(n,fr?[]:F.c):F.c.slice(),S=sets369(),O=outs369(n),have=clean()+G.dirty;
-	let bu=F.bu;if(bu==null){bu=SUIT369[lvl369(n)-1];if(sg==="nb"&&bu<2)bu=1;while(bu>0&&cost369(bu,sg)*(1+V369.fee)>have*V369.bud)bu--;}const bg=cost369(bu,sg),pay=x=>!x.c||x.c<=bg*.1,set=F.set!=null?S.find(x=>x.id===F.set)||null:S.filter(pay).sort((a,b)=>b.p-a.p||a.c-b.c)[0]||null,Q=O.filter(x=>x.k!=="oth"&&pay(x)).sort((a,b)=>b.p-a.p||a.c-b.c),out=F.out!=null?O.find(x=>x.id===F.out)||null:Q.length?Q.filter(x=>x.p===Q[0].p)[Math.floor(frac(G.seed,"ou369",n,R.d)*Q.filter(x=>x.p===Q[0].p).length)]:null;
+	let bu=F.bu;if(bu==null){bu=SUIT369[lvl369(n)-1];if(sg==="nb"&&bu<2)bu=1;while(bu>0&&cost369(bu,sg)*(1+V369.fee)>have*V369.bud)bu--;}const bg=Math.round(cost369(bu,sg)*(1+(team372(n,dr).vb||0))/50)*50,pay=x=>!x.c||x.c<=bg*.1,set=F.set!=null?S.find(x=>x.id===F.set)||null:S.filter(pay).sort((a,b)=>b.p-a.p||a.c-b.c)[0]||null,Q=O.filter(x=>x.k!=="oth"&&pay(x)).sort((a,b)=>b.p-a.p||a.c-b.c),out=F.out!=null?O.find(x=>x.id===F.out)||null:Q.length?Q.filter(x=>x.p===Q[0].p)[Math.floor(frac(G.seed,"ou369",n,R.d)*Q.filter(x=>x.p===Q[0].p).length)]:null;
 	const B=brs369(n),m=max369(n),br=(F.br||(B[0]?[B[0].id]:[])).map(i=>B.find(b=>b.id===i)).filter(Boolean).slice(0,m),ask=F.ask&&out&&V369.ask[out.z]?V369.ask[out.z]:0,cost=Math.round(bg+(set?set.c:0)+(out?out.c+ask:0)),fee=dr?Math.round(cost*V369.fee):0,bill=cost+fee,bp=Math.min(Math.round(bill*V369.cap),br.reduce((s,b)=>s+b.v,0)),cv=c.includes(F.cv)?F.cv:c.length?deck369(n).cv(c):"";
 	return {R,A,F,dr,sg,fr,c,cv,best:c.length?deck369(n).cv(c):"",fit:c.length===3?deck369(n).fit(c):0,bu,set,out,ask,B,m,br,pp:F.pp||0,cost,fee,bill,bp,rest:bill-bp,days:days369(n,bu,sg)};}
 function days369(n,bu,sg){if(bu==null){const E=eff369(n);return E?E.days:1;}return Math.max(1,DAY369[bu]-(sg==="ot"?1:0));}
 const edit369=dr=>Math.max(V369.edit[2],V369.edit[0]-V369.edit[1]*(dr?star288(dr,"dir"):0));
 function score369(n,E,o){o=o||{};const A=E.A,d=E.dr,D=dir366(d),L=[],add=(t,v,m)=>L.push([t,Math.round(v),m||0]),g=E.g||A.gn,th=E.th||E.R&&E.R.th||"",f=E.f!=null?E.f:E.R&&E.R.f||"";if(d)add("Director "+"★".repeat(star288(d,"dir")),V369.star*star288(d,"dir"),40);if(D)add("Genre of the director",((mu287(d)||{}).gs||[]).includes(g)?V369.gen[0]:D.nr===g?V369.gen[1]:0,8);add("Storyboard",E.fit/V369.sb,25);add("Budget",BU369[E.bu][2]*(E.sg==="fs"?V369.sig[2]:1),15);add("Sets and places",Math.min(5,Math.max(E.set?E.set.p:0,E.out?E.out.p:0)+(E.set&&E.out?1:0)),5);
 	const m=mood288(n),M=V369.mood;add("Mood and traits",Math.min(5,(m>=M[2]?M[3]:m>=M[0]?M[1]:0)+(has361(n,"cam")?V369.cam:0)),5);if(E.sg==="df"&&["Party","Dance"].includes(th)||E.sg==="sb"&&["Love","Heartbreak"].includes(th))add(SG366[E.sg][0]+" "+SG366[E.sg][1],V369.sig[1]);if((E.sg==="sl"||E.sg==="gh")&&E.out)add(SG366[E.sg][0]+" "+SG366[E.sg][1],4);
-	if(E.br.length>1)add("More than one brand",-V369.br*(E.br.length-1));if(f){const w=rel361(n,f).w;if(w)add(w>0?"Friends in the video":"Beef in the video",w*V369.two);}if(o.ev!=null)add("The day on the set",o.ev);const sc=clamp(L.reduce((s,x)=>s+x[1],0),1,100),b=V369.band.filter(x=>sc>=x).length;return {L,sc,b,vir:b>=2?V369.vir[0]+Math.round((sc-V369.band[1])/V369.vir[1]):0};}
-function see369(n,E,S){const A=E.A,R=E.R,lv=lv290(A.fo),r=rooms290().find(x=>x.id===R.at),q=r?qual290(n,r,R.f,"s",R.th).q:50,b=res290(q),g=R.f?gfo290(R.f):0,gx=g?Math.min(8,.35*base290(g)/Math.max(1,base290(A.fo))):0,slow=lv+1>=V290.cap[clamp(Math.round(A.st),1,5)-1]?1/3:1,Z=R.th?kind325(n,R.th):"",k=V369.vw[S.b]*V369.teas[0]*(E.cv&&E.cv===E.best?V369.cov:1),v0=A.fo*V290.reach[lv]*V290.vw[b]*slow*(1+gx/2),vt=v0*k,sh=R.f&&!art288(R.f)&&R.sp?R.sp/100:1,wk=base290(A.fo)/4.35*V290.res[b]*(1+gx),life=wk/(1-dec290(q,"s"))*V290.rate*(1+V290.rec+V290.rad)*V369.up[S.b]*sh;
+	if(E.br.length>1)add("More than one brand",-V369.br*(E.br.length-1));if(f){const w=rel361(n,f).w;if(w)add(w>0?"Friends in the video":"Beef in the video",w*V369.two);}{const v=team372(n,d).vs;if(v)add("The team",v,V372.vs);}if(o.ev!=null)add("The day on the set",o.ev);const sc=clamp(L.reduce((s,x)=>s+x[1],0),1,100),b=V369.band.filter(x=>sc>=x).length;return {L,sc,b,vir:b>=2?V369.vir[0]+Math.round((sc-V369.band[1])/V369.vir[1]):0};}
+function see369(n,E,S){const A=E.A,R=E.R,lv=lv290(A.fo),r=rooms290().find(x=>x.id===R.at),q=r?qual290(n,r,R.f,"s",R.th).q:50,b=res290(q),g=R.f?gfo290(R.f):0,gx=g?Math.min(8,.35*base290(g)/Math.max(1,base290(A.fo))):0,slow=lv+1>=V290.cap[clamp(Math.round(A.st),1,5)-1]?1/3:1,Z=R.th?kind325(n,R.th):"",k=V369.vw[S.b]*V369.teas[0]*(E.cv&&E.cv===E.best?V369.cov:1)*(1+(team372(n,E.dr).vv||0)),v0=A.fo*V290.reach[lv]*V290.vw[b]*slow*(1+gx/2),vt=v0*k,sh=R.f&&!art288(R.f)&&R.sp?R.sp/100:1,wk=base290(A.fo)/4.35*V290.res[b]*(1+gx),life=wk/(1-dec290(q,"s"))*V290.rate*(1+V290.rec+V290.rad)*V369.up[S.b]*sh;
 	return {vw:Math.round(vt),nf:Math.round(vt*V290.nf[b]*(Z?V325.nf[Z]:1)),vm:Math.round(vt*RATE369*sh),sg:Math.round(life)};}
 function lim369(n){const A=art288(n),s=(k,L)=>L.reduce((a,x)=>a+(x?star288(x,k):0),0);return V369.safe[0]+V369.safe[1]*(s("man",[A.man])+s("mkt",A.mkt.slice(0,1))+s("dir",[drc369(n)]));}
 function safe369(n,c){const l=lim369(n);let k=V369.safe[2];while(k>0&&risk300("serv",c*k/100,k/100,[],0)>l)k--;return k;}
@@ -62637,7 +62637,7 @@ QK293.set={ic:"🎬",kick:q=>"ON THE SET",t:q=>ST369[q.x.s][1],s:q=>"The video o
 	body:q=>{const K=ST369[q.x.s],S=V369.set,p=od369(q.n),c=sc369(q.n);return {t:K[0]+" "+esc(K[1]),pic:K[3].concat(["mus_video"]),big:"",sub:`<span class="pn24" data-p24="${esc(q.n)}">${esc(short22(q.n))}</span> · “${esc(q.x.t)}”`,i:"The answer moves the score of the video. A better director brings the bold one home more often.",b:[],a:[["a",K[4][0],K[4][1],`<span class="ok">+${S[0]}</span>`],["b",K[5][0],K[5][1],`<span class="${col276(p,1)}">${p}%</span> <span class="ok">+${S[3]}</span> / <span class="bad">−${-S[4]}</span>`],["c",K[6][0],K[6][1],`<span class="ok">+${S[1]}</span> · ${money(c)}`,c]]};},
 	deal:q=>[ST369[q.x.s][1],[["The score","+"+V369.set[1]],["The song",q.x.t]]],
 	do:(q,k)=>{const R=rec369(q.n),F=R&&R.vf,S=V369.set;if(!F||R.d!==q.x.r)return true;if(k==="c"){const c=sc369(q.n);if(clean()+G.dirty<c){toast("Not enough money: "+money(c)+" needed.");return false;}payAny(c);book14("mus288",c,"vi");F.ev=S[1];}else F.ev=k==="b"?frac(G.seed,"bd369",q.n,q.d)*100<od369(q.n)?S[3]:S[4]:S[0];toast(F.ev>0?`🎬 The video is better: +${F.ev}.`:`🎬 It went wrong: −${-F.ev}.`);return true;},end:q=>QK293.set.do(q,"a")};
-function out369(n,S,R,day){const F=R.vf,A=art288(n);if(F.ev==null)F.ev=0;const q=asked293("set",n);if(q)drop293(q);A.rec=R;let E;try{E=eff369(n);}finally{A.rec=null;}E.dr=F.dr||E.dr;const D=dir366(E.dr);E.sg=D?D.s:"";const X=score369(n,E,{ev:F.ev}),vi=frac(G.seed,"vi369",S.id)*100<X.vir?1:0,k=V369.vw[X.b]*V369.teas[0]*(E.cv===E.best?V369.cov:1)*(vi?V369.vir[2]:1);S.vt=Math.round(S.vt*k);S.nf=Math.round(S.nf*k);S.w=Math.round(S.w*(1+V369.up[X.b])*V369.teas[1]);S.w0=Math.round(S.w0*(1+V369.up[X.b]));A.mv=0;
+function out369(n,S,R,day){const F=R.vf,A=art288(n);if(F.ev==null)F.ev=0;const q=asked293("set",n);if(q)drop293(q);A.rec=R;let E;try{E=eff369(n);}finally{A.rec=null;}E.dr=F.dr||E.dr;const D=dir366(E.dr);E.sg=D?D.s:"";const X=score369(n,E,{ev:F.ev}),vi=frac(G.seed,"vi369",S.id)*100<X.vir?1:0,k=V369.vw[X.b]*V369.teas[0]*(E.cv===E.best?V369.cov:1)*(vi?V369.vir[2]:1)*(1+(team372(n,E.dr).vv||0));S.vt=Math.round(S.vt*k);S.nf=Math.round(S.nf*k);S.w=Math.round(S.w*(1+V369.up[X.b])*V369.teas[1]);S.w0=Math.round(S.w0*(1+V369.up[X.b]));A.mv=0;
 	S.vf={c:E.c,cv:E.cv,dr:E.dr,bu:E.bu,set:E.set?E.set.n:"",out:E.out?E.out.n:"",o:E.out?E.out.k:"",br:E.br.map(b=>b.n),sc:X.sc,b:X.b,fit:E.fit,co:F.paid||0,L:X.L.map(x=>[x[0],x[1]])};if(vi)S.vi=day+V369.vir[4];S.vm=0;if(E.br.length&&X.b>=2){A.bw=A.bw||{};E.br.forEach(b=>{if(b.id[0]==="b")A.bw[b.n]=V369.brk[X.b];});if(A.bn)A.bn-=V369.nx;}
 	if(X.b===3&&E.dr)learn365(E.dr,"dir",day,V369.pts,1);const G2=S.f&&art288(S.f);if(G2)S.ng=Math.round(Math.min(S.nf*V369.guest[0],G2.fo*V369.guest[1]));log("money",`🎬 The video of “${S.t}” is ${BA369[X.b][0].toLowerCase()}: ${X.sc} points${vi?", and it goes viral":""}.`);if(F.m&&!MAPWIN)setTimeout(()=>{if(G&&free369())resP369(S.id);},400);}
 {const _d=done290;done290=function(n,day){const A=art288(n),R=A&&A.rec,S=_d.apply(this,arguments);try{if(S&&S.k==="s"&&R&&R.vf&&R.vf.done)out369(n,S,R,day);}catch(e){console.warn("v369 video",e);}return S;};}
@@ -62736,6 +62736,546 @@ const pl370=(n,P)=>{const L=lv370(n,P),N=pn370(n,P.tg&&P.tg.n);return `<div clas
 const tb370=T=>{const F=cfT370(T);if(!F)return "";const on=T.end==null,R=rest370(T,ev288()),S=i=>R.reduce((s,x)=>s+x[i],0);return `<div class="lh290 hc370"><h4>COMFORT</h4><b class="tn273 ${F.ly>=1?"g":"y"}" data-tip="${esc(tm370(T).map(short22).join(", ")||"The team")}: this much more loyal by the comfort of the tour.">❤️ LOYALTY +${Math.floor(F.ly+1e-6)}</b></div><div class="tc370"><i>FOR ${F.n} PEOPLE</i><i>CHOICE</i><u>PAID</u><u>TO COME</u>${CF370.map((K,i)=>`<b>${K[0]} ${K[1]} <em>${K[2]}</em></b>${on?`<select data-cl370="${T.id}|${i}" data-tip="The price is ${K[2]}. A new choice counts from tomorrow." aria-label="${K[1]}">${op370(i,F.l[i],F.n)}</select>`:`<span>${CF370[i][4][F.l[i]][0]}</span>`}<strong>${bigMoney(F.pd[i])}</strong><strong>${on?"~"+bigMoney(r292s(S(i))):"—"}</strong>`).join("")}</div>`;};
 document.addEventListener("change",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-cf370],[data-cl370]");if(!t||MAPWIN||typeof G==="undefined"||!G)return;if(t.dataset.cl370){const [id,i]=t.dataset.cl370.split("|"),T=tour292i(id),F=T&&T.end==null&&cfT370(T);if(!F)return;F.l[+i]=+t.value;ledD293(T.id);mark32("tl293:"+T.id);return;}const [i,n]=t.dataset.cf370.split("|");if(!art288(n))return;const P=plan292(n),a=$("#modal #tn292"),b=$("#modal #rn365");if(a)P.nm=a.value;if(b)P.rn=b.value;P.cf=lv370(n,P).slice();P.cf[+i]=+t.value;tourD292(n);});
 /* ===================== end v370 ===================== */
+/* ===================== v372: show business — skills, traits, bonuses and the work of each trade ===================== */
+const V372={mul:[1,1.5,2],lv:[.55,.88],n:[.15,.6],cap:.25,q:4,vs:12,hs:20,cp:4,mo:4,sk:4,need:[6,12,20,36],wait:30,fr:4,be:-4,good:1.25,bad:.6,lk:2,op:-4,cl:-3,own:3,gen:3,hate:-3,great:1.5,ch:[42,6,2],fee:[500,1e3,2500,6e3,15e3,4e4,9e4,2e5],xp:{ok:1,low:.4,great:.4,good:.2,find:.6,sign:1.5,vid:[.4,.9,1.8],song:[.3,1.2]}};
+const TAG372={hunter:"hun",musicman:"man",vocaltrainer:"voc",mktexpert:"mkt",videodirector:"dir",producer:"prod",podhost:"host"},KD372={music:"art",film:"film",net:"net",pen:"pen",sport:"sport"};
+const TR372={hun:["👂","Talent hunter","#4fb2ff","DEMOS"],man:["📇","Manager","#efc14e","THE DESK"],voc:["🎼","Vocal trainer","#b48cff","THE LESSONS"],mkt:["📣","Marketing expert","#ff9d45","THE CAMPAIGNS"],dir:["🎥","Video director","#ff6464","THE SET"],prod:["🎚️","Producer","#3fd6b8","THE STUDIO"],host:["🎧","Podcast host","#7fdc62","THE SHOW"],
+	art:["🎤","Artist","#ff66b0",""],film:["🎬","Film star","#c5d3ff","TOGETHER"],net:["🤳","Influencer","#ff78dc","TOGETHER"],pen:["✍️","Writer","#e3b98a","TOGETHER"],sport:["🏅","Sports star","#a4e254","TOGETHER"]};
+const SKD372=Object.fromEntries(`vox|🎤|Vocals;end|🫁|Stamina;wri|✍️|Songwriting;flo|🥁|Flow;sta|⚡|Stage;dan|💃|Dancing;cha|🗣️|Charisma;cam|📸|Camera;soc|📱|Social media;cre|💡|Creativity;cool|🧊|Calm;bus|💼|Business;act|🎭|Acting;sty|👗|Style;net|📇|Contacts;edi|✂️|Editing;tre|📈|Trends;pen|🖋️|Writing;sto|📖|Storytelling;res|🔎|Research;ath|🏅|Athletics;dis|⏰|Discipline;ear|👂|Golden ear;jud|🕵️|People sense;tra|🧳|Travelling;str|🏙️|Street sense;neg|🤝|Negotiation;num|🧮|Numbers;law|📜|Contracts;pla|📅|Planning;cri|🧯|Crisis;lea|🧭|Leadership;bre|🌬️|Breathing;har|🎶|Harmony;tea|🎓|Teaching;pre|📰|Press;bra|🏷️|Branding;eye|👁️|Camera eye;lig|🔦|Lighting;bea|🎹|Beats;mix|🎛️|Mixing;que|❓|Interviewing;voi|🎙️|Voice;hum|😂|Humour`.split(";").map(s=>{const [k,i,n]=s.split("|");return [k,[k,i,n]];}));
+const SET372=Object.fromEntries(Object.entries({art:"+vox end +wri flo +sta -dan|cha cam soc cre cool -bus",film:"+act +cam voi sty -dan sta|+cha -soc cre cool bus net",net:"+soc +cam edi sty +tre -dan|cha cre net cool bus -dis",pen:"+pen +sto res +wri jud -voi|cha +cre net cool bus -soc",sport:"+ath +end +dis -dan sta cam|cha soc sty cool bus net",
+	hun:"+ear tre +jud tra +str res|cha cre +net neg cool -num",man:"+neg +bus num law +pla cri|cha -cre net +lea cool -vox",voc:"+vox +bre har +tea ear sta|cha cre net -lea cool -wri",mkt:"+soc +tre num +pre bra cri|cha cre +net edi cool -bus",dir:"+eye +sto lig edi -num +lea|cha cre net tre cool pla",prod:"+bea +mix +ear har wri -vox|-cha +cre net tre cool pla",host:"+que +voi hum res jud -edi|+cha cre net soc cool tre"}).map(([k,s])=>[k,s.split("|").map(c=>c.split(" ").map(x=>x[0]==="+"?[x.slice(1),2]:x[0]==="-"?[x.slice(1),-1.5]:[x,0]))]));
+const SF372={man:"neg pa .012;bus pa .006;num ti .01;pla tu .01;cool md .015;cha stay .012;net bg .012;law ro -.012;lea mo .2;cri sc -.03",voc:"vox q .3;ear q .2;bre qn .3;tea tr .02;sta qt .35;har tg .012;cool md .01",mkt:"soc so .014;tre nf .014;bra me .016;pre tk .014;cri sc -.03;cha fc .012;edi vv .01;num ra .008",dir:"eye vs .6;sto vs .5;edi vv .016;num vb -.01;lig vi .014;pla cp .15;lea mo .1",prod:"bea q .3;har qa .3;mix bt -.012;ear as .4;wri du .014;tre cl .01",hun:"ear hs 1;str hs .6;jud hs .4;tra ht -.025;neg hp -.012;net hc -.015",host:"que ho .02;voi ho .015;hum ho .015;cha ho .01"};
+const KEY372={xw:["Wage"],cp:["Time for artists","n"],gr:["Learns",0,"faster","slower"],hs:["Chance of a find","n"],ht:["Trips",0,"longer","shorter"],hc:["What a trip costs"],hp:["What a find asks for"],vs:["The score of a video","n"],vb:["What a video costs"],vv:["Views of a video"],mo:["Mood a month","n"],sc:["Scandals",0,"more","fewer"],ho:["A day on the show"]};
+const PER372=new Set(["xw","cp","gr","hs","ht","hc","hp","ho"]);
+const fx372p=s=>{const o={};(s||"").split(" ").filter(Boolean).forEach(x=>{const [k,v]=x.split(":");o[k]=+v;});return o;};
+const GEN372=Object.fromEntries(`perf|q:1 bt:.04|hs:3 ht:.1|ho:.08;onet|bt:-.08|ht:-.12|ho:.05;early|md:.05 gr:.1|ht:-.08|gr:.15;night|cl:.08 ra:.04|hs:3|ho:.08;keep|stay:.08|hp:-.04|ho:.06;trend|nf:.06|hs:2 hc:.05|ho:.08;team|tg:.08 mo:1|hp:-.03|ho:.05 gr:.1;wolf|q:1 cp:-1|hs:3 gr:-.1|ho:.06;loud|tk:.08 sc:.1|hp:.05|ho:.1 xw:.05;priv|sc:-.2|hp:-.04|ho:-.05;humb|mo:1 xw:-.05|hc:-.1|xw:-.08;diva|vi:.06 xw:.12|hc:.15|xw:.12;clean|md:.08|xw:-.05|gr:.15;party|cl:.08 gr:-.1|hs:2 hc:.1|ho:.08 gr:-.1;home|hm:.08|ht:.1 hc:-.12|ho:.04;road|tu:.08|ht:-.12|ho:.04;peace|mo:1|hp:-.04|ho:.04;beef|ds:.1 mo:-1|hp:.05|ho:.08;biz|pa:.08|hp:-.06|xw:.05 ho:.06;art|qa:1 so:-.04|hs:3 hp:.03|ho:.05`.split(";").map(s=>{const [k,a,b,c]=s.split("|");return [k,{a:fx372p(a),hun:fx372p(b),host:fx372p(c)}];}));
+const BAD372=new Set(["diva","beef","loud","party","wolf"]);
+const OWN372=Object.fromEntries(Object.entries({
+man:`🧯|Puts Out Fires|sc:-.25|beef|peace priv
+📅|Never Late|md:.08 bt:-.05|party onet|early
+🦈|Shark|pa:.12 mo:-1|art humb|biz|!
+🫂|Like Family|mo:1 stay:.06|wolf|team home
+🎲|Gambler|bg:.12 ti:-.04|early biz|night party|!
+🕳️|Skims a Little|pa:-.06|biz||!
+🧮|Counts Twice|ti:.06|diva|biz
+🚪|Opens Every Door|bg:.06 tk:.05|priv|loud
+🗺️|Map in the Head|tu:.08|home|road world
+🍲|Calls Your Mother|mo:1 hm:.05|wolf|home humb
+🃏|Poker Face|pa:.07|heart|priv
+🌋|Short Fuse|ha:.06 mo:-1|diva loud|beef|!
+📎|Reads Every Page|ro:-.12 pa:.03|onet|perf biz
+🛡️|Stands in Front|md:.12|beef|priv heart
+📱|Two Phones|cp:1 xw:.05|home|online
+🪪|Drops Names|tk:.08|humb keep|cam
+📼|Old School|ra:.1 so:-.06|trend online|keep
+🍽️|Still Hungry|gr:.2 pa:.03||come block`,
+voc:`⏳|Endless Patience|tr:.1|onet|perf humb
+🪖|Drill Sergeant|tr:.16 mo:-1|diva heart|clean early|!
+🍵|Tea and Honey|md:.1|party|clean
+💅|Jealous|tr:-.08|diva cam||!
+🎯|Hears Every Note|q:1|onet|perf
+💨|Lungs Like a Diver|qn:1||stage road
+👥|Harmony First|tg:.1|wolf|team
+🕯️|Songs of Love|ql:1|beef|heart
+🐝|Hums All Day|mo:1|priv|humb fan
+🎻|Conservatory|qa:1 cl:-.05|block|art pen|!
+🪞|Mirror on the Wall|vi:.07|priv|cam diva
+🪜|Runs the Stairs|qt:1|home|road clean
+📢|Shouts First|qn:1 mo:-1|heart humb|loud|!
+🤫|Keeps Secrets|sc:-.15|loud|priv
+🎷|Improviser|qc:2|perf|onet art
+🌐|Every Accent|nf:.05|keep|world
+🥱|Never Before Noon|cl:.06 tr:-.08|early|night|!
+🎓|Proud of Every Pupil|gr:.15 aw:1|wolf|pen come`,
+mkt:`🌊|First on the Wave|nf:.1|keep|trend
+📊|Only Numbers|so:.08 mo:-1|art heart|biz|!
+🔥|No Bad Press|sc:-.2|priv|loud beef
+🏙️|City Kid|hm:.1 st:.08|world|block home
+💸|Big Spender|nf:.08 xw:.1|humb|diva|!
+😴|Same Trick Twice|nf:-.06|trend art||!
+🤡|Speaks in Memes|so:.1|priv art|online
+📮|Good Hour|so:.05 ra:.05|night|early
+🏷️|Sees the Logo|me:.1|keep|biz cam
+💌|Answers Every Letter|fc:.1|wolf|fan
+📰|Friends at the Paper|tk:.08|priv|loud
+🎈|Loves a Stunt|nf:.09 md:-.05|priv humb|super loud|!
+🕶️|Cool Hunter|me:.06 vi:.04|home|cam trend
+🧊|Never Panics|md:.1|heart|peace
+📻|Radio Child|ra:.12|online|keep pen
+🧪|Tests Everything Twice|so:.04 me:.05|onet|perf
+🎁|Gifts in the Mail|fc:.08 sg:.05|diva|humb fan
+🧨|Too Loud|tk:.1 mo:-1|priv peace|loud|!`,
+dir:`🎞️|One Shot|vb:-.06|perf|onet
+💥|Loves Explosions|vs:2 vb:.1|keep humb|beef stage|!
+🌅|Golden Hour|vi:.07|night|early
+🧊|Ice Cold on Set|mo:1|heart|peace
+🧾|Over Budget|vb:.1 vv:.04|biz|diva|!
+🎭|Theatre Kid|vs:1||heart art
+🚶|Walks the City|st:.1|diva|block
+🧻|Storyboard on Napkins|vs:1 vb:-.03|perf|onet
+💃|Dances Behind the Camera|vv:.06|priv|stage party
+⚫|Black and White|vs:1 aw:1|trend|art
+🤳|Handheld|vv:.05 vb:-.04|diva|keep
+🙂|Loves Faces|vi:.08|wolf|cam
+🔁|Twenty Takes|vs:2 mo:-1|onet|perf|!
+🍿|Quotes Old Movies|aw:2|online|art pen
+👁️|First Second|vv:.1|art|trend online
+🪛|Cheap Tricks|vb:-.12|diva perf|humb
+📣|Shouts CUT|vs:1 mo:-1|heart humb|loud|!
+📼|Keeps the Outtakes|so:.08|priv|fan loud`,
+prod:`🕳️|Basement Genius|q:1|diva|wolf
+📦|Crate Digger|as:2|trend|keep
+🔂|One Loop|bt:-.08|perf|onet
+📼|Tape and Hiss|qa:1|online|art
+🪩|Club Ears|cl:.1|home|night party
+🤝|Loves a Guest|tg:.1|wolf|team
+♾️|Never Finished|q:1 bt:.1|onet early|perf|!
+🔊|Bass First|qn:1|heart|stage
+🕓|Late Files|bt:.08|early biz||!
+🧼|Clean Room|bt:-.06|party|clean
+👻|Ghost Writer|ql:1|pen|trend
+📻|Radio Cut|ra:.08|art|biz
+💾|Sells Beats on the Side|xw:-.1 q:-1|wolf||!
+🥁|Sample King|ds:.1|peace|beef
+🎧|Headphones On|qs:1 mo:-1|team|priv wolf|!
+🎺|Live Band|qt:1|online|road
+🩹|Second Chance|qc:2|diva|come
+🎣|Hums the Hook|du:.08|art|trend fan`,
+hun:`🌙|Night Walker|hs:4|early|night
+🧳|Never Home|ht:-.2 xw:.1|home|road|!
+🎯|One Sound Only|hs:3 gr:-.1|world|keep|!
+🤐|Knows When to Shut Up|hp:-.06|loud|priv
+🍸|Expense Account|hc:.25 hs:2|humb|diva|!
+💘|Falls for a Pretty Voice|hs:-3 hp:.05|biz|heart|!
+🧍|Back Row|hs:3|diva|humb
+🍻|Buys the First Round|hp:-.05|clean|party
+👀|Reads the Crowd|hs:3||stage
+🛏️|Motel Points|hc:-.15|diva|road
+📖|Grandmother's Address Book|hs:3|online|home
+✋|Writes It on the Hand|ht:-.1|perf|onet
+📣|Talks Too Loud|hp:.06|priv|loud|!
+🚐|Old Van|hc:-.2 ht:.08|diva|block|!
+🚌|Trusts the Bus Drivers|hs:2 hc:-.08|diva|block humb
+👂|Hears It Twice|hs:4 ht:.1|onet|perf|!
+📵|Hates the Internet|hp:-.08 hs:-2|online trend|keep|!
+☕|Coffee First|gr:.2|night|early`,
+host:`🕰️|Two-Hour Talker|ho:.1|onet|pen
+😂|Big Laugh|ho:.06 mo:1|priv|humb
+🤐|Lets Them Talk|ho:.08|loud|priv heart
+🧨|Asks the Wrong Question|ho:.12 gr:-.1|priv diva|loud beef|!
+📚|Reads Everything|ho:.06|onet|perf pen
+🍕|Eats on the Air|ho:.04 xw:-.05|perf|party
+📞|Callers First|ho:.06|diva|fan
+🥃|Whiskey Voice|ho:.07|clean|night
+🎬|Films It All|ho:.06|priv|cam online
+🧢|Neighborhood Mayor|ho:.06|world|block
+🕵️|Never Names a Source|ho:.05|loud|priv keep
+🌎|Three Languages|ho:.07||world
+💵|Reads the Ads Himself|xw:-.12|art|biz
+🙉|Forgets the Name|ho:-.06|diva||!
+🎧|Vinyl Corner|ho:.06|online|keep art
+🏁|Always Live|ho:.09 xw:.05|perf|onet stage|!
+🧘|Quiet Studio|ho:.05|party|clean peace
+🎓|Teaches the Interns|gr:.2||team`}).map(([k,s])=>[k,s.split("\n").map((l,i)=>{const [ic,n,f,c,l2,b]=l.split("|");return {id:k+i,ic,n,f:fx372p(f),c:(c||"").split(" ").filter(Boolean),l:(l2||"").split(" ").filter(Boolean),b:b?1:0};})]));
+const OID372=Object.fromEntries(Object.values(OWN372).flat().map(t=>[t.id,t]));
+const LOV372={hip:["🧢","Boom Bap Heart"],trap:["🔊","Raised on 808s"],span:["🗣️","Two Tongues, One Verse"],reg:["🌴","Dembow in the Knees"],lat:["💃","Salsa on Sundays"],cor:["🪗","Accordion Soul"],rnb:["🕯️","Slow Jam Nights"],afro:["🪘","Talking Drum"],house:["🪩","Four on the Floor"],pop:["🎤","Sings Every Chorus"]};
+const BAK372=Object.fromEntries(`street|🏚️|From the Block|st:.08 ds:.05|hs:3|diva|block keep|str cool;choir|⛪|Choir Child|q:1|hp:-.04|party|heart humb|vox har ear cha;school|🎓|Business School|pa:.07|hc:-.1|art|biz clean|bus num law;radio|📻|Night Shift at the Radio|ra:.08 tk:.04|hs:2|early|loud night|voi pre ear;band|🎸|Played in a Band|qn:1|hs:3|wolf|stage road team|sta har bea ear;family|👪|Family of Musicians|qa:1|hp:-.05|onet|pen art home|ear har wri cre;bar|🍸|Grew Up Behind a Bar|cl:.08|hs:3 hc:.05|clean|party night|cha str jud;theatre|🎭|Stage School|vi:.05 vs:1|hs:2|keep|cam diva perf|sto eye sta act;coach|🏅|Was a Coach|md:.08|ht:-.08|party|clean early|tea lea cool dis;paper|📰|Worked for a Paper|tk:.08|hp:-.04|priv|online loud|pre res pen sto;fallen|💿|One Hit, Long Ago|aw:2|hs:3 hp:.03|diva|come super|tre wri vox jud;bag|✈️|Came With One Bag|tu:.05 nf:.04|ht:-.1|home|world road|tra net cre`.split(";").map(s=>{const [k,ic,n,f,h,c,l,sk]=s.split("|");return [k,{k,ic,n,f:fx372p(f),h:fx372p(h),c:c.split(" "),l:l.split(" "),sk:sk.split(" ")}];}));
+const bon372=(p,s)=>s.split("\n").map((l,i)=>{const [ic,n,f,k,v,g]=l.split("|");return {id:p+i,ic,n,f:fx372p(f),k,v:+v,g:g&&g[0]==="g"?g.slice(2).split(","):null,b:g&&g[0]==="b"?g.slice(2):""};});
+const BGN372=bon372("x",`🎓|Passes It On|gr:.2|cha|4
+⏰|Second Wind|cp:1|cool|5
+🫶|Good Heart|mo:1|cha|5
+🧾|Fair Price|xw:-.1|net|4
+🛡️|Nothing Leaks|sc:-.2|cool|5
+🏆|Smells an Award|aw:2|cre|6
+🧢|Street Credit|st:.1 nf:.05|cre|4|g:hip,trap,span
+🌴|Latin Fire|cl:.08 nf:.05|cre|4|g:reg,lat,cor
+🕯️|Soul School|ql:1 stay:.05|cre|4|g:rnb,afro
+🪩|Four in the Morning|cl:.1|cre|4|g:house,pop
+🏚️|The Block Comes Along|hm:.1|cool|4|b:street
+⛪|Sunday Voice|q:1|cha|5|b:choir
+📈|Own Spreadsheet|pa:.08|cool|4|b:school
+📻|First Spin|ra:.12|net|4|b:radio
+🚐|Van Stories|tu:.08|cha|4|b:band
+🍝|Family Dinner|mo:1|cha|4|b:family
+🍸|Knows the Owner|cl:.12|net|4|b:bar
+🎭|Stage Light|vi:.08|cre|4|b:theatre
+⏱️|Half-Time Talk|qn:1|cool|4|b:coach
+📰|Off the Record|tk:.1|net|4|b:paper
+💿|Not Again|qc:2|cool|4|b:fallen
+✈️|Every Airport|tu:.08|net|4|b:bag`);
+const BON372={
+man:bon372("man",`☎️|The Second Offer|pa:.1|neg|5
+🎟️|Door Money|ti:.08|num|5
+🌃|Night Call|md:.15|cool|6
+🧭|Good Route|tu:.1|pla|6
+🎪|Festival Phone|bg:.12|net|6
+💍|Never Leaves|stay:.15|cha|6
+🔍|Small Print|ro:-.15|law|5
+⚖️|House Lawyer|pa:.07|law|7
+🪑|One More Chair|cp:2|pla|7
+🎫|Sold Out Slowly|ha:.08|num|6
+🏠|Home Game|hm:.12|net|5
+🎙️|Voice Memo|q:1|vox|5`).concat(BGN372),
+voc:bon372("voc",`🎙️|Warm Voice|q:1|vox|5
+📓|Homework|tr:.12|tea|5
+🫁|Big Lungs|qn:2|bre|7
+🚌|Tour Coach|qt:2|sta|6
+👯|Duet Class|tg:.12|har|5
+🎶|Choir on Tape|qa:1|har|6
+🌹|The Tender Line|ql:2|ear|6
+🏛️|Master Class|tr:.16|tea|8
+🚪|Full Hallway|cp:2|cool|7
+📺|No Playback|tk:.1|vox|7
+💨|Second Breath|md:.1|bre|5
+🩹|Comeback Lesson|qc:2|cool|6`).concat(BGN372),
+mkt:bon372("mkt",`🎵|Sound Bite|nf:.08|soc|5
+👕|Merch Drop|me:.14|bra|5
+💌|Fan Club Card|fc:.15|cha|5
+📺|Prime Spot|tk:.12|pre|6
+🕗|Right Hour|so:.12|num|5
+🏁|The Challenge|nf:.12|tre|7
+📻|Radio Friend|ra:.12|net|5
+🧽|Clean Slate|sc:-.3|cri|6
+✍️|Signed Copy|sg:.15|bra|6
+📱|Cut for the Phone|vv:.1|edi|5
+🪑|Three at Once|cp:2|cool|7
+🏘️|Home Crowd|hm:.12|tre|5`).concat(BGN372),
+dir:bon372("dir",`🖼️|Good Frame|vs:2|eye|5
+⚡|The First Second|vv:.08|edi|5
+🪛|Cheap Trick|vb:-.12|num|4
+🔺|Symbols|vs:3|sto|7
+🔦|Golden Light|vi:.1|lig|5
+🏆|Festival Name|aw:3|sto|6
+📅|On Time|cp:2|pla|5
+💿|Cover Shot|me:.1|eye|6
+🎬|Behind the Scenes|so:.1|edi|6
+🫱|Calm Set|mo:1|lea|5
+👑|Masterpiece|vs:5|eye|8
+💯|A Hundred Million|vv:.15|tre|7`).concat(BGN372),
+prod:bon372("prod",`🎹|Beat Bank|q:1|bea|5
+🧼|Clean Mix|bt:-.1|mix|5
+🪝|The Hook|du:.12|wri|5
+💽|Album Mind|qa:2|mix|7
+🥁|Own Drum|cl:.1|bea|6
+📻|Radio Edit|ra:.12|ear|5
+🎼|Ballad Hands|ql:2|har|6
+🎸|Live Arrangement|qn:1|har|5
+🎚️|Two Sessions|cp:2|pla|6
+🏆|Award Ear|as:3|ear|7
+🔥|Diss Beat|ds:.12|bea|5
+👑|Wonder of the House|q:2|bea|8`).concat(BGN372),
+hun:bon372("hun",`👂|Good Ear|hs:4|ear|5
+🎒|Light Bag|ht:-.15|tra|4
+📄|Fair Paper|hp:-.08|neg|5
+☕|First Coffee|hp:-.06|cha|5
+🚪|Back Door|hs:4|str|5
+🚕|Own Driver|hc:-.2|tra|5
+📱|Two Phones|ht:-.12|net|5
+💎|Rough Diamond|hs:5|jud|6
+🌟|The Golden Ear|hs:7|ear|8
+🏘️|Local Legend|hs:3|str|6
+🪑|Reads the Room|hp:-.08|jud|7
+🏙️|Boom Town|hs:4|tre|6
+🎓|Passes It On|gr:.2|cha|4
+🧾|Fair Price|xw:-.1|net|4
+🧢|Every Cypher|hs:3|cool|4|g:hip,trap,span
+🌴|Every Fiesta|hs:3|cool|4|g:reg,lat,cor
+⛪|Every Choir|hs:3|cool|4|g:rnb,afro
+🪩|Every Basement|hs:3|cool|4|g:house,pop
+🏚️|Knows the Corner|hs:3|str|4|b:street
+🙏|Knows the Pastor|hp:-.06|cha|4|b:choir
+🧮|Counts the Miles|hc:-.12|cool|4|b:school
+📻|Old Colleagues|hs:3|net|4|b:radio
+🎸|One of Them|hp:-.06|cha|4|b:band
+👪|Cousin of a Cousin|hs:3|net|4|b:family
+🍸|Hears It at the Bar|hs:3|jud|4|b:bar
+🎭|Sees the Mask|hp:-.06|jud|4|b:theatre
+⏱️|Early Bus|ht:-.12|tra|4|b:coach
+📰|Reads the Small Column|hs:3|res|4|b:paper
+💿|Knows How It Ends|hp:-.06|jud|4|b:fallen
+✈️|Sleeps Anywhere|ht:-.12|tra|4|b:bag`),
+host:bon372("host",`❓|The Good Question|ho:.12|que|5
+🎙️|Velvet Voice|ho:.1|voi|5
+😂|Room Full of Laughs|ho:.1|hum|5
+🔎|Did the Homework|ho:.1|res|5
+📇|Big Guests|ho:.12|net|6
+✂️|The Short Clip|ho:.08|edi|4
+📱|Clip Goes Round|ho:.1|soc|5
+🕯️|Midnight Special|ho:.1|cool|5
+👑|Number One Show|ho:.18|que|8
+🏛️|Live From the Theatre|ho:.14|cha|7
+📈|Ahead of the Week|ho:.1|tre|6
+🎓|Passes It On|gr:.2|cha|4
+🧾|Fair Price|xw:-.12|net|4
+🧢|Street Table|ho:.08|cool|4|g:hip,trap,span
+🌴|Mesa Latina|ho:.08|cool|4|g:reg,lat,cor
+🕯️|Slow Hour|ho:.08|cool|4|g:rnb,afro
+🪩|After the Club|ho:.08|cool|4|g:house,pop`)};
+const BID372=Object.fromEntries(Object.values(BON372).flat().map(b=>[b.id,b]));
+const act372=(t,s)=>s.split("\n").map(l=>{const [id,ic,n,cd,pr,k,f,d]=l.split("|"),a={},o={};f.split(" ").forEach(x=>{const [q,v]=x.split(":");if(q[0]==="!")o[q.slice(1)]=+v;else a[q]=+v;});return {id:t+"_"+id,ic,n,cd:+cd,pr:+pr,k,f:a,o,d:+d||0};});
+const ACT372={
+man:act372("man",`talk|🗣️|A long talk|14|0|cha|!mood:6
+deal|💼|Bigger brand deals|60|0|neg|pa:.12|60
+door|🎟️|Better door deal|45|0|num|ti:.1|45
+rout|🗺️|A smarter route|60|0|pla|tu:.12|90
+fest|🎪|Call the festivals|60|0|net|bg:.15|90
+pape|📜|Check contracts|60|0|law|ro:-.15|60
+dinn|🍝|Dinner for the team|30|1200|lea|!team:4
+fire|🧯|Put out the fire|30|2|cri|!scan:1`),
+voc:act372("voc",`warm|🎙️|Open the voice|30|0|tea|tr:.12|30
+lung|🪜|Breath on the stairs|45|0|bre|qn:2|45
+boot|🎧|In the booth|45|0|vox|q:1|45
+duet|👯|Duet lesson|45|0|har|tg:.12|60
+tour|🚌|Voice for the road|60|0|sta|qt:2|90
+line|🌹|One line, 100 times|45|0|ear|ql:2|45
+hone|🍵|Tea and honey|14|0|cool|!rest:1 md:.15|21
+push|🪖|Push hard|30|0|tea|tr:.25 !mood:-4|30`),
+mkt:act372("mkt",`chal|🏁|A challenge online|30|1|soc|nf:.12|30
+post|🧱|Home city posters|45|1|tre|hm:.12|60
+pres|📰|The papers|45|1|pre|tk:.12|45
+merc|👕|A merch drop|45|1|bra|me:.15|45
+fans|💌|Fan club night|60|1|cha|fc:.15 stay:.1|60
+olds|📼|An old song returns|60|1|edi|so:.12 !boost:2|45
+camp|🚀|The big campaign|30|4|tre|!boost:4
+clea|🧽|Clean the name|45|2|cri|!rep:5 !scan:1`),
+dir:act372("dir",`trea|📝|Write the treatment|30|0|sto|vs:4|60
+test|🔦|Light test|45|900|lig|vs:3|60
+teas|✂️|Cut a teaser|30|.5|edi|vv:.12|45
+scou|🚶|Walk the places|45|0|num|vb:-.15|60
+phot|📸|Photo day|45|1|eye|vi:.12 me:.08|45
+back|🎬|Behind the scenes|45|.5|edi|so:.12|45
+fest|🏆|To the festivals|90|1|net|aw:4|120
+move|💃|Rehearse the moves|45|1500|lea|vv:.08 qn:1|45`),
+prod:act372("prod",`beat|🎹|A week of beats|30|0|bea|q:1|45
+mixa|🎛️|Mix it again|45|0|mix|bt:-.1|60
+hook|🪝|Hook camp|60|1|wri|du:.12|60
+albu|💽|Plan the album|90|0|har|qa:2|120
+love|🕯️|Candle session|45|0|har|ql:2|60
+club|🪩|A club remix|45|.5|bea|cl:.12|45
+crat|📦|Dig in the crates|60|.5|ear|as:4|90
+live|🎸|Live versions|60|0|mix|qn:2|60`),
+hun:act372("hun",`mic|🎤|Open mic night|21|1500|ear|hs:6|30
+door|🚪|Ask the door men|30|0|str|hs:4|30
+pack|🎒|Pack light|45|0|tra|ht:-.2|45
+mile|🧾|Book it early|45|0|net|hc:-.2|45
+hear|🎧|Listen again|7|0|ear|!nar:1
+coff|☕|Coffee with them|14|40|neg|!ask:-.1
+keep|🤫|Others stay away|21|600|str|!stay:20
+past|🔎|Ask around|14|0|jud|!see:1`),
+host:act372("host",`gues|🎙️|Guest of the week|45|1|que|nf:.1 !boost:2|45
+deep|🕰️|Two hours live|60|1|que|stay:.15 !mood:3|60
+quiz|😂|Game show night|45|1|hum|tk:.12|45
+play|📻|Plays the record|30|.5|voi|ra:.12|30
+kind|🫶|Says something kind|60|1|cha|!rep:4
+clip|✂️|The short clip|30|.5|edi|so:.1|30
+road|🚌|Live from the tour|60|1|cool|tu:.08|60
+call|📞|Fans on the line|45|.5|net|fc:.1|45`),
+film:act372("film",`part|🎬|A part in the video|60|2|act|vs:4 vv:.1|60
+carp|🏆|Red carpet|60|1|sta|aw:3|90
+seen|📸|Seen at dinner|30|1|cha|!boost:3
+voic|🎙️|Reads the intro|60|1|voi|qa:1|90
+prem|🎟️|To the premiere|45|1|net|tk:.1|45
+dres|👗|Dresses them|45|1|sty|vi:.1|45
+song|🎤|One song on stage|60|1|sta|ha:.06 qt:1|60
+word|📱|A word online|30|.5|soc|nf:.08|30`),
+net:act372("net",`post|🤳|A post together|30|1|soc|nf:.12|30
+wear|👕|Wears the merch|45|1|sty|me:.15|45
+danc|💃|Starts the dance|45|1|dan|vv:.12|45
+week|📲|Week of stories|30|1|edi|so:.12|30
+live|🔴|A live stream|30|.5|cha|fc:.1|30
+home|🏠|A day in the life|45|1|cam|stay:.08 so:.05|45
+shar|🔁|Shares the song|21|.5|tre|ra:.08|30
+frie|📇|Brings the friends|60|1|net|bg:.1|60`),
+pen:act372("pen",`vers|✍️|Writes a verse|60|1|wri|q:2|60
+colu|📰|A kind column|60|1|pen|tk:.1 !rep:4|45
+scri|🎞️|Video script|60|1|sto|vs:4|60
+book|📖|A book chapter|90|2|pen|stay:.15 nf:.06|90
+inte|❓|A long interview|45|1|res|fc:.1|45
+line|🕯️|Fixes a verse|45|.5|wri|ql:2|45
+read|📚|Reads at the opening|60|1|voi|qt:1|60
+jury|🏆|A word to the jury|90|1|net|as:4|90`),
+sport:act372("sport",`walk|🏟️|The walk-on song|45|1|cha|nf:.1|45
+ring|🥊|Ringside together|45|1|sty|!boost:3
+shir|👕|Name on the shirt|60|1|bus|me:.15|60
+trai|🏋️|A week of training|45|1|end|md:.2 qn:1|45
+seat|🎟️|Front row seats|45|1|net|tk:.1|45
+disc|⏰|Teaches discipline|60|.5|dis|bt:-.08|60
+clip|📱|A clip from the gym|30|.5|soc|nf:.08|30
+city|🏙️|The city stands up|60|1|cha|hm:.1 st:.06|60`)};
+const AID372=Object.fromEntries(Object.values(ACT372).flat().map(a=>[a.id,a]));
+const DOW372={mood:v=>"Mood "+(v>0?"+":"−")+Math.abs(v),team:v=>"The whole team +"+v,scan:()=>"The scandal is over",rest:()=>"Not tired any more",boost:v=>"Popularity ▲".repeat(1)+" "+"●".repeat(v),rep:v=>"Our name +"+v,nar:()=>"A surer guess of the talent",ask:v=>"Asks for "+Math.round(-v*100)+"% less",stay:v=>v+" days longer",see:()=>"What they were born with"};
+const BOOK372={man:["mt","sg","on","gt","ig","ca","re"],voc:["tr","re"],mkt:["so","po","md","tk"],dir:["vi"],prod:["bo"],hun:[],host:[],film:[],net:[],pen:[],sport:[]};
+const FX372={off:0},CREW372=new Set(["hun","man","voc","mkt","dir","prod","host"]),LOW372=new Set(["bt","ro","sc","hc","hp","ht","vb","xw"]);
+const WT372=Object.fromEntries(Object.entries(SET372).map(([t,C])=>[t,Object.fromEntries(C.flat())]));
+Object.entries(KEY372).forEach(([k,v])=>{if(!KEY361[k])KEY361[k]=v;});
+let VR372=0;
+function v372Fix(){const V=G.v372||(G.v372={});["bo","op","pu","cd","dn"].forEach(k=>{if(!V[k])V[k]={};});return V;}
+function tr372(n){const p=G&&n?mu287(n):null;return !p?"":p.k==="crew"?TAG372[p.tag]||"":p.k==="art"?"art":KD372[p.kd]||"";}
+function wk372(n){const t=tr372(n);if(t)return t==="art"?"":t;if(!G||!G.v288)return "";if(G.v288.hu&&G.v288.hu[n])return "hun";const r=roleOf288(n),L=r?null:lead335(n),k=r?r.k:L?L.k:"";return ["man","voc","dir","prod","mkt"].includes(k)?k:"";}
+const seat372=t=>["man","voc","dir","prod","mkt"].includes(t)?t:"";
+function lv372(n){const t=tr372(n),A=art288(n);if(A)return clamp(A.st||1,1,5);if(CREW372.has(t))return clamp((mu287(n)||{}).st||1,1,5);if(t)return Math.round((1+(lv296(n)-1)*4/7)*10)/10;const w=wk372(n);return w&&seat372(w)?star288(n,w):1;}
+const gs372=n=>{const p=mu287(n)||{};return p.gs&&p.gs.length?p.gs:p.gn?[p.gn]:[];},gn372=a=>(art288(a)||{}).gn||(mu287(a)||{}).gn||"";
+const BK372=Object.keys(BAK372),bak372=n=>CREW372.has(tr372(n))?BAK372[BK372[Math.floor(frac(G.seed,"bk372",n)*BK372.length)]]:null;
+const hate372=n=>{const g=gs372(n),L=Object.keys(LOV372).filter(x=>!g.includes(x));return L[Math.floor(frac(G.seed,"ht372",n)*L.length)]||"";};
+function sk372(n,k){const t=tr372(n)||wk372(n);if(!t)return 1;const w=WT372[t][k],b=bak372(n);return clamp(Math.round(1+lv372(n)*1.35+(w==null?-1:w)+(frac(G.seed,"sk372",n,k)-.5)*3+(b&&b.sk.includes(k)?1:0)),1,10);}
+const top372=n=>{const t=tr372(n)||wk372(n);return t?SET372[t].flat().map(x=>[x[0],sk372(n,x[0]),x[1]]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||frac(G.seed,"tp372",n,a[0])-frac(G.seed,"tp372",n,b[0])):[];};
+const TC372=new Map(),LK372=id=>LIKE361.filter(p=>p.includes(id)).map(p=>p[0]===id?p[1]:p[0]);
+function item372(t,k,id,l){if(k==="g"){const x=T361[id],e=GEN372[id];return {k,id,l,ic:x[1],n:x[2],f:t==="hun"?e.hun:t==="host"?e.host:e.a,c:x[4]?[x[4]]:[],li:LK372(id),same:id,bad:BAD372.has(id)};}
+	if(k==="o"){const x=OID372[id];return {k,id,l,ic:x.ic,n:x.n,f:x.f,c:x.c,li:x.l,bad:!!x.b};}if(k==="l"){const x=LOV372[id];return {k,id,l,ic:x[0],n:x[1],f:t==="hun"?{hs:3}:t==="host"?{ho:.05}:{nf:.04,ra:.03},c:[],li:[],g:id};}
+	const x=BAK372[id];return {k:"b",id,l,ic:x.ic,n:x.n,f:t==="hun"?x.h:t==="host"?{ho:.05}:x.f,c:x.c,li:x.l};}
+function tra372(n){const t=tr372(n);if(!CREW372.has(t))return [];const g=gs372(n)[0]||"pop",k=G.seed+"|"+n+"|"+g;let L=TC372.get(k);if(L)return L;const u=frac(G.seed,"tn372",n),c=u<V372.n[0]?1:u<V372.n[1]?2:3,lv=id=>{const w=frac(G.seed,"tl372",n,id);return w<V372.lv[0]?1:w<V372.lv[1]?2:3;},P=OWN372[t].map(x=>["o",x.id]).concat(Object.keys(GEN372).map(x=>["g",x])).map(x=>[...x,frac(G.seed,"tr372",n,x[1])]).sort((a,b)=>a[2]-b[2]),Q=[];
+	for(const [q,id] of P){if(Q.length>=c)break;if(q==="g"&&Q.some(x=>x.id===T361[id][4]))continue;Q.push(item372(t,q,id,lv(id)));}L=[item372(t,"l",g,lv(g)),item372(t,"b",bak372(n).k,1)].concat(Q);if(TC372.size>4000)TC372.clear();TC372.set(k,L);return L;}
+function rel372(c,a){const L=[],J=tra361(a).map(x=>x[0]),g=gn372(a);let v=0;const add=(x,t)=>{v+=x;L.push([x>0?"g":"r",t]);};
+	tra372(c).forEach(x=>J.forEach(y=>{const Y=T361[y],a1=x.ic+" "+x.n,b1=Y[1]+" "+Y[2];if(x.same===y)add(V361.same,"Both "+a1);else if(x.c.includes(y))add(x.k==="g"?V372.op:V372.cl,a1+" against "+b1);else if(x.li.includes(y))add(V372.lk,a1+" likes "+b1);}));
+	if(CREW372.has(tr372(c))&&g){if(gs372(c).includes(g))add(V372.gen,"Both love "+SH287[g]);else if(hate372(c)===g)add(V372.hate,"Cannot stand "+SH287[g]);}
+	const d=((G.v361||{}).rl||{})[kr361(c,a)]||0;if(d)add(d,`${d>0?"Days together +":"Quarrels −"}${Math.abs(d)}`);const w=v>=V372.fr?1:v<=V372.be?-1:0;return {v,L,w,t:w>0?"FRIENDS":w<0?"BEEF":"IN BETWEEN",c:w>0?"g":w<0?"r":"y",m:w>0?V372.good:w<0?V372.bad:1};}
+const word372=(c,a)=>{const r=rel372(c,a);return `<em class="wd361 ${r.c}" data-tip="${esc(short22(c)+" and "+short22(a)+(r.L.length?"\n"+r.L.map(x=>x[1]).join("\n"):""))}">${r.t}</em>`;};
+const fits372=(n,b)=>b.g?gs372(n).some(g=>b.g.includes(g)):b.b?bak372(n).k===b.b:true,list372=n=>(BON372[tr372(n)]||[]).filter(b=>fits372(n,b)),can372=(n,id)=>{const b=BID372[id];return !!b&&fits372(n,b)&&sk372(n,b.k)>=b.v;};
+const rank372=(n,no)=>list372(n).filter(b=>!no.includes(b.id)).map(b=>[b,sk372(n,b.k)-b.v,frac(G.seed,"bo372",n,b.id)]).sort((a,b)=>(b[1]>=0)-(a[1]>=0)||(a[1]>=0?0:b[1]-a[1])||b[2]-a[2]).map(x=>x[0].id);
+const mine372=n=>!!(G&&G.v288&&(G.v288.hu&&G.v288.hu[n]||roleOf288(n)||lead335(n))),slots372=n=>CREW372.has(tr372(n))?clamp(Math.floor(lv372(n)),1,5):0,SB372=new Map();
+function bo372(n){const s=slots372(n);if(!s)return [];const V=G.v372&&G.v372.bo&&G.v372.bo[n];if(V)return V;const k=G.seed+"|"+n+"|"+s;let L=SB372.get(k);if(!L){L=[];for(let i=1;i<=s;i++)L.push(rank372(n,L)[0]);if(SB372.size>4000)SB372.clear();SB372.set(k,L);}return L;}
+function own372(n){const V=v372Fix();if(!V.bo[n])V.bo[n]=bo372(n).slice();return V.bo[n];}
+const free372=n=>{const L=bo372(n),s=slots372(n);for(let i=0;i<s;i++)if(!L[i])return i;return -1;};
+function put372(n,i,id,self){const V=v372Fix(),L=own372(n),b=BID372[id];if(!b||L[i]||L.includes(id)||i>=slots372(n)||!can372(n,id))return false;L[i]=id;delete V.op[n];VR372++;log("crew",`${b.ic} ${n}${self?" chooses":" gets"} ${b.n}.`);return true;}
+const PB372=new Map();
+function base372(n,t){t=t||tr372(n)||wk372(n);if(!SF372[t]&&!CREW372.has(t))return {};const k=G.seed+"|"+n+"|"+t+"|"+lv372(n)+"|"+bo372(n).join();let o=PB372.get(k);if(o)return o;o={};const add=(q,v)=>{if(v)o[q]=(o[q]||0)+v;};
+	(SF372[t]||"").split(";").forEach(s=>{const [a,b,c]=s.split(" ");add(b,(sk372(n,a)-V372.sk)*+c);});tra372(n).forEach(x=>Object.entries(x.f).forEach(([q,v])=>add(q,v*V372.mul[x.l-1])));bo372(n).forEach(id=>{const b=BID372[id];if(b)Object.entries(b.f).forEach(([q,v])=>add(q,v));});if(PB372.size>3000)PB372.clear();PB372.set(k,o);return o;}
+const lim372=(k,v)=>{const K=KEY361[k]||[],z=K[1];return z==="q"?clamp(v,-V372.q,V372.q):z==="p"?clamp(v,-8,8):k==="vs"?clamp(v,-V372.vs,V372.vs):k==="hs"?clamp(v,-V372.hs,V372.hs):k==="cp"?clamp(v,-1,V372.cp):k==="mo"?clamp(v,-V372.mo,V372.mo):k==="sc"?clamp(v,-.7,.5):clamp(v,-V372.cap,V372.cap);};
+const push372=x=>((G.v372||{}).pu||{})[x]||[],live372=x=>push372(x).filter(p=>p.till>=ev288());
+function pf372(n,k){if(FX372.off||!G||!G.v288)return 0;const t=tr372(n)||wk372(n);if(!t)return 0;let v=base372(n,t)[k]||0;if(t==="hun")live372(n).forEach(p=>{v+=((AID372[p.id]||{f:{}}).f[k]||0)*p.q;});return lim372(k,v);}
+const xt372=(n,k)=>seat372(k)===(tr372(n)||k)&&seat372(k)?Math.round(pf372(n,"cp")):0,xw372=n=>1+pf372(n,"xw"),man372=n=>{const v=V290.man[star288(n,"man")-1],x=FX372.off?0:pf372(n,"xw");return x?Math.round(v*(1+x)*10)/10:v;};
+function inv372(h,i){const I=V288.inv[i],c=pf372(h,"hc"),t=pf372(h,"ht");return c||t?[Math.round(I[0]*(1+c)/50)*50,Math.max(1,Math.round(I[1]*(1+t)))].concat(I.slice(2)):I;}
+function crew372(a,d){const A=art288(a),L=[];if(!A)return L;if(A.man)L.push([A.man,"man",1]);if(A.prod)L.push([A.prod,"prod",1]);if(A.voc)L.push([A.voc,"voc",1]);const dr=d||A.dir;if(dr)L.push([dr,"dir",1]);(A.mkt||[]).forEach((m,i)=>L.push([m,"mkt",i?.5:1]));return L.filter(x=>!dead288(x[0]));}
+const part372=(c,t,w,m,k)=>{const v=base372(c,t)[k]||0;return !v?0:w*((LOW372.has(k)?v<0:v>0)?v*m:v/Math.max(.8,m));};
+const TM372=new Map();
+function team372(a,d){if(FX372.off||!G||!G.v288)return {};const C=crew372(a,d),R=(G.v361||{}).rl||{},key=G.seed+"|"+a+"|"+ev288()+"|"+VR372+"|"+C.map(x=>x[0]+(R[kr361(x[0],a)]||"")).join();let o=TM372.get(key);if(o)return o;o={};
+	C.forEach(([c,t,w])=>{const m=rel372(c,a).m;Object.keys(base372(c,t)).forEach(k=>{if(!PER372.has(k))o[k]=(o[k]||0)+part372(c,t,w,m,k);});});live372(a).forEach(p=>{Object.entries((AID372[p.id]||{f:{}}).f).forEach(([k,v])=>{o[k]=(o[k]||0)+v*p.q;});});Object.keys(o).forEach(k=>{o[k]=lim372(k,o[k]);});if(TM372.size>600)TM372.clear();TM372.set(key,o);return o;}
+const cap372=()=>V361.cap+(FX372.off?0:V372.cap);
+function row372(a,ks){if(FX372.off||!ks||!art288(a))return [];const O=[];crew372(a).forEach(([c,t,w])=>{const m=rel372(c,a).m,v=Math.round(ks.reduce((s,k)=>s+part372(c,t,w,m,k),0));if(v)O.push([SEAT288[t].ic+" "+short22(c),v]);});live372(a).forEach(p=>{const X=AID372[p.id],v=X?Math.round(ks.reduce((s,k)=>s+(X.f[k]||0),0)*p.q):0;if(v)O.push([X.ic+" "+X.n,v]);});const s=O.reduce((x,y)=>x+y[1],0),c=clamp(s,-V372.q,V372.q);if(c!==s)O.push(["👥 The team, never more than "+V372.q,c-s]);return O;}
+{const _f=fx361;fx361=function(n,k){const v=_f.apply(this,arguments);if(FX372.off||!G.v288||!art288(n))return v;const x=team372(n)[k];return !x?v:KEY361[k][1]?v+Math.round(x):v+x;};}
+{const _s=score288;score288=function(h){const v=_s.apply(this,arguments),x=pf372(h,"hs");return x?clamp(Math.round(v+x),0,100):v;};}
+{const _a=ask288;ask288=function(n){const v=_a.apply(this,arguments);if(FX372.off||!v)return v;const F=v288Fix().fi[n]||{},x=(1+(F.h?pf372(F.h,"hp"):0))*(F.dk||1);if(x===1)return v;const y=v*x;return y>=1e5?Math.round(y/5000)*5000:Math.max(500,Math.round(y/500)*500);};}
+{const _l=learn365;learn365=function(w,k,day,v,big){return _l.call(this,w,k,day,v&&w?v*(1+pf372(w,"gr")):v,big);};}
+function xp372(n,t,v){if(!n||!v||!CREW372.has(tr372(n)))return;if(t!=="hun"&&t!=="host"){learn365(n,t,ev288(),v,1);return;}const V=v365Fix().pt,p=mu287(n);if(!p||p.st>=5)return;const x=V[n]||(V[n]={p:0,d:-1}),a=up365(n);x.p+=v*(1+pf372(n,"gr"));if(up365(n)>a){const s=mu287(n).st;log("crew",`⭐ ${n} has ${s} stars now.`);alert({ic:"⭐",cat:"ops",title:short22(n)+" has "+s+" stars now",lines:["Room for one more bonus."]});}}
+{const _b=back288;back288=function(h){const V=v288Fix(),b=new Set(Object.keys(V.fi)),r=_b.apply(this,arguments);try{const c=Object.keys(V.fi).filter(x=>!b.has(x)).length;xp372(h,"hun",6+c*8);}catch(e){console.warn("v372 trip",e);}return r;};}
+{const _s=sign288;sign288=function(n){const F=v288Fix().fi[n],h=F&&F.h,r=_s.apply(this,arguments);try{if(r&&h)xp372(h,"hun",40);}catch(e){console.warn("v372 sign",e);}return r;};}
+{const _s=scan293;scan293=function(n){try{if(!FX372.off&&art288(n)){const x=team372(n).sc||0;if(x<0&&frac(G.seed,"sc372",n,ev288())<-x){const w=crew372(n).find(c=>(base372(c[0],c[1]).sc||0)<0);log("crew",`🧯 ${w?w[0]:"The team"} keeps a story about ${n} out of the papers.`);return;}}}catch(e){console.warn("v372 scandal",e);}return _s.apply(this,arguments);};}
+{const _b=boo361;boo361=function(n){const r=_b.apply(this,arguments);if(r.length||!G||art288(n))return r;const p=mu287(n);if(!p||p.k!=="pub"||p.kd==="music")return r;const s=slots361(lv296(n)),k=G.seed+"|x|"+n+"|"+s;let L=SB361.get(k);if(!L){L=rank361(n,[]).slice(0,s);SB361.set(k,L);}return L;};}
+function day372(day){const V=v372Fix();Object.keys(V.pu).forEach(a=>{V.pu[a]=V.pu[a].filter(p=>p.till>=day);if(!V.pu[a].length)delete V.pu[a];});Object.keys(V.cd).forEach(k=>{if(V.cd[k]<=day)delete V.cd[k];});
+	const E=new Set(Object.keys(G.v288.hu||{}));arts288().forEach(a=>crew372(a).forEach(c=>E.add(c[0])));all335().forEach(x=>{const n=x.T[x.T.k];if(n)E.add(n);});
+	E.forEach(n=>{if(!CREW372.has(tr372(n)))return;own372(n);const i=free372(n);if(i<0){delete V.op[n];return;}if(V.op[n]==null){V.op[n]=day;return;}if(day-V.op[n]>=V372.wait){const id=rank372(n,V.bo[n]).find(x=>can372(n,x));if(id)put372(n,i,id,1);else V.op[n]=day;}});
+	if(dateOf(day).d===1&&!FX372.off)arts288().forEach(a=>{const T=team372(a),m=Math.round(T.mo||0);if(m)addTrust32(a,m);if(T.sc>0&&frac(G.seed,"sm372",a,day)<T.sc/5)scan293(a,"Somebody in the team of "+a+" talked");});}
+{const _d=day288;day288=function(day){const r=_d.apply(this,arguments);try{if(G.v288&&!MAPWIN)day372(day);}catch(e){console.warn("v372 day",e);}return r;};}
+const MODE372=[["🐢","CAREFUL",15,.7],["🎯","NORMAL",0,1],["🔥","ALL IN",-15,1.5]],PUB372=new Set(["film","net","pen","sport","host"]);
+const rk372=a=>rk291(art288(a)||{fo:0}),stat372=(a,o)=>{const A=art288(a)||{};return o.scan&&!Object.keys(o).some(k=>k!=="scan")&&!(A.sp||[]).includes("scan")?"No scandal":"";};
+const find372=(n,x)=>{const F=x&&v288Fix().fi[x];return F&&F.h===n?F:null;},tar372=x=>["nar","ask","stay","see"].some(k=>x.o[k]!=null);
+function do372p(n,a,id,md){const X=AID372[id],t=wk372(n),H=t==="hun",M=MODE372[md],pub=PUB372.has(t),s=sk372(n,X.k),key=n+"|"+(H&&!tar372(X)?"":a)+"|"+id,F=H?find372(n,a):null,r=H?null:a&&art288(a)?rel372(n,a):null;
+	const c=X.pr>10?X.pr:X.pr?Math.round(X.pr*V372.fee[pub?lv296(n)-1:H?0:rk372(a)-1]/50)*50:0,op=pub?Math.round(op267(n)/5):0,ch=clamp(Math.round(V372.ch[0]+V372.ch[1]*(s-V372.sk)+(r?V372.ch[2]*r.v:0)+op+M[2]),5,95),cd=(G.v372&&G.v372.cd[key])||0,w=cd-ev288();
+	let no="";if(H){if(tar372(X)){if(!F)no="Choose a find first.";else if(X.o.nar&&F.lo===F.hi)no="The guess is sure already.";else if(X.o.see&&F.see)no="Known already.";}if(!v288Fix().hu[n])no="Hire "+short22(n)+" first.";}else if(!a||!art288(a))no="Choose an artist first.";else no=stat372(a,X.o);
+	if(!no&&w>0)no="Again in "+w+" day"+(w>1?"s":"")+".";return {X,t,c,ch,s,no,w,key,r};}
+function say372(X,q){q=q||1;const L=tx372(X.f,q);Object.entries(X.o).forEach(([k,v])=>L.push(DOW372[k](k==="mood"||k==="team"||k==="rep"||k==="boost"?Math.round(v*q):v)));return L;}
+function tx372(f,m){m=m||1;return Object.entries(f).map(([k,v])=>{const K=KEY361[k],z=K[1],x=z?Math.round(v*m*(z==="n"&&Math.abs(v*m)<1?10:1))/(z==="n"&&Math.abs(v*m)<1?10:1):Math.round(v*m*100),p=x>0?"+":"−",a=Math.abs(x);return !x?"":K[2]?`${K[0]} ${a}% ${x>0?K[2]:K[3]}`:`${K[0]} ${p}${a}${z==="q"?" quality":z==="n"?"":"%"}`;}).filter(Boolean);}
+function go372(n,a,id,md){const P=do372p(n,a,id,md),X=P.X,V=v372Fix(),d=ev288(),M=MODE372[md],H=P.t==="hun";if(P.no){toast(P.no);return null;}if(clean()+G.dirty<P.c){toast("Not enough money: "+money(P.c)+" needed.");return null;}
+	if(P.c){payAny(P.c);book14("mus288",P.c,H?"hunt":"pro");if(!H&&art288(a))add292(art288(a),"po",P.c);if(PUB372.has(P.t))earn348(n,P.c,"wage",X.n,"Virelli Records");}
+	V.sq=(V.sq||0)+1;const u=frac(G.seed,"do372",P.key,V.sq)*100,r=u<P.ch*.25?2:u<P.ch?1:0,q=r?Math.round(M[3]*(r===2?V372.great:1)*100)/100:0,to=H&&!tar372(X)?n:a;V.cd[P.key]=d+(r?X.cd:Math.max(3,Math.ceil(X.cd/2)));
+	if(r){if(Object.keys(X.f).length&&X.d){V.pu[to]=(V.pu[to]||[]).filter(p=>p.id!==id).concat([{id,n,q,till:d+X.d}]);}const A=art288(a),F=H?find372(n,a):null,o=X.o,z=v=>Math.round(v*q);
+		if(A){if(o.mood)addTrust32(a,z(o.mood));if(o.team)crew372(a).forEach(c=>add361(c[0],a,Math.max(1,Math.round(o.team/2*q))));if(o.scan)A.sp=(A.sp||[]).filter(x=>x!=="scan");if(o.rest)A.sp=(A.sp||[]).filter(x=>x!=="tired");if(o.boost)boost292(A,z(o.boost),"j:"+id,"m");if(P.r&&!o.team)add361(n,a,1);}
+		if(o.rep)rep288(z(o.rep),X.n+": "+short22(n));if(F){if(o.nar){const T=v288Fix().tl[a];if(T){F.lo=Math.min(T.mx,F.lo+1);F.hi=Math.max(T.mx,F.hi-1);}}if(o.ask)F.dk=(F.dk||1)*(1+o.ask*q);if(o.stay)F.till+=o.stay;if(o.see)F.see=1;}
+	}else if(art288(a)&&!H){if(md===2)addTrust32(a,-2);if(md===2)add361(n,a,-1);}
+	xp372(n,P.t,[2,6,12][r]);VR372++;V.dn[n]=[[d,id,H&&!tar372(X)?"":a,r]].concat(V.dn[n]||[]).slice(0,8);log("crew",`${X.ic} ${n}: ${X.n}${a&&!(H&&!tar372(X))?" for "+a:""} — ${["it did not work","it worked","better than hoped"][r]}.`);flush312();return {r,X,q,P};}
+const B372={raf:0,ev:null,el:null},BL372="#modal .aa372,#modal .pf49[data-tr372] .bs40.on,#modal .jt372,#modal .pf49[data-tr372] .pic40,#modal .tp372";
+const mix372=c=>/^#/.test(c||"")?c:"#f0cf7a";
+function light372(){B372.raf=0;const e=B372.ev,el=e&&e.target&&e.target.closest&&e.target.closest(BL372);if(B372.el&&B372.el!==el){B372.el.style.removeProperty("--lx");B372.el.style.removeProperty("--ly");B372.el.style.removeProperty("--tx3");B372.el.classList.remove("lit372");}
+	B372.el=el||null;if(!el||still239())return;const r=el.getBoundingClientRect(),z=el.currentCSSZoom||1,x=clamp((e.clientX-r.left)/r.width,0,1),y=clamp((e.clientY-r.top)/r.height,0,1),b=el.matches(".tp372,.pic40"),T=b?2:9;el.classList.add("lit372");el.style.setProperty("--lx",Math.round(x*r.width/z)+"px");el.style.setProperty("--ly",Math.round(y*r.height/z)+"px");el.style.setProperty("--tx3",b?"none":`perspective(700px) rotateX(${((.5-y)*T).toFixed(1)}deg) rotateY(${((x-.5)*T).toFixed(1)}deg) scale(1.03)`);}
+document.addEventListener("pointermove",e=>{if(MAPWIN||!document.querySelector("#modal.on [data-tr372]"))return;B372.ev=e;if(!B372.raf)B372.raf=requestAnimationFrame(light372);},{passive:true});
+const disc372=(p,c)=>`<span class="dc372"><i class="dc291 ${p>=78?"l3":p>=66?"l2":p>=50?"l1":""}"></i><b>${c||p+"%"}</b></span>`;
+document.addEventListener("click",e=>{const q=e.target&&e.target.closest?e.target.closest("#modal .sr372,#modal .jb372 .tp372 .st288,#modal .pf49[data-tr372] .lv40"):null;if(!q||MAPWIN)return;const P=q.closest(".pop"),c=mix372(P&&P.style.getPropertyValue("--k372"));
+	if(q.classList.contains("sr372")){const v=+q.querySelector("em").textContent||1,b=q.querySelector("i"),r=b.getBoundingClientRect();snd304("pick",clamp(v-3,0,7));spark304(r.left+r.width*v/10,r.top+r.height/2,6+v,{w:30,v:150+v*14,r:2.6,l:.7,c});pop304(q);return;}
+	const r=q.getBoundingClientRect(),n=clamp(Math.round(lv372(P.dataset.n40||U372.now||"")||3),1,5),w=q.classList.contains("lv40")?r.width*.6:r.width;for(let i=0;i<n;i++)setTimeout(()=>{snd304("pick",i+2);spark304(r.left+w*(i+.5)/5,r.top+r.height/2,12,{w:14,v:190,r:3,l:.8,c:"#ffd95e"});},i*95);pop304(q);});
+function boom372(id,r){const b=[...document.querySelectorAll("#modal .aa372")].find(x=>x.dataset.do372.split("|")[2]===id);if(!b)return;const [x,y]=mid304(b),P=b.closest(".pop"),c=mix372(P.style.getPropertyValue("--k372"));if(r===0){snd304("off");pop304(b,"shake");return;}snd304(r===2?"yes":"coin");spark304(x,y,r===2?90:30,{w:120,v:r===2?620:300,r:r===2?4.5:3.2,l:r===2?1.5:.9,c:"#ffd95e"});if(r===2)spark304(x,y,50,{w:120,v:520,r:4,l:1.4,c});if(!still239())b.animate([{transform:"perspective(700px) rotateY(0)"},{transform:"perspective(700px) rotateY(360deg)"}],{duration:r===2?900:600,easing:"cubic-bezier(.2,.8,.3,1)"});}
+const U372={n:"",p:"",s:"",st:0,ja:{},md:1,add:"",last:null};
+const NB372={pitch:"vox",quick:"flo",hook:"wri",duet:"cre",show:"sta",sold:"cha",lung:"end",close:"cool",tv:"cam",viral:"soc",jury:"cre",army:"soc",bill:"cha",boss:"bus",tefl:"cool",lift:"cha"},NR372={studio:["vox","wri"],stage:["sta","end"],television:["cam","cha"],socials:["soc","cre"]};
+const kn372=id=>FX372.off?SK32.find(q=>q[0]===B361[id][4]):SKD372[NB372[id]];
+const col372=n=>(TR372[tr372(n)]||["","","#c9a24a"])[2],tn372=n=>(TR372[tr372(n)||wk372(n)]||["","",""])[1];
+const sg372=(v,g)=>`<span class="${g?"g":"r"}">${v}</span>`,ef372=(f,m)=>{const K=Object.keys(f);return K.map(k=>{const o={};o[k]=f[k];const t=tx372(o,m)[0];return t?sg372(t,LOW372.has(k)?f[k]<0:f[k]>0):"";}).join("");};
+function tip372(n,k){const t=tr372(n)||wk372(n),v=sk372(n,k),L=[SKD372[k][2]+": "+v+" of 10"],R=(SF372[t]||"").split(";").filter(x=>x.split(" ")[0]===k).map(x=>{const [,b,c]=x.split(" "),o={};o[b]=(v-V372.sk)*+c;return tx372(o)[0];}).filter(Boolean);if(R.length)L.push(R.join(", "));
+	const B=t==="art"||!BON372[t]?BOO361.filter(b=>NB372[b[0]]===k).map(b=>b[2]+" "+b[5]):list372(n).filter(b=>b.k===k).map(b=>b.n+" "+b.v);if(B.length&&!["film","net","pen","sport"].includes(t))L.push("Opens: "+B.slice(0,5).join(", "));return L.join("\n");}
+function rows372(n){const [a,b]=SET372[tr372(n)],L=[];for(let i=0;i<6;i++)[a[i],b[i]].forEach(([k])=>{const v=sk372(n,k),S=SKD372[k];L.push(`<div class="sr40 sr372" style="--i:${L.length}" data-tip="${esc(tip372(n,k))}"><span>${S[1]} ${S[2]}</span><i><b style="transform:scaleX(${(v/10).toFixed(2)})"></b></i><em>${v}</em></div>`);});return L.join("");}
+const t372=(x,i)=>`<button class="ti49 ti361 ${x.bad?"bad":"good"}${U372.p==="t:"+i?" on":""}" data-t372="${i}" data-tip="${esc(x.n+" "+["I","II","III"][x.l-1]+"\n"+(tx372(x.f,V372.mul[x.l-1]).join(" · ")||"–"))}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" class="o"/><circle cx="20" cy="20" r="14.5" class="i"/><text x="20" y="21.5" text-anchor="middle" dominant-baseline="middle" font-size="16">${x.ic}</text></svg><b>${esc(x.n)}</b><small>${["I","II","III"][x.l-1]}</small></button>`;
+function slot372(n,i){const L=bo372(n),b=BID372[L[i]],s=slots372(n);if(b)return `<button class="bs40 on bo361${U372.p==="b:"+i?" sel":""}" data-b372="${i}" data-tip="${esc(b.n+"\n"+tx372(b.f).join(" · "))}">${b.ic}<small>${esc(b.n)}</small></button>`;return i<s?`<button class="bs40 add bo361${U372.p==="c:"+i?" sel":""}" data-b372="${i}" data-tip="${mine372(n)?"Choose a bonus. It stays for ever.":"Opens when they work for us."}">＋<small>BONUS ${i+1}</small></button>`:`<button class="bs40 bo361 shut" data-b372="${i}" data-tip="Opens with ${i+1} stars. Work gives them stars.">🔒<small>${i+1} ★</small></button>`;}
+const face372=x=>`<button class="nm361" data-p24="${esc(x)}"><span class="fc361">${face75(x)}</span><b>${esc(short22(x))}</b></button>`;
+function pan372(n){const [a,id]=(U372.p||"").split(":"),hd=(t,r)=>`<div class="ph361"><h4>${t}</h4>${r||""}<button class="btn ghost" data-x372="1" title="Close">✕</button></div>`;if(!a)return "";
+	if(a==="t"){const x=tra372(n)[+id];if(!x)return "";const h=hate372(n),nm=i=>T361[i][1]+" "+T361[i][2],R=arts288().filter(y=>!dead288(y)).map(y=>{const J=tra361(y).map(q=>q[0]),g=gn372(y);return [y,x.k==="l"?gs372(n).includes(g)?["Same sound","g"]:h===g?["Hates it","r"]:["–","mu"]:x.same&&J.includes(x.same)?["Same trait","g"]:J.some(q=>x.c.includes(q))?["Clashes","r"]:J.some(q=>x.li.includes(q))?["Likes it","g"]:["–","mu"]];}).sort((p,q)=>(p[1][1]==="mu")-(q[1][1]==="mu")).slice(0,6);
+		return hd(`${x.ic} ${esc(x.n).toUpperCase()} ${["I","II","III"][x.l-1]}`,`<div class="ef361">${ef372(x.f,V372.mul[x.l-1])}</div>`)+`<div class="tw361"><div><u>${x.k==="l"?"CANNOT STAND":"CLASHES WITH"}</u><p class="r">${x.k==="l"?h?LOV372[h][0]+" "+SH287[h]:"–":x.c.map(nm).join(" · ")||"–"}</p></div><div><u>GETS ON WITH</u><p class="g">${x.k==="l"?gs372(n).map(g=>LOV372[g][0]+" "+SH287[g]).join(" · "):(x.same?[x.same]:[]).concat(x.li).map(nm).join(" · ")||"–"}</p></div></div>${R.length?`<div class="tb361">${`<div class="hd"><u>OUR ARTIST</u><u>THIS TRAIT</u><u>TOGETHER</u></div>`.repeat(R.length>1?2:1)}${R.map(([y,w])=>`<div>${face372(y)}<span class="${w[1]}">${w[0]}</span>${word372(n,y)}</div>`).join("")}</div>`:`<p class="no361">Nobody yet</p>`}`;}
+	if(a==="b"){const b=BID372[bo372(n)[+id]];return b?hd(`${b.ic} ${esc(b.n).toUpperCase()}`)+`<div class="ef361">${ef372(b.f)}</div>`:"";}
+	if(a==="c"){const L=bo372(n),s=U372.s,b=s&&BID372[s];return hd(`CHOOSE BONUS ${+id+1}`,b?`<span class="ef361 one">${tx372(b.f).join(" · ")}</span><button class="btn gold" data-ok372="${esc(n)}|${id}|${s}">✔ ${esc(b.n).toUpperCase()}</button>`:"")+`<div class="gr361 gr372">${list372(n).map(x=>{const h=L.includes(x.id),o=can372(n,x.id),K=SKD372[x.k];return `<button class="bx361 ${h?"has":o?"ok":"no"}${s===x.id?" sel":""}" data-c372="${x.id}" aria-pressed="${s===x.id}" data-tip="${esc(x.n+"\n"+tx372(x.f).join(" · ")+(h?"":"\nNeeds "+K[2]+" "+x.v+(o?"":", now "+sk372(n,x.k))))}"><i>${x.ic}</i><b>${esc(x.n)}</b><small>${h?"✔":`${K[1]} ${x.v}`}</small></button>`;}).join("")}</div>`;}
+	return "";}
+function draw372(n){const g=$("#modal .pop.pf49 .pg49");if(!g)return;let e=g.querySelector(".pn361");const h=pan372(n);if(!h){if(e)e.remove();}else{const nw=!e;if(nw){e=document.createElement("div");e.className="pn361 pn372";g.append(e);}e.classList.toggle("in361",nw);e.innerHTML=h;}
+	g.querySelectorAll("[data-t372]").forEach(x=>x.classList.toggle("on",U372.p==="t:"+x.dataset.t372));const b=g.querySelector(".bss40");if(b)b.innerHTML=[0,1,2,3,4].map(i=>slot372(n,i)).join("");}
+function open372(n,p){if(U372.p===p)p="";if(p!==U372.p)U372.s="";U372.p=p;draw372(n);}
+function tile372(n){const t=wk372(n);if(!t)return null;const H=(G.v288.hu||{})[n],L=seat372(t)?for366(t,n).length:0,T=TR372[t];return {t,ic:T[0],b:T[3],s:t==="hun"?H?state288(n)[0]:"not hired yet":seat372(t)?L?(L===1?TR372[t][1]+" of ":"")+short22(for366(t,n)[0])+(L>1?" +"+(L-1):""):"no artist yet":"with our artists"};}
+function job372t(n,P,K){const b2=P.querySelector(".b2-49");if(!b2||b2.querySelector(".jt372"))return;const own=tr372(n),jb=b2.querySelector(".jb205"),A=art288(n);let h="";
+	if(own==="art"){if(A||v288Fix().fi[n]||(mu287(n)||{}).k!=="art"||G.crew.includes(n))return;h=`<button class="bt49 jt372 g" data-sh372="${esc(n)}" data-tip="Sends the best hunter to their city."><i>🔭</i><span><b>SEND A HUNTER</b><small>${esc((mu287(n)||{}).city||"")}</small></span></button>`;}
+	else{const T=tile372(n);if(!T)return;h=`<button class="bt49 jt372 g" data-jb372="${esc(n)}" data-tip="${esc(T.t==="hun"?"What they heard, where they are, and what they can do.":"Their artists, the days ahead, and what they can do.")}"><i>${T.ic}</i><span><b>${T.b}</b><small>${esc(T.s)}</small></span></button>`;}
+	const tl=b2.querySelector(".tl288");if(tl&&CREW372.has(own))tl.remove();if(jb&&own&&["","give","job"].includes(jb.dataset.jb205)&&K!=="ours"){jb.insertAdjacentHTML("beforebegin",h);jb.remove();}else if(jb)jb.insertAdjacentHTML("beforebegin",h);else b2.insertAdjacentHTML("beforeend",h);}
+function card372(n){const P=!MAPWIN&&G.v288&&$("#modal .pop.pf49"),g=P&&P.querySelector(".pg49");if(!g||g.dataset.v372||FX372.off)return;const t=tr372(n),K=kind40(n,who24(n));if(K==="minor"||K==="dead")return;if(!t){if(wk372(n)){g.dataset.v372=1;job372t(n,P,K);}return;}g.dataset.v372=1;if(U372.n!==n){U372.n=n;U372.p="";U372.s="";U372.st=0;}
+	P.dataset.tr372=t;P.style.setProperty("--k305",col372(n));P.style.setProperty("--k372",col372(n));const srs=g.querySelector(".srs40"),h4=g.querySelector(".skh40 h4");
+	if(srs){const o=document.createDocumentFragment();while(srs.firstChild)o.appendChild(srs.firstChild);srs._o372=o;srs.innerHTML=rows372(n);if(h4){const i=h4.querySelector(".ii");if(i)i.dataset.tip="Twelve skills of the trade, 1 to 10. They grow with the stars, and every point works in the records, the tours, the videos and the money.";if(K==="ours")h4.insertAdjacentHTML("beforeend",` <button class="xh122 st372" data-st372="1" data-tip="The skills of the street">🏙️ STREET</button>`);}}
+	if(CREW372.has(t)){const sw=g.querySelector(".sw262"),c=g.querySelector(".tc49"),bs=g.querySelector(".bss40"),bl=g.querySelector(".bsr40 .nl40"),rg=g.querySelector(".bds40");if(sw)sw.remove();
+		if(c)c.innerHTML=`<span class="nl40">TRAITS ${ii("The sound they love, where they come from, and who they are. Green helps, red has a price; click one to see who on our label likes it or cannot stand it.")}</span>`+tra372(n).map(t372).join("");
+		if(bl)bl.innerHTML=`BONUSES ${ii("One for every star. A bonus stays for ever; after 30 days they choose one alone.")}`;if(bs){bs.classList.add("b372");bs.innerHTML=[0,1,2,3,4].map(i=>slot372(n,i)).join("");}
+		if(rg){const o=op267(n),nm=Math.round(clamp(8+lv372(n)*16+frac(G.seed,"nm372",n)*12,0,100)),l=Math.round(loy24(n,who24(n))),z=v=>v>=70?"#e6c46c":v>=40?"#c9a24a":"#b5281f";rg.innerHTML=RD361+ring361((o+100)/2,"OPINION",o>=70?"#4f8a46":o>=0?"#c9a24a":"#b5281f","o372","What they think of Luis.",(o>0?"+":"")+o)+ring361(nm,"NAME",col372(n),"n372","How well the business knows them.")+ring361(l,mine372(n)||K==="ours"?"LOYALTY":"TRUST",z(l),"l372","How far they trust us.");count361(rg);}}
+	else if(t!=="art"&&!g.dataset.v361){const sw=g.querySelector(".sw262"),c=g.querySelector(".tc49"),bs=g.querySelector(".bss40"),bl=g.querySelector(".bsr40 .nl40");if(sw)sw.remove();U361.n=n;U361.p="";if(c)c.innerHTML=`<span class="nl40">TRAITS ${ii("Green helps, red has a price. Friends of an artist work better together.")}</span>`+tra361(n).map(([k,l])=>ti361(k,l)).join("");if(bl)bl.innerHTML=`BONUSES ${ii("They come with the fame of a star.")}`;if(bs)bs.innerHTML=[0,1,2,3].map(i=>slot361(n,i)).join("");}
+	const bu=g.querySelector(".bu40");if(bu&&t!=="art"){const [a,b]=top372(n);bu.innerHTML=`${TR372[t][0]} <b>${SKD372[a[0]][2]} ${a[1]}</b><small> · then ${SKD372[b[0]][2]} ${b[1]}</small>`;bu.dataset.tip="What they do best.";}job372t(n,P,K);try{alive305(P);}catch(e){}}
+{const _p=pf40;pf40=function(n){const r=_p.apply(this,arguments);try{card372(n);}catch(e){console.warn("v372 card",e);}return r;};}
+{const _p=person305;person305=function(n){const r=_p.apply(this,arguments);try{const P=!MAPWIN&&$("#modal .pop.pf49");if(P&&P.dataset.tr372)P.style.setProperty("--k305",P.style.getPropertyValue("--k372"));}catch(e){}return r;};}
+{const _c=col305;col305=function(p){const t=p.dataset.tr372;if(!t||!TR372[t])return _c.apply(this,arguments);const h=TR372[t][2];return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255*.8);};}
+{const _l=lvShow40;lvShow40=function(n,W,K){if(!FX372.off&&K!=="minor"&&!MAPWIN){const t=tr372(n);if(t)return clamp(Math.round(lv372(n)),1,5);}return _l.apply(this,arguments);};}
+const rl372=(n,a)=>CREW372.has(tr372(n))||!tr372(n)?rel372(n,a):rel361(n,a);
+const wd372=(n,a)=>{const r=rl372(n,a);return `<em class="wd361 ${r.c}" data-tip="${esc(r.L.map(x=>x[1]).join("\n")||"Nothing between them yet.")}">${r.t}</em>`;};
+const nx372=a=>{const t=ev288(),M=map362(a,t,t+30),k=[...M.keys()].filter(d=>!["re","rs","bo"].includes((M.get(d)||{}).t)).sort((x,y)=>x-y)[0];if(k==null)return "–";const x=M.get(k);return `${x.ic} ${esc(x.nm)} · ${k===t?"today":"in "+(k-t)+" d"}`;};
+const DW372=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function days372(a){const t=ev288(),M=map362(a,t,t+13);return `<div class="dy372">${Array.from({length:14},(_,i)=>{const d=t+i,x=M.get(d),D=dateOf(d);return `<button class="${x?"on t-"+esc(x.t):""}" data-cal361="${esc(a)}" ${x?`data-tip="${esc(x.nm)}"`:""}><u>${DW372[D.w]} ${D.d}</u><i>${x?x.ic:""}</i><b>${x?esc(x.nm):"free"}</b></button>`;}).join("")}</div>`;}
+function arts372(n,t){const L=arts288().filter(a=>!dead288(a));return seat372(t)?L.filter(a=>seats288(art288(a),t).includes(n)):t==="hun"?Object.keys(v288Fix().fi).filter(x=>v288Fix().fi[x].h===n):L.sort((x,y)=>rl372(n,y).v-rl372(n,x).v);}
+const tb372=(H,R,c)=>`<div class="tw tw372 ${c||""}"><table class="tb329"><thead><tr>${H.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${R.join("")}</tbody></table></div>`,pn372=x=>`<span class="pn372"><span class="sf372" data-p24="${esc(x)}">${face75(x)}</span><b class="pn24" data-p24="${esc(x)}">${esc(short22(x))}</b></span>`;
+function add372(n,t){const C=arts288().filter(a=>!dead288(a)&&!seats288(art288(a),t).includes(n)).sort((x,y)=>(seats288(art288(x),t).length)-(seats288(art288(y),t).length)||rel372(n,y).v-rel372(n,x).v),f=fly131(n,{id:"mu288"});return `<h4>PUT WITH AN ARTIST</h4>`+(C.length?tb372(["ARTIST","LEVEL","TOGETHER","HAS NOW",""],C.map(a=>{const S=seats288(art288(a),t),full=t!=="mkt"?S.length:S.length>=V366.max,old=full?S[S.length-1]:"",c=cands366(pickS366(a,t,old)).find(x=>x.n===n),w=!c?"Not free now.":c.c==="o"?short22(n)+" has no time left.":"";return `<tr><td>${pn372(a)}</td><td>${RANK288[rk372(a)-1]}</td><td>${wd372(n,a)}</td><td>${S.length?S.map(who329).join(", "):"–"}</td><td class="r"><button class="btn62 ${w?"no282":"g"}" ${w?`data-n282="${esc(w)}"`:f?`data-fl335="${esc(n)}"`:""} data-pt372="${esc(a)}|${t}|${esc(n)}|${esc(old)}">${old?"⇄ PUT":"＋ PUT"}</button></td></tr>`;}),"ls372"):none372("No artist has signed yet."));}
+const none372=t=>`<div class="em329"><b>${t}</b><button class="buy g" data-pl372="1">🔭 TALENT POOL</button></div>`;
+function left372(n,t,L,a){const V=v288Fix(),U=U372;if(U.add===n)return add372(n,t);if(t==="hun"){const S=arts288().filter(x=>art288(x).h===n);return `<h4>WHAT THEY HEARD</h4>`+(L.length?tb372(["NAME","SOUND","TALENT","ASKS","LEFT"],L.map(x=>{const F=V.fi[x];return `<tr class="${x===a?"on":""}" data-ja372="${esc(x)}"><td>${pn372(x)}</td><td>${esc(SH287[gn372(x)]||"")}</td><td>${F.lo===F.hi?F.lo+" ★":F.lo+"–"+F.hi+" ★"}</td><td>${money(ask288(x))}</td><td>${Math.max(0,F.till-ev288())} d</td></tr>`;}),"ls372"):`<p class="no361">Nobody at this moment</p>`)+(S.length?`<h4>SIGNED THROUGH THEM</h4>`+tb372(["ARTIST","LEVEL","MOOD"],S.slice(0,5).map(x=>`<tr><td>${pn372(x)}</td><td>${RANK288[rk372(x)-1]}</td><td>${mood288(x)}</td></tr>`)):"");}
+	return `<h4>${seat372(t)?"THEIR ARTISTS":"OUR ARTISTS"}${seat372(t)?` <button class="btn62 g" data-ad372="${esc(n)}">＋ ARTIST</button>`:""}</h4>`+(L.length?tb372(["ARTIST","LEVEL","MOOD","TOGETHER","NEXT"].concat(seat372(t)?[""]:[]),L.map(x=>`<tr class="${x===a?"on":""}" data-ja372="${esc(x)}"><td>${pn372(x)}</td><td>${RANK288[rk372(x)-1]}</td><td class="${col276(mood288(x),1)}">${mood288(x)}</td><td>${wd372(n,x)}</td><td>${nx372(x)}</td>${seat372(t)?`<td class="r"><button class="btn62 of372" data-of372="${esc(x)}|${t}|${esc(n)}" data-tip="Stands down" aria-label="Stands down">✕</button></td>`:""}</tr>`),"ls372"):none372("No artist has signed yet."));}
+function run372(n,t){const X=t==="hun"?[n]:arts372(n,t),R=X.flatMap(a=>live372(a).filter(p=>p.n===n).map(p=>[a,p])),D=((G.v372||{}).dn||{})[n]||[];return (R.length?`<h4>AT WORK</h4>`+tb372(["WHAT",t==="hun"?"":"ARTIST","BRINGS","UNTIL"],R.slice(0,5).map(([a,p])=>{const x=AID372[p.id];return `<tr><td>${x.ic} ${x.n}</td><td>${t==="hun"?"":esc(short22(a))}</td><td class="g">${tx372(x.f,p.q)[0]||""}</td><td>${fmtDate(p.till,1)}</td></tr>`;})):"")+(D.length?`<h4>LATEST</h4>`+tb372(["WHAT","ARTIST","RESULT"],D.slice(0,4).map(([d,id,a,r])=>{const x=AID372[id];return `<tr><td>${x.ic} ${x.n}</td><td>${a?esc(short22(a)):"–"}</td><td><em class="wd361 ${["r","g","g"][r]}">${["FLOP","GOOD","GREAT"][r]}</em></td></tr>`;})):"");}
+const round372=(n,a)=>`<h4>AROUND ${esc(first22(a)).toUpperCase()}</h4>`+tb372(["WORK","NAME","STARS","TOGETHER"],["man","prod","voc","dir","mkt"].flatMap(k=>{const S=seats288(art288(a),k);return S.length?S.map(x=>[k,x]):[[k,""]];}).filter(([k,x])=>x!==n).map(([k,x])=>`<tr><td>${SEAT288[k].ic} ${SEAT288[k].n}</td>${x?`<td>${who329(x)}</td><td>${st288(star288(x,k))}</td><td>${wd372(x,a)}</td>`:`<td colspan="3"><button class="btn62 g" data-pk372="${esc(a)}|${k}">＋ CHOOSE</button></td>`}</tr>`));
+const book372=(a,t)=>BOOK372[t].length?`<div class="bk372">${BOOK372[t].map(k=>{const K=k==="vi"?["🎬","Video"]:k==="tk"?["📺","Talk show"]:K362[k];return `<button class="btn62 g" data-bo372="${esc(a)}|${k}">${K[0]} ${K[1]}</button>`;}).join("")}</div>`:"";
+function acts372(n,a,t){const U=U372,M=U.md;return `<div class="mo372"><h4>WHAT ${esc(first22(n)).toUpperCase()} CAN DO</h4><span class="sg372">${MODE372.map((m,i)=>`<button class="${i===M?"on":""}" data-md372="${i}" data-tip="${["Safer, and it brings less.","As usual.","Riskier, and it brings more. A flop hurts the mood."][i]}">${m[0]} ${m[1]}</button>`).join("")}</span></div><div class="ac372">${ACT372[t].map(X=>{const P=do372p(n,a,X.id,M),on=live372(t==="hun"&&!tar372(X)?n:a).find(p=>p.id===X.id&&p.n===n),L=U.last&&U.last.id===X.id&&U.last.n===n?["flop","good","great"][U.last.r]:"";return `<button class="btn62 ${P.no?"no282":"g"} aa372 ${on?"live":""} ${L}" data-do372="${esc(n)}|${esc(a||"")}|${X.id}|${M}" ${P.no?`data-n282="${esc(P.no)}"`:P.c?`data-p282="${P.c}"`:""} data-tip="${esc(X.n+"\n"+say372(X,MODE372[M][3]).join(" · ")+(X.d?" · "+X.d+" days":"")+"\n"+SKD372[X.k][2]+" "+P.s)}"><i>${X.ic}</i><b>${X.n}</b><span class="e372">${say372(X,MODE372[M][3])[0]}</span><span class="f372">${disc372(P.ch)}<u>${P.w>0?"⏳ "+P.w+" d":P.c?money(P.c):"free"}</u></span></button>`;}).join("")}</div>`;}
+function right372(n,a,t){const V=v288Fix();if(t==="hun"){const F=a&&V.fi[a],p=a&&mu287(a);return `${F?`<div class="hd362 h372">${pn372(a)}<span>${esc((GEN287[gn372(a)]||["",""])[1])}</span><span>${F.lo===F.hi?F.lo+" ★":F.lo+"–"+F.hi+" ★"}</span><span>${esc((p||{}).city||"")}</span>${F.see?tra361(a).map(([k,l])=>`<span class="tn273 ${T361[k][5]?"r":"g"}" data-tip="${esc(say361(k,l))}">${T361[k][1]} ${T361[k][2]}</span>`).join(""):""}<button class="buy g" data-mu288="con|${esc(a)}">📜 CONTRACT</button></div>`:""}${acts372(n,F?a:"",t)}`;}
+	return a?`<div class="hd362 h372">${pn372(a)}<span>${esc((GEN287[gn372(a)]||["",""])[1])}</span><span>${RANK288[rk372(a)-1]}</span>${wd372(n,a)}<button class="btn62" data-cal361="${esc(a)}">📅 CALENDAR</button><button class="btn62" data-mu288="tal|${esc(a)}">🎵 TALENT</button></div>${days372(a)}${book372(a,t)}${acts372(n,a,t)}`:acts372(n,"",t);}
+function jobD372(n){const t=wk372(n);if(!t||!G.v288||MAPWIN)return null;const U=U372,T=TR372[t],L=arts372(n,t);let a=U.ja[n];if(!L.includes(a))a=U.ja[n]=L[0]||"";if(U.add&&(U.add!==n||!seat372(t)))U.add="";const V=v288Fix(),H=V.hu[n],k=seat372(t),u=k?used288(n,k):0,c=k?cap288(n,k):0,[b]=top372(n),w=k?k==="man"?man372(n)+"%":k==="prod"?"4%":money(k==="mkt"?a?pay288(n,k,a):0:pay288(n,k,a||"")):t==="hun"?money(wageH288(n)):"";
+	const why=t==="hun"&&!H?noHire288(n):"",f=t==="hun"&&!H?fly131(n,{id:"mu288"}):null,tr=H&&H.tr,big=(x,y,z)=>`<span class="hc366">${x} <b class="${z||""}">${y}</b></span>`;
+	pop62("jb372:"+n,{ic:T[0],kick:T[1].toUpperCase(),title:esc(n)+" "+ii(t==="hun"?"What this hunter heard, and what makes the next trip better.":k?"Their artists and the days ahead. Friends work better together, and every job is worth more in the hands of somebody who knows it.":"What this star does with one of our artists. The better they like Luis, the better it goes."),w:2440,cls:"p288 sw329p jb372",
+		body:`<div class="jb372b no280 nogrow267" style="--k372:${T[2]}"><div class="tp372"><u class="mq372" aria-hidden="true"></u><u class="mq372 z" aria-hidden="true"></u><u class="sp372" aria-hidden="true"></u><u class="sp372 z" aria-hidden="true"></u><span class="sf372 b" data-p24="${esc(n)}">${face75(n)}</span>${st288(lv372(n),1)}${big("BEST AT",SKD372[b[0]][2]+" "+b[1])}${k?`<span class="hc366 tb366 ${u>=c?"fu":""}">TIME <u><i style="transform:scaleX(${clamp(u/Math.max(1,c),0,1)})"></i></u><b>${u} / ${c}</b></span>`:""}${w?big(k==="man"||k==="prod"?"SHARE":"WAGE A MONTH",w):big("OPINION",(op267(n)>0?"+":"")+op267(n))}${t==="hun"?big("STATE",H?tr&&!tr.back2?"⏳ "+esc(tr.c)+" · "+Math.max(0,tr.back-ev288())+" d":state288(n)[0]:"NOT HIRED"):""}<span class="fl366"></span>${t==="hun"?!H?`<button class="buy ${why?"r no282":"g"}" ${why?`data-n282="${esc(why)}"`:`data-p282="${wageH288(n)}"`} data-hi288="${esc(n)}">🤝 HIRE · ${money(wageH288(n))}</button>`:tr&&tr.back2?`<button class="buy g" data-mu288="rep|${esc(n)}">📜 THE REPORT</button>`:!tr?`<button class="buy g" data-mu288="scout|${esc(n)}">🔭 GO SCOUT</button>`:"":""}</div>
+		<div class="gd372"><section>${left372(n,t,L,a)}${U.add===n?"":run372(n,t)+(a&&t!=="hun"?round372(n,a):"")}</section><section>${right372(n,a,t)}</section></div></div>`,foot:U.add===n?`<button class="btn62" data-ad372="">◀ THEIR ARTISTS</button>`:""},true);const P=$("#modal .pop.jb372");if(P){P.dataset.tr372=t;P.style.setProperty("--k372",T[2]);P.style.setProperty("--k305",T[2]);}U.now=n;return $("#modal");}
+const job372=stack32(n=>jobD372(n),n=>"jb372:"+n);
+const re372=n=>jobD372(n);
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-t372],[data-b372],[data-c372],[data-ok372],[data-x372],[data-st372],[data-jb372],[data-sh372],[data-ja372],[data-ad372],[data-pt372],[data-md372],[data-do372],[data-bo372],[data-pl372],[data-of372],[data-pk372]");if(!t||MAPWIN||typeof G==="undefined"||!G)return;const D=t.dataset,U=U372,n=U.n;
+	if(D.x372){open372(n,"");return;}if(D.t372){open372(n,"t:"+D.t372);return;}
+	if(D.b372!=null){const i=+D.b372;if(bo372(n)[i])open372(n,"b:"+i);else if(i<slots372(n)&&mine372(n))open372(n,"c:"+Math.max(0,free372(n)));else toast(D.tip||"");return;}
+	if(D.c372){const id=D.c372;if(bo372(n).includes(id))return;if(!can372(n,id)){const b=BID372[id];toast(`${b.n} needs ${SKD372[b.k][2]} ${b.v}. Work gives stars, and stars make the skills grow.`);return;}U.s=U.s===id?"":id;draw372(n);return;}
+	if(D.ok372){const [x,i,id]=D.ok372.split("|");if(put372(x,+i,id)){U.p="";U.s="";draw372(x);}return;}
+	if(D.st372){const s=$("#modal .pop.pf49 .srs40");if(!s||!s._o372)return;const o=document.createDocumentFragment();while(s.firstChild)o.appendChild(s.firstChild);s.appendChild(s._o372);s._o372=o;U.st=U.st?0:1;t.textContent=U.st?TR372[tr372(n)][0]+" "+TR372[tr372(n)][1].toUpperCase():"🏙️ STREET";t.dataset.tip=U.st?"The skills of the trade":"The skills of the street";return;}
+	if(D.jb372){const x=D.jb372;keep40(x);U.last=null;U.add="";const w=wk372(x);if(seat372(w)&&!arts372(x,w).length&&arts288().length)U.add=x;job372(x);return;}
+	if(D.sh372){send372(D.sh372);return;}if(D.pl372){$("#modal").classList.remove("on");STK32.length=0;manage("ops","Talent Pool");return;}
+	const j=U.now;if(D.ad372!=null){U.add=D.ad372;re372(j);return;}if(D.md372!=null){U.md=+D.md372;U.last=null;re372(j);return;}
+	if(D.ja372){if(e.target.closest("[data-p24]"))return;U.ja[j]=D.ja372;U.last=null;re372(j);return;}
+	if(D.of372){const [a,k,x]=D.of372.split("|");off366(a,k,x);sync335();flush312();VR372++;log("crew",`${SEAT288[k].ic} ${short22(x)} works for ${short22(a)} no more.`);re372(j);return;}if(D.pk372){const [a,k]=D.pk372.split("|");RT366=()=>job372(j);pick366(a,k,"");return;}
+	if(D.bo372){const [a,k]=D.bo372.split("|");cal362(a,{k});return;}
+	if(D.pt372){if(t.classList.contains("no282")){toast(D.n282||"Not possible.");return;}if(D.fl335&&e.isTrusted)return;const [a,k,x,old]=D.pt372.split("|"),S=pickS366(a,k,old),c=cands366(S).find(q=>q.n===x);if(!c){toast("Not free now.");return;}U.ja[x]=a;U.add="";RT366=()=>job372(x);pick98(S,"mus",c);return;}
+	if(D.do372){if(t.classList.contains("no282")){toast(D.n282||"Not possible.");return;}const [x,a,id,m]=D.do372.split("|"),r=go372(x,a,id,+m);if(!r)return;U.last={n:x,id,r:r.r};re372(x);boom372(id,r.r);toast(`${r.X.ic} ${r.X.n}: ${["a flop.","it worked.","better than hoped!"][r.r]}`);try{renderTop();}catch(q){}}});
+DEAL72.push(["#modal .jb372 [data-do372]",b=>{if(b.classList.contains("no282"))return null;const [n,a,id,m]=b.dataset.do372.split("|"),P=do372p(n,a,id,+m);if(P.no||!P.c)return null;const X=P.X;return {ic:X.ic,kick:TR372[P.t][1].toUpperCase(),title:X.n,who:a&&!(P.t==="hun"&&!tar372(X))?nm290(a):short22(n),lines:[["Costs",P.c]],pay:P.c,tiles:[["Chance",P.ch+"%"],["Brings",say372(X,MODE372[+m][3])[0]]].concat(X.d?[["Days",X.d]]:[]),ok:"DO IT"};}]);
+DEAL72.push(["#modal .jb372 [data-hi288]",b=>{const n=b.dataset.hi288;if(noHire288(n))return null;const c=wageH288(n),p=mu287(n);return {ic:"👂",kick:"TALENT HUNTER",title:n,who:"from "+p.city,lines:[["First month",c]],pay:c,tiles:[["Stars","★".repeat(p.st)],["Hears",p.gs.map(g=>SH287[g]).join(", ")],["Every month",money(c)]],ok:"HIRE"};}]);
+KD300.unshift([/do372/,"serv"]);
+{const _h=hire288;hire288=function(n){const j=$("#modal .pop.jb372"),r=_h.apply(this,arguments);if(r&&j)setTimeout(()=>{if(U372.now===n)re372(n);},0);return r;};}
+function send372(n){const p=mu287(n);if(!p)return;const V=v288Fix(),L=Object.keys(V.hu).filter(h=>!V.hu[h].tr&&!dead288(h)).sort((a,b)=>score288(b,p.city,0)-score288(a,p.city,0));if(!L.length){const O=Object.keys(V.hu).length;toast(O?"Every hunter is on the road.":"Hire a talent hunter first.");$("#modal").classList.remove("on");STK32.length=0;manage("ops","Talent Pool");return;}Object.assign(U288,{h:L[0],c:p.city,i:0,co:"",q:"",g:"",p:0});scoutP288(L[0]);}
+Object.assign(TUTOR,{"crew|Show people":"Everybody around the stars has twelve skills of the trade, traits of their own and one bonus a star. What they are good at works in the records, the tours, the videos and the money of the artist they stand beside. Their job tile opens the artists, the days ahead and eight things they can do."});
+/* ===================== end v372 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
@@ -71650,6 +72190,48 @@ button.pol369:not([disabled]):hover{transform:translateY(-3px)}
 .tc370{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;gap:var(--s1) var(--s3);align-items:center;font-size:calc(14.7px);color:#f0dfb4}.tc370 i{font:calc(12px) Georgia,serif;letter-spacing:.05em;color:#dcc898;white-space:nowrap}.tc370 u{font:calc(12px) Georgia,serif;letter-spacing:.05em;color:#dcc898;text-align:right;text-decoration:none;white-space:nowrap}.tc370 b{font-size:calc(14.7px);color:#ffe9b0;white-space:nowrap}.tc370 b em{font:calc(12px) Georgia,serif;font-style:normal;color:#dcc898}.tc370 select{width:100%;min-width:0;font:700 calc(14.7px) Georgia,serif}.tc370 strong{text-align:right;white-space:nowrap;color:#ffe3a3;font-size:calc(16px)}
 .po293.pc370 .pc293{min-height:120px}.po293.pc370 .pc293 strong{font-size:calc(40px)}
 /* end v370 css */
+/* v372: show business */
+.pf49[data-tr372]:not(#_){border-color:var(--k372)!important;box-shadow:0 0 0 1px #000,0 0 40px color-mix(in srgb,var(--k372) 34%,transparent),0 18px 60px #000a}
+#modal .pf49[data-tr372] :is(.skh40 h4,.nl40,.ph361 h4):not(#_){color:color-mix(in srgb,var(--k372) 70%,#fff3d8)}
+#modal .pf49[data-tr372] .sk49:not(#_){border-color:color-mix(in srgb,var(--k372) 60%,var(--l0));background:radial-gradient(ellipse at 12% 0,color-mix(in srgb,var(--k372) 20%,transparent),transparent 62%),#140c0a}
+#modal .pf49[data-tr372] .sr372 i b:not(#_){background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--k372) 86%,#fff) 34%,color-mix(in srgb,var(--k372) 46%,#120a08))}
+#modal .pf49[data-tr372] .srs40:not(#_):not(#_){align-content:start;row-gap:var(--s4)}#modal .pf49[data-tr372] .sr372:not(#_):not(#_):not(#_){grid-template-columns:142px minmax(22px,1fr) 24px}#modal .pf49[data-tr372] .sr372>span:not(#_){white-space:nowrap}#modal .pf49[data-tr372] .bu40:not(#_){border-color:var(--k372)!important}#modal .pf49[data-tr372] .bs40.on:not(#_){border-color:var(--k372)!important}
+.pf49 .bss40.b372:not(#_){grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1)}.pf49 .bss40.b372 .bs40:not(#_){padding:0 var(--s1);gap:var(--s1)}.pf49 .bss40.b372 small{min-width:0}
+.pf49 .bt49.jt372:not(#_){flex:1.5 1 0;max-height:190px;border:2px solid var(--k372,var(--gd));background:linear-gradient(160deg,color-mix(in srgb,var(--k372,#c9a24a) 40%,#160d0b),#160d0b 78%)}.pf49 .bt49.jt372 b{font-size:calc(19px);letter-spacing:2px}
+.pn372 .ef361 .g{color:#a6ec96}.pn372 .ef361 .r{color:#ff9a8c;border-color:var(--l5)}.pn372 .gr372{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1);grid-auto-rows:minmax(44px,auto)}.pn372 .wd361{font-style:normal;font-weight:700}
+.wd361{font-style:normal;font-weight:700;white-space:nowrap}.wd361.g{color:#9fe08f}.wd361.r{color:#ff9a8c}.wd361.y{color:#f0d196}
+#modal .pop.jb372:not(#_):not(#_){--b1:color-mix(in srgb,var(--k372) 12%,#170e0b);--b2:color-mix(in srgb,var(--k372) 18%,#1b110d);--b3:color-mix(in srgb,var(--k372) 26%,#20140f);--l1:color-mix(in srgb,var(--k372) 34%,#1b110d);--l2:color-mix(in srgb,var(--k372) 56%,#241610);--l3:color-mix(in srgb,var(--k372) 76%,#3a2418);border-color:var(--k372)!important}#modal .pop.jb372>.hd62:not(#_):not(#_){background:linear-gradient(90deg,color-mix(in srgb,var(--k372) 62%,#120808),color-mix(in srgb,var(--k372) 16%,#140b0a) 62%,color-mix(in srgb,var(--k372) 44%,#140b0a))!important}#modal .jb372 .hd62 h3:not(#_){font-size:calc(28px)}.jb372b{display:flex;flex-direction:column;gap:var(--s3)}
+.tp372{display:flex;align-items:center;gap:var(--s4);padding:var(--s2) var(--s3);border:1px solid var(--k372);border-radius:var(--r3);background:linear-gradient(90deg,color-mix(in srgb,var(--k372) 34%,#160d0b),#160d0b 70%)}.tp372 .hc366{display:flex;align-items:center;font-size:calc(17px);width:auto}.tp372 .hc366 b{font-size:calc(20px)}.tp372 .tb366{min-width:210px}.tp372 .tb366 u{margin:0 var(--s2);min-width:80px;border-color:var(--k372)}.tp372 .tb366 u i{background:var(--k372)}
+.sf372{display:inline-block;width:44px;height:50px;border-radius:var(--r2);overflow:hidden;border:1px solid var(--k372);flex:none;cursor:pointer}.sf372.b{width:74px;height:84px}.sf372 :is(img,svg){width:100%;height:100%;object-fit:cover;display:block}
+.gd372{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:var(--s4);align-items:start}.gd372>section{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+#modal .jb372 .gd372 h4:not(#_):not(#_){margin:0;color:color-mix(in srgb,var(--k372) 72%,#fff3d8)!important;font-size:calc(19px);display:flex;align-items:center;gap:var(--s3)}
+.jb372 .tb329{font-size:calc(18px)}#modal .jb372 .tb329 th:not(#_):not(#_){background:color-mix(in srgb,var(--k372) 22%,#140b0a)!important;color:color-mix(in srgb,var(--k372) 50%,#e6cf9a)}.jb372 .tb329 td{white-space:nowrap;border-color:color-mix(in srgb,var(--k372) 30%,var(--l0))!important;padding:var(--s1) var(--s2)!important}#modal .jb372b .btn62:not(.aa372):not(#_){border-color:color-mix(in srgb,var(--k372) 70%,var(--l1));background:linear-gradient(165deg,color-mix(in srgb,var(--k372) 26%,#170e0c),#120a08)}#modal .jb372b .hc366:not(#_){border-color:var(--k372);background:#0007}.jb372 .of372{min-width:0;padding:var(--s0) var(--s2)}.jb372 .ls372{max-height:470px;overflow:auto}.jb372 [data-ja372]{cursor:pointer}.jb372 [data-ja372]:hover td{background:#ffffff0a}.jb372 tr.on td{background:color-mix(in srgb,var(--k372) 26%,transparent)}.jb372 td.g{color:#9fe08f}
+.pn372:not(.pn361){display:inline-flex;align-items:center;gap:var(--s2);min-width:0}.pn372 b.pn24{overflow:hidden;text-overflow:ellipsis}
+.h372{gap:var(--s4)!important;font-size:calc(18px);flex-wrap:wrap}.h372>.buy,.h372>.btn62{margin-left:0}.h372 .btn62:first-of-type,.h372>.buy{margin-left:auto}
+.dy372{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s1)}.dy372 button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s2);align-items:center;text-align:left;padding:var(--s1) var(--s2);min-height:0;border:1px solid var(--l0);border-radius:var(--r2);background:#0006;color:var(--tx);cursor:pointer}.dy372 u{grid-column:1/-1;text-decoration:none;font-size:16px;color:#e6cf9a}.dy372 i{font-style:normal;font-size:calc(18px)}.dy372 b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dy372 i:empty{display:none}.dy372 .on{border-color:var(--k372);background:linear-gradient(160deg,color-mix(in srgb,var(--k372) 36%,#140c0a),#140c0a)}.dy372 button:hover{border-color:var(--l4)}
+.bk372{display:flex;flex-wrap:wrap;gap:var(--s2)}.bk372 .btn62{font-size:calc(17px)}
+.mo372{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}.sg372{display:inline-flex;border:1px solid var(--k372);border-radius:var(--r3);overflow:hidden}.sg372 button{border:0;background:#0006;color:var(--tx);font-size:calc(17px);padding:var(--s2) var(--s4);cursor:pointer}#modal .sg372 button.on:not(#_):not(#_){background:var(--k372);color:#160d0b;font-weight:700;text-shadow:none}
+.ac372{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+#modal .aa372:not(#_){position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-rows:1fr auto;column-gap:var(--s2);row-gap:0;align-items:center;text-align:left;height:auto;min-height:84px;padding:var(--s1) var(--s2);border:1px solid var(--k372);border-radius:var(--r3);background:linear-gradient(165deg,color-mix(in srgb,var(--k372) 34%,#170e0c),#120a08 76%);color:var(--tx);white-space:normal;letter-spacing:0;overflow:hidden}
+#modal .aa372.no282:not(#_){background:var(--b0);border-style:dashed}#modal .aa372.live:not(#_){border:2px solid var(--l4)}
+.aa372>i{font-style:normal;font-size:calc(24px)}.aa372>b{font-size:calc(17px);line-height:1.12}.aa372 .e372{grid-column:1/3;grid-row:2;font-size:16px;color:#f3dfae;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.aa372 .f372{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:var(--s0);font-size:16px;min-width:56px}.aa372 .f372 u{text-decoration:none;font-weight:700}
+.dc372{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;flex:none}#modal .dc372 i.dc291:not(#_){position:absolute;inset:0;width:100%;height:100%;min-width:0;margin:0;font-size:12px}.dc372 b{position:relative;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--b0);color:#fff1cf;font-size:15px;letter-spacing:-.4px;box-shadow:inset 0 0 0 1px #0008}.aa372:hover .dc372 i::before{animation:sp306 1.5s linear infinite}.aa372:hover .dc372 i::after{animation:gl366 .9s ease-in-out infinite alternate}
+#modal :is(.aa372,.jt372,.pf49[data-tr372] .bs40.on):not(#_).lit372{transform:var(--tx3,none);transition:transform .08s linear}#modal :is(.aa372,.jt372,.pf49[data-tr372] .bs40.on):not(#_){position:relative;overflow:hidden;transition:transform .25s}
+#modal :is(.aa372,.jt372,.tp372,.pf49[data-tr372] .bs40.on,.pf49[data-tr372] .pic40)::before{content:"";position:absolute;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;transform:translate(var(--lx,0),var(--ly,0));mix-blend-mode:screen;background:radial-gradient(circle,#fff9 0,#ffe9a066 12%,color-mix(in srgb,var(--k372) 45%,transparent) 30%,#ff6bd52e 44%,#5fd0ff26 56%,transparent 70%)}#modal .lit372::before{opacity:.75}#modal .pf49[data-tr372] .pic40.lit372::before{opacity:.5}
+.tp372{position:relative;overflow:hidden}.tp372>:not(u){position:relative;z-index:1}.mq372{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle,#fff8d8 0 1.8px,#ffcf4a 2.4px,transparent 4px) 0 0/36px 10px repeat-x,radial-gradient(circle,#fff8d8 0 1.8px,#ffcf4a 2.4px,transparent 4px) 0 100%/36px 10px repeat-x;filter:drop-shadow(0 0 4px #ffb52e);animation:mq372 1.1s steps(1) infinite}.mq372.z{background-position:18px 0,18px 100%;animation-delay:-.55s}@keyframes mq372{0%,100%{opacity:1}50%{opacity:.18}}
+.sp372{position:absolute;right:16%;top:-30px;width:120px;height:240px;pointer-events:none;transform-origin:50% 0;background:linear-gradient(180deg,color-mix(in srgb,var(--k372) 70%,#fff),transparent 82%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:.42;filter:blur(5px);animation:sp372 5s ease-in-out infinite alternate}.sp372.z{right:28%;animation-duration:6.4s;animation-direction:alternate-reverse}@keyframes sp372{0%{transform:rotate(-26deg)}100%{transform:rotate(26deg)}}
+#modal .pf49[data-tr372] .sr372:not(#_){cursor:pointer}#modal .pf49[data-tr372] .sr372>i:not(#_){position:relative;height:14px;border-radius:var(--r2)}.sr372>i::after{content:"";position:absolute;inset:0;width:34%;background:linear-gradient(100deg,transparent,#fffc,transparent);transform:translateX(-120%);animation:sh372 5.5s ease-in-out infinite;animation-delay:calc(var(--i)*160ms)}@keyframes sh372{0%,70%{transform:translateX(-120%)}100%{transform:translateX(320%)}}#modal .sr372:hover{transform:translateX(3px)}
+#modal .pf49[data-tr372] .bs40.on:not(#_){background:linear-gradient(165deg,color-mix(in srgb,var(--k372) 62%,#2a1608),#1a0f0a 82%);box-shadow:inset 0 1px 0 #fff8,0 0 14px color-mix(in srgb,var(--k372) 45%,transparent)}
+#modal .pf49[data-tr372] .ti361 svg{transition:transform .5s cubic-bezier(.2,.8,.3,1)}#modal .pf49[data-tr372] .ti361:hover svg{transform:rotateY(360deg) scale(1.1)}
+#modal .jb372 .tp372 .st288,#modal .pf49[data-tr372] .lv40{cursor:pointer}.jb372 .sf372{transition:transform .2s}.jb372 .sf372:hover{transform:scale(1.12) rotate(-3deg)}
+.aa372:is(.great,.good,.flop)::after{content:"GREAT!";position:absolute;inset:0;display:grid;place-items:center;font:800 calc(32px)/1 var(--serif,Georgia,serif);letter-spacing:.06em;color:#ffe27a;background:#0a0605cc;text-shadow:0 0 18px #ffb52e;pointer-events:none;animation:st372 1.7s ease-out both}.aa372.good::after{content:"IT WORKED";color:#a6ec96;text-shadow:none;font-size:calc(26px)}.aa372.flop::after{content:"FLOP";color:#ff8a7c;text-shadow:none}
+@keyframes st372{0%{opacity:0;transform:scale(1.7)}16%{opacity:1;transform:scale(1)}72%{opacity:1}100%{opacity:0}}
+.still239 .aa372::after{animation:none!important;display:none}.still239 :is(.mq372,.sp372),.still239 .sr372>i::after,.still239 .dc372 i::before,.still239 .dc372 i::after{animation:none!important}.still239 .aa372{transition:none!important}@media (prefers-reduced-motion:reduce){.mq372,.sp372,.sr372>i::after,.aa372:hover .dc372 i::before,.aa372:hover .dc372 i::after{animation:none!important}.aa372::after{animation:none!important;display:none!important}.aa372{transition:none!important}}
+#modal .pf49 .pn361.pn372:not(#_){border-color:var(--k372);background:radial-gradient(ellipse at 18% 0,color-mix(in srgb,var(--k372) 34%,transparent),transparent 58%),#160d0b;gap:var(--s1);padding:var(--s2) var(--s3)}#modal .pop .pn372 h4:not(#_){color:color-mix(in srgb,var(--k372) 72%,#fff3d8)!important}#modal .pn372 .ph361 .btn{min-height:0;padding:var(--s0) var(--s2)}
+#modal .pn372 .tb361{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px var(--s2)}#modal .pn372 .tb361 .nm361{min-width:0}#modal .pn372 .ph361>.btn:last-child{margin-left:auto}#modal .pn372 .tb361 .nm361 b{font-size:16px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#modal .pn372 .tb361>div:not(#_){grid-template-columns:minmax(0,1fr) 82px 100px;gap:var(--s1);font-size:calc(18px);padding:1px var(--s3)}#modal .pn372 .tb361 .fc361{width:34px;height:34px}#modal .pn372 .tb361>div>span:not(#_){font-size:16px;white-space:nowrap}#modal .pn372 .tb361 .wd361:not(#_){font-size:16px}#modal .pn372 .tb361 .hd u:not(#_){font-size:15px;letter-spacing:0;white-space:nowrap}#modal .pn372 .tw361{grid-template-columns:auto auto 1fr auto auto;align-items:center}#modal .pn372 .tw361>div{display:flex;align-items:center;gap:var(--s2)}#modal .pn372 .tw361 p{margin:0;font-size:calc(18px)}#modal .pn372 .ph361 h4{flex:none;white-space:nowrap}#modal .pn372 .ph361 .ef361{flex:3;font-size:calc(18px)}
+#modal .pn372 .gr372 .bx361:not(#_){display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:var(--s1);align-items:center;min-height:44px;border-color:color-mix(in srgb,var(--k372) 60%,var(--l0));background:linear-gradient(165deg,color-mix(in srgb,var(--k372) 30%,#170e0c),#120a08 80%);padding:2px var(--s2);text-align:left}#modal .pn372 .gr372 .bx361 :is(i,b,small):not(#_){grid-row:1;grid-column:auto;margin:0}#modal .pn372 .gr372 .bx361 i{font-size:calc(20px)}#modal .pn372 .gr372 .bx361 b{font-size:16px;line-height:1.08}#modal .pn372 .gr372 .bx361 small{font-size:16px;white-space:nowrap}
+#modal .pf49[data-tr372] .bs40.sel:not(#_){border-color:var(--k372)!important;box-shadow:0 0 0 2px var(--k372)}
+/* end v372 css */
 
 </style>
 </body>

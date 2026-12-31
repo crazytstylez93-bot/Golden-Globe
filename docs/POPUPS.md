@@ -278,3 +278,4 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 - **v367:** `cv367:<artist>` the convoy, `sh367` the car shop and our garage.
 - **v368:** `upg29` (two lists), the table of all upgrades `all368`, `spec239` / `loc238` / `camp239` as tables with two tabs, `tours368` the tours of Golden Ear Talent.
 - **v369:** `vi369:<artist>` storyboard and shoot, `vr369:<song>` the result, the tab VIDEO of a song, the wall with three tabs, the story of the day on the set. **v370:** the comfort line in `to292`, the table COMFORT in `tl293`.
+- **v372:** `jb372:<name>` the job of a person of show business: THE DESK, THE LESSONS, THE CAMPAIGNS, THE SET, THE STUDIO, THE SHOW, DEMOS, TOGETHER; in the colour of the trade.

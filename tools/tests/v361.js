@@ -10,7 +10,7 @@ const shot=async n=>{if(process.env.SHOT)await p.screenshot({path:process.env.SH
 await p.evaluate(s=>{window.off=()=>{STK32.length=0;const m=document.querySelector("#modal");m.classList.remove("on");m.innerHTML="";document.querySelector("#deal72")&&document.querySelector("#deal72").classList.remove("on");document.querySelector("#fx112")&&(document.querySelector("#fx112").innerHTML="");};window.days=n=>{for(let i=0;i<n;i++){G.t=Math.floor(G.t)+1;dayTick(G.t);}};
 	const _t=tra361;window.TP={};tra361=function(n){return TP[n]||_t(n);};
 	window.box=q=>{const P=document.querySelector("#modal.on .pop"),R=P&&P.getBoundingClientRect(),o=[];if(!P)return ["no pop-up"];if(R.left<-1||R.top<-1||R.right>innerWidth+1||R.bottom>innerHeight+1)o.push("outside");[...P.querySelectorAll(q||".ti361 b,.bo361 small,.fr361,.bu40,.rg361>span")].forEach(e=>{if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=="inline")o.push("cut: "+e.textContent.slice(0,30));});return o;};
-	G=newState("GG-V361");start();pause();off();(0,eval)(s);off();},SET);
+	typeof FX372!=="undefined"&&(FX372.off=1);G=newState("GG-V361");start();pause();off();(0,eval)(s);off();},SET);
 
 console.log("1 · The faults");
 r=await p.evaluate(()=>{const n=AR[3],A=art288(n),m=A.mx;A.mx=4.5;const c=ceil317(n),b=bonus291(n,"renew");A.mx=4;const b4=bonus291(n,"renew");A.mx=m;return {c,b,b4};});T(r.c>0&&isFinite(r.c)&&r.b>0&&r.b>=r.b4*.8,"half a star more: a ceiling and a signing bonus that are numbers");

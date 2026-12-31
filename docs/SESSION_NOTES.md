@@ -4588,3 +4588,15 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **v371 (31 December 2026): his last 34 portraits of Los Angeles.** All 168 living people of the 14 families have a face of their own. Found while checking the links: about 250 women in office, at the bar and in professions were men in their files (Shanice Ford, Mary Carter); eight of the 14 grandparent couples had crossed the ocean as children. Both repaired. **Tested:** `v371` 9 of 9, `same25` 0 renamed. The big check was started and stopped on his word ("stop the big test") after 11 of 599 parts; `v32` failed there on speed only (2 seconds with four tests side by side) and passes alone. **Seen, not changed:** Assunta Russo, a dealer in Naples, is a man with a woman's name and has a portrait of a man.
 
 **The proposal for show business** (levels, skills, traits, bonuses, skill trees): `docs/SHOWBIZ_SKILLS_PLAN.md`. Not built, waits for his word.
+
+## Session 144 (31 December 2026) — v372, the people of show business
+
+**His words:** "i still want the same kind of layout but adjusted for each in looks … the "give a job" should be a pop up with things for their job like a manager doing management things with their assigned artists … trait list (minimum 30 per profession …) … at least 15 bonuses per profession … skill list of at least 5 left and 5 right"; while it was built: "make them shiny and fun interactable but make it smaller … bling bling, its show business". The five separate layouts of `docs/SHOWBIZ_PROFILES_EXAMPLE.html` are out.
+
+**v372.** 38 traits a trade (18 own, 20 shared) with the twelve backgrounds and the loved sound on top; 17 to 34 bonuses; twelve skills, six left and six right; eight things to do for every trade and for film stars, influencers, writers and sports stars. Artists keep their traits and boosts and got the skills of the stage; a boost asks these now.
+
+**Traps:** `pop62` takes `noPush` as its third argument; the border variables `--l1` to `--l3` are pink inside `.p288`, so the pop-up sets its own; `.dc291` has a fixed size; a new column in `staff335` moves the counts of `v335` and `v366`.
+
+**Older tests brought in line:** `v288 v290 v292 v335 v361 v362 v364 v365` play with `FX372.off=1` (they count to the dollar without a team), `v335` and `v366` count the new column BEST AT, `v205` knew only build numbers to v299.
+
+**Tested:** `v372` 37 of 37 at 1331 and at 1294 high; `v205 v288 v290 v292 v293 v296 v305 v318 v335 v346 v361 v362 v363 v364 v365 v366 v367 v368 v369 v370`; `same25` 0 renamed; `dup` 0; `reach` only the kept names. **Not tested:** the big check, `audit30`, the second map window, a year of play with full teams (is the label too rich with five five-star people round one artist?).
