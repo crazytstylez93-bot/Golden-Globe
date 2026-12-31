@@ -29,8 +29,8 @@ ok(r.bones.every(Boolean)&&r.e.first.length===2,"both made their bones");
 ok(r.lev>=1,"the kill is dirt we hold on the man who did it");ok(r.kin>=1,"and on his close friend (Hearts 50+), at half weight");
 /* 3. refusing the first kill: a large drop, then five ways */
 const TG2=await p.evaluate(()=>{const P=W.people.find(x=>!gone(x)&&!G.known[x.id]&&x.rank!=="crown");G.known[P.id]=1;return P.name;});
-r=await p.evaluate(n=>{refP46b=()=>1;const c="Mike Dunn";G.crew.forEach(x=>{if(G.crewState[x]&&G.crewState[x].st!=="dead")delete G.crewState[x];});const l0=v10LoyOf(c);do46("order",n,"kill","street","crew:"+c,"");return {ref:G.v46b.ref[c],job:G.v46.jobs.some(j=>j.n===n),dl:v10LoyOf(c)-l0};},TG2);
-ok(r.ref&&r.ref.k==="bones"&&!r.job&&r.dl===-12,"Mike Dunn refuses his first kill: loyalty −12, the order is called off ("+r.dl+")");
+r=await p.evaluate(n=>{refP46b=()=>1;const c="Mike Dunn";G.crew.forEach(x=>{if(G.crewState[x]&&G.crewState[x].st!=="dead")delete G.crewState[x];});const l0=v10LoyOf(c);do46("order",n,"kill","street","crew:"+c,"");const o={ref:G.v46b.ref[c],job:G.v46.jobs.some(j=>j.n===n),dl:v10LoyOf(c)-l0};refuse46b(c,"bones");o.d2=v10LoyOf(c)-l0;refPop46b(c);return o;},TG2);
+ok(!r.ref&&r.job&&r.dl===0,"nobody refuses a job any more (v352): Mike Dunn goes, a first kill only makes him easier to break");ok(r.d2===-12,"a refusal in an older game still costs 12 loyalty");
 await p.waitForTimeout(200);
 r=await p.evaluate(()=>({n:$$("#modal [data-ro46b]").length,t:($("#modal .head h3")||{}).textContent}));ok(r.n===5&&/Mike Dunn/.test(r.t),"five ways to deal with him open by themselves ("+r.n+")");
 await p.screenshot({path:'shots/v46b_refuse.png'});

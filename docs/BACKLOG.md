@@ -599,4 +599,8 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v347: the money of the holdings** (session 1 of 4): one co-founder, founding that comes back, pots, Luis's secret accounts, HOLDINGS in the bar, Who has what.
 - [x] **v348: sponsor a holding, a money ledger for everybody** (session 1 of 4). Next: session 2, the stock exchange, v349 to v351 (`docs/briefs/`).
 - [x] **v349: 1,500 investors, one part for all heads, no old guard money, officials of a real age** (session 2 of 4).
+- [x] **v350: GO PUBLIC, the price of a share, the dividend, the Pacific 500** (session 2 of 4).
+- [x] **v351: the shareholders' table, the shark, fronts, buying back** (session 2 of 4, done).
+- [x] **v352: the pay bar of a hit and an abduction, who talks and when, the cell.**
+- [ ] Session 3 of 4: v353, the case boards. Session 4 of 4: v354 the long hunt for a secret account, v355 a rival's wall. Then v356, the kills of `docs/SEATS_PLAN.md`.
 - [ ] **Going public (30 December 2026):** one co-founder who buys in, founding prices, GO PUBLIC, 1,500 investors, the quarterly shareholders' table: the plan waits for his go, `docs/SHARES_PLAN.md` (v340 to v347), with the case boards `docs/CASE_BOARD_PLAN.md`; four sessions, the briefs in `docs/briefs/`. Until then the old button in the Stock Market can sell all of our own shares.
