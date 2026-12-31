@@ -16,7 +16,7 @@ for k,L in B.items():
     n=[x[1] for x in L]
     if len(L)!=20 or len(set(n))!=20:print('COUNT',k,len(L),len(set(n)));bad+=1
     for x in L:
-        if not(len(x) in(5,6) and int(x[2])<int(x[3]) and x[4] in 'SCOQTVLPWHN'):print('ROW',k,x);bad+=1
+        if not(len(x) in(5,6) and int(x[2])<int(x[3]) and x[4] in 'ECAGKUILPHN'):print('ROW',k,x);bad+=1
     s=S.get(k,{});ex=[]
     for g in('UPG','BUP'):ex+=[(g,' '.join(u.split('|')[2:4]) if g=='UPG' else ' '.join(u.split('|')[2:4])) for u in s.get(g,[])or[]]
     for g in('LO','CA'):

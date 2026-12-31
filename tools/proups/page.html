@@ -18,7 +18,7 @@ td .b{color:var(--dim)}tfoot td{color:var(--gold);border-top:1px solid var(--lin
 .have div{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:12px 16px}.have b{color:var(--gold)}.have ul{margin:6px 0 0;padding:0;list-style:none;font-size:20px}
 [hidden]{display:none!important}
 </style></head><body><main>
-<h1>🛠️ PROFESSIONAL UPGRADES</h1>
+<h1>🛠️ PROFESSIONAL UPGRADES · VIRELLI RECORDS</h1>
 <div class="bar"><select id="b" aria-label="Branch"></select><input id="q" type="search" placeholder="Search all branches" aria-label="Search all branches"><button id="h" aria-pressed="false">Already in the game</button></div>
 <div id="have" class="have" hidden></div>
 <div class="wrap"><table><thead><tr id="hd"></tr></thead><tbody id="t"></tbody><tfoot id="f"></tfoot></table></div>
@@ -32,8 +32,8 @@ $("#b").innerHTML=Object.entries(g).map(([h,o])=>`<optgroup label="${e(h)}">${o.
 function draw(){const q=$("#q").value.trim().toLowerCase(),t=T[+$("#b").value];
  let R=q?T.flatMap(x=>x.r.filter(r=>(r[1]+" "+r[5]).toLowerCase().includes(q)).map(r=>[...r,x.n])):t.r.slice();
  if(so)R.sort((a,b)=>(typeof a[so]==="number"?a[so]-b[so]:a[so].localeCompare(b[so]))*di);
- $("#hd").innerHTML=C.map(([n,i])=>`<th tabindex="0" data-i="${i}" class="${i>1&&i<5?"n":""}" ${i===6?'title="Found in a shop, a dealer listing or a trade guide; the others are estimates."':""}>${n}${so===i?(di>0?" ▲":" ▼"):""}</th>`).join("");
- $("#t").innerHTML=R.map(r=>`<tr><td>${r[0]} ${e(r[1])}${r[7]?` <span class="b">${e(r[7])}</span>`:""}</td><td class="n">${m(r[2])}</td><td class="n">${m(r[3])}</td><td class="n">${m(r[4])}</td><td>${r[5]}</td><td>${r[6]?'<span class="ok">✔ checked</span>':"estimate"}</td></tr>`).join("")||`<tr><td colspan="6">Nothing found.</td></tr>`;
+ $("#hd").innerHTML=C.map(([n,i])=>`<th tabindex="0" data-i="${i}" class="${i>1&&i<5?"n":""}" ${i===6?'title="✔ = found in a shop, a dealer listing or a trade guide; the others are estimates."':""}>${n}${so===i?(di>0?" ▲":" ▼"):""}</th>`).join("");
+ $("#t").innerHTML=R.map(r=>`<tr><td>${r[0]} ${e(r[1])}${r[7]?` <span class="b">${e(r[7])}</span>`:""}</td><td class="n">${m(r[2])}</td><td class="n">${m(r[3])}</td><td class="n">${m(r[4])}</td><td>${r[5]}</td><td>${r[6]?'<span class="ok">✔</span> '+e(r[6]):"estimate"}</td></tr>`).join("")||`<tr><td colspan="6">Nothing found.</td></tr>`;
  $("#f").innerHTML=q?"":`<tr><td>All 20</td><td class="n">${m(t.lo)}</td><td class="n">${m(t.r.reduce((s,r)=>s+r[3],0))}</td><td class="n">${m(t.hi)}</td><td></td><td></td></tr>`;
  $("#h").hidden=!!q;$("#have").hidden=!op||!!q;$("#have").innerHTML=t.have.map(([n,l])=>`<div><b>${n}</b><ul>${l.length?l.map(x=>`<li>${e(x)}</li>`).join(""):"<li>None yet</li>"}</ul></div>`).join("");}
 $("#b").onchange=()=>{$("#q").value="";draw();};$("#q").oninput=draw;
