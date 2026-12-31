@@ -598,4 +598,5 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v346: diss tracks** (his message of 30 December 2026; built the same day).
 - [x] **v347: the money of the holdings** (session 1 of 4): one co-founder, founding that comes back, pots, Luis's secret accounts, HOLDINGS in the bar, Who has what.
 - [x] **v348: sponsor a holding, a money ledger for everybody** (session 1 of 4). Next: session 2, the stock exchange, v349 to v351 (`docs/briefs/`).
+- [x] **v349: 1,500 investors, one part for all heads, no old guard money, officials of a real age** (session 2 of 4).
 - [ ] **Going public (30 December 2026):** one co-founder who buys in, founding prices, GO PUBLIC, 1,500 investors, the quarterly shareholders' table: the plan waits for his go, `docs/SHARES_PLAN.md` (v340 to v347), with the case boards `docs/CASE_BOARD_PLAN.md`; four sessions, the briefs in `docs/briefs/`. Until then the old button in the Stock Market can sell all of our own shares.

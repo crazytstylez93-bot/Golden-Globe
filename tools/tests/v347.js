@@ -20,7 +20,7 @@ T(r.f.length===1&&/Paolo/.test(r.f[0])&&r.two.every(n=>n===1),"every holding has
 r=await p.evaluate(()=>{const n=document.querySelector("#info47 .stat.pots347"),e=document.querySelector("#info47 .stat.clean");return {t:n&&n.textContent,after:!!n&&e.nextElementSibling===n};});
 T(r.after&&/Holdings/.test(r.t),"HOLDINGS stands in the bar after Clean");
 r=await p.evaluate(()=>{G.t+=1;dayTick(Math.floor(G.t));off();G.v321b={on:0,own:0};G.cash=G.dirty=G.bank=9e6;sit321b();off();const z=signed35;signed35=()=>true;const C=cand35();window.C=C;let i=0;H35.forEach(H=>H.specs.forEach(s=>{if(s!=="proj")appoint35(s,"head",C[i++%C.length]);}));H35.forEach((H,k)=>{if(H.id!=="vch")founder35(H.id,0,C[k]);});signed35=z;return H35.map(H=>[H.id,own347(H.id).luis,own347(H.id).co,own347(H.id).heads]);});
-T(JSON.stringify(r.map(x=>x[1]))===JSON.stringify([71,76,56,66,86,61])&&r.every(x=>x[1]+x[2]+x[3]===100&&x[2]===9),"with every seat filled Luis holds 71 · 76 · 56 · 66 · 86 · 61, the co-founder 9, 5 a head");
+T(JSON.stringify(r.map(x=>x[1]))===JSON.stringify([71,76,71,71,86,71])&&r.every(x=>x[1]+x[2]+x[3]===100&&x[2]===9),"with every seat filled Luis holds 71 · 76 · 71 · 71 · 86 · 71, the co-founder 9, the heads at most 20 (v349)");
 r=await p.evaluate(()=>{const h=br35("piz").head;appoint35("piz","head","");const a=own347("vch").luis;appoint35("piz","head",h);return [a,own347("vch").luis];});
 T(r[0]===76&&r[1]===71,"an empty seat is Luis's again");
 

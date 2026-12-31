@@ -1,10 +1,10 @@
-# Golden Globe — Handover (Session 128; **`main` holds v346, the work branch v348**)
+# Golden Globe — Handover (Session 129; **`main` holds v346, the work branch v349**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v348 (newest): sponsor a holding, a money ledger for everybody (`earn348`). Next on his word: session 2 of the holdings, v349 to v351 (`docs/briefs/`).** **v347: the money of the holdings: one co-founder, founding that comes back clean, a pot a holding, Luis's secret accounts, Who has what (`docs/SHARES_PLAN.md`; its numbers + 7).** **v346: diss tracks.** The kills (`docs/SEATS_PLAN.md`; never number 13 of his file) become v355. **v345: ✔ COMPLETE everywhere, Completed Jobs, Bait Run, crews = teams; prompts at saving; OUR JOBS, GETAWAY gone.** **v344: seven chairs, a security crew a building, second jobs, MAKE RUNNER.** **v343: the feast; no blown-up boxes. v342: 100 options; ranks of 52 offices (`RK342`, `or342`).** **v341: fear grows and fades, threats that give something, a romance only slows down.** **v340: one loyalty, one scale for every gift (`docs/GIFTS_PLAN.md`).** **v339: the path to the oath, SWEAR IN ALL, friends who help and ask, the night of San Sepolcro (15 July).** **v338: the blood oath for family and friends only; one job pop-up with the oath and the first kill; who kills = a drop-down.** **v337: Luis starts with Adri, Silk, Vic.** **v335: teams in the studios.** **v334: a quiet start** (`gg-qt334`). **v333: the game saves itself.** v327 to v336: `docs/BACKLOG.md`.
+**v349 (newest): 1,500 investors, one part for all heads (at most 20%), officials of a real age. Next: v350 GO PUBLIC, v351 the table (`docs/briefs/`).** v348: sponsoring, a money ledger for everybody (`earn348`). **v347: the money of the holdings: one co-founder, founding that comes back clean, a pot a holding, Luis's secret accounts, Who has what (`docs/SHARES_PLAN.md`; its numbers + 7).** **v346: diss tracks.** The kills (`docs/SEATS_PLAN.md`; never number 13 of his file) become v355. **v345: ✔ COMPLETE everywhere, Completed Jobs, Bait Run, crews = teams; prompts at saving; OUR JOBS, GETAWAY gone.** **v344: seven chairs, a security crew a building, second jobs, MAKE RUNNER.** **v343: the feast; no blown-up boxes. v342: 100 options; ranks of 52 offices (`RK342`, `or342`).** **v341: fear grows and fades, threats that give something, a romance only slows down.** **v340: one loyalty, one scale for every gift (`docs/GIFTS_PLAN.md`).** **v339: the path to the oath, SWEAR IN ALL, friends who help and ask, the night of San Sepolcro (15 July).** **v338: the blood oath for family and friends only; one job pop-up with the oath and the first kill; who kills = a drop-down.** **v337: Luis starts with Adri, Silk, Vic.** **v335: teams in the studios.** **v334: a quiet start** (`gg-qt334`). **v333: the game saves itself.** v327 to v336: `docs/BACKLOG.md`.
 
 **v322, v323:** `docs/HANDOVER_ARCHIVE.md` (older tests: `gg-hd322` = 0).
 
@@ -40,8 +40,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **American officials are often too young** (`age44`: from 22, a supreme-court judge of 23): give them real ages? It touches their families.
-- [ ] **v341 to v348:** all numbers are [PROPOSED]. The upkeep of a building still holds $17,000 to $180,000 for alarms and night watch beside the new crew: take it out?
+- [ ] **v341 to v349:** all numbers are [PROPOSED].
 - [ ] **v332:** affiliates who ride along still take kilos (`allies242`): ask him.
 - [ ] **v327:** big raids are open early: raise the targets?
 - [ ] **v323:** all numbers are [PROPOSED]: the ways and their prices, the plea, the trail of the payroll, old files.

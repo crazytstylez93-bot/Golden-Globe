@@ -23,8 +23,8 @@ r=await p.evaluate(()=>{$("#v-ops [data-cb35='linea']").click();const m=$("#moda
 console.log(JSON.stringify(r));ok(r.on&&r.w==="b35:linea"&&r.no&&r.place&&r.red/* v238: the place can be chosen before the Head sits */,"Linea Bianca: blocked until Del Mare has a Head of Board");
 r=await p.evaluate(()=>{const n=(G.own||[]).length;buyNow35("linea","dtla",{});return (G.own||[]).length-n;});ok(r===0,"buyNow35 refuses without a Head");
 /* 4. the holding: co-founders, the trust, a Head of Board */
-r=await p.evaluate(()=>{$("#modal [data-ho35='dmi']").click();const w=who32(),st=STK32.length,m=$("#modal");return {w,st,sel:m.querySelectorAll(".r347 [data-seat347]").length,co:!!m.querySelector(".em347[data-cof347]")};});
-ok(r.w==="h35:dmi"&&r.st===1&&r.co&&r.sel>0,"the holding opens on top of the buy window: one open chair for the co-founder (v347), the seats of the branches");
+r=await p.evaluate(()=>{$("#modal [data-ho35='dmi']").click();const w=who32(),st=STK32.length,m=$("#modal");return {w,st,sel:m.querySelectorAll("[data-ad349] option").length,co:!!m.querySelector(".em347[data-cof347]")};});
+ok(r.w==="h35:dmi"&&r.st===1&&r.co&&r.sel>0,"the holding opens on top of the buy window: one open chair for the co-founder (v347), the branches to open under + A BRANCH (v349)");
 r=await p.evaluate(()=>{founder35("dmi",0,"Marco Virelli");holding35("dmi");return G.v35.hd.dmi.f.filter(Boolean);});
 ok(r.length===1&&r[0]==="Marco Virelli","one co-founder: Marco");
 r=await p.evaluate(()=>{$("#modal [data-tr35='dmi']").click();const m=$("#modal"),w=who32(),txt=m.textContent,sig=m.querySelectorAll(".sg35").length;const c0=clean()+G.dirty;$("#sg35").click();
