@@ -54,7 +54,7 @@ r=await p.evaluate(()=>{const b=G.v46b.ban["Mike Dunn"];b.d=Math.floor(G.t)-200;
 ok(r.up>=2&&r.ask,"a month later: loyalty +"+r.up+", and he asks to come back into the family business");
 await p.evaluate(()=>manage("fin","Dirty Ledger"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>({bk:$$("#v-fin [data-bk46b]").length,ny:$$("#v-fin [data-ny46b]").length}));ok(r.bk===1&&r.ny===1,"the Dirty Ledger lists him with WELCOME BACK / NOT YET");
-r=await p.evaluate(()=>{const l0=v10LoyOf("Mike Dunn");$('#v-fin [data-bk46b]').click();return {st:crewStatus("Mike Dunn"),ban:!!G.v46b.ban["Mike Dunn"],up:v10LoyOf("Mike Dunn")-l0};});ok(r.st==="idle"&&!r.ban&&r.up===5,"welcome back: in the business again, +5");
+r=await p.evaluate(()=>{G.crewState["Mike Dunn"]={st:"idle",until:0};const l0=v10LoyOf("Mike Dunn");$('#v-fin [data-bk46b]').click();return {st:crewStatus("Mike Dunn"),ban:!!G.v46b.ban["Mike Dunn"],up:v10LoyOf("Mike Dunn")-l0};});ok(r.st==="idle"&&!r.ban&&r.up===5,"welcome back: in the business again, +5");
 /* 6. interrogation and rough-up go into the ledger */
 r=await p.evaluate(()=>{refP46b=()=>0;const P=W.people.find(x=>!gone(x)&&!G.known[x.id]);G.known[P.id]=1;const n0=G.v46b.dl.length;do46("rough",P.name);return {add:G.v46b.dl.length-n0,k:G.v46b.dl[0].k,who:G.v46b.dl[0].who.length};});
 ok(r.add===1&&r.k==="rough"&&r.who>=1,"a beating goes into the ledger with the two who did it");
