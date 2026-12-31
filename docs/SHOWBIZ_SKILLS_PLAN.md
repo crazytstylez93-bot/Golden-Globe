@@ -197,6 +197,18 @@ From 1 to 2 stars takes about half a year of good work, from 4 to 5 about three 
 
 The panel SKILLS shows the six skills of the trade. TRAITS stands next to it. BONUSES becomes five plates, one a star: gold when they have it, dark with the star that opens it. A button 🌳 SKILL TREE opens the tree: three branches with round plates, a line of light along the way taken, points at the top, a hover with one sentence. When somebody rises: a small show with the new plate. The lists (ARTISTS, HUNTERS, MANAGERS …) get two columns: best skill and direction (for example "THE HIT 5").
 
+**A page of their own for each trade** (his words, 31 December 2026: "talent hunters, directors, managers, trainers, marketing experts dont have shiny entertainment business profiles. also advice me for each profession a fun layout thats interactable"). A clickable example: `docs/SHOWBIZ_PROFILES_EXAMPLE.html`. The same frame for all (photo, skills, traits, best work, five gold records, the tree), an own neon colour, and a middle you play with:
+
+| Trade | Colour | The middle |
+|---|---|---|
+| Hunter | blue | DEMO TAPES: a find is a tape; play it, listen again (the guess gets narrower), sign or pass |
+| Manager | gold | THE DESK: the phone rings with an offer; ask for more and see the chance fall; a yes lands in the week of the artist |
+| Trainer | violet | THE LESSON: play the notes that light up; the better, the more the pupil grows; skipped = the usual training |
+| Marketing | orange | THE WEEK OF THE RELEASE: put campaigns on the days, the wave of popularity moves along |
+| Director | red | THE MONITOR: light, colour, camera, grain; the look goes into the next video; the film strip holds the earlier ones |
+
+What is played is a bonus, never a duty: who does not play gets the normal result.
+
 ## 8. In which order
 
 1. **Level, skills and traits** for all of them, the street skills out of sight.
