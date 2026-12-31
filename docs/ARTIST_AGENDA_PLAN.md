@@ -1,8 +1,8 @@
-# The artist's agenda and the road to awards (plan, 31 December 2026; checked on v354 and v356)
+# The artist's agenda and the road to awards (plan, 31 December 2026; checked on v354, v356 and v357)
 
-Try-out to click: `tools/mockups/artist_agenda.html` (five screens; people and scores in it are examples, the sums are those of this plan). Everything without [DECIDED] is [PROPOSED].
+Try-out to click: `tools/mockups/artist_agenda.html` (eight screens; people and scores in it are examples, the sums are those of this plan). Everything without [DECIDED] is [PROPOSED].
 
-## 0. Faults that are in the game now (seen again in v356)
+## 0. Faults that are in the game now (1, 2 and 4 stand in the code of v357 too)
 
 | # | Fault | Where | Repair |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Try-out to click: `tools/mockups/artist_agenda.html` (five screens; people and s
 
 **On tour** every day from one day before the first show to the last show is the tour (`onT292`). A travel day (there are 4 to 6 between two shows) can take: a signing session, a podcast, a socials overview, a meeting by phone, rest. An award night always comes through: the artist flies in; a show on that very day moves one day. No booth, no training, no club activity.
 
-**Ideas on top [PROPOSED, he chooses]:**
+**Ideas on top (his answers: chapter 8):**
 1. **💿 RELEASE PLAN:** one click puts podcast, radio, socials, the release, signing session and club night around a record. Each done before the release: +4 % first week, all five: +30 %.
 2. **Fresh or tired:** more than ten days without rest: quality −3 a week, two weeks: a chance of a scandal or a cancelled show. A rest day a week keeps it fresh.
 3. **The manager proposes:** open days show his idea in pale gold; ✔ or ✕, or all at once.
@@ -116,6 +116,8 @@ These activities get 🎤 and open a list ARTIST · SOUND · THE HOUSE · MORE S
 
 **What real life says.** No honest study gives a per cent for a signing day. What is known: entry goes with a purchase (HMV); a signing on Oxford Street in 2017 drew over 1,000 people and every copy in the shop was sold; at Paul McCartney's in 1997 2,000 came in and 250 fitted in the queue; a buyer of band goods spends about $50; pop-ups of the biggest stars took six figures to $2 million in a few days (their own claims). So the day is many normal days at once, and the crowd fades over the weeks after.
 
+**[DECIDED 31 December 2026: "signing session numbers okay"]**
+
 - **The day** = fans that fit × what a fan buys for. **The 30 days after** = the month of the shop × the pull, strongest in the first week, then fading (50, 25, 15, 10 %).
 - Base: small $43,040 a month (measured), medium $90,000.
 
@@ -135,7 +137,7 @@ A Star in the medium shop sells $64,000 on the day: 21 normal days. A new single
 
 **It exists already** (`nom291`, `noms317`, `awards291`, `night317`): 18 awards, nominees 31 days before, dinner, campaign, favour, bribe. What is new: fixed nights that everybody can see, the needs in words, and the way there.
 
-**Six fixed nights, the same every year:**
+**Six fixed nights, the same every year [DECIDED 31 December 2026: "awards ok"]:**
 
 | Night | Date | Nominees | The jury looks at | Awards |
 |---|---|---|---|---|
@@ -147,6 +149,8 @@ A Star in the medium shop sells $64,000 on the day: 21 normal days. A new single
 | 🌙 The Golden Night | 1 February | 1 January | the calendar year before | the ten huge ones |
 
 The three medium ones leave the first of February, so the year has a second big night. Real life has the same rhythm: Grammys on 1 February 2026, American Music Awards on 25 May 2026, MTV in September.
+
+**Superseded, 31 December 2026: the layout of this tab is chapter 9.**
 
 **🏆 ROAD TO AWARDS** (tab, and on Label Reputation for the whole label): the six nights with ⏳ days; the awards of the night with FOR, OUR BEST and CHANCE NOW (`ch291` run ahead of the nominees, without the luck); on the right the award: what it asks with ✔ and ✕, what helps with + % and price, until when the jury looks, the night.
 
@@ -176,11 +180,177 @@ On the bar = 50 %; each point of quality 2.5 % (small and medium). Help stays as
 - **Performing** (from Rising Star, asked by the jury 14 days before): one step popularity, win or lose.
 - **🎯 A goal:** Luis sets one award as the goal of an artist; the manager plans the missing pieces (single, album, video, nights) into the calendar before the last day, and Needs You says when it gets tight ("No album yet, ⏳ 40 days").
 
-## 7. Order of building
+## 8. His answers of 31 December 2026 [DECIDED], and how they work
+
+**The rule for every booking:** "when clicking book then open the calendar of that artist so i can chose where (do this always)". A list shows the artists; a click on one changes the profit; 📌 BOOK opens the calendar of that artist with the thing at the top: STORE or SHOW, TOGETHER, REPEAT, DAYS, ✔ BOOK IT. The managers and Marketing Experts do all of it by themselves too, better with more stars.
+
+- **Signing session and merch day ask at which store:** our stores with size and what this artist brings there. A store in another city only on a tour day in that city. A merch day is the same without signatures: half the queue, no bodyguard.
+- **1. The release plan runs by itself:** "Love it, this should automatically happen, a single is being recorded". The day a record starts, its plan stands in the calendar. Strength = manager ★ × 8 + studio (medium 10, large 20) + level × 4 (20 at most) + vocal trainer ★ × 4 = 0 to 100. Under 40 two steps, 40 three, 60 four, 80 all five (podcast, radio, socials, clips, signing session or club night). First week + strength × 0.3 %, so +30 % at most.
+- **2. "At least 5 days off a month":** the manager always leaves five days free. A travel day and a show are no days off. A month with fewer: quality −3 and mood −3 for each day missing; two such months: a cancelled show or a scandal.
+- **3. The manager proposes:** ok, as chapter 3.
+- **4. Together:** signing, merch day, talk show, podcast, socials, club night, radio, dinner with a second artist who is free that day. Queue = the bigger one + half of the other; followers for both; friends +10 %, a beef −20 % and a scene. On tour with each other: chapter 11.
+- **5. 🔁 Repeat:** every week, two weeks, four weeks. When a tour comes over it the booking is **postponed, never lost**: a small ⏸️ with its sign on the tour day; a repeat goes on after the tour, a single booking moves to the first free day after it. **A tour day** = 🚌 + the number of the day, 1 to the last, week after week; the city on the day of a show.
+- **6. The dinner before an award night is booked by itself;** Luis picks how: cheap $400 (a contact 15 %) · good $1,500 (35 %) · fine $6,000 (60 %) · luxurious $25,000 (90 %). It stands in the calendar on the evening before. Not the dinner with the jury of chapter 6.
+- **7. Late or missing:** ok, "but never for awards, and skipping gives bad …" (his sentence stopped there; read as: a bad mood and a bad name). Cancelled more than seven days before: nothing. Later: mood −4, name −2 with that store, club or show, and the money is gone. The same for an artist who does not turn up. An award night can never be missed or cancelled.
+
+## 9. The tab 🏆 EVENTS AND AWARDS [layout DECIDED]
+
+Left MAJOR EVENTS, under it OTHER EVENTS, the most important on top; a click opens the evening in the middle; NOMINEES (was OUR BEST) shows the top five with their % in a hover, ours in gold; on the right what helps, as before.
+
+**What is real now:** only three events have a fixed day: the Golden Night (1 February), Santo Nero Fest (15 August), New Year's Eve in the Emirates (31 December). The awards fall at the turn of a quarter. All other events (57 for each artist) are booked on any day. The events below exist by name, except the Crown Night; their days are new [PROPOSED].
+
+| Major | Day | For |
+|---|---|---|
+| 🌙 The Golden Night, ten awards | 1 February | from Known Act |
+| 🏈 Halftime of the great final | 14 February | the biggest name of the country, every sound |
+| 👑 The Crown Night, three awards | 25 May | from Buzzing |
+| 🎪 Santo Nero Fest | 15 August | everybody, our own |
+| 🎆 New Year's Eve in the Emirates | 31 December | from Superstar |
+| 🎺 The great Latin gala | 12 November | Latin, reggaeton, Spanglish rap |
+
+| Other | Day | Sound |
+|---|---|---|
+| The Street Night, four times, five awards each | 1 April, 1 July, 1 October, 20 December | everybody under Star |
+| Independence night on the great square | 15 September | Spanglish rap |
+| Caribbean day parade truck | 7 September | afrobeats and reggae |
+| Great rodeo of Houston | 8 March | corridos, country |
+| Jazz week in New Orleans | 26 April | R&B, soul and jazz |
+| Fashion week runway show | 12 September | trap, pop |
+| Carnival of a million people | 20 February | Latin |
+| Spring break beach stage | 20 March | reggaeton, pop |
+| Cinco de Mayo street stage | 5 May | Spanglish rap |
+| Haunted house trap night | 31 October | trap |
+| Night of the Dead | 2 November | Spanglish rap |
+| Christmas concert on television | 23 December | Latin, pop |
+| Valentine's dinner show | 14 February | R&B, soul and jazz |
+
+- **An award:** five nominees, the % together 100. Ours first by `ch291` without the luck, two of ours at most and 92 % together at most; the rest go to the best rival stars by `rivWin317` (42, 27, 17, 9, 5 parts). New: the rivals are drawn on the first of the year and move with their own records, so the list does not jump.
+- **An event without awards** gives places on the bill: headliner, main stage, second stage, opening. Chance = 50 + (score − what the place asks) × 2.5 + manager ★ × 3; asks 82, 62, 42, 18; the score is that of chapter 10. What helps: the manager calls, a talk show in the 30 days before +10, a new record in the 60 days before +10, half the fee +8.
+
+## 10. 📺 Podcasts and talk shows (Marketing Expert, Blackwave Streaming)
+
+Twelve shows from small to huge, and our own podcast in Blackwave. All names are invented.
+
+| | Show | What it is | Viewers | Asks | Travel and clothes |
+|---|---|---|---|---|---|
+| – | 🎧 Our own podcast, Blackwave rooms | Podcast | 6,000 | 4 | $300 |
+| 1 | 📱 The Kitchen Table Live | Livestream | 8,000 | 8 | – |
+| 2 | 📻 Corner Store Radio | Radio | 25,000 | 15 | $250 |
+| 3 | 📺 Good Morning, Southside | Local morning TV | 90,000 | 22 | $800 |
+| 4 | 🎧 Two Mics, No Filter | Podcast | 250,000 | 30 | $1,500 |
+| 5 | 📺 La Sobremesa | Spanish talk show | 600,000 | 38 | $2,500 |
+| 6 | 💈 The Barber's Chair | Online interview | 1,200,000 | 45 | $4,000 |
+| 7 | 🛋️ The Noon Sofa | Daytime TV | 2,000,000 | 53 | $8,000 |
+| 8 | 🌶️ Too Hot to Talk | Online, with hot wings | 4,000,000 | 60 | $9,000 |
+| 9 | 🎧 Three Hours, No Exit | Giant podcast | 7,000,000 | 68 | $15,000 |
+| 10 | 🌃 Late with Desmond Hale | Late night TV | 9,000,000 | 76 | $35,000 |
+| 11 | 🎭 The Saturday Stage | Live comedy show | 14,000,000 | 85 | $60,000 |
+| 12 | 🕯️ One on One with Adelaide Marsh | The interview of the year | 30,000,000 | 93 | $90,000 |
+
+- **The score** (fame, followers and sales together) = 6 × level + 5 × log10(followers ÷ 1,000) + 5 × log10(units sold ÷ 10). Examples: Local Name 14, Rising Star 47, Known Act 58, Star 71.
+- **The chance** = 50 + (score − what the show asks) × 3 + expert ★ × 3, + 8 in the 30 days after a record, + 15 with Born for Television; 2 to 95 %. No Marketing Expert: no chance.
+- **What it brings:** followers = 1.2 % of the viewers, at most 8 % of the own followers; the plays of that week + 4 % + half of what the show asks; popularity 1, 2 or 3 steps.
+- **No:** the day stays free, ask again after 30 days. The same show once in 180 days, two shows a month at most.
+- Real life: the big shows take few musicians now (one late show went to two musical guests a week in 2026), so the top four stay hard. No source gives a number of new followers for a visit; those numbers are ours.
+- A talk show on tour is allowed on a travel day.
+
+## 11. 🚌 On tour together
+
+**What real life does.** Three ways. An opening act gets a fixed fee a night (about $500 to $1,500 in a large club, about $15,000 in an arena; one source each). A special guest gets more, or a share. Two names on one poster (co-headline) divide what is left **after the costs**; the parts are negotiated and lean to the one who sells more tickets, not a fixed half. The joint tour of Kendrick Lamar and SZA took $256.4 million in 23 nights in North America. So his idea is how it works.
+
+| How | Needs | People a night | Who gets what |
+|---|---|---|---|
+| 🌤️ Opening act | nothing | + 3 to 15 % | a fixed fee by the level of the tour: $250 · $500 · $1,500 · $5,000 · $15,000 |
+| 🎤 Special guest | a single together | + 60 % of the guest's own people, × 1.1 | guest 20 %, the one whose tour it is 80 % |
+| 👑 Two names on the poster | a single together | + 70 % of the other's people, × 1.25 | by the tickets each sells alone; whose tour it is gets 55 to 75 % |
+
+- Example: a Star alone 9,000 people, $189,000 a night. With a Known Act (3,000): 13,875 people, $291,375; the Star $218,531 (75 %), the other $72,844. Both earn more than alone.
+- Bigger than the hall: the tour takes a hall one size up (`SZ292`), costs with it.
+- The guest wins fans: 4, 7 or 9 % of the hall each night. Friends + 5 % profit, a beef: it cannot be made. They fall out on the way (opposite traits, 3 % a week): the guest goes home, the hall is 10 % emptier.
+- The tour stands in both calendars with 🚌 and the same day numbers. On travel days they can do signings and talk shows together.
+- Never the same money twice: one ledger line for each, `add292(A,"sh",…)` with the share.
+
+## 12. 🧬 Thirty traits and sixteen boosts for artists
+
+**Traits.** One to three for each artist, levels I to III, from the seed, never two that oppose. On the talent card in the place of the forty of the crew (`TR44`); an artist who is also crew keeps both. The number stands for level I; II = × 1.5, III = × 2.
+
+| Trait | What it does | Clashes with | What it does |
+|---|---|---|---|
+| 🎯 Perfectionist | Songs +3 quality, the booth takes 10% longer | 🌪️ One-Take | The booth 15% shorter, songs −1 quality |
+| 🌅 Early Bird | Training +10%, never late | 🌃 Night Owl | Clubs and night radio +10%, one morning in ten too late |
+| 🧱 Keeps It Real | Fans leave 20% slower, radio pop −10% | 🌊 Trend Chaser | New followers +10%, popularity fades 20% sooner |
+| 🤝 Team Player | Songs and tours together +10% | 🐺 Lone Wolf | Solo songs +2 quality, together −10% |
+| 📢 Big Mouth | Talk shows +15% followers, one in ten goes wrong | 🚪 Private | No scandals, talk shows −10% |
+| 🙏 Down to Earth | Signings +15% fans, mood drops slower | 👑 Diva | Tickets +10%, hotels and dinners +25% |
+| 🧘 Clean Living | Needs only 3 days off, stays fresh | 🥂 Party Animal | Club nights +15%, needs 7 days off |
+| 🏠 Homebody | Home city +15%, mood drops on tour | 🛣️ Road Dog | Tours +10%, mood rises on tour |
+| 🕊️ Peacemaker | Beef cools twice as fast, partners +10% | 🥊 Beef Starter | Diss tracks +20% plays, makes enemies |
+| 💼 Reads the Contract | Partners pay +15%, asks for a bigger share | 🎨 Art Comes First | Albums +3 quality, awards +5%, no advertising |
+
+| Ten without an opposite | What it does |
+|---|---|
+| 🎬 The Camera Loves Them | Videos and covers +15% |
+| ⚡ Stage Beast | Nights on a stage +4 quality |
+| ✍️ Own Pen | Writes every word: The Pen +5% |
+| 🏘️ Child of the Block | Street shows and home fans ×1.5 |
+| 🌍 Speaks to Everyone | One heart more in foreign cities |
+| 📱 Always Online | Socials pay +15%, posts too much |
+| 💌 Remembers Every Name | Signings and fan club +20% |
+| 🔮 Superstitious | Award nights +3%, never records on the 13th |
+| 💔 Heart on the Sleeve | Love songs +4 quality, sad after a breakup |
+| 🧨 Comeback Kid | The song after a flop +6 quality |
+
+**Different traits that like each other:** 🌅 Early Bird and 🧘 Clean Living · 🌃 Night Owl and 🥂 Party Animal · 🤝 Team Player and 🕊️ Peacemaker · 🙏 Down to Earth and 💌 Remembers Every Name · 🧱 Keeps It Real and 🏘️ Child of the Block · 🌊 Trend Chaser and 📱 Always Online · 📢 Big Mouth and 🥊 Beef Starter · 🎨 Art Comes First and 🎯 Perfectionist · 🎨 Art Comes First and ✍️ Own Pen · 👑 Diva and 🎬 The Camera Loves Them · 🛣️ Road Dog and ⚡ Stage Beast · 🏠 Homebody and 🏘️ Child of the Block · 🐺 Lone Wolf and 🚪 Private · 💼 Reads the Contract and 🌅 Early Bird · 💔 Heart on the Sleeve and ✍️ Own Pen · 🌍 Speaks to Everyone and 🛣️ Road Dog.
+
+**Who likes whom:** the same trait +3 · a pair that like each other +2 · opposites −4. From +3 FRIENDS (songs together +10 %, tours, signings +10 %), to −3 BEEF (`beef346`: their pair is picked four times as often for a diss track, no work together), between them IN BETWEEN. Every joint day +1, every quarrel −2; so a beef can end and a friendship can break. A Peacemaker or a dinner (`GIFT269`) helps.
+
+**Boosts.** Four at most, one when the fame goes up: at **Buzzing, Known Act, Star and Global Superstar**. Luis chooses; an artist left alone chooses by the best skill after 30 days. They stay for ever. The needs are the skills that are there already.
+
+| Boost | What it does | Needs |
+|---|---|---|
+| 🎚️ Perfect Pitch | Songs +4 quality | Charisma 5 |
+| ⏱️ Quick in the Booth | Records 20% sooner | Strength 5 |
+| 🪝 Hook Machine | Chance of a hit +5% | Charisma 6 |
+| 👯 Dream Duet | Songs together +25% plays | Negotiation 5 |
+| 🔥 Showstopper | Every night on tour +5 quality | Intimidation 6 |
+| 🎟️ Sold Out Again | Halls 10% fuller | Charisma 6 |
+| 🫁 Iron Lungs | Two days off fewer a month | Strength 6 |
+| 🎪 Festival Closer | A place at a big event +10% | Intimidation 5 |
+| 📺 Born for Television | Talk shows +15% chance | Charisma 7 |
+| 📲 Goes Viral | One post in four doubles the followers | Hacking 5 |
+| 🏆 Darling of the Jury | Awards +5% | Charisma 7 |
+| 💌 Fan Army | Popularity lasts 15 days longer | Charisma 5 |
+| 👕 Walking Billboard | Merch and signings +25% | Charisma 5 |
+| 💼 Own Boss | Partners pay +20% | Negotiation 6 |
+| 🛡️ Nothing Sticks | A scandal costs half | Sneaking 5 |
+| 🎓 Takes Them Along | Opening acts win double the fans | Negotiation 4 |
+
+The boosts of the crew (Marksman, Demolition, Wheelman …) are not offered to an artist.
+
+## 13. Everything is linked
+
+| What is done | Sales | Popularity | Followers and fame | Skill of the artist | Who guides it learns |
+|---|---|---|---|---|---|
+| Booth, single, album | records | on release | plays, charts | voice (Charisma) | producer |
+| Vocal training | through quality | – | – | half a star (v335), Charisma | vocal trainer |
+| Socials, clips | + 2 % a week | 1 step | followers | Hacking | Marketing Expert |
+| Podcast, talk show | plays of the week | 1 to 3 steps | chapter 10 | Charisma, Negotiation | Marketing Expert |
+| Signing, merch day | merch | 1 step from 500 fans | + 5 % of the queue | Charisma | manager |
+| Club activity, club night | the house and the artist | 1 step | chapter 4 | Intimidation (on a stage) | manager |
+| Tour | tickets, merch | every show | fans of each city | Strength | manager |
+| Award, big event | + sales 30 days | as built | as built | – | manager and expert |
+
+- **Fame** stays `rk291` (followers and sales), so all of it counts by itself. A new fame level: a boost at four of the seven steps, a dearer price, a better chance at every show.
+- **Skill:** twelve times the same kind of day = +1 in that skill, +3 at most from work.
+- **The people around them level up too:** manager, Marketing Expert, vocal trainer and producer get a point for each finished day, two when it went well, ten for an award. Next star at 40, 90, 160 and 250 points; whole stars only (never a half: fault 1). A star more = a better plan, better chances, more artists, and a wage a step higher (`V335.pay`).
+- **What the stars of a manager do:** ★ two days planned a month, one good choice in two; ★★★★★ six days, nearly always the best store, show and partner. Never on a red day, never under five days off.
+
+## 14. Order of building
 
 1. The faults 1, 2, 4 and 5 of chapter 0, at once, as a small version of its own.
-2. The calendar tab: state, choosing days, booth, training, meetings, tours, the manager who fills it, the family calendar.
-3. The award year and the road to awards.
-4. The branches: 🎤 activities, the fit, signing sessions, the medium Drip House (picture `b_dripm`).
+2. The calendar tab: choosing days, stores, together, 🔁, postponed, 🚌 days, booth, training, meetings, days off, the release plan, the manager who fills it.
+3. Events and awards: the 22 fixed days, the nominees with %, the dinner; podcasts and talk shows.
+4. Traits and boosts, who likes whom, level-ups of the people around them; on tour together.
+5. The branches: 🎤 activities, the fit, signing sessions, the medium Drip House (picture `b_dripm`).
 
-Old records, events and tours of a save go into the agenda on loading; nothing is cancelled.
+Old records, events and tours of a save go into the agenda on loading; nothing is cancelled. Traits come from the seed, so an old save has them at once; boosts of levels already reached are open to choose.
