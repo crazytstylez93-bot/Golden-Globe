@@ -80,7 +80,7 @@ His rules: something a person says out loud, or one strong word, never adjective
 - [x] The record party, the song about Bone 17, the bad night, the family of the artist
 - [x] Stories with a tail: some come back months or years later
 - [x] Another order every game; never twice in one life of an artist
-- [ ] His new pictures in: waiting for them (names `sr_sm_01` … `sr_ev_50`); until then covers stand in
+- [ ] His new pictures: large and real events are in (`sr_lg_01`–`30`, `sr_ev_01`–`50`, v375); `sr_sm_01`–`30` and `sr_md_01`–`40` still wait, until then covers stand in
 - [x] Numbers `V319`, all [PROPOSED]: a story of daily life every 38 to 62 days an artist, three days between any two of the label; followers 0.6 to 1.1 % a point; money by level ($100 at Nobody, $150,000 at Global Superstar, a point); the guest signs 8 points easier; the same story for another artist after two years at the earliest
 
 ### Session 4, v320: 200 stories of the street (BUILT, 29 December 2026; `tools/tests/v320.js`)

@@ -1124,3 +1124,5 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **Moved from the handover with v373:** v371: his 34 portraits. v348: sponsoring, a money ledger for everybody (`earn348`). v364: the plan is `docs/ARTIST_AGENDA_PLAN.md`.
 
 **Moved from the handover with v374:** v361: 30 traits, 16 boosts, popularity without a maximum.
+
+**Moved from the handover with v375:** v362: the calendar of an artist, the release plan. v338: the blood oath for family and friends only; one job pop-up with the oath and the first kill; who kills = a drop-down. v317 to v323: his 150 star pictures (`docs/STAR_PICTURE_PROMPTS.html`; 80 are in since v375); the seven sessions are done.

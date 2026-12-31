@@ -4622,3 +4622,15 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Found on the way:** `v325` failed three lines since v373 and was not run then. No fault of the game: with the skill trees the songs do better, so the artist of the test finds all far themes and the group "Out of their comfort zone" is empty. The test plays with `FX373.off=1` now. The same for one line of `v293` (a step makes bad days lighter: loyalty −2.4 in place of −3); `v291` counts followers without a team (`FX372.off=1`, since v372); `v295` counts the 200 directors of v366 now.
 
 **Tested:** `v374` 8 of 8, `v321c` 26 of 26 (with a save out of v373), `v306` 14 of 14, `v291 v293 v294 v295 v296 v317 v318 v319 v325 v346 v367 v368`; `dup` 0; `reach` only the kept names. **Not tested:** the big check, `audit30`; how it sounds is his to judge.
+
+## Session 147 (31 December 2026) — v375, options for the convoy cars, covers, pictures
+
+**His words:** "Build this as the next version: options for the convoy cars, exactly as in CAR_OPTIONS.docx … Test only what changed … clicking on the inner picture on the plate should open the album picture (it can be changed here also or on the single or album profile itself)".
+
+**v375.** 247 options (72 general, 175 of one car) in a window with six tabs; templates; a new car pays car and options together, a car of ours only what is new, a lease goes up; CAR SAFETY and FLAIR; the options stay in the car through the garage and count for 40 % when it is sold. The numbers of the document's table came out the same in the game (18, 17, 15, 11, 8 and 5 days). The options window is `op375` (the document calls it `op374`; that number went to the music engine).
+
+**Pictures.** 58 cars outside, 58 inside (`images/cars/<key>_in.webp`), 80 star stories (`sr_lg_01`–`30`, `sr_ev_01`–`50`, his PNGs as WebP 1024). The daily and middle star stories (`sr_sm_01`–`30`, `sr_md_01`–`40`) still wait for theirs.
+
+**Covers.** Every song and album has a cover that opens large. 205 pictures of the game to choose from, or a file of his own; it shows on the record, in the lists, on the page and on a video without a polaroid. The page of a song now shows the sleeve with the record half out of it.
+
+**A small choice of ours:** a car in the garage takes options too, and its colour can be changed there for free.

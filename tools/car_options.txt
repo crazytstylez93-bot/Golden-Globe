@@ -1,0 +1,133 @@
+# key | tab | group (one of a group at a time) | where | price | safety | flair | name | hover
+# tab: A safety, T security kit, I inside, S sound and screens, O outside, C only this car. where: * all; a list letter S L D M A; a set; a car key; -x = not x (the last word that fits a car decides)
+a1|A|armour|*|ar|ar|0|Armour level 1 (B4)|Stops handguns.
+a2|A|armour|*|ar|ar|0|Armour level 2 (B6)|Stops rifles.
+a3|A|armour|*|ar|ar|0|Armour level 3 (B7)|Stops armour-piercing rifle rounds.
+film|A||* -A|900|2|0|Window film that holds broken glass|A thrown stone does not come through.
+flat|A||* -A|3500|4|0|Run-flat tyres|Drives on for 50 miles with four flat tyres.
+batt|A||*|2800|2|0|Armoured battery and engine computer|One shot under the bonnet does not stop the car.
+tank|A||*|5500|3|0|Self-sealing fuel tank|A hole closes by itself.
+floor|A||* -three|22000|6|0|Blast floor|Steel under the feet against a grenade.
+fire|A||*|4500|2|0|Fire extinguishers in engine and cabin|They go off by themselves.
+air|A||*|9500|3|0|Own air supply|Clean air for the cabin when there is gas or smoke outside.
+bump|A||* -sport|6500|3|0|Reinforced bumpers|Pushes a car out of the way.
+susp|A||*|9800|3|0|Stronger springs and brakes|Carries the armour and still stops in time.
+hatch|T||S A gwa van party -kni -sua|6500|2|0|Escape hatch in the roof|A way out when the doors are blocked.
+cam|T||*|2400|3|0|Cameras all round that record|The driver sees every side of the car.
+night|T||* -wag -as8 -kni -rez|5500|3|0|Thermal night vision|Sees people in the dark, 300 yards ahead.
+track|T||*|1100|2|0|Tracker that cannot be jammed|We always know where the car is.
+radio|T||*|3200|3|0|Coded radio between the cars|Nobody listens in.
+jam|T||*|14000|4|0|Signal jammer|Blocks a bomb that is set off by phone.
+smoke|T||* -rez|9000|4|0|Smoke screen|A wall of smoke behind the car.
+shock|T||* -rez|1800|2|0|Electric door handles|Nobody pulls the doors open.
+siren|T||* -x5p -s6g|2600|2|0|Siren, loudspeaker and hidden blue lights|Clears the road.
+plate|T||*|400|2|0|Turning number plates|One press and the plate is another one.
+med|T||*|1900|2|0|Trauma bag and defibrillator|Buys time until the doctor is there.
+case|T||*|1200|1|0|Steel case under the seat|For papers, cash and what nobody may see.
+drone|T||S A|6500|3|0|Drone in the boot|Looks at the road ahead of the convoy.
+leath|I|leather|* -rolls -may|12000|0|8|Full leather, stitched by hand|
+croc|I|leather|L D M|28000|0|14|Crocodile leather details|
+name|I||*|650|0|3|Name of the artist in the headrests|
+star|I|roof|* -rolls -party -pur -cel -lcr -lca|3500|0|7|Star roof, 1,200 points of light|
+amb|I||* -L -D|900|0|2|Ambient light in 64 colours|
+mass|I||S A -qx8 -esc -esx -s6g -cua|4800|0|3|Massage seats in the back|
+cool|I||* -pha -gho -mgl -s68 -cul2 -rrl -esx -spr -party|1100|0|2|Champagne fridge|
+flute|I||L D M|3200|0|3|Two silver champagne cups|
+wool|I||* -rolls -gwa|900|0|2|Lambswool carpets|
+humid|I||L D M -nvl|1500|0|2|Cigar humidor|
+coff|I||S M A -esx -spr -kni|900|0|1|Coffee machine|
+curt|I||* -pul -rrl -nvl -s6g -tow|2600|1|2|Electric curtains|
+milk|I||* -gwa|8500|2|4|Windows that turn milky|
+make|I||L M|1100|0|2|Make-up mirror with lights|
+scent|I||*|450|0|1|Own scent|
+wall|I||spr|7500|2|3|Wall with a window behind the driver|
+snd1|S|sound|*|6500|0|5|Concert sound, 30 speakers|
+snd2|S|sound|*|19000|0|10|Studio sound, tuned by hand|
+bass|S||S L party spr A|5500|0|4|Bass wall in the boot|
+scr|S||lcr dfd uru dbx pur cay pan sua lca g6a x5p kni|3600|0|3|Two screens in the back|
+cine|S||S L A -sport -esx -rez -kni|5800|0|5|Cinema screen that folds from the roof|
+rec|S||* -sport|14000|0|9|Small recording studio|A microphone, a sound card and a laptop: a song idea on the road.
+net|S||*|1600|1|1|Satellite internet|Works where no phone works.
+game|S||*|900|0|2|Game console|
+live|S||*|2200|0|4|Live camera for the fans|The ride to the show, live.
+sing|S||party spr|1900|0|3|Karaoke set|
+laser|S||party|3800|0|5|Laser and fog show|
+dance|S||party|4500|0|5|Dance floor with lights|
+two|O|paint|L D pul cul2 rrl|18500|0|8|Two-tone paint|
+matt|O|paint|*|5500|0|4|Matt wrap|
+chrome|O|paint|*|8500|0|7|Chrome wrap|
+cover|O|paint|S party spr|6500|0|9|The newest album cover over the whole car|
+own|O|paint|* -x7m -pur -dbx -cay -as8 -pan -g90 -cel|14000|0|7|Paint mixed for the artist|
+guard|O||* -gwa|6500|1|1|Stone-guard film|
+line|O||L D M -g63|3000|0|3|Coachline, painted by hand|
+forge|O|wheels|* -A|9500|0|5|Forged wheels|
+gold|O|wheels|*|18000|0|9|Gold-plated wheels|
+caps|O||* -gwa|500|0|2|Hub caps that stay upright|
+tint|O||* -A|700|1|1|Dark windows|
+logo|O||*|250|0|1|Logo light on the ground|
+step|O||S gwa -A|1900|0|1|Electric side steps|
+grille|O||* -cel -gho|1400|0|2|Lit grille|
+exh|O|exhaust|sport g63 g6a esv|7500|0|4|Sport exhaust|
+tyre|O|wheels|gwa|3400|2|1|Off-road tyres|
+bar|O||gwa -kni -rez|1600|1|2|Light bar on the roof|
+winch|O||gwa -dfd|4300|2|0|Winch and snorkel|
+carpet|O||M|1200|0|3|Red carpet that rolls out|
+## only this car: key | option~price~safety~flair[~group];
+sub|Night package, everything black~3200~0~3;Air springs and magnetic shocks~2800~2~0;Steel drawers in the boot~2400~2~0
+yuk|Walnut with cut map lines~6500~0~5;Hands-free driving~2500~2~0;22 speakers in steel covers~4200~0~3~sound
+esc|Executive second row~7500~0~6;AKG sound, 36 speakers~4825~0~4~sound;24-inch wheels, radiant package~5250~0~4~wheels
+nav|Lying seats with scent and pictures~3000~0~3;Revel sound, 28 speakers~3900~0~3~sound;Jet package, everything black~3500~0~3
+exp|Stealth package~2900~0~2;Police brakes and shocks~3900~3~0;Stronger cooling for long days~1700~1~0
+wag|McIntosh sound, 23 speakers~5500~0~5~sound;Obsidian package~2900~0~3;Night vision that warns for people~2500~2~0
+lcr|Roof rack and rock rails~3400~1~2;Locks on both axles~3900~2~0;Cool box in the console~700~0~1
+seq|Lift and steel under the car~4200~2~1;Air springs at the back~1900~1~0;Black and white leather, finished by hand~4500~0~3~leather
+qx8|Burgundy quilted leather~5200~0~4~leather;Klipsch sound, 24 speakers~3900~0~3~sound;Seats that cool by body heat~1200~0~1
+gls|Springs that lift in a crash~6500~3~0;Burmester 3D, 26 speakers~4550~0~4~sound;Night package with star wheels~2800~0~3~wheels
+x7m|Sky roof, 15,000 lights~1700~0~3~roof;Bowers & Wilkins Diamond sound~3400~0~4~sound;Frozen paint of BMW Individual~5500~0~4~paint
+dfd|Expedition rack and ladder~3900~1~2;Winch, 4.5 tons~4300~2~0;Air springs that lift 6 inches~2600~2~0
+cul|Star roof with shooting stars~16500~0~9~roof;Viewing suite: two seats and a table in the tailgate~19000~0~7;Golden Spirit of Ecstasy~11000~0~7
+cub|Shooting stars in the roof~7500~0~5;Doors full of bordeaux stars~12000~0~6;Dark Spirit of Ecstasy, lit~5800~0~4
+bta|Breitling Tourbillon clock, gold and diamonds~170000~0~20;Naim sound, 20 speakers~9000~0~5~sound;Airline seat that feels body heat~10500~0~5
+mgl|Springs that bow for the star~7500~2~3;One-piece 23-inch Maybach wheels~5600~0~5~wheels;Burmester 4D sound~6700~0~5~sound
+rrs|Signature Suite with club table~23000~0~9;Seats that feel the music~5200~0~4;White ceramic package~4800~0~4
+g63|Brabus wide body~38000~0~12;Carbon inside and outside~11500~0~6;Faster engine and tyres~3900~1~1
+uru|Carbon body package~24000~0~9;Titanium exhaust~12500~0~6~exhaust;Bang & Olufsen 3D sound~6300~0~4~sound
+pur|Glass roof that darkens~17000~0~6;Historic red in three layers~15500~0~8~paint;Carbon steering wheel with lights~9500~0~5
+dbx|Paint mixed by Aston Martin~13500~0~7~paint;Bowers & Wilkins, 23 speakers~8900~0~5~sound;Sports Plus seats~4500~0~3
+cay|Paint to Sample~13450~0~7~paint;Burmester 3D sound~7000~0~4~sound;Gold satin wheels~2600~0~3~wheels
+esv|Executive second row~7500~0~6;Carbon package~9900~0~5;Track brakes, six pistons~6400~2~1
+lx6|Mark Levinson, 25 speakers~2700~0~3~sound;Wood with lines cut by hand~4200~0~3;Relax seat with massage on both sides~3600~0~2
+pha|Gallery: a real artwork behind the glass~65000~0~15;Privacy suite: glass wall and intercom~45000~3~9;Shooting stars in the roof~7500~0~5
+gho|Dashboard with the lit sign of the artist~11000~0~7;Gold Spirit and gold coachline~12500~0~7;Shooting stars in the roof~7500~0~5
+s68|Haute Voiture fabrics~26000~0~10~leather;Burmester 4D, 31 speakers~6700~0~5~sound;First-class rear with lying seats~7700~0~5
+s58|Yacht package: lacquer and teak~8500~0~5;One-piece Maybach wheels~5600~0~5~wheels;Doors that close by themselves~3200~0~3
+fly|Panel that turns round~6800~0~4;Naim sound, 2,200 watts~9000~0~5~sound;Leather formed in three dimensions~8200~0~5~leather
+cel|Own colour and own metal, made once~35000~0~12~paint;Metal parts engraved with the story of the artist~18000~0~8;AKG sound with own tuning~7500~0~4~sound
+s50|Springs that lift in a crash~6500~4~0;Burmester 4D, 31 speakers~6700~0~5~sound;Lamps that draw on the road~1900~1~2
+b76|Executive Lounge with cinema screen~7250~0~6;Bowers & Wilkins Diamond, 36 speakers~5900~0~4~sound;Doors that open by themselves~1900~0~3
+as8|Bang & Olufsen, 23 speakers~4900~0~4~sound;Paint of Audi exclusive~3900~0~4~paint;Night vision that marks people~2500~2~0
+pan|Active Ride~9000~2~2;Paint to Sample~14740~0~7~paint;Burmester 3D sound~7000~0~4~sound
+g90|Bang & Olufsen, 26 speakers~3800~0~3~sound;First-class rear with foot massage~4900~0~4;Matt pearl paint~1500~0~2~paint
+ls5|Cut crystal and red pleats by hand~12500~0~7;Shiatsu seat with footrest~5800~0~3;Mark Levinson, 23 speakers~1940~0~2~sound
+pul|Glass wall that turns milky, with a screen~28000~2~7;Silk curtains~6200~1~3;Flag holders and escort lights~4500~1~3
+cul2|Star roof with the birth stars of the artist~19500~0~9;43-inch screen in the wall~16000~0~6;Loudspeaker to talk to people outside~3900~3~0
+rrl|Glass wall with a screen~14500~1~5;Meeting table in walnut~9800~0~4;Loudspeaker to talk to people outside~3900~3~0
+ell|Doors that open upwards~15000~0~9;Bar of black glass with ice drawers~9500~0~5;Mirror roof with 2,000 stars~8500~0~7~roof
+nvl|Whisky bar with lit bottles~7500~0~4;Extra door in the middle~9000~1~3;Deep-buttoned leather walls~6000~0~3
+hum|Hot tub at the back~35000~0~14;Doors that open upwards~15000~0~9;DJ booth~12500~0~8
+spr|Sound-proof voice booth~22000~0~10;Bathroom~9500~0~3;Bunks for the night~8200~0~4;Lockers for guitars and costumes~3800~0~3
+xts|Double glass, no sound from the street~5200~1~2;Crystal bar with decanters~3600~0~3;Doors that close softly~2200~0~1
+chr|Engine of 485 horsepower~24000~1~5;Mirror floor with lights~5500~0~4;White roses and ribbon set~450~0~1
+tow|Made new from the ground up~45000~1~10;Dark-red velvet and walnut~9500~0~5~leather;White-wall tyres and wire wheels~2900~0~3~wheels
+sua|Roof hatch with a standing step~7800~3~0;Seat that looks backwards~3900~3~0;Stronger gearbox and cooling~8900~2~0
+esa|Armoured wall behind the driver~12500~4~0;Firing ports in the doors~6800~4~0;Two jet chairs~14000~0~6
+esx|Secure line for video calls~8500~1~4;Star ring in the raised roof~8500~0~6;Safe that opens by fingerprint~3200~1~1
+lca|Sand kit with a second tank~6900~3~0;Firing ports in the doors~6800~4~0;Satellite phone~2200~2~0
+g6a|High axles, 4x4 squared~85000~4~12;Brabus engine, 800 horsepower~45000~2~7;Firing ports in the doors~6800~4~0
+s6g|Air and fire system of a state car~28000~6~0;Escort lights and flag holders~4500~1~3;First-class rear~7700~0~5
+b7p|Roof armour against drones~45000~7~0;Alarm and loudspeaker~5500~3~0;Executive Lounge seat~7250~0~5
+x5p|Plain look: no badges, small wheels~1500~3~0~wheels;Alarm that locks everything~3800~3~0;Blue lights hidden in the grille~2600~2~0
+rrg|Floor of a higher class~26000~5~0;Second battery and protected exhaust~5800~3~0;SV lounge seats~15000~0~6
+cua|Armour for roof and floor~75000~8~0;Golden Spirit of Ecstasy~11000~0~7;Shooting stars in the roof~7500~0~5
+kni|46-inch tyres with pressure control~21000~5~2~wheels;Cigar lounge with a bar~18500~0~6;Air and water for two days~14000~4~0
+rez|Military package~125000~14~4;Executive rear with a big screen~35000~0~10;Engine of 1,000 horsepower~85000~2~6

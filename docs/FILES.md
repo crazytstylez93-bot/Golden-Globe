@@ -89,6 +89,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `tools/pictures.py`, `tools/faces.js`, `tools/emblems.py` | Put new pictures into the game: the list of banners and portraits · where the face is in a portrait · emblems cut round and named. | Run after new files in `images/` (v181, v236, v237). |
 | `tools/leader_looks.py` | The leaders' looks, from the portrait prompts into the game. | After a changed prompt (v240). |
 | `tools/music/engine.js`, `put_engine.py`, `listen.py` | The music engine · puts it into the game · a page to hear all 100 styles, old against new (v374). | Loudness only; how a song is written never changes. |
+| `tools/car_options.txt`, `car_options.py`, `docs/CAR_OPTIONS.docx` | The options of the convoy cars · checks and prints them (`cul`, `--json`) · the plan (v375). | The same lines stand in the game (`GEN375`, `OWN375`). |
 | `tools/picture_prompts.js`, `tools/people_prompts.js`, `tools/world_plan.py` | Write the picture prompts, the checklists of the pictures, the table of the world's cities. | Only when their list changes. |
 | `docs/CRIME_SYSTEMS_PLAN.md` | The owner's document on murder, framing and cleaning money, checked against the game, with a draft plan. | Approved on 2026-12-23 (Luis can get the death sentence too); all built (v247, v250–v253, v260). |
 | `docs/PICTURE_PROMPT_TABLE.md` | The prompt for the opening picture (v247) with its five reference portraits. | In the game since v256; only to make a better one. |

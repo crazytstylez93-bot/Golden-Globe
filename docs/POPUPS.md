@@ -280,3 +280,4 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 - **v369:** `vi369:<artist>` storyboard and shoot, `vr369:<song>` the result, the tab VIDEO of a song, the wall with three tabs, the story of the day on the set. **v370:** the comfort line in `to292`, the table COMFORT in `tl293`.
 - **v372:** `jb372:<name>` the job of a person of show business: THE DESK, THE LESSONS, THE CAMPAIGNS, THE SET, THE STUDIO, THE SHOW, DEMOS, TOGETHER; in the colour of the trade.
 - **v373:** `tr373:<name>` the skill tree of a person of show business, `trs373` everybody of ours with their points; START OVER pays through the deal sheet.
+- **v375:** `op375` the options of a car (AGREE pays through the deal sheet, BACK throws the ticks away); `cv375:<song>` the cover of a song or album.
