@@ -4552,3 +4552,11 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Traps met:** a rule with `:is(.lp290[…],.x>i)` takes the highest weight of its list, so `position` in it beats a later simple rule; a big building of the sound kind has 12 team places now (three kinds of four).
 
 **Tested:** `v366` at both heights, `v335 v288 v287 v293 v364 v365 v318 v317 v363 v362 v325 v346 v65 v81`, the old-game comparison (0 renamed, 200 new). **Not tested:** the big check, `audit30`, the second map window.
+
+## Session 141 (31 December 2026) — v367, the convoy
+
+**His words:** "Bodyguards should be per car.... And bodyguards also how much armed. (Bodyguards get recruited automatic) … you should make a few lists of these luxury cars... Each car gets a driver and then security by possible seats... The star car only gets a driver and one security"; "Make sure these are real cars. When finished give me prompts to make pictures of all cars"; "Make sure that everything in the virelli holding in upgrades also has enough Professional Upgrades, check costs" (→ v368).
+
+**v367.** The row Bodyguards is the row Convoy. `A.bg` stays as the list of names, written from the seats, so promises, signings, the hostile shows and the ledger needed no change. Klassen's two cars were found by looking them up and are much dearer than first written.
+
+**Tested:** `v367` at both heights, `v288 v293 v335 v362 v364 v318`. **Not tested:** the big check, a year of play with five cars for everybody.

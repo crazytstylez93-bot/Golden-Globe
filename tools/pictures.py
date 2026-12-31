@@ -27,3 +27,11 @@ with open(os.path.join(PDIR, "people.js"), "w", encoding="utf-8") as f:
     f.write("/* the face: middle across 0-100, middle down 0-120, width */\nwindow.FACES236=" + json.dumps({k: faces[k] for k in people if k in faces}, separators=(",", ":")) + ";\n")
 print("portraits without a measured face (run tools/faces.js):", ", ".join(k for k in people if k not in faces) or "none")
 print(len(people), "people's pictures listed in images/people/people.js")
+
+# v367: the cars of the convoys (images/cars/<key>.webp, 16:9; the keys and prompts: docs/CAR_PICTURES.md)
+CDIR = os.path.join(ROOT, "images", "cars")
+os.makedirs(CDIR, exist_ok=True)
+cars = sorted(f[:-5] for f in os.listdir(CDIR) if f.lower().endswith(".webp"))
+with open(os.path.join(CDIR, "cars.js"), "w", encoding="utf-8") as f:
+    f.write("/* The car pictures that are in this folder. tools/pictures.py writes this list. */\nwindow.CARS367=" + json.dumps(cars) + ";\n")
+print(len(cars), "car pictures listed in images/cars/cars.js")
