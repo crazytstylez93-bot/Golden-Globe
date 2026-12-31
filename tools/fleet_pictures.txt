@@ -1,0 +1,492 @@
+# The pictures of our own fleet (v376). One block a vehicle, six lines: key|name in the game|real model|what the right half of the inside shows ; outside ; inside: materials ; left half ; right half ; light and small things.
+# A new list starts with "## ". Written out by tools/fleet_prompts.py. Keys are those of V10V in the game.
+## Two wheels
+bike|Runner on a bike|Cannondale Quick city bike with a courier bag|the bag
+a slim matt black city bike with a flat handlebar, thin tyres, disc brakes, a black square courier bag strapped on the rear rack, a small white front lamp and a red rear lamp that are both on
+matt black aluminium frame with fine scratches, black rubber grips, ribbed bag cloth, silver chain and spokes
+seen from the saddle over the handlebar: two worn rubber grips, brake levers with thin cables, a phone holder with a phone that shows a dark city map with one gold line, a small bell, the front wheel and the wet floor below
+the courier bag stands open and is seen from above: a grey insulated lining, two empty pizza boxes without print on top, a false bottom lifted a hand wide with an empty flat space below it, a folded rain jacket on the side
+the front lamp throws a small white cone on the floor; one glove hangs over the handlebar; an honest, much used tool
+moped|Moped|Vespa Primavera 50 scooter|the box
+a mint-green city scooter with a round chrome lamp, a brown seat, a chrome rack behind it and a black delivery box, white-wall tyres, chrome mirrors
+mint-green painted steel, brown stitched seat leather, chrome rims, black ribbed rubber on the foot board
+seen from the seat over the handlebar: a round dial with a glowing ring, two chrome mirrors, brown grips, a phone in a holder with a gold line on a dark map, the glove box below the handlebar open with keys and gloves in it
+the seat is folded up and the delivery box stands open: a deep helmet space with a black open-face helmet, a grey box with a warm bag in it, a thin false floor lifted at one corner with an empty space below
+the round lamp glows warm; a rain cape is rolled on the rack; clean but clearly used every day
+moto|Street motorcycle|Kawasaki Z900 street motorcycle|the seat and the engine
+gloss black with a dark green frame, sharp narrow lamp, short tail, wide rear tyre, low exhaust, gold front forks
+black painted metal, a dark green tube frame, carbon-look covers, rough black seat cloth with green stitching
+seen from the seat over the tank: a wide black handlebar, a small colour screen with a glowing arc, brake and clutch levers, gold fork tops, the sculpted tank with small reflections
+close from the side: the seat is lifted off and lies beside it, below it a small tool roll and an empty hidden space as big as a book, the engine with silver bolts, the chain, the wide rear tyre
+a red rear lamp glows on the wet floor; a black full-face helmet hangs on the mirror
+## Everyday cars
+civic|2009 Honda Civic (Luis's car)|Honda Civic sedan, 2009 model|the back seats
+silver-grey, a little dull, a small dent in the front door, steel wheels with one hubcap missing, one lamp slightly yellow, very clean windows; a poor man's car that is loved
+grey woven cloth, dark grey plastic worn shiny in places, a black rubber steering wheel cover
+the real two-level dashboard with a wide digital speed display on top and a round rev counter below, an old radio with a cable to a phone, a wooden rosary on the mirror, two grey cloth front seats, one with a small repaired tear
+a plain grey rear bench with three low headrests, a folded brown work jacket and a white pizza apron on it, a paper pizza box without print, a football shirt without letters, crumbs brushed into one corner, old rubber mats
+a small warm roof lamp is on; a photo of a family table is stuck in the sun visor, seen from the back so that no face shows
+beater|Beater compact sedan|Toyota Corolla, 2006 model|the back seats
+faded beige, one wing in a slightly different colour, steel wheels, a cracked fog lamp, a coat-hanger aerial
+beige cloth with old stains, light brown plastic, a steering wheel rubbed smooth
+a simple curved dashboard with three round dials, a tape and radio unit, two sliding levers for the heater, a gear lever with worn leather, a cup holder with coins, two beige seats with bead covers
+a beige bench with one seat belt that hangs loose, a blanket over half of it, a jack and a spare wheel cover on the floor, a rear shelf with sun-bleached speakers
+one weak yellow roof lamp; tape on the glove box; nobody would look twice at this car
+hatch|Compact hatchback|Volkswagen Golf|the back seats and the boot
+dark blue, five doors, short tail, narrow lamps with a thin light line, plain alloy wheels
+dark grey cloth with fine blue stitching, black soft plastic, thin silver strips
+a straight dashboard with a digital driver display and a wide landscape touchscreen, a flat-bottomed leather wheel, a small gear switch, two cup holders, two firm grey seats
+a grey bench for three, one half folded flat so that you look through to an empty square boot with a black net, a first-aid pouch and a folded shopping crate
+thin white light lines in the doors; a parking disc and sunglasses on the console
+sedan|Family sedan|Toyota Camry|the back seats
+pearl grey, smooth long body, wide low grille, slim lamps, bright 18 inch wheels, very clean
+light grey leather-look seats with dark piping, black upper dashboard, dark wood-look strips
+a flowing dashboard with a touchscreen in the middle, two round dials with a small screen between them, a three-spoke wheel, a chrome gear lever, a wide armrest, two broad grey seats
+a wide grey bench with the armrest down and two paper cups in it, a school bag, a folded beach towel, a tissue box on the rear shelf, clean carpets
+soft white roof lamps; an air-freshener in the shape of a small pine tree; the most normal car in the street
+hybrid|Rideshare hybrid|Toyota Prius|the back seats
+white, low wedge-shaped nose, one light line across the back, closed wheels, a small unlit lamp behind the windscreen
+black cloth with grey dots, dark grey soft plastic, a thin red line of trim
+a small driver display far away behind a low wheel, a big touchscreen with a dark map and one gold route, two phones in holders on the dashboard, a tiny gear knob, two slim black seats
+a spotless black bench, two small water bottles without labels in a holder, a charging cable with three ends, a small bowl of sweets, a clear plastic screen pocket behind the front seat
+calm blue light under the dashboard; a folded umbrella between the seats
+taxi|Taxi-style sedan|Ford Crown Victoria taxi, yellow|the back seats
+taxi yellow, long square body, an unlit roof lamp without letters, black steel wheels with chrome caps, black bumpers
+black vinyl with cracks, brown plastic, a steel and clear plastic partition
+a flat wide dashboard with a strip speedometer, a taxi meter with glowing bars instead of numbers, a two-way radio with a coiled cable, a bead cover on the wide front bench, a paper cup, a clipboard
+a hard black vinyl bench behind a scratched clear partition with a small money slot, a fold-down seat, a worn rubber floor, thick window cranks, a small screen that shows a skyline
+greenish light of the meter; a small saint on the dashboard; a night-shift car
+wagon|Station wagon|Subaru Outback|the back seats and the boot
+dark green, roof rails, black plastic wheel arches, a little mud on the sills, all-weather tyres
+tan leather, black rubber mats, matt wood strips
+an upright dashboard with one tall portrait touchscreen, two round dials, a thick leather wheel, two tan seats with wide cushions
+the tan bench is folded flat: a very long, level load floor with a rubber mat, a dog blanket, two folded crates and a net, seen to the open tailgate
+warm roof lamps in a row; a thermos in the door pocket
+hcsedan|Sedan with a hidden compartment|Honda Accord|the back seats and the secret space
+plain dark grey, medium size, no chrome, ordinary wheels, one tiny wider gap under the rear seat that only a very careful eye sees
+dark grey cloth, black soft plastic, brushed metal strips
+a clean straight dashboard with a honeycomb strip, a small touchscreen, a leather wheel, a gear lever; the ashtray stands open with a small secret switch behind it; two grey seats
+the rear bench is lifted up on two silent gas struts: below it a steel box lined with black felt, empty, as long as the bench, with a strong lock and a rubber seal; the carpet is folded back with care
+one small warm lamp inside the secret space; everything around it looks boring on purpose
+lowrider|Classic lowrider|Chevrolet Impala, 1964, restored|the back seats
+deep candy red with fine gold pinstripes, a very low stance with one front wheel raised a little, wire wheels with chrome and white-wall tyres, long chrome lines
+ruby-red velvet with deep buttons, white piping, engine-turned metal, chrome everywhere
+a long low metal dashboard in body colour with three round dials, a thin steering wheel made of chrome chain links, a row of small chrome switches for the hydraulics, a red velvet front bench
+a red velvet sofa bench with deep buttons, round speakers in chrome rings, a white fur mat, a small glass shelf behind the bench with two glasses in holders, side windows cranked down
+soft red light under the seats; velvet dice on the mirror; everything polished by hand
+muscle|Muscle car|Dodge Challenger SRT Hellcat|the back seats
+matt black with two gloss black stripes, wide bonnet with air scoops, four round lamps with light rings, very wide tyres, red brakes
+black leather and suede with red stitching, dark carbon trim, brushed metal pedals
+a driver-turned dashboard with two round dials that glow red, a touchscreen, a thick flat-bottomed wheel, a pistol-shaped gear lever, two deep sports seats with red stitching
+two small deep rear seats in black leather, red belts, a low sloping roof, a strong steel bar between the wheel arches, big round speakers
+red light rings in the dials; driving gloves on the gear lever; it looks fast standing still
+sports|Sports coupe|Porsche 911 Carrera|the back seats and the engine lid
+guards red, round lamps with four small lights, wide hips, black wheels, one red light line at the back, a small raised wing
+black leather with red stitching, matt carbon, red seat belts
+five round dials in one curved screen behind a small leather wheel, a flat landscape touchscreen, a row of metal switches, a tiny gear switch, two hard sports seats with high sides
+two tiny rear seats with one backrest folded down, a leather weekend bag strapped on it, a red belt, a steep rear window with thin heating lines, a carpeted shelf
+white light lines in the doors; a stopwatch on top of the dashboard
+convert|Classic convertible|Cadillac Eldorado convertible, 1959, restored|the back seats
+ice blue, enormous tail fins with bullet lamps, the white roof folded down, white-wall tyres, very much chrome
+white and ice-blue leather, chrome, painted metal, a white steering wheel
+a wide metal dashboard with a long strip speedometer behind glass, a push-button radio, a thin white wheel with a chrome ring, a front bench in white and blue with chrome edges
+a wide sofa bench in white and blue leather with chrome side panels, a folded white roof under a buttoned cover, a wool blanket, two chrome speakers, the tail fins behind it
+warm light glides over the chrome; a silk scarf on the seat; a car for a Sunday
+## Good cars
+luxury|Luxury sedan|Mercedes-Benz E-Class|the back seats
+obsidian black, long calm body, chrome grille with a lit frame, multi-spoke wheels, soft red rear lamps
+nut-brown leather, open-pore dark wood, brushed metal vents, black carpet
+one glass surface with three screens across the dashboard, five round metal vents, a leather wheel with thin double spokes, a wood console with a hidden cup holder, two brown leather seats
+a brown leather bench with a wide armrest and two cups, metal speaker covers in the doors, small sun blinds in the rear windows, a grey wool cushion, thick black mats
+a thin amber light line runs around the whole cabin; a folded newspaper without words
+limo|Executive limousine|Cadillac CT6 stretch limousine|the passenger room
+gloss black, stretched by one and a half metres between the doors, tall light blades, chrome window line, privacy glass
+black leather with fine white stitching, dark walnut, polished metal
+the driver's place: a wide dashboard with a large curved screen, a leather wheel, a small intercom button with a lamp, a dark glass partition closed behind two black seats
+the passenger room seen from its front: one deep rear bench with two leather armchairs' shape, two fold-down seats facing it, a walnut bar with crystal glasses and an ice bucket, a small lamp, a telephone, curtains in the windows
+low golden light from the bar; two glasses, one half full; a business card case on the armrest
+armsedan|Armored luxury sedan|Mercedes-Benz S-Class Guard|the back seats
+black, long and heavy, small thick windows with a dark edge, chrome grille, run-flat tyres, sitting low under its weight
+black quilted leather, dark poplar wood, thick grey glass edges
+a tall portrait screen in the middle, a wide digital display, a row of extra switches with small lamps for the siren, the fresh air and the fire system, a red covered button, two heavy leather seats, a radio
+two separate reclining rear seats with calf rests, a closed console between them, one rear door open a little so that you see glass as thick as a hand and heavy hinges, a small oxygen bottle in a leather case, thick curtains
+cold white light on the glass edge, warm light on the seats; a steel case on the floor
+## SUVs and pickups
+pickup|Light pickup truck|Toyota Tacoma|the load bed
+sand-coloured, double cab, black grille, roof lamps, all-terrain tyres, an open bed with a black liner, a little dust
+black rubber, grey cloth, orange stitching, rough plastic made to be washed
+a square dashboard with a large touchscreen, thick round buttons with rubber edges, a chunky wheel, a gear lever and a round dial for four-wheel drive, two grey seats with orange stitching
+seen from the open tailgate into the bed: a black ribbed liner, steel rails with hooks, two straps, a flat toolbox behind the cab with its lid open and empty, a rolled tarpaulin
+two white lamps light the bed; muddy boots on a mat
+minivan|Minivan (school-run look)|Honda Odyssey|the back seats
+light metallic blue, sliding side door open a little, roof rails, a sticker in the shape of a small sun on the rear window, very clean
+beige leather-look, brown plastic, thick beige carpet
+a high wide dashboard with a touchscreen, gear buttons in a row, a big storage box between the seats with snacks in plain wrappers, two beige seats with armrests
+two single middle seats with a child's booster seat, a third bench folded into the floor, coloured crayons in a cup holder, a football, a screen folded down from the roof that shows a cartoon-like landscape, a wide empty load floor
+soft daylight-white lamps; a drawing of a house on the side window; nobody suspects this car
+csuv|Compact SUV|Toyota RAV4|the back seats and the boot
+white with a black roof, square lamps, black wheel arches, grey wheels
+black cloth with blue stitching, grey soft plastic, rubber-ribbed trays
+an upright dashboard with a touchscreen on top, two big round climate knobs with rubber grips, a rubber tray across the dashboard, two black seats
+a black bench with one part folded, a wide flat boot floor with a rubber tray, a folding crate, a warning triangle in its case
+cool white roof lamps; a gym bag on the bench
+msuv|Mid-size SUV|Jeep Grand Cherokee|the back seats and the boot
+granite grey, seven narrow grille slots, thin lamps, chrome window line, 20 inch wheels
+dark brown leather with light stitching, walnut strips, brushed metal
+a wide dashboard with a glossy screen in the middle and a second one before the passenger, a round metal gear dial, two brown leather seats with thick bolsters
+a brown leather bench, the armrest down, behind it an empty carpeted boot with chrome rails and a sliding cover half open
+amber light lines in the doors; a leather map case on the console
+blacksuv|Full-size SUV, blacked out|Chevrolet Tahoe, all black|the back seats
+gloss black with black glass, black grille, black wheels, two small aerials, nothing shines but the paint
+black leather, black wood, dark metal, black roof lining
+a broad straight dashboard with a very large touchscreen, a column gear lever, a thick wheel, a wide console with a lifted lid and three radios charging inside, two broad black seats
+two separate black captain's chairs with armrests, a black third bench behind them, dark curtains on rails, a cool box between the chairs, black rubber floor
+only thin red light lines near the floor; an earpiece on the armrest
+hcsuv|SUV with a hidden compartment|Ford Explorer|the back seats and the secret space
+ordinary dark blue, silver roof rails, family wheels, a bicycle rack on the roof
+dark grey leather-look, black plastic, silver strips
+a plain dashboard with an upright touchscreen, a round gear dial, a leather wheel, two grey seats, a child's sun blind on the side window
+the boot floor is raised on two gas struts: a flat welded steel tray from wheel arch to wheel arch lined with black felt, empty, with foam edges against rattling and a magnetic lock; the normal carpet lies folded beside it
+one cold lamp strip inside the tray; a beach ball and a folded pushchair lie next to it as cover
+armsuv|Armored SUV|Toyota Land Cruiser 300, armoured|the back seats
+matt dark grey, thick glass with dark edges, steel bumper guard, snorkel, run-flat tyres, strong hinges
+grey ballistic cloth, black leather, bare steel edges
+an upright dashboard with a wide screen, a row of extra switches under small covers, a radio with a coiled cable, thick window frames that make the windscreen small, two heavy black seats
+two rows of black seats, one rear door open so that you see a steel-filled door as thick as a hand, a second steel wall with a small window behind the last row, a trauma bag and two extinguishers in brackets
+cold white roof lamps; steel-grey reflections; everything strapped down
+offroad|Off-road 4x4|Jeep Wrangler Rubicon|the back seats and the boot
+olive green, round lamps, seven grille slots, removable hard top, winch, big mud tyres, spare wheel on the back
+black water-proof cloth, olive painted metal, rubber plugs, open bolts
+a flat upright dashboard in olive with round vents, a wide touchscreen, a grab handle, two gear levers, two black seats with drain holes
+a short black bench under a padded roll cage, a small boot with a spade, a rope, two canisters and a folded tent, the tailgate open with the spare wheel on it
+warm lamp strips on the roll cage; dried mud on the pedals
+## Vans
+panel|Panel van|Ford Transit, short|the load space
+plain white, black bumpers, steel wheels, sliding side door half open, small scratches along the side
+grey hard plastic, blue-grey cloth, bare painted steel, plywood
+a high upright dashboard with many open trays, a small touchscreen, a big flat wheel, a gear lever high in the console, three seats in a row in worn cloth, a clipboard
+an empty load space lined with plywood, steel rings in the floor, two ratchet straps, a folded moving blanket, a steel wall behind the seats with a small window
+two bare white lamp strips on the roof; a hand truck strapped to the side
+highroof|High-roof cargo van|Mercedes-Benz Sprinter, long and high|the load space
+white, very long and high, black lower edge, rear doors open wide, double rear wheels
+black hard plastic, dark cloth, ribbed aluminium, plywood
+a tall dashboard with round vents and a touchscreen, a large flat wheel, a short gear lever, two seats and a small bench, a coat hook
+a hall-like empty load space where a man can stand, ribbed aluminium floor, plywood walls with rows of rails, a folded loading ramp, six straps on hooks
+long white lamp strips left and right on the roof; a rubber mat at the doors
+florist|Florist van (front livery)|Ford Transit Connect as a florist's van|the load space
+soft cream with painted roses and green leaves along the side and no letters, a small striped awning look on the rear doors, polished steel wheels
+cream-painted steel, green cloth, light wood shelves, wet stone-grey floor
+a neat small dashboard with a touchscreen, a cream wheel cover, a pencil tin, a bunch of dried lavender on the mirror, two green cloth seats
+wooden step shelves on both sides with zinc buckets full of roses, lilies and eucalyptus, water drops on the floor, a rack for ribbon, the lowest shelf pulled out a hand wide with an empty flat space behind it
+warm light through the leaves; petals on the floor
+plumber|Plumber's van (front livery)|Ram ProMaster as a plumber's van|the load space
+white with a painted blue water drop and a wrench and no letters, copper pipes in a tube on the roof, a ladder, black steel wheels
+grey plastic, blue cloth, galvanised steel, copper
+a high dashboard full of receipts turned face down, a phone holder, a big wheel, two blue seats, a thermos and work gloves
+steel shelves with neat drawers and fittings, copper pipes in brackets, a workbench with a vice, a water heater in its frame with its front cover open and nothing inside but empty space
+a white work lamp on a cable; a wet rubber mat; smells of metal
+icecream|Ice-cream van|Ford Transit ice-cream van|the serving room
+pastel pink and white, a big plastic ice-cream cone on the roof, a serving hatch with a striped awning, painted cones and no letters
+pink and white painted panels, stainless steel, checked floor
+a cheerful small cab with a white wheel, a row of coloured buttons for the bells, two pink seats, a string of paper flags
+the small serving room: a soft-ice machine of steel, a long freezer with one lid open and cold mist coming out, cups and cones in tubes, coloured sprinkles in jars, a second freezer with a false wall slid aside and empty space behind it
+pink light from the awning, cold light from the freezer; a sunny van in a dark garage
+ambulance|Decommissioned ambulance|Ford E-450 box ambulance|the patient room
+white with one faded red stripe and pale marks where the signs were taken off, unlit blue roof lamps, square box body, double rear wheels
+white washable panels, blue vinyl, stainless steel, grey rubber floor
+a wide truck dashboard with a big switch board of coloured lamps, a radio with a handset, a clipboard, two blue vinyl seats, a passage to the back
+a stretcher with straps on rails, a blue bench along the wall, glass-fronted cupboards with bandages, an oxygen bottle in its bracket, a dark monitor with one green line, the bench lid open and the box below empty
+cold clean ceiling lights; everything old but clean
+hearse|Hearse (La Pace Eternal livery)|Cadillac XTS hearse|the coffin room
+deep black and highly polished, long glass sides with silver curtain rails, landau bars, chrome wheels, a small silver dove on the bonnet
+black leather, dark walnut, cream velvet curtains, polished chrome rollers
+a dignified dashboard with walnut strips, a leather wheel, a small clock, white gloves on the console, two black leather seats, a closed curtain behind them
+a long walnut floor with chrome rollers and holders, a closed dark walnut coffin with brass handles, white lilies on it, cream curtains, one floor panel lifted at the side with a flat empty space below
+soft candle-like lamps in the corners; a folded black umbrella
+camper|Camper van|Volkswagen California camper|the living room
+two-tone: warm orange below, white above, pop-up roof open, a side awning rolled up, chrome caps
+light wood, grey wool cloth, orange stitching, white cupboard doors
+a modern dashboard with a wide touchscreen, a two-tone wheel, two grey swivel chairs, the driver's turned to the living room, a plant on the dashboard
+a small kitchen with a two-ring stove and a kettle, a folding table with two mugs, a bench that is half turned into a bed with a plaid blanket, books, the box under the bench open and empty
+a string of small warm lamps under the pop-up roof; a surfboard along the side
+## Job vehicles
+armtruck|Armoured truck|Ford F-550 armoured cash truck|the vault
+dark steel grey, box of thick plates with rivets, small thick windows, round gun ports closed with flaps, steel bumper, double rear wheels, no signs
+bare painted steel, grey rubber, black vinyl
+a narrow cab behind very thick glass, a truck dashboard with extra locks and lamps, a large wheel, two black seats with a steel locker between them, two radios
+the vault behind: steel shelves with empty grey bags and closed cash boxes, a fold-down guard seat, a heavy inner door with a wheel lock half open, steel mesh, a camera
+hard white lamps; long shadows; everything is made of steel
+utilvan|Electric utility van|Ford E-Transit with a utility company look|the workshop
+white with one orange stripe and orange roof lamps, a ladder and traffic cones on the roof rack, no letters
+grey plastic, orange cloth stripes, galvanised steel
+an upright dashboard with a very big touchscreen, a round gear dial, two grey seats, orange helmets on hooks behind them
+steel shelves with cable drums, meters with glowing lamps, a stack of orange cones, folded work jackets with reflecting stripes, a pop-up work tent, a wide free floor
+bright white lamp strips; a coil of thick black cable on the floor
+cleanvan|Cleaning van|Nissan NV200 as a cleaner's van|the load space
+light blue and white with painted soap bubbles and no letters, a small roof rack, very clean
+light blue panels, grey plastic, white shelves
+a simple tidy dashboard, a phone holder, a key box with many keys on hooks, two grey seats, folded blue overalls
+two large cleaning carts with big canvas bags, mops in a row, white bottles without labels, a floor polisher, one canvas bag open and empty and deep enough for anything
+clean cold light; a wet yellow floor sign without words
+parcelvan|Delivery van|Grumman-style step van, brown-grey|the load space
+warm grey, tall square step van with a sliding door open, a flat nose, round lamps, no letters
+grey painted steel, black rubber, bare aluminium
+a big flat wheel, a fold-up driver's seat, a tray with a hand scanner that glows red, a sliding door open to the garage, a fan on the dashboard
+long shelves on both sides filled with plain brown parcels of all sizes, a low roller floor, a hand truck, one shelf empty at the very back with a curtain half drawn
+light falls through a white roof; tape rolls on a hook
+catervan|Catering van|Mercedes-Benz Vito as a caterer's van|the kitchen boxes
+dark green with a painted silver dome and two forks and no letters, chrome wheels, very elegant
+dark green cloth, stainless steel, white linen
+a car-like dashboard with a touchscreen, a leather wheel, two dark seats, white gloves and a bow tie on the console
+steel trolleys with covered silver dishes, racks of glasses in foam, folded white tablecloths, a wine cooler, waiter's jackets on a rail, one tall warm-box open and empty
+soft warm light on the silver; one candle holder rolls on its side
+towtr|Tow truck|Ford F-550 rollback tow truck|the load bed
+deep red with a long steel bed tilted a little, amber roof lamps that are on, chrome exhaust, double rear wheels, a winch with steel cable
+black vinyl, red painted metal, rubber mats
+a truck dashboard with a big wheel, a panel of levers for the bed, a radio, two black seats, a thick leather glove and a flask
+seen from the cab over the long flat steel bed: a winch, chains with hooks in neat rows, wheel straps, tool boxes along the side with one open and empty
+turning amber light on steel; oil stains on the wood
+cruiser|Ex-police cruiser|Ford Police Interceptor Utility, retired|the back seats
+black with white doors, a dark unlit light bar on the roof, push bar at the front, black steel wheels, pale marks where the signs were, no badge and no letters
+black heavy cloth, hard grey plastic, black steel mesh
+a dashboard with a big touchscreen, a laptop on an arm that shows a dark map, a panel of switches for the lamps, a radio with a coiled cable, two black front seats with cut-out bolsters
+behind a steel mesh and clear partition a hard grey plastic bench, belts, a rubber floor, windows with bars, no door handles
+blue and red light only as a weak reflection in the glass; a torch in its holder
+## Trucks
+box12|Box truck, 12 ft|Isuzu NPR box truck, short|the box
+white, short square box, flat nose cab, black wheels, a roll-up door at the back
+grey plastic, grey cloth, plywood, aluminium ribs
+a low flat dashboard with a large wheel, simple dials, three grey seats in a row, delivery papers turned face down on a clip
+the empty box seen from the back: plywood floor, white ribbed walls with wooden rails, straps, a hand truck, moving blankets in a pile, the roll-up door open above
+a row of white lamps on the roof; dust in the light
+box16|Box truck, 16 ft|Hino 195 box truck|the box
+dark blue cab, white box, chrome bumper, a folded steel ramp under the back
+black vinyl, blue panels, plywood
+an upright dashboard with a wide wheel, a touchscreen, two seats and a middle bench, a wooden crate for papers
+a long empty box with four rows of rails, two stacked furniture pieces under blankets as cover, a pallet jack, a steel ramp
+white lamps; long shadows of the rails
+box26|Box truck, 26 ft|Freightliner M2 106 box truck|the box
+grey cab with a long bonnet, a very long white box, three axles' worth of lamps along the edge, a tail lift
+grey vinyl, black plastic, hardwood floor
+a truck dashboard that curves round the driver, many round dials, air-brake knobs in yellow and red, a large wheel, two air-sprung seats
+a hall of a box with a hardwood floor, twelve empty pallets in a stack, a pallet jack, load bars across the walls, a tail lift behind
+cold lamp strips; a yellow line on the floor
+reefer|Refrigerated truck (cold chain)|Freightliner M2 with a refrigerated box|the cold room
+white cab and smooth white box with a cooling unit above the cab, silver edges, a thin blue line along the side, frost on the vent
+black vinyl, white insulated panels, ribbed aluminium floor
+a truck dashboard with an extra cooling panel that glows blue, a large wheel, two air-sprung seats, a thick winter jacket behind them
+a white cold room: hanging rails with steel hooks, stacked plain white fish boxes on ice, plastic strip curtains, cold mist on the floor, one insulated wall panel open with an empty space behind it
+icy blue-white light; frost on the hinges
+flatbed|Flatbed with a container|Peterbilt 389 with a flatbed and a sea container|the container
+dark red cab with a long bonnet, chrome tanks and pipes, a flat trailer with one rust-red sea container, chains
+burgundy buttoned vinyl, chrome, dark wood
+a wide dashboard with many round chrome-ringed gauges, a big wooden wheel, yellow and red air knobs, two burgundy air-sprung seats, a sleeping berth behind a curtain
+inside the sea container from its open doors: ribbed steel walls, a worn wooden floor, a few empty pallets, a false end wall half opened with a dark empty space behind it
+lamp light falls in through the doors; rust and wet steel
+tanker|Food-grade tanker|Kenworth T680 with a polished milk tanker|the back of the tank
+white cab, long mirror-polished stainless steel tank with steps and a rail on top, many small orange lamps
+grey leather-look, dark plastic, polished steel
+a modern truck dashboard with a digital display, a touchscreen, a leather wheel, two grey seats, a sleeping cabin behind with a made bed
+seen into the open round hatch of the tank: a shining steel hall that mirrors itself, a thin ladder, a second inner wall with a round door standing open and an empty chamber behind it
+light through the hatch makes rings on the steel; one drop of water
+semi|Semi, front-branded (wine, linen)|Volvo VNL 860 with a long trailer|the sleeping cabin and the trailer
+deep wine-red cab with a tall smooth roof, a long cream trailer with painted grapes and folded linen and no letters, chrome wheels
+light grey leather, warm wood, dark carpets
+a round cockpit-like dashboard with a digital display, a leather wheel, two armchair-like seats, a tablet with a dark road map and a gold line
+a homely sleeping cabin with a folded bed, a small table with a coffee cup, cupboards and a small fridge; through the open rear door behind it the trailer with wine crates and linen carts
+warm lamps in the cupboards; a family photo turned to the wall
+double|Semi with a double trailer|Kenworth W990 with two trailers|the sleeping cabin and the trailer
+gloss black cab with a long nose, tall chrome pipes, two white box trailers one behind the other, a long row of amber lamps
+black leather with white stitching, engine-turned metal, chrome
+a wide classic dashboard with two rows of round gauges, a tall gear lever with a chrome knob, a big wheel, two black seats
+a sleeping cabin with black buttoned walls, a wide bed, a screen, a mini kitchen; a small window to the first trailer with full pallets under film
+amber lamps everywhere; a long night on the road
+## Tour buses
+tour1|Old van|Ford Econoline tour van, 2004 model|the back seats
+faded white and brown, a dented door, roof rack with drum cases, one hubcap missing, a spare guitar case strapped on top
+brown cloth with patches, wood-look plastic, tape
+an old flat dashboard, a big thin wheel, a cassette radio with a cable, a fan on the dashboard, two brown seats, coffee cups
+three rows of worn brown benches, a guitar on one, drum cases and a small amplifier behind them, blankets, paper bags, fairy lights along the window
+warm fairy lights; stickers of stars and lightning without letters; where every star begins
+tour2|Comfort van|Mercedes-Benz Sprinter passenger van|the back seats
+dark grey, long, high roof, black glass, a cargo trailer behind it, polished wheels
+black leather-look, grey carpet, light wood strips
+a modern dashboard with a touchscreen, a leather wheel, two black seats, a cool bag between them
+nine single black reclining seats in rows, folding tables, charging points with small lamps, luggage nets, two screens with a landscape, a coffee machine at the back
+soft blue floor lights; headphones on an armrest
+tour3|Sleeper bus|Prevost X3-45 sleeper coach|the lounge and the bunks
+black with a wide bordeaux wave along the side, black glass, twelve metres long, chrome wheels, a slide-out wall
+dark brown leather, walnut panels, thick carpet
+the driver's place of a coach: a wide curved dashboard, a big flat wheel, many switches, a very large windscreen, one air-sprung seat, a curtain behind it
+a front lounge with two long leather sofas facing each other, a kitchenette, a screen, and behind it a passage with two rows of bunks in three storeys with curtains and small lamps
+golden light strips in the ceiling; a guitar on the sofa
+tour4|Star coach|Prevost H3-45 star coach|the star's lounge
+pearl black over champagne gold, mirror glass, 45 feet long, two slide-outs open, polished wheels, a lit entrance step
+cream leather, high-gloss ebony, brass, marble
+a coach cockpit in black leather with two large screens, a big leather wheel, one armchair-like seat, a glass partition behind it
+a wide lounge with a cream curved sofa, a marble bar with crystal glasses, a make-up table with a ring of lamps, a big screen, and an open door to a real double bed
+stars of light in the ceiling; a stage jacket with sequins on a hanger
+tour5|Rolling palace|Marchi Mobile eleMMent Palazzo|the palace room
+liquid white and gold, futuristic drop shape, a round bubble windscreen, a roof terrace raised above, glowing edges, giant wheels
+white leather, white marble, gold leaf, dark mirror
+a cockpit like a spaceship under a round windscreen, a small flying-style wheel, floating screens, one white throne-like seat
+a two-storey living room with a white curved sofa, a glass fireplace, a marble bath behind glass, a gold staircase to the roof terrace, a grand white piano shape of a bar
+moving gold light under the floor edge; champagne in a cooler; pure show business
+## Boats
+jetski|Pair of jet skis|Sea-Doo GTX Limited, two of them|the seat and the box
+two jet skis side by side at a dark private dock, one black with gold, one dark red, wet, sharp noses, wide seats
+ribbed black rubber, gloss paint, stitched seat vinyl
+seen from the seat over the handlebar: two grips, a colour screen with a dark sea chart, mirrors, a wet nose and black water ahead
+the seat is lifted off: a deep dry box with a life vest and a rope, the engine cover with a hidden flat lid lifted and empty below it, the second jet ski beside it
+gold reflections in the water; drops on every surface
+skiff|Fishing skiff|Boston Whaler Montauk 17|the open deck
+off-white, small open fishing boat with a centre console, one outboard engine, rods standing in holders, old ropes, honest scratches
+off-white rough deck, faded blue cushions, varnished wood
+the small standing console: a steel wheel, two simple gauges, a compass, a fish finder with glowing waves, a throttle lever, a cap on a hook
+the open deck seen from the console to the bow: a wooden bench, two rods, a net, a cool box with ice and plain fish, a floor hatch lifted with an empty dry space below
+an old oil lamp glows warm; wet ropes in circles
+panga|Panga with outboards|Mexican panga, 28 feet, twin outboards|the open hull
+long narrow open boat, high pointed bow, sea-blue outside and white inside, two big outboard engines, no lights but one, wet
+painted fibreglass, rough wood benches, black rubber
+the place at the back: two tiller-high engines, a small box with a compass and a satellite navigator that glows green, fuel lines, a hard bench with a folded blanket
+the long open hull seen to the bow: wooden ribs, rows of blue fuel drums, dark tarpaulins folded over empty space, coiled ropes, an anchor
+only the green glow and one weak lamp; black water close to the edge
+rib|Rigid inflatable boat|Zodiac Hurricane RIB, 9 metres|the deck and the bow
+matt black tubes, deep grey hull, two rows of shock-absorbing seats, a low radar arch, two large black outboards
+matt black rubber, grey anti-slip deck, black anodised metal
+a narrow standing console: a small wheel, two sea-chart screens, throttle levers, a compass, a shock-absorbing saddle seat with grips
+four more saddle seats in two rows, straps on the deck, a low bow locker open and empty, grab lines along the tubes, wet floor
+dim red night light on the console; water drops on black rubber
+gofast|Go-fast speedboat|Cigarette Racing 42 speedboat|the cockpit seats and the cabin
+gloss black with a long gold flash, very long pointed bow, low windscreen, three huge outboards, chrome cleats
+white and black stitched marine leather, carbon, chrome
+a racing dashboard with two wide screens and a row of round gauges, a small sports wheel, three chrome throttle levers, two standing bolster seats
+a deep bench for three in white leather with grips, and beside it the low cabin door open: a V-shaped berth with cushions, the floor panels up and a long empty space below
+blue light under the seats; spray on the windscreen
+sportfish|Sport-fishing yacht|Viking 58 Convertible|the saloon
+white, high sharp bow, tall flying bridge with a tower, long outriggers, a teak deck, polished rails
+teak, cream leather, white lacquer, stainless steel
+the open bridge: a teak helm pod with a steel wheel, single-lever controls, four dark sea-chart screens, two white helm chairs with a view over the bow
+a cosy saloon with a cream L-shaped sofa, a teak table, a small galley with a stone top, rods in a glass cupboard, the sofa base open with an empty deep box
+warm lamps in teak; a captain's cap on the table
+trawler|Fishing trawler|steel stern trawler, 28 metres|the fish hold
+rusty dark blue hull, white wheelhouse, winches, nets and orange floats, cranes, seagull stains, strong deck lamps
+painted steel, worn wood, thick green rubber
+the wheelhouse: a wide wooden shelf with a steel wheel, old and new radar screens glowing green, a row of windows with wipers, two worn chairs, a coffee pot, a brass bell
+the fish hold below: white insulated walls, stacks of plain fish boxes with ice, wooden boards, a steel ladder, one double wall opened with a long empty space behind it
+yellow lamps in wire cages; steam and cold breath in the air
+semisub|Semi-submersible|home-made semi-submersible, 15 metres|the hold
+sea-green low hull almost under water, a tiny cabin with three small windows, two bent air pipes, wet and secret, tied in a dark covered dock
+raw fibreglass, unpainted plywood, bare steel, hoses
+a cramped cabin: a small wheel, a compass, a satellite navigator that glows, three slits of windows at water level, a plastic chair, bottles of water, pipes above the head
+the long narrow hold: rough green fibreglass walls with wet drops, wooden ribs, an empty floor of planks, a thin mattress, a big engine behind a plywood wall
+one bare bulb and green instrument light; hot and very tight
+myacht|Motor yacht|Sunseeker 90 Ocean|the saloon
+white and dark silver, 27 metres, long dark windows, a bathing platform with a small tender, lit steps, teak decks
+white leather, dark oak, brushed bronze, thick cream carpet
+a black glass helm with four wide screens, a small leather wheel, two white armchairs, a big front window over the bow
+a bright saloon with a long white sofa, a dining table for eight with crystal, a bronze bar, glass doors open to the rear deck, art on the wall
+light lines in the ceiling like waves; blue light from the water outside
+syacht|Superyacht|Benetti superyacht, 65 metres|the great saloon
+navy blue hull and white upper decks on four levels, a helicopter on the bow deck, a pool, a side garage open with a tender, hundreds of warm lamps
+white onyx, dark mahogany, gold leaf, cream silk
+a ship's bridge: a wide black console with eight screens, two leather captain's chairs, a small steering lever, a panorama window from side to side
+a great saloon two floors high: a curved staircase with a gold rail, a grand piano, cream sofas, a lit onyx bar, a chandelier, doors open to the pool deck
+warm chandelier light and blue pool light; one glass of champagne on the piano
+freighter|Coastal freighter|small coastal cargo ship, 80 metres|the hold
+dark green hull with rust lines, a white bridge at the back, two yellow deck cranes, closed hatches, thick ropes at the quay
+painted steel, old linoleum, varnished wood
+the bridge: a long console with radar and sea-chart screens, a small wheel, a brass telegraph from older days, wide windows over the hatches, a high chair, binoculars
+a huge empty steel hold seen from below the open hatch: ribs like a whale, a ladder, pallets and sacks along one side, a double bottom plate lifted with chains and an empty space below
+moonlight falls through the hatch; dust and rust
+cship|Container ship|feeder container ship, 170 metres|the container deck
+dark red hull, a tall white bridge, containers in seven rows in brown, blue and grey without any signs, quay cranes in the dark
+grey painted steel, blue linoleum, white panels
+a wide modern bridge: a long console with ten screens and small levers, two high chairs, a panorama window over rows of containers, a coffee mug
+between the containers on deck: a narrow canyon of steel boxes, lashing rods, a lamp, one container door open with an empty, clean, lit space inside
+cold white deck lamps and black sea; wet steel
+## Planes and helicopters
+ultralight|Ultralight|AirBorne trike ultralight|the pilot's seat and the wing
+a small open three-wheeled frame under a big dark-blue cloth wing, one propeller at the back, thin wires, in a dark hangar
+aluminium tubes, dark blue sail cloth, black webbing
+seen from the seat: a control bar, a tiny panel with three glowing dials, two pedals, a helmet with a headset, the front wheel and the hangar floor below
+the second seat behind with straps, two canvas bags at the sides, both open and empty, the propeller and the small engine, the cloth wing with its ribs above
+one work lamp on the wing; wind ribbons on the wires
+prop|Single-prop (Cessna class)|Cessna 172 Skyhawk|the back seats
+white with a thin dark-red line, high wing with struts, one propeller, three small wheels, empty registration field
+grey leather, black panel, cream side walls
+two black control yokes, a panel with two glass screens showing an artificial horizon and a dark map, a red mixture knob and a black throttle, two grey leather seats, headsets
+two small rear seats, one taken out so that a flat space with a cargo net remains, an open luggage door, small round windows, a folded paper map without words
+soft green instrument light; sunglasses on the panel
+bush|Bush plane (lands on dirt strips)|de Havilland DHC-2 Beaver on big tyres|the cabin
+mustard yellow with a black line, a round radial engine, huge soft tyres, high wing, dried mud on the belly, empty registration field
+worn brown leather, riveted green metal, canvas
+a tall old panel with round dials and one modern screen, a single swing-over yoke, three big levers in the middle, two worn leather seats, a compass on top
+an empty riveted cabin with a plywood floor, cargo nets, two canvas folding seats, a barrel pump, a wide open side door
+warm lamp on green metal; dust and dry grass on the floor
+twinprop|Light twin|Piper PA-34 Seneca|the cabin
+white and midnight blue, two propellers, low wing, pointed nose, polished spinners, empty registration field
+tan leather, grey carpet, black panel
+two yokes, a wide panel with three screens, two rows of coloured levers for two engines, two tan seats, a tablet with a dark map
+four tan leather seats facing each other, a small table, curtains, the rear luggage door open to an empty space
+low amber light; a leather flight bag on a seat
+float|Amphibious floatplane|Cessna 208 Caravan on floats|the cabin
+white and sea-green, high wing, two long floats with small wheels, a ladder, water drops, in a hangar that opens to black water
+grey vinyl, bare metal, blue rubber floor
+two yokes, three glass screens, a big central lever block, a water rudder handle, two grey seats, life vests under them
+eight light seats, half of them folded to the wall, a wet blue floor, life vests, a wide door open above the float and black water
+rippling water light on the ceiling; a rope and a hook
+kingair|Twin turboprop (King Air class)|Beechcraft King Air 350|the cabin
+pearl white with dark grey and gold lines, two big propellers, T-shaped tail, oval windows lit from inside, stairs down
+cream leather, walnut, brass-coloured metal
+a dark cockpit with three wide screens, two yokes, a block of levers in the middle, sheepskin on two seats, many small lamps on the roof panel
+a club cabin: eight cream leather armchairs, four facing each other over walnut tables, a small bar with crystal, round windows with blinds
+warm light along the window line; a newspaper and an espresso cup
+caravan|Cargo turboprop (Caravan class)|Cessna 208B Grand Caravan cargo version|the cargo cabin
+plain white, high wing, one large propeller, a cargo pod under the belly, a big side door open, empty registration field
+grey metal, plywood, orange straps
+two yokes, three glass screens, simple switches, two grey seats, a clipboard and a headset
+a long empty cargo cabin without windows, a plywood floor with rails, orange nets, a few plain parcels, the belly pod lid open below the door and empty
+bright white lamps on the ceiling; a loading ramp at the door
+cargo|Cargo plane|ATR 72 freighter|the cargo hall
+white with a dark blue tail, high wing with two six-blade propellers, a very big cargo door open at the front, empty registration field
+grey metal, steel rollers, yellow paint lines
+an airliner cockpit with five wide screens, two yokes, a centre block of levers, a roof panel full of small lamps, two grey seats
+an empty cargo hall with steel roller tracks in the floor, two flat aluminium pallets with nets, side rails, a wide open cargo door with a lift outside
+rows of cold ceiling lamps; long reflections in the rollers
+lightjet|Light private jet|Embraer Phenom 300E|the cabin
+white with a slim black and gold line, swept wings, two engines at the tail, oval windows lit warm, stairs down on a small red carpet
+ivory leather, dark walnut, brushed gold
+a neat cockpit with three large screens, two small yokes, a touch panel between them, two black leather seats, stars of small lamps
+six ivory leather armchairs, four facing each other, walnut tables with crystal glasses, a small bar at the front, a leather sofa seat, thick carpet
+warm light under the window line; a silk scarf and a phone on the table
+bigjet|Long-range private jet|Gulfstream G700|the cabin
+midnight blue below and white above with a gold line, very long, big oval windows, winglets, two large engines, stairs on a red carpet
+cream leather, high-gloss macassar wood, gold metal, silk carpet
+a wide cockpit with ten touchscreens, two side sticks, black leather seats with stitching, a roof panel in soft white light
+a long cabin with four rooms: club armchairs, a dining table for six with crystal, a wide sofa with a big screen, and an open door to a bedroom with a real bed
+light that changes like a sunset along the ceiling; white orchids and an ice bucket
+airliner|Private airliner|Boeing 737 business jet|the great cabin
+gloss black with a gold tail, airliner size, two huge engines, a long row of lit windows, a wide staircase with a red carpet
+black marble, white leather, gold, dark velvet
+an airliner cockpit with six wide screens, two big yokes, thrust levers in the middle, a roof panel full of lamps, two sheepskin seats
+a great cabin as wide as a house: a round white leather lounge, a black marble bar with golden stools, a dining table for ten, a cinema screen, a staircase-like step to an office with a big desk
+a starry ceiling of tiny lamps; a chessboard in the middle of a game
+helis|Light helicopter|Robinson R66|the back seats
+dark red, small round cabin of glass, one two-blade rotor, thin tail, landing skids, in a dark hangar
+black leather, grey carpet, clear plexiglass
+a large glass bubble, one T-shaped control bar with two grips, a slim panel with two screens, pedals, two black leather seats, headsets
+a three-seat bench in black leather, small side windows, the box below the bench open and empty, a rolled rope
+soft red cockpit light; reflections in the round glass
+helim|VIP helicopter|Airbus H145|the cabin
+black and gold, closed tail rotor in a ring, five-blade rotor, big sliding side door open, skids with steps
+cognac leather, dark wood, black carpet, brushed metal
+a wide view over the nose, four large screens, two control sticks, a roof panel with switches, two black seats
+six cognac leather armchairs, three facing three, a cool box with glasses between them, headsets on hooks, a sliding door open to the hangar
+low amber floor light; a pair of gloves on the seat
+helil|Large helicopter|Leonardo AW139|the cabin
+deep navy blue with a silver line, long nose, five-blade rotor, wheels instead of skids, two engines, two wide doors
+white leather, macassar wood, thick wool carpet
+a dark cockpit with four screens and two sticks, many small lamps on the roof panel, two black seats with four-point belts
+a real room: eight white leather armchairs in two groups, a wood table, curtains, a small bar, a glass wall to the pilots
+soft white ceiling light; a folder and a pen on the table
