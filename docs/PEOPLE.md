@@ -523,3 +523,5 @@ Every church has a parish priest; every city has one monsignor and one bishop (L
 ## v335: 200 vocal trainers
 
 Rows of the stage (`fill287`, key `6voc`, tag `vocaltrainer`): 70 in Los Angeles, the rest in 19 other cities; one to five stars, each with an own genre (in every genre at least one of one, two, three and four stars; about one in fourteen has five). Four pages of surnames that stand nowhere else (`vblk`, `vlat`, `vwht`, `vafr`), ages 30 to 64, ties among themselves on both sides. Nobody older was renamed (`same25.js`).
+
+**v366 (Session 140) — video directors:** 200 people of the stage (List 4), tag `videodirector`, names of the pages `dblk dlat dwht dafr` in `LATE287`, one to five stars, two favourite genres at most, a signature, three past jobs, a line; about a third in Los Angeles.

@@ -2,6 +2,8 @@
 
 Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 85 sub-tabs. v25 added Connections, Recruit Well, Farm Atlas and Press Room; v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
 
+**v366 (Session 140) — the teams:** 👥 TEAMS shows one artist at a time: artist, manager, producer, director and vocal trainer, two for social media; ＋ or ⇄ on a card opens the picker, 👥 the other artists of that person. Below: 🎧 PODCAST, 🎥 DIRECTORS, HOUSE CREW, ⚡ BEST TEAMS. The Talent Pool has a tab 🎥 DIRECTORS.
+
 **v364, v365 (Sessions 138, 139) — the stage:** the artist has the tabs RECORDS, CALENDAR, EVENTS, SHOWS. On The Label, above the artists: 📅 THE WHOLE LABEL (everybody's month under each other; a day opens that calendar; ⚡ the managers fill it) and 🍸 IN OUR HOUSES (HOUSE, the activities, the profit with each artist, 📌 BOOK). A campaign that fits an artist has 🎤 in its corner. PLAN A TOUR opens with TITLE OF THE TOUR 🎲, TOGETHER WITH, HOW.
 
 **v363 (Session 137) — 📒 LEDGER of the holdings:** from a holding, a pot and The Books. Drop-downs HOLDING and TIME, profit, against before, a bar a month (a click opens it), the pot before and after, what the board sees; right where it comes from with IN, COSTS, PROFIT, PART, TREND, GROWTH; a line opens its parts.

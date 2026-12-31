@@ -624,3 +624,5 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v364 (Session 138):** award nights on fixed days with nominees, a place on the bill, twelve talk shows, the podcast of a house, dinners, the goal of the manager.
 - [x] **v365 (Session 139):** activities of our houses with an artist, on tour together, the title of a tour, staff and artists who learn, the whole label.
 - [ ] **Next, from his zip of 31 December 2026:** session 3 (TEAMS after his sketch, music videos, 200 directors, two experts an artist at most) and session 4 (groups, casting, 60 groups, leaving, disses). Waits for his word.
+- [x] **v366 (Session 140):** teams after his sketch, 200 video directors, the podcast table, records that shine and spin.
+- [ ] **v367:** the convoy: security for each car, armed or not, the star car. **v368:** the music videos (rest of session 3). Then session 4, the groups, on his word.

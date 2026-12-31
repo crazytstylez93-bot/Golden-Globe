@@ -4542,3 +4542,13 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Slow pages.** Measured on a heavy game (400 buildings, 440 people): thirteen heavy pages 13.4 → 9.6 seconds together, a day 178 → 143 ms, long tasks on the running map 246 → 113 ms a second. The cause was the same everywhere: read, write, read, write, so the browser laid out the whole page again for every name. All 168 pages were compared letter by letter with the slow code: 165 are the same; the other three hold random things that differ between two runs of the old code too.
 
 **His 212 pictures** (activities `act_`, trips `trv_`) are in: every key has its picture, none is left over.
+
+## Session 140 (31 December 2026) — v366, the teams after his sketch, video directors, the podcast table, records that shine
+
+**His words:** "Do session 3 and to rich??? … We are going to be a trillion business drug cartel … What's 100 mil lol" (big profits are fine: nothing is lowered because it is "too rich"); "The plates need to look visually better everywhere. Bling bling, shaders and when hoovering over they spin"; "Bodyguards should be per car …" (→ v367).
+
+**v366.** The teams page is his sketch: the artist, manager, producer, then director and vocal trainer, then two experts, drawn with lines. The old page with two tabs, MOVE HERE and ＋ ARTIST is gone; `v335.js` tests the same rules through `seatA366` and `who366`. Two Marketing Experts are the most (old saves keep their two best). A producer has time too: over it a record takes half as long again. 200 video directors with a signature, a contract (a rival label makes an offer; no answer = they leave when the contract ends) and a page of their own. Records: one design for all four classes (`.lp290`, `.dc291`, `.dk321c>i`, `.rc321c>i`): the disc turns (`::before`), the light stays (`::after`).
+
+**Traps met:** a rule with `:is(.lp290[…],.x>i)` takes the highest weight of its list, so `position` in it beats a later simple rule; a big building of the sound kind has 12 team places now (three kinds of four).
+
+**Tested:** `v366` at both heights, `v335 v288 v287 v293 v364 v365 v318 v317 v363 v362 v325 v346 v65 v81`, the old-game comparison (0 renamed, 200 new). **Not tested:** the big check, `audit30`, the second map window.
