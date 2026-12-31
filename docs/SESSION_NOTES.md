@@ -4646,3 +4646,5 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Small choices of ours:** a car of our own that drives on a job costs nothing but is lost when the crew is caught; it must stand in the city of the job; a hired car goes back after the job. A tour in an own bus pays 35% of the price of that bus (the driver and the fuel). Prices of the new vehicles follow the real market of 2026.
 
 **Tests brought in line:** `v43`, `v80` (thirteen types, 16 cars, 11 planes), `v242` (ANOTHER CAR opens the list), `v357` (a crew comes in its own real car).
+
+**Found, not repaired (both were there in v375 already):** `v78.js` finds a box that scrolls inside Finances › Stock Market (`.mr350`), `v255.js` counts one street event more than the plan of 250.
