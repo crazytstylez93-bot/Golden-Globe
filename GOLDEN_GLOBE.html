@@ -52883,7 +52883,6 @@ function heart292(n,c,ctry){const A=art288(n);if(!A)return 0;const r=rk291(A),H=
 const hr292=v=>{const h=Math.round(v);return `<b class="hr288">${"♥".repeat(h)}<i>${"♥".repeat(5-h)}</i></b>`;};
 function hearts292(n){const A=art288(n);return [...cities90().keys()].concat(Object.keys(A.ht||{}).filter(c=>!city90(c))).map(c=>[c,heart292(n,c,(A.hk||{})[c])]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));}
 function love292(n,c,v,k){const A=art288(n);if(!(v>0)||!c)return;A.ht=A.ht||{};A.ht[c]=Math.min(4,Math.round(((A.ht[c]||0)+v)*100)/100);if(k&&!city90(c)){A.hk=A.hk||{};A.hk[c]=k;}}
-const nights292=(A,d)=>(A.el||[]).filter(x=>x.d>d-30).length;
 function qual292(n,E,c){const A=art288(n),S=sound288(c),L=[["🎤 The artist",Math.round(V292.q[0]+V292.q[1]*A.st)]],m=A.man?3*star288(A.man,"man"):-6;L.push(["📇 The manager",m]);L.push(["🎵 The city and the genre",S.m===A.gn?6:S.s===A.gn?3:-4]);const h=Math.round(2*heart292(n,c)-3);if(h)L.push(["❤️ The hearts of the city",h]);const w=clamp(Math.round((mood288(n)-55)/10),-4,4);if(w)L.push(["🙂 The mood",w]);
 	if(E&&E.cb&&(G.own||[]).some(o=>o.spec==="club"&&!(o.ready>G.t)&&cityOf90(o.dist)===c))L.push(["🪩 Our own club",V292.club]);const t=rest362(n);if(t>0&&E!=="t")L.push(["😴 No rest for weeks",-6*t]);return {q:clamp(L.reduce((s,x)=>s+x[1],0),1,100),L};}
 const next292=(m,d0)=>{const d=ev288()+3;for(let i=d;i<d+367;i++){const t=dateOf(i);if(t.m===m&&t.d===d0)return i;}return d;};
