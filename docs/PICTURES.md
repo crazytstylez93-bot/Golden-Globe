@@ -293,4 +293,4 @@ One picture: `images/banners/story_table.webp`, 1920 × 1080: the family table. 
 
 ## The pictures of v353 and v354 (Session 129)
 
-In `images/banners/`, square or 16:9 as he made them: `biz_` 36 (the holdings and their big days), `hom_` 43 (homes, projects), `voy_` 30 (voyages), `case_` and `jury_` (the backs of the case boards and the grand jury, `CP354`), `ev_` 26 (the proof on a polaroid, `TH354`). Still to come: `act_` 162 (activities) and `trv_` 50 (trips); prompts in `docs/PICTURE_PROMPTS_TRIPS_ACTIVITIES_HOMES.md`. A new file under its name, then `python3 tools/pictures.py`.
+In `images/banners/`, square or 16:9 as he made them: `biz_` 36 (the holdings and their big days), `hom_` 43 (homes, projects), `voy_` 30 (voyages), `case_` and `jury_` (the backs of the case boards and the grand jury, `CP354`), `ev_` 26 (the proof on a polaroid, `TH354`). `act_` 162 (activities) and `trv_` 50 (trips) since v357; prompts in `docs/PICTURE_PROMPTS_TRIPS_ACTIVITIES_HOMES.md`. A new file under its name, then `python3 tools/pictures.py`.

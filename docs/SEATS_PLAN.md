@@ -25,7 +25,7 @@ From the owner's file of 30 December 2026 (`docs/SEATS_SOURCE.md`, chapters 1 to
 
 Test: `tools/tests/v344.js`; also `v134`, `v131`, `v130`, `v129`, `v122`, `v98`, `v106`, the crews and guards tests, an older save.
 
-## Next: v357 (was v347; the holdings and the case boards go first), the kills and the crews on a job (chapters 7 and 8)
+## Session 131: v357, the kills and the crews on a job (chapters 7 and 8) — ✅ built 31 December 2026
 
 | Step | What | Where in the game | Done when |
 |---|---|---|---|
