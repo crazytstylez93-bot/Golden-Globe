@@ -163,9 +163,29 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 - It is an exchange of our own: on the real Fortune 500 the last one has sales of $7.5 billion, no holding of ours would ever get in.
 - Nothing about them is stored (seed and day); shares can be bought in all 500, as in the 16 of today.
 
-## 3f. The long hunt: can the police find a secret account? (v345)
+## 3f. The long hunt: can the police find a secret account? (v346)
 
-His words, 30 December 2026: "the cops could find it but it should take much linking and research? Like real life? Almost impossible?" [DECIDED: possible, almost impossible.] Everything under this line is [PROPOSED]; the picture: `tools/mockups/secret_accounts.html`.
+His words, 30 December 2026: "the cops could find it but it should take much linking and research? Like real life? Almost impossible?" [DECIDED: possible, almost impossible.] The picture: `tools/mockups/case_boards.html` › Zürich (the first draft: `secret_accounts.html`).
+
+**His answers, 30 December 2026 [DECIDED]:** all six ideas.
+1. The six links: yes, "make sure this is all possible". Checked in the code: the file, its step, the threads, the early warning and the choices exist. New are only the numbered accounts with a bank and a banker (v340) and the six links themselves.
+2. The habits: yes. 3. The hunter with a face: yes.
+4. The banker dinners go into the **agenda by themselves, as ready-made three-day trips there: "Strictly business with the Notario"**. Luis and Dott. Belardi, nobody else; one a year for each account; a click moves or skips one. Reuse: trips `G.v43b.trips`, `plan43b`, `ACT43B.book`; the date in the agenda. Costs [PROPOSED]: Zürich $22,400, Lisbon $17,900, Panama $11,300 (two flights in business class, two rooms, one dinner).
+5. The false trail is **found and laid automatically**: by our Notario and the fraud lawyers on the payroll. Officials of anti-fraud departments whom we bribe or blackmail raise the chance. This supersedes "a false trail" as a choice of ours; what is left to choose is CUT IT or WAIT.
+6. The last night **pauses the game, with an alert, a stamp and a picture**.
+
+**The numbers of the false trail [PROPOSED]:** once two links are known, our side tries every month: Notario 8% · the best fraud lawyer 5% · a tax official 4% · an FBI fraud agent 4%, together 21% at most. A false trail holds for twelve months: their tries count for nothing, the links stay. Tried out (12,000 runs of ten years):
+
+| | Nobody looks | Only the Notario and a lawyer (12%) | All four (21%) | If it were 35% |
+|---|---|---|---|---|
+| Normal: found | 1 in 260 | 1 in 900 | 1 in 1,700 | 1 in 10,000 |
+| Careless: found | 1 in 14 | 1 in 55 | 1 in 120 | 1 in 600 |
+| Normal: sees the last night | 2.8% | 1.2% | 0.7% | 0.2% |
+| Careless: sees the last night | 24% | 10% | 5% | 2% |
+
+More than 21% and nobody ever sees the last night. Anti-fraud officials: today tax inspectors (`taxin`), tax directors (`taxdir`) and FBI agents (`fbiag`, `fbi`) are in the game, no fraud desk of its own; the title comes with this version.
+
+Everything under this line is [PROPOSED].
 
 - **Six links, one after another:** a file (a federal money case at the grand jury) → the company that pays Luis → one payment that stands out → the banker → the bank → the signature of a judge abroad. No link can be skipped.
 - **They try once a month,** and only while such a file is open. Chance a month for link 1 to 6: 20, 18, 15, 13, 11, 10%. Careful Luis × 0.6, careless × 1.6. Nine months without a new link: the last one is lost. The file closes: two are lost.
@@ -267,7 +287,7 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 
 **The long plan:** after two listed holdings, exchanges in New York, London, Milan and Tokyo, each with its own investors; then Virelli shares in other companies up to a full takeover (Silverlake Hotels first); last the **Virelli Index**: six holdings listed at once, a legal way to the top of the world next to the street.
 
-## 9. How it is built: six versions
+## 9. How it is built: seven versions
 
 | Version | What | Touches |
 |---|---|---|
@@ -276,7 +296,8 @@ Between the meetings every month moves them a little: growth up, a loss or a rai
 | **v342** | 1,500 investors, tastes, purses, their page | the late name book, `fill128`, `same25.js`, `place.js`, `rete.js` |
 | **v343** | GO PUBLIC, the three steps, the price, SHARES, dividend · the Pacific 500 | `px20`, `COMP20`, `trade20`, `stocks20Daily`, `OUT14`, `IN36`, `EV255_S` |
 | **v344** | The table, papers, voices, motions, sharks, fronts, flavours, the show | `show245`, `needsAll64`, `gift` and dinner of the person page |
-| **v345** | The long hunt for a secret account (› 3f) | `links144`, `see322`, `WK323`, `spread170`, `subPop190` |
+| **v345** | The case boards: every kind of case and the wall of all cases (`docs/CASE_BOARD_PLAN.md`) | `board42`, `dress144`, `links144`, `sus42`, `GEO21` |
+| **v346** | The long hunt for a secret account (› 3f) | `links144`, `see322`, `WK323`, `spread170`, `subPop190` |
 
 The hole of fault 1 can be closed by itself today.
 
@@ -295,4 +316,6 @@ The hole of fault 1 can be closed by itself today.
 
 11. ✔ The police can find a secret account, but almost never (› 3f). The pictures he makes: `docs/BUSINESS_PICTURE_PROMPTS.docx`, for the chats `docs/PICTURE_PROMPTS_BUSINESS.md`.
 
-Open: which ideas of › 3f he wants.
+12. ✔ All six ideas of › 3f, with his changes. 13. ✔ The look for every case and one wall for all cases: `docs/CASE_BOARD_PLAN.md`.
+
+Open: the extra ideas of the case boards (› 6 there).
