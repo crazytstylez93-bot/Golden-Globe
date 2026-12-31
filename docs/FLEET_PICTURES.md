@@ -1,6 +1,6 @@
 # Golden Globe — our own fleet, the outside
 
-**80 pictures: every car, van, truck, bus, boat, plane and helicopter of our own fleet.** Written by `tools/fleet_prompts.py`.
+**95 pictures.** Written by `tools/fleet_prompts.py`.
 
 1. Start a new chat in ChatGPT and paste **THE STYLE** first.
 2. Then paste the prompts of one list, a few at a time.
@@ -403,25 +403,13 @@ This is a steel stern trawler, 28 metres, seen from the OUTSIDE as in THE STYLE.
 This is a home-made semi-submersible, 15 metres, seen from the OUTSIDE as in THE STYLE. It is sea-green low hull almost under water, a tiny cabin with three small windows, two bent air pipes, wet and secret, tied in a dark covered dock.
 ```
 
-### 63. Motor yacht — `myacht.webp`
-
-```text
-This is a Sunseeker 90 Ocean, seen from the OUTSIDE as in THE STYLE. It is white and dark silver, 27 metres, long dark windows, a bathing platform with a small tender, lit steps, teak decks.
-```
-
-### 64. Superyacht — `syacht.webp`
-
-```text
-This is a Benetti superyacht, 65 metres, seen from the OUTSIDE as in THE STYLE. It is navy blue hull and white upper decks on four levels, a helicopter on the bow deck, a pool, a side garage open with a tender, hundreds of warm lamps.
-```
-
-### 65. Coastal freighter — `freighter.webp`
+### 63. Coastal freighter — `freighter.webp`
 
 ```text
 This is a small coastal cargo ship, 80 metres, seen from the OUTSIDE as in THE STYLE. It is dark green hull with rust lines, a white bridge at the back, two yellow deck cranes, closed hatches, thick ropes at the quay.
 ```
 
-### 66. Container ship — `cship.webp`
+### 64. Container ship — `cship.webp`
 
 ```text
 This is a feeder container ship, 170 metres, seen from the OUTSIDE as in THE STYLE. It is dark red hull, a tall white bridge, containers in seven rows in brown, blue and grey without any signs, quay cranes in the dark.
@@ -429,86 +417,192 @@ This is a feeder container ship, 170 metres, seen from the OUTSIDE as in THE STY
 
 ## Planes and helicopters
 
-### 67. Ultralight — `ultralight.webp`
+### 65. Ultralight — `ultralight.webp`
 
 ```text
 This is an AirBorne trike ultralight, seen from the OUTSIDE as in THE STYLE. It is a small open three-wheeled frame under a big dark-blue cloth wing, one propeller at the back, thin wires, in a dark hangar.
 ```
 
-### 68. Single-prop (Cessna class) — `prop.webp`
+### 66. Single-prop (Cessna class) — `prop.webp`
 
 ```text
 This is a Cessna 172 Skyhawk, seen from the OUTSIDE as in THE STYLE. It is white with a thin dark-red line, high wing with struts, one propeller, three small wheels, empty registration field.
 ```
 
-### 69. Bush plane (lands on dirt strips) — `bush.webp`
+### 67. Bush plane (lands on dirt strips) — `bush.webp`
 
 ```text
 This is a de Havilland DHC-2 Beaver on big tyres, seen from the OUTSIDE as in THE STYLE. It is mustard yellow with a black line, a round radial engine, huge soft tyres, high wing, dried mud on the belly, empty registration field.
 ```
 
-### 70. Light twin — `twinprop.webp`
+### 68. Light twin — `twinprop.webp`
 
 ```text
 This is a Piper PA-34 Seneca, seen from the OUTSIDE as in THE STYLE. It is white and midnight blue, two propellers, low wing, pointed nose, polished spinners, empty registration field.
 ```
 
-### 71. Amphibious floatplane — `float.webp`
+### 69. Amphibious floatplane — `float.webp`
 
 ```text
 This is a Cessna 208 Caravan on floats, seen from the OUTSIDE as in THE STYLE. It is white and sea-green, high wing, two long floats with small wheels, a ladder, water drops, in a hangar that opens to black water.
 ```
 
-### 72. Twin turboprop (King Air class) — `kingair.webp`
+### 70. Twin turboprop (King Air class) — `kingair.webp`
 
 ```text
 This is a Beechcraft King Air 350, seen from the OUTSIDE as in THE STYLE. It is pearl white with dark grey and gold lines, two big propellers, T-shaped tail, oval windows lit from inside, stairs down.
 ```
 
-### 73. Cargo turboprop (Caravan class) — `caravan.webp`
+### 71. Cargo turboprop (Caravan class) — `caravan.webp`
 
 ```text
 This is a Cessna 208B Grand Caravan cargo version, seen from the OUTSIDE as in THE STYLE. It is plain white, high wing, one large propeller, a cargo pod under the belly, a big side door open, empty registration field.
 ```
 
-### 74. Cargo plane — `cargo.webp`
+### 72. Cargo plane — `cargo.webp`
 
 ```text
 This is an ATR 72 freighter, seen from the OUTSIDE as in THE STYLE. It is white with a dark blue tail, high wing with two six-blade propellers, a very big cargo door open at the front, empty registration field.
 ```
 
-### 75. Light private jet — `lightjet.webp`
-
-```text
-This is an Embraer Phenom 300E, seen from the OUTSIDE as in THE STYLE. It is white with a slim black and gold line, swept wings, two engines at the tail, oval windows lit warm, stairs down on a small red carpet.
-```
-
-### 76. Long-range private jet — `bigjet.webp`
-
-```text
-This is a Gulfstream G700, seen from the OUTSIDE as in THE STYLE. It is midnight blue below and white above with a gold line, very long, big oval windows, winglets, two large engines, stairs on a red carpet.
-```
-
-### 77. Private airliner — `airliner.webp`
-
-```text
-This is a Boeing 737 business jet, seen from the OUTSIDE as in THE STYLE. It is gloss black with a gold tail, airliner size, two huge engines, a long row of lit windows, a wide staircase with a red carpet.
-```
-
-### 78. Light helicopter — `helis.webp`
+### 73. Light helicopter — `helis.webp`
 
 ```text
 This is a Robinson R66, seen from the OUTSIDE as in THE STYLE. It is dark red, small round cabin of glass, one two-blade rotor, thin tail, landing skids, in a dark hangar.
 ```
 
-### 79. VIP helicopter — `helim.webp`
+### 74. VIP helicopter — `helim.webp`
 
 ```text
 This is an Airbus H145, seen from the OUTSIDE as in THE STYLE. It is black and gold, closed tail rotor in a ring, five-blade rotor, big sliding side door open, skids with steps.
 ```
 
-### 80. Large helicopter — `helil.webp`
+### 75. Large helicopter — `helil.webp`
 
 ```text
 This is a Leonardo AW139, seen from the OUTSIDE as in THE STYLE. It is deep navy blue with a silver line, long nose, five-blade rotor, wheels instead of skids, two engines, two wide doors.
+```
+
+## Private jets (twelve, from small to very large)
+
+### 76. Light jet, eight seats — `jcj3.webp`
+
+```text
+This is a Cessna Citation CJ3 Gen2, seen from the OUTSIDE as in THE STYLE. It is gloss white with one bordeaux line and one thin gold line from nose to tail, a small slim jet with straight wings low under the body, a pointed nose, two small engines high at the tail, a high T-shaped tail, six small lit windows, the door in front open with three small steps.
+```
+
+### 77. Light private jet — `lightjet.webp`
+
+```text
+This is an Embraer Phenom 300E, seen from the OUTSIDE as in THE STYLE. It is white with a slim black and gold line, swept wings, two engines at the tail, oval windows lit warm, stairs down on a small red carpet.
+```
+
+### 78. Jet for dirt strips — `jpc24.webp`
+
+```text
+This is a Pilatus PC-24, seen from the OUTSIDE as in THE STYLE. It is dark olive green with a sand-coloured belly and a thin gold line, a strong short jet with two engines high at the tail, double wheels under straight wings, dust on the wheels, a wide square cargo door open behind the wing, a cabin door with steps open in front.
+```
+
+### 79. Midsize jet — `jprae.webp`
+
+```text
+This is an Embraer Praetor 600, seen from the OUTSIDE as in THE STYLE. It is deep midnight blue on top and pearl white below, split by a thin gold line, a long smooth jet with swept wings and tall curved wing tips, two engines at the tail, a T-shaped tail, eight lit windows, an open door with a small lit staircase.
+```
+
+### 80. Business jet, ten seats — `jchal.webp`
+
+```text
+This is a Bombardier Challenger 3500, seen from the OUTSIDE as in THE STYLE. It is gloss black with a silver belly and a bordeaux line, a wide body, swept wings with upright wing tips, two engines at the tail, a T-shaped tail, eight lit windows, an open door with lit steps and a small bordeaux carpet.
+```
+
+### 81. Large jet, two engines — `jf2k.webp`
+
+```text
+This is a Dassault Falcon 2000LXS, seen from the OUTSIDE as in THE STYLE. It is warm champagne gold on top and white below with a black line between them, an elegant French jet with a fine nose, swept wings with tall curved tips, two engines at the tail, the small tail wings half-way up the fin, ten lit windows, an open door with stairs.
+```
+
+### 82. Wide long-range jet — `jf6x.webp`
+
+```text
+This is a Dassault Falcon 6X, seen from the OUTSIDE as in THE STYLE. It is matt graphite grey with a gloss black belly and one gold line, a very wide modern body, long swept wings with curved tips, two big engines at the tail, a fine nose, thirteen large lit windows in a row, an open door with a lit staircase.
+```
+
+### 83. Long-range private jet — `bigjet.webp`
+
+```text
+This is a Gulfstream G700, seen from the OUTSIDE as in THE STYLE. It is midnight blue below and white above with a gold line, very long, big oval windows, winglets, two large engines, stairs on a red carpet.
+```
+
+### 84. Fastest private jet — `jg8.webp`
+
+```text
+This is a Bombardier Global 8000, seen from the OUTSIDE as in THE STYLE. It is deep bordeaux red with a black belly and fine gold lines, a very long slim jet with wide swept wings and tall curved tips, two big engines at the tail, a T-shaped tail, fourteen large lit windows, a tall open door with a staircase and a gold carpet edge.
+```
+
+### 85. Private airliner — `airliner.webp`
+
+```text
+This is a Boeing 737 business jet, seen from the OUTSIDE as in THE STYLE. It is gloss black with a gold tail, airliner size, two huge engines, a long row of lit windows, a wide staircase with a red carpet.
+```
+
+### 86. Flying palace — `jb787.webp`
+
+```text
+This is a Boeing 787-8 business jet, seen from the OUTSIDE as in THE STYLE. It is gloss pearl white with a wide band of dark blue and gold along the windows and a dark blue tail with a gold pattern without any sign, a huge wide-body airliner with long thin wings that bend up, two giant engines with wavy edges, a long row of big lit windows, a high mobile staircase with a dark red carpet at the open door.
+```
+
+### 87. Largest private jet — `ja350.webp`
+
+```text
+This is an Airbus ACJ350, seen from the OUTSIDE as in THE STYLE. It is gloss black from nose to tail with fine gold lines that sweep up to a fully gold tail, a very large wide-body airliner with wide curved wing tips, dark mask-like cockpit windows, two giant engines with gold rings, a very long row of lit windows, a high staircase with a bordeaux carpet and gold rails.
+```
+
+## Yachts (eight, from medium to very large)
+
+### 88. Flybridge yacht, 19 metres — `yfly.webp`
+
+```text
+This is an Azimut Fly 62, seen from the OUTSIDE as in THE STYLE. It is gloss white with large black hull windows and a dark teak stern, a sporty motor yacht of 19 metres with a sharp bow, an open upper deck with cream sofas and a small arch with a radar, sun cushions on the bow, warm lamps along the deck.
+```
+
+### 89. Motor yacht — `myacht.webp`
+
+```text
+This is a Sunseeker 90 Ocean, seen from the OUTSIDE as in THE STYLE. It is white and dark silver, 27 metres, long dark windows, a bathing platform with a small tender, lit steps, teak decks.
+```
+
+### 90. Yacht, 37 metres — `ysl.webp`
+
+```text
+This is a Sanlorenzo SL120 Asymmetric, seen from the OUTSIDE as in THE STYLE. It is metallic dark grey hull with a white upper body and black glass from bow to stern, a long elegant Italian yacht of 37 metres with three levels, a fold-down balcony open at the side, a teak beach deck at the stern, a jacuzzi in front, warm lamps at every level.
+```
+
+### 91. Yacht, 40 metres — `yoas.webp`
+
+```text
+This is a Benetti Oasis 40M, seen from the OUTSIDE as in THE STYLE. It is pearl white with a champagne-coloured line and brown glass, a yacht of 40 metres with three decks, a very wide open stern whose three sides are folded down like terraces round an infinity pool, sun beds, warm lamps under the water.
+```
+
+### 92. Superyacht, 50 metres — `yhee.webp`
+
+```text
+This is a Heesen 50-metre steel yacht, seen from the OUTSIDE as in THE STYLE. It is gloss black hull with a white upper body and silver line, a superyacht of 50 metres with a straight sharp bow, three decks, two tenders under covers on the front deck, a jacuzzi on the top deck, a tall radar mast, long rows of warm lamps.
+```
+
+### 93. Superyacht — `syacht.webp`
+
+```text
+This is a Benetti superyacht, 65 metres, seen from the OUTSIDE as in THE STYLE. It is navy blue hull and white upper decks on four levels, a helicopter on the bow deck, a pool, a side garage open with a tender, hundreds of warm lamps.
+```
+
+### 94. Superyacht, 80 metres — `yfead.webp`
+
+```text
+This is a Feadship 80-metre superyacht, seen from the OUTSIDE as in THE STYLE. It is deep emerald green hull with cream white upper decks and gold lines, a Dutch superyacht of 80 metres with five decks, a helicopter on the round bow platform, a swimming pool with a glass wall on the main deck, a large beach club open at the stern, hundreds of warm lamps.
+```
+
+### 95. Largest private yacht — `ylur.webp`
+
+```text
+This is a Lürssen superyacht, 135 metres, seen from the OUTSIDE as in THE STYLE. It is black hull with a gold line and silver-grey upper decks on seven levels, a ship-sized private yacht of 135 metres with a knife-sharp bow, two helicopter decks with one black helicopter, a long pool with a glass floor, a side garage open with two tenders and a small yellow submarine, thousands of warm lamps.
 ```

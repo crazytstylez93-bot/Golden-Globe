@@ -381,18 +381,6 @@ raw fibreglass, unpainted plywood, bare steel, hoses
 a cramped cabin: a small wheel, a compass, a satellite navigator that glows, three slits of windows at water level, a plastic chair, bottles of water, pipes above the head
 the long narrow hold: rough green fibreglass walls with wet drops, wooden ribs, an empty floor of planks, a thin mattress, a big engine behind a plywood wall
 one bare bulb and green instrument light; hot and very tight
-myacht|Motor yacht|Sunseeker 90 Ocean|the saloon
-white and dark silver, 27 metres, long dark windows, a bathing platform with a small tender, lit steps, teak decks
-white leather, dark oak, brushed bronze, thick cream carpet
-a black glass helm with four wide screens, a small leather wheel, two white armchairs, a big front window over the bow
-a bright saloon with a long white sofa, a dining table for eight with crystal, a bronze bar, glass doors open to the rear deck, art on the wall
-light lines in the ceiling like waves; blue light from the water outside
-syacht|Superyacht|Benetti superyacht, 65 metres|the great saloon
-navy blue hull and white upper decks on four levels, a helicopter on the bow deck, a pool, a side garage open with a tender, hundreds of warm lamps
-white onyx, dark mahogany, gold leaf, cream silk
-a ship's bridge: a wide black console with eight screens, two leather captain's chairs, a small steering lever, a panorama window from side to side
-a great saloon two floors high: a curved staircase with a gold rail, a grand piano, cream sofas, a lit onyx bar, a chandelier, doors open to the pool deck
-warm chandelier light and blue pool light; one glass of champagne on the piano
 freighter|Coastal freighter|small coastal cargo ship, 80 metres|the hold
 dark green hull with rust lines, a white bridge at the back, two yellow deck cranes, closed hatches, thick ropes at the quay
 painted steel, old linoleum, varnished wood
@@ -454,24 +442,6 @@ grey metal, steel rollers, yellow paint lines
 an airliner cockpit with five wide screens, two yokes, a centre block of levers, a roof panel full of small lamps, two grey seats
 an empty cargo hall with steel roller tracks in the floor, two flat aluminium pallets with nets, side rails, a wide open cargo door with a lift outside
 rows of cold ceiling lamps; long reflections in the rollers
-lightjet|Light private jet|Embraer Phenom 300E|the cabin
-white with a slim black and gold line, swept wings, two engines at the tail, oval windows lit warm, stairs down on a small red carpet
-ivory leather, dark walnut, brushed gold
-a neat cockpit with three large screens, two small yokes, a touch panel between them, two black leather seats, stars of small lamps
-six ivory leather armchairs, four facing each other, walnut tables with crystal glasses, a small bar at the front, a leather sofa seat, thick carpet
-warm light under the window line; a silk scarf and a phone on the table
-bigjet|Long-range private jet|Gulfstream G700|the cabin
-midnight blue below and white above with a gold line, very long, big oval windows, winglets, two large engines, stairs on a red carpet
-cream leather, high-gloss macassar wood, gold metal, silk carpet
-a wide cockpit with ten touchscreens, two side sticks, black leather seats with stitching, a roof panel in soft white light
-a long cabin with four rooms: club armchairs, a dining table for six with crystal, a wide sofa with a big screen, and an open door to a bedroom with a real bed
-light that changes like a sunset along the ceiling; white orchids and an ice bucket
-airliner|Private airliner|Boeing 737 business jet|the great cabin
-gloss black with a gold tail, airliner size, two huge engines, a long row of lit windows, a wide staircase with a red carpet
-black marble, white leather, gold, dark velvet
-an airliner cockpit with six wide screens, two big yokes, thrust levers in the middle, a roof panel full of lamps, two sheepskin seats
-a great cabin as wide as a house: a round white leather lounge, a black marble bar with golden stools, a dining table for ten, a cinema screen, a staircase-like step to an office with a big desk
-a starry ceiling of tiny lamps; a chessboard in the middle of a game
 helis|Light helicopter|Robinson R66|the back seats
 dark red, small round cabin of glass, one two-blade rotor, thin tail, landing skids, in a dark hangar
 black leather, grey carpet, clear plexiglass
@@ -490,3 +460,125 @@ white leather, macassar wood, thick wool carpet
 a dark cockpit with four screens and two sticks, many small lamps on the roof panel, two black seats with four-point belts
 a real room: eight white leather armchairs in two groups, a wood table, curtains, a small bar, a glass wall to the pilots
 soft white ceiling light; a folder and a pen on the table
+## Private jets (twelve, from small to very large)
+jcj3|Light jet, eight seats|Cessna Citation CJ3 Gen2|the cabin
+gloss white with one bordeaux line and one thin gold line from nose to tail, a small slim jet with straight wings low under the body, a pointed nose, two small engines high at the tail, a high T-shaped tail, six small lit windows, the door in front open with three small steps
+cream leather, pale grey carpet, light walnut with a satin shine, brushed steel, grey glare shield
+two seats with sheepskin covers, a cockpit with three wide screens that show a dark map with one gold line, two black control yokes, two silver throttle levers in the middle, two small touch screens below them, a narrow windshield
+a low narrow cabin: four cream club seats face each other two by two with a folding walnut table between each pair, two more seats behind them, a small drinks drawer with two glasses, round windows with half-closed shades, a grey carpet down the middle
+small warm reading lamps shine on the tables; a folded bordeaux blanket lies on one seat; small, new and very tidy
+lightjet|Light private jet|Embraer Phenom 300E|the cabin
+white with a slim black and gold line, swept wings, two engines at the tail, oval windows lit warm, stairs down on a small red carpet
+ivory leather, dark walnut, brushed gold
+a neat cockpit with three large screens, two small yokes, a touch panel between them, two black leather seats, stars of small lamps
+six ivory leather armchairs, four facing each other, walnut tables with crystal glasses, a small bar at the front, a leather sofa seat, thick carpet
+warm light under the window line; a silk scarf and a phone on the table
+jpc24|Jet for dirt strips|Pilatus PC-24|the cabin and the cargo door
+dark olive green with a sand-coloured belly and a thin gold line, a strong short jet with two engines high at the tail, double wheels under straight wings, dust on the wheels, a wide square cargo door open behind the wing, a cabin door with steps open in front
+tan leather, dark grey hard-wearing carpet, matt walnut, black rubber edges, brushed aluminium rails in the floor
+two tan pilot seats, a cockpit with four wide screens that show a dark map of a short dirt strip, two black yokes, throttle levers in the middle, a pair of leather gloves on the glare shield
+a wide flat cabin split in two: in front four tan club seats with two folding tables, behind them a net wall and an empty flat cargo floor with aluminium rails and tie-down straps, the wide square cargo door open to the dark hangar
+warm lamps in the roof and one cool work lamp at the cargo door; a little red dust on the sill; strong, clean and practical
+jprae|Midsize jet|Embraer Praetor 600|the cabin
+deep midnight blue on top and pearl white below, split by a thin gold line, a long smooth jet with swept wings and tall curved wing tips, two engines at the tail, a T-shaped tail, eight lit windows, an open door with a small lit staircase
+dove-grey leather with blue stitching, dark blue carpet, glossy black wood with fine gold lines, polished steel
+two grey seats, a wide cockpit with four large screens with dark maps and gold lines, two side sticks instead of yokes, two thick throttle levers, a row of small lit buttons above the windows
+a cabin with a flat floor and head room to stand: four grey club seats with two black-gold tables, a three-seat sofa along the right side, a black galley with a coffee machine and four glasses at the end, a long strip of light in the ceiling
+a soft line of warm light runs along the ceiling and the floor; a tablet with a simple glowing map lies on a table; quiet and modern
+jchal|Business jet, ten seats|Bombardier Challenger 3500|the cabin
+gloss black with a silver belly and a bordeaux line, a wide body, swept wings with upright wing tips, two engines at the tail, a T-shaped tail, eight lit windows, an open door with lit steps and a small bordeaux carpet
+cognac leather with a diamond pattern, black carpet with a thin gold edge, dark smoked oak, polished bronze
+two black leather seats, a cockpit with four wide screens that show a dark map and gold lines, two black yokes, a centre block with throttle levers and a lit trackball, a bronze trim line across the dashboard
+a wide cabin: four deep cognac armchairs that lean far back with small foot rests, two smoked oak tables with bronze edges, behind them a table for four across the aisle and a sofa, a wide screen on the wall with a simple glowing map
+bronze lamps with warm light; a crystal bowl with lemons on the table; rich and calm like a small club
+jf2k|Large jet, two engines|Dassault Falcon 2000LXS|the cabin
+warm champagne gold on top and white below with a black line between them, an elegant French jet with a fine nose, swept wings with tall curved tips, two engines at the tail, the small tail wings half-way up the fin, ten lit windows, an open door with stairs
+ivory leather, thick cream wool carpet, glossy burr walnut, polished gold details, black lacquer
+two ivory seats, a cockpit with four large screens set like a T with dark maps and gold lines, two side sticks, one pair of throttle levers, a black lacquer dashboard with a thin walnut line
+a tall long cabin in two rooms: in front four ivory club seats with walnut tables, behind them a table for four laid with white plates and gold cutlery across from a low walnut sideboard, at the end a closed walnut door
+small gold wall lamps and a hidden line of light in the ceiling; white roses in a low gold bowl; classic and expensive
+jf6x|Wide long-range jet|Dassault Falcon 6X|the lounge
+matt graphite grey with a gloss black belly and one gold line, a very wide modern body, long swept wings with curved tips, two big engines at the tail, a fine nose, thirteen large lit windows in a row, an open door with a lit staircase
+sand-coloured nubuck, grey silk carpet, pale matt oak, dark bronze, ribbed glass
+two grey seats, a wide cockpit with four large screens and two clear head-up glasses hanging before the windshield, two side sticks, one single thick throttle lever, a small window in the roof above the pilots
+a very wide and high cabin in three rooms: four sand-coloured swivel armchairs round low oak tables, behind them a dining table for six under a skylight, at the end a lounge with a deep sofa and a large screen with a simple glowing map
+light flows out of long lines behind the oak panels; a grey cashmere blanket hangs over the sofa; like a modern penthouse in the air
+bigjet|Long-range private jet|Gulfstream G700|the cabin
+midnight blue below and white above with a gold line, very long, big oval windows, winglets, two large engines, stairs on a red carpet
+cream leather, high-gloss macassar wood, gold metal, silk carpet
+a wide cockpit with ten touchscreens, two side sticks, black leather seats with stitching, a roof panel in soft white light
+a long cabin with four rooms: club armchairs, a dining table for six with crystal, a wide sofa with a big screen, and an open door to a bedroom with a real bed
+light that changes like a sunset along the ceiling; white orchids and an ice bucket
+jg8|Fastest private jet|Bombardier Global 8000|the suite
+deep bordeaux red with a black belly and fine gold lines, a very long slim jet with wide swept wings and tall curved tips, two big engines at the tail, a T-shaped tail, fourteen large lit windows, a tall open door with a staircase and a gold carpet edge
+dark chocolate leather, thick black carpet with a gold pattern, glossy ebony wood, polished gold, bordeaux velvet
+two chocolate leather seats, a wide cockpit with four big screens with dark maps and gold lines, two side sticks, short throttle levers, two head-up glasses, a gold line across the dashboard
+a long cabin of four rooms seen through open sliding doors: four wide chocolate armchairs with ebony tables in front, then a dining table with six chairs, then a media room with a velvet sofa and a wide screen, at the end the bedroom with a double bed under a bordeaux cover
+warm gold light behind the ebony panels; a crystal decanter with four glasses stands in a lit niche; dark, deep and powerful
+airliner|Private airliner|Boeing 737 business jet|the great cabin
+gloss black with a gold tail, airliner size, two huge engines, a long row of lit windows, a wide staircase with a red carpet
+black marble, white leather, gold, dark velvet
+an airliner cockpit with six wide screens, two big yokes, thrust levers in the middle, a roof panel full of lamps, two sheepskin seats
+a great cabin as wide as a house: a round white leather lounge, a black marble bar with golden stools, a dining table for ten, a cinema screen, a staircase-like step to an office with a big desk
+a starry ceiling of tiny lamps; a chessboard in the middle of a game
+jb787|Flying palace|Boeing 787-8 business jet|the great hall
+gloss pearl white with a wide band of dark blue and gold along the windows and a dark blue tail with a gold pattern without any sign, a huge wide-body airliner with long thin wings that bend up, two giant engines with wavy edges, a long row of big lit windows, a high mobile staircase with a dark red carpet at the open door
+white marble with gold veins, cream leather, dark blue silk carpet with gold, glossy walnut, polished gold columns
+an airliner cockpit with five very large screens with dark maps and gold lines, two head-up glasses, two black yokes, thick thrust levers in the middle, a roof panel full of small lamps, two wide seats with sheepskin
+a hall as wide as a hotel lobby: a round sitting room with curved cream sofas round a marble table, a gold-framed bar on the left, a wide walnut staircase-like doorway behind it, through it a long dining table with fourteen chairs, a ceiling with a soft lit dome
+the dome shines warm gold; tall white orchids stand on the bar; a palace that happens to fly
+ja350|Largest private jet|Airbus ACJ350|the royal deck
+gloss black from nose to tail with fine gold lines that sweep up to a fully gold tail, a very large wide-body airliner with wide curved wing tips, dark mask-like cockpit windows, two giant engines with gold rings, a very long row of lit windows, a high staircase with a bordeaux carpet and gold rails
+black marble with gold veins, bordeaux velvet, dark walnut, polished gold, cream silk walls, deep carpet
+an airliner cockpit with six very large screens in one row with dark maps and gold lines, two side sticks, thrust levers in the middle, folding tables before the seats, two cream leather seats, rows of small lamps in the roof
+a throne-like meeting hall: a long black marble table with twelve bordeaux velvet chairs under a gold ceiling, cream silk walls with lit niches, on the left a lounge with deep sofas and a fireplace of warm light, at the end two tall walnut doors half open to a bedroom with a wide bed
+gold light runs along the ceiling and over the marble; a low bowl with dark red roses on the table; the greatest room in the sky
+## Yachts (eight, from medium to very large)
+yfly|Flybridge yacht, 19 metres|Azimut Fly 62|the saloon
+gloss white with large black hull windows and a dark teak stern, a sporty motor yacht of 19 metres with a sharp bow, an open upper deck with cream sofas and a small arch with a radar, sun cushions on the bow, warm lamps along the deck
+cream leather, pale oak floor, white lacquer, grey glass, polished steel
+the inside helm: a black leather double seat, a sporty steering wheel, two wide screens with a dark sea chart and one gold line, two throttle levers and a small joystick, a wide windshield over the bow
+a bright low saloon: a cream L-shaped sofa round a folding oak table, a small open kitchen in white lacquer behind it, big side windows to black water, a sliding glass door to the teak deck at the end
+warm lines of light under the sofa and the steps; a bowl of oranges in the kitchen; a family boat with class
+myacht|Motor yacht|Sunseeker 90 Ocean|the saloon
+white and dark silver, 27 metres, long dark windows, a bathing platform with a small tender, lit steps, teak decks
+white leather, dark oak, brushed bronze, thick cream carpet
+a black glass helm with four wide screens, a small leather wheel, two white armchairs, a big front window over the bow
+a bright saloon with a long white sofa, a dining table for eight with crystal, a bronze bar, glass doors open to the rear deck, art on the wall
+light lines in the ceiling like waves; blue light from the water outside
+ysl|Yacht, 37 metres|Sanlorenzo SL120 Asymmetric|the main saloon
+metallic dark grey hull with a white upper body and black glass from bow to stern, a long elegant Italian yacht of 37 metres with three levels, a fold-down balcony open at the side, a teak beach deck at the stern, a jacuzzi in front, warm lamps at every level
+sand-coloured linen, dark stained oak, travertine stone, matt bronze, cream carpet
+a raised wheelhouse: two brown leather captain's chairs, a black console with five screens with dark sea charts and gold lines, a small wooden wheel, two throttle levers, slanted front windows
+a wide saloon with windows down to the floor: two long linen sofas face each other over a travertine table, a dark oak dining table for ten behind them, one side open to the fold-down balcony over black water
+soft light comes out of bronze slots in the ceiling; an art book and a stone bowl on the table; calm Italian design
+yoas|Yacht, 40 metres|Benetti Oasis 40M|the saloon and the beach club
+pearl white with a champagne-coloured line and brown glass, a yacht of 40 metres with three decks, a very wide open stern whose three sides are folded down like terraces round an infinity pool, sun beds, warm lamps under the water
+white oak, champagne-coloured leather, light marble, woven rope, brushed gold
+a wide wheelhouse with two cream captain's chairs, a curved white console with five screens with dark sea charts and gold lines, a small steel wheel, throttle levers, panorama windows to the bow
+the saloon opens over its whole width to the stern: champagne sofas in front, folded-away glass doors, behind them the lit infinity pool with a glass edge and the terraces with sun beds over black water
+the pool glows turquoise and gold; white towels lie rolled on the sun beds; made for summer nights
+yhee|Superyacht, 50 metres|Heesen 50-metre steel yacht|the main saloon
+gloss black hull with a white upper body and silver line, a superyacht of 50 metres with a straight sharp bow, three decks, two tenders under covers on the front deck, a jacuzzi on the top deck, a tall radar mast, long rows of warm lamps
+black lacquer, cream boucle cloth, white marble, polished nickel, dark walnut floor
+a ship's bridge with three black leather chairs, a wide black console with seven screens with dark sea charts and gold lines, a small wheel, throttle levers, a chart table with a brass lamp, a row of slanted windows
+a great saloon under a coffered ceiling: three cream sofas round a white marble table, a black lacquer bar with six stools on the left, a dining table for twelve behind glass doors, long windows to black water
+nickel lamps with warm light and a lit marble wall; a chess set in black and white stone on the table; strong, dark and rich
+syacht|Superyacht|Benetti superyacht, 65 metres|the great saloon
+navy blue hull and white upper decks on four levels, a helicopter on the bow deck, a pool, a side garage open with a tender, hundreds of warm lamps
+white onyx, dark mahogany, gold leaf, cream silk
+a ship's bridge: a wide black console with eight screens, two leather captain's chairs, a small steering lever, a panorama window from side to side
+a great saloon two floors high: a curved staircase with a gold rail, a grand piano, cream sofas, a lit onyx bar, a chandelier, doors open to the pool deck
+warm chandelier light and blue pool light; one glass of champagne on the piano
+yfead|Superyacht, 80 metres|Feadship 80-metre superyacht|the great hall
+deep emerald green hull with cream white upper decks and gold lines, a Dutch superyacht of 80 metres with five decks, a helicopter on the round bow platform, a swimming pool with a glass wall on the main deck, a large beach club open at the stern, hundreds of warm lamps
+green onyx, cream silk, polished mahogany, gold leaf, white marble floor with a green pattern
+a very wide ship's bridge with four green leather chairs, a long console with nine screens with dark sea charts and gold lines, a small brass wheel, a chart table, wide windows from side to side, the helicopter platform in front
+a hall two decks high: a curved marble staircase with a gold rail winds round a glass lift, a crystal lamp hangs down through both decks, below it round cream sofas on a white and green marble floor, a wall of lit green onyx behind the bar
+the onyx glows from inside; tall white lilies stand at the foot of the stairs; like the hall of a grand hotel
+ylur|Largest private yacht|Lürssen superyacht, 135 metres|the palace deck
+black hull with a gold line and silver-grey upper decks on seven levels, a ship-sized private yacht of 135 metres with a knife-sharp bow, two helicopter decks with one black helicopter, a long pool with a glass floor, a side garage open with two tenders and a small yellow submarine, thousands of warm lamps
+black and gold marble, bordeaux velvet, dark walnut, polished gold, white grand piano lacquer
+a bridge as wide as the ship with five black leather chairs, a curved console with twelve screens with dark sea charts and gold lines, a small gold wheel, rows of lit buttons, a second row of desks behind it, tall windows over the long bow
+a palace hall three decks high: a black marble floor with a gold star pattern, two curved staircases with gold rails meet above a white grand piano, a waterfall of crystal lamps, bordeaux sofas in groups, behind tall glass a long lit pool
+crystal light glitters over the black marble; candles burn in glass on the piano; the greatest private ship on the sea
