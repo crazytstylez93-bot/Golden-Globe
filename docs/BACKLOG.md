@@ -634,4 +634,4 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **Professional upgrades:** only the six of Virelli Records, not the other holdings (his word, v368). Still so: the three family shops have no upgrades (`own38` knows only `G.own`); the older upgrades cost a share of the building price (`cost38`).
 - [ ] **Session 4, the groups:** on his word.
 - [x] **Show business (v372, Session 144):** twelve skills, traits, a bonus a star, the job pop-up, bling.
-- [ ] **The skill trees of show business** (`docs/SHOWBIZ_SKILLS_PLAN.md` › the trees): the next version, artists and public stars too.
+- [x] **The skill trees of show business (v373, Session 145):** twelve trades, 185 steps, points out of stars and great moments, crowns once a year; artists and public stars too.

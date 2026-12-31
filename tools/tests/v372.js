@@ -9,7 +9,7 @@ const p=await ctx.newPage();p.setDefaultTimeout(20000);p.on('pageerror',e=>errs.
 const shot=async n=>{if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+"/"+n+".png"});},wait=n=>p.waitForTimeout(n);
 await p.evaluate(s=>{window.off=()=>{STK32.length=0;const m=document.querySelector("#modal");m.classList.remove("on");m.innerHTML="";document.querySelector("#deal72")&&document.querySelector("#deal72").classList.remove("on");document.querySelector("#fx112")&&(document.querySelector("#fx112").innerHTML="");};window.days=n=>{for(let i=0;i<n;i++){G.t=Math.floor(G.t)+1;dayTick(G.t);}};
 	window.box=q=>{const P=document.querySelector("#modal.on .pop"),R=P&&P.getBoundingClientRect(),o=[];if(!P)return ["no pop-up"];if(R.left<-1||R.top<-1||R.right>innerWidth+1||R.bottom>innerHeight+1)o.push("outside");P.querySelectorAll(q).forEach(e=>{if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=="inline")o.push("cut: "+e.textContent.slice(0,30));});return o;};
-	window.crw=(t,s)=>fill287().list.find(x=>x.tag===t&&(!s||x.st===s)&&!roleOf288(x.n)&&!lead335(x.n)).n;G=newState("GG-V372");start();pause();off();(0,eval)(s);off();},SET);
+	window.crw=(t,s)=>fill287().list.find(x=>x.tag===t&&(!s||x.st===s)&&!roleOf288(x.n)&&!lead335(x.n)).n;FX373.off=1;G=newState("GG-V372");start();pause();off();(0,eval)(s);off();},SET);
 
 console.log("1 · The lists");
 r=await p.evaluate(()=>{const o={};Object.keys(OWN372).forEach(t=>{const S=SET372[t],k=S.flat().map(x=>x[0]);o[t]=[OWN372[t].length+Object.keys(GEN372).length,BON372[t].length,S[0].length,S[1].length,new Set(k).size,BON372[t].every(b=>k.includes(b.k)),ACT372[t].length,ACT372[t].every(a=>k.includes(a.k))];});return o;});

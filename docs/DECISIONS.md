@@ -174,6 +174,8 @@ Tags: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** 
 
 **31 December 2026, v372 (Session 144), his words:** "i still want the same kind of layout but adjusted for each in looks but the same layout because i wnatto keep it general eveywhere" [DECIDED]: one page layout for every person, a trade changes the colour, never the places. GIVE A JOB of a show business person opens a pop-up with their own work. At least 30 traits, 15 bonuses, five and five skills a profession, some shared [DECIDED]. "make them shiny and fun interactable but make it smaller … its show business" [DECIDED]: small, quick, shiny. All numbers of v372 [PROPOSED].
 
+**31 December 2026, v373 (Session 145), his words:** "Build the skill trees" [DECIDED]: every trade of show business, artists and public stars have their own tree. [PROPOSED]: two points a star, the great moments, the price of starting over, every number of `V373` and `TREE373`.
+
 ## 3. Story hooks (from the old chapters; used or left)
 
 - **Used (v7):** the viral video (The Clip), the pizzeria hit (Glass on the Floor), Adri's warehouse, the broker's price, hidden compartments (Wax and Bibles), the war by proxy, the crypt council (The Crypt), the 9 Latin Kings raid targets (named spots with high loot).

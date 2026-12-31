@@ -1120,3 +1120,5 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v323:** `docs/HANDOVER_ARCHIVE.md`. **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
 
 **Moved from the handover (Session 144).** v360: the rest of `docs/OPTIONS_PLAN.md`. v359: 💐 The Care. v358: 🗂️ CASES on the rail, the TRAVEL ALBUM, 80 project phase prompts (`docs/PROJECT_PHASE_PROMPTS.html`). v357: the kills, ＋ ADD A CREW, faster pages.
+
+**Moved from the handover with v373:** v371: his 34 portraits. v348: sponsoring, a money ledger for everybody (`earn348`). v364: the plan is `docs/ARTIST_AGENDA_PLAN.md`.

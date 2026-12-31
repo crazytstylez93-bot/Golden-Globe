@@ -4600,3 +4600,15 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Older tests brought in line:** `v288 v290 v292 v335 v361 v362 v364 v365` play with `FX372.off=1` (they count to the dollar without a team), `v335` and `v366` count the new column BEST AT, `v205` knew only build numbers to v299.
 
 **Tested:** `v372` 37 of 37 at 1331 and at 1294 high; `v205 v288 v290 v292 v293 v296 v305 v318 v335 v346 v361 v362 v363 v364 v365 v366 v367 v368 v369 v370`; `same25` 0 renamed; `dup` 0; `reach` only the kept names. **Not tested:** the big check, `audit30`, the second map window, a year of play with full teams (is the label too rich with five five-star people round one artist?).
+
+## Session 145 (31 December 2026) — v373, the skill trees of show business
+
+**His words:** "Build the skill trees" (after "the skill tree still needs to be different … keep in mind that we have the public stars also").
+
+**v373.** Twelve trades: manager, trainer, marketing, director, producer, hunter, host, the four kinds of public stars, artists. Three branches of five steps (four for an artist), 185 steps with a name and an effect of their own; the fifth is a crown that never fails and works once a year. Two points a star, one more for a great moment (a new level, a diamond record, number one, a video of 90 or viral, an award, a star more, five great jobs). A click on a step takes the ones under it too. UNDO, START OVER (free once, then $1,500 to $45,000 and 30 days). Who is not ours has a tree out of stars and skills; ours choose alone after 30 days.
+
+**Measured:** 150 days, one label of four artists, the same seed with and without trees: profit in month 3 the same ($1.3M), in month 4 $1.9M against $1.5M, in month 5 $5.0M against $3.8M, followers 18 to 60 % more. One or two great moments a person in five months.
+
+**Traps:** a ring that pulses for ever left holes in the headless pictures at twice the size (three beats now); `--l1` to `--l3` are the colour of the trade, so gold is `--gx`; a new column in `staff335` moves the counts of `v335` and `v366` (done).
+
+**Tested:** `v373` 34 of 34 at 1331 and at 1294 high; `v205 v288 v290 v292 v305 v335 v346 v361 v362 v363 v364 v365 v366 v369 v370 v372`; `same25` 0 renamed; `dup` 0; `reach` only the kept names. `v372` plays with `FX373.off=1`. **Not tested:** the big check, `audit30`, the second map window, more than five months of play.
