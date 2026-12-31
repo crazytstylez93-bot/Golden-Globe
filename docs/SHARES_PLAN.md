@@ -128,7 +128,7 @@ Session 125, 30 December 2026. His words, in short: one co-founder only (also on
 - **Everything for Luis goes there by itself:** his share of every payout and dividend, the founding money that comes back (from the holding and from the co-founder) and the monthly draw (`V36.draw`). Nothing for Luis ever lands on a clean account that others can see.
 - **The bell is not for Luis:** what the public pays goes into the pot of the holding, to build with (› 3b).
 - **`G.v36.luis` stays the one total,** so the bar, The Books and the month's closing keep working; `G.v340.sec` says how it is divided {bank: balance}. Always: the sum of the accounts = `G.v36.luis`.
-- **The first account opens by itself** with the first dollar for Luis, or in an old save with his whole balance of today. More through a lawyer, at today's price (`openCost190`: $20,000 with a lawyer for it, $40,000 without). Banks [PROPOSED], only a name in a table, no city or outfit needed there: Switzerland, Liechtenstein, Monaco, Cayman Islands, Panama, Singapore. A drop-down says where new money goes: one bank, or spread over all.
+- **The first account opens by itself** with the first dollar for Luis, or in an old save with his whole balance of today. More through a lawyer, at today's price (`openCost190`: $20,000 with a lawyer for it, $40,000 without). Banks [PROPOSED], only a name in a table, no city or outfit needed there: Switzerland, Liechtenstein, Portugal, Monaco, Cayman Islands, Panama, Singapore. A drop-down says where new money goes: one bank, or spread over all.
 - **BRING HOME:** a loan of the bank to La Cattedrale's clean account, the way of Banks Abroad: 2% fee, 3 days [PROPOSED]. It replaces the free and instant button "Luis → Holdings". It is clean money, so without the monthly limit of `loan190`.
 - **Secret means:** the table, the public, the co-founder and the heads see Luis's share in %, never the accounts. The organisation cannot spend from them. The police can find one, but almost never (› 3f, v345); until that version nobody can seize them, as today. They are NOT the accounts of Banks Abroad (`G.v190.acc`): those hold parked dirty money of La Cattedrale, and the letter of the prosecutor (`subPop190`) goes only to those.
 - Shown: in Who has what, and as a block on top of Finances › Banks Abroad.
@@ -317,7 +317,7 @@ The hole of fault 1 can be closed by itself today.
 
 10. ✔ Money for Luis always goes to secret accounts (› 3c). The brief for the chat that builds it: `docs/briefs/` (one for each session).
 
-11. ✔ The police can find a secret account, but almost never (› 3f). The pictures he makes: `docs/BUSINESS_PICTURE_PROMPTS.docx`, for the chats `docs/PICTURE_PROMPTS_BUSINESS.md`.
+11. ✔ The police can find a secret account, but almost never (› 3f). The pictures he makes: `docs/briefs/picture_prompts.docx`, for the chats `docs/PICTURE_PROMPTS_HOLDINGS_CASES.md` (110 pictures).
 
 12. ✔ All six ideas of › 3f, with his changes. 13. ✔ The look for every case and one wall for all cases: `docs/CASE_BOARD_PLAN.md`.
 

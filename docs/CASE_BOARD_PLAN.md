@@ -37,6 +37,22 @@ The game has **six kinds** (`CK`): 💊 drug · 🩸 murder · 🔥 violent crim
 - **Three sizes by the number of polaroids** [PROPOSED]: up to 11 = board, own tile and map · 12 and more = the board takes the whole screen, the own tile becomes a button, the map a small tile in the corner · a very long case is ordered by step: columns = how far, rows = rats, witnesses, proof, suspects, at the end the target.
 - **The map picks its own level** from the largest distance between two places of the case [PROPOSED]: all in one city = the city's own map · under 950 km = the state · under 5,200 km = the continent · more = the world. Places that lie together are one pin with "+2". A click on a pin lights up its polaroids.
 
+## 4b. The background changes with the case
+
+31 December 2026, his words: "background pics for the case developments and maybe even changes in background as cases develop"; "Just make them shady like you already do in the html". [DECIDED] The files and numbers: [PROPOSED].
+
+| Board | 1: cold, almost empty | 2: warmer, more things | 3: red creeps in from the edges |
+|---|---|---|---|
+| The six kinds `case_drug` `case_murder` `case_violent` `case_robbery` `case_money` `case_general` | Patrol report, Detective | Task force | Grand jury, RICO |
+| `case_federal` (two pictures; the second gets the red shade) | below 50% | from 50% | |
+| `case_secret` | 0 to 2 links | 3 or 4 | 5 or 6 |
+| `case_wall` | no case at the task force | one or more | one or more at the grand jury |
+
+- File = `case_<kind>_<1, 2, 3>.webp` in `images/banners/`. On top of the picture always the shade of the mock-up (`.bg.v1` to `.v3` in `tools/mockups/case_boards.html`), so the polaroids stay easy to read. The marks of a kind (police tape, chalk outline) are drawn over it.
+- A click on an earlier step shows the background of that step. The change is one soft fade of 0.6 seconds, not with reduced motion.
+- No picture yet: the drawn board of the mock-up with the same shade.
+- More pictures: `case_drawer`, `case_rival`; the big moment `jury_<kind>`; the proof on a polaroid `ev_<thing>`, by what the proof is. All of them: `docs/PICTURE_PROMPTS_HOLDINGS_CASES.md`.
+
 ## 5. What is there already
 
 | Needed | In the game |
