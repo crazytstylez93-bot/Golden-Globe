@@ -4582,3 +4582,5 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Found on the way:** the row of Golden Ear Talent counted what was paid at the start of a tour partly twice (the sum of the house was right, the share of the artists too small): repaired in `flush363` / `move368`.
 
 **Older tests brought in line:** `v290` (a row more in the ledger), `v291` (23 awards), `v317` (11 winners), `v293` (two keys more), `v362` (eleven things to book), `v368` (the tally), `v292` (the artist is never away in the step of the kilos).
+
+**Merged:** v347 to v370 into `main` on 31 December 2026, on the owner's word ("Merge into main now"). The big check, `audit30` and the second map window have not run on them.

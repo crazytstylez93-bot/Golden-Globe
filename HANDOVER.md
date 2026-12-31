@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 143; **`main` holds v346, the work branch v370**)
+# Golden Globe — Handover (Session 143; **`main` holds v370**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
