@@ -20,21 +20,21 @@ r=await p.evaluate(()=>{G.cash+=300000;const c0=clean(),d0=G.dirty;const a=xfer3
 console.log(JSON.stringify(r));ok(r.a===100000&&r.b2===30000&&r.c===50000&&r.luis===70000+r.x&&r.dirty===50000,"transfers: Holdings → Luis, Luis → Holdings, Holdings → offshore; capped by the balance");
 /* 3. The Books page */
 let t=await page("fin","The Books");r=await p.evaluate(()=>({pies:$$("#v-fin .pie36").length,cards:$$("#v-fin .v9sum .card").length,xf:$$("#v-fin [data-xf36]").length,tabs:$$("#v-fin [data-bk36]").length}));
-ok(r.pies===2&&r.cards===10&&r.xf===3&&r.tabs===3,"The Books: 5 cards, 3 account tabs, 2 pies, transfer bar");ok(/Luis's own account/.test(t),"the Luis card");
+console.log(JSON.stringify(r));ok(r.pies===2&&r.cards===11&&r.xf===2&&r.tabs===4/* v347: the pots */,"The Books: 6 cards, 4 account tabs, 2 pies, transfer bar");ok(/Luis's secret accounts/.test(t),"the Luis card");
 await p.evaluate(()=>{$("#v-fin #xa36").value="5000";$("#v-fin [data-xf36='h2l']").click();});r=await p.evaluate(()=>G.v36.luis);ok(r===r&&r>=75000,"transfer from the page: Luis "+r);
-await p.evaluate(()=>{$("#v-fin [data-bk36='hold']").click();});r=await p.evaluate(()=>$("#v-fin").textContent);ok(/Holdings — the clean accounts/.test(r)&&/To Luis/.test(r),"Holdings tab books the transfer to Luis");
+await p.evaluate(()=>{$("#v-fin [data-bk36='hold']").click();});r=await p.evaluate(()=>$("#v-fin").textContent);ok(/La Cattedrale, clean/.test(r)&&/To Luis/.test(r),"Holdings tab books the transfer to Luis");
 /* 4. run to the 1st of December: the month closes, the ledger popup opens */
 r=await p.evaluate(()=>{G.cash+=1e6;G.stash.coke=(G.stash.coke||0)+5;sellProduct("coke",2,"fence");return dateOf(Math.floor(G.t));});
 const left=await p.evaluate(()=>{let d=Math.floor(G.t),n=0;while(dateOf(d+n+1).d!==1)n++;return n+1;});await run(left);
 r=await p.evaluate(()=>{const m=$("#modal"),h=m.classList.contains("on")&&who32()!=="led36"?(m.querySelector("h3")||{}).textContent:"";if(h){m.classList.remove("on");STK32.length=0;/* v64: on the 1st the briefing opens instead; the ledger is opened by hand */ledger36(G.v36.led.length-1,"catt");}return h;});console.log("other popup first: "+r);
 r=await p.evaluate(()=>({led:G.v36.led.length,k:G.v36.led[0]&&G.v36.led[0].k,cur:G.v36.cur.k,on:$("#modal").classList.contains("on"),w:who32(),pies:$$("#modal .pie36").length,tabs:$$("#modal [data-lt36]").length,inc:G.v36.led[0]&&G.v36.led[0].inc,out:G.v36.led[0]&&Object.keys(G.v36.led[0].out)}));
-console.log(JSON.stringify(r));ok(r.led===1&&r.k===2025*12+10&&r.cur===2025*12+11,"1 Dec: November closed, December open");ok(r.on&&r.w==="led36"&&r.pies===2&&r.tabs===3,"the monthly ledger popup: 3 tabs, 2 pies");
+console.log(JSON.stringify(r));ok(r.led===1&&r.k===2025*12+10&&r.cur===2025*12+11,"1 Dec: November closed, December open");ok(r.on&&r.w==="led36"&&r.pies===2&&r.tabs===4,"the monthly ledger popup: 4 tabs, 2 pies");
 ok(r.inc&&r.inc.fence>0,"the fence sale is booked on La Cattedrale");
 r=await p.evaluate(()=>{const E=G.v36.led[0],A=acc36(E);return Object.keys(A).map(a=>[a,A[a].s,A[a].ti,A[a].to,A[a].e,A[a].e-A[a].s-(A[a].ti-A[a].to)]);});
 console.log(JSON.stringify(r));ok(r.every(x=>Math.abs(x[5])<1),"every account balances: start + in − out = end");
 await p.screenshot({path:'shots/v36_ledger.png'});
-r=await p.evaluate(()=>{$("#modal [data-lt36='hold']").click();const a=$("#modal").textContent;$("#modal [data-lt36='luis']").click();const c=$("#modal").textContent,x=$$("#modal [data-xf36]").length;return {a:/Per holding/.test(a)&&/Assets and projects/.test(a),c:/Luis's own account/.test(c),x};});
-ok(r.a&&r.c&&r.x===3,"Holdings tab (per holding, assets) and Luis tab (transfers)");await p.screenshot({path:'shots/v36_ledger_hold.png'});
+r=await p.evaluate(()=>{$("#modal [data-lt36='hold']").click();const a=$("#modal").textContent;$("#modal [data-lt36='luis']").click();const c=$("#modal").textContent,x=$$("#modal [data-xf36]").length;return {a:/Per holding/.test(a)&&/Assets and projects/.test(a),c:/Luis's secret accounts/.test(c),x};});
+console.log(JSON.stringify(r));ok(r.a&&r.c&&r.x===2/* v347: BRING HOME is its own window */,"Holdings tab (per holding, assets) and Luis tab (transfers)");await p.screenshot({path:'shots/v36_ledger_hold.png'});
 await p.evaluate(()=>{$("#modal [data-lt36='hold']").click();});await p.screenshot({path:'shots/v36_ledger_hold.png'});
 r=await p.evaluate(()=>{$("#alClose").click();return {on:$("#modal").classList.contains("on"),pend:G.v36.pend};});ok(!r.on&&!r.pend,"Close shuts the ledger");
 /* 5. the Deal Book */

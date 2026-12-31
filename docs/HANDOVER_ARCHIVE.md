@@ -1114,3 +1114,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 
 
 **v223–v235 (Session 116):** disputes, Respect and Influence, City Friends, generations, the cathedral's table, the leagues, who they are (`LOOK235`: change a line in `tools/gangs/gangs_*.txt`, run `to_game.py`) — `docs/HANDOVER_ARCHIVE.md` › "v228–v235".
+
+## Moved from the handover with v347
+
+**v323:** `docs/HANDOVER_ARCHIVE.md`. **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.

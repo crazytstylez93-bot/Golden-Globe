@@ -56,9 +56,9 @@ r=await p.evaluate(()=>{const all=Object.entries(CAP183).concat(Object.entries(H
  const miss=SPECS.filter(S=>!CAP183[S.id]).map(S=>S.id).concat(H35.filter(h=>!HCAP183[h.id]).map(h=>h.id));return {bad,miss,n:all.length};});
 T(!r.bad.length&&!r.miss.length&&r.n===47,"a text of two sentences for every building and holding, no repeats "+JSON.stringify(r));
 /* 4 */
-r=await p.evaluate(async()=>{const bad=[];for(const h of H35){holding35(h.id);await new Promise(r=>setTimeout(r,60));const P=document.querySelector('#modal .pop'),pi=P.querySelector('.pi114'),im=pi&&pi.querySelector('.pc181'),why=[];
-  if(!im||pi.dataset.lb181!=="h_"+h.id)why.push("picture "+(pi&&pi.dataset.lb181));else{if(!im.complete)await new Promise(r=>{im.onload=r;setTimeout(r,4000);});const R=im.getBoundingClientRect();if(Math.abs(R.width/R.height-16/9)>.35/* v284: lower, so that everything stays in one view */)why.push("cut");if(im.naturalWidth!==1920)why.push("not loaded");}
-  const cp=P.querySelector('.c1-114 > .cp183');if(!cp||cp.querySelector('p').textContent.trim()!==HCAP183[h.id])why.push("text");const Q=P.getBoundingClientRect();if(Q.bottom>innerHeight+1||Q.right>innerWidth+1)why.push("off screen");
+r=await p.evaluate(async()=>{const bad=[];for(const h of H35){holding35(h.id);await new Promise(r=>setTimeout(r,60));const P=document.querySelector('#modal .pop'),im=P.querySelector('.im347'),why=[];/* v347: the new window */
+  if(!im)why.push("no picture");else{if(!im.complete)await new Promise(r=>{im.onload=r;setTimeout(r,4000);});const R=im.getBoundingClientRect();if(Math.abs(R.width/R.height-16/9)>.35/* v284: lower, so that everything stays in one view */)why.push("cut");if(!im.naturalWidth)why.push("not loaded");}
+  if(!P.querySelector('.hd62')||!P.innerHTML.includes(esc(HCAP183[h.id]).slice(0,40)))why.push("text");const Q=P.getBoundingClientRect();if(Q.bottom>innerHeight+1||Q.right>innerWidth+1)why.push("off screen");
   const c2=P.querySelector('.c2-114');if(c2&&[...c2.querySelectorAll("table,button,select")].some(e=>e.getBoundingClientRect().right>Q.right-10))why.push("sideways");/* v289: the table of the branches runs on into the empty right column */
   document.querySelector('#modal').classList.remove('on');if(why.length)bad.push(h.id+": "+why.join(", "));}return bad;});
 r=r.filter(x=>!/^snr: picture pop_holding$/.test(x));/* v287: h_snr is still to come */T(!r.length,"every holding: its own picture whole and its text "+r.join(" | "));

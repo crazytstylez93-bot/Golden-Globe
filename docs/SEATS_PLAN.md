@@ -25,7 +25,7 @@ From the owner's file of 30 December 2026 (`docs/SEATS_SOURCE.md`, chapters 1 to
 
 Test: `tools/tests/v344.js`; also `v134`, `v131`, `v130`, `v129`, `v122`, `v98`, `v106`, the crews and guards tests, an older save.
 
-## Next: v347, the kills and the crews on a job (chapters 7 and 8)
+## Next: v355 (was v347; the holdings and the case boards go first), the kills and the crews on a job (chapters 7 and 8)
 
 | Step | What | Where in the game | Done when |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Test: `tools/tests/v344.js`; also `v134`, `v131`, `v130`, `v129`, `v122`, `v98`,
 | 6 | **＋ ADD A CREW** on the board of a raid and a heist, in place of ＋ ANOTHER CAR: raiding teams, scouting teams, saved teams and EMPTY CAR, columns CREW, LEADER, PEOPLE FREE, CAR, STRENGTH, CHANCE; added beside what is there, with their own car at no extra cost | the board with cars (max 12), 👥 TEAMS (max 24), the raiding teams (max 10) | a second raiding team fits (the limit of 4 extra muscle and 2 lookouts goes up) |
 | 7 | **On the board:** LEADER, GUN and SCOUT as roles; ✕, ＋, ⟳ on every seat; 💾 SAVE CHANGES or SAVE AS NEW; an empty seat shows why and the best free person; six people need a car with six seats or a second car | the same board | the RAID button of a team opens this board with the team in it; a crew does one job at a time |
 
-Test: `tools/tests/v347.js`; also the group `jobs`, the ledger and case tests, an older save.
+Test: `tools/tests/v355.js`; also the group `jobs`, the ledger and case tests, an older save.
 
 ## To ask him before v344
 1. A made man leaves the lists for raids and heists. May he still put one there by hand (👑 BY MY WORD, golden rule 26), or is it closed for good, as his file says? *Built as his file says, unless he answers otherwise.*

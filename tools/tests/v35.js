@@ -11,7 +11,7 @@ const sec=s=>p.evaluate(s=>{G.ui.sub.ops=OLDSUB26["ops|"+s]||s;G.ui.sec26=G.ui.s
 const MERGE_FIRST=await p.evaluate(()=>MERGE26.ops[0][1][0]);
 r=await p.evaluate(()=>({subs:SUBS.ops,first:SUBS.ops[0],piz:G.v35.br.piz,vch:!!G.v35.hd.vch.sign,dmi:!!G.v35.hd.dmi.sign,f:G.v35.hd.vch.f,tut:["Catalogue","Holdings","Companies"].every(s=>TUTOR["ops|"+s])}));
 console.log(JSON.stringify(r));/* v69: Catalogue is the first section of Business */ok(r.first==="Business"&&MERGE_FIRST==="Catalogue","Catalogue is the first Operations page");ok(r.piz.head==="Uncle Paolo Virelli"&&r.piz.mgr==="Marco Virelli","pizzerias: Paolo Head of Board, Marco manager");
-ok(r.vch&&!r.dmi&&r.f.filter(Boolean).length===2,"Virelli Cultural Holdings already on paper with its two co-founders (v247: Nonna and Paolo); the others not founded");ok(r.tut,"tutorial ⓘ on Catalogue, Holdings and Companies");
+ok(r.vch&&!r.dmi&&r.f.filter(Boolean).length===1,"Virelli Cultural Holdings already on paper with its one co-founder (v347: Paolo); the others not founded");ok(r.tut,"tutorial ⓘ on Catalogue, Holdings and Companies");
 /* 2. the catalogue */
 /* v104: the Catalogue opens on cards; the old list stays behind ☰ */await p.evaluate(()=>{G.ui.cl104=1;});let t=await sec("Catalogue");r=await p.evaluate(()=>({folds:$$("#v-ops details.ct35").length,open:$$("#v-ops details.ct35[open]").length,boxes:$$("#v-ops [data-cb35]").length,all:SPECS.filter(x=>!(x.id in V174.room)).length}));/* v174: points are built on Ports & Landings, not in the Catalogue */
 ok(r.folds===7&&r.open===0&&r.boxes===r.all,"7 type folds, closed, "+r.boxes+" boxes");
@@ -23,16 +23,16 @@ r=await p.evaluate(()=>{$("#v-ops [data-cb35='linea']").click();const m=$("#moda
 console.log(JSON.stringify(r));ok(r.on&&r.w==="b35:linea"&&r.no&&r.place&&r.red/* v238: the place can be chosen before the Head sits */,"Linea Bianca: blocked until Del Mare has a Head of Board");
 r=await p.evaluate(()=>{const n=(G.own||[]).length;buyNow35("linea","dtla",{});return (G.own||[]).length-n;});ok(r===0,"buyNow35 refuses without a Head");
 /* 4. the holding: co-founders, the trust, a Head of Board */
-r=await p.evaluate(()=>{$("#modal [data-ho35='dmi']").click();const w=who32(),st=STK32.length;const m=$("#modal");const sel=m.querySelectorAll("[data-fo35]").length,heads=m.querySelectorAll("[data-hb35$='|head']").length;return {w,st,sel,heads};});
-ok(r.w==="h35:dmi"&&r.st===1&&r.sel===2&&r.heads===0,"the holding opens on top of the buy window; head selects wait for the founding");
-r=await p.evaluate(()=>{const m=$("#modal");m.querySelector("[data-fr35='0|Serena Virelli']").click();const s1=G.v35.hd.dmi.f[0];m.querySelector("[data-fr35='1|Marco Virelli']").click();return {f:G.v35.hd.dmi.f.slice(),s1};});
-ok(r.f[0]==="Serena Virelli"&&r.f[1]==="Marco Virelli","the dossier's co-founders: Serena and Marco");
+r=await p.evaluate(()=>{$("#modal [data-ho35='dmi']").click();const w=who32(),st=STK32.length,m=$("#modal");return {w,st,sel:m.querySelectorAll(".r347 [data-seat347]").length,co:!!m.querySelector(".em347[data-cof347]")};});
+ok(r.w==="h35:dmi"&&r.st===1&&r.co&&r.sel>0,"the holding opens on top of the buy window: one open chair for the co-founder (v347), the seats of the branches");
+r=await p.evaluate(()=>{founder35("dmi",0,"Marco Virelli");holding35("dmi");return G.v35.hd.dmi.f.filter(Boolean);});
+ok(r.length===1&&r[0]==="Marco Virelli","one co-founder: Marco");
 r=await p.evaluate(()=>{$("#modal [data-tr35='dmi']").click();const m=$("#modal"),w=who32(),txt=m.textContent,sig=m.querySelectorAll(".sg35").length;const c0=clean()+G.dirty;$("#sg35").click();
-	return {w,clauses:/No automatic succession/.test(txt)&&/VCH-0001-AZ/.test(txt)&&/10% shall be disbursed/.test(txt)&&/Del Mare Import Group, to be distributed/.test(txt),sig,signed:!!G.v35.hd.dmi.sign,fee:c0-(clean()+G.dirty),names:$$("#modal .sn35").filter(x=>x.textContent.trim()).length};});
-console.log(JSON.stringify(r));ok(r.w==="t35:dmi"&&r.clauses,"the trust document: the dossier's clauses with the holding's name");ok(r.signed&&r.fee===25000&&r.names>=4,"signed before the notary ("+r.fee+"), "+r.names+" signatures");
+	return {w,clauses:/No automatic succession/.test(txt)&&/VCH-0001-AZ/.test(txt)&&/nine per cent/.test(txt)&&/10% shall be disbursed/.test(txt)&&/Del Mare Import Group, to be distributed/.test(txt),sig,signed:!!G.v35.hd.dmi.sign,fee:c0-(clean()+G.dirty),names:$$("#modal .sn35").filter(x=>x.textContent.trim()).length};});
+console.log(JSON.stringify(r));ok(r.w==="t35:dmi"&&r.clauses,"the trust document: the dossier's clauses with the holding's name");ok(r.signed&&r.fee===300000&&r.names>=3,"signed before the notary ("+r.fee+"), "+r.names+" signatures");
 await p.screenshot({path:'shots/v35_trust.png'});
 r=await p.evaluate(()=>{$("#alClose").click();return 1;});await new Promise(x=>setTimeout(x,100));
-r=await p.evaluate(()=>{const w=who32(),m=$("#modal");const b=m.querySelector("[data-rf35^='linea|head']");const c0=clean()+G.dirty;b.click();const h=G.v35.br.linea.head;const b2=$("#modal [data-rf35^='linea|mgr']");if(b2)b2.click();return {w,h,fee:c0-(clean()+G.dirty),mgr:G.v35.br.linea.mgr,cs:Object.keys(G.v35.hd.dmi.sign.cs),seat:G.hold22.owners.some(s=>s.n===h)};});
+r=await p.evaluate(()=>{const w=who32(),c0=clean()+G.dirty;appoint35("linea","head","Marco Virelli");const fee=c0-(clean()+G.dirty),h=G.v35.br.linea.head;holding35("dmi");return {w,h,fee,cs:Object.keys(G.v35.hd.dmi.sign.cs),seat:G.hold22.owners.some(s=>s.n===h)};});
 console.log(JSON.stringify(r));ok(r.w==="h35:dmi","Close on the trust returns to the holding");ok(r.h==="Marco Virelli"&&r.fee===25000&&r.seat,"Marco Head of Board of Linea Bianca (fee "+r.fee+", a paper seat)");ok(r.cs.includes("Marco Virelli"),"the new Head countersigns the trust");
 await p.screenshot({path:'shots/v35_holding.png'});
 /* 5. buy it now: place, crew, leader, security, link */
@@ -52,10 +52,10 @@ ok(r.on&&r.w==="b35:cuts","the district panel's BUY opens the buy window");
 r=await p.evaluate(()=>{const o=G.own.find(x=>x.spec==="linea");o.ready=0;const day=(()=>{let d=Math.floor(G.t)+1;while(dateOf(d).d!==1)d++;return d;})();/* v233: the branch league pays its premium and its extra in the same step; it stands aside here (v233.js tests it) */const _c=close233;close233=function(){};const c0=clean()+G.dirty;monthly35(day);close233=_c;const P=G.v35.pl.br;return {lin:P.linea,piz:P.piz,pay:G.v35.pl.pay,paid:c0-(clean()+G.dirty)};});
 console.log(JSON.stringify(r));ok(r.piz&&r.piz.ph===Math.round(r.piz.net*.1)&&r.piz.pm===Math.round(r.piz.net*.05),"pizzerias: Paolo 10%, Marco 5% of "+(r.piz&&r.piz.net));ok(r.lin&&r.paid===r.pay,"board pay paid ("+r.pay+")");
 /* 8. the Board Feast a week before the dinner */
-r=await p.evaluate(()=>{let d=Math.floor(G.t)+1;while(!feastDay35(d))d++;const x=dateOf(d),y=dateOf(d+7);const t0=trust22("Serena Virelli");feast35(d);const F=G.v35.feast.cur;
-	return {w:x.w,next:[y.w,y.d],at:F.at.length,newA:F.newA.length,on:$("#modal").classList.contains("on"),who:who32(),rows:$$("#modal .fh35").length,dt:trust22("Serena Virelli")-t0,cleared:G.v35.newA.length};});
+r=await p.evaluate(()=>{let d=Math.floor(G.t)+1;while(!feastDay35(d))d++;const x=dateOf(d),y=dateOf(d+7);const t0=trust22("Marco Virelli");feast35(d);const F=G.v35.feast.cur;
+	return {w:x.w,next:[y.w,y.d],at:F.at.length,newA:F.newA.length,on:$("#modal").classList.contains("on"),who:who32(),rows:$$("#modal .fh35").length,dt:trust22("Marco Virelli")-t0,cleared:G.v35.newA.length};});
 console.log(JSON.stringify(r));ok(r.w===0&&r.next[0]===0&&r.next[1]<=7,"the feast is the Sunday a week before the first-Sunday dinner");ok(r.on&&r.who==="feast35"&&r.rows>=2,"the feast popup: "+r.rows+" holdings with their branches");
-ok(r.newA>=3&&r.dt===4&&r.cleared===0,"the new names sworn in; a new co-founder trusts +4");
+ok(r.newA>=2&&r.dt===4&&r.cleared===0,"the new names sworn in; a new co-founder trusts +4");
 await p.screenshot({path:'shots/v35_feast.png'});
 await p.evaluate(()=>$("#alClose").click());
 /* 9. the pages */
@@ -64,9 +64,9 @@ r=await p.evaluate(()=>({cards:$$("#v-ops .pl45").length,parch:$$("#v-ops [data-
 await p.screenshot({path:'shots/v35_holdings.png'});
 t=await sec("Companies");ok(/Head of Board/.test(t)&&!/\bCEO\b/.test(t),"Companies: the old page, CEO renamed Head of Board");
 /* 10. a dead Head leaves the seat to the board */
-r=await p.evaluate(()=>{G.fam22.p["Marco Virelli"].dd=Math.floor(G.t);monthly35(Math.floor(G.t)+1);const h=G.v35.br.linea.head,s=luisShare35("dmi");G.fam22.p["Marco Virelli"].dd=null;return {h,s};});ok(r.h===""&&r.s===90,"Marco dies: Linea Bianca's seat is vacant, his 10% goes back to Luis");
-r=await p.evaluate(()=>{holding35("vat");const s=$("#modal [data-fo35='0']"),n0=s.options.length;s.dispatchEvent(new MouseEvent("mousedown",{bubbles:true}));const n1=s.options.length;s.value=s.options[2].value;s.onchange();const f=G.v35.hd.vat.f[0];$("#modal").classList.remove("on");return {n0,n1,f};});
-ok(r.n0<=2&&r.n1>5&&r.f,"name menus fill when opened ("+r.n1+" names) and still appoint");
+r=await p.evaluate(()=>{G.fam22.p["Marco Virelli"].dd=Math.floor(G.t);monthly35(Math.floor(G.t)+1);const h=G.v35.br.linea.head,s=luisShare35("dmi");G.fam22.p["Marco Virelli"].dd=null;return {h,s};});ok(r.h===""&&r.s===100,"Marco dies: Linea Bianca's seat is vacant, his 14% goes back to Luis ("+r.s+"%)");
+r=await p.evaluate(()=>{holding35("vat");$("#modal [data-cof347]").click();const w=who32(),n=$$("#modal [data-p24]").length;$("#modal").classList.remove("on");founder35("vat",0,cand35().find(alive35));return {w,n,f:G.v35.hd.vat.f[0]};});
+ok(r.n>5&&r.f,"the open chair opens the picker ("+r.n+" people)");
 /* 11. old save */
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v35;o.own.push({id:"ownX",spec:"capra",k:"lab",grp:"catt",dist:"sla",name:"Capra Nera Farms — x",ic:"🐐",pw:4,day:0,cost:1});o.hold22.co.ownX={h:o.hold22.owners[0].id,boss:""};const u=upgrade(o);
 	return {ok:!!u.v35,sva:!!u.v35.hd.sva.sign,capra:u.v35.br.capra&&u.v35.br.capra.head,piz:u.v35.br.piz.head};});console.log(JSON.stringify(r));ok(r.ok&&r.sva&&r.capra&&r.piz,"old save: holdings with buildings count as founded, heads from the paper owners");

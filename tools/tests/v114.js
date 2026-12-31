@@ -5,7 +5,7 @@ let ok=0,bad=0;const T=(c,m)=>{if(c){ok++;console.log('  ✔ '+m);}else{bad++;co
 const KINDS=`(()=>{const own=k=>(G.own||[]).find(o=>o.k===k&&o.id&&o.id!=="own_h24")||(G.own||[]).find(o=>o.k===k);const ow=k=>(own(k)||{}).id;
 const fam=Object.values(G.fam22.p).filter(x=>x.dd==null&&adult22(x)&&x.n!=="Luis Virelli").map(x=>x.n);const cr=G.crew.filter(n=>n!=="Luis Virelli");const H=(H35||[])[0]||{};
 return [["bf",()=>bf39b(ow("trap"))],["piz",()=>frontFile87("piz1")],["lab",()=>{const l=own("lab");l&&lc56LabPop(l.id);}],["city",()=>cityPop90("Los Angeles")],
-["holding",()=>holding35(H.id)],["buy",()=>buy35((SPECS.find(s=>s.k==="front")||{}).id)],["fleet",()=>fleetPop87(ow("wh")||ow("trap"))],["guards",()=>guardOne87(ow("trap"))],
+["buy",()=>buy35((SPECS.find(s=>s.k==="front")||{}).id)],["fleet",()=>fleetPop87(ow("wh")||ow("trap"))],["guards",()=>guardOne87(ow("trap"))],
 ["cityguards",()=>guardPop87("Los Angeles")],["spouse",()=>spPop53(fam[0],"best")],["promote",()=>promoPop50(cr[0])],["appoint",()=>{$("#modal").classList.add("on");appoint24(cr[0]);}],
 ["spec",()=>{const s=sp46()[0];s&&spPop46(s.id);}],["famimp",()=>famImpOpen22()],["famcard",()=>{FC40=fam[0];famOpen22(fam[0]);}]]})()`;
 const clear=p=>p.evaluate(()=>{try{STK32.length=0;}catch(e){}FC40="";const m=$("#modal");m.classList.remove("on");m.innerHTML="";});

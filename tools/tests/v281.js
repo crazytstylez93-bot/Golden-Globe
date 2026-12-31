@@ -51,7 +51,7 @@ await p.evaluate(()=>{G.lad=7;G.v59.paid=7;renderAll();manage("missions","Raids"
 r=await p.evaluate(()=>{G.lad=40;renderAll();const n=document.querySelectorAll(".nx281").length;G.lad=7;return n;});T(r===0,"no marks after the first chapters");
 
 console.log("5 · one set of books, one price");
-r=await p.evaluate(()=>{for(let i=0;i<34;i++){G.t+=1;dayTick(Math.floor(G.t));}manage("fin","Monthly Overview");const N=whole281(now36()),A=acc36(now36()),t=document.querySelector("#v-fin").innerText;return {t:t.slice(0,2500),i:money(N.ti),o:money(-N.to),l:money(whole281(G.v36.led[G.v36.led.length-1]).net),net:N.net-Math.round(A.catt.r+A.hold.r+A.luis.r),w:N.i.slice(0,4)};});
+r=await p.evaluate(()=>{for(let i=0;i<34;i++){G.t+=1;dayTick(Math.floor(G.t));}manage("fin","Monthly Overview");const N=whole281(now36()),A=acc36(now36()),t=document.querySelector("#v-fin").innerText;return {t:t.slice(0,2500),i:money(N.ti),o:money(-N.to),l:money(whole281(G.v36.led[G.v36.led.length-1]).net),net:N.net-Math.round(A.catt.r+A.hold.r+A.luis.r+A.pots.r),w:N.i.slice(0,4)};});
 T([r.i,r.o,r.l].every(x=>r.t.includes(x))&&!/Nothing booked/.test(r.t)&&Math.abs(r.net)<=2,"the Monthly Overview shows the numbers of The Books");await shot("month");
 r=await p.evaluate(()=>{const A=PAGES.codex("Vehicles"),d=document.createElement("div");d.innerHTML=A;return V10V.filter(v=>!v.hidden).filter(v=>{const tr=[...d.querySelectorAll("tr")].find(x=>x.cells[0]&&x.cells[0].textContent.includes(v.n)&&x.cells[2].textContent===money(v.price));return !tr||tr.cells[4].textContent!==money(upk43(v,0));}).map(v=>v.n);});T(!r.length,"every vehicle costs the same a month in the Codex and in the Fleet Shop");
 

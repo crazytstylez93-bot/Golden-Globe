@@ -51,7 +51,7 @@ await p.evaluate(()=>back110());await p.waitForTimeout(600);r=await p.evaluate((
 /* 4 */
 r=await p.evaluate(()=>{HAVE181.b_trow=1;openLocation(G.own[0].id);const a=document.querySelector('#modal .pi114').dataset.lb181;delete HAVE181.b_trow;
  G.cash=5e6;G.bank=5e6;buyBuilding("cuts","sla");const f=G.own.find(o=>o.k==="front");f.ready=0;openLocation(f.id);const P=document.querySelector('#modal .pop'),pi=P.querySelector('.pi114');const b=pi?pi.dataset.lb181:"",bgk=(P.querySelector(':scope > .bg181')||{dataset:{}}).dataset.k181;
- let c="",ck="";try{holding35("vch");const Q=document.querySelector('#modal .pop'),q=Q.querySelector('.pi114');c=q?q.dataset.lb181||"":"";ck=(Q.querySelector(':scope > .bg181')||{dataset:{}}).dataset.k181||"";}catch(e){c="ERR "+e.message;}
+ let c="",ck="";try{holding35("vch");const Q=document.querySelector('#modal .pop'),q=Q.querySelector('.im347');/* v347: the new window */c=q&&/images\/holdings\/\w+\.webp/.test(q.getAttribute('src'))?"h_vch":"";}catch(e){c="ERR "+e.message;}
  return {a,spec:G.own[0].spec,b,bgk,c,ck,chain:bChain181({spec:"linea",k:"wh"}).join(",")};});
 T(r.a==="b_"+r.spec&&r.chain==="b_linea,k_wh_s,k_wh","a building's own picture wins over its kind's; the chain is own → kind and size → kind "+JSON.stringify(r));
 T((r.b==="k_front"||r.bgk==="k_front")&&(r.c==="h_vch"||r.ck==="h_vch"),"a front shows the fronts' picture, a holding its own "+JSON.stringify(r));

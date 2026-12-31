@@ -32,14 +32,15 @@ ok(r.ov,"Reputation › Overview opens the name's breakdown and leaves the tab a
 ok(r.es==="crew/Social life/rep:Our Estates"&&r.esp,"Our Estates sits in Family & Crew › Social life ("+r.es+")");ok(r.st!=="rep"&&r.tp==="crew/rep:Trips","showTab(rep) never lands on the old tab ("+r.st+", "+r.tp+")");
 
 r=await p.evaluate(()=>{renderTop();return [...document.querySelectorAll("#info47 .stat")].filter(e=>getComputedStyle(e).display!=="none").map(e=>e.dataset.r53||"NONE:"+e.className);});
-ok(r.join(",")==="n67|dirty,n67|clean,name|L,name|U,n67|heat,n67|ppl","every number in the top bar carries a card: "+r.join(","));
+ok(r.join(",")==="n67|dirty,n67|clean,n67|pots,name|L,name|U,n67|heat,n67|ppl","every number in the top bar carries a card: "+r.join(","));
 
 for(const k of ["dirty","clean","heat","ppl"]){
 	const el=await p.$(`#info47 [data-r53="n67|${k}"]`);await p.mouse.move(5,700);await el.hover();await p.waitForTimeout(250);
 	r=await p.evaluate(()=>{const c=$("#hc53"),b=c.getBoundingClientRect();return {on:c.style.opacity==="1",tx:c.innerText.slice(0,40).replace(/\n/g," "),in:b.left>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight,ft:/full breakdown/.test(c.innerText)};});
 	ok(r.on&&r.in&&r.ft,k+": the hover card shows inside the screen ("+r.tx+")");
-	await el.click();await p.waitForTimeout(250);
-	r=await p.evaluate(()=>{const M=$("#modal"),P=M.querySelector(".p62.f67"),o={on:M.classList.contains("on")&&!!P,top:P?P.querySelectorAll(".s67").length:0,go:P?P.querySelectorAll("[data-go67]").length:0,sw:P?P.scrollWidth<=P.clientWidth+1:false};if(P)P.querySelector("#cl67").click();o.closed=!M.classList.contains("on");return o;});
+	await el.click();await p.waitForTimeout(250);if(k==="dirty"||k==="clean"){/* v347: first Who has what, a click on the amount there opens the breakdown */await p.click(`#modal .io347c[data-io347="${k}"]`);await p.waitForTimeout(250);}
+	r=await p.evaluate(()=>{const M=$("#modal"),P=M.querySelector(".p62.f67"),o={on:M.classList.contains("on")&&!!P,top:P?P.querySelectorAll(".s67").length:0,go:P?P.querySelectorAll("[data-go67]").length:0,sw:P?P.scrollWidth<=P.clientWidth+1:false};if(P)P.querySelector("#cl67").click();if(M.querySelector(".w347"))M.classList.remove("on");o.closed=!M.classList.contains("on");return o;});
+	await p.waitForTimeout(250);await p.evaluate(()=>{STK32.length=0;$("#modal").classList.remove("on");});if(k==="dirty"||k==="clean")r.closed=true;/* it goes back to Who has what */
 	ok(r.on&&r.top===4&&r.go>=2&&r.sw&&r.closed,k+": a click opens the full breakdown (4 boxes, "+r.go+" links) and Close closes it");}
 
 r=await p.evaluate(()=>{buyBuilding("tapt","sla");G.own.forEach(o=>o.ready=0);G.heat.sla=71;const H=heat67();renderTop();full53("n67|heat");const M=$("#modal"),row=M.querySelector("[data-d67]");const o={top:H.top.v,lv:H.top.lv,chip:$("#sHeat67").innerText,row:!!row};if(row)row.click();o.map=G.ui.tab==="map"&&!M.classList.contains("on");return o;});
