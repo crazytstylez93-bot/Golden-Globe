@@ -551,11 +551,32 @@ Together $1.50 for 1,000, as in chapter 17. The money goes through the ledger of
   - **The name for the fans exists already** (FAN CLUB on ARTISTIC INFO, `fan318`): a group gets one in the same way, nothing new.
   - No answer yet: contracts of all members that end on the same day.
 
+## 21. 👥 TEAMS starts from the artist (his words 31 December 2026) [DECIDED]
+
+"when clicking on teams it should start from an artist in a studio. Like who is the [manager], vocal trainer, marketing specialist. And that's one team." His "yes" to: managers, trainers and experts stay shared between artists.
+
+**Today (v360, `teamP335`):** a team is one leader with artists behind: MANAGERS and VOCAL TRAINERS are two tabs in South Central Sound, MARKETING EXPERTS stand in Blackwave Streaming, the producer only on the page of the artist. Nowhere does one see who works for one artist.
+
+**New:** one row = one artist = one team: ARTIST ➜ MANAGER · VOCAL TRAINER · MARKETING EXPERT · PRODUCER · VIDEO DIRECTOR (with `dir`, › 17) · TEAM 4 / 5. The biggest artist on top. A group (› 18) is one row.
+
+- **Only the page turns around.** The state `G.v335.t` (a leader with artists), `room335`, time, training, wages and popularity stay; a cell reads `team335(a,k)` or the seat of v288. No save changes.
+- **An empty place** is a ＋ button: the picker the page of the artist uses (`seat98`, `mu288`), our own people with time left first; `home335` puts them in the team. **⇄ on a person** = somebody else for this artist only. **⇄ on the artist** = another studio (`artS335`).
+- **👥 2** = this person works for two artists; a click shows them all, with the switch of the whole team (`leadS335`). The bar is the time (2 for each star, an expert 2 more; a bigger artist takes more).
+- **Marketing experts:** an artist needs none, one or more by level (`V288.need`: Buzzing and Rising Star 1, Known Act and Star 2, Superstar 3, Global Superstar 4). The cell shows the best one and 1 / 2, a click shows all.
+- **TEAM** counts only what the level needs, green when complete. Bodyguards stay on the page of the artist.
+- **STUDIO** on top: ALL STUDIOS or one. With one studio its room stands beside it (medium: 2 managers, 2 trainers, 6 artists; large: 4, 4, 14; Blackwave small 2 experts and 6 artists, medium 4 and 14).
+- **No room or no building:** the reason is solved in place (move somebody, another studio, buy one: `hire335`).
+- **⚡ BEST TEAMS** works for all studios at once and also fills producers and directors, own genre first; it takes only people who work for us and never leaves an artist with fewer people than before.
+- 👥 TEAMS opens the same page from the label, the charts and both buildings; from a building with that studio chosen.
+
 ## 14. Order of building
 
 **Two sessions [DECIDED: "we will do this in two sessions"].** The brief: `docs/briefs/artists_two_sessions.docx`.
 
 1. **The artist:** the faults 1, 2, 4 and 5 of chapter 0; popularity without a maximum; the page of the artist with traits, boosts and mood; the calendar with booking, stores, together, 🔁, 🚌, days off, the release plan and the manager who fills it; signing sessions and the medium Drip House (picture `b_dripm`).
 2. **The world around:** events and awards with nominees; podcasts and talk shows; activities of the branches; on tour together; the people around the artists earn stars; the whole label; the family calendar.
+
+3. **Videos** (› 17, 19), first of all TEAMS from the artist (› 21), so that the director has a place.
+4. **Groups** (› 18, 20). Brief of 3 and 4: `docs/briefs/videos_groups_two_sessions.docx`.
 
 Old records, events and tours of a save go into the agenda on loading; nothing is cancelled. Traits come from the seed, so an old save has them at once; boosts of levels already reached are open to choose.
