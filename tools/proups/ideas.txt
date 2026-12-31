@@ -1,0 +1,567 @@
+# piz
+🥣|Spiral dough mixer|4700|50000|O|c
+⚪|Dough divider and rounder|9000|45000|C
+🫓|Dough sheeter and press|3000|22000|O
+♨️|Proofing cabinet with steam|3000|18000|Q
+🚪|Walk-in dough room|9000|35000|O
+🧀|Cheese shredder and cutter|3000|28000|C
+🔪|Automatic ham slicer|2500|14000|C
+🥗|Cooled topping tables|2500|16000|O
+💨|Hood with fire system|15000|60000|L
+🛢️|Grease separator|3000|35000|L
+☕|Espresso machine, three groups|9000|32000|S
+🍨|Gelato machine|14000|48000|S
+🍽️|Conveyor dishwasher|14000|65000|C
+🍝|Pasta extruder|6000|38000|S
+🥶|Shock chiller|8000|32000|L
+🖥️|Tills and kitchen screens|5000|30000|S
+🔢|Heated pick-up lockers|9000|35000|S
+🍺|Eight beer taps|5000|24000|S
+🧊|Ice machine|3000|12000|C
+🤖|Topping robot|35000|110000|O
+# cuts
+🪚|Meat band saw|3800|18000|O|c
+⚙️|Grinder with mixer|8000|45000|O
+🫙|Hydraulic filling machine|4000|38000|O
+🌀|Vacuum tumbler|6000|45000|Q
+💉|Brine injector|15000|90000|O
+🪝|Overhead rail for whole sides|12000|70000|C
+📦|Thermoforming pack line|60000|320000|S
+🫧|Chamber vacuum sealer|2500|20000|C
+🥣|Bowl cutter|12000|140000|O
+🥏|Patty former|5000|42000|S
+📏|Portion slicer, to the gram|25000|180000|C
+🧱|Refrigerated show counters|12000|60000|S
+🏷️|Labelling scales|2500|15000|L
+🧤|Skinning machine|6000|28000|C
+🎲|Dicing machine|14000|75000|O
+🧲|Metal detector on a belt|14000|45000|L
+🧼|Knife sterilisers|2000|12000|L
+🛡️|Steel-mesh gloves and aprons|1500|9000|L
+🚿|Crate washer|14000|70000|C
+🟫|Seamless floor with drains|18000|75000|L
+# pace
+💧|Water cremation vessel|85000|260000|S|c
+🏭|Filter for the chimney|180000|650000|L
+🛏️|Ventilated embalming table|9000|55000|Q
+🏋️|Hydraulic body lift|4000|22000|C
+⬆️|Casket lift|5000|28000|C
+🪚|Coffin workshop machines|28000|140000|C
+🔦|Laser for stone engraving|18000|95000|S
+🚜|Backhoe for the graves|45000|130000|C
+⚙️|Lowering device|3000|9000|Q
+🧱|Grave shoring|4000|18000|L
+🪜|High lift for the wall niches|14000|60000|C
+🎭|Restoration lab, 3D printed|8000|65000|Q
+📹|Live stream for far relatives|6000|60000|S
+🖼️|Memorial screens|5000|45000|Q
+🎹|Digital organ|25000|110000|Q|c
+⚱️|Ash processor|4000|12000|L
+🌬️|Negative-pressure air system|25000|140000|L
+🚐|First-call van with cot|55000|95000|V
+🔋|Backup generator|22000|120000|P
+⛺|Graveside tents and seating|4000|35000|Q
+# hotel
+🛗|New lifts|125000|250000|Q|c
+❄️|Chiller of 300 tons|300000|800000|C|c
+🎛️|Building control system|180000|900000|C
+🔐|Electronic door locks|45000|220000|P
+♨️|Wall of combi ovens|18000|120000|O|c
+👨‍🍳|Custom cooking island|50000|250000|Q|c
+🥘|Blast chiller and banquet carts|14000|90000|O
+🍽️|Flight dishwasher|70000|240000|C
+🔋|One-megawatt generator|260000|380000|P|c
+☀️|Solar on the roof|165000|1100000|C|c
+⚡|Cogeneration plant|350000|1600000|C
+🪟|Triple-glazed windows|400000|2200000|Q
+📶|Fibre and Wi-Fi in every corner|90000|480000|Q
+📺|Screens and casting|120000|520000|Q
+🚰|Water treatment plant|30000|180000|L
+🚒|Sprinklers and fire panel|250000|1200000|L
+🤖|Cleaning robots|18000|130000|C
+🧳|Luggage lift and store|35000|160000|C
+📈|Room price software|24000|180000|S
+🧗|Facade cleaning rig|90000|420000|C
+# merid
+🔎|E-discovery platform|18000|120000|O|c
+📚|Law databases for all lawyers|62000|190000|O|c
+🗂️|Practice management software|12000|85000|C
+🤖|Contract-reading AI|30000|240000|O
+🖨️|High-speed scanner|8000|65000|C
+📖|Print and binding room|18000|140000|C
+⚖️|Mock courtroom with cameras|60000|350000|Q
+📽️|Trial presentation kit|9000|60000|Q
+⌨️|Real-time transcripts|6000|45000|O
+🛡️|Shielded meeting room|90000|550000|P
+🗄️|Own server room|45000|280000|P
+🔐|Cyber security desk|36000|260000|P
+🧪|Digital forensics lab|40000|300000|S
+📹|Video deposition suite|22000|120000|S
+🧯|Gas fire suppression|30000|150000|L
+🎧|Interpreter booths|14000|75000|S
+📱|Client portal|15000|110000|Q
+⏱️|Time and billing system|5000|48000|S
+📏|Rolling library shelves|18000|120000|T
+👥|Jury research software|20000|160000|Q
+# church
+🎹|New pipe organ|200000|1000000|N|c
+⚙️|Electric bell drive|12000|60000|C
+🔊|Speakers for the nave|18000|140000|Q
+📹|Cameras for live mass|8000|75000|S
+💡|Architectural lighting|35000|260000|N
+♨️|Heated stone floor|90000|480000|Q
+⚡|Lightning rods and fire alarm|28000|190000|L
+🎨|Fresco restoration|60000|700000|N
+💧|Humidity control|45000|280000|C
+♿|Lift and ramps|22000|150000|N
+🏗️|Working platform for the vaults|14000|65000|C
+🏺|Climate glass cases|9000|85000|P
+✨|Gilding of the high altar|40000|450000|N
+🔦|Laser cleaning of the stone|45000|160000|C
+🪵|New oak pews|40000|280000|Q
+💳|Card posts for giving|1500|18000|S
+🧱|Drainage and foundation pumps|55000|420000|C
+🧵|Vestment and silver workshop|15000|190000|Q
+☀️|Solar behind the parapet|60000|300000|C|c
+💾|Book scanner|9000|70000|L
+# monarch
+🎹|Concert grand, Steinway D|69500|235000|Q|c
+👨‍🍳|Chef's island, made to measure|150000|250000|Q|c
+🛗|Brass lifts, rebuilt|150000|400000|Q|c
+❄️|Silent air, room by room|400000|2400000|Q
+💎|Chandelier winches and restoration|25000|320000|Q
+🍴|Cutlery burnisher|9000|42000|C
+👔|Valet pressing room|18000|95000|S
+🚧|Folding ballroom walls|80000|450000|S
+💃|Sprung dance floor|70000|380000|Q
+🎭|Theatre lighting|60000|520000|S
+🎧|Conference interpreter booths|35000|210000|S
+🪟|Bulletproof glass for one floor|90000|1100000|P
+📡|Secure room for delegations|120000|700000|P
+🍷|Wine dispensing cabinets|17000|110000|S|c
+🌡️|Climate machine for the wine|28000|190000|Q
+🍫|Chocolate and sugar lab|45000|260000|S
+⬆️|Kitchen hoists to every floor|35000|170000|C
+⛲|Fountain pumps and lights|40000|600000|N
+💠|Marble grinding machines|14000|85000|C
+🚁|Helipad|350000|2500000|N
+# linea
+🌀|Spiral freezer|400000|2000000|O|c
+🥶|Blast freezing cells|90000|650000|O
+🏭|Ammonia plant|750000|4500000|C
+🤖|Automatic crane store|1000000|20000000|T|c
+🗄️|Moving racks|220000|1800000|T
+🚪|High-speed doors|8000|35000|C
+🧥|Heated suits for the crew|4000|45000|L
+🚜|Freezer forklifts|45000|180000|O
+💨|Frost-free air dryers|35000|240000|C
+🌡️|Temperature loggers|6000|70000|L
+🔋|One-megawatt generator|260000|380000|P|c
+🧱|New insulated panels|120000|900000|C
+🧪|CO₂ cooling cascade|600000|3200000|C
+🧬|Freezers at minus eighty|12000|160000|S
+♨️|Thawing room|60000|380000|S
+📦|Pallet wrapping robots|14000|110000|C
+🎧|Voice picking|40000|260000|O
+🔌|Battery for cheap night power|250000|1600000|C
+🚨|Gas alarm and scrubber|25000|160000|L
+🟥|Heated ground under the freezer|80000|520000|C
+# truffo
+👁️|Optical sorter|90000|380000|Q|c
+🫧|Ultrasonic washer|9000|65000|O
+❄️|Freeze dryer|30000|260000|S
+🗜️|High-pressure preserver|650000|3500000|S
+🧪|Aroma lab with chromatograph|45000|220000|Q
+🩻|X-ray belt for stones|45000|160000|L
+🫙|Nitrogen sealer|12000|95000|Q
+♨️|Pressure steriliser|35000|280000|L
+🏭|Jar filling line|40000|320000|O
+⚖️|Laboratory scales|3000|22000|C
+🔪|Shaving and slicing line|14000|90000|S
+🫒|Cold press|18000|140000|S
+🌡️|Tracked climate boxes|8000|60000|P
+🧬|Origin test by DNA|15000|120000|L
+🔖|Hologram seals against fakes|10000|70000|Q
+🛒|Order platform for chefs|15000|120000|S
+🥼|Clean room|80000|550000|L
+✈️|Air freight cool boxes|12000|75000|S
+🌳|Orchard of inoculated oaks|150000|1200000|O
+🚿|Hygiene lock with air shower|12000|60000|L
+# suite
+🌀|Tunnel washer|500000|1000000|O|c
+🔥|Sheet ironer with folder|130000|520000|O
+🗜️|Water extraction press|60000|280000|C
+💨|Pass-through dryers|45000|260000|C
+🏷️|Chips in every sheet|30000|280000|C
+🛤️|Overhead bag rail|120000|950000|O
+🤲|Automatic sheet feeder|85000|340000|C
+🧻|Towel folding machine|40000|150000|C
+♨️|Steam boiler|70000|420000|C
+💧|Water recycling plant|120000|780000|C
+🔁|Heat recovery|25000|160000|C
+🧪|Ozone disinfection|18000|110000|L
+🧴|Automatic soap dosing|8000|55000|C
+👁️|Stain camera|35000|210000|Q
+👕|Garment steam tunnel|60000|320000|O
+🪡|Repair and sewing room|12000|85000|C
+🧼|Shampoo filling line|28000|240000|S
+🛒|Cart washer and tipper|14000|90000|C
+🧯|Lint catcher and spark guard|12000|75000|L
+🤖|Robot that sorts the dirty wash|180000|900000|O
+# oliva
+🏗️|Reach stacker for containers|400000|900000|O|c
+🤖|Automatic crane store|1000000|20000000|T|c
+🔀|Cross-dock sorting belt|250000|3500000|O
+🚿|Truck wash|120000|450000|C
+⛽|Own fuel station|90000|600000|C
+🔌|Chargers for electric lorries|140000|1400000|C
+🔧|Workshop with pit and lift|80000|450000|C
+🛞|Tyre shop|14000|95000|C
+📡|Tracking and cameras in every cab|12000|140000|P
+🖥️|Transport software|40000|480000|O
+🛢️|Steel tanks for the oil|90000|800000|T
+🥫|Tin filling line|100000|500000|S
+🩻|Container scanner|1200000|5000000|P
+📦|Palletising robots|90000|420000|C
+🎮|Driving simulator|45000|280000|C
+🌉|Gantry crane|650000|2800000|O
+📐|Size and weight scanner|18000|95000|S
+🏋️|Lorry with its own crane|140000|360000|V
+☣️|Bunded chemical room|60000|380000|L
+🛌|Rest house for truckers|120000|700000|Q
+# formag
+🥣|Steel cheese vats|9000|150000|O|c
+♨️|Continuous pasteuriser|45000|380000|O
+🤖|Robot that turns the wheels|180000|650000|C
+🗜️|Pneumatic press|12000|140000|O
+🥛|Milk silos|45000|320000|T
+🌀|Cream separator|60000|420000|S
+⚙️|Homogeniser|35000|260000|Q
+🔪|Curd cutter and drain tables|15000|160000|O
+🫕|Curd stretching machine|40000|350000|O
+🔊|Ultrasonic cutter|55000|290000|C
+📦|Tray packing line|60000|340000|S
+🧼|Self-cleaning pipes|30000|260000|L
+🏭|Whey powder plant|900000|5000000|S
+🧪|Milk analyser|35000|180000|Q
+🚛|Milk tanker|160000|380000|V
+🩻|Scanner for hidden cracks|25000|210000|Q
+🪥|Rind brushing machine|18000|120000|C
+🌬️|Clean-air filters|28000|190000|L
+🔦|Laser that marks the rind|20000|95000|P
+🦾|Lifting arm for heavy wheels|9000|70000|C
+# notte
+🍾|Bottling line|100000|500000|O|c
+⚗️|Copper still|45000|480000|S
+🛢️|Blending tanks|25000|220000|S
+🫧|Keg washing and filling line|60000|420000|O
+🏷️|Label machine|14000|130000|C
+💡|Pick-by-light shelves|35000|260000|O
+🤖|Case picking robots|350000|3000000|O
+📜|Tax stamp applicator|8000|60000|L
+👁️|Bottle inspection camera|28000|180000|Q
+🧯|Explosion-proof spirit room|80000|520000|L
+🪜|Stair-climbing trolleys|2000|18000|C
+🚐|Tap cleaning van|35000|110000|S
+🪵|Cask hoist and racking|18000|140000|T
+🗺️|Route software|12000|120000|C
+♻️|Glass crusher|9000|65000|C
+🌡️|Walk-in keg cooler|18000|110000|T
+🚒|Foam sprinklers|60000|380000|L
+🔁|Returned empties sorter|35000|240000|C
+🍸|Bar equipment on loan|40000|350000|S
+🔬|Lab against fake bottles|30000|190000|Q
+# fedele
+🍾|Automatic bottling line|100000|500000|O|c
+🗜️|Pneumatic grape press|15000|120000|O|c
+👁️|Optical berry sorter|90000|250000|Q
+🍇|Destemmer and crusher|12000|95000|O
+🛢️|Cooled steel tanks|60000|650000|T
+❄️|Glycol cooling plant|25000|210000|C
+🚜|Harvesting machine|180000|520000|C
+🧫|Cross-flow filter|45000|220000|Q
+🪛|Corking machine|18000|140000|C
+🚿|Cask washer with steam|12000|75000|C
+🧪|Wine laboratory|35000|190000|Q
+🫧|Micro-oxygen system|9000|70000|Q
+🥚|Concrete eggs|6000|90000|Q
+🛰️|Weather stations and drones|14000|110000|O
+🌬️|Frost fans|45000|380000|P
+💧|Drip irrigation|60000|700000|O
+⚗️|Nitrogen generator|14000|85000|C
+🏷️|Foil and label machine|35000|260000|S
+🔄|Riddling machine|45000|190000|C
+🧂|Tartar removal unit|120000|450000|Q
+# anatra
+🏭|Evisceration line|180000|450000|O|c
+🥚|Hatching machines|18000|220000|O
+💨|Air chilling tunnel|120000|850000|Q
+🫧|Aerators in the water|4000|60000|O
+🧪|Water sensors|3000|35000|L
+🌾|Automatic feeders with silo|14000|140000|C
+🌡️|Climate house|90000|700000|O
+🪶|Feather washing and drying plant|60000|380000|S
+♨️|Steam scalding tank|14000|120000|O
+🔦|Egg candling machine|6000|75000|C
+😴|Gas stunning room|90000|520000|L
+🤖|Portion cutting robot|140000|650000|C
+🚜|Bedding spreader|12000|70000|C
+🌿|Reed bed water treatment|35000|380000|L
+💉|Vaccination station|8000|90000|L
+🚤|Weed cutting boat|45000|190000|C
+🥶|Shock freezer|45000|320000|S
+🧼|Crate washing line|25000|160000|L
+🕸️|Motor nets against hawks|12000|110000|P
+🌀|Drum filter that reuses the water|28000|210000|C
+# gallina
+📏|Egg grading machine|60000|650000|O
+🏗️|Aviary with levels|180000|1600000|O
+🐣|Industrial incubators|45000|480000|O
+🏭|Slaughter line, 5,000 an hour|280000|800000|O|c
+🛤️|Egg belts and lift|35000|280000|C
+💦|Misting and cooling pads|28000|240000|O
+🔬|In-egg sexing machine|450000|2800000|Q
+💩|Manure belt dryer|60000|480000|H
+🌾|Own feed mixing tower|120000|1100000|C
+🥣|Liquid egg line|90000|900000|S
+💉|Chick vaccination machine|14000|120000|L
+🤖|Robot that walks the barn|25000|180000|C
+🚜|Catching machine|140000|320000|C
+🦴|Deboning line|180000|1400000|S
+🖨️|Date printer for shells|9000|75000|L
+🌫️|Disinfection arch for trucks|12000|95000|L
+💡|Daylight LED system|12000|110000|O
+💧|Nipple drinkers|8000|70000|C
+🔥|Farm incinerator|9000|60000|L
+🩻|X-ray for bone splinters|45000|160000|L
+# capra
+❄️|Cooling tank|14000|110000|T
+📡|Collar sensors|9000|85000|O
+🍼|Automatic kid feeder|12000|65000|C
+🚛|Small milk tanker|90000|240000|V
+🦶|Hoof trimming crate|3000|22000|C
+✂️|Electric shearing stands|2500|18000|C
+🧶|Fleece washing and baling plant|45000|420000|S
+🛰️|Virtual fences|14000|140000|C
+🚁|Drone over the hill|8000|55000|P
+♨️|Batch pasteuriser|14000|95000|L
+🏭|Milk powder tower|350000|2200000|S
+🤖|Feed pushing robot|22000|60000|C
+🥣|Feed mixer wagon|28000|140000|O
+🧹|Manure scraper|18000|95000|C
+☀️|Solar water pump|6000|60000|C
+🔊|Ultrasound scanner|5000|38000|O
+🧬|Breeding lab|12000|130000|O
+🚐|Mobile slaughter unit|180000|480000|S
+🛢️|Tanning drums|35000|380000|S
+🏍️|All-terrain vehicles|22000|95000|V
+# porco
+⚡|Biogas plant|460000|2700000|C|c
+🥣|Liquid feeding system|90000|850000|C
+♨️|Heated farrowing pens|60000|520000|O
+📡|Electronic sow feeders|45000|320000|O
+🌬️|Air scrubbers|80000|650000|H
+🌀|Slurry separator|28000|180000|L
+⚖️|Weighing and sorting gate|14000|85000|C
+🚿|Scalding and dehairing machine|70000|480000|O
+🤖|Carcass splitting robot|350000|1400000|O
+❄️|Rapid chilling tunnel|180000|1200000|Q
+🏷️|Chips that follow each animal|12000|110000|L
+📷|Carcass grading camera|45000|260000|Q
+🚛|Three-deck livestock lorry|220000|480000|V
+🌫️|Disinfection gate for trucks|14000|110000|L
+🏭|Rendering plant|650000|4500000|S
+🎙️|Cough microphones|6000|65000|O
+💊|Medicine doser in the water|8000|70000|L
+🌽|Grain silos and dryer|90000|900000|C
+🧬|Boar station and lab|45000|260000|S
+🤖|Washing robot|28000|75000|C
+# terra
+🔩|Hydraulic squeeze chute|16000|55000|C|c
+🚚|Mixer trucks|140000|320000|O
+🌽|Steam-flaking mill|450000|3200000|O
+⚖️|Truck scale|90000|150000|L|c
+⚡|Biogas plant|1200000|4500000|C|c
+📡|Satellite ear tags|12000|180000|P
+🚁|Thermal drones|8000|65000|P
+💦|Pivot irrigation|85000|900000|O
+🚛|Livestock trailers|90000|260000|V
+🪝|Hide puller|60000|340000|O
+❄️|Carcass chilling hall|450000|3800000|Q
+📷|Marbling camera|55000|280000|Q
+🧬|Embryo lab|90000|750000|S
+🚿|Dip and spray race|14000|95000|L
+🚜|Tractor and hay baler|180000|620000|C
+🚁|Ranch helicopter|380000|2600000|V
+🛢️|Water pipeline and tanks|60000|800000|O
+💧|Water trucks against the dust|90000|210000|L
+🩺|Veterinary hospital barn|120000|650000|O
+🔨|Auction ring with screens|75000|480000|S
+# estate
+🛗|New lifts|125000|250000|Q|c
+♨️|Heat pumps|14000|380000|C
+☀️|Solar and battery|60000|600000|C|c
+🔐|Smart locks|8000|90000|P
+🔥|Central boiler plant|35000|320000|C
+🚐|Repair vans with tools|45000|180000|V
+🧗|Facade platform|25000|160000|C
+🧤|Insulation blowing machine|14000|120000|C
+🪜|Roofing hoist and tools|12000|95000|C
+🚒|Sprinklers|45000|480000|L
+🔌|Car chargers|8000|160000|S
+🚰|Water meter for every flat|8000|140000|C
+📦|Parcel lockers|6000|45000|Q
+🖥️|Rent and repair software|6000|120000|C
+💧|Leak sensors|4000|55000|C
+🪠|Pipe relining rig|38000|210000|C
+🌳|Garden machines|9000|75000|C
+🏊|Pool plant room|18000|190000|Q
+📷|3D tour camera|4000|28000|S
+🧱|Earthquake bracing|90000|1600000|L
+# proj
+🏗️|Tower crane|500000|3000000|O|c
+🕳️|Tunnel boring machine|20000000|76000000|O|c
+🚚|Concrete pump truck|90000|400000|O|c
+🚜|Excavators|100000|500000|O|c
+🏭|Concrete mixing plant|350000|2800000|C
+🔩|Piling rig|650000|2400000|O
+🛗|Site hoist|120000|650000|O
+🧱|Formwork system|180000|2200000|C
+🛰️|Survey drones and laser scanner|35000|160000|C
+💻|3D building model software|40000|450000|C
+🛣️|Asphalt paver|280000|850000|S
+🚧|Grader and rollers|180000|700000|O
+🏠|Factory for ready-made rooms|3000000|35000000|S
+🤖|Welding robots|120000|900000|C
+⚙️|Steel bending machine|45000|380000|C
+🔋|One-megawatt site generator|260000|380000|P|c
+🪨|Stone crushing plant|400000|2600000|C
+🏋️|Crawler crane|1800000|14000000|O
+⛺|Camp for the workers|150000|1900000|C
+🦺|Safety school and gear|25000|260000|L
+# silk
+🔊|Quiet sound, zone by zone|18000|140000|Q
+🧱|Acoustic walls|22000|160000|P
+🧊|Clear-ice machine|6000|45000|Q
+🥶|Cooled back bar|9000|60000|S
+🍷|Dispensing cabinets for fine wine|17000|70000|S|c
+🌸|Scented air system|8000|75000|Q
+💨|Smoke extraction|35000|190000|L
+⚗️|Cocktail laboratory|14000|85000|S
+📏|Pour control|9000|65000|C
+📱|Reservation software|6000|55000|S
+💳|Card tills at the table|7000|48000|S
+🎭|Rising stage|45000|260000|S
+💡|Moving heads and haze|12000|95000|Q
+🚪|Walk-in humidor|14000|120000|S
+💄|Artists' dressing room|15000|90000|Q
+🍽️|Kitchen for small plates|28000|160000|S
+🚒|Fire curtains and sprinklers|40000|260000|L
+🪟|Glass that turns milky|12000|95000|P
+🫧|Glass washing machine|6000|32000|C
+🪪|Passport and ID scanner|3000|24000|L
+# club
+🎛️|DJ decks and mixer|7600|45000|S|c
+🌫️|CO₂ jets|5000|48000|Q
+🔦|Laser show|14000|180000|S
+🌌|Moving ceiling|120000|1400000|S
+👥|Crowd counting cameras|8000|70000|L
+🧱|Sound insulation|90000|650000|H
+💨|Fresh air plant|80000|520000|L
+🍺|Automatic pouring system|45000|320000|C
+🛢️|Keg cellar with python lines|18000|120000|C
+⌚|Pay by wristband|14000|130000|S
+🩻|Body scanner at the entrance|12000|140000|P
+🪪|Passport and ID scanner|3000|24000|L
+🧥|Coat carousel|14000|85000|C
+🎊|Confetti and snow machines|6000|70000|Q
+🎪|Flying rig for acrobats|35000|260000|S
+⛑️|First-aid room|8000|55000|L
+⬆️|Stage lifts|90000|750000|S
+🔋|Backup generator|65000|380000|P|c
+🫧|Glass washing line|12000|70000|C
+📹|Broadcast cameras|28000|240000|N
+# sound
+🎛️|Large mixing console|87000|245000|Q|c
+🔈|Main monitors in the wall|14000|160000|Q
+🧰|Rack of compressors and EQs|18000|190000|Q
+📼|Two-inch tape machine|12000|55000|Q
+🔁|Converters and master clock|9000|65000|Q
+🌐|Surround mixing room|45000|380000|S
+💻|Plug-ins and licences|4000|38000|O
+🎹|Synthesizer wall|15000|150000|Q
+🥁|Drum kits and cymbals|8000|70000|Q
+🎸|Guitars and tube amps|10000|95000|Q
+🌊|Echo chamber and plates|8000|75000|Q
+🎧|Headphone mix for each player|5000|42000|O
+⚡|Clean power|12000|85000|Q
+🌬️|Silent air conditioning|28000|190000|Q
+🔌|Patchbay and new cabling|9000|60000|O
+🚛|Mobile recording truck|180000|1600000|S
+💾|Session storage with backup|8000|75000|P
+🔧|Repair bench and technician|7000|50000|C
+🎥|Cameras for session videos|18000|140000|S
+🪘|Percussion of five continents|9000|80000|Q
+# atel
+🧠|AI lab with eight GPUs|300000|500000|S|c
+🔋|Battery backup hall|60000|750000|P
+⚡|One-megawatt generator|260000|380000|P|c
+🌐|Own fibre ring|45000|900000|Q
+💾|Storage array|80000|1200000|T
+🛰️|Relay boxes in forty cities|120000|2400000|Q
+🧯|Gas fire suppression|45000|280000|L
+🔀|Core switches|60000|850000|O
+🛡️|Shield against attacks|36000|480000|P
+🎚️|Encoding farm|40000|260000|O
+🎛️|Broadcast desks|8000|60000|Q
+✂️|Editing suites|18000|140000|O
+🎯|Recommendation engine|150000|3000000|S
+🧾|Royalty accounting system|25000|280000|L
+🚐|Live broadcast van|140000|900000|S
+🖥️|Control room|35000|320000|C
+🔎|Song fingerprint system|60000|650000|L
+🔒|Raised floor and locked cages|45000|380000|P
+💬|Subtitles and translation AI|20000|190000|S
+🏙️|Twin site in a second city|400000|6000000|P
+# talent
+🎥|Cinema camera, Alexa 35|54600|67800|Q|c
+🌆|LED volume stage|350000|6000000|S
+🕺|Motion capture studio|45000|480000|S
+📸|Flash and backdrop studio|9000|85000|S
+🗃️|Casting database|8000|95000|O
+📼|Self-tape booths|4000|38000|O
+🎙️|Voice analysis lab|6000|55000|Q
+🔊|Rehearsal sound rig|8000|65000|O
+💄|Make-up and hair room|9000|80000|Q
+👗|Wardrobe store|14000|120000|S
+📊|Fan data platform|12000|150000|S
+🏋️|Gym and physiotherapy room|18000|140000|Q
+🗒️|Teleprompters and press room|3000|28000|Q
+🚚|Folding stage on a truck|90000|480000|V
+💡|Stage light rig|12000|130000|Q
+✂️|Edit suites for showreels|12000|90000|S
+🗣️|Accent and language lab|5000|45000|Q
+🖋️|Contract software|3000|36000|L
+🧍|3D body scanner|25000|210000|S
+🎧|In-ear monitors|3000|45000|Q
+# saints
+🧵|Six-head embroidery machine|14000|78000|S|c
+✂️|Automatic fabric cutter|35000|260000|O
+🪡|Industrial sewing line|12000|150000|O
+💻|3D pattern software|4000|40000|C
+🫧|Stone-wash machines|18000|190000|Q
+🎨|Dye kettles|14000|160000|Q
+🔦|Denim laser|28000|240000|S
+♨️|Heat presses|1500|18000|O
+📏|Body size scanner|12000|95000|S
+🏷️|Chips in every label|8000|75000|P
+🪞|Smart fitting mirrors|6000|60000|S
+📷|Turntable photo studio|5000|55000|S
+🛡️|Web shop with bot shield|6000|90000|S
+🔬|Sneaker authentication lab|9000|80000|Q
+📦|Parcel packing machine|14000|140000|C
+🛤️|Moving garment rail|18000|130000|C
+🧶|Label weaving loom|22000|170000|C
+🧥|Quilting and down filling machine|16000|120000|S
+💨|Steam finishing tunnel|14000|95000|Q
+🪟|Ram-proof shop window|9000|75000|P
