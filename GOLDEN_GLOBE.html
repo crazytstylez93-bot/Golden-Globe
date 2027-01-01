@@ -1996,7 +1996,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 "use strict";
 const TAB312=window.LINK312||null,HEAD312=[...document.head.querySelectorAll("style")],BODY312=TAB312?TAB312.b:[...document.body.children].filter(e=>e.tagName!=="SCRIPT").map(e=>e.outerHTML).join("");
-const BUILD_ID = "v381 (2027-01-01)";
+const BUILD_ID = "v384 (2027-01-01)";
 
 const PRODUCTS = [
 	{id:"coke", n:"Cocaine", unit:"g", tiers:[[24000,90000,90],[36000,140000,140],[52000,200000,200],[78000,300000,300,"Fishscale"]]},
@@ -65127,7 +65127,7 @@ function still384(f){return function(){if(!G||MAPWIN||IN384)return f.apply(this,
 closeLine=still384(closeLine);v9Unassign=still384(v9Unassign);v10Sell=still384(v10Sell);v10Unseat=still384(v10Unseat);freeDrv37=still384(freeDrv37);runFree122=still384(runFree122);seatOut223=still384(seatOut223);break223=still384(break223);streetWeek43=still384(streetWeek43);freeBag37=still384(freeBag37);
 {const _p=pull129;pull129=function(){PULL384++;try{return _p.apply(this,arguments);}finally{PULL384--;}};}
 {const _j=still384(jDaily27);jDaily27=function(day){const V=G.v27;V.jobs.filter(j=>G.t>=j.t1).forEach(j=>{const L=(j.team||[]).filter(n=>!AWAY384.test(crewStatus(n)));if(L.length)j.team=L;else{V.jobs=V.jobs.filter(x=>x!==j);j.st="fail";j.end=Math.floor(G.t);V.log.push({d:Math.floor(G.t),x:`${JK27[j.k].ic} ${JK27[j.k].n}: failed — nobody of the team was left`});if(j.src)RW27.rel(j.src,-3);}});return _j.apply(this,arguments);};}
-{const _a=addLev42;addLev42=function(n,tg,w,q,txt,by){const b=W2.bribes.find(x=>x.n===n);if(!b||!G.v41)return _a.apply(this,arguments);const k=k41(b),L=G.v41.mat[k]=G.v41.mat[k]||[],f={id:"m"+(++G.v42.seq),tg,s:"lev",w,q,txt,t:Math.floor(G.t),by:by||""};L.push(f);if(L.length>24)L.splice(0,L.length-24);G.v41.kn=G.v41.kn||{};G.v41.kn[k]=1;return f;};}
+{const _a=addLev42;addLev42=function(n,tg,w,q,txt,by){const b=bOf42(n);if(!b||!G.v41)return _a.apply(this,arguments);const k=k41(b),L=G.v41.mat[k]=G.v41.mat[k]||[],f={id:"m"+(++G.v42.seq),tg,s:"lev",w,q,txt,t:Math.floor(G.t),by:by||""};L.push(f);if(L.length>24)L.splice(0,L.length-24);G.v41.kn=G.v41.kn||{};G.v41.kn[k]=1;return f;};}
 function mat384(){const V=v384Fix(),Q=G.v42&&G.v42.lev,M=G.v41&&G.v41.mat;if(V.m||!Q||!M)return;V.m=1;const I=new Map();W2.bribes.forEach(b=>{if(!I.has(b.n))I.set(b.n,b);});Object.keys(Q).forEach(n=>{const b=I.get(n);if(!b)return;const k=k41(b),L=M[k]=M[k]||[];Q[n].filter(f=>!f.used&&!L.some(x=>x.id===f.id)).forEach(f=>L.push(Object.assign({s:"lev"},f)));delete Q[n];});}
 resolveMission=by384(resolveMission,"cuts","loot384");
 {const _r=still384(resolveMission);resolveMission=function(m){if(!G||MAPWIN||!m||m.act==="connect")return _r.apply(this,arguments);

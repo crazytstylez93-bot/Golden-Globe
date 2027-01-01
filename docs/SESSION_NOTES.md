@@ -4708,3 +4708,5 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Checked:** in code, with robots that click every button and compare button, deal sheet, purse and book, with real clicks, and with 120 to 140 days, old file against new: the same money to the dollar.
 
 **My questions to him:** `docs/OPEN_POINTS.md` › v384.
+
+**Tested:** `v384` 21 of 21 at 1440 and 1294; `dup` 0, `reach` only the kept names; `tabs2 old mw28 v312 clickall link30 lag97 how107 text119`; an old save. **The big test was stopped on his word** ("I didn't ask for a big test") after 112 of 626 runs: 4 complained, none a fault in the game: `v46b` looked for a finding in the old place, `v125` and `v132` did not know the musician (v383), `v89` (speed) passes alone. Three brought in line, run again, green. **Not tested:** the rest of the big test, `audit30`, the large bank loan (Legal reputation 400).

@@ -19,7 +19,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**The check of everything is done (v384, Session 153).** **Another chat changes the look of this file: start from the newest `main`.**
+**The check of everything is done (v384, Session 153); the big test was stopped on his word after 112 of 626 runs, `audit30` did not run.** **Another chat changes the look of this file: start from the newest `main`.**
 0b. **Who gets which seat:** he fills every seat himself (30 December 2026).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
 1. **All gang portraits and pop-up pictures are in** (v321). Prompts are ready for **the parish families** (`docs/parish_prompts/`, start with `00_START_HERE.md`): 168 people in Los Angeles (all in, v371), 3,438 elsewhere (356 are in, to number 524; next Houston, 525). All pools are full.
