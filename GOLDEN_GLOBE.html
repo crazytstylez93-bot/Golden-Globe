@@ -5584,8 +5584,8 @@ function v9Hire(id){
 	const c=v9Pool().find(x=>x.id===id), S=c&&RSRC.find(s=>s.id===c.src); if(!c||!S) return;
 	if((G.hired||{})[id]){toast("Already hired.");return;}
 	const lk=S.lock(); if(lk){toast("Locked: "+lk);return;}
-	if(clean()+G.dirty<c.fee){toast("Not enough money: "+money(c.fee)+" needed.");return;}
-	let x=Math.min(c.fee,G.dirty);G.dirty-=x;payClean(c.fee-x);
+	const fee=CUT379?0:c.fee;if(clean()+G.dirty<fee){toast("Not enough money: "+money(fee)+" needed.");return;}
+	let x=Math.min(fee,G.dirty);G.dirty-=x;payClean(fee-x);
 	G.hired=G.hired||{}; G.hired[id]=1; G.recruits=G.recruits||{};
 	const arrive=Math.floor(G.t)+S.arrive;
 	G.recruits[c.n]={src:c.src,st:c.st,roles:c.roles,loy:c.loy,wage:c.wage,day:Math.floor(G.t),arrive,home:c.home,gang:c.gang,cont:c.cont,plant:c.plant?Math.floor(G.t)+10+Math.floor(frac(G.seed,"plant",c.n)*20):0};
@@ -26290,7 +26290,7 @@ function costs92(T,p){const Z=V92.sz[T.s],rows=[pay311(p,"🧰","A place to plan
 	if(p){const n=riders92(p),aw=T.away?1.3:1,X=trv92(T,p);for(let k=0;k<p.intel;k++)rows.push(["🔍","Intel: "+intelL92(T)[k][0],Math.round(Z.intelC*(1+.15*k)),0,1]);
 		jobsL92(T).slice(0,seen92(T,p)).forEach((J,i)=>{if(p.jobs[i])rows.push(["❔",J[0],Z.jobC,1]);});
 		veh376(p).forEach(V=>{const c=(p.veh||{})[V[0]]||0;if(c&&V.q)rows.push([V[1],V[2]+(c>1?" × "+c:"")+(V.q==="m"?" · hired":" · ours"),V[5]*c,1]);else if(c)rows.push(pay311(p,V[1],V[2]+" × "+c+(V[9]?" (bought for the job)":T.away?" (rented there)":" (stolen)"),c,V[5]*aw,T.away?"":"v:"+V[0]));});{const A=AFT92.find(a=>a[0]===(p.aft||"leave"));if(A&&A[4]){const na=na376(p);if(na)rows.push([A[1],"After the job: "+A[2].toLowerCase()+" × "+na,A[4]*na,1]);}}
-		const nd=(p.vd||[]).filter(Boolean).length;if(nd)rows.push(["🧑‍✈️","The drivers' night × "+nd,V92.night[T.s]*nd,1]);
+		const nd=(p.vd||[]).filter(Boolean).length;if(nd&&!share379(T))rows.push(["🧑‍✈️","The drivers' night × "+nd,V92.night[T.s]*nd,1]);
 		{const G_=gear92(T,p);rows.push(["🧰","The gear: "+G_.map(g=>g.o[2].toLowerCase()).join(", "),Math.round(G_.reduce((s,g)=>s+(own311(p,"g:"+g.o[0])?0:g.o[3]),0)*(T.away&&p.ship==="local"?1.6:1)),1]);}
 		{const wc=wCost92(p);if(wc)rows.push(pay311(p,wpn92(p)==="stun"?"⚡":"🔫","Weapons: "+wName92(p)+" × "+p.rl.length,p.rl.length,wc,wk311(p)));}cOn92(T,p).forEach(c=>{if(c.c)rows.push([CK92[c.k][0],c.n,c.c,1]);});
 		DIS92.forEach(D=>{if(p.dis[D[0]])rows.push(pay311(p,D[1],D[2]+" × "+n,n,u311(D[3],q311(p,"d:"+D[0])),"d:"+D[0]));});
@@ -27236,7 +27236,7 @@ TILE26["missions|Raids"]=()=>{const V=G.v92||{pl:[]},R=(V.pl||[]).filter(isR94),
 {const _t=tiles26;tiles26=function(t,m,cur){let h=_t.apply(this,arguments);if(h&&t==="missions"){h=h.split("<b>Now</b>").join("<b>Contracts</b>").split("<b>Board</b>").join("<b>Contracts</b>");}return h;};}
 {const _mg=manage;manage=function(tab,sub){if(tab==="missions"&&(sub==="Board"||sub==="Raid"))sub="Raids";if(tab==="missions"&&sub==="Contracts")sub="Now";return _mg.call(this,tab,sub);};}
 TUTOR["missions|Raids"]="Raids hit the gangs, the cartels and the motor clubs where they keep their money: trap houses, count houses, fronts, clubhouses, labs, warehouses, bosses' houses, compounds — in LA, in the US cities and abroad.\nLEFT the targets: the kinds stacked, LA / USA / abroad and gangs / clubs / cartels on top; click a column head to sort by payout or chance. MIDDLE the target and what we already know (a scouted spot, our gang intel, rats inside, earlier raids give intel steps at once). PLAN opens the plan window: the crew, the ?? jobs, the cars, the gear, weapons and clothes, the escape, 🤝 ALLIES (allied gangs for a cut, our own sets) and 🎨 FRAME (dress as another gang, with their materials collected first). ⚡ FILL THE REST fills what is empty.\nIf it goes wrong the cops come (the chase) or their own men do — less after every raid on them. Afterwards they roll THEY KNOW.\nTip: raid the same gang twice and their chase gets weaker; frame their worst enemy and they fight each other.";
-TUTOR["missions|Heists"]="LEFT the targets in one table, every size together: the kinds stacked, LA / USA / abroad on top; click a column head to sort by payout or chance. MIDDLE the target card and PLAN. The plan window: the board (crew above, ?? jobs below, the tabs for cards, rides, job vehicles, gear, weapons, clothes, escape, after the job, travel), the steps on top (✔ ready, ◐ half, ✖ missing; click one to jump there), ⚡ FILL THE REST, and the bill by group on the right. ◀ BACK returns to the page. RIGHT our jobs: on the board, and done.";
+TUTOR["missions|Heists"]="LEFT the targets in one table, every size together: the kinds stacked, LA / USA / abroad on top; click a column head to sort by payout or chance. MIDDLE the target card and PLAN. The plan window: the board (crew above, ?? jobs below, the tabs for cards, rides, job vehicles, gear, weapons, clothes, escape, after the job, travel), the steps on top (✔ ready, ◐ half, ✖ missing; click one to jump there), ⚡ FILL THE REST, and the bill by group on the right. ◀ BACK returns to the page. RIGHT our jobs: on the board, and done.\nWho goes along shares in the haul, so nobody asks a hiring fee.";
 TUTOR["missions|Jobs"]="Jobs: 🗡️ Raids on the gangs, cartels and motor clubs; 💎 Heists on banks, casinos, vaults and the rest; 📜 Contracts — the old board: offers, envelopes and contracts, the teams on the way.";
 {const _n=newState;newState=function(){const S=_n.apply(this,arguments);try{S.v94={hit:{},mat:{},gi:{},bl:[],done:[],seq:0,log:[]};}catch(e){}return S;};}
 {const _u=upgrade;upgrade=function(){const r=_u.apply(this,arguments);try{v94Fix();}catch(e){}return r;};}
@@ -27596,12 +27596,12 @@ function pick98(S,kind,x){let n=x.n;if(kind==="rec"){if(!hire98(x))return;}else 
 	if(crewStatus(n)!=="idle"&&!(G.crewState[n]&&G.crewState[n].st==="on the way")){toast(short22(n)+" is busy: "+crewStatus(n)+".");return;}
 	if(!S.after)$("#modal").classList.remove("on");const ok=put98(S,n);if(ok){toast("🪑 "+short22(n)+" — "+String(S.title).replace(/<[^>]+>/g,"")+".");try{celebrate("SEATED");}catch(e){}}
 	try{renderAll();}catch(e){}if(S.after){try{S.after(n);}catch(e){console.warn("v98",e);$("#modal").classList.remove("on");}}}
-function row98(x,kind,i){const tag={g:"🟢",o:"🟠",r:"🔴"}[x.c]||"⚪",fee=kind==="rec"?` · ${money(x.c.fee||0)} fee · ${money(x.c.wage||0)}/mo`:"",
+function row98(x,kind,i){const tag={g:"🟢",o:"🟠",r:"🔴"}[x.c]||"⚪",fee=kind==="rec"?` · ${cutS379(CUR100)?"a share of the haul":money(x.c.fee||0)+" fee"} · ${money(x.c.wage||0)}/mo`:"",
 	extra=kind==="con"?`<span class="wn98" data-tip="How much ${esc(short22(x.n))} wants a seat with us: ambition ${x.am}/5 and what ${esc(short22(x.n))} thinks of Luis.">want ${x.want}</span>`:"";
 	return `<div class="r98 ${x.c||""}"><span class="tg98">${tag}</span>${pic307(x.n)}<span class="nm98"><b class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</b><small>${esc(kind==="rec"?(RSRC.find(s=>s.id===x.c.src)||{n:x.c.src}).n+fee:x.why)}</small></span>
 		<span class="ft98" data-tip="How well ${esc(short22(x.n))} fits this seat, 10–100, from the skills it needs"><i style="transform:scaleX(${(x.fit/100).toFixed(2)})"></i><b>${x.fit}</b></span><span class="sk98">${esc(top98(x.n,(G.ui.s98||{}).role))}</span>
 		<span class="ly98" data-tip="Loyalty (crew) or opinion of Luis (others)">⚜️ ${x.loy}</span>${extra}
-		${kind==="rec"?`<button class="btn62" data-rf98="${esc(x.c.id)}" data-tip="Another face for this place: the next best recruit">🔄</button>`:""}<button class="btn62 ${x.c==="r"?"r no282":"g"}" data-pk98="${kind}|${i}">${x.c==="r"?"WON'T":kind==="rec"?"HIRE · PICK":"PICK"}</button></div>`;}
+		${kind==="rec"?`<button class="btn62" data-rf98="${esc(x.c.id)}" data-tip="Another face for this place: the next best recruit">🔄</button>`:""}<button class="btn62 ${x.c==="r"?"r no282":"g"}" data-pk98="${kind}|${i}">${x.c==="r"?"WON'T":kind==="rec"&&!cutS379(CUR100)?"HIRE · PICK":"PICK"}</button></div>`;}
 function seat98(S,tab){G.ui.s98=Object.assign({t:"all",q:"",f:"all",skip:[]},(G.ui.s98&&G.ui.s98.id===S.id)?G.ui.s98:{},{id:S.id,role:S.role});const U=G.ui.s98;if(tab)U.t=tab;S.role=S.role||"any";
 	const L={fam:famL98(S),crew:crewL98(S),rec:recL98(S),con:conL98(S)};L.all=all107(L,S);if(S.mu288)L.mus=cands288(S);try{split130(L);}catch(e){L.fr=[];}/* v130: friends of the family */let rows=L[U.t]||[];const q=norm98(U.q);if(q)rows=rows.filter(x=>norm98(x.n).includes(q));
 	if(U.t==="con"&&U.f!=="all")rows=rows.filter(x=>U.f==="fr"?x.loy>=40:U.f==="am"?x.am>=3:U.f==="fit"?x.fit>=60:true);
@@ -27749,7 +27749,7 @@ function gen99(r,o){const V=v99Fix(),F=FOCBY99[o.f]||FOCBY99.any,q=o.q||0;
 {const _t=skText32;skText32=function(n,W_){const s=_t.apply(this,arguments);try{const t=tx99(n);return t?s+" "+t:s;}catch(e){return s;}};}
 function tx99(n){if(typeof G==="undefined"||!G||!G.v99)return "";const V=G.v99;if(V.tx[n])return V.tx[n];const c=V.ls.find(x=>x.n===n)||V.pz.find(x=>x.n===n);return c?c.tx||"":"";}
 function unSk99(n){for(const k of [...SKC32.keys()])if(k.startsWith(n+"|"))SKC32.delete(k);}
-function hire99(c,o){o=o||{};const V=v99Fix(),day=Math.floor(G.t),fee=o.free?0:(o.fee!=null?o.fee:c.fee);
+function hire99(c,o){o=o||{};const V=v99Fix(),day=Math.floor(G.t),fee=o.free||CUT379?0:(o.fee!=null?o.fee:c.fee);
 	if(MAPWIN){toast("Recruit from the main window.");return false;}
 	if(G.crew.includes(c.n)){toast(short22(c.n)+" is already with us.");return false;}
 	if(fee>0&&clean()+G.dirty<fee){toast("Not enough money: "+money(fee)+" needed.");return false;}
@@ -34379,7 +34379,7 @@ const HD131=`<div class="hd131"><span></span><span></span><span>Name</span><span
 		const hl=P&&P.querySelector(".hh131 .hd131:last-child span:last-child");if(hl&&!hl.firstChild)hl.innerHTML=ii("Every row reads the same way: the name, the age and origin, the job today, how well the person fits this seat (10–100 from the skills the seat needs; a gold bar ★ means it is the person's own trade: +"+V131.trade+"), the best skills, the loyalty. ✈️ in the corner: the person lives abroad — the trip costs "+money(V131.fly)+" inside a continent and "+money(V131.sea)+" across an ocean, shown before you confirm. 🍷 after a name: a friend of the family.");}catch(e){}return r;};}
 {const _q=put98;put98=function(S,n){const ok=_q.apply(this,arguments);if(ok)PUT131=n;return ok;};}
 {const _p=pick98;pick98=function(S,kind,x){let f=null;try{f=x&&x.n?fly131(x.n,S):null;}catch(e){}
-	if(f){const fee=kind==="rec"&&x.c?(x.c.fee||0):0;if(clean()+G.dirty<f.cost+fee){toast("✈️ Not enough money to bring "+short22(x.n)+" over from "+f.city+": "+money(f.cost+fee)+".");return;}}
+	if(f){const fee=kind==="rec"&&x.c&&!cutS379(S)?(x.c.fee||0):0;if(clean()+G.dirty<f.cost+fee){toast("✈️ Not enough money to bring "+short22(x.n)+" over from "+f.city+": "+money(f.cost+fee)+".");return;}}
 	PUT131=null;const r=_p.apply(this,arguments);try{if(f&&PUT131===x.n){payAny(f.cost);try{book14("rec99",f.cost);}catch(e){}const V=v131Fix();V.here[x.n]=f.to;V.log.push([Math.floor(G.t),x.n,f.city,f.to,f.cost]);if(V.log.length>60)V.log.splice(0,V.log.length-60);
 		toast("✈️ "+short22(x.n)+" flew in from "+f.city+" — "+money(f.cost)+".");try{renderAll();}catch(e){}}}catch(e){}return r;};}
 DEAL72.push(["#modal [data-fly131]",b=>{const n=b.dataset.fly131,S=CUR131,f=S&&n?fly131(n,S):null;if(!f)return null;const c=rec131(n),fee=c&&/HIRE/.test(b.textContent||"")?(c.fee||0):0;let job="";try{const R=rg118(n);job=R?jobOf118(R)||"":"";}catch(e){}
@@ -64472,6 +64472,10 @@ function move378(o){const X=o&&o.v35;if(!X||!X.hd)return o;const b=(X.br||{}).si
 	return o;}
 {const _u=upgrade;upgrade=function(o){if(o&&typeof o==="object"&&!(o.v378&&o.v378.mig)){try{move378(o);}catch(e){console.warn("v378",e);}o.v378={mig:1};}return _u.apply(this,arguments);};}
 {const _n=newState;newState=function(){const o=_n.apply(this,arguments);o.v378={mig:1};return o;};}
+let CUT379=0;
+function share379(T){return !!T&&(T.loot||[]).some(x=>x.k!=="x");}
+function cutS379(S){return !!S&&/^pk99:(cr|jb|vd)\|/.test(S.id||"")&&!!LAST94&&share379(HSBY92[LAST94]);}
+{const _p=pick98;pick98=function(S,kind,x){CUT379=kind==="rec"&&cutS379(S)?1:0;try{return _p.apply(this,arguments);}finally{CUT379=0;}};}
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{

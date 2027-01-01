@@ -32,7 +32,7 @@ console.log(JSON.stringify(r));ok(r.w>0&&r.p1<r.p0,"findings stack and lower the
 const BID=await p.evaluate(()=>{const b=W2.bribes.filter(x=>matW41(x)>0).sort((a,c)=>matW41(c)-matW41(a))[0];return b.id;});
 /* 5. the blackmail popup: four choices with % */
 r=await p.evaluate(id=>{bmPop41(id);const m=$("#modal");return {on:m.classList.contains("on"),ch:m.querySelectorAll(".cc41").length,pct:[...m.querySelectorAll(".cc41 em")].map(e=>e.textContent),mf:m.querySelectorAll(".lv42 .lc42").length};},BID);
-console.log(JSON.stringify(r));ok(r.on&&r.ch===4&&r.mf>0,"blackmail popup: four choices and the material to pick (v42)");await p.evaluate(()=>{$$('.stamp').forEach(s=>s.style.display='none');});await p.waitForTimeout(600);await p.screenshot({path:'shots/v41_blackmail.png'});
+console.log(JSON.stringify(r));ok(r.on&&r.ch===8&&r.mf>0,"blackmail popup: eight choices and the material to pick (v42)");await p.evaluate(()=>{$$('.stamp').forEach(s=>s.style.display='none');});await p.waitForTimeout(600);await p.screenshot({path:'shots/v41_blackmail.png'});
 /* Session 113: the chance of a blackmail is held — the check is what a landed envelope does */
 r=await p.evaluate(id=>{const b=bb41(id);let tries=0;const _cb=chB41;chB41=()=>95;try{while(!onPay(id)&&tries<8){G.v34.cd["b"+id]=0;G.v41.cd["n"+id]=0;if(!matW41(b)){(G.v41.mat[k41(b)]=G.v41.mat[k41(b)]||[]).push({w:6,s:"bug",q:4,txt:"test",t:G.t});}SEL42={n:b.n,ids:lev42(b.n).map(f=>f.id)};G.t+=1;bmGo41(id,"env");tries++;}}finally{chB41=_cb;}
 	$("#modal").classList.remove("on");return {pay:onPay(id),bm:!!G.v34.bm[id],tries,price:bprice(b),full:_bp34(b)};},BID);

@@ -14,8 +14,8 @@ const size=f=>{const b=fs.readFileSync(f);if(b.toString('ascii',0,4)!=='RIFF'||b
  if(t==='VP8X')return [1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)];return null;};
 (async()=>{const H=+(process.env.H||1440);const b=await chromium.launch();let ok=0,bad=0;const T=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL "+m);}};
 const ALL=fs.readdirSync(DIR).filter(f=>/\.webp$/i.test(f)).map(f=>f.slice(0,-5)).sort();const NEW=/^(cov|mus|st)_|^war_(declare|held|taken)$|^b_booth$/;/* v286, v294, v296: the square covers, the stage, the stories and the war have tests of their own (v288, v294, v296) */const files=ALL.filter(f=>!NEW.test(f));
-const wrong=files.filter(f=>{const z=size(path.join(DIR,f+'.webp'));return !z||z[0]<1600||Math.abs(z[0]/z[1]-16/9)>.01/* v238: the two paintings of the owner came at 1672 x 941 */;});
-T(files.length>=74&&!wrong.length,"every picture is a 16:9 WebP, 1600 wide or more ("+files.length+") "+wrong.join(","));
+const wrong=files.filter(f=>{const z=size(path.join(DIR,f+'.webp'));return !z||!(z[0]===z[1]&&z[0]>=640)/* v342 on: square pictures for the small boxes */&&(z[0]<1600||Math.abs(z[0]/z[1]-16/9)>.01)/* v238: the two paintings of the owner came at 1672 x 941 */;});
+T(files.length>=74&&!wrong.length,"every picture is a 16:9 WebP, 1600 wide or more, or a square one ("+files.length+") "+wrong.join(","));
 const js=fs.readFileSync(path.join(DIR,'pictures.js'),'utf8');const listed=JSON.parse(js.slice(js.indexOf('['),js.lastIndexOf(']')+1)).sort();
 T(JSON.stringify(listed)===JSON.stringify(ALL),"pictures.js lists exactly the folder (run python3 tools/pictures.py) "+ALL.length+" / "+listed.length);
 const ctx=await b.newContext({viewport:{width:2560,height:H}});const p=await ctx.newPage();const errs=[],failed=[],asked=[];
@@ -24,7 +24,7 @@ const start=async()=>{await p.waitForFunction(()=>typeof G!=='undefined'&&G);awa
 await p.goto(URL);await start();
 let r=await p.evaluate(()=>({have:Object.keys(HAVE181).filter(k=>HAVE181[k]).sort(),names:rows181().map(x=>x.k)}));
 const names=new Set(r.names);const stray=files.filter(f=>!names.has(f));
-const OLD287=["b_atel","b_club","b_saints","b_silk"];/* v287: pictures of the branches before the label; a club still shows its own until the new ones come */T(names.size>=200&&!stray.filter(k=>!OLD287.includes(k)).length,"every picture in the folder is a name of the game's list "+stray.join(","));
+const OLD287=["b_atel","b_club","b_saints","b_silk"];/* v287: pictures of the branches before the label; a club still shows its own until the new ones come */const LATE=/^(sr_|case_|biz_(banker|hunter)$|b_club[grs]m$)/;/* v318, v354: families with tests of their own; v365: Silk Vice shows its own picture, not a medium club */T(names.size>=200&&!stray.filter(k=>!OLD287.includes(k)&&!LATE.test(k)).length,"every picture in the folder is a name of the game's list "+stray.join(","));
 T(JSON.stringify(r.have)===JSON.stringify(ALL),"the game knows the folder at start: "+r.have.length+" of "+ALL.length);
 /* 2 */
 const each=()=>p.evaluate(async()=>{const bad=[],seen={};let n=0;const base=G.own[0],keep=[base.spec,base.k];
@@ -78,6 +78,6 @@ const ghost=asked.filter(k=>!files.includes(k));T(!ghost.length&&!failed.length,
 await p.evaluate(()=>{document.querySelector('#modal').classList.remove('on');save();});await p.reload();await start();
 r=await each();T(r.n===41&&!r.bad.length,"a saved game loaded again shows the same "+r.bad.slice(0,4).join(" | "));
 r=await p.evaluate(()=>{book181();const P=document.querySelector('#modal.on .pop');return {y:P?P.querySelectorAll('.tl181.y').length:-1};});
-T(r.y>=files.length-OLD287.length&&r.y===ALL.filter(f=>names.has(f)).length,"Menu › Pictures counts the folder "+JSON.stringify(r));
+T(r.y>=files.filter(f=>!LATE.test(f)).length-OLD287.length&&r.y===ALL.filter(f=>names.has(f)).length,"Menu › Pictures counts the folder "+JSON.stringify(r));
 T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
 console.log("v183: "+ok+" ok, "+bad+" failed");await b.close();process.exit(bad?1:0);})();
