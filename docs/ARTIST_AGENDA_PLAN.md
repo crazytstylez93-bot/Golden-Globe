@@ -444,7 +444,7 @@ Six artists, one per level, one run of a year each (one run, so read the numbers
 - **Where groups come from:** put our own artists together · a casting at Golden Ear Talent · sign one that exists.
 - **Solo beside it:** a member may make solo records; a day of the group takes all members, a solo day of one blocks the group. A new group of known artists starts with the fans of the biggest + 40 % of the others.
 - **Trouble:** a member who is unhappy leaves with a part of the fans; one is in prison or dies: the rest goes on, a new member by casting; a split; a reunion tour years later.
-- **Order:** videos = session 3, groups = session 4. Session 1 and 2 stay as they are: bookings hang on a name, and the name of a group fits there.
+- **Order:** videos = session 3, groups = session 4. **Both built: v366 to v369, v382 (1 January 2027).** Session 1 and 2 stay as they are: bookings hang on a name, and the name of a group fits there.
 
 ## 19. 🎞️ Videos, second round (his answers 31 December 2026)
 

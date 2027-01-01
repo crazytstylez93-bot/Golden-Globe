@@ -1136,3 +1136,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **Moved from the handover with v379:** v363: 📒 the ledger of every holding. v357 to v361, v365, v366: the archive. v354: the case boards (`docs/CASE_BOARD_PLAN.md`). v353: 183 of his pictures, the fan, PULL INFO. v352: a pay bar for each person on a hit or an abduction; pay + loyalty = who talks, and when. v351: the shareholders' table. v350: GO PUBLIC, the Pacific 500.
 
 **Moved from the handover with v381:** v354: the case boards (`docs/CASE_BOARD_PLAN.md`). v352: a pay bar for each person on a hit or an abduction. v350, v351: GO PUBLIC, the shareholders.
+
+**Moved from the handover with v382:** v381: 📀 PUSH ALBUM: the singles without an album go on one, the calendar fills with booth days up to the chosen day. v380: 🎶 pre-releases, duets and song pushes in the streaming buildings, ten upgrades. v379: 💵 who shares in the haul of a heist or a raid costs no hiring fee. v378: 💋 Silk Vice stands in Virelli Cultural Holdings again. v376: 80 vehicles for sale, options for all, the whole car list on jobs. v375: ⚙️ options and templates for the 58 convoy cars, CAR SAFETY, FLAIR, covers of songs, 116 car and 80 star pictures.
+
+**Moved from the handover with v383:** v381: 📀 PUSH ALBUM. v380: 🎶 streaming activities and upgrades. v379: who shares in the haul costs no hiring fee. v378: 💋 Silk Vice.

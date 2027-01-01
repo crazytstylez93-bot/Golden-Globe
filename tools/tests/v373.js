@@ -13,13 +13,13 @@ await p.evaluate(s=>{window.off=()=>{STK32.length=0;const m=document.querySelect
 
 console.log("1 · The trees");
 r=await p.evaluate(()=>{const o={};Object.entries(TREE373).forEach(([t,B])=>{const k=SET372[t].flat().map(x=>x[0]);o[t]=[B.length,B.every(L=>L.s.length===5&&L.s[4].sig&&L.s.slice(0,4).every(x=>!x.sig)),B.every(L=>L.sk.length===2&&L.sk.every(q=>k.includes(q)))];});return o;});
-T(Object.keys(r).length===12&&Object.entries(r).every(([t,x])=>x[0]===(t==="art"?4:3)&&x[1]&&x[2]),"twelve trades, three branches each and four for an artist; five steps, the fifth a crown; every branch leans on skills of the own trade");
+T(Object.keys(r).length===13&&Object.entries(r).every(([t,x])=>x[0]===(t==="art"?4:3)&&x[1]&&x[2]),"thirteen trades, three branches each and four for an artist; five steps, the fifth a crown; every branch leans on skills of the own trade");
 r=await p.evaluate(()=>{const N=Object.values(NOD373),nm=[...new Set(N.map(x=>x.n))],old=new Set([].concat(Object.values(BID372).map(b=>b.n),Object.values(OWN372).flat().map(x=>x.n),BOO361.map(b=>b[2]),Object.values(AID372).filter(x=>!x.sig).map(x=>x.n)));return {n:N.length,bad:N.filter(x=>Object.keys(x.f).some(k=>!KEY361[k])||Object.keys(x.o).some(k=>!DOW372[k])||!say373(x).length).map(x=>x.id),same:nm.filter(x=>old.has(x))};});
-T(r.n===185&&!r.bad.length&&!r.same.length,"185 steps, each one does something the game knows, no name used for a trait, a bonus or a job already");
+T(r.n===200&&!r.bad.length&&!r.same.length,"200 steps, each one does something the game knows, no name used for a trait, a bonus or a job already");
 
 console.log("2 · The world");
 r=await p.evaluate(()=>{const L=fill287().list.filter(x=>x.k==="crew"&&has373(x.n)).concat(stars287().filter(x=>has373(x.n))),o={n:L.length,bad:[],five:0,two:0,dirs:{}};L.forEach(x=>{const H=tree373(x.n),T1=TREE373[tr372(x.n)];if(mine373(x.n))return;const gaps=T1.some(B=>{const i=B.s.map(s=>H.includes(s.id));return i.some((v,j)=>v&&j&&!i[j-1]);});if(H.length!==Math.min(pts373(x.n),T1.length*5)||new Set(H).size!==H.length||gaps)o.bad.push([x.n,H.length,pts373(x.n)]);if(x.k==="crew"&&x.st===5){o.five++;if(crown373(x.n).length===2)o.two++;}const d=dir373(x.n);if(d&&x.k==="crew")o.dirs[tr372(x.n)+d[0].L.i]=1;});return o;});
-T(r.n>900&&!r.bad.length&&r.five>20&&r.two>r.five*.4,"everybody of the world has spent two points a star, never a step without the one under it; five stars often have two crowns");T(Object.keys(r.dirs).length===21,"every branch of the seven trades has people who grew that way");
+T(r.n>900&&!r.bad.length&&r.five>20&&r.two>r.five*.4,"everybody of the world has spent two points a star, never a step without the one under it; five stars often have two crowns");T(Object.keys(r.dirs).length===24,"every branch of the eight trades has people who grew that way");
 r=await p.evaluate(()=>{const a=JSON.stringify(tree373(crw("videodirector",4)));TR373C.clear();return [a,JSON.stringify(tree373(crw("videodirector",4)))];});T(r[0]===r[1],"the same person always has the same tree");
 
 console.log("3 · Points and steps");

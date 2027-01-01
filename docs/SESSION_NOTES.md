@@ -4678,3 +4678,23 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Mistakes the big test found in the game, repaired:** people who died, left or went to jail stood in the lists as active again; officials who took a seat years later were far too old (up to 90); an investor's life story changed from game to game; Devin Washington (People Nation) had lost his picture to a namesake; the manager went on recording an album after he was told to wait; the build number stood on v377. And four of the screen: the buttons for songs and albums stood before the activities in a building window (`v239`), the calendar and the raid card did not fit the lower height (`v369`, `v266`, `v267`), the ⓘ stood on the price of an activity at 130% zoom.
 
 **The result:** 522 runs (every test of the full list: 275 at 1440, 247 at 1294); every line that failed was repaired or brought in line and run again on the last file. `same25` against v377: nobody renamed, 0 changed. `audit30`: 170 pages, 6,095 clicks, one error (a tab the browser refuses; now a message). A few lines about moving things fail only without animations (`v239`, `v256`, `v260`, `v327`, `v354`, `v366`, `v372`) and pass with them.
+
+## Session 151 (1 January 2027) — v382, the groups
+
+**What he asked:** "Do session 4" (his brief of 31 December 2026) and, while it was being built: groups need names that can be changed like the stage names of artists, and the name must step forward, also on every award and song.
+
+**What was built:** see `docs/MUSIC_PLAN.md` › v382 and the code map.
+
+**Found on the way:** a day on which a member had already played and the group started in the booth counted twice (now the booth starts a day later); the white flash behind a pop-up was an old light effect that ran below zero seconds on a busy computer; the chances on the Golden Night showed endless decimals; a guest group on a song now makes its members contacts.
+
+**Tested:** `v382` 55 of 55 at 1294, 1331 and 1440 high; `v110 v114 v287 v288 v290 v291 v293 v294 v296 v304 v317 v318 v319 v346 v361 v362 v364 v366 v370 v372 v377 v381`; `place`, `text119`, `rete`; `same25` against v381: 0 changed, 226 new; `dup` 0; `reach` only the kept names. A day takes as long with a group as without. **Brought in line:** `v287` (2,104 people, 14 stars and members a label), `v290`, `v296` (30 kinds of promise), `v346`. **Not tested:** the big check, `audit30`, the second map window, more than seven months of play with a group.
+
+## Session 152 (1 January 2027) — v383, the band
+
+**What he asked:** a group has one or two singers, one of them leads, and real players: 500 more people with one, two or three instruments, one to five stars and whole profiles; the line-up on a stage with the gaps, the potential that moves with every switch, the team that can be switched; and five ideas (audition, own sound, stand-ins, the solo, the live band). While it was being tested: a jury below the stage (producer, manager, vocal trainer, the talent scout who brings the people), the five best candidates on top for the place he clicks, a click seats them, then the audition.
+
+**What was built:** see `docs/MUSIC_PLAN.md` › v383 and the code map.
+
+**Found on the way:** a hurt member who is no artist never came back; the stand-in was not counted in the potential; the Talent page ran 73 px over its edge with a pupil (older than v382).
+
+**Tested:** `v383` 62 of 62 and `v382` 56 of 56 at 1294, 1331 and 1440 high; `v110 v114 v287 v288 v290 v291 v292 v293 v296 v304 v307 v318 v335 v346 v361 v362 v364 v366 v370 v372 v373 v381`; `place`, `text119`, `rete`; `same25` against v381: 0 changed; `dup` 0; `reach` only the kept names. **Brought in line:** `v287` (2,663 people), `v362` (thirteen things to do), `v373` (thirteen trades, 200 steps), `v382`. **Not tested:** the big check, `audit30`, the second map window.
