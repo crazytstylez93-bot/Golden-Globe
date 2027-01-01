@@ -69,8 +69,8 @@ const P3="ledger,deal sheet,number,reputation,blackmail,frame,search,risk,eviden
 		return new Promise(res=>setTimeout(()=>{const P=$("#modal.on > .pop");if(!P)return res("none");const r=P.getBoundingClientRect();let sc=0;P.querySelectorAll("*").forEach(e=>{if(e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&e.clientHeight>40&&!e.closest(".st114,[hidden]"))sc++;});
 			res({f:P.dataset.f114||"",pic:!!P.querySelector(".pi114 svg"),rings:P.querySelectorAll(".pi114 .rr114").length,x:P.querySelectorAll(".x62,.x111").length,fit:r.bottom<=innerHeight+2&&r.top>=-2&&r.right<=innerWidth+2,sc});},400));},[LIST,LIST2,n]);
 		if(typeof r==="string"){T(false,n+': '+r);continue;}
-		T(r.f&&r.pic&&r.x>=1&&r.fit&&r.sc<=1/* v275: 22 px, one list may roll */,n+': the file frame ('+r.f+'), picture, ✕, fits, no inner scroll');
-		if(["deal sheet","contract team","get rid of a body","organisation","office","reputation","ledger","number"].includes(n))T(r.rings>=1,n+': rings ('+r.rings+')');
+		/* v347: Who has what is a page of its own; v354: the board is its own picture */const own=n==='number'||n==='evidence board';T((own||r.f&&r.pic)&&r.x>=1&&r.fit&&r.sc<=1/* v275: 22 px, one list may roll */,n+': the file frame ('+r.f+'), picture, ✕, fits, no inner scroll'+((own||r.f&&r.pic)&&r.x>=1&&r.fit&&r.sc<=1?'':' '+JSON.stringify(r)));
+		if(["deal sheet","contract team","get rid of a body","organisation","office","reputation","ledger"].includes(n))T(r.rings>=1,n+': rings ('+r.rings+')');
 		if(process.env.SHOTS)await p.screenshot({path:'shots/v115/p3_'+n.replace(/\W+/g,"_")+'_'+H+'.png'});}
 	/* the body's locked ways behind the rail */
 	R=await p.evaluate(([L,L2])=>{const x=eval(L).concat(eval(L2)).find(y=>y[0]==="get rid of a body");$("#modal").classList.remove("on");x[1]();return new Promise(res=>setTimeout(()=>{const P=$("#modal.on > .pop"),b=P.querySelector('[data-op114="lk"]');
