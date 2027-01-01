@@ -1360,3 +1360,7 @@ A vocal trainer: talent a month +0.01, 0.02, 0.03, 0.045, 0.06 (one to five star
 **v380, songs and releases.** Blackwave Streaming has a second room next to the podcast: PRE-RELEASE (pre-save campaign, first listen for the fans, countdown livestream), DUETS (live duet, duet version of a song, battle of the songs) and SONGS (top of every playlist, acoustic version, all songs in one night). A pre-release makes the first week of the record in the studio stronger. Ten pieces of equipment.
 
 **v381, PUSH ALBUM.** He chooses the singles and the day; manager and producer record what is missing, one song after the other, and every one of them comes out as a single first. The booth days stand in the calendar up to the day of the album.
+
+## v382 (1 January 2027)
+
+**GROUPS.** Operations › Entertainment Business › The Label › 🎶 GROUPS. Two to six artists sign, record, tour, film, win and get paid as one, with the code of an artist. Songs: the average of the members, −6 to +6 for how they get on. The share of a group is the share of its level + 3 points for each member after the first (10 at most); travel +20% a member. EQUAL, LEADER MORE, BY FAME or a slider each. One calendar: a day of the group is a day of every member. A casting takes two days a week for five weeks and the last two days of the sixth week. Who wants to leave gives thirty days; from 60% on they stay. Two leaders gone or everybody under 25: the end; two years later one tour together, tickets +50%. Lists and functions: `python3 tools/codemap.py v382`.

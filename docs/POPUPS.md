@@ -283,5 +283,6 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 - **v376:** `fp43` the buy window and the file of a vehicle of ours; `op376` its options (AGREE pays through the deal sheet for a vehicle of ours, else the ticks wait for BUY); `cars376:<job>|<car>` the whole car list of a job.
 - **v380:** `st380` SONGS & RELEASES of a streaming building (a switch with the podcast page); BOOK opens the calendar, `#pok362` pays through the deal sheet.
 - **v381:** `al381:<name>` PUSH ALBUM: no price (the recording stands in the month of the artist); a click opens the calendar with the booth days.
+- **v382:** `gs382` GROUPS (OUR OWN, CASTING, SIGN A GROUP); `gp382:<name>` the page of a group; an offer with money in it goes through the deal sheet.
 - **v377:** `ve377:<p|t|f>:<id>` the vehicles of a plan, a running tour or a saved fleet (four tabs; BUY WHAT IS MISSING pays through the deal sheet); `fl377` the fleets and every tour vehicle.
 - **v375:** `op375` the options of a car (AGREE pays through the deal sheet, BACK throws the ticks away); `cv375:<song>` the cover of a song or album.

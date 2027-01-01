@@ -623,7 +623,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v363 (Session 137):** the ledger of every holding; the label earns for Virelli Records.
 - [x] **v364 (Session 138):** award nights on fixed days with nominees, a place on the bill, twelve talk shows, the podcast of a house, dinners, the goal of the manager.
 - [x] **v365 (Session 139):** activities of our houses with an artist, on tour together, the title of a tour, staff and artists who learn, the whole label.
-- [ ] **Next, from his zip of 31 December 2026:** session 3 (TEAMS after his sketch, music videos, 200 directors, two experts an artist at most) and session 4 (groups, casting, 60 groups, leaving, disses). Waits for his word.
+- [x] (both built, v366 to v369 and v382) **Next, from his zip of 31 December 2026:** session 3 (TEAMS after his sketch, music videos, 200 directors, two experts an artist at most) and session 4 (groups, casting, 60 groups, leaving, disses). Waits for his word.
 - [x] **v366 (Session 140):** teams after his sketch, 200 video directors, the podcast table, records that shine and spin.
 - [x] **v367 (Session 141):** the convoy: 58 real cars in five lists, a driver and guards by the seats, armed or not, hired by themselves.
 - [ ] **58 car pictures** (`docs/CAR_PICTURES.md`): into `images/cars/`, then `python3 tools/pictures.py`.
@@ -632,7 +632,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v370 (Session 143):** hotel, bus, seats and food of a tour from cheap to extreme, changed on the road from tomorrow on; loyalty of the artist and the team.
 - [ ] **204 polaroids** (his `polaroid_prompts.zip`): into `images/polaroids/`, then `python3 tools/pictures.py`.
 - [x] **Professional upgrades:** only the six of Virelli Records, not the other holdings (his word, v368). Still so: the three family shops have no upgrades (`own38` knows only `G.own`); the older upgrades cost a share of the building price (`cost38`).
-- [ ] **Session 4, the groups:** on his word.
+- [x] **Session 4, the groups:** built, v382 (Session 151).
 - [x] **Show business (v372, Session 144):** twelve skills, traits, a bonus a star, the job pop-up, bling.
 - [x] **The skill trees of show business (v373, Session 145):** twelve trades, 185 steps, points out of stars and great moments, crowns once a year; artists and public stars too.
 - [x] **The new music engine (v374, Session 146):** 100 styles, every song in the game new, old saves too; the short beat is the song itself.
@@ -643,5 +643,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **No hiring fee for who shares in the haul (v379, Session 150):** heists and raids, and no drivers' night on the bill.
 - [x] **Songs, duets and pre-releases in the streaming buildings (v380, Session 150):** nine activities, ten upgrades; booked from the podcast page, the building, a song and the calendar.
 - [x] **PUSH ALBUM (v381, Session 150):** the singles without an album go on one; the calendar fills with booth days for the missing ones up to the chosen day.
+- [x] **GROUPS (v382, Session 151):** two to six artists as one; three ways in (our own, a casting of six weeks, 60 groups of the world with 226 new people); who gets what; somebody wants to leave with ten offers; disses by hand; a reunion after two years; the name can be changed at any time and stands out on every song, award and list.
+- [ ] **Pictures for the groups:** a poster of a group and a picture of the casting (stand-ins: `mus_signed`, `mus_scout`).
 - [ ] **The 20 inside pictures of the jets and yachts** (`docs/JETS_YACHTS_PICTURES_INSIDE.md`): the same way.
 - [ ] **The 80 inside pictures of the fleet** (`docs/FLEET_PICTURES_INSIDE.md`): into `images/fleet/` as `<key>_in.webp`, then `python3 tools/pictures.py`.
