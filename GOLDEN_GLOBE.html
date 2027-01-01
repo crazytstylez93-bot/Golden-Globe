@@ -9128,12 +9128,12 @@ Object.assign(TUTOR,{"crew|Family":"The Virelli family as a tree, from Nonna and
 const HB22 = [
 	{id:"food",ic:"🍕",n:"Food & Provisions",mother:"Virelli Pizza Holding",specs:["piz","cuts"]},
 	{id:"faith",ic:"✝️",n:"Faith & Funeral",mother:"Santi & Pace Holding",specs:["pace","church"]},
-	{id:"night",ic:"🎵",n:"Music & Nightlife",mother:"Virelli Records",specs:["silk","club","sound","atel","talent","saints"]},
+	{id:"night",ic:"🎵",n:"Music & Nightlife",mother:"Virelli Records",specs:["club","sound","atel","talent","saints"]},
 	{id:"prof",ic:"🖋",n:"Professional Services",mother:"Meridiana Professional Holding",specs:["merid"]},
 	{id:"log",ic:"📦",n:"Storage, Import & Logistics",mother:"Linea Bianca Logistics Holding",specs:["linea","truffo","suite","oliva","formag","notte","fedele"]},
 	{id:"agri",ic:"🐄",n:"Agriculture & Livestock",mother:"Terra Gorda Agricultural Holding",specs:["anatra","gallina","capra","porco","terra"]},
 	{id:"flora",ic:"🌺",n:"Ornamental Plants & Export",mother:"Regina della Notte Flora Export",specs:["farmS","farmM","farmL"]},
-	{id:"hosp",ic:"🏨",n:"Hotels & Hospitality",mother:"Éclypse Hospitality Holding",specs:["hotel","monarch"]}];
+	{id:"hosp",ic:"🏨",n:"Hotels & Hospitality",mother:"Éclypse Hospitality Holding",specs:["silk","hotel","monarch"]}];
 const SK22 = {books:["📒","Clean Books","−0.5% laundering fee per level on this owner's fronts"],off:["🏦","Offshore Man","+8% laundering capacity per level on this owner's fronts"],
 	name:["🍕","Old Name","+4% clean revenue per level on this owner's companies"],hall:["🤝","Friend at City Hall","−2 heat a month per level in the LA districts of this owner's companies"]};
 const HOLD_MAX22=30, HOLD_BR22=2, HOLD_NEXT22=5, HOLD_SEATS22=12, OWNER_PAY22=[5000,500], BOSS_FX22=.05;
@@ -13085,12 +13085,12 @@ TUTOR["under|Officials"]="Every official as a rank ladder by agency: city police
 const FOUND35=25000, FEAST35=1500, LEADFX35=.05, SECFX35=.12;
 const LEG35=["front","hq","wh","lab"];
 const H35=[
-	{id:"vch",ic:"🕴️",n:"Virelli Cultural Holdings",what:"Fronts — food, funerals, hotels",specs:["piz","cuts","pace","hotel"],f:["Nonna","Lucia"],no:"VCH-0001"},
+	{id:"vch",ic:"🕴️",n:"Virelli Cultural Holdings",what:"Fronts — food, funerals, a lounge, hotels",specs:["piz","cuts","pace","silk","hotel"],f:["Nonna","Lucia"],no:"VCH-0001"},
 	{id:"vat",ic:"⚖️",n:"Virelli Administrative Trust",what:"HQs — legal, religious, hospitality",specs:["merid","church","monarch"],f:[],no:"VAT-0002"},
 	{id:"dmi",ic:"🏦",n:"Del Mare Import Group",what:"Warehouses — logistics & distribution",specs:["linea","truffo","suite","oliva","formag","notte","fedele"],f:["Serena","Marco Virelli"],no:"DMI-0003"},
 	{id:"sva",ic:"🥩",n:"Sangue Verde Agrotek",what:"Labs — pharma & designer processing",specs:["anatra","gallina","capra","porco","terra"],f:[],no:"SVA-0004"},
 	{id:"vcn",ic:"🏗️",n:"Virelli Construction",what:"Assets and projects — the estate (the Padroni are its landlords) and Projects (Luis looks over them)",specs:["estate","proj"],f:[],no:"VCN-0005"},
-	{id:"snr",ic:"🎵",n:"Virelli Records",what:"Music — clubs, studio, streaming, talent, merch",specs:["silk","club","sound","atel","talent","saints"],f:[],no:"SNR-0006"}];
+	{id:"snr",ic:"🎵",n:"Virelli Records",what:"Music — clubs, studio, streaming, talent, merch",specs:["club","sound","atel","talent","saints"],f:[],no:"SNR-0006"}];
 const hn287=()=>5+(G&&G.v35&&signed35("snr")?1:0);
 const REF35={piz:["Paolo Virelli","Marco Virelli"],cuts:["Vincent Virelli","Mando"],silk:["Enzo",""],club:["Serena Virelli","Chiara Virelli"],hotel:["Rosetta",""],
 	merid:["Elena Virelli",""],church:["Carmela",""],monarch:["Stella Virelli",""],fedele:["Nina Russo","Javier Delgado"],linea:["Marco Virelli","Matteo Rinaldi"],notte:["Rosetta",""],suite:["Noah Virelli",""],
@@ -52104,7 +52104,7 @@ Object.assign(SPX181,{saints:"Drip House, a street-fashion shop of today: a blac
 	drip:"Drip House, a street-fashion shop of today at dusk: a black shop window, one red neon light, a queue outside",streams:"Blackwave Streaming, small: a server room behind glass and one podcast room",streamm:"Blackwave Streaming, medium: a hall of black servers and a row of podcast rooms",studiom:"South Central Sound, medium: a recording studio with a mixing desk and a singer behind the glass",studiol:"South Central Sound, large: a big studio building with an orchestra room and a wall of gold records",talentm:"Golden Ear Talent, medium: a casting stage and a waiting room",talentl:"Golden Ear Talent, large: a talent house with a theatre stage and a dance hall",
 	clubgm:"Silk Vice on the ground floor: a velvet lounge on a busy street",clubgl:"Club Santo Nero on the ground floor: a large nightclub with a queue round the block",clubsm:"Silk Vice in a skyscraper: a lounge high over the city, windows from floor to ceiling",clubsl:"Club Santo Nero in a skyscraper: a large club high over the city, two floors",clubrm:"Silk Vice on a rooftop: a lounge under the open sky with a pool",clubrl:"Club Santo Nero on a rooftop: a large open-air club over the lights of the city"});
 Object.assign(AIRB239,{b_saints:"neon",b_atel:"mist",b_drip:"neon",b_streams:"mist",b_streamm:"mist",b_studiom:"smoke",b_studiol:"smoke",b_talentm:"gold",b_talentl:"gold",b_sound:"smoke",b_talent:"gold",b_clubgm:"neon",b_clubgl:"neon",b_clubsm:"neon",b_clubsl:"neon",b_clubrm:"embers",b_clubrl:"embers"});
-Object.assign(HCAP183,{vch:"The marble lobby of Virelli Cultural Holdings, the board over the pizzerias, the butcher, the funeral home and the hotels. On paper it is food and good manners, and its books turn street money into clean money.",
+Object.assign(HCAP183,{vch:"The marble lobby of Virelli Cultural Holdings, the board over the pizzerias, the butcher, the funeral home, the lounge and the hotels. On paper it is food and good manners, and its books turn street money into clean money.",
 	vat:"Virelli Administrative Trust keeps the family's seats of power under one roof, from the law offices to the church and the grand hotel. Its lobby is quiet marble and its filings are flawless.",
 	snr:"Gold records on a dark red wall and a receptionist who has heard every excuse. Virelli Records owns the voices, the rooms they sing in and the machines that play them."});
 Object.assign(REF35,{sound:["Enzo",""],talent:["Chiara Virelli",""]});
@@ -52451,7 +52451,7 @@ const repP288=stack32(h=>{const V=v288Fix(),H=V.hu[h],t=H&&H.tr;if(!t||!t.back2)
 		body:sh285(pick181(["mus_scout","m_back","m_contact"])||"m_back",N.length+" HEARD","g",(t.ct||[]).length?"🤝 New in our book: "+t.ct.map(n=>esc(short22(n))).join(", "):"",`<div class="rl288 nogrow267">${N.map(n=>{const p=mu287(n),T=V.tl[n],F=V.fi[n],w=no288(n);return `<div class="rc288"><span class="sf287" data-p24="${esc(n)}">${face75(n)}</span><div><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b><i>${GEN287[p.gn][0]} ${esc(SH287[p.gn])} · ${esc(p.city)}</i><i>${F?stR288(F):st288(T.st)}</i><i>${fn288(T.fo)} followers</i></div>${F?`<button class="buy ${w?"r no282":"g"}" data-mu288="con|${esc(n)}" ${w?`data-n282="${esc(w)}"`:""}>📜 ${money(ask288(n))}</button>`:`<em class="tn273 ${V.a[n]?"g":"r"}">${V.a[n]?"SIGNED":V.gone[n]?"WITH "+esc(LABEL287[V.gone[n].lb].n).toUpperCase():"GONE"}</em>`}</div>`;}).join("")||"<p>Not one voice worth the ticket.</p>"}</div>`),
 		foot:`<button class="buy g go288" id="ok288">✔ BACK TO WORK</button>`},true);
 	const o=$("#ok288");if(o)o.onclick=()=>{H.tr=null;$("#modal").classList.remove("on");renderAll();};return $("#modal");},h=>"rp288:"+h);
-const bh288=()=>{const s=["talent","sound","club","silk","atel","saints"].find(x=>br35(x).head);return s?br35(s).head:"";};
+const bh288=()=>{const s=["talent","sound","club","atel","saints"].find(x=>br35(x).head);return s?br35(s).head:"";};
 const conP288=stack32(n=>con291(n),n=>"co288:"+n);
 DEAL72.push(["#modal .co288 #cs288",b=>{const n=b.dataset.n288;if(no288(n)||(C290.n===n&&noNm290(C290.t,n)))return null;const c=ask288(n),p=mu287(n);return {ic:"✍️",kick:"THE CONTRACT",title:n,who:GEN287[p.gn][1],lines:[["Signing bonus",c]],pay:c,tiles:(t=>[["Years",t.y],["For us",100-t.sh+"%"],["Artist name",C290.n===n&&C290.t||n],["Singles",t.si],["Net profit a year",money(t.pr)]])(side291(n).t),ok:"SIGN"};}]);
 function signed288(n){const A=art288(n);if(!A)return;const t=(a,b)=>`<div class="r62"><span>${a}</span><b>${b}</b></div>`;pop62("si288:"+n,{ic:"🎵",kick:"SANTO NERO RECORD LABEL",title:esc(n),w:1500,cls:"p288 si288",body:sh285(pick181(["mus_signed","pop_contract"]),"SIGNED","g",esc(GEN287[A.gn][1]),`<div class="of288 nogrow267">${big288("STARS",st288(A.st))}${big288("LEVEL",RANK288[rk291(A)-1])}${big288("FOLLOWERS",fn288(A.fo))}${big288("ENDS",fmtDate(A.end,1))}</div>`),foot:`<button class="buy g go288" data-mu288="tal|${esc(n)}">🎵 TALENT</button>`});}
@@ -64464,6 +64464,14 @@ function val377b(P,S){let v=0;const j=jet377(P),y=yat377(P),sh=x=>1+ef376(x.v,of
 const jc377=(P,S,R)=>{const L=jets377(),J=jet377(P);if(!L.length||!(S.km>0))return "";return `<h5>OUR OWN</h5><div class="cg84 c3">${L.map(f=>{const V=VBY[f.v],x=fly377(f,S.km),lk=!can377(f,S)?"flies "+num(V.rng)+" km":!fre377(f,P,S)?"out on those days":seats24(f.v)<R.go.length?seats24(f.v)+" seats":"";return `<button class="pc84 ${J===f?"on":""} ${lk?"lk":""}" ${lk?"":`data-jt377="${esc(f.id)}"`}><i>${lk?"🔒":V.ic}</i><b>${esc(V.n)}</b><small>${lk||money(x.c*2)+" · "+seats24(f.v)+" seats"}</small></button>`;}).join("")}</div>`;};
 const yc377=(P,S,L)=>{const Y=yat377(P);return `<h5>OUR OWN</h5><div class="cg84 c3">${P.k==="voy"?"":`<button class="pc84 ${Y?"":"on"}" data-yt377="-"><i>✕</i><b>No yacht</b><small>free</small></button>`}${L.map(f=>{const V=VBY[f.v],s=sail377(f,S),lk=fre377(f,P,S)||P.day-s<d377()?"":"out on those days";return `<button class="pc84 ${Y===f?"on":""} ${lk?"lk":""}" ${lk?"":`data-yt377="${esc(f.id)}"`}><i>${lk?"🔒":V.ic}</i><b>${esc(V.n)}</b><small>${lk||money(day377b(f))+" a day"+(s?" · "+s+" days to sail":"")}</small></button>`;}).join("")}</div>`;};
 /* ===== end v377 ===== */
+/* v378 */
+function move378(o){const X=o&&o.v35;if(!X||!X.hd)return o;const b=(X.br||{}).silk||{},V=X.hd.vch||(X.hd.vch={f:[""],sign:null}),S=X.hd.snr||{},gate=!!(o.v321b&&!o.v321b.own);
+	if(!V.sign&&!gate&&((o.own||[]).some(x=>x.spec==="silk")||b.head))V.sign={d:0,legacy:1,cs:{}};
+	const cs=(S.sign&&S.sign.cs)||{};if(V.sign){V.sign.cs=V.sign.cs||{};[b.head,b.mgr].forEach(n=>{if(n&&cs[n]!=null&&V.sign.cs[n]==null)V.sign.cs[n]=cs[n];});}
+	const H=(o.v349||{}).h,L=((o.v349||{}).b||{}).silk||[];if(H)L.forEach((v,i)=>{if(H.snr&&i<H.snr.length){H.snr[i]-=v;if(H.vch&&i<H.vch.length)H.vch[i]+=v;}});
+	return o;}
+{const _u=upgrade;upgrade=function(o){if(o&&typeof o==="object"&&!(o.v378&&o.v378.mig)){try{move378(o);}catch(e){console.warn("v378",e);}o.v378={mig:1};}return _u.apply(this,arguments);};}
+{const _n=newState;newState=function(){const o=_n.apply(this,arguments);o.v378={mig:1};return o;};}
 boot();</script>
 <style id="lc-universal-theme">
 :root,.page,#modal,#tip,#logpanel,#hc28,#hc23,#hc45b{
