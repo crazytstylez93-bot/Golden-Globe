@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 149; **`main` holds v370, the work branch v377**)
+# Golden Globe — Handover (Session 150; **`main` holds v381**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -19,7 +19,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next: whatever he names. The big test ran for v314 to v336 (both heights) and v340 to v346 (all at 1440, the touched pages at 1294); what failed is repaired or brought in line. The map test and `audit30`: `docs/SESSION_NOTES.md`.** **Another chat changes the look of this file: start from the newest `main`.**
+**What is next: whatever he names. The big test ran on v381 (all tests, both heights) with `audit30` and the map test: Session 150 in `docs/SESSION_NOTES.md`.** **Another chat changes the look of this file: start from the newest `main`.**
 0b. **Who gets which seat:** he fills every seat himself (30 December 2026).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
 1. **All gang portraits and pop-up pictures are in** (v321). Prompts are ready for **the parish families** (`docs/parish_prompts/`, start with `00_START_HERE.md`): 168 people in Los Angeles (all in, v371), 3,438 elsewhere (356 are in, to number 524; next Houston, 525). All pools are full.
