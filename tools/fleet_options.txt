@@ -1,6 +1,6 @@
 # v376: the options for everything in our own fleet. key | tab | group (one of a group at a time) | where | price | safety | escape | heat | comfort | hidden kg | name | hover
 # tab: A safety, E escape, L low profile, I inside, K hidden space (a star car keeps its own list of tools/car_options.txt and gets K from here)
-# where: * all; a kind (two car suv van truck bus boat plane heli star); a vehicle key; -x = not x (the last word that fits decides)
+# where: * all; a kind (two car suv van truck bus boat yacht plane jet heli star; a yacht takes boat rows too, a jet takes plane rows); a vehicle key; -x = not x (the last word that fits decides)
 ar1|A|armour|car suv van -armsedan -armsuv|65000|10|0|.5|0|0|Armour level 1 (B4)|Stops handguns.
 ar2|A|armour|car suv van -armsedan -armsuv|130000|20|-1|1|0|0|Armour level 2 (B6)|Stops rifles.
 ar3|A|armour|car suv van|230000|30|-2|1|0|0|Armour level 3 (B7)|Stops armour-piercing rifle rounds.
@@ -20,7 +20,7 @@ med|A||*|1900|2|0|0|0|0|Trauma bag|Buys time until the doctor is there.
 vest|A||two|700|4|0|0|0|0|Kevlar jacket and helmet|
 lock|A||two car suv van -bike|350|1|0|0|0|0|Hidden switch that cuts the engine|A thief gets nowhere.
 raft|A||boat -jetski|2400|2|0|0|0|0|Life raft and beacon|
-para|A||plane|28000|4|0|0|0|0|Parachute for the whole plane|
+para|A||plane -jet|28000|4|0|0|0|0|Parachute for the whole plane|
 flot|A||heli|42000|4|0|0|0|0|Floats that blow up on water|
 flare|A||plane heli -ultralight|95000|4|2|0|0|0|Flares against missiles|
 crash|A||heli|36000|3|0|0|0|0|Seats that take the blow|
@@ -28,7 +28,7 @@ cam|A||car suv van truck bus boat|2400|2|1|0|0|0|Cameras all round that record|
 eng|E|engine|car suv van|7500|0|4|.3|0|0|Tuned engine|
 eng2|E|engine|car suv|26000|0|7|.7|0|0|Racing engine and gearbox|
 engt|E|engine|truck bus|14000|0|3|0|0|0|Stronger turbo|
-engb|E|engine|boat -semisub|38000|0|6|.5|0|0|Bigger engines|
+engb|E|engine|boat -semisub -yacht|38000|0|6|.5|0|0|Bigger engines|
 engm|E|engine|two -bike|1400|0|4|.3|0|0|Tuned engine|
 susp|E||car suv van|4900|1|2|0|0|0|Police springs and brakes|
 smoke|E||car suv van truck|9000|2|6|.3|0|0|Smoke screen|A wall of smoke behind the car.
@@ -40,13 +40,13 @@ jam|E||car suv van truck boat|14000|2|3|0|0|0|Signal jammer|
 siren|E||car suv van|2600|0|4|.3|0|0|Hidden blue lights and siren|The traffic makes way.
 radar|E||boat|6500|1|4|0|0|0|Radar that sees the coast guard|
 trim|E||boat|3800|0|2|0|0|0|Racing propellers|
-fuelp|E||plane heli|22000|0|3|0|0|0|Extra fuel tank|
+fuelp|E||plane heli -jet|22000|0|3|0|0|0|Extra fuel tank|
 low|E||plane heli|34000|0|5|-.3|0|0|Radar for flying low|Under the eyes of the towers.
 plate|L||two car suv van truck bus -bike|400|0|1|-.5|0|0|Turning number plates|One press and the plate is another one.
 grey|L|paint|two car suv -bike|3200|0|0|-.6|0|0|Dull grey wrap|Nobody remembers it.
 firm|L|paint|van truck bus|1800|0|0|-.7|0|0|Name of a real firm on the side|
-fishp|L|paint|boat|4200|0|0|-.6|0|0|Paint of a fishing boat|
-farmp|L|paint|plane heli|9500|0|0|-.6|0|0|Paint of a crop duster|
+fishp|L|paint|boat -yacht|4200|0|0|-.6|0|0|Paint of a fishing boat|
+farmp|L|paint|plane heli -jet|9500|0|0|-.6|0|0|Paint of a crop duster|
 paper|L||* -two|2500|0|0|-.5|0|0|Clean papers in another name|
 quiet|L||two car suv van truck|1200|0|0|-.3|0|0|Quiet exhaust|
 quieb|L||boat|7800|0|0|-.4|0|0|Quiet exhaust under water|
@@ -57,27 +57,27 @@ tint|L||car suv van bus|450|0|0|-.2|1|0|Dark windows|
 reg|L||boat plane heli|18000|0|0|-.6|0|0|Registered to a company in Panama|
 seat|I||car suv van truck bus|2200|0|0|0|2|0|Heated leather seats|
 snd|I||car suv van bus boat|3500|0|0|0|2|0|Good sound|
-cool|I||* -two|700|0|0|0|1|0|Fridge|
-cof|I||truck van bus boat plane|900|0|0|0|1|0|Coffee machine|
+cool|I||* -two -jet -yacht|700|0|0|0|1|0|Fridge|
+cof|I||truck van bus boat plane -jet -yacht|900|0|0|0|1|0|Coffee machine|
 bed|I||truck van|1600|0|0|0|3|0|Bunk behind the seats|
-clim|I||truck van bus boat -jetski -skiff|1900|0|0|0|2|0|Air conditioning when it stands still|
-net|I||* -two -ultralight|1600|0|0|0|1|0|Satellite internet|
-kit|I||bus boat -jetski -skiff -gofast -rib|14000|0|0|0|4|0|Real kitchen|
-bath|I||bus boat -jetski -skiff -gofast -rib|18000|0|0|0|4|0|Bathroom with a shower|
-lea|I||plane heli bus boat|45000|0|0|.2|5|0|Leather club seats|
-cab|I||plane boat -ultralight -prop -jetski -skiff -rib|120000|0|0|.3|8|0|Bedroom|
+clim|I||truck van bus boat -jetski -skiff -yacht|1900|0|0|0|2|0|Air conditioning when it stands still|
+net|I||* -two -ultralight -jet|1600|0|0|0|1|0|Satellite internet|
+kit|I||bus boat -jetski -skiff -gofast -rib -yacht|14000|0|0|0|4|0|Real kitchen|
+bath|I||bus boat -jetski -skiff -gofast -rib -yacht|18000|0|0|0|4|0|Bathroom with a shower|
+lea|I||plane heli bus boat -yacht|45000|0|0|.2|5|0|Leather club seats|
+cab|I||plane boat -ultralight -prop -jetski -skiff -rib -jet -yacht|120000|0|0|.3|8|0|Bedroom|
 grip|I||two -bike|160|0|0|0|2|0|Heated grips|
 noise|I||plane heli|3800|0|0|0|3|0|Silent headsets for everyone|
-crew|I||truck boat plane|2600|0|0|0|2|0|Better chairs for the crew|
+crew|I||truck boat plane -yacht|2600|0|0|0|2|0|Better chairs for the crew|
 hid1|K|hide|car suv van star|4200|0|0|0|0|15|Hidden compartment behind the seats|
 hid2|K|hide|car suv van star|12500|0|0|0|0|35|Compartment that opens with a code|The radio, the belt and the window at once.
 hidt|K|hide|truck bus|26000|0|0|0|0|400|Double wall in the box|
 hidf|K||truck bus van|9500|0|0|0|0|120|Double floor|
 hidu|K||car suv star|3400|0|0|0|0|8|Room in the spare wheel and doors|
 hidk|K||truck|16000|0|0|0|0|180|Second fuel tank that is no tank|
-hidb|K|hide|boat -jetski|24000|0|0|0|0|300|Double hull|
+hidb|K|hide|boat -jetski -yacht|24000|0|0|0|0|300|Double hull|
 hids|K||boat -jetski -skiff|32000|0|0|0|0|500|Steel box under the keel|
-hidp|K|hide|plane -ultralight|38000|0|0|0|0|150|Space behind the cabin wall|
+hidp|K|hide|plane -ultralight -jet|38000|0|0|0|0|150|Space behind the cabin wall|
 hidh|K|hide|heli|29000|0|0|0|0|60|Space under the floor|
 hidm|K||two -bike|450|0|0|0|0|2|Box under the seat|
 lead|K||* -two|2800|0|0|-.2|0|0|Lining that an X-ray cannot read|
@@ -87,6 +87,50 @@ kscan|K||star|480|0|3|0|0|0|Police scanner|We hear them before they come.
 kpap|K||star|2500|0|0|-.5|0|0|Clean papers in another name|
 knail|K||star|3200|0|3|.2|0|0|Nails that drop behind the car|
 keng|K||star|26000|0|6|.3|0|0|Racing engine computer|
+jmis|A||jet|2900000|10|3|0|0|0|Laser against missiles|Blinds a rocket that follows the heat of the engines.
+jsafe|A||jet|480000|6|0|0|0|0|Locked safe room behind the cabin|
+jmed|A||jet|350000|5|0|0|3|0|Hospital bed with everything on it|
+jcam|A||jet|95000|3|1|0|0|0|Cameras outside and in|
+jeng|E|engine|jet|1900000|0|5|.2|0|0|Stronger engines|
+jfuel|E||jet|650000|0|4|0|0|0|Long-range fuel tanks|Flies 1,850 km further without a stop.
+jshort|E||jet|420000|0|4|0|0|0|Brakes and tyres for short runways|Lands where the big ones cannot.
+jblock|L||jet|12000|0|1|-.6|0|0|Hidden from the flight trackers|Its tail number disappears from the apps.
+jchar|L||jet|150000|0|0|-.5|0|0|Charter licence|It flies strangers too, so nobody asks who is inside.
+jwhite|L|paint|jet|180000|0|0|-.5|0|0|Plain white paint, no name|
+jbed|I||jet|900000|0|0|0|9|0|Bedroom with a double bed|
+jsho|I||jet|650000|0|0|0|7|0|Shower|
+jconf|I||jet|220000|0|0|0|5|0|Conference table for eight|
+jnet|I||jet|180000|0|1|0|4|0|Fast internet over the sea|
+jcin|I||jet|140000|0|0|0|4|0|Cinema screen|
+jbar|I||jet|110000|0|0|.1|4|0|Bar with somebody behind it|
+jair|I||jet|90000|0|0|0|3|0|Air and light against jet lag|
+jhold|K|hide|jet|160000|0|0|0|0|120|Second wall in the luggage room|
+jdip|K||jet|45000|0|0|-.3|0|40|Sealed diplomatic bags|
+yglas|A||yacht|620000|10|0|0|0|0|Bullet-proof glass on the bridge|
+ysafe|A||yacht|380000|8|0|0|0|0|Steel safe room|
+yguar|A||yacht|160000|5|0|0|0|0|Cabin for eight guards|
+ydron|A||yacht|240000|4|1|0|0|0|Shield against drones|
+yhorn|A||yacht|95000|4|2|0|0|0|Sound cannon against pirates|
+ymed|A||yacht|280000|4|0|0|3|0|Ship's hospital|
+yson|A||yacht|120000|3|1|0|0|0|Sonar that sees divers|
+yeng|E|engine|yacht|1400000|0|6|.2|0|0|Bigger engines|
+yheli|E||yacht -yfly -myacht|1200000|0|7|.2|6|0|Helicopter deck|
+ytend|E||yacht|450000|1|5|0|5|0|Fast tender in the garage|
+ysub|E||yacht -yfly -myacht -ysl|5500000|2|8|0|12|120|Submarine for three|
+yflag|L||yacht|65000|0|0|-.6|0|0|Flag of the Cayman Islands|
+yais|L||yacht|15000|0|1|-.5|0|0|Position that can be switched off|
+ychar|L||yacht|120000|0|0|-.5|0|0|Charter papers|Strangers rent it in summer, on paper.
+ydark|L|paint|yacht|240000|0|0|-.5|0|0|Dark blue hull without a name|
+ybeac|I||yacht -yfly|900000|0|0|0|9|0|Beach club at the water|
+ypool|I||yacht -yfly -myacht|1600000|0|0|.1|10|0|Pool with a glass floor|
+yspa|I||yacht|380000|0|0|0|7|0|Spa with a sauna and a steam bath|
+ytoys|I||yacht|180000|0|1|0|6|0|Jet skis and a slide into the sea|
+ycin|I||yacht|260000|0|0|0|5|0|Cinema|
+ychef|I||yacht|210000|0|0|0|5|0|Kitchen of a star chef|
+ygym|I||yacht|140000|0|0|0|4|0|Gym|
+ywine|I||yacht|90000|0|0|0|3|0|Wine cellar|
+yhull|K|hide|yacht|320000|0|0|0|0|600|Water tank that is half a tank|
+ychai|K||yacht|85000|0|0|0|0|200|Double floor in the chain room|
 ## only this one: key | option~price~safety~escape~heat~comfort~kg;
 civic|The seat covers of Luis's mother~40~0~0~0~3~0
 bike|Delivery box on the back~60~0~0~-.3~0~4
@@ -145,7 +189,7 @@ twinprop|Cargo door in the side~32000~0~2~0~0~60
 float|Fishing charter paint~7500~0~0~-.5~0~0
 kingair|Medical flight papers~24000~0~0~-.7~0~0
 caravan|Hatch in the floor~18000~0~4~0~0~0
-lightjet|Conference seats~65000~0~0~0~8~0
+lightjet|Seats that turn to each other~65000~0~0~0~6~0;Mountain runway kit~140000~0~5~0~0~0
 armtruck|Second vault behind the first~34000~3~0~0~0~300
 utilvan|Cones, vests and a work order~350~0~0~-.5~0~0
 cleanvan|Trolleys with a false bottom~900~0~0~-.3~0~40
@@ -159,12 +203,27 @@ tour3|Double beds in place of bunks~38000~0~0~0~9~0
 tour4|Studio in the back lounge~95000~0~0~0~10~0
 tour5|Roof terrace with a hot tub~180000~0~0~.3~14~0
 rib|Shock-proof seats~18000~3~3~0~2~0
-myacht|Garage with a jet ski~85000~0~4~0~6~0
-syacht|Submarine for four~4500000~4~10~0~20~400
+myacht|Garage with a jet ski~85000~0~4~0~6~0;Roof that opens over the bridge~160000~0~0~0~5~0
+syacht|Fire pit on the upper deck~190000~0~0~0~7~0;Second tender, armoured~880000~4~6~0~2~0
 cship|One row of containers nobody lists~60000~0~0~-.4~0~20000
 cargo|Door that opens in the air~140000~0~6~0~0~0
-bigjet|Shower and a dining room~900000~0~0~0~14~0
-airliner|Gym, office and two bedrooms~6500000~0~0~.2~20~0
+bigjet|Dining room for six~900000~0~0~0~10~0;Second bedroom at the back~1400000~0~0~0~12~0
+airliner|Gym, office and two bedrooms~6500000~0~0~.2~20~0;Stairs of its own in the tail~480000~1~4~0~0~0
 helis|Doors off and a searchlight~7500~0~3~.2~0~0
 helim|Winch for a man or a crate~165000~2~6~0~0~0
 helil|Second engine kit for the sea~420000~5~4~0~0~0
+jcj3|One pilot is enough~85000~0~2~0~0~0;Baggage door in the nose~60000~0~0~0~2~25
+jpc24|Cargo door for a whole car engine~240000~0~1~0~0~90;Gravel kit for dirt strips~190000~0~6~-.2~0~0
+jprae|Smooth-air computer~310000~1~0~0~6~0;Kitchen with an oven~150000~0~0~0~5~0
+jchal|Sofa that becomes a bed~120000~0~0~0~5~0;Noise-free cabin~280000~0~0~0~6~0
+jf2k|Three rooms with doors~420000~0~0~0~8~0;Landing at London City~260000~0~5~0~0~0
+jf6x|Window in the roof~340000~0~0~0~7~0;Fighter-jet steering~900000~2~6~0~0~0
+jg8|Four rooms and a crew cabin~1100000~0~0~0~13~0;Almost the speed of sound~2400000~0~8~.2~0~0
+jb787|Throne room with a fireplace screen~9500000~0~0~.2~22~0;Garage for two cars in the belly~5200000~0~4~0~6~400
+ja350|Ballroom with a real dance floor~14000000~0~0~.3~26~0;Lift down to the tarmac~6800000~2~5~0~8~0
+yfly|Sun roof on the flybridge~48000~0~0~0~4~0;Gyro that stops the rolling~190000~1~1~0~5~0
+ysl|Terraces that fold out over the sea~650000~0~0~0~9~0;Glass wall in the owner's room~280000~0~0~0~6~0
+yoas|Infinity pool at the stern~780000~0~0~0~9~0;Silent hours on batteries~1900000~0~3~-.3~4~0
+yhee|Whirlpool on the top deck~240000~0~0~0~6~0;Hull for forty knots~4200000~0~9~.3~0~0
+yfead|Glass lift through all decks~2600000~0~0~0~12~0;Second helicopter in a hangar~7500000~2~9~.2~6~0
+ylur|Concert hall with a stage that rises~18000000~0~0~.2~26~0;Ice-proof hull for the poles~12000000~4~5~0~4~0

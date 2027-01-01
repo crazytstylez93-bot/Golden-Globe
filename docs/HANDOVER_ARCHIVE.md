@@ -1130,3 +1130,5 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **Moved from the handover, Session 148:**
 - v366: 👥 TEAMS, 🎥 directors, shining records.
 - v365: our houses with an artist, 📅 THE WHOLE LABEL.
+
+**Moved from the handover with v377:** v369: 🎬 the music videos. v368: tables everywhere, defence and offence, tours of 8 to 50 cities. v367: 🚘 the convoy of an artist (58 real cars, prompts `docs/CAR_PICTURES.md`).

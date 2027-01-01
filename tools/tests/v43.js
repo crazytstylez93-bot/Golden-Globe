@@ -38,11 +38,11 @@ r=await p.evaluate(B=>{const L=recv43(B.wh).map(idOf43);return {lab:L.includes(B
 /* 5. the Fleet pages (v80: the groups and the filter are on Cargo Runs, the market is the Fleet Shop) */
 await p.evaluate(()=>{go80("Cargo Runs");});await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const v=$("#v-logistics");const o={groups:v.querySelectorAll(".gtb43").length,filt:!!v.querySelector(".fl37"),cards:v.querySelectorAll(".vc43").length,old:/where it goes/i.test(v.innerText),w:document.documentElement.scrollWidth};manage("logistics","Fleet");o.tabs=$("#v-logistics").querySelectorAll("[data-mk43]").length;o.rows=$("#v-logistics").querySelectorAll("table tr").length;go80("Cargo Runs");return o;});
-console.log(JSON.stringify(r));ok(r.groups===8&&r.tabs===13&&r.filt,"Cargo Runs: seven provider groups and the biker routes, the place filter; Fleet Shop: thirteen market tabs (v376) (bikes → planes)");ok(!r.old,"the old 'where it goes' box is gone");ok(r.w<=2560,"nothing scrolls sideways ("+r.w+")");
+console.log(JSON.stringify(r));ok(r.groups===10&&r.tabs===15&&r.filt,"Cargo Runs: nine provider groups and the biker routes, the place filter; Fleet Shop: fifteen market tabs (v377) (bikes → planes)");ok(!r.old,"the old 'where it goes' box is gone");ok(r.w<=2560,"nothing scrolls sideways ("+r.w+")");
 await p.screenshot({path:'shots/v43_fleet.png'});
 r=await p.evaluate(()=>{const b=[...$$("#v-logistics [data-gt43]")].find(x=>x.dataset.gt43==="trap");b.click();const v=$("#v-logistics");const c=$("#v-logistics").querySelectorAll(".vc43[data-f43]").length;manage("logistics","Fleet");[...$$("#v-logistics [data-mk43]")].find(x=>x.dataset.mk43==="plane").click();
 	const rows=$("#v-logistics").querySelectorAll("[data-vb43]").length;$("#v-logistics [data-vb43]").click();const pop=!!$("#modal .fp43");$("#modal").classList.remove("on");return {c,rows,pop};});
-ok(r.c>=1&&r.rows===11&&r.pop,"a group lists its vehicles; the plane tab lists 11 planes (v376); BUY opens the buy window");
+ok(r.c>=1&&r.rows===8&&r.pop,"a group lists its vehicles; the plane tab lists 8 planes (v377); BUY opens the buy window");
 /* 6. the picker for a building: only what fits */
 r=await p.evaluate(B=>{pick43(B.trap,"");const t=[...$$("#modal [data-tb43]")].map(x=>x.dataset.tb43);$("#modal").classList.remove("on");pick43(B.farm,"");const f=[...$$("#modal [data-tb43]")].map(x=>x.dataset.tb43);$("#modal").classList.remove("on");return {t,f};},B);
 console.log(JSON.stringify(r));ok(!r.t.includes("truck")&&!r.t.includes("plane")&&r.t.includes("bike"),"the trap-house picker shows bikes to SUVs only");ok(r.f.includes("plane")&&r.f.includes("truck"),"the farm picker shows trucks and planes");

@@ -4648,3 +4648,17 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Tests brought in line:** `v43`, `v80` (thirteen types, 16 cars, 11 planes), `v242` (ANOTHER CAR opens the list), `v357` (a crew comes in its own real car).
 
 **Found, not repaired (both were there in v375 already):** `v78.js` finds a box that scrolls inside Finances › Stock Market (`.mr350`), `v255.js` counts one street event more than the plan of 250.
+
+## Session 149 (1 January 2027) — v377, jets, yachts and the fleets of the tours
+
+**His words:** "are all means of transportation correctly linked?", "chose from between like 12 private jets from small 9 million ones to large 200+", "yaghts like 8", "make fleets that need to be filled in and can be reused (keep automatic track across all the star recruitment tours and used fleets busses and cars that follow the busses... like for protection during travel)", the bus drop-down "should be a click option with click on x/x free busses and x/x free follow cars for security and tech", "the price of the buses per day should be what the selected fleets gas cost is per day", and about the first picture with 20 trucks: way too many tech vehicles.
+
+**What was wrong before:** a car on a job could drive for a crew too; trips never used our jet or helicopter and always took the dearest boat; tours counted own buses without saying which; trucks and protection cars did not exist; a private jet could hardly be parked; tour buses counted as cargo trucks.
+
+**v377.** 12 jets ($10.99M to $380M) and 8 yachts ($2.9M to $550M) with his 15 outside pictures, 41 new options and two of their own each; a rented hangar, berth and yard; the four click buttons of the plan; fleets with a name; the ledger of a tour with trucks and security; hold-ups on the road; our own jet, helicopter and yacht on trips, stays and voyages; the cars of scouts and drivers count.
+
+**Small choices of ours:** the cheapest real new jet costs about $11M, a new one for $9M does not exist. Trucks: none for a club, one for a theatre, three for a world tour in arenas, about eight in stadiums. From the package First Class up a trip takes our own jet by itself. A yacht sails to the place first, so the day moves. A running tour of an older save keeps its bill (no trucks, no security).
+
+**Prices looked up:** flycraft.com (cost of a private jet), aviationweek.com (purchase planning handbook), flyingmag.com (buyers guide 2025), globalair.com, lovemoney.com (new private jets), wikipedia.org (Boeing Business Jet), boatinternational.com (most expensive yachts for sale).
+
+**Tests brought in line:** `v376` (kinds, fifteen types, the two lines of own buses moved to `v377`), `v370` (three drop-downs, six sums). `v43`, `v80` (fifteen types, eight planes, nine job groups). `v255` still counts 251 street events, as before.
