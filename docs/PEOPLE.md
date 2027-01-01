@@ -527,3 +527,5 @@ Rows of the stage (`fill287`, key `6voc`, tag `vocaltrainer`): 70 in Los Angeles
 **v366 (Session 140) — video directors:** 200 people of the stage (List 4), tag `videodirector`, names of the pages `dblk dlat dwht dafr` in `LATE287`, one to five stars, two favourite genres at most, a signature, three past jobs, a line; about a third in Los Angeles.
 
 **v382 (Session 151): 226 members of 60 groups.** Source `mu`, job artist, 12 groups of two, 14 of three, 16 of four, 12 of five, 6 of six; half free, half with a rival label. Each member has a home, an age, a voice and a tie to the others of the group; `same25` 0 changed (`SKIP=none NEW="mu2878grp_"`), `place` 0 gaps.
+
+**v383 (Session 152): 500 musicians.** Tag `bandmusician`, ids `mu2879mus_…`: 120, 140, 120, 80 and 40 people of one to five stars, 150 in Los Angeles, the rest in 26 cities; one to three instruments; names from pages of their own (`mblk mlat mwht mafr meas`), past jobs `JB383`, skills, traits and a skill tree of the trade `mus`. The groups of the world have players now. `same25` 0 changed (`SKIP=none NEW="mu2878grp_|mu2879mus_"`), `place` 0 gaps.

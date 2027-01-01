@@ -284,5 +284,6 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 - **v380:** `st380` SONGS & RELEASES of a streaming building (a switch with the podcast page); BOOK opens the calendar, `#pok362` pays through the deal sheet.
 - **v381:** `al381:<name>` PUSH ALBUM: no price (the recording stands in the month of the artist); a click opens the calendar with the booth days.
 - **v382:** `gs382` GROUPS (OUR OWN, CASTING, SIGN A GROUP); `gp382:<name>` the page of a group; an offer with money in it goes through the deal sheet.
+- **v383:** the stage in `gs382` and `gp382`; `bd383:<artist>` LIVE BAND; `pt383` a place for a musician; START, MAKE THE SWITCH and a new scout pay through the deal sheet.
 - **v377:** `ve377:<p|t|f>:<id>` the vehicles of a plan, a running tour or a saved fleet (four tabs; BUY WHAT IS MISSING pays through the deal sheet); `fl377` the fleets and every tour vehicle.
 - **v375:** `op375` the options of a car (AGREE pays through the deal sheet, BACK throws the ticks away); `cv375:<song>` the cover of a song or album.

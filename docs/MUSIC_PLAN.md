@@ -1364,3 +1364,21 @@ A vocal trainer: talent a month +0.01, 0.02, 0.03, 0.045, 0.06 (one to five star
 ## v382 (1 January 2027)
 
 **GROUPS.** Operations › Entertainment Business › The Label › 🎶 GROUPS. Two to six artists sign, record, tour, film, win and get paid as one, with the code of an artist. Songs: the average of the members, −6 to +6 for how they get on. The share of a group is the share of its level + 3 points for each member after the first (10 at most); travel +20% a member. EQUAL, LEADER MORE, BY FAME or a slider each. One calendar: a day of the group is a day of every member. A casting takes two days a week for five weeks and the last two days of the sixth week. Who wants to leave gives thirty days; from 60% on they stay. Two leaders gone or everybody under 25: the end; two years later one tour together, tickets +50%. Lists and functions: `python3 tools/codemap.py v382`.
+
+## v383 (1 January 2027)
+
+**THE BAND.** One or two singers, at most seven people. The genre says which places must be filled; a drummer and two guitars always help. An empty place is the producer in the studio and tape on the stage.
+
+| Genre | Must | Stronger | Producer |
+|---|---|---|---|
+| Hip-hop, trap | rapper, DJ | drums, bass, keys, guitar | very big |
+| Spanglish | voice, DJ or guitar | drums, bass, accordion | big |
+| Reggaeton | voice, DJ | percussion, keys, guitar | very big |
+| Corridos | voice, guitar, bass | accordion, drums, brass | small |
+| Latin | voice, percussion, keys, bass | trumpet, sax, violin | small |
+| R&B | voice, keys, drums | bass, guitar, sax | medium |
+| Afrobeats | voice, percussion, drums | guitar, bass, keys, sax | big |
+| House | DJ, keys | voice, sax, percussion | very big |
+| Pop | voice, guitar, drums | bass, keys, violin | medium |
+
+**The screen:** the five best for the chosen place on top, the stage in the middle, the jury (producer, manager, vocal trainer, talent scout) below with 🎤 AUDITION, five a day; the potential on the right. **Later:** own sound grows while the same people play together; a stand-in when somebody is away for more than 14 days; a musician may ask for a solo; a band of up to five behind a solo artist, on tour and on singles.
