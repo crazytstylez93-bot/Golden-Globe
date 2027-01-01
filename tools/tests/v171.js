@@ -29,10 +29,10 @@ r=await p.evaluate(()=>{const g=W2.bribes.filter(b=>b.g162),fresh=()=>{AG162.k="
 T(r.n>0&&r.same,"ages162: "+r.n+" officials' ages equal a fresh build of the table");
 T(r.bumped&&r.re&&r.newTab,"  a seat filled by seat34 (SEATV171) and a new seat table both make it count the seats again");
 /* 3 */
-r=await p.evaluate(()=>{const oldF=old171(sus42,"/* v171 (in place): the same de-duplication (first one kept, same order) with a set instead of a search per link */S.forEach(s=>{const m={};s.lk=s.lk.filter(x=>{const q=m[x.t]||(m[x.t]=new Set());if(q.has(x.r))return false;q.add(x.r);return true;});});","S.forEach(s=>s.lk=s.lk.filter((x,i,a)=>a.findIndex(y=>y.t===x.t&&y.r===x.r)===i));");
+r=await p.evaluate(()=>{/* the wraps of v354 and v357 stand over it now: the body itself is read from the page */const src=[...document.scripts].map(s=>s.textContent).find(s=>s.includes("function sus42(c){")),at=src.indexOf("function sus42(c){"),body=src.slice(at,src.indexOf("\nfunction ",at+5)),base=(0,eval)("("+body+")"),oldF=old171(base,"S.forEach(s=>{const m={};s.lk=s.lk.filter(x=>{const q=m[x.t]||(m[x.t]=new Set());if(q.has(x.r))return false;q.add(x.r);return true;});});","S.forEach(s=>s.lk=s.lk.filter((x,i,a)=>a.findIndex(y=>y.t===x.t&&y.r===x.r)===i));");
 	if(!oldF)return {src:0};const c=case17Add("drug","a bag",5,"holly",{title:"Links"});for(let i=0;i<30;i++)c.ev.push({id:"e171"+i,txt:"x",w:3,known:1,d:Math.floor(G.t),st:"open"});
-	const a=JSON.parse(JSON.stringify(c)),bb=JSON.parse(JSON.stringify(c));const Sa=sus42(a),Sb=oldF(bb);
-	Sa.forEach((s,i)=>{s.lk.push(...s.lk.slice(0,5),{t:"e",r:1},{t:"e",r:"1"});Sb[i].lk.push(...Sb[i].lk.slice(0,5),{t:"e",r:1},{t:"e",r:"1"});});const A=JSON.stringify(sus42(a)),B=JSON.stringify(oldF(bb));
+	const a=JSON.parse(JSON.stringify(c)),bb=JSON.parse(JSON.stringify(c));const Sa=base(a),Sb=oldF(bb);
+	Sa.forEach((s,i)=>{s.lk.push(...s.lk.slice(0,5),{t:"e",r:1},{t:"e",r:"1"});Sb[i].lk.push(...Sb[i].lk.slice(0,5),{t:"e",r:1},{t:"e",r:"1"});});const A=JSON.stringify(base(a)),B=JSON.stringify(oldF(bb));
 	return {src:1,same:A===B,n:Sa.reduce((s,x)=>s+x.lk.length,0)};});
 T(r.src&&r.same,"sus42: the same links in the same order as the old search ("+r.n+" links, duplicates and 1 / \"1\" injected)");
 /* 4 */

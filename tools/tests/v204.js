@@ -99,7 +99,7 @@ r=await p.evaluate(()=>{const V=document.querySelector('.view.page.on');return {
 T(r.m>=5&&!r.old,"the family page: meters "+r.m+", old bars "+r.old);
 // 12
 r=await p.evaluate(()=>{save();return Object.keys(G.v204).sort().join();});await p.reload();await start();
-r=await p.evaluate(()=>({k:Object.keys(G.v204||{}).length,in:!!(G.v204&&G.v204.in&&G.v204.in.e18),b:BUILD_ID}));T(r.k>=5&&r.in,"the saved game lost v204: "+JSON.stringify(r));T(/^v20[4-9]|^v2[1-9]/.test(r.b),"build "+r.b);
+r=await p.evaluate(()=>({k:Object.keys(G.v204||{}).length,in:!!(G.v204&&G.v204.in&&G.v204.in.e18),b:BUILD_ID}));T(r.k>=5&&r.in,"the saved game lost v204: "+JSON.stringify(r));T(/^v20[4-9]|^v2[1-9]|^v[3-9]/.test(r.b),"build "+r.b);
 await p.evaluate(()=>{delete G.v204;save();});await p.reload();await start();
 r=await p.evaluate(()=>{const o={};o.u=G.v204===undefined;o.low=Array.isArray(low204());o.acc=access24("sinaloa")||"";dayTick(Math.floor(G.t)+1);return o;});T(r.u&&r.low,"an older save: "+JSON.stringify(r));
 T(errs.length===0,"page errors: "+errs.join(" | "));
