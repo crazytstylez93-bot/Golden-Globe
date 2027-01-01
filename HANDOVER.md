@@ -19,7 +19,7 @@
 
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
-**What is next: whatever he names. The big test ran on v381 (all tests, both heights) with `audit30` and the map test: Session 150 in `docs/SESSION_NOTES.md`.** **Another chat changes the look of this file: start from the newest `main`.**
+**What is next: the check of everything, `docs/briefs/CHECK_EVERYTHING.md` (bribes, blackmail, jobs, Entertainment Business, holdings). The big test ran on v381 (all tests, both heights) with `audit30` and the map test: Session 150 in `docs/SESSION_NOTES.md`.** **Another chat changes the look of this file: start from the newest `main`.**
 0b. **Who gets which seat:** he fills every seat himself (30 December 2026).
 0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **Two approved plans** (`docs/ACTION_PLAN.md` with `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`; `docs/CRIME_SYSTEMS_PLAN.md`, his document on murder, framing and cleaning money; **Luis himself can be sentenced to death with enough evidence**): **both are built whole, v245 to v255; their pictures are in (v256).** Next: whatever the owner names; what is owed stands below.
 1. **All gang portraits and pop-up pictures are in** (v321). Prompts are ready for **the parish families** (`docs/parish_prompts/`, start with `00_START_HERE.md`): 168 people in Los Angeles (all in, v371), 3,438 elsewhere (356 are in, to number 524; next Houston, 525). All pools are full.
@@ -117,7 +117,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
-> **This chat:** [name the task here]. If I name none: tell me in short what is open and what you recommend, then wait.
+> **This chat:** the check of everything: read `docs/briefs/CHECK_EVERYTHING.md` and start with part 1.
 >
 > Working rules that cost time before: a test never leans on a dice roll (fix `rng` or `frac` in the test); a line "passed when run again" is replayed with its seed; the full battery runs once, before a merge, when everything is finished, and the second window height only for tests about the screen; never edit the game file while a test run is going; a patch or test script with long game code is written to a file and run, never typed as a shell heredoc; no invented flavour text on a pay button, and a pay button is tested with a real click through the deal sheet.
 >
