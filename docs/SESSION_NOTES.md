@@ -4662,3 +4662,15 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Prices looked up:** flycraft.com (cost of a private jet), aviationweek.com (purchase planning handbook), flyingmag.com (buyers guide 2025), globalair.com, lovemoney.com (new private jets), wikipedia.org (Boeing Business Jet), boatinternational.com (most expensive yachts for sale).
 
 **Tests brought in line:** `v376` (kinds, fifteen types, the two lines of own buses moved to `v377`), `v370` (three drop-downs, six sums). `v43`, `v80` (fifteen types, eight planes, nine job groups). `v255` still counts 251 street events, as before.
+
+## Session 150 (1 January 2027) — v378 to v381, the big test
+
+**His words:** "do the big test, then merge and adjust the md's where needed. Then give me the file back"; Silk Vice "in the virtual section between the hotels and the funerals"; "in heists and jobs if they take a cut of the cash then I do not want hiring costs anymore"; streaming branches with "upgrades and agenda events and activities focused on streaming pre releases or duets or songs"; "a push album section" in the calendar and the studio that fills the calendar with booth sessions.
+
+**v378.** Silk Vice stands in Virelli Cultural Holdings again. **v379.** Who shares in the haul costs no hiring fee. **v380.** Nine activities and ten upgrades in the streaming buildings. **v381.** PUSH ALBUM, by hand and by the manager himself.
+
+**Small choices of ours:** an album keeps its ten songs, so six singles get four new songs beside them; an album comes out on a Friday; a manager of two stars starts one by himself when three singles wait, never for an artist whose calendar is filled by hand; in the calendar the nine streaming activities are one row (the three groups stand under the filter "Streaming"), so that the list still fits beside the booking panel.
+
+**The test runner (`run.js`, `steady.js`):** the first try of a test runs without the animations of the page (`CALM`, the browser's own "reduce motion"): at rest the page then costs the machine nothing instead of three quarters of a core. A test that fails that way runs again with them. `MOTION=1`: always with them.
+
+**Tests brought in line:** `v46b` (the refusal is set by hand, the line of its own victim), `v47` (six figures since v347), `v51` (since v345 nobody of the family marries one of the family), `v54`, `v67`, `v79` (the CASES door of v358).

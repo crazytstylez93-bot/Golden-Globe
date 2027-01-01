@@ -641,5 +641,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **Jets, yachts and the fleets of the tours (v377, Session 149):** 12 jets, 8 yachts, rented parking, reusable fleets, petrol instead of rent, own jet and yacht on trips, one vehicle in one place.
 - [x] **Silk Vice in Virelli Cultural Holdings (v378, Session 150):** between La Pace Eternal and the hotels; money, seats, shares and old saves go along.
 - [x] **No hiring fee for who shares in the haul (v379, Session 150):** heists and raids, and no drivers' night on the bill.
+- [x] **Songs, duets and pre-releases in the streaming buildings (v380, Session 150):** nine activities, ten upgrades; booked from the podcast page, the building, a song and the calendar.
+- [x] **PUSH ALBUM (v381, Session 150):** the singles without an album go on one; the calendar fills with booth days for the missing ones up to the chosen day.
 - [ ] **The 20 inside pictures of the jets and yachts** (`docs/JETS_YACHTS_PICTURES_INSIDE.md`): the same way.
 - [ ] **The 80 inside pictures of the fleet** (`docs/FLEET_PICTURES_INSIDE.md`): into `images/fleet/` as `<key>_in.webp`, then `python3 tools/pictures.py`.
