@@ -4657,7 +4657,7 @@ He sent three pictures of text in narrow columns and then the district panel on 
 
 **v377.** 12 jets ($10.99M to $380M) and 8 yachts ($2.9M to $550M) with his 15 outside pictures, 41 new options and two of their own each; a rented hangar, berth and yard; the four click buttons of the plan; fleets with a name; the ledger of a tour with trucks and security; hold-ups on the road; our own jet, helicopter and yacht on trips, stays and voyages; the cars of scouts and drivers count.
 
-**Small choices of ours:** the cheapest real new jet costs about $11M, a new one for $9M does not exist. Trucks: none for a club, one for a theatre, three for a world tour in arenas, about eight in stadiums. From the package First Class up a trip takes our own jet by itself. A yacht sails to the place first, so the day moves. A running tour of an older save keeps its bill (no trucks, no security).
+**Small choices of ours:** the cheapest real new jet costs about $11M, a new one for $9M does not exist. Trucks: none for a club, one for a theatre, two or three in arenas, about six for a world tour of stadiums. From the package First Class up a trip takes our own jet by itself. A yacht sails to the place first, so the day moves. A running tour of an older save keeps its bill (no trucks, no security).
 
 **Prices looked up:** flycraft.com (cost of a private jet), aviationweek.com (purchase planning handbook), flyingmag.com (buyers guide 2025), globalair.com, lovemoney.com (new private jets), wikipedia.org (Boeing Business Jet), boatinternational.com (most expensive yachts for sale).
 
