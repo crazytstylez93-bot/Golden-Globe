@@ -4698,3 +4698,25 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Found on the way:** a hurt member who is no artist never came back; the stand-in was not counted in the potential; the Talent page ran 73 px over its edge with a pupil (older than v382).
 
 **Tested:** `v383` 62 of 62 and `v382` 56 of 56 at 1294, 1331 and 1440 high; `v110 v114 v287 v288 v290 v291 v292 v293 v296 v304 v307 v318 v335 v346 v361 v362 v364 v366 v370 v372 v373 v381`; `place`, `text119`, `rete`; `same25` against v381: 0 changed; `dup` 0; `reach` only the kept names. **Brought in line:** `v287` (2,663 people), `v362` (thirteen things to do), `v373` (thirteen trades, 200 steps), `v382`. **Not tested:** the big check, `audit30`, the second map window.
+
+## Session 153 (1 January 2027) — v384, the check of everything
+
+**What he asked:** the check of everything (`docs/briefs/CHECK_EVERYTHING.md`), one part at a time with a short table: bribes, blackmail, jobs, the Entertainment tab, the holdings, the rest. No new features. A broken link or a wrong sum repaired at once; what only looks strange: asked.
+
+**What was wrong and is repaired:** see `docs/CODE_MAP.md` › v384. The largest: about $5 million a month left the house without a name in the book; people who died, sat in prison or lay in hospital came back to work when a house closed or a seat was emptied; findings on officials went into a list nobody read; the money of paid shows was lost when a star died or left; children of officials could be offered a bribe; the hire button did not say its price.
+
+**Checked:** in code, with robots that click every button and compare button, deal sheet, purse and book, with real clicks, and with 120 to 140 days, old file against new: the same money to the dollar.
+
+**My questions to him:** `docs/OPEN_POINTS.md` › v384.
+
+**Tested:** `v384` 21 of 21 at 1440 and 1294; `dup` 0, `reach` only the kept names; `tabs2 old mw28 v312 clickall link30 lag97 how107 text119`; an old save. **The big test was stopped on his word** ("I didn't ask for a big test") after 112 of 626 runs: 4 complained, none a fault in the game: `v46b` looked for a finding in the old place, `v125` and `v132` did not know the musician (v383), `v89` (speed) passes alone. Three brought in line, run again, green. **Not tested:** the rest of the big test, `audit30`, the large bank loan (Legal reputation 400).
+
+## Session 153, second part (1 January 2027) — v385, the ledger
+
+**What he asked:** "Check if everything going into the ledger and going out is correct … check if every cost in every tab and every profit in every tab is correctly put in place and in the ledger."
+
+**How:** every place in the code where money moves was listed with the line it books; robots clicked through all tabs, the houses, the label, listed companies and officials (121 clicks that cost or bring money: price = money = ledger, no difference); month by month The Books, The Budget, Monthly Overview, Dirty Cash, the holdings ledger and the pots against each other; old file against new, 120 days on a new game and 64 days on a large save: the same money to the dollar.
+
+**What was wrong and is repaired:** `docs/CODE_MAP.md` › v385. The largest: The Budget and "Where did my money go" left out heads and managers and the cash in houses (about $800,000 a month); a seized building still earned on the page of its branch; money sent through shells or the foundation stood as a cost and again as an income; upgrading a building was booked twice; the HIRE button did not say the flight ($2,200 on the button, $11,200 gone); Dirty Cash said "expected $564,300" where $16,923 came in.
+
+**Tested:** `v385` 21 of 21 and `v384` 21 of 21 at 1440 and 1294; 29 older tests of money, law, people and the label (v34 to v367) at 1440. Brought in line: `v259` (a team with nobody in it is sent home since v384), `v323` (the action tables ask for the function of today), `v73` (The Budget shows only groups with money). `dup` 0, `reach` only the kept names. **Not run: the big test and `audit30`** (only when he asks).
