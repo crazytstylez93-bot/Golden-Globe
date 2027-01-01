@@ -18,7 +18,7 @@ r=await p.evaluate(()=>{const P=G.fam22.p,M="Marco Virelli",A="Angelo Virelli",F
 console.log(JSON.stringify(r));
 ok(r.sib&&r.half&&r.parent&&r.gp&&r.sisters,"siblings, half-siblings, parents, grandparents and Nonna's sister are the forbidden line");
 ok(!r.cousin&&r.line&&!r.aunt,"cousins and aunt / nephew may marry");
-ok(r.wed===true&&r.wedSib===false,"canWed44: cousins yes, brothers no "+r.wed+"/"+r.wedSib);ok(r.cand,"the partner box lists a cousin as 🩸 the bloodline");
+/* v345: nobody of the family courts or marries one of the family (kin345); the line of v51 itself (line51) still reads the same */ok(r.wed===false&&r.wedSib===false,"canWed44: nobody of the family, cousins nor brothers "+r.wed+"/"+r.wedSib);ok(!r.cand,"the partner box lists no cousin");
 r=await p.evaluate(()=>{const M="Marco Virelli",F=window.W51,R=G.rep.respect||0;marry44(M,F,"test");return [G.fam22.p[M].sp===F,(G.rep.respect||0)-R];});
 ok(r[0]&&r[1]>=1,"a wedding inside the bloodline: married, Respect +1 "+JSON.stringify(r));
 /* 2. blackmail outcome */

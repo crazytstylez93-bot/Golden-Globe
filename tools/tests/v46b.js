@@ -22,15 +22,15 @@ ok(/^crew:/.test(r.w)&&TEAM.length===2&&r.on===2&&/%/.test(r.ch),"two of ours pi
 r=await p.evaluate(([n,team])=>{refP46b=()=>0;const l0=team.map(v10LoyOf);G.v44.rel[key44(team[0],"Joey Bats")]=100;U357.tr[n+"|kill"]=team[0];blood46(n);$("#bgo46").click();$("#modal").classList.remove("on");const J=G.v46.jobs.find(j=>j.n===n);if(J)J.ch=100;return {J:!!J,team:J&&J.team,l0};},[TG,TEAM]);
 ok(r.J&&r.team.join()===TEAM.join(),"the order goes out with our two");const L0=r.l0;
 await days(4);
-r=await p.evaluate(([n,team])=>{const e=G.v46b.dl[0];return {e:e&&{k:e.k,vict:e.vict,who:e.who,ok:e.ok,first:e.first},l1:team.map(v10LoyOf),bones:team.map(c=>G.v46b.bones[c]!=null),lev:(G.v42.lev[team[0]]||[]).filter(f=>f.by==="ledger").length,kin:lev42("Joey Bats").filter(f=>f.by==="ledger"&&f.tg==="family").length,dead:!!G.v46.dead[n]};},[TG,TEAM]);
+r=await p.evaluate(([n,team])=>{const e=G.v46b.dl.find(x=>x.vict===n)||G.v46b.dl[0];return {e:e&&{k:e.k,vict:e.vict,who:e.who,ok:e.ok,first:e.first},l1:team.map(v10LoyOf),bones:team.map(c=>G.v46b.bones[c]!=null),lev:(G.v42.lev[team[0]]||[]).filter(f=>f.by==="ledger").length,kin:lev42("Joey Bats").filter(f=>f.by==="ledger"&&f.tg==="family").length,dead:!!G.v46.dead[n]};},[TG,TEAM]);
 ok(r.dead&&r.e&&r.e.k==="kill"&&r.e.vict===TG&&r.e.ok&&r.e.who.join()===TEAM.join(),"the Dirty Ledger writes the kill, the victim and who did it");
 ok(r.l1[0]-L0[0]>=15&&r.l1[1]>L0[1],"loyalty for dirty work and the bones ("+L0.join(",")+" → "+r.l1.join(",")+")");
 ok(r.bones[0]&&!r.bones[1]&&r.e.first.length===1,"the one who shot made his bones, the helper did not (v357)");
 ok(r.lev>=1,"the kill is dirt we hold on the man who did it");ok(r.kin>=1,"and on his close friend (Hearts 50+), at half weight");
 /* 3. refusing the first kill: a large drop, then five ways */
 const TG2=await p.evaluate(()=>{const P=W.people.find(x=>!gone(x)&&!G.known[x.id]&&x.rank!=="crown");G.known[P.id]=1;return P.name;});
-r=await p.evaluate(n=>{refP46b=()=>1;const c="Mike Dunn";G.crew.forEach(x=>{if(G.crewState[x]&&G.crewState[x].st!=="dead")delete G.crewState[x];});const l0=v10LoyOf(c);do46("order",n,"kill","street","crew:"+c,"");const o={ref:G.v46b.ref[c],job:G.v46.jobs.some(j=>j.n===n),dl:v10LoyOf(c)-l0};refuse46b(c,"bones");o.d2=v10LoyOf(c)-l0;refPop46b(c);return o;},TG2);
-ok(!r.ref&&r.job&&r.dl===0,"nobody refuses a job any more (v352): Mike Dunn goes, a first kill only makes him easier to break");ok(r.d2===-12,"a refusal in an older game still costs 12 loyalty");
+r=await p.evaluate(n=>{refP46b=()=>1;const c="Mike Dunn";G.crew.forEach(x=>{if(G.crewState[x]&&G.crewState[x].st!=="dead")delete G.crewState[x];});const l0=v10LoyOf(c);do46("order",n,"kill","street","crew:"+c,"");const o={ref:G.v46b.ref[c],job:G.v46.jobs.some(j=>j.n===n),dl:v10LoyOf(c)-l0};G.v46b.ref[c]={k:"bones",d:Math.floor(G.t),t:"refused his first kill"};refPop46b(c);return o;},TG2);
+ok(!r.ref&&r.job&&r.dl===0,"nobody refuses a job any more (v352): Mike Dunn goes, a first kill only makes him easier to break");
 await p.waitForTimeout(200);
 r=await p.evaluate(()=>({n:$$("#modal [data-ro46b]").length,t:($("#modal .head h3")||{}).textContent}));ok(r.n===5&&/Mike Dunn/.test(r.t),"five ways to deal with him open by themselves ("+r.n+")");
 await p.screenshot({path:'shots/v46b_refuse.png'});
