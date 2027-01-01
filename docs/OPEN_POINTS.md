@@ -696,3 +696,11 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [ ] **v275:** Is any page, pop-up or hover still too small, or one too large? Is $50.1M in the bar enough (the exact sum in the hover)? The two large trees and small raid labels are 19 px: fine?
 - [ ] **v362:** the picture `b_dripm.webp` (a medium Drip House) is not made yet; `b_drip` stands in its place.
 - [ ] **v327:** big raids are open early: raise the targets?
+
+## v384 — questions of the check of everything (Session 153)
+
+- [ ] **Safe house:** hidden sources are found 35 % a look, four looks: about 40 of 45 hunts end in a death, 4 of 45 without protection. Recommended: about 10 % a look.
+- [ ] **Missed pay:** half of the officials walk, the other half work that month unpaid. Recommended: keep.
+- [ ] **What officials take off the danger of a job** counts on missions; on raids and heists only when the police arrives. Recommended: leave.
+- [ ] **Nonna's two pizzerias and Nonna's Cuts** cannot be upgraded. Recommended: allow, in a later version.
+- [ ] **Assunta Russo:** her name is his call. **Maria Dellepiane (14)** has the name of her mother.

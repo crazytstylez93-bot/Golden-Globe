@@ -118,6 +118,7 @@ Look up: `python3 tools/codemap.py seat98`.
 - The music engine is `tools/music/engine.js` (v374, put in by `put_engine.py`): never change how it writes a song, never print `#ggs321c` (7 MB).
 - A CSS `display:…!important` beats the game's own `style.display="none"` (v326).
 - No `:has()` rule (v299). Read all sizes and styles of a page first, then write (v357).
+- A new way money comes in or leaves: `fn=by384(fn,"<OUT14 key>","<IN36 key>")`; whoever sets people idle goes through `still384` (the dead stay dead) (v384).
 - Day 0 is a day: test `!=null`, never truth (v357).
 
 ## Invariants

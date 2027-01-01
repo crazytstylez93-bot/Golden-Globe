@@ -4698,3 +4698,13 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Found on the way:** a hurt member who is no artist never came back; the stand-in was not counted in the potential; the Talent page ran 73 px over its edge with a pupil (older than v382).
 
 **Tested:** `v383` 62 of 62 and `v382` 56 of 56 at 1294, 1331 and 1440 high; `v110 v114 v287 v288 v290 v291 v292 v293 v296 v304 v307 v318 v335 v346 v361 v362 v364 v366 v370 v372 v373 v381`; `place`, `text119`, `rete`; `same25` against v381: 0 changed; `dup` 0; `reach` only the kept names. **Brought in line:** `v287` (2,663 people), `v362` (thirteen things to do), `v373` (thirteen trades, 200 steps), `v382`. **Not tested:** the big check, `audit30`, the second map window.
+
+## Session 153 (1 January 2027) — v384, the check of everything
+
+**What he asked:** the check of everything (`docs/briefs/CHECK_EVERYTHING.md`), one part at a time with a short table: bribes, blackmail, jobs, the Entertainment tab, the holdings, the rest. No new features. A broken link or a wrong sum repaired at once; what only looks strange: asked.
+
+**What was wrong and is repaired:** see `docs/CODE_MAP.md` › v384. The largest: about $5 million a month left the house without a name in the book; people who died, sat in prison or lay in hospital came back to work when a house closed or a seat was emptied; findings on officials went into a list nobody read; the money of paid shows was lost when a star died or left; children of officials could be offered a bribe; the hire button did not say its price.
+
+**Checked:** in code, with robots that click every button and compare button, deal sheet, purse and book, with real clicks, and with 120 to 140 days, old file against new: the same money to the dollar.
+
+**My questions to him:** `docs/OPEN_POINTS.md` › v384.

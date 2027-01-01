@@ -645,6 +645,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **PUSH ALBUM (v381, Session 150):** the singles without an album go on one; the calendar fills with booth days for the missing ones up to the chosen day.
 - [x] **GROUPS (v382, Session 151):** two to six artists as one; three ways in (our own, a casting of six weeks, 60 groups of the world with 226 new people); who gets what; somebody wants to leave with ten offers; disses by hand; a reunion after two years; the name can be changed at any time and stands out on every song, award and list.
 - [x] **THE BAND (v383, Session 152):** places by genre, 500 musicians, the stage with the five best on top and the jury below, auditions, own sound, stand-ins, the solo, live bands.
+- [x] **The check of everything (v384, Session 153):** bribes, blackmail, jobs, the Entertainment tab, holdings and the rest; broken links and wrong sums repaired, no new features.
 - [ ] **Pictures for the groups:** a poster of a group and a picture of the casting (stand-ins: `mus_signed`, `mus_scout`).
 - [ ] **The 20 inside pictures of the jets and yachts** (`docs/JETS_YACHTS_PICTURES_INSIDE.md`): the same way.
 - [ ] **The 80 inside pictures of the fleet** (`docs/FLEET_PICTURES_INSIDE.md`): into `images/fleet/` as `<key>_in.webp`, then `python3 tools/pictures.py`.
