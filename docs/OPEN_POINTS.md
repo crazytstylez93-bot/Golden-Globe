@@ -704,3 +704,7 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [ ] **What officials take off the danger of a job** counts on missions; on raids and heists only when the police arrives. Recommended: leave.
 - [ ] **Nonna's two pizzerias and Nonna's Cuts** cannot be upgraded. Recommended: allow, in a later version.
 - [ ] **Assunta Russo:** her name is his call. **Maria Dellepiane (14)** has the name of her mother.
+
+## v385 — the ledger (Session 153)
+
+- [ ] **The name of the month:** on the 1st the holdings ledger writes the result under the month that ended, the big ledger under the month that begins (the day the money moves). Same money, one month apart. Recommended: both under the month that ended.

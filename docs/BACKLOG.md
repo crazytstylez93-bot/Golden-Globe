@@ -649,3 +649,4 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [ ] **Pictures for the groups:** a poster of a group and a picture of the casting (stand-ins: `mus_signed`, `mus_scout`).
 - [ ] **The 20 inside pictures of the jets and yachts** (`docs/JETS_YACHTS_PICTURES_INSIDE.md`): the same way.
 - [ ] **The 80 inside pictures of the fleet** (`docs/FLEET_PICTURES_INSIDE.md`): into `images/fleet/` as `<key>_in.webp`, then `python3 tools/pictures.py`.
+- [x] **The ledger (v385, Session 153):** every cost and every income under its right name; The Budget, Monthly Overview, Dirty Cash, the label and the holdings say the same as the ledger; HIRE shows the flight; the buttons of gangs, officials and cases use the functions of today.
