@@ -1132,3 +1132,5 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 - v365: our houses with an artist, 📅 THE WHOLE LABEL.
 
 **Moved from the handover with v377:** v369: 🎬 the music videos. v368: tables everywhere, defence and offence, tours of 8 to 50 cities. v367: 🚘 the convoy of an artist (58 real cars, prompts `docs/CAR_PICTURES.md`).
+
+**Moved from the handover with v379:** v363: 📒 the ledger of every holding. v357 to v361, v365, v366: the archive. v354: the case boards (`docs/CASE_BOARD_PLAN.md`). v353: 183 of his pictures, the fan, PULL INFO. v352: a pay bar for each person on a hit or an abduction; pay + loyalty = who talks, and when. v351: the shareholders' table. v350: GO PUBLIC, the Pacific 500.

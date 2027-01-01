@@ -639,5 +639,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **Options for the convoy cars (v375, Session 147):** 247 options, templates, CAR SAFETY and FLAIR; 116 car pictures; covers of songs and albums that open and change; 80 star pictures.
 - [x] **The whole fleet (v376, Session 148):** 22 new vehicles and the 58 star cars for sale, options for all 138, the whole car list on raids and heists, safety, escape and heat, links to tours, sea, air and escapes; 80 pictures.
 - [x] **Jets, yachts and the fleets of the tours (v377, Session 149):** 12 jets, 8 yachts, rented parking, reusable fleets, petrol instead of rent, own jet and yacht on trips, one vehicle in one place.
+- [x] **Silk Vice in Virelli Cultural Holdings (v378, Session 150):** between La Pace Eternal and the hotels; money, seats, shares and old saves go along.
+- [x] **No hiring fee for who shares in the haul (v379, Session 150):** heists and raids, and no drivers' night on the bill.
 - [ ] **The 20 inside pictures of the jets and yachts** (`docs/JETS_YACHTS_PICTURES_INSIDE.md`): the same way.
 - [ ] **The 80 inside pictures of the fleet** (`docs/FLEET_PICTURES_INSIDE.md`): into `images/fleet/` as `<key>_in.webp`, then `python3 tools/pictures.py`.

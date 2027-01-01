@@ -403,7 +403,7 @@ A new, sixth holding: **Santo Nero Record Label**. It works like the other five:
 
 | **Branch** | **Sizes** | **Icon** | **What it does** |
 |-|-|-|-|
-| Silk Vice | M | 💋 | Moves here from Virelli Cultural Holdings. Small, exclusive shows. |
+| Silk Vice | M | 💋 | Moves here from Virelli Cultural Holdings. Small, exclusive shows. **(1 January 2027, v378: back in Virelli Cultural Holdings on his word; the shows stay.)** |
 | Club Santo Nero | L | 🍸 | Moves here too. Club nights; the specialities Jazz, Latin, Hip-hop and House already exist. |
 | South Central Sound | M, L | 🎙️ | The recording studio. **Counts as an HQ.** |
 | Blackwave Streaming | S, M | 📡 | Data centre and podcast rooms. **Counts as an HQ.** |
@@ -851,7 +851,7 @@ Found in the game file at v280. Look each name up with tools/codemap.py before u
 
 These were filled in to complete the plan. Say so if one should be different; otherwise they are built like this.
 
-- Club Santo Nero moves into the label holding, together with Silk Vice.
+- Club Santo Nero moves into the label holding, together with Silk Vice. (1 January 2027, v378: Silk Vice went back to Virelli Cultural Holdings.)
 
 - The ten genres are groups; every real sound of a place falls under one of them.
 
