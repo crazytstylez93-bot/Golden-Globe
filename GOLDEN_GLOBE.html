@@ -55470,7 +55470,7 @@ function fill312(w,v){const L=LK312,x={w,v,at:Date.now()};L.tabs.push(x);if(!L.r
 let BASE312=null;
 function base312(){if(G&&!PX312.has(G))BASE312=G;return BASE312;}
 function open312(v){if(!v||!G)return null;if(MAPWIN){toast("Open it from the game.");return null;}if(document.fullscreenElement&&!lk312().tabs.length)toast("The new tab waits behind the full screen.");
-	const w=window.open("about:blank","_blank");if(!w){toast("The browser blocked the tab: allow pop-ups for this file.");return null;}
+	let w=null;try{w=window.open("about:blank","_blank");}catch(e){}if(!w){toast("The browser blocked the tab: allow pop-ups for this file.");return null;}
 	if(TAB312)TAB312.m.fill312(w,v);else fill312(w,v);return w;}
 function drop312(w){const L=LK312;if(!L)return;const n=L.tabs.length;L.tabs=L.tabs.filter(x=>x.w!==w&&alive312(x.w));if(L.lead===w||!alive312(L.lead))L.lead=window;if(n!==L.tabs.length)setTimeout(norm312,1500);}
 function norm312(){const L=LK312;if(!L||!G||FL312)return;if($("#modal").classList.contains("on")||L.tabs.some(x=>{try{return x.w.document.querySelector("#modal.on,#deal72.on");}catch(e){return false;}})){clearTimeout(norm312.t);norm312.t=setTimeout(norm312,V312.busy);return;}
