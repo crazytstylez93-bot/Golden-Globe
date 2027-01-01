@@ -82,7 +82,7 @@ r=await p.evaluate(()=>{const o={};const L=CONTACTS.map(c=>c[0]).filter(n=>!G.cr
 T(r.r0===2&&/Corner crew in .*\$1,200 this month/.test(r.runs),"a hustler's job: "+r.r0+" "+r.runs);T(r.h&&r.n===4&&r.r1<2&&r.new===2,"the crew gets a new hustler: "+JSON.stringify(r));
 // 10
 r=await p.evaluate(()=>{save();return 1;});await p.reload();await start();
-r=await p.evaluate(()=>({log:(G.v205&&G.v205.log||[]).length,b:BUILD_ID}));T(r.log>=4,"the saved game lost v205: "+JSON.stringify(r));T(/^v20[5-9]|^v2[1-9]/.test(r.b),"build "+r.b);
+r=await p.evaluate(()=>({log:(G.v205&&G.v205.log||[]).length,b:BUILD_ID}));T(r.log>=4,"the saved game lost v205: "+JSON.stringify(r));T(/^v20[5-9]|^v2[1-9]|^v[3-9]\d\d/.test(r.b),"build "+r.b);
 await p.evaluate(()=>{delete G.v205;delete G.v204;save();});await p.reload();await start();
 const u0=await p.evaluate(()=>G.v205===undefined);await p.evaluate(()=>{prof24(Object.keys(G.fam22.p).find(n=>n!=="Luis Virelli"&&adult22(G.fam22.p[n])));});await p.waitForTimeout(600);
 r=await p.evaluate(u=>({u,tile:!!document.querySelector('#modal .jb205')}),u0);T(r.u&&r.tile,"an older save: "+JSON.stringify(r));

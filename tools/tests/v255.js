@@ -20,7 +20,7 @@ r=await p.evaluate(()=>{const sp={};EVT255.forEach(E=>sp[E.i[0]]=(sp[E.i[0]]||0)
 	return {n:EVT255.length,ids:new Set(EVT255.map(E=>E.i)).size,sp:Object.keys(sp).sort().map(k=>k+sp[k]).join(" "),W,c:EVT255.filter(E=>E.c.length!==3||E.c.some(c=>!c.t.trim())).map(E=>E.i),t:EVT255.filter(E=>E.t.length!==2||E.t[0]===E.t[1]||E.t.some(t=>t.length<20||!/[.?!"]$/.test(t))).map(E=>E.i),op:EVT255.filter(E=>E.A.some(x=>x.k!=="?"&&x.k!=="~"&&!OP255[x.k])).map(E=>E.i),ph:all.filter(t=>(t.match(/\{(\w+)\}/g)||[]).some(x=>!["{n}","{s}","{kg}","{g}","{house}","{shop}","{city}"].includes(x))),
 		kid:all.filter(t=>/\b(child|children|kid|kids|boy|girl|teen|school ?boy|minor)s?\b/i.test(t)),dup:all.filter((t,i)=>t.length>30&&all.indexOf(t)!==i),k:EVT255.filter(E=>!KD255[E.k]).length,un:EVT255.filter(E=>/undefined|NaN/.test(JSON.stringify(E.c))).length};});
 console.log("     "+J(r));
-ok(r.n===251&&r.ids===251&&r.sp==="A26 B40 C22 D8 E18 F28 G20 H10 I12 J20 K8 L22 M9 N8","251 events in the spread of the plan: "+r.sp);
+ok(r.n===250&&r.ids===250&&r.sp==="A26 B40 C22 D8 E18 F28 G20 H10 I12 J20 K8 L22 M8 N8","250 events (M01 left with v347) in the spread of the plan: "+r.sp);
 ok(!r.c.length&&!r.t.length&&!r.op.length&&!r.ph.length&&!r.dup.length&&!r.k&&!r.un,"each has two wordings and three answers, and every answer is made of things the game can do "+J([r.c,r.t,r.op,r.ph,r.dup]));
 console.log("     words to look at (nobody under 18 in any event): "+J(r.kid));
 

@@ -1,0 +1,29 @@
+// v374 (Session 145): the new music engine (tools/music/engine.js). Every style makes a full song that is over in time; the same numbers always give the same song;
+// the short beat behind a name is the chorus of that very song, of an album its first one; it never cuts off a full song that plays.
+// Run: node v374.js   (GGF=<file> tests another copy, H=<height>)
+const {chromium}=require('playwright');const path=require('path');
+let ok=0,bad=0,r;const T=(c,m)=>{if(c){ok++;console.log("  ✔",m);}else{bad++;console.log("  ✘",m,"·",JSON.stringify(r).slice(0,1200));}};
+const URL='file://'+(process.env.GGF||path.resolve(__dirname,'../../GOLDEN_GLOBE.html'));
+let P0=null;(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const errs=[];
+const open=async(st,url,old)=>{const ctx=await b.newContext({viewport:{width:2515,height:+(process.env.H||1331)}});await ctx.addInitScript(s=>{try{localStorage.setItem("gg-in321","0");}catch(e){}if(s&&!sessionStorage.getItem("m")){localStorage.setItem(s[0],s[1]);sessionStorage.setItem("m","1");}},st);
+	const p=await ctx.newPage();P0=p;p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'||m.type()==='warning'&&/^v(28[78]|29\d|3\d\d\w?) /.test(m.text()))errs.push(m.text());});await p.goto(url||URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof V317!=='undefined');
+	await p.evaluate(()=>{showDinner33=brief64=paper=storyShow=storyDaily=show245=function(){};window.off=()=>{STK32.length=0;document.querySelector("#modal").classList.remove("on");};
+		window.fit=()=>{const P=document.querySelector("#modal > .pop"),R=P.getBoundingClientRect(),o=[];if(R.left<-1||R.top<-1||R.right>innerWidth+1||R.bottom>innerHeight+1)o.push("outside the screen");P.querySelectorAll("b,span,button,em,strong,time").forEach(e=>{if(e.offsetWidth&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflow!=="visible")o.push((e.className||e.tagName)+" cut: "+e.textContent.slice(0,40));});const bd=P.querySelector(".bd62");if(bd&&bd.scrollHeight>bd.clientHeight+3)o.push("scrolls "+(bd.scrollHeight-bd.clientHeight));return o;};
+		window.sgn=(st,mx,fo,gn,i)=>{const p=fill287().list.filter(x=>x.k==="art"&&free288(x)&&(!gn||x.gn===gn))[i||0],n=p.n;v288Fix().fi[n]={d:ev288(),h:"",c:"Los Angeles",lo:mx,hi:mx,till:ev288()+30};v288Fix().tl[n]={st,mx,fo};sign288(n);G.trust[n]=90;return n;};});return p;};
+const start=p=>p.evaluate(()=>{G=newState("GG-t321c");start();pause();off();G.cash+=9e9;["snr","vch","vat"].forEach(h=>{const x=hd35(h);x.f=["Uncle Paolo Virelli","Marco Virelli"];if(h==="snr")v287Fix().fg=["hip","span"];sign35(h);});["silk","club","sound","atel","talent"].forEach(s=>{br35(s).head="Uncle Paolo Virelli";});["talent","sound"].forEach(s=>{const S=sp287(s),P=places35(S);buyNow35(s,P[0].id,{}).ready=0;});window.N1=sgn(1,3,2e4,"hip");
+	const sing=(k,t)=>{const A=art288(N1),R=rooms290()[0];A.rec={k,at:R?R.id:"lb296",d:ev288(),end:ev288(),f:"",t};return done290(N1,ev288()).id;};window.S1=sing("s","First Take");window.S2=sing("s","Second Take");window.A1=sing("al","Long Player");return [N1,S1,S2,A1];});
+const song=(p,id)=>p.evaluate(id=>{const s=find290(id),x=song321c(s);return JSON.stringify([x,GGMusic.makeSong(x.genre,x.sub,x.level,x.seed)]);},id);
+let p=await open();const wait=ms=>p.waitForTimeout(ms),shot=async n=>{if(process.env.SHOT){await p.mouse.move(4,4);await wait(500);await p.screenshot({path:process.env.SHOT+"/v374_"+n+".png"});}};
+const [N1,S1,S2,A1]=await start(p);
+r=await p.evaluate(()=>{const M=GGMusic,o={n:0,bad:[],ms:0},no=new Set();for(const g in M.genreKeys)for(let s=0;s<10;s++){const S=M.makeSong(g,s,s%4,4e4+s*31),t=performance.now(),C=M.compose(S,60);o.ms=Math.max(o.ms,performance.now()-t);o.n++;if(!(C.len>=45&&C.len<=60.5)||C.ev.length<100||C.ev.some(e=>!(e.t>=0&&e.t<=C.len+1)))o.bad.push([S.name,C.len,C.ev.length]);if(!C.secs.some(x=>x[1]==="Chorus"))o.bad.push([S.name,C.secs.map(x=>x[1])]);no.add(JSON.stringify(C.ev.slice(0,200)));}o.u=no.size;return o;});
+T(r.n===100&&!r.bad.length&&r.u===100,"100 styles: a song of 45 to 60 seconds with a chorus, no two alike");T(r.ms<400,"a song is written in "+Math.round(r.ms)+" ms at most");
+const a=await song(p,S1);r=[await p.evaluate(()=>{const f=GGMusic.beat;window.BT=[];GGMusic.beat=function(s){BT.push(s);return f.apply(this,arguments);};return GGMusic.genreKeys.hip;})];
+const click=async()=>p.evaluate(()=>{BT.length=0;PL306.t=0;});
+await click();await p.evaluate(id=>beat306("hip",id),S1);r=await p.evaluate(id=>[BT[0],song321c(find290(id))],S1);T(r[0]&&JSON.stringify(r[0])===JSON.stringify(r[1]),"the short beat behind a song is that song");
+await click();await p.evaluate(id=>beat306("hip",id),A1);r=await p.evaluate(id=>[BT[0],song321c(list321c(find290(id))[0])],A1);T(r[0]&&JSON.stringify(r[0])===JSON.stringify(r[1]),"of an album it is the first song, the one the player plays");
+await click();await p.evaluate(()=>beat306("cor"));r=await p.evaluate(()=>BT[0]);T(r&&r.genre==="cor","a bar of the label plays its own genre");
+await p.evaluate(()=>{GGMusic.stop();off();});await p.evaluate(id=>play321c(id),S1);await p.waitForSelector(".bx321c.on");await wait(500);await click();r=await p.evaluate(()=>[beat306("hip",""),BT.length,U321C.p.live()]);T(r[0]===0&&r[1]===0&&r[2]===true,"a full song that plays goes on when a name is clicked");
+await p.evaluate(()=>{off();});await wait(400);
+await p.evaluate(()=>save());await wait(1500);await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof V321C!=='undefined');r=await song(p,S1);T(r===a,"the same song after a reload");
+r=errs;T(!errs.length,"no error on the page");
+console.log(`v374: ${ok} ok, ${bad} failed`);await b.close();process.exit(bad?1:0);})().catch(async e=>{console.log("  ✘ crash",e.message);process.exit(1);});

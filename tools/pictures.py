@@ -36,6 +36,14 @@ with open(os.path.join(CDIR, "cars.js"), "w", encoding="utf-8") as f:
     f.write("/* The car pictures that are in this folder. tools/pictures.py writes this list. */\nwindow.CARS367=" + json.dumps(cars) + ";\n")
 print(len(cars), "car pictures listed in images/cars/cars.js")
 
+# v376: our own fleet (images/fleet/<key>.webp outside, <key>_in.webp inside, 16:9; the keys: tools/fleet_pictures.txt)
+FDIR = os.path.join(ROOT, "images", "fleet")
+os.makedirs(FDIR, exist_ok=True)
+fleet = sorted(f[:-5] for f in os.listdir(FDIR) if f.lower().endswith(".webp"))
+with open(os.path.join(FDIR, "fleet.js"), "w", encoding="utf-8") as f:
+    f.write("/* The fleet pictures that are in this folder. tools/pictures.py writes this list. */\nwindow.FLEET376=" + json.dumps(fleet) + ";\n")
+print(len(fleet), "fleet pictures listed in images/fleet/fleet.js")
+
 # v369: the polaroids of the music videos (images/polaroids/pol_<genre>_<nr>.webp)
 PDIR = os.path.join(ROOT, "images", "polaroids")
 os.makedirs(PDIR, exist_ok=True)

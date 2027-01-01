@@ -107,7 +107,8 @@ const launch = pw.chromium.launch.bind(pw.chromium);
 pw.chromium.launch = async function (...a) {
   const b = await launch(...a);
   const nc = b.newContext.bind(b), np = b.newPage.bind(b);
-  b.newContext = async (...x) => { const c = await nc(...x); await dress(c); return c; };
-  b.newPage = async (...x) => { const c = await nc(...x); await dress(c); return c.newPage(); };
+  const calm = (x) => (process.env.CALM ? [{ reducedMotion: "reduce", ...(x[0] || {}) }] : x);
+  b.newContext = async (...x) => { x = calm(x); const c = await nc(...x); await dress(c); return c; };
+  b.newPage = async (...x) => { x = calm(x); const c = await nc(...x); await dress(c); return c.newPage(); };
   return b;
 };

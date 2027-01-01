@@ -403,7 +403,7 @@ A new, sixth holding: **Santo Nero Record Label**. It works like the other five:
 
 | **Branch** | **Sizes** | **Icon** | **What it does** |
 |-|-|-|-|
-| Silk Vice | M | 💋 | Moves here from Virelli Cultural Holdings. Small, exclusive shows. |
+| Silk Vice | M | 💋 | Moves here from Virelli Cultural Holdings. Small, exclusive shows. **(1 January 2027, v378: back in Virelli Cultural Holdings on his word; the shows stay.)** |
 | Club Santo Nero | L | 🍸 | Moves here too. Club nights; the specialities Jazz, Latin, Hip-hop and House already exist. |
 | South Central Sound | M, L | 🎙️ | The recording studio. **Counts as an HQ.** |
 | Blackwave Streaming | S, M | 📡 | Data centre and podcast rooms. **Counts as an HQ.** |
@@ -851,7 +851,7 @@ Found in the game file at v280. Look each name up with tools/codemap.py before u
 
 These were filled in to complete the plan. Say so if one should be different; otherwise they are built like this.
 
-- Club Santo Nero moves into the label holding, together with Silk Vice.
+- Club Santo Nero moves into the label holding, together with Silk Vice. (1 January 2027, v378: Silk Vice went back to Virelli Cultural Holdings.)
 
 - The ten genres are groups; every real sound of a place falls under one of them.
 
@@ -1354,3 +1354,9 @@ Real-life facts checked on 27 December 2026. The mix of streams, radio and sales
 | Blackwave Streaming | 2 teams, 6 artists | 4 teams, 14 artists |
 
 A vocal trainer: talent a month +0.01, 0.02, 0.03, 0.045, 0.06 (one to five stars); own genre × 1.5; half a year together × 1.1; after a year with four or five stars in the own genre the artist can become half a star more, once. Wage a month $800, $2,000, $4,000, $7,000, $10,000, once for the whole team. Time two a star, as a manager. A Marketing Expert in a Blackwave team: popularity +1 to +6 on top of the seat. A rival calls the best trainer (four stars and more) at most once a year, 12 % a month: a bonus of three months of wage, a threat, or let them go.
+
+## v380 and v381 (1 January 2027)
+
+**v380, songs and releases.** Blackwave Streaming has a second room next to the podcast: PRE-RELEASE (pre-save campaign, first listen for the fans, countdown livestream), DUETS (live duet, duet version of a song, battle of the songs) and SONGS (top of every playlist, acoustic version, all songs in one night). A pre-release makes the first week of the record in the studio stronger. Ten pieces of equipment.
+
+**v381, PUSH ALBUM.** He chooses the singles and the day; manager and producer record what is missing, one song after the other, and every one of them comes out as a single first. The booth days stand in the calendar up to the day of the album.

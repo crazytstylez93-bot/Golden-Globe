@@ -36,7 +36,7 @@ r=await human("missions","Hall of Fame",".view.page.on [data-a79]",10);ok(r[0]>=
 
 /* 2. the rail: Map · Missions · The Circle · Operations … and no hover menu on the Map icon */
 r=await p.evaluate(()=>({tabs:TABS.map(x=>x[0]).slice(0,10).join(","),rail:[...document.querySelectorAll("#tabs button")].filter(b=>b.offsetParent).map(b=>b.dataset.tab).join(","),sec:!!$("#v-circle")}));
-ok(r.tabs==="map,missions,circle,ops,logistics,crew,under,fin,codex,menu"&&r.rail===r.tabs&&r.sec,"the rail reads "+r.rail);
+ok(r.tabs==="map,missions,circle,ops,logistics,crew,under,fin,codex,menu"&&r.rail==="map,missions,circle,ops,logistics,crew,under,fin,cases,codex"&&r.sec,"the rail reads "+r.rail);/* v358: CASES has a door, ⚙️ stands on top */
 await closeAll();await p.evaluate(()=>showTab("map"));await p.waitForTimeout(300);
 let bx=await p.evaluate(()=>{const e=document.querySelector('#tabs [data-tab="map"]').getBoundingClientRect();return [e.left+e.width/2,e.top+e.height/2];});
 await p.mouse.move(bx[0]-300,bx[1]+200);await p.mouse.move(bx[0],bx[1],{steps:4});await p.waitForTimeout(500);

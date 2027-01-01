@@ -21,7 +21,7 @@ r=await p.evaluate(()=>{const n=document.querySelector("#info47 .stat.pots347"),
 T(r.after&&/Holdings/.test(r.t),"HOLDINGS stands in the bar after Clean");
 r=await p.evaluate(()=>{G.t+=1;dayTick(Math.floor(G.t));off();G.v321b={on:0,own:0};G.cash=G.dirty=G.bank=9e6;sit321b();off();const z=signed35;signed35=()=>true;const C=cand35();window.C=C;let i=0;H35.forEach(H=>H.specs.forEach(s=>{if(s!=="proj")appoint35(s,"head",C[i++%C.length]);}));H35.forEach((H,k)=>{if(H.id!=="vch")founder35(H.id,0,C[k]);});signed35=z;return H35.map(H=>[H.id,own347(H.id).luis,own347(H.id).co,own347(H.id).heads]);});
 T(JSON.stringify(r.map(x=>x[1]))===JSON.stringify([71,76,71,71,86,71])&&r.every(x=>x[1]+x[2]+x[3]===100&&x[2]===9),"with every seat filled Luis holds 71 · 76 · 71 · 71 · 86 · 71, the co-founder 9, the heads at most 20 (v349)");
-r=await p.evaluate(()=>{const h=br35("piz").head;appoint35("piz","head","");const a=own347("vch").luis;appoint35("piz","head",h);return [a,own347("vch").luis];});
+r=await p.evaluate(()=>{const h=br35("piz").head,c=br35("cuts").head;appoint35("piz","head","");appoint35("cuts","head","");const a=own347("vch").luis;appoint35("piz","head",h);appoint35("cuts","head",c);return [a,own347("vch").luis];});
 T(r[0]===76&&r[1]===71,"an empty seat is Luis's again");
 
 console.log("2. Founding, with a real click");
@@ -33,7 +33,7 @@ for(const [h,sh,P] of [["snr",0,150000],["dmi",.5,300000],["vcn",1,200000]]){
 r=await p.evaluate(()=>{off();const c=cand35();founder35("sva",0,c[3]);sign35("sva");return {s:signed35("sva"),fd:G.v347.fd.sva};});T(r.s&&r.fd.p===250000,"Sangue Verde: 250,000");
 
 console.log("3. The pots, month by month");
-await p.evaluate(()=>{["pace","hotel","piz","silk","silk","linea","linea"].forEach(s=>{const P=places35(sp287(s)).filter(x=>!(G.own||[]).some(o=>o.dist===x.id&&o.spec===s));const n=G.own.length;if(P[0])buyBuilding(s,P[0].id);if(G.own[n])G.own[n].ready=0;});off();});
+await p.evaluate(()=>{["pace","hotel","piz","silk","sound","talent","club","linea","linea"].forEach(s=>{const P=places35(sp287(s)).filter(x=>!(G.own||[]).some(o=>o.dist===x.id&&o.spec===s));const n=G.own.length;if(P[0])buyBuilding(s,P[0].id);if(G.own[n])G.own[n].ready=0;});off();});
 r=await p.evaluate(()=>{first();const E=G.v36.led[G.v36.led.length-1],b=pots347();return {pot:G.v347.pot,q:G.v347.qu,ev:even(),l:G.v36.luis,fd:G.v347.fd,none:pot347("vat"),b};});
 T(r.pot.vch>0&&r.pot.snr>0&&!r.none&&r.q.vch.i.hotel>0&&r.ev,"after the first month the profit of the branches stands in the pots, nothing where nothing is founded");
 T(r.fd.snr.a===11375&&r.l>=11375,"the first of twelve parts is on Luis's secret account, clean");

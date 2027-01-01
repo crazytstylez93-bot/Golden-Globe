@@ -4584,3 +4584,97 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Older tests brought in line:** `v290` (a row more in the ledger), `v291` (23 awards), `v317` (11 winners), `v293` (two keys more), `v362` (eleven things to book), `v368` (the tally), `v292` (the artist is never away in the step of the kilos).
 
 **Merged:** v347 to v370 into `main` on 31 December 2026, on the owner's word ("Merge into main now"). The big check, `audit30` and the second map window have not run on them.
+
+**v371 (31 December 2026): his last 34 portraits of Los Angeles.** All 168 living people of the 14 families have a face of their own. Found while checking the links: about 250 women in office, at the bar and in professions were men in their files (Shanice Ford, Mary Carter); eight of the 14 grandparent couples had crossed the ocean as children. Both repaired. **Tested:** `v371` 9 of 9, `same25` 0 renamed. The big check was started and stopped on his word ("stop the big test") after 11 of 599 parts; `v32` failed there on speed only (2 seconds with four tests side by side) and passes alone. **Seen, not changed:** Assunta Russo, a dealer in Naples, is a man with a woman's name and has a portrait of a man.
+
+**The proposal for show business** (levels, skills, traits, bonuses, skill trees): `docs/SHOWBIZ_SKILLS_PLAN.md`. Not built, waits for his word.
+
+## Session 144 (31 December 2026) — v372, the people of show business
+
+**His words:** "i still want the same kind of layout but adjusted for each in looks … the "give a job" should be a pop up with things for their job like a manager doing management things with their assigned artists … trait list (minimum 30 per profession …) … at least 15 bonuses per profession … skill list of at least 5 left and 5 right"; while it was built: "make them shiny and fun interactable but make it smaller … bling bling, its show business". The five separate layouts of `docs/SHOWBIZ_PROFILES_EXAMPLE.html` are out.
+
+**v372.** 38 traits a trade (18 own, 20 shared) with the twelve backgrounds and the loved sound on top; 17 to 34 bonuses; twelve skills, six left and six right; eight things to do for every trade and for film stars, influencers, writers and sports stars. Artists keep their traits and boosts and got the skills of the stage; a boost asks these now.
+
+**Traps:** `pop62` takes `noPush` as its third argument; the border variables `--l1` to `--l3` are pink inside `.p288`, so the pop-up sets its own; `.dc291` has a fixed size; a new column in `staff335` moves the counts of `v335` and `v366`.
+
+**Older tests brought in line:** `v288 v290 v292 v335 v361 v362 v364 v365` play with `FX372.off=1` (they count to the dollar without a team), `v335` and `v366` count the new column BEST AT, `v205` knew only build numbers to v299.
+
+**Tested:** `v372` 37 of 37 at 1331 and at 1294 high; `v205 v288 v290 v292 v293 v296 v305 v318 v335 v346 v361 v362 v363 v364 v365 v366 v367 v368 v369 v370`; `same25` 0 renamed; `dup` 0; `reach` only the kept names. **Not tested:** the big check, `audit30`, the second map window, a year of play with full teams (is the label too rich with five five-star people round one artist?).
+
+## Session 145 (31 December 2026) — v373, the skill trees of show business
+
+**His words:** "Build the skill trees" (after "the skill tree still needs to be different … keep in mind that we have the public stars also").
+
+**v373.** Twelve trades: manager, trainer, marketing, director, producer, hunter, host, the four kinds of public stars, artists. Three branches of five steps (four for an artist), 185 steps with a name and an effect of their own; the fifth is a crown that never fails and works once a year. Two points a star, one more for a great moment (a new level, a diamond record, number one, a video of 90 or viral, an award, a star more, five great jobs). A click on a step takes the ones under it too. UNDO, START OVER (free once, then $1,500 to $45,000 and 30 days). Who is not ours has a tree out of stars and skills; ours choose alone after 30 days.
+
+**Measured:** 150 days, one label of four artists, the same seed with and without trees: profit in month 3 the same ($1.3M), in month 4 $1.9M against $1.5M, in month 5 $5.0M against $3.8M, followers 18 to 60 % more. One or two great moments a person in five months.
+
+**Traps:** a ring that pulses for ever left holes in the headless pictures at twice the size (three beats now); `--l1` to `--l3` are the colour of the trade, so gold is `--gx`; a new column in `staff335` moves the counts of `v335` and `v366` (done).
+
+**Tested:** `v373` 34 of 34 at 1331 and at 1294 high; `v205 v288 v290 v292 v305 v335 v346 v361 v362 v363 v364 v365 v366 v369 v370 v372`; `same25` 0 renamed; `dup` 0; `reach` only the kept names. `v372` plays with `FX373.off=1`. **Not tested:** the big check, `audit30`, the second map window, more than five months of play.
+
+## Session 146 (31 December 2026) — v374, the new music engine
+
+**His words:** "Put the new music engine into the newest game file. All music that is in the game becomes new, and from now on this engine runs all the music. This is my word against the old rule "never change the music engine (v324)"."
+
+**v374.** The engine of the other chat (branch `claude/nifty-hopper-i89j6d`), put in with its own script on v373. Two things added here, in the script too: the short beat no longer cuts off a full song that plays, and the beat of an album is its first song, the one the player plays.
+
+**Found on the way:** `v325` failed three lines since v373 and was not run then. No fault of the game: with the skill trees the songs do better, so the artist of the test finds all far themes and the group "Out of their comfort zone" is empty. The test plays with `FX373.off=1` now. The same for one line of `v293` (a step makes bad days lighter: loyalty −2.4 in place of −3); `v291` counts followers without a team (`FX372.off=1`, since v372); `v295` counts the 200 directors of v366 now.
+
+**Tested:** `v374` 8 of 8, `v321c` 26 of 26 (with a save out of v373), `v306` 14 of 14, `v291 v293 v294 v295 v296 v317 v318 v319 v325 v346 v367 v368`; `dup` 0; `reach` only the kept names. **Not tested:** the big check, `audit30`; how it sounds is his to judge.
+
+## Session 147 (31 December 2026) — v375, options for the convoy cars, covers, pictures
+
+**His words:** "Build this as the next version: options for the convoy cars, exactly as in CAR_OPTIONS.docx … Test only what changed … clicking on the inner picture on the plate should open the album picture (it can be changed here also or on the single or album profile itself)".
+
+**v375.** 247 options (72 general, 175 of one car) in a window with six tabs; templates; a new car pays car and options together, a car of ours only what is new, a lease goes up; CAR SAFETY and FLAIR; the options stay in the car through the garage and count for 40 % when it is sold. The numbers of the document's table came out the same in the game (18, 17, 15, 11, 8 and 5 days). The options window is `op375` (the document calls it `op374`; that number went to the music engine).
+
+**Pictures.** 58 cars outside, 58 inside (`images/cars/<key>_in.webp`), 80 star stories (`sr_lg_01`–`30`, `sr_ev_01`–`50`, his PNGs as WebP 1024). The daily and middle star stories (`sr_sm_01`–`30`, `sr_md_01`–`40`) still wait for theirs.
+
+**Covers.** Every song and album has a cover that opens large. 205 pictures of the game to choose from, or a file of his own; it shows on the record, in the lists, on the page and on a video without a polaroid. The page of a song now shows the sleeve with the record half out of it.
+
+**A small choice of ours:** a car in the garage takes options too, and its colour can be changed there for free.
+
+## Session 148 (31 December 2026) — v376, the whole fleet
+
+**His words:** pictures for every vehicle outside and inside, "so we can also buy them like the cars of the stars (and put those cars also in the buy list of us with their defence bonus for during raids and heists and heat etc (same mechanics)", options for all of them, "when choosing cars i want to be able to chose from the whole car list", "when clicking buy you get our new pop up", and the 22 new vehicles "all linked correctly to where they need to be linked".
+
+**The prompts:** 160 (80 vehicles, outside and inside), `docs/FLEET_PICTURES.md` and `docs/FLEET_PICTURES_INSIDE.md`. His 80 outside pictures came the same day and are in `images/fleet/`; the 80 inside ones wait.
+
+**v376.** 22 new vehicles and the 58 star cars in the Fleet Shop (13 types), a new buy window with the picture, colours and options, an options window for every vehicle, the whole car list on a job (ours, hired, stolen), and the links: tours, sea, air, escapes, pick-ups, cash runs, theft, men dressed as police.
+
+**Small choices of ours:** a car of our own that drives on a job costs nothing but is lost when the crew is caught; it must stand in the city of the job; a hired car goes back after the job. A tour in an own bus pays 35% of the price of that bus (the driver and the fuel). Prices of the new vehicles follow the real market of 2026.
+
+**Tests brought in line:** `v43`, `v80` (thirteen types, 16 cars, 11 planes), `v242` (ANOTHER CAR opens the list), `v357` (a crew comes in its own real car).
+
+**Found, not repaired (both were there in v375 already):** `v78.js` finds a box that scrolls inside Finances › Stock Market (`.mr350`), `v255.js` counts one street event more than the plan of 250.
+
+## Session 149 (1 January 2027) — v377, jets, yachts and the fleets of the tours
+
+**His words:** "are all means of transportation correctly linked?", "chose from between like 12 private jets from small 9 million ones to large 200+", "yaghts like 8", "make fleets that need to be filled in and can be reused (keep automatic track across all the star recruitment tours and used fleets busses and cars that follow the busses... like for protection during travel)", the bus drop-down "should be a click option with click on x/x free busses and x/x free follow cars for security and tech", "the price of the buses per day should be what the selected fleets gas cost is per day", and about the first picture with 20 trucks: way too many tech vehicles.
+
+**What was wrong before:** a car on a job could drive for a crew too; trips never used our jet or helicopter and always took the dearest boat; tours counted own buses without saying which; trucks and protection cars did not exist; a private jet could hardly be parked; tour buses counted as cargo trucks.
+
+**v377.** 12 jets ($10.99M to $380M) and 8 yachts ($2.9M to $550M) with his 15 outside pictures, 41 new options and two of their own each; a rented hangar, berth and yard; the four click buttons of the plan; fleets with a name; the ledger of a tour with trucks and security; hold-ups on the road; our own jet, helicopter and yacht on trips, stays and voyages; the cars of scouts and drivers count.
+
+**Small choices of ours:** the cheapest real new jet costs about $11M, a new one for $9M does not exist. Trucks: none for a club, one for a theatre, two or three in arenas, about six for a world tour of stadiums. From the package First Class up a trip takes our own jet by itself. A yacht sails to the place first, so the day moves. A running tour of an older save keeps its bill (no trucks, no security).
+
+**Prices looked up:** flycraft.com (cost of a private jet), aviationweek.com (purchase planning handbook), flyingmag.com (buyers guide 2025), globalair.com, lovemoney.com (new private jets), wikipedia.org (Boeing Business Jet), boatinternational.com (most expensive yachts for sale).
+
+**Tests brought in line:** `v376` (kinds, fifteen types, the two lines of own buses moved to `v377`), `v370` (three drop-downs, six sums). `v43`, `v80` (fifteen types, eight planes, nine job groups). `v255` still counts 251 street events, as before.
+
+## Session 150 (1 January 2027) — v378 to v381, the big test
+
+**His words:** "do the big test, then merge and adjust the md's where needed. Then give me the file back"; Silk Vice "in the virtual section between the hotels and the funerals"; "in heists and jobs if they take a cut of the cash then I do not want hiring costs anymore"; streaming branches with "upgrades and agenda events and activities focused on streaming pre releases or duets or songs"; "a push album section" in the calendar and the studio that fills the calendar with booth sessions.
+
+**v378.** Silk Vice stands in Virelli Cultural Holdings again. **v379.** Who shares in the haul costs no hiring fee. **v380.** Nine activities and ten upgrades in the streaming buildings. **v381.** PUSH ALBUM, by hand and by the manager himself.
+
+**Small choices of ours:** an album keeps its ten songs, so six singles get four new songs beside them; an album comes out on a Friday; a manager of two stars starts one by himself when three singles wait, never for an artist whose calendar is filled by hand; in the calendar the nine streaming activities are one row (the three groups stand under the filter "Streaming"), so that the list still fits beside the booking panel.
+
+**The test runner (`run.js`, `steady.js`):** the first try of a test runs without the animations of the page (`CALM`, the browser's own "reduce motion"): at rest the page then costs the machine nothing instead of three quarters of a core. A test that fails that way runs again with them. `MOTION=1`: always with them.
+
+**Tests brought in line:** `v46b` (the refusal is set by hand, the line of its own victim), `v47` (six figures since v347), `v51` (since v345 nobody of the family marries one of the family), `v54`, `v67`, `v79` (the CASES door of v358), `v115` (the money page and the clue board have a frame of their own), `v118` (a few people have more than seven ties), `v125`, `v132`, `v134` (219 jobs), `v146` (the investors have name pages of their own), `v171`, `v185`, `v203`, `v204`, `v237`, `v258` (the shop's profit goes into the holding), `v261`, `v291`, `v362`.
+
+**Mistakes the big test found in the game, repaired:** people who died, left or went to jail stood in the lists as active again; officials who took a seat years later were far too old (up to 90); an investor's life story changed from game to game; Devin Washington (People Nation) had lost his picture to a namesake; the manager went on recording an album after he was told to wait; the build number stood on v377. And four of the screen: the buttons for songs and albums stood before the activities in a building window (`v239`), the calendar and the raid card did not fit the lower height (`v369`, `v266`, `v267`), the ⓘ stood on the price of an activity at 130% zoom.
+
+**The result:** 522 runs (every test of the full list: 275 at 1440, 247 at 1294); every line that failed was repaired or brought in line and run again on the last file. `same25` against v377: nobody renamed, 0 changed. `audit30`: 170 pages, 6,095 clicks, one error (a tab the browser refuses; now a message). A few lines about moving things fail only without animations (`v239`, `v256`, `v260`, `v327`, `v354`, `v366`, `v372`) and pass with them.

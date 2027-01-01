@@ -58,7 +58,7 @@ r=await p.evaluate(()=>{const T=trees118b();const pick=(id,f)=>{const B=T.o[id];
  const mcId=Object.keys(T.o).find(i=>T.o[i].kind==="biker"),gId=Object.keys(T.o).find(i=>T.o[i].kind==="gang");
  const o={art:aff203("Arturo “Art” Velásquez"),sin:aff203(pick("sinaloa")),ndr:aff203(pick("ndr")),mc:aff203(pick(mcId)),gang:aff203(pick(gId)),giu:aff203("Giulia Marino"),luis:aff203("Luis Virelli"),own:aff203(window.N203)};
  const M=document.querySelector('#modal');pf40("Arturo “Art” Velásquez");const c=M.querySelector('.tb40 .af203');o.chip=c?[c.dataset.af203,c.innerText,parseFloat(getComputedStyle(c).fontSize),c.dataset.tip]:null;M.classList.remove('on');STK32.length=0;
- pf40("Giulia Marino");const c2=M.querySelector('.tb40 .af203');o.chip2=c2?c2.dataset.af203:null;o.one=M.querySelectorAll('.tb40 .af203').length;M.classList.remove('on');STK32.length=0;
+ pf40("Giulia Marino");const c2=M.querySelector('.tb40 .af203');o.chip2=c2?c2.dataset.af203:null;o.one=M.querySelectorAll('.tb40 [data-af203]').length/* v348: what she earned stands in the same dress */;M.classList.remove('on');STK32.length=0;
  o.cell=cell131("Arturo “Art” Velásquez");o.cell2=cell131("Giulia Marino");return o;});
 T(r.art.k==="gang"&&/18th/.test(r.art.org),"Art: "+JSON.stringify(r.art));T(r.sin.k==="cartel","a Sinaloa man: "+JSON.stringify(r.sin));T(r.ndr.k==="mafia","an 'Ndrangheta man: "+JSON.stringify(r.ndr));
 T(r.mc.k==="mc","an MC man: "+JSON.stringify(r.mc));T(r.gang.k==="gang","a gang's man: "+JSON.stringify(r.gang));T(r.giu.k==="none"&&!r.giu.org,"Giulia: "+JSON.stringify(r.giu));

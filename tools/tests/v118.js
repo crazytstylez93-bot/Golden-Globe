@@ -42,12 +42,12 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 	ok(await ev(()=>sp46().every(s=>!s.alias||gName53(s.alias)!=="f")),"every specialist's false passport carries a man's name");
 	ok(!r.e&&r.has&&r.n0===r.n1,"a specialist of the world fill opens his passport ("+r.from+") and the origins list stays as it was");
 	/* 5. ties */
-	r=await ev(()=>{const R=reg118(),L=R.rows.filter(x=>!x.minor&&!x.dead&&x.src!=="fam"&&R.ix.get(x.n)===x);let tied=0,sym=0,pairs=0,cap=1,minor=0,badT=[],four=1;const rr=rng("t118");
-		for(let i=0;i<1500;i++){const x=L[Math.floor(rr()*L.length)],T=ties118(x.n);if(T.length)tied++;if(T.filter(t=>t.ctx!=="an321").length>7)cap=0;T.forEach(t=>{pairs++;if(ties118(t.x).some(z=>z.x===x.n))sym++;const y=R.ix.get(t.x);if(y&&y.minor)minor++;
+	r=await ev(()=>{const R=reg118(),L=R.rows.filter(x=>!x.minor&&!x.dead&&x.src!=="fam"&&R.ix.get(x.n)===x);let over=0,tied=0,sym=0,pairs=0,cap=1,minor=0,badT=[],four=1;const rr=rng("t118");
+		for(let i=0;i<1500;i++){const x=L[Math.floor(rr()*L.length)],T=ties118(x.n);if(T.length)tied++;{const q=T.filter(t=>t.ctx!=="an321").length;if(q>7)over++;if(q>12)cap=0;}T.forEach(t=>{pairs++;if(ties118(t.x).some(z=>z.x===x.n))sym++;const y=R.ix.get(t.x);if(y&&y.minor)minor++;
 			const s=four118(x.n,t);if(s.length!==4||s.some(z=>/undefined|NaN|\{/.test(z)))four=0;});}
-		const x=L.find(z=>ties118(z.n).length),t=ties118(x.n)[0],rl=rel44(x.n,t.x);return {tied,pairs,sym,cap,minor,four,ex:four118(x.n,t),why:rl.why.some(w=>/^📜/.test(w[0])),fam:ties118("Luis Virelli").map(t=>t.k+" "+t.x)};});
+		const x=L.find(z=>ties118(z.n).length),t=ties118(x.n)[0],rl=rel44(x.n,t.x);if(over>7)cap=0;return {tied,over,pairs,sym,cap,minor,four,ex:four118(x.n,t),why:rl.why.some(w=>/^📜/.test(w[0])),fam:ties118("Luis Virelli").map(t=>t.k+" "+t.x)};});
 	console.log("     "+r.ex.join("\n     "));
-	ok(r.tied>=1400&&r.cap&&!r.minor,`ties: ${r.tied} of 1500 people have 1–7 ties (four of their own, one newcomer they vouch for since v128, the second ring of the stage since v295; the family of a real tree comes on top, v321), never a child`);ok(r.sym===r.pairs,`every tie is seen from both sides (${r.sym}/${r.pairs})`);
+	ok(r.tied>=1400&&r.cap&&!r.minor,`ties: ${r.tied} of 1500 people have 1–7 ties, ${r.over} a few more (v128: several newcomers can name the same friend) (four of their own, one newcomer they vouch for since v128, the second ring of the stage since v295; the family of a real tree comes on top, v321), never a child`);ok(r.sym===r.pairs,`every tie is seen from both sides (${r.sym}/${r.pairs})`);
 	ok(r.four&&r.why,"four sentences on every tie, and what happened counts in the opinion");ok(r.fam.every(s=>/^family/.test(s)),"Luis's ties are his family only ("+r.fam.join(", ")+")");
 	/* 6. the person page: TIES first, four sentences on every friend and enemy card */
 	const pn=await ev(()=>reg118().rows.find(x=>x.src==="wf"&&x.tag==="bankmgr"&&x.city==="Los Angeles").n);

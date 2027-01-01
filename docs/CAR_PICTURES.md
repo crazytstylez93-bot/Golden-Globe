@@ -4,7 +4,7 @@
 
 1. Paste **THE STYLE** first in a new chat, then the prompts of one list, a few at a time.
 2. Save every picture as WebP under the name in front of it, for example `cul.webp`.
-3. Put them in a zip and send it back; they go into `images/cars/` and the drawn car makes room by itself. A car without a picture keeps its drawing.
+3. Put them in a zip and send it back; they go into `images/cars/` and the drawn car makes room by itself. A car without a picture keeps its drawing. (All 58 are in since v375, and 58 inside pictures `<key>_in.webp`.)
 
 ## THE STYLE
 

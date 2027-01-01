@@ -2,7 +2,7 @@
 
 Things for the owner to judge in the game, newest first, and every [PROPOSED] number waiting for his word. Moved out of `HANDOVER.md` on 2026-12-10 (Session 71), verbatim. `HANDOVER.md` keeps only the points of the newest sessions; a point answered by the owner is ticked here with a dated line, never deleted. Search it by version (`grep -n "v122" docs/OPEN_POINTS.md`), never read it whole.
 
-- [ ] **Parish portraits of Los Angeles still to come (34 of 168; prompts: `docs/parish_prompts/01_LOS_ANGELES.md`):** `anna_dela_cruz`, `anthony_hoffmann`, `barbara_nowak`, `chiara_mariani`, `chiara_martinelli`, `christopher_marino`, `daniela_hoffmann`, `daniela_mariani`, `daniela_marino`, `domenico_marino`, `fatima_costa`, `gabriel_martinelli`, `gretchen_becker`, `isabella_martinelli`, `isabella_zielinski`, `joseph_mariani`, `joseph_marino`, `joseph_martinelli`, `lucia_martinelli`, `luigi_mariani`, `mark_dela_cruz`, `michael_mariani`, `nicholas_costa`, `paul_zielinski`, `raffaele_martinelli`, `rosa_mariani`, `sophia_martinelli`, `sophia_zielinski`, `steven_dela_cruz`, `steven_martinelli`, `teresa_marino`, `theresa_costa`, `theresa_dela_cruz`, `vincent_zielinski`.
+- [x] **Parish portraits of Los Angeles:** all 168 are in (his 34 of 31 December 2026, v371).
 - [x] **v321, v321b, v324, v325 (answered 29 December 2026):** Rocco is 52, so Paolo (54) is the eldest son; Calogero Virelli is right; the three shops may be sold for more than the chair cost ("for now ok"); an own theme always does better: yes.
 
 <!-- moved from HANDOVER.md on 2026-12-22 (Session 115), verbatim -->

@@ -1,0 +1,31 @@
+// v378 (Session 150): SILK VICE goes back to Virelli Cultural Holdings, between La Pace Eternal and the hotels; its money, its seats, its shares and old saves go along; the artists still play there.
+// Run: node v378.js   (H=1294, SEED=…, SHOT=<folder>)      // both heights
+const {chromium}=require('playwright');const path=require('path');const H=+(process.env.H||1331),SH=process.env.SHOT;let ok=0,bad=0;const T=(c,m,r)=>{if(c){ok++;console.log("  ✔",m);}else{bad++;console.log("  ✘",m,"·",JSON.stringify(r===undefined?null:r).slice(0,900));}};
+(async()=>{const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:2515,height:H}}),p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='warning'&&/v3\d\d/.test(m.text()))errs.push(m.text());});const W=ms=>p.waitForTimeout(ms),shot=async n=>{if(SH){await p.mouse.move(5,700);await W(600);await p.screenshot({path:path.join(SH,"v378_"+n+".png")});}},R=async(m,f,a)=>{let r;try{r=await p.evaluate(f,a);}catch(e){r=String(e).slice(0,400);}T(r===true||r&&r.ok,m,r);return r;};
+await p.addInitScript(()=>["gg-in321","gg-sh245","gg-as316","gg-qt334","gg-nw344"].forEach(k=>localStorage.setItem(k,"0")));
+await p.goto('file://'+(process.env.GGF||path.resolve(__dirname,'../../GOLDEN_GLOBE.html')));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await W(400);
+await p.evaluate(s=>{window.off=()=>{$("#modal").classList.remove("on");STK32.length=0;};G=newState(s);start();pause();off();celebrate=function(){};window.days=n=>{for(let i=0;i<n;i++){G.t=Math.floor(G.t)+1;dayTick(G.t);}off();};window.first=()=>{let d=Math.floor(G.t);do{d++;}while(dateOf(d).d!==1);G.t=d;dayTick(d);off();};G.cash=9e9;G.dirty=0;},process.env.SEED||"GG-V3780001");
+console.log("1 · Its place");
+await R("Cultural Holdings: pizzerias, butcher, funerals, Silk Vice, hotels; the label keeps its five",()=>({ok:H347("vch").specs.join()==="piz,cuts,pace,silk,hotel"&&H347("snr").specs.join()==="club,sound,atel,talent,saints"&&hOf35("silk").id==="vch"&&H35.flatMap(H=>H.specs).filter(s=>s==="silk").length===1}));
+await R("the older list of branches agrees: with the hotels, not with the music",()=>br22("silk").id==="hosp"&&HB22.flatMap(b=>b.specs).filter(s=>s==="silk").length===1);
+await R("before the chair is ours nobody asks for the label",()=>{const n=need35(sp287("silk"));return {ok:!/Virelli Records/.test(n),n};});
+await p.evaluate(()=>{if(!signed35("vch"))sign247();off();const x=hd35("snr");x.f=["Marco Virelli"];v287Fix().fg=["hip","rnb"];sign35("snr");off();["silk","club"].forEach(s=>appoint35(s,"head","Marco Virelli"));["pace","silk","hotel","club"].forEach(s=>{br35(s).head="Marco Virelli";buyNow35(s,places35(sp287(s))[0].id,{}).ready=0;});off();});
+await R("a Head of Silk Vice signs the paper of Cultural Holdings",()=>hd35("vch").sign.cs["Marco Virelli"]!=null);
+console.log("2 · Its money");
+await p.evaluate(()=>{first();first();});
+await R("its month lands in the pot and the ledger of Cultural Holdings, nothing of it with the label",()=>{const k=mk36(Math.floor(G.t))-1,M=v363Fix().m,f=h=>Object.keys(((M[h]||{})[k]||{L:{}}).L).filter(x=>x.split("|")[0]==="silk");const a=f("vch"),c=f("snr");return {ok:a.length>0&&!c.length&&!!v349Fix().b.silk,a,c};});
+await R("investors look at it with the hotels",()=>!!LK350.silk.hotel);
+console.log("3 · The music still plays there");
+await R("the calendar of an artist, the nights of the house and the professional upgrades know it",()=>({ok:shops362("silk").length===1&&!!HS365.silk&&PQ368.silk.length===20&&CLUB287.includes("silk")}));
+console.log("4 · An old save");
+await R("signature and share history go along once, the sum stays the same",()=>{const s=JSON.parse(JSON.stringify(G));delete s.v378;s.v35.hd.snr.sign.cs["Marco Virelli"]=5;delete s.v35.hd.vch.sign.cs["Marco Virelli"];s.v349.h={snr:[70000,60000,50000],vch:[8000,7000]};s.v349.b={silk:[35000,30000,20000]};const g=G;let a,c,d;G=upgrade(s);a=JSON.stringify(G.v349.h);c=G.v35.hd.vch.sign.cs["Marco Virelli"];G=upgrade(JSON.parse(JSON.stringify(G)));d=JSON.stringify(G.v349.h);G=g;return {ok:a==='{"snr":[35000,30000,30000],"vch":[43000,37000]}'&&a===d&&c===5,a,c,d};});
+await R("a save with Silk Vice and no signed Cultural Holdings gets one; a game where Nonna still has the chair does not",()=>{const f=own=>{const s=JSON.parse(JSON.stringify(G));delete s.v378;s.v35.hd.vch={f:[""],sign:null};s.v321b={own};move378(s);return !!s.v35.hd.vch.sign;};return {ok:f(1)&&!f(0)};});
+await R("a new game is not moved twice",()=>newState("GG-x").v378.mig===1);
+console.log("5 · The screens");
+await p.evaluate(()=>{off();G.ui.h45="vch";G.ui.b45=G.ui.b45||{};G.ui.b45.vch="silk";manage("ops","Holdings");});await W(900);
+const o1=await p.evaluate(()=>{const v=$("#v-ops");return {over:v.scrollHeight-v.clientHeight,wide:v.scrollWidth-v.clientWidth,t:v.innerText};});T(o1.over<=2&&o1.wide<=2,"the page of Cultural Holdings fits with five branches",[o1.over,o1.wide]);
+{const i=await p.evaluate(()=>[...document.querySelectorAll('.pl45[data-h45="vch"] .br105 i')].map(x=>x.dataset.b45.split("|")[1]).join());T(i==="piz,cuts,pace,silk,hotel","Silk Vice stands between the funerals and the hotels on the card",i);}await shot("vch");
+await p.evaluate(()=>{G.ui.h45="snr";manage("ops","Holdings");});await W(700);T(await p.evaluate(()=>[...document.querySelectorAll('.pl45[data-h45="snr"] .br105 i')].map(x=>x.dataset.b45.split("|")[1]).join()==="club,sound,atel,talent,saints"),"the card of the label no longer shows it");await shot("snr");
+await p.evaluate(()=>{hold347("vch");});await W(700);const o2=await p.evaluate(()=>{const P=$("#modal>.pop"),r=P.getBoundingClientRect();return {b:r.bottom<=innerHeight+1&&r.right<=innerWidth+1,t:/silk vice/i.test(P.innerText),x:[...P.querySelectorAll("button,td,th,b")].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.slice(0,30)).slice(0,5)};});T(o2.b&&o2.t&&!o2.x.length,"the window of the holding shows it, nothing cut",o2);await shot("win");
+T(!errs.length,"no page errors",errs.slice(0,4));
+console.log(`v378 at 2515×${H}: ${ok} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

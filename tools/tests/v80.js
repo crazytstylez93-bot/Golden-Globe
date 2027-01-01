@@ -29,8 +29,8 @@ await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const v=$("#v-logistics"),th=[...v.querySelectorAll("table.mk43 th")].map(x=>x.textContent.trim());const rows=[...v.querySelectorAll("table.mk43 tr")].filter(t=>t.querySelector("td"));
 	return {sub:G.ui.sub.logistics,th:th.slice(0,3).join("|"),rows:rows.length,fires:rows.every(t=>{const f=t.children[1].querySelector(".fi80");return f&&+f.dataset.n80>=1&&+f.dataset.n80<=5&&/Heat \d of 5/.test(f.dataset.tip||"");}),stars:/★/.test(v.innerText),
 		groups:v.querySelectorAll(".gtb43").length,tabs:[...v.querySelectorAll("[data-mk43]")].filter(x=>x.offsetParent).length,link:!!v.querySelector("[data-go80='Cargo Runs']"),pg:v.querySelectorAll(".pg71:not(.mr266),.bx78").length};});
-ok(r.sub==="Fleet Shop"&&r.groups===0&&r.tabs===7&&r.link,"Fleet Shop: the market with its seven type tabs in sight, no job groups, a link to Cargo Runs");
-ok(/^Vehicle\|Heat\|Price/i.test(r.th)&&r.fires&&!r.stars&&r.rows===15,"Heat stands right behind the vehicle, 1–5 fires with the sum on hover, no stars left ("+r.rows+" cars)");
+ok(r.sub==="Fleet Shop"&&r.groups===0&&r.tabs===15&&r.link,"Fleet Shop: the market with its fifteen type tabs (v377) in sight, no job groups, a link to Cargo Runs");
+ok(/^Vehicle\|Heat\|Price/i.test(r.th)&&r.fires&&!r.stars&&r.rows===16,"Heat stands right behind the vehicle, 1–5 fires with the sum on hover, no stars left ("+r.rows+" cars)");
 ok(await over()<=2&&r.pg===0,"the shop is one view: the whole table, no name boxes "+JSON.stringify([await over(),r.pg]));
 r=await p.evaluate(()=>{const bad=[];V10V.forEach(v=>{const H=heat80(v);if(v.stars!==H.n||H.n<1||H.n>5)bad.push(v.id);});const h=id=>VBY[id].stars;
 	return {bad,arm:h("armsedan"),flor:h("florist"),hearse:h("hearse"),sports:h("sports"),beater:h("beater"),hcs:h("hcsedan"),dbl:h("double"),semi:h("semi"),gofast:h("gofast"),skiff:h("skiff"),jet:h("lightjet"),ultra:h("ultralight"),min:Math.min(...V10V.map(v=>v.stars)),max:Math.max(...V10V.map(v=>v.stars)),rows:heat80(VBY.armsedan).rows.length};});
@@ -38,7 +38,7 @@ ok(!r.bad.length&&r.min===1&&r.max===5,"every vehicle's heat is the sum of what 
 ok(r.arm===5&&r.sports>=4&&r.flor===1&&r.hearse===1&&r.beater===1&&r.hcs===1,"an armoured luxury sedan burns (5), a sports coupe "+r.sports+"; the florist's van, the hearse, a beater and a hidden compartment do not (1)");
 ok(r.dbl>r.semi&&r.gofast>r.skiff&&r.jet>r.ultra&&r.rows>=3,"a double trailer over a branded semi, a go-fast boat over a skiff, a jet over an ultralight; the reasons are listed");
 r=await p.evaluate(()=>{[...$$("#v-logistics [data-mk43]")].find(x=>x.dataset.mk43==="plane").click();const v=$("#v-logistics"),rows=v.querySelectorAll("[data-vb43]").length;v.querySelector("[data-vb43]").click();const pop=$("#modal .fp43"),o={rows,pop:!!pop,fire:!!(pop&&pop.querySelector(".fi80")),star:!!(pop&&/★/.test(pop.innerText))};$("#modal").classList.remove("on");G.ui.mk43="car";return o;});
-ok(r.rows===8&&r.pop&&r.fire&&!r.star,"the plane tab lists 8 planes; BUY opens the buy window, heat in fires there too");
+ok(r.rows===8&&r.pop&&r.fire&&!r.star,"the plane tab lists 8 planes (v377); BUY opens the buy window, heat in fires there too");
 await p.screenshot({path:'shots/v80_shop.png'});
 
 /* 3. Cargo Runs: the vehicles by the job they do, the same buy popup */
@@ -47,7 +47,7 @@ await go("logistics","Cargo Runs");
 r=await p.evaluate(()=>{const v=$("#v-logistics");return {sub:G.ui.sub.logistics,sec:G.ui.sec26["logistics|Runs"],groups:v.querySelectorAll(".gtb43").length,bk:!!v.querySelector('[data-gt43="bk"]'),filt:!!v.querySelector(".fl37"),cards:v.querySelectorAll(".vc43[data-f43]").length,add:!!v.querySelector('.vc43.add[data-pick43]'),market:v.querySelectorAll("[data-vb43]").length,
 	tiles:[...v.querySelectorAll("[data-sec26]")].map(x=>x.dataset.sec26).join("|"),fire:!!v.querySelector(".vc43 .fi80")};});
 ok(r.sub==="Runs"&&r.sec==="Cargo Runs"&&r.tiles==="Cash Runs|Cargo Runs|Contractors","Cargo Runs sits next to Cash Runs under Runs, with Contractors as the third tile");
-ok(r.groups===8&&r.bk&&r.filt&&r.cards>=3&&r.add&&r.market===0&&r.fire,"the seven job groups and the biker routes, the place filter, the vehicle cards with their heat, ＋ Buy for this job — and no market on the page");
+ok(r.groups===10&&r.bk&&r.filt&&r.cards>=3&&r.add&&r.market===0&&r.fire,"the nine job groups and the biker routes, the place filter, the vehicle cards with their heat, ＋ Buy for this job — and no market on the page");
 r=await p.evaluate(async()=>{$("#v-logistics [data-gt43='trap']").click();await new Promise(z=>setTimeout(z,200));const h=$("#v-logistics .gl43 h3").textContent;$("#v-logistics .vc43.add").click();await new Promise(z=>setTimeout(z,200));const pop=$("#modal .pk43"),o={h,pop:!!pop,title:pop?pop.querySelector("h3").textContent:"",buy:pop?pop.querySelectorAll("[data-vb43]").length:0,heat:pop?[...pop.querySelectorAll("th")].map(x=>x.textContent.trim())[1]:""};
 	if(pop){pop.querySelector("[data-vb43]").click();await new Promise(z=>setTimeout(z,200));o.win=!!$("#modal .fp43");}$("#modal").classList.remove("on");return o;});
 ok(/Trap-house providers/.test(r.h)&&r.pop&&/Trap-house/i.test(r.title)&&r.buy>=10&&/heat/i.test(r.heat)&&r.win,"＋ Buy for this job opens the same popup as before (“"+r.title.trim()+"”), and BUY there opens the buy window");

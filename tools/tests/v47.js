@@ -23,7 +23,7 @@ ok(r.imp===0&&r.cards>=1&&r.cards<=3&&al.t<30&&pl.vis,"along the top: Needs you 
 await p.evaluate(()=>$("#plus47").click());await p.waitForTimeout(200);r=await p.evaluate(()=>{const m=$("#modal");return m.classList.contains("on")&&/CONSIGLIERE.S DESK/i.test(m.innerText)&&/REPORTS/i.test(m.innerText);});ok(r,"＋ opens the Consigliere's desk: the open matters and the reports (v117)");await p.evaluate(()=>$("#modal").classList.toggle("on",false));
 /* 3. the info bar */
 /* v67: Heat is back, six numbers */r=await p.evaluate(()=>({n:$$("#info47 .stat").length-1,ids:["sDirty","sClean","sLeg28","sUnd28","sHeat67","sPpl47"].every(i=>$("#info47 #"+i)),ppl:+$("#sPpl47").textContent}));const ib=await box("#info47");
-ok(r.n===5&&r.ids&&r.ppl>=1&&ib.r>2500&&ib.t<20,"top right: dirty, clean, legal name, underworld name, people ("+r.ppl+")");
+ok(r.n===6&&r.ids&&r.ppl>=1&&ib.r>2500&&ib.t<20,"top right: dirty, clean, the holdings (v347), legal name, underworld name, people ("+r.ppl+")");
 /* 4. the rail */
 const rl=await box("#tabs");r=await p.evaluate(()=>{const B=$$("#tabs button").filter(b=>b.offsetParent).map(b=>b.getBoundingClientRect());/* v63: Projects (v59a) and the Dossier (v61) are hidden tabs */return {n:B.length,col:B.every((x,i)=>!i||x.top>B[i-1].top&&Math.abs(x.left+x.width/2-B[0].left-B[0].width/2)<12),icons:$$("#tabs button i").length};});
 const ra=await alpha("#tabs");

@@ -26,7 +26,7 @@ await p.mouse.click(gb.x,gb.y);await p.waitForTimeout(400);
 r=await p.evaluate(g=>({tab:G.ui.tab,s:g.slice(2),c:cur54("ops"),gone:!$("#fly54").classList.contains("on")}),g);
 console.log(JSON.stringify(r));ok(r.tab==="ops"&&r.c.sub===r.s,"a click on "+g+" opens that sub-tab straight away");ok(r.gone,"and closes the menu");
 /* sub-tab rows for every tab */
-r=await p.evaluate(()=>{const out=[];[...$$("#tabs button[data-tab]")].filter(b=>b.offsetParent).map(b=>b.dataset.tab).filter(t=>t!=="map").forEach(t=>{items54(t).forEach(it=>{go54(t,it.g);const c=cur54(t);if(G.ui.tab!==t||c.sub!==it.l||it.kids)out.push(t+"|"+it.l);});});return out;});
+r=await p.evaluate(()=>{const out=[];[...$$("#tabs button[data-tab]")].filter(b=>b.offsetParent).map(b=>b.dataset.tab).filter(t=>t!=="map").forEach(t=>{items54(t).forEach(it=>{go54(t,it.g);/* v358: CASES is a door of its own to pages of Finances */const q=t==="cases"?"fin":t,c=cur54(q);if(G.ui.tab!==q||(c.sub!==it.l&&c.sec!==it.l)||it.kids)out.push(t+"|"+it.l);});});return out;});
 ok(!r.length,"every sub-tab in every menu opens its own page "+r.slice(0,6).join(", "));
 /* the icon itself still opens the page */
 bb=await box('#tabs button[data-tab="fin"]');await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(300);ok(await p.evaluate(()=>G.ui.tab==="fin"),"a click on the icon opens the page");

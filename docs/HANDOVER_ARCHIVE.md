@@ -1118,3 +1118,21 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## Moved from the handover with v347
 
 **v323:** `docs/HANDOVER_ARCHIVE.md`. **v322: cases, how they start and how we are safe (`docs/CASES_PLAN.md`):** a new file is a secret until a source of ours hears of it; EARLY WARNING line (street, city, state, federal) on Bribes & Law; Finances › Cases › Protection, seven kinds by the month; seized kilos, sales, guns, a jailbreak, a refused envelope lead to a file; THIS WEEK in a case file. Older tests: `gg-hd322` = 0.
+
+**Moved from the handover (Session 144).** v360: the rest of `docs/OPTIONS_PLAN.md`. v359: 💐 The Care. v358: 🗂️ CASES on the rail, the TRAVEL ALBUM, 80 project phase prompts (`docs/PROJECT_PHASE_PROMPTS.html`). v357: the kills, ＋ ADD A CREW, faster pages.
+
+**Moved from the handover with v373:** v371: his 34 portraits. v348: sponsoring, a money ledger for everybody (`earn348`). v364: the plan is `docs/ARTIST_AGENDA_PLAN.md`.
+
+**Moved from the handover with v374:** v361: 30 traits, 16 boosts, popularity without a maximum.
+
+**Moved from the handover with v375:** v362: the calendar of an artist, the release plan. v338: the blood oath for family and friends only; one job pop-up with the oath and the first kill; who kills = a drop-down. v317 to v323: his 150 star pictures (`docs/STAR_PICTURE_PROMPTS.html`; 80 are in since v375); the seven sessions are done.
+
+**Moved from the handover, Session 148:**
+- v366: 👥 TEAMS, 🎥 directors, shining records.
+- v365: our houses with an artist, 📅 THE WHOLE LABEL.
+
+**Moved from the handover with v377:** v369: 🎬 the music videos. v368: tables everywhere, defence and offence, tours of 8 to 50 cities. v367: 🚘 the convoy of an artist (58 real cars, prompts `docs/CAR_PICTURES.md`).
+
+**Moved from the handover with v379:** v363: 📒 the ledger of every holding. v357 to v361, v365, v366: the archive. v354: the case boards (`docs/CASE_BOARD_PLAN.md`). v353: 183 of his pictures, the fan, PULL INFO. v352: a pay bar for each person on a hit or an abduction; pay + loyalty = who talks, and when. v351: the shareholders' table. v350: GO PUBLIC, the Pacific 500.
+
+**Moved from the handover with v381:** v354: the case boards (`docs/CASE_BOARD_PLAN.md`). v352: a pay bar for each person on a hit or an abduction. v350, v351: GO PUBLIC, the shareholders.
