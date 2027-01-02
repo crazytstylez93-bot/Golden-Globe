@@ -4728,3 +4728,19 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **What was wrong and is repaired:** `docs/CODE_MAP.md` › v386. A warehouse abroad never sent home; a lab linked home took the stock of the whole continent; the report said 72 kg where 96 went in; stock in Los Angeles was counted twice; an idle lab made kilos out of nothing; teams could not sell the three designer drugs; a team showed its money without the turf tax ($73,922 for $60,051); bonuses stood under "other income"; a hit on the corner cost nothing.
 
 **Research:** nothing changed; the question stands in `docs/OPEN_POINTS.md` › v386. **Not run: the big test and `audit30`** (only when he asks).
+
+## Session 153, fourth part (2 January 2027) — v387, farms and labs
+
+**Built:** `docs/CODE_MAP.md` › v387. v386 merged into `main` on the owner's word.
+
+**A mistake in the report of v386, put right:** a lab can only be built when Sangue Verde Agrotek is founded (250,000, a co-founder) and has a Head of Board (25,000); and the lab cannot stand on the first hills (`dr_hills` is no lab ground): Hato Mayor (`san_hatomayor`) takes both. `v387.js` now walks the whole road with the game's own functions: land on day 0, lab ordered on day 178, first harvest day 212, first cook day 242, 100 kg of Gold Rocks home on day 245.
+
+**Found on the way:** 29 people had a spouse or a child with exactly their own name; repaired with the daughter of Maria Dellepiane. **Not run: the big test and `audit30`.**
+
+## Session 153, fifth part (2 January 2027) — v388, the pictures
+
+**Built:** `docs/CODE_MAP.md` › v388. **Run:** v369 (1331, 1294), v376, v377 (1331). Not run: the big test, `audit30`.
+
+## Session 153, sixth part (2 January 2027) — v389, outside and inside
+
+**Built:** `docs/CODE_MAP.md` › v389. **Run:** v376 (1331, 1294), v377 (1331). Not run: the big test, `audit30`. v387 to v389 merged into `main`.

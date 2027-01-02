@@ -59,7 +59,7 @@ Map and district panels, drugs, The Flow, crews, seats and ranks, family, gifts,
 - The houses `piz1`, `piz2` and `nc43` have no upgrades.
 - On the Golden Night page the last row of chips touches the bottom edge.
 - The name of Assunta Russo: his call, ask him.
-- Pictures still to come from him: 80 fleet interiors, 20 jet and yacht interiors, polaroids, the group poster, the casting picture.
+- Pictures still to come from him: (fleet, jet and yacht interiors, polaroids: in since v388) the group poster, the casting picture.
 
 ## The report
 
