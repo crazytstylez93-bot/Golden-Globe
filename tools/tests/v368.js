@@ -74,7 +74,7 @@ await R("with an Operational Manager the offices plan by themselves, when asked"
 await R("rented or not ready: nothing works and nothing can be ordered",()=>{const o=O("silk"),a=sum368(o,"EC");o.rented=1;const r=sum368(o,"EC")===0&&why368(o,"silk.1",1)==="The building is rented.";o.rented=0;o.ready=G.t+5;const q=sum368(o,"EC")===0&&!!why368(o,"silk.1",1);o.ready=0;return {ok:a>0&&r&&q,a};});
 await p.evaluate(()=>{G.cash=100;G.dirty=0;G.bank=0;v347Fix().pot={};U368.l="p";off();upg29(O("atel").id);});await W(500);
 await R("too dear is red",()=>({ok:$$("#modal .pb368.r.no282").length>=50&&$$("#modal .pb368.r").every(b=>+b.dataset.p282>100)}));
-await p.click('#modal #u38p');await W(700);await R("⬆ ALL UPGRADES: one row a building with the column PROFESSIONAL",()=>{const t=$$("#modal .tb368 th").map(x=>x.textContent);return {ok:t.includes("PROFESSIONAL")&&$$("#modal .rw368").length===G.own.filter(o=>UPG38[o.k]).length&&/20 \/ 20/.test($("#modal").innerText),t};});await shot("all");
+await p.click('#modal #u38p');await W(700);await R("⬆ ALL UPGRADES: one row a building with the column PROFESSIONAL",()=>{const t=$$("#modal .tb368 th").map(x=>x.textContent);return {ok:t.includes("PROFESSIONAL")&&$$("#modal .rw368").length===G.own.concat(shops386()).filter(o=>UPG38[o.k]).length/* v386: her shops too */&&/20 \/ 20/.test($("#modal").innerText),t};});await shot("all");
 await R("the page Upgrades has the column too",()=>({ok:/Professional<|>Professional/.test(upPage38())}));
 await p.click('#modal .rw368');await W(600);await R("a click on a row opens that building",()=>({ok:!!$("#modal .up38m")}));
 await R("a sold building leaves nothing behind",()=>{const o=O("saints");G.own=G.own.filter(x=>x!==o);days(1);off();return {ok:!G.v368.b[o.id]};});
