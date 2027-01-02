@@ -4720,3 +4720,11 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **What was wrong and is repaired:** `docs/CODE_MAP.md` › v385. The largest: The Budget and "Where did my money go" left out heads and managers and the cash in houses (about $800,000 a month); a seized building still earned on the page of its branch; money sent through shells or the foundation stood as a cost and again as an income; upgrading a building was booked twice; the HIRE button did not say the flight ($2,200 on the button, $11,200 gone); Dirty Cash said "expected $564,300" where $16,923 came in.
 
 **Tested:** `v385` 21 of 21 and `v384` 21 of 21 at 1440 and 1294; 29 older tests of money, law, people and the label (v34 to v367) at 1440. Brought in line: `v259` (a team with nobody in it is sent home since v384), `v323` (the action tables ask for the function of today), `v73` (The Budget shows only groups with money). `dup` 0, `reach` only the kept names. **Not run: the big test and `audit30`** (only when he asks).
+
+## Session 153, third part (1 January 2027) — v386, the chain
+
+**What he asked:** his four answers (month name, one row of tabs, the recommendations, merge); then: is the research plausible, what is needed before the first batch of designer drugs, can farm, warehouse, traps and teams be linked on one page, are stocks, shipments, splits and the money of a team right.
+
+**What was wrong and is repaired:** `docs/CODE_MAP.md` › v386. A warehouse abroad never sent home; a lab linked home took the stock of the whole continent; the report said 72 kg where 96 went in; stock in Los Angeles was counted twice; an idle lab made kilos out of nothing; teams could not sell the three designer drugs; a team showed its money without the turf tax ($73,922 for $60,051); bonuses stood under "other income"; a hit on the corner cost nothing.
+
+**Research:** nothing changed; the question stands in `docs/OPEN_POINTS.md` › v386. **Not run: the big test and `audit30`** (only when he asks).

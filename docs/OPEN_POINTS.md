@@ -699,12 +699,17 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 ## v384 — questions of the check of everything (Session 153)
 
-- [ ] **Safe house:** hidden sources are found 35 % a look, four looks: about 40 of 45 hunts end in a death, 4 of 45 without protection. Recommended: about 10 % a look.
-- [ ] **Missed pay:** half of the officials walk, the other half work that month unpaid. Recommended: keep.
-- [ ] **What officials take off the danger of a job** counts on missions; on raids and heists only when the police arrives. Recommended: leave.
-- [ ] **Nonna's two pizzerias and Nonna's Cuts** cannot be upgraded. Recommended: allow, in a later version.
+- [x] (v386, 1 January 2027: "ok" — 10 %) **Safe house:** hidden sources are found 35 % a look, four looks: about 40 of 45 hunts end in a death, 4 of 45 without protection. Recommended: about 10 % a look.
+- [x] (1 January 2027: "ok" — kept) **Missed pay:** half of the officials walk, the other half work that month unpaid. Recommended: keep.
+- [x] (1 January 2027: "ok" — left) **What officials take off the danger of a job** counts on missions; on raids and heists only when the police arrives. Recommended: leave.
+- [x] (v386: they take upgrades) **Nonna's two pizzerias and Nonna's Cuts** cannot be upgraded. Recommended: allow, in a later version.
 - [ ] **Assunta Russo:** her name is his call. **Maria Dellepiane (14)** has the name of her mother.
 
 ## v385 — the ledger (Session 153)
 
-- [ ] **The name of the month:** on the 1st the holdings ledger writes the result under the month that ended, the big ledger under the month that begins (the day the money moves). Same money, one month apart. Recommended: both under the month that ended.
+- [x] (v386, 1 January 2027: "yes") **The name of the month:** on the 1st the holdings ledger writes the result under the month that ended, the big ledger under the month that begins (the day the money moves). Same money, one month apart. Recommended: both under the month that ended.
+
+## v386 — the chain (Session 153)
+
+- [ ] **Research points:** one scientist gives 1 to 4 points a month (random, not his stars), a lab has one scientist and a head. Discovery (20 points) takes 5 to 20 months, a whole own product (about 1,000 points) 21 to 83 years with one lab. Recommended: 5 points a star a month, and one kind of stars. The kilos asked (1 to 4 a phase) are fine.
+- [ ] **Sets that sell for us** sell every known product except Queens Powder. Meant so?

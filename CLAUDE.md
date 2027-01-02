@@ -121,6 +121,7 @@ Look up: `python3 tools/codemap.py seat98`.
 - A new way money comes in or leaves: `fn=by384(fn,"<OUT14 key>","<IN36 key>")`; whoever sets people idle goes through `still384` (the dead stay dead) (v384).
 - An action table holds `(...a)=>fn(...a)`, never `fn` itself: else its button passes by every later wrapper. A new `OUT14` / `IN36` key joins a group of `OUTP62` / `INP62` (v385).
 - Day 0 is a day: test `!=null`, never truth (v357).
+- Where a building sends = `outs386(o)`, never `o.to` alone; what lies in it = `st386(o)` (v386).
 
 ## Invariants
 
