@@ -784,3 +784,20 @@ Each version adds its entry here (one bullet, `- **vNN:** …`), at the end, in 
   - **In place, research:** `lc56Skill(n)` = `sci25(n)` (the stars on his file; before: a dice roll of its own), points `rp387(n)`; `lc56Step`, `lc56Labs`, `lc56Bench`; `resPop83` shows RP A MONTH and the months of each research.
   - **In place, sets:** `muscleRaw82` and the old affiliate page offer every known product, Queens Powder too; the offers of `tickCrown167` choose among all known designer drugs.
   - **Names:** a row in `TRE358` (`ndr:60=5.0`, Fortunato Russo, portrait through `PX358`); `famOf41` (v231): a child or a spouse with a name that is taken in the family gets `kid387(n,x,nm)`.
+- **v391:** VIRELLI GRAND, THE CASINOS (Session 153, `docs/CASINO_PLAN.md`): branch 26, id `grand`, medium and large, clean, an HQ of its own.
+  - **State** `G.v391.b[id]` (`v391Fix`): size, payment, licence, upgrades, mix, stakes, seats, floor. `r391(o)` its record, `own391()` all of ours, `isG391(x)` asks a building or a SPECS row, `hq391(o)` = an HQ or a casino: **never ask `o.k==="hq"` again**.
+  - **Two sizes, one branch:** `pl391(S,d)` gives the row of the size that fits the place (large: Las Vegas, Macau and the like), `rv391` its sales, `oth391` the casinos that share the city.
+  - **Payment** `pays391` / `GP391` (pay, loan, partners, the whole price 5% off), `now391` what leaves today; the licence and the three questions of the site `q391` / `EV391`.
+  - **The window** `grand391(id,tab)`: a tab = a row in `TB391` + its page in `TH391` + its clicks in `TBI391`; a button = `data-…391` through `ACT391` / `do391`. Upgrades `UP391` / `uc391`, seats `seat391`.
+  - **The branch** has what every other has: `BR238`, `TASTE238`, `CLN238`, `LO238`, `MG97`, campaigns `CA239`, specialities, seasons, events, clients `SEA240`, rivals `RN241`, PROFESSIONAL upgrades `PQ368`.
+  - **In place** (about 110 small changes): every list and lock that asked for an HQ (`hq391`), crew places `CREWT` → `CRW391(o)`, `specCost` / `specMonthly` / `specFits` / `specPower`, `buyBuilding`, the buy page `b35`, `own239` / `mon238` / `parts238` / `price238` (`pl391`, `fw391`, `sm391`), `upg29` (rows of the size), `pool241` (managers of rival casinos come from the silk pool behind the silk rivals: renames nobody), `spec239` (large sums short: `sh391`), the folding of a page (`sec69(t)` may be empty).
+  - **Test:** `v391.js`.
+- **v392:** THE FLOOR, THE HIGH ROLLERS, THE CAGE, THE BOARD (Session 153).
+  - `f392(o)` adds to the record: `fl` (places, mix, stakes, free corners), `hr` invitations, `ey` eyes of the board 0-100, `cg` shares of the cage. Tables `RM392`, `RN392`, `PL392`, `PX392`, `MX392`, `CN392`; what it gives `fx392`; what a room earns `share392` / `rev392`.
+  - **High rollers:** guests come from the Registry (`pool392`, `GT392`), never a minor; `inv392` → `night392` → `end392`; a debt has five ways (`DB392`, `debt392`): time, take something, a favour, the proof, a crew.
+  - **The cage** washes through four ways (`CG392`, room a month, fee, how seen); it is a way beside `WAY252`, its eyes `seen392` / `eye392`; low eyes come back by clean reports `rep392do`; the board of the city `board392`.
+  - **Book keys:** `hr392`, `brd392`, `flr392` (high rollers, board, floor). Test: `v392.js`.
+- **v393:** LIFE IN THE CASINO (Session 153).
+  - **Dangers** `DG393` (`act393` what is on now, `do393` the answer, `ask393` the question; no answer: `man393` by the head of the place): card counters, a thief in the cage, a robbery, a locked machine, a lucky streak, a gang at a table.
+  - **Ten evenings** `AC365.grand` for every artist (tab 🎪 ACTIVITIES, BOOK → house → calendar); the story `grand393` at the first opening; the thread `PT258.grand`; shows `show393("open"|"jackpot"|"cheat",o,x)` = `SC245`.
+  - Own casino people help on a casino heist (`risk92` wrapper). Book key `dg393`. Test: `v393.js`.

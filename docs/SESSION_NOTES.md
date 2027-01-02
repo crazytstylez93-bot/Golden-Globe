@@ -4762,3 +4762,11 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Built:** `docs/CODE_MAP.md` › v390 (SECURITY TEAMS). No second system: the record of v87 / v344 carries the teams. **Found while testing:** the building file left security out of PROFIT A MONTH; the last guard of a house vanished without a name after a raid. Both repaired.
 
 **Brought in line:** `v344`, `v87`, `v86`, `v244` (kinds of teams in place of four sizes, nine specialists).
+
+## Session 153, ninth part (2 January 2027) — v391 to v393, the casinos
+
+**What he asked:** his Word plan for casinos, branch profiles in the same layout as the rest, then two pictures.
+
+**Built:** `docs/CODE_MAP.md` › v391, v392, v393. **Brought in line:** `v238`, `v239`, `v240`, `v241`, `v258`, `v368` (26 branches, 19 threads).
+
+**Not run:** the big test, `audit30`.

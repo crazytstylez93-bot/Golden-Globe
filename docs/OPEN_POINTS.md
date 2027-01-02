@@ -723,3 +723,9 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 ## v390 — the run of money and goods (Session 153)
 
 - [ ] **Extra product in a lab:** a good crew and the upgrade for purity make a third more Gold Rocks or Liquid Gold from the same kilos of Queens Powder. By design; kept.
+
+## v391 to v393 — the casinos (Session 153)
+
+- [ ] **Eight pictures of the inside** wait: the floor, the salon, the cage, the eye, the top floor, a jackpot, a cheat, the board. Prompts: `docs/CASINO_PLAN.md`, chapter 15. Until then the building stands there.
+- [ ] The instalments of a casino still to pay stand in its own window, not as a debt in The Books.
+- [ ] The numbers marked [PROPOSED] in `docs/DECISIONS.md` › v391.
