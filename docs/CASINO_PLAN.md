@@ -149,7 +149,7 @@ Example: a medium casino in Los Angeles.
 
 ## How it is built
 
-The real Durango took 21 months. In the game it is faster, like all our buildings, but it goes in four steps and you pay in four parts. Pay all at once and it is 5% cheaper.
+The real Durango took 21 months. In the game it is faster, like all our buildings, but it goes in four steps. **(Superseded 2 January 2027: no payment in parts, the whole price on the day.)**
 
 | **Step**               | **Time** | **You pay** | **What can happen**                                                              |
 |------------------------|----------|-------------|----------------------------------------------------------------------------------|

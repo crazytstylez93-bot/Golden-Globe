@@ -726,6 +726,6 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 ## v391 to v393 — the casinos (Session 153)
 
-- [ ] **Eight pictures of the inside** wait: the floor, the salon, the cage, the eye, the top floor, a jackpot, a cheat, the board. Prompts: `docs/CASINO_PLAN.md`, chapter 15. Until then the building stands there.
-- [ ] The instalments of a casino still to pay stand in its own window, not as a debt in The Books.
+- [x] (2 January 2027) **Eight pictures of the inside** are in.
+- [x] (2 January 2027: "there should be no casino payments") No payment in parts any more.
 - [ ] The numbers marked [PROPOSED] in `docs/DECISIONS.md` › v391.
