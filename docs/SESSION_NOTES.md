@@ -4754,3 +4754,11 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **Brought in line:** `v42` (the work of the 1st stands in the month that ended, since v386), `v74` and `v386` (lines only in the tree), `v295` (30 groups), `v379` (a flight's price).  `v337` (GO opens the seat that is really empty). `v161` asks for a 1st of the month under a number of ms: it missed under load.
 
 **The old tests open the game by its fixed path**, also from a second work tree: never edit the game file while they run.
+
+## Session 153, eighth part (2 January 2027) — v390, the security teams
+
+**What he asked:** security teams at every building and HQ, also Luis's row house: thugs, ex-security or ex-military, as many as he wants; more defence, attack and heat; patrol cars with a driver and security; cars and teams that can be dragged between spots and buildings; 2,000 more people.
+
+**Built:** `docs/CODE_MAP.md` › v390 (SECURITY TEAMS). No second system: the record of v87 / v344 carries the teams. **Found while testing:** the building file left security out of PROFIT A MONTH; the last guard of a house vanished without a name after a raid. Both repaired.
+
+**Brought in line:** `v344`, `v87`, `v86`, `v244` (kinds of teams in place of four sizes, nine specialists).

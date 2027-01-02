@@ -529,3 +529,7 @@ Rows of the stage (`fill287`, key `6voc`, tag `vocaltrainer`): 70 in Los Angeles
 **v382 (Session 151): 226 members of 60 groups.** Source `mu`, job artist, 12 groups of two, 14 of three, 16 of four, 12 of five, 6 of six; half free, half with a rival label. Each member has a home, an age, a voice and a tie to the others of the group; `same25` 0 changed (`SKIP=none NEW="mu2878grp_"`), `place` 0 gaps.
 
 **v383 (Session 152): 500 musicians.** Tag `bandmusician`, ids `mu2879mus_…`: 120, 140, 120, 80 and 40 people of one to five stars, 150 in Los Angeles, the rest in 26 cities; one to three instruments; names from pages of their own (`mblk mlat mwht mafr meas`), past jobs `JB383`, skills, traits and a skill tree of the trade `mus`. The groups of the world have players now. `same25` 0 changed (`SKIP=none NEW="mu2878grp_|mu2879mus_"`), `place` 0 gaps.
+
+## v390 — 2,000 people for the security teams (Session 153)
+
+List 2 gains the job **ex-security guard** (`exsec`: Shooting 6, Strength 5, Intimidation 5). 20 orders in `BATCH135` (`g0` to `gj`): half ex-security, half ex-military, 26 to 55 years, in 42 cities (Los Angeles 500, 16 other cities of the States about 1,000, abroad about 500). Each has a street, a gender, an age and ties like everybody else; a team at a building takes its people from them, nearest first. Street thugs come from the people who were there already (bouncers, boxers, dockers, builders, butchers …).

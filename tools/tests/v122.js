@@ -336,7 +336,7 @@ let r=await p.evaluate(()=>{const m=document.querySelector("#modal"),P=m.querySe
   veh:[...P.querySelectorAll(".vh122")].map(e=>e.textContent.trim()),last:bx.length?bx[bx.length-1].textContent.trim():"",zones:[...P.querySelectorAll(".pz122")].map(z=>z.dataset.pz122),
   fit:P.getBoundingClientRect().bottom<=innerHeight+1&&P.scrollHeight-P.clientHeight<=2,need:(P.querySelector(".nd122")||{}).textContent,
   small:[...P.querySelectorAll("*")].filter(e=>e.children.length===0&&e.textContent.trim()&&e.offsetHeight&&!/^(sup|svg|text|tspan)$/i.test(e.tagName)&&!e.classList.contains("ii")&&parseFloat(getComputedStyle(e).fontSize)*z<11.9).map(e=>e.className+":"+e.textContent.trim().slice(0,20)).slice(0,5)};});
-T(r.rows.join("|")==="Upgrades|Crews|Bagging crew|Security crew|Drivers|Parking","the rows: "+r.rows.join(" · "));
+T(r.rows.join("|")==="Upgrades|Crews|Bagging crew|Security teams|Drivers|Parking","the rows: "+r.rows.join(" · "));
 T(/HEAT THIS HOUSE MAKES/.test(r.ht)&&/a month/.test(r.tip)&&/selling on the corner/.test(r.tip),"the heat box and its list: "+r.tip.slice(0,120));
 T(r.veh.length>=3&&r.veh.every(v=>/\d+ kg/.test(v)&&/🔥/.test(v)),"every vehicle box shows kilos a trip and heat: "+r.veh[0]);
 T(r.zones.join()==="street,gar"&&/EMERGENCY/.test(r.last),"parking is one row: street, garage, EMERGENCY last");

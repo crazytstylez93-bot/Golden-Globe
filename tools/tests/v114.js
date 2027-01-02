@@ -1,12 +1,13 @@
 /* v114: popups part 2 — the story's text flows, the most-opened files built like the person page, long lists on one view.
+// v390: the two security windows are tables over the full width, no file frame any more (v390s.js)
    Run from tools/tests: node v114.js (H=1294 for the smaller screen; SHOTS=1 saves the files to shots/v114/). */
 const {boot,rich}=require('./pops111.js');const fs=require('fs');
 let ok=0,bad=0;const T=(c,m)=>{if(c){ok++;console.log('  ✔ '+m);}else{bad++;console.log('  ✘ '+m);}};
 const KINDS=`(()=>{const own=k=>(G.own||[]).find(o=>o.k===k&&o.id&&o.id!=="own_h24")||(G.own||[]).find(o=>o.k===k);const ow=k=>(own(k)||{}).id;
 const fam=Object.values(G.fam22.p).filter(x=>x.dd==null&&adult22(x)&&x.n!=="Luis Virelli").map(x=>x.n);const cr=G.crew.filter(n=>n!=="Luis Virelli");const H=(H35||[])[0]||{};
 return [["bf",()=>bf39b(ow("trap"))],["piz",()=>frontFile87("piz1")],["lab",()=>{const l=own("lab");l&&lc56LabPop(l.id);}],["city",()=>cityPop90("Los Angeles")],
-["buy",()=>buy35((SPECS.find(s=>s.k==="front")||{}).id)],["fleet",()=>fleetPop87(ow("wh")||ow("trap"))],["guards",()=>guardOne87(ow("trap"))],
-["cityguards",()=>guardPop87("Los Angeles")],["spouse",()=>spPop53(fam[0],"best")],["promote",()=>promoPop50(cr[0])],["appoint",()=>{$("#modal").classList.add("on");appoint24(cr[0]);}],
+["buy",()=>buy35((SPECS.find(s=>s.k==="front")||{}).id)],["fleet",()=>fleetPop87(ow("wh")||ow("trap"))],
+["spouse",()=>spPop53(fam[0],"best")],["promote",()=>promoPop50(cr[0])],["appoint",()=>{$("#modal").classList.add("on");appoint24(cr[0]);}],
 ["spec",()=>{const s=sp46()[0];s&&spPop46(s.id);}],["famimp",()=>famImpOpen22()],["famcard",()=>{FC40=fam[0];famOpen22(fam[0]);}]]})()`;
 const clear=p=>p.evaluate(()=>{try{STK32.length=0;}catch(e){}FC40="";const m=$("#modal");m.classList.remove("on");m.innerHTML="";});
 const look=p=>p.evaluate(()=>{const P=document.querySelector("#modal.on > .pop");if(!P)return null;const R=P.getBoundingClientRect();let scr=0;

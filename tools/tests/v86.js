@@ -31,7 +31,7 @@ r=await p.evaluate(()=>{const o=G.v52.own[0];G.ui.t52="sec";est52("o:"+o.id);con
 	const before=st86(o);const hb=M.querySelector('[data-hr86="k9"]');if(hb)hb.click();const t1=teams86(o).slice();
 	ACT86.hire(o.id,"nest");ACT86.hire(o.id,"strike");Object.values(hq86(o).tm).forEach(x=>x.d1=0);const after=st86(o);
 	ACT86.stance(o.id,"fort");const fort=st86(o);ACT86.stance(o.id,"war");const war=st86(o);ACT86.stance(o.id,"bal");
-	const n=G.crew.find(x=>crewStatus(x)!=="dead");G.crewState[n]={st:"idle",until:0};/* v344: the head guard leads the security crew of the HQ */do87("sec344",o.id,Object.assign(auto344(o.id,2),{h:n}));const hd=st86(o);
+	const n=G.crew.find(x=>crewStatus(x)!=="dead");G.crewState[n]={st:"idle",until:0};/* v344: the head guard leads the security crew of the HQ */do87("add390",o.id,{k:"sec",g:3,eq:2});do87("sw390",o.id,tms390(o.id)[0].i,0,n);const hd=st86(o);
 	return {tab,our:/OUR HQ/.test(M.textContent),t1,b:before,a:after,fort,war,hd,head:(gd87(o.id).h||"")===n,men:men86(o),wage:wage86(o)};});
 ok(r.tab&&r.our,"the HQ popup is the estate popup with a 🛡️ Security tab (kicker OUR HQ)");
 ok(r.t1.includes("k9"),"HIRE in the popup stations a team");
