@@ -716,4 +716,6 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 ## v387 — farms, labs, research (Session 153)
 
+- [x] (2 January 2027: "Yes that correct for the farm prices") The farm prices stay.
+
 - [ ] The new prices and the upkeep of the farms are [PROPOSED]: right, or cheaper still?

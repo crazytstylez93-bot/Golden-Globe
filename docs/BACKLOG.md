@@ -630,7 +630,7 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **v368 (Session 142):** professional upgrades for the six of Virelli Records (`docs/PRO_UPGRADES_PLAN.md`), all upgrades, specialities and activities as tables, ten upgrades for defence and offence, the tours by Golden Ear Talent, 8 to 50 cities with travel times and the bus, the plane and the rest in the calendar.
 - [x] **v369 (Session 143):** the music videos: storyboard of 204 polaroids, the shoot, brands, places, score, views on four platforms, the wall, five awards.
 - [x] **v370 (Session 143):** hotel, bus, seats and food of a tour from cheap to extreme, changed on the road from tomorrow on; loyalty of the artist and the team.
-- [ ] **204 polaroids** (his `polaroid_prompts.zip`): into `images/polaroids/`, then `python3 tools/pictures.py`.
+- [x] (v388) **204 polaroids** (his `polaroid_prompts.zip`): into `images/polaroids/`, then `python3 tools/pictures.py`.
 - [x] **Professional upgrades:** only the six of Virelli Records, not the other holdings (his word, v368). Still so: the three family shops have no upgrades (`own38` knows only `G.own`); the older upgrades cost a share of the building price (`cost38`).
 - [x] **Session 4, the groups:** built, v382 (Session 151).
 - [x] **Show business (v372, Session 144):** twelve skills, traits, a bonus a star, the job pop-up, bling.
@@ -647,8 +647,8 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [x] **THE BAND (v383, Session 152):** places by genre, 500 musicians, the stage with the five best on top and the jury below, auditions, own sound, stand-ins, the solo, live bands.
 - [x] **The check of everything (v384, Session 153):** bribes, blackmail, jobs, the Entertainment tab, holdings and the rest; broken links and wrong sums repaired, no new features.
 - [ ] **Pictures for the groups:** a poster of a group and a picture of the casting (stand-ins: `mus_signed`, `mus_scout`).
-- [ ] **The 20 inside pictures of the jets and yachts** (`docs/JETS_YACHTS_PICTURES_INSIDE.md`): the same way.
-- [ ] **The 80 inside pictures of the fleet** (`docs/FLEET_PICTURES_INSIDE.md`): into `images/fleet/` as `<key>_in.webp`, then `python3 tools/pictures.py`.
+- [x] (v388) **The 20 inside pictures of the jets and yachts** (`docs/JETS_YACHTS_PICTURES_INSIDE.md`): the same way.
+- [x] (v388: 75 came; with the 20 of jets and yachts every vehicle has one) **The 80 inside pictures of the fleet** (`docs/FLEET_PICTURES_INSIDE.md`): into `images/fleet/` as `<key>_in.webp`, then `python3 tools/pictures.py`.
 - [x] **The ledger (v385, Session 153):** every cost and every income under its right name; The Budget, Monthly Overview, Dirty Cash, the label and the holdings say the same as the ledger; HIRE shows the flight; the buttons of gangs, officials and cases use the functions of today.
 - [x] **The chain (v386, Session 153):** farm, lab, warehouse, trap house and team linked by clicks on one page; stocks, trips and teams counted right; designer drugs for street teams; the month that ended; upgrades for Nonna's shops; a safe house found 10 % a look.
 - [x] **Farms cheaper, labs dearer, research by stars, sets deal every designer drug** (v387, Session 153).

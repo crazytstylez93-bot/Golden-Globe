@@ -4736,3 +4736,7 @@ He sent three pictures of text in narrow columns and then the district panel on 
 **A mistake in the report of v386, put right:** a lab can only be built when Sangue Verde Agrotek is founded (250,000, a co-founder) and has a Head of Board (25,000); and the lab cannot stand on the first hills (`dr_hills` is no lab ground): Hato Mayor (`san_hatomayor`) takes both. `v387.js` now walks the whole road with the game's own functions: land on day 0, lab ordered on day 178, first harvest day 212, first cook day 242, 100 kg of Gold Rocks home on day 245.
 
 **Found on the way:** 29 people had a spouse or a child with exactly their own name; repaired with the daughter of Maria Dellepiane. **Not run: the big test and `audit30`.**
+
+## Session 153, fifth part (2 January 2027) — v388, the pictures
+
+**Built:** `docs/CODE_MAP.md` › v388. **Run:** v369 (1331, 1294), v376, v377 (1331). Not run: the big test, `audit30`.
