@@ -1084,3 +1084,5 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 **2 January 2027, v387 (Session 153), the owner's words:** "I think the farms (because they are more rural) should be less expensive. But the labs should be a bit more expensive because of their hidden build send equipment." [DECIDED]; the amounts are [PROPOSED] (farm 350,000 / 1,000,000 / 2,400,000; labs 20 to 25 % more, all of it set-up). Supersedes the prices of the Word files for these eight buildings. Research: five points a star a month, one kind of stars [DECIDED], supersedes the random 1 to 4. Affiliate sets sell every designer drug, Queens Powder too [DECIDED]. Names left to the session.
 
 **2 January 2027, v388 (Session 153), the owner's words:** "Yes that correct for the farm prices, also implement these pictures that have been made." [DECIDED]: farms 350,000 / 1,000,000 / 2,400,000 stay.
+
+**2 January 2027, v389 (Session 153), the owner's words:** "Yes do that. Also merge" [DECIDED]: the picture of a vehicle switches between outside and inside with one click; v387 to v389 into `main`.

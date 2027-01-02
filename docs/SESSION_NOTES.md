@@ -4740,3 +4740,7 @@ He sent three pictures of text in narrow columns and then the district panel on 
 ## Session 153, fifth part (2 January 2027) — v388, the pictures
 
 **Built:** `docs/CODE_MAP.md` › v388. **Run:** v369 (1331, 1294), v376, v377 (1331). Not run: the big test, `audit30`.
+
+## Session 153, sixth part (2 January 2027) — v389, outside and inside
+
+**Built:** `docs/CODE_MAP.md` › v389. **Run:** v376 (1331, 1294), v377 (1331). Not run: the big test, `audit30`. v387 to v389 merged into `main`.
