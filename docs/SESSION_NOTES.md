@@ -4744,3 +4744,13 @@ He sent three pictures of text in narrow columns and then the district panel on 
 ## Session 153, sixth part (2 January 2027) — v389, outside and inside
 
 **Built:** `docs/CODE_MAP.md` › v389. **Run:** v376 (1331, 1294), v377 (1331). Not run: the big test, `audit30`. v387 to v389 merged into `main`.
+
+## Session 153, seventh part (2 January 2027) — v390, every gram and every dollar
+
+**What he asked:** a full test of the money and of the logistics; the 101 gang portraits in; the buttons of a raid card that lay over each other; car seats that were green with nobody in them; a tree of logistics whose lines do not cross.
+
+**Built and repaired:** `docs/CODE_MAP.md` › v390. The crawler over every pay button (169 page sections, 2,262 building upgrades) and the 120 days on six continents found: kilos rounded to 100 g, one flight charged twice, the first building shown twice in the ledger, one fee for a person on the button and another on the sheet, songs of rival groups named after their city. A false alarm of the crawler: $66,000 against $16,000 was another building.
+
+**Brought in line:** `v42` (the work of the 1st stands in the month that ended, since v386), `v74` and `v386` (lines only in the tree), `v295` (30 groups), `v379` (a flight's price).  `v337` (GO opens the seat that is really empty). `v161` asks for a 1st of the month under a number of ms: it missed under load.
+
+**The old tests open the game by its fixed path**, also from a second work tree: never edit the game file while they run.

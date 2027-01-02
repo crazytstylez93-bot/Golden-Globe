@@ -719,3 +719,7 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [x] (2 January 2027: "Yes that correct for the farm prices") The farm prices stay.
 
 - [ ] The new prices and the upkeep of the farms are [PROPOSED]: right, or cheaper still?
+
+## v390 — the run of money and goods (Session 153)
+
+- [ ] **Extra product in a lab:** a good crew and the upgrade for purity make a third more Gold Rocks or Liquid Gold from the same kilos of Queens Powder. By design; kept.

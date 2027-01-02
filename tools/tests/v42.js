@@ -96,5 +96,5 @@ r=await mw.evaluate(()=>{try{const c=openCases()[0];board42(c.id);return {ok:$("
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v42;const u=upgrade(o);return {v:!!u.v42,law:typeof u.v42.law,raid:Array.isArray(u.v42.raid)};});ok(r.v&&r.law==="object"&&r.raid,"old save upgrades");
 /* 15. a few months run */
 await run(70);
-r=await p.evaluate(()=>({mstat:(G.out14||{}).law||0}));ok(r.mstat>0,"legal costs land in The Books (⚖️ Law & lawyers: "+r.mstat+")");
+r=await p.evaluate(()=>{/* v386: the work of the 1st stands in the month that ended */const E=Object.values(G.v36).filter(Array.isArray).flat().filter(e=>e&&e.out);return {mstat:((G.out14||{}).law||0)+E.slice(-3).reduce((a,e)=>a+(e.out.law||0),0)};});ok(r.mstat>0,"legal costs land in The Books (⚖️ Law & lawyers: "+r.mstat+")");
 console.log(errs.length?"ERRORS\n"+errs.join("\n"):"no page errors");if(warns.length)console.log("WARNINGS\n"+warns.slice(0,8).join("\n"));await b.close();})();

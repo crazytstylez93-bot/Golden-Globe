@@ -2483,113 +2483,113 @@ Source prompt document: GROUP_16_THE_PARISH_FAMILIES.docx
 | 715 | 346 | Mark Kowalski | `mark_kowalski.webp` | Pending |
 | 716 | 347 | Linda Hughes | `linda_hughes.webp` | Pending |
 
-### Group 17 — Pool for everyone else — the gangs (0/101)
+### Group 17 — Pool for everyone else — the gangs (101/101, in the game since v390)
 
 Source prompt document: GROUP_17_POOL_FOR_EVERYONE_ELSE_THE_GANGS.docx
 
 | # | Batch | Picture | Filename | Status |
 |---:|---:|---|---|---|
-| 1 | 348 | Gang · Latino · man · 18–29 · 1 of 12 | `pool_gang_latino_m_y_01.webp` | Pending |
-| 2 | 348 | Gang · Latino · man · 18–29 · 2 of 12 | `pool_gang_latino_m_y_02.webp` | Pending |
-| 3 | 348 | Gang · Latino · man · 18–29 · 3 of 12 | `pool_gang_latino_m_y_03.webp` | Pending |
-| 4 | 348 | Gang · Latino · man · 18–29 · 4 of 12 | `pool_gang_latino_m_y_04.webp` | Pending |
-| 5 | 348 | Gang · Latino · man · 18–29 · 5 of 12 | `pool_gang_latino_m_y_05.webp` | Pending |
-| 6 | 349 | Gang · Latino · man · 18–29 · 6 of 12 | `pool_gang_latino_m_y_06.webp` | Pending |
-| 7 | 349 | Gang · Latino · man · 18–29 · 7 of 12 | `pool_gang_latino_m_y_07.webp` | Pending |
-| 8 | 349 | Gang · Latino · man · 18–29 · 8 of 12 | `pool_gang_latino_m_y_08.webp` | Pending |
-| 9 | 349 | Gang · Latino · man · 18–29 · 9 of 12 | `pool_gang_latino_m_y_09.webp` | Pending |
-| 10 | 349 | Gang · Latino · man · 18–29 · 10 of 12 | `pool_gang_latino_m_y_10.webp` | Pending |
-| 11 | 350 | Gang · Latino · man · 18–29 · 11 of 12 | `pool_gang_latino_m_y_11.webp` | Pending |
-| 12 | 350 | Gang · Latino · man · 18–29 · 12 of 12 | `pool_gang_latino_m_y_12.webp` | Pending |
-| 13 | 350 | Gang · Black · man · 18–29 · 1 of 12 | `pool_gang_black_m_y_01.webp` | Pending |
-| 14 | 350 | Gang · Black · man · 18–29 · 2 of 12 | `pool_gang_black_m_y_02.webp` | Pending |
-| 15 | 350 | Gang · Black · man · 18–29 · 3 of 12 | `pool_gang_black_m_y_03.webp` | Pending |
-| 16 | 351 | Gang · Black · man · 18–29 · 4 of 12 | `pool_gang_black_m_y_04.webp` | Pending |
-| 17 | 351 | Gang · Black · man · 18–29 · 5 of 12 | `pool_gang_black_m_y_05.webp` | Pending |
-| 18 | 351 | Gang · Black · man · 18–29 · 6 of 12 | `pool_gang_black_m_y_06.webp` | Pending |
-| 19 | 351 | Gang · Black · man · 18–29 · 7 of 12 | `pool_gang_black_m_y_07.webp` | Pending |
-| 20 | 351 | Gang · Black · man · 18–29 · 8 of 12 | `pool_gang_black_m_y_08.webp` | Pending |
-| 21 | 352 | Gang · Black · man · 18–29 · 9 of 12 | `pool_gang_black_m_y_09.webp` | Pending |
-| 22 | 352 | Gang · Black · man · 18–29 · 10 of 12 | `pool_gang_black_m_y_10.webp` | Pending |
-| 23 | 352 | Gang · Black · man · 18–29 · 11 of 12 | `pool_gang_black_m_y_11.webp` | Pending |
-| 24 | 352 | Gang · Black · man · 18–29 · 12 of 12 | `pool_gang_black_m_y_12.webp` | Pending |
-| 25 | 352 | Gang · Latino · man · 30–49 · 1 of 11 | `pool_gang_latino_m_m_01.webp` | Pending |
-| 26 | 353 | Gang · Latino · man · 30–49 · 2 of 11 | `pool_gang_latino_m_m_02.webp` | Pending |
-| 27 | 353 | Gang · Latino · man · 30–49 · 3 of 11 | `pool_gang_latino_m_m_03.webp` | Pending |
-| 28 | 353 | Gang · Latino · man · 30–49 · 4 of 11 | `pool_gang_latino_m_m_04.webp` | Pending |
-| 29 | 353 | Gang · Latino · man · 30–49 · 5 of 11 | `pool_gang_latino_m_m_05.webp` | Pending |
-| 30 | 353 | Gang · Latino · man · 30–49 · 6 of 11 | `pool_gang_latino_m_m_06.webp` | Pending |
-| 31 | 354 | Gang · Latino · man · 30–49 · 7 of 11 | `pool_gang_latino_m_m_07.webp` | Pending |
-| 32 | 354 | Gang · Latino · man · 30–49 · 8 of 11 | `pool_gang_latino_m_m_08.webp` | Pending |
-| 33 | 354 | Gang · Latino · man · 30–49 · 9 of 11 | `pool_gang_latino_m_m_09.webp` | Pending |
-| 34 | 354 | Gang · Latino · man · 30–49 · 10 of 11 | `pool_gang_latino_m_m_10.webp` | Pending |
-| 35 | 354 | Gang · Latino · man · 30–49 · 11 of 11 | `pool_gang_latino_m_m_11.webp` | Pending |
-| 36 | 355 | Gang · Black · man · 30–49 · 1 of 7 | `pool_gang_black_m_m_01.webp` | Pending |
-| 37 | 355 | Gang · Black · man · 30–49 · 2 of 7 | `pool_gang_black_m_m_02.webp` | Pending |
-| 38 | 355 | Gang · Black · man · 30–49 · 3 of 7 | `pool_gang_black_m_m_03.webp` | Pending |
-| 39 | 355 | Gang · Black · man · 30–49 · 4 of 7 | `pool_gang_black_m_m_04.webp` | Pending |
-| 40 | 355 | Gang · Black · man · 30–49 · 5 of 7 | `pool_gang_black_m_m_05.webp` | Pending |
-| 41 | 356 | Gang · Black · man · 30–49 · 6 of 7 | `pool_gang_black_m_m_06.webp` | Pending |
-| 42 | 356 | Gang · Black · man · 30–49 · 7 of 7 | `pool_gang_black_m_m_07.webp` | Pending |
-| 43 | 356 | Gang · Asian · man · 18–29 · 1 of 5 | `pool_gang_asian_m_y_01.webp` | Pending |
-| 44 | 356 | Gang · Asian · man · 18–29 · 2 of 5 | `pool_gang_asian_m_y_02.webp` | Pending |
-| 45 | 356 | Gang · Asian · man · 18–29 · 3 of 5 | `pool_gang_asian_m_y_03.webp` | Pending |
-| 46 | 357 | Gang · Asian · man · 18–29 · 4 of 5 | `pool_gang_asian_m_y_04.webp` | Pending |
-| 47 | 357 | Gang · Asian · man · 18–29 · 5 of 5 | `pool_gang_asian_m_y_05.webp` | Pending |
-| 48 | 357 | Gang · Italian-American · man · 18–29 · 1 of 4 | `pool_gang_ital_m_y_01.webp` | Pending |
-| 49 | 357 | Gang · Italian-American · man · 18–29 · 2 of 4 | `pool_gang_ital_m_y_02.webp` | Pending |
-| 50 | 357 | Gang · Italian-American · man · 18–29 · 3 of 4 | `pool_gang_ital_m_y_03.webp` | Pending |
-| 51 | 358 | Gang · Italian-American · man · 18–29 · 4 of 4 | `pool_gang_ital_m_y_04.webp` | Pending |
-| 52 | 358 | Gang · any origin · man · 30–49 · 1 of 4 | `pool_gang_any_m_m_01.webp` | Pending |
-| 53 | 358 | Gang · any origin · man · 30–49 · 2 of 4 | `pool_gang_any_m_m_02.webp` | Pending |
-| 54 | 358 | Gang · any origin · man · 30–49 · 3 of 4 | `pool_gang_any_m_m_03.webp` | Pending |
-| 55 | 358 | Gang · any origin · man · 30–49 · 4 of 4 | `pool_gang_any_m_m_04.webp` | Pending |
-| 56 | 359 | Gang · white · man · 18–29 · 1 of 4 | `pool_gang_white_m_y_01.webp` | Pending |
-| 57 | 359 | Gang · white · man · 18–29 · 2 of 4 | `pool_gang_white_m_y_02.webp` | Pending |
-| 58 | 359 | Gang · white · man · 18–29 · 3 of 4 | `pool_gang_white_m_y_03.webp` | Pending |
-| 59 | 359 | Gang · white · man · 18–29 · 4 of 4 | `pool_gang_white_m_y_04.webp` | Pending |
-| 60 | 359 | Gang · Latino · woman · 18–29 · 1 of 3 | `pool_gang_latino_f_y_01.webp` | Pending |
-| 61 | 360 | Gang · Latino · woman · 18–29 · 2 of 3 | `pool_gang_latino_f_y_02.webp` | Pending |
-| 62 | 360 | Gang · Latino · woman · 18–29 · 3 of 3 | `pool_gang_latino_f_y_03.webp` | Pending |
-| 63 | 360 | Gang · Black · woman · 18–29 · 1 of 3 | `pool_gang_black_f_y_01.webp` | Pending |
-| 64 | 360 | Gang · Black · woman · 18–29 · 2 of 3 | `pool_gang_black_f_y_02.webp` | Pending |
-| 65 | 360 | Gang · Black · woman · 18–29 · 3 of 3 | `pool_gang_black_f_y_03.webp` | Pending |
-| 66 | 361 | Gang · any origin · man · 18–29 · 1 of 2 | `pool_gang_any_m_y_01.webp` | Pending |
-| 67 | 361 | Gang · any origin · man · 18–29 · 2 of 2 | `pool_gang_any_m_y_02.webp` | Pending |
-| 68 | 361 | Gang · Italian-American · man · 30–49 · 1 of 2 | `pool_gang_ital_m_m_01.webp` | Pending |
-| 69 | 361 | Gang · Italian-American · man · 30–49 · 2 of 2 | `pool_gang_ital_m_m_02.webp` | Pending |
-| 70 | 361 | Gang · Asian · man · 30–49 · 1 of 2 | `pool_gang_asian_m_m_01.webp` | Pending |
-| 71 | 362 | Gang · Asian · man · 30–49 · 2 of 2 | `pool_gang_asian_m_m_02.webp` | Pending |
-| 72 | 362 | Gang · white · man · 30–49 · 1 of 2 | `pool_gang_white_m_m_01.webp` | Pending |
-| 73 | 362 | Gang · white · man · 30–49 · 2 of 2 | `pool_gang_white_m_m_02.webp` | Pending |
-| 74 | 362 | Gang · Latino · woman · 30–49 · 1 of 2 | `pool_gang_latino_f_m_01.webp` | Pending |
-| 75 | 362 | Gang · Latino · woman · 30–49 · 2 of 2 | `pool_gang_latino_f_m_02.webp` | Pending |
-| 76 | 363 | Gang · Black · woman · 30–49 · 1 of 2 | `pool_gang_black_f_m_01.webp` | Pending |
-| 77 | 363 | Gang · Black · woman · 30–49 · 2 of 2 | `pool_gang_black_f_m_02.webp` | Pending |
-| 78 | 363 | Gang · Asian · woman · 18–29 · 1 of 2 | `pool_gang_asian_f_y_01.webp` | Pending |
-| 79 | 363 | Gang · Asian · woman · 18–29 · 2 of 2 | `pool_gang_asian_f_y_02.webp` | Pending |
-| 80 | 363 | Gang · white · woman · 18–29 · 1 of 2 | `pool_gang_white_f_y_01.webp` | Pending |
-| 81 | 364 | Gang · white · woman · 18–29 · 2 of 2 | `pool_gang_white_f_y_02.webp` | Pending |
-| 82 | 364 | Gang · Italian-American · woman · 18–29 · 1 of 2 | `pool_gang_ital_f_y_01.webp` | Pending |
-| 83 | 364 | Gang · Italian-American · woman · 18–29 · 2 of 2 | `pool_gang_ital_f_y_02.webp` | Pending |
-| 84 | 364 | Gang · Asian · woman · 30–49 · 1 of 2 | `pool_gang_asian_f_m_01.webp` | Pending |
-| 85 | 364 | Gang · Asian · woman · 30–49 · 2 of 2 | `pool_gang_asian_f_m_02.webp` | Pending |
-| 86 | 365 | Gang · any origin · woman · 18–29 · 1 of 2 | `pool_gang_any_f_y_01.webp` | Pending |
-| 87 | 365 | Gang · any origin · woman · 18–29 · 2 of 2 | `pool_gang_any_f_y_02.webp` | Pending |
-| 88 | 365 | Gang · white · woman · 30–49 · 1 of 2 | `pool_gang_white_f_m_01.webp` | Pending |
-| 89 | 365 | Gang · white · woman · 30–49 · 2 of 2 | `pool_gang_white_f_m_02.webp` | Pending |
-| 90 | 365 | Gang · Slavic · man · 18–29 · 1 of 2 | `pool_gang_slav_m_y_01.webp` | Pending |
-| 91 | 366 | Gang · Slavic · man · 18–29 · 2 of 2 | `pool_gang_slav_m_y_02.webp` | Pending |
-| 92 | 366 | Gang · Italian-American · woman · 30–49 · 1 of 2 | `pool_gang_ital_f_m_01.webp` | Pending |
-| 93 | 366 | Gang · Italian-American · woman · 30–49 · 2 of 2 | `pool_gang_ital_f_m_02.webp` | Pending |
-| 94 | 366 | Gang · any origin · woman · 30–49 · 1 of 2 | `pool_gang_any_f_m_01.webp` | Pending |
-| 95 | 366 | Gang · any origin · woman · 30–49 · 2 of 2 | `pool_gang_any_f_m_02.webp` | Pending |
-| 96 | 367 | Gang · Slavic · woman · 18–29 · 1 of 2 | `pool_gang_slav_f_y_01.webp` | Pending |
-| 97 | 367 | Gang · Slavic · woman · 18–29 · 2 of 2 | `pool_gang_slav_f_y_02.webp` | Pending |
-| 98 | 367 | Gang · Slavic · man · 30–49 · 1 of 2 | `pool_gang_slav_m_m_01.webp` | Pending |
-| 99 | 367 | Gang · Slavic · man · 30–49 · 2 of 2 | `pool_gang_slav_m_m_02.webp` | Pending |
-| 100 | 367 | Gang · Slavic · woman · 30–49 · 1 of 2 | `pool_gang_slav_f_m_01.webp` | Pending |
-| 101 | 368 | Gang · Slavic · woman · 30–49 · 2 of 2 | `pool_gang_slav_f_m_02.webp` | Pending |
+| 1 | 348 | Gang · Latino · man · 18–29 · 1 of 12 | `pool_gang_latino_m_y_01.webp` | Done (in the game, v390) |
+| 2 | 348 | Gang · Latino · man · 18–29 · 2 of 12 | `pool_gang_latino_m_y_02.webp` | Done (in the game, v390) |
+| 3 | 348 | Gang · Latino · man · 18–29 · 3 of 12 | `pool_gang_latino_m_y_03.webp` | Done (in the game, v390) |
+| 4 | 348 | Gang · Latino · man · 18–29 · 4 of 12 | `pool_gang_latino_m_y_04.webp` | Done (in the game, v390) |
+| 5 | 348 | Gang · Latino · man · 18–29 · 5 of 12 | `pool_gang_latino_m_y_05.webp` | Done (in the game, v390) |
+| 6 | 349 | Gang · Latino · man · 18–29 · 6 of 12 | `pool_gang_latino_m_y_06.webp` | Done (in the game, v390) |
+| 7 | 349 | Gang · Latino · man · 18–29 · 7 of 12 | `pool_gang_latino_m_y_07.webp` | Done (in the game, v390) |
+| 8 | 349 | Gang · Latino · man · 18–29 · 8 of 12 | `pool_gang_latino_m_y_08.webp` | Done (in the game, v390) |
+| 9 | 349 | Gang · Latino · man · 18–29 · 9 of 12 | `pool_gang_latino_m_y_09.webp` | Done (in the game, v390) |
+| 10 | 349 | Gang · Latino · man · 18–29 · 10 of 12 | `pool_gang_latino_m_y_10.webp` | Done (in the game, v390) |
+| 11 | 350 | Gang · Latino · man · 18–29 · 11 of 12 | `pool_gang_latino_m_y_11.webp` | Done (in the game, v390) |
+| 12 | 350 | Gang · Latino · man · 18–29 · 12 of 12 | `pool_gang_latino_m_y_12.webp` | Done (in the game, v390) |
+| 13 | 350 | Gang · Black · man · 18–29 · 1 of 12 | `pool_gang_black_m_y_01.webp` | Done (in the game, v390) |
+| 14 | 350 | Gang · Black · man · 18–29 · 2 of 12 | `pool_gang_black_m_y_02.webp` | Done (in the game, v390) |
+| 15 | 350 | Gang · Black · man · 18–29 · 3 of 12 | `pool_gang_black_m_y_03.webp` | Done (in the game, v390) |
+| 16 | 351 | Gang · Black · man · 18–29 · 4 of 12 | `pool_gang_black_m_y_04.webp` | Done (in the game, v390) |
+| 17 | 351 | Gang · Black · man · 18–29 · 5 of 12 | `pool_gang_black_m_y_05.webp` | Done (in the game, v390) |
+| 18 | 351 | Gang · Black · man · 18–29 · 6 of 12 | `pool_gang_black_m_y_06.webp` | Done (in the game, v390) |
+| 19 | 351 | Gang · Black · man · 18–29 · 7 of 12 | `pool_gang_black_m_y_07.webp` | Done (in the game, v390) |
+| 20 | 351 | Gang · Black · man · 18–29 · 8 of 12 | `pool_gang_black_m_y_08.webp` | Done (in the game, v390) |
+| 21 | 352 | Gang · Black · man · 18–29 · 9 of 12 | `pool_gang_black_m_y_09.webp` | Done (in the game, v390) |
+| 22 | 352 | Gang · Black · man · 18–29 · 10 of 12 | `pool_gang_black_m_y_10.webp` | Done (in the game, v390) |
+| 23 | 352 | Gang · Black · man · 18–29 · 11 of 12 | `pool_gang_black_m_y_11.webp` | Done (in the game, v390) |
+| 24 | 352 | Gang · Black · man · 18–29 · 12 of 12 | `pool_gang_black_m_y_12.webp` | Done (in the game, v390) |
+| 25 | 352 | Gang · Latino · man · 30–49 · 1 of 11 | `pool_gang_latino_m_m_01.webp` | Done (in the game, v390) |
+| 26 | 353 | Gang · Latino · man · 30–49 · 2 of 11 | `pool_gang_latino_m_m_02.webp` | Done (in the game, v390) |
+| 27 | 353 | Gang · Latino · man · 30–49 · 3 of 11 | `pool_gang_latino_m_m_03.webp` | Done (in the game, v390) |
+| 28 | 353 | Gang · Latino · man · 30–49 · 4 of 11 | `pool_gang_latino_m_m_04.webp` | Done (in the game, v390) |
+| 29 | 353 | Gang · Latino · man · 30–49 · 5 of 11 | `pool_gang_latino_m_m_05.webp` | Done (in the game, v390) |
+| 30 | 353 | Gang · Latino · man · 30–49 · 6 of 11 | `pool_gang_latino_m_m_06.webp` | Done (in the game, v390) |
+| 31 | 354 | Gang · Latino · man · 30–49 · 7 of 11 | `pool_gang_latino_m_m_07.webp` | Done (in the game, v390) |
+| 32 | 354 | Gang · Latino · man · 30–49 · 8 of 11 | `pool_gang_latino_m_m_08.webp` | Done (in the game, v390) |
+| 33 | 354 | Gang · Latino · man · 30–49 · 9 of 11 | `pool_gang_latino_m_m_09.webp` | Done (in the game, v390) |
+| 34 | 354 | Gang · Latino · man · 30–49 · 10 of 11 | `pool_gang_latino_m_m_10.webp` | Done (in the game, v390) |
+| 35 | 354 | Gang · Latino · man · 30–49 · 11 of 11 | `pool_gang_latino_m_m_11.webp` | Done (in the game, v390) |
+| 36 | 355 | Gang · Black · man · 30–49 · 1 of 7 | `pool_gang_black_m_m_01.webp` | Done (in the game, v390) |
+| 37 | 355 | Gang · Black · man · 30–49 · 2 of 7 | `pool_gang_black_m_m_02.webp` | Done (in the game, v390) |
+| 38 | 355 | Gang · Black · man · 30–49 · 3 of 7 | `pool_gang_black_m_m_03.webp` | Done (in the game, v390) |
+| 39 | 355 | Gang · Black · man · 30–49 · 4 of 7 | `pool_gang_black_m_m_04.webp` | Done (in the game, v390) |
+| 40 | 355 | Gang · Black · man · 30–49 · 5 of 7 | `pool_gang_black_m_m_05.webp` | Done (in the game, v390) |
+| 41 | 356 | Gang · Black · man · 30–49 · 6 of 7 | `pool_gang_black_m_m_06.webp` | Done (in the game, v390) |
+| 42 | 356 | Gang · Black · man · 30–49 · 7 of 7 | `pool_gang_black_m_m_07.webp` | Done (in the game, v390) |
+| 43 | 356 | Gang · Asian · man · 18–29 · 1 of 5 | `pool_gang_asian_m_y_01.webp` | Done (in the game, v390) |
+| 44 | 356 | Gang · Asian · man · 18–29 · 2 of 5 | `pool_gang_asian_m_y_02.webp` | Done (in the game, v390) |
+| 45 | 356 | Gang · Asian · man · 18–29 · 3 of 5 | `pool_gang_asian_m_y_03.webp` | Done (in the game, v390) |
+| 46 | 357 | Gang · Asian · man · 18–29 · 4 of 5 | `pool_gang_asian_m_y_04.webp` | Done (in the game, v390) |
+| 47 | 357 | Gang · Asian · man · 18–29 · 5 of 5 | `pool_gang_asian_m_y_05.webp` | Done (in the game, v390) |
+| 48 | 357 | Gang · Italian-American · man · 18–29 · 1 of 4 | `pool_gang_ital_m_y_01.webp` | Done (in the game, v390) |
+| 49 | 357 | Gang · Italian-American · man · 18–29 · 2 of 4 | `pool_gang_ital_m_y_02.webp` | Done (in the game, v390) |
+| 50 | 357 | Gang · Italian-American · man · 18–29 · 3 of 4 | `pool_gang_ital_m_y_03.webp` | Done (in the game, v390) |
+| 51 | 358 | Gang · Italian-American · man · 18–29 · 4 of 4 | `pool_gang_ital_m_y_04.webp` | Done (in the game, v390) |
+| 52 | 358 | Gang · any origin · man · 30–49 · 1 of 4 | `pool_gang_any_m_m_01.webp` | Done (in the game, v390) |
+| 53 | 358 | Gang · any origin · man · 30–49 · 2 of 4 | `pool_gang_any_m_m_02.webp` | Done (in the game, v390) |
+| 54 | 358 | Gang · any origin · man · 30–49 · 3 of 4 | `pool_gang_any_m_m_03.webp` | Done (in the game, v390) |
+| 55 | 358 | Gang · any origin · man · 30–49 · 4 of 4 | `pool_gang_any_m_m_04.webp` | Done (in the game, v390) |
+| 56 | 359 | Gang · white · man · 18–29 · 1 of 4 | `pool_gang_white_m_y_01.webp` | Done (in the game, v390) |
+| 57 | 359 | Gang · white · man · 18–29 · 2 of 4 | `pool_gang_white_m_y_02.webp` | Done (in the game, v390) |
+| 58 | 359 | Gang · white · man · 18–29 · 3 of 4 | `pool_gang_white_m_y_03.webp` | Done (in the game, v390) |
+| 59 | 359 | Gang · white · man · 18–29 · 4 of 4 | `pool_gang_white_m_y_04.webp` | Done (in the game, v390) |
+| 60 | 359 | Gang · Latino · woman · 18–29 · 1 of 3 | `pool_gang_latino_f_y_01.webp` | Done (in the game, v390) |
+| 61 | 360 | Gang · Latino · woman · 18–29 · 2 of 3 | `pool_gang_latino_f_y_02.webp` | Done (in the game, v390) |
+| 62 | 360 | Gang · Latino · woman · 18–29 · 3 of 3 | `pool_gang_latino_f_y_03.webp` | Done (in the game, v390) |
+| 63 | 360 | Gang · Black · woman · 18–29 · 1 of 3 | `pool_gang_black_f_y_01.webp` | Done (in the game, v390) |
+| 64 | 360 | Gang · Black · woman · 18–29 · 2 of 3 | `pool_gang_black_f_y_02.webp` | Done (in the game, v390) |
+| 65 | 360 | Gang · Black · woman · 18–29 · 3 of 3 | `pool_gang_black_f_y_03.webp` | Done (in the game, v390) |
+| 66 | 361 | Gang · any origin · man · 18–29 · 1 of 2 | `pool_gang_any_m_y_01.webp` | Done (in the game, v390) |
+| 67 | 361 | Gang · any origin · man · 18–29 · 2 of 2 | `pool_gang_any_m_y_02.webp` | Done (in the game, v390) |
+| 68 | 361 | Gang · Italian-American · man · 30–49 · 1 of 2 | `pool_gang_ital_m_m_01.webp` | Done (in the game, v390) |
+| 69 | 361 | Gang · Italian-American · man · 30–49 · 2 of 2 | `pool_gang_ital_m_m_02.webp` | Done (in the game, v390) |
+| 70 | 361 | Gang · Asian · man · 30–49 · 1 of 2 | `pool_gang_asian_m_m_01.webp` | Done (in the game, v390) |
+| 71 | 362 | Gang · Asian · man · 30–49 · 2 of 2 | `pool_gang_asian_m_m_02.webp` | Done (in the game, v390) |
+| 72 | 362 | Gang · white · man · 30–49 · 1 of 2 | `pool_gang_white_m_m_01.webp` | Done (in the game, v390) |
+| 73 | 362 | Gang · white · man · 30–49 · 2 of 2 | `pool_gang_white_m_m_02.webp` | Done (in the game, v390) |
+| 74 | 362 | Gang · Latino · woman · 30–49 · 1 of 2 | `pool_gang_latino_f_m_01.webp` | Done (in the game, v390) |
+| 75 | 362 | Gang · Latino · woman · 30–49 · 2 of 2 | `pool_gang_latino_f_m_02.webp` | Done (in the game, v390) |
+| 76 | 363 | Gang · Black · woman · 30–49 · 1 of 2 | `pool_gang_black_f_m_01.webp` | Done (in the game, v390) |
+| 77 | 363 | Gang · Black · woman · 30–49 · 2 of 2 | `pool_gang_black_f_m_02.webp` | Done (in the game, v390) |
+| 78 | 363 | Gang · Asian · woman · 18–29 · 1 of 2 | `pool_gang_asian_f_y_01.webp` | Done (in the game, v390) |
+| 79 | 363 | Gang · Asian · woman · 18–29 · 2 of 2 | `pool_gang_asian_f_y_02.webp` | Done (in the game, v390) |
+| 80 | 363 | Gang · white · woman · 18–29 · 1 of 2 | `pool_gang_white_f_y_01.webp` | Done (in the game, v390) |
+| 81 | 364 | Gang · white · woman · 18–29 · 2 of 2 | `pool_gang_white_f_y_02.webp` | Done (in the game, v390) |
+| 82 | 364 | Gang · Italian-American · woman · 18–29 · 1 of 2 | `pool_gang_ital_f_y_01.webp` | Done (in the game, v390) |
+| 83 | 364 | Gang · Italian-American · woman · 18–29 · 2 of 2 | `pool_gang_ital_f_y_02.webp` | Done (in the game, v390) |
+| 84 | 364 | Gang · Asian · woman · 30–49 · 1 of 2 | `pool_gang_asian_f_m_01.webp` | Done (in the game, v390) |
+| 85 | 364 | Gang · Asian · woman · 30–49 · 2 of 2 | `pool_gang_asian_f_m_02.webp` | Done (in the game, v390) |
+| 86 | 365 | Gang · any origin · woman · 18–29 · 1 of 2 | `pool_gang_any_f_y_01.webp` | Done (in the game, v390) |
+| 87 | 365 | Gang · any origin · woman · 18–29 · 2 of 2 | `pool_gang_any_f_y_02.webp` | Done (in the game, v390) |
+| 88 | 365 | Gang · white · woman · 30–49 · 1 of 2 | `pool_gang_white_f_m_01.webp` | Done (in the game, v390) |
+| 89 | 365 | Gang · white · woman · 30–49 · 2 of 2 | `pool_gang_white_f_m_02.webp` | Done (in the game, v390) |
+| 90 | 365 | Gang · Slavic · man · 18–29 · 1 of 2 | `pool_gang_slav_m_y_01.webp` | Done (in the game, v390) |
+| 91 | 366 | Gang · Slavic · man · 18–29 · 2 of 2 | `pool_gang_slav_m_y_02.webp` | Done (in the game, v390) |
+| 92 | 366 | Gang · Italian-American · woman · 30–49 · 1 of 2 | `pool_gang_ital_f_m_01.webp` | Done (in the game, v390) |
+| 93 | 366 | Gang · Italian-American · woman · 30–49 · 2 of 2 | `pool_gang_ital_f_m_02.webp` | Done (in the game, v390) |
+| 94 | 366 | Gang · any origin · woman · 30–49 · 1 of 2 | `pool_gang_any_f_m_01.webp` | Done (in the game, v390) |
+| 95 | 366 | Gang · any origin · woman · 30–49 · 2 of 2 | `pool_gang_any_f_m_02.webp` | Done (in the game, v390) |
+| 96 | 367 | Gang · Slavic · woman · 18–29 · 1 of 2 | `pool_gang_slav_f_y_01.webp` | Done (in the game, v390) |
+| 97 | 367 | Gang · Slavic · woman · 18–29 · 2 of 2 | `pool_gang_slav_f_y_02.webp` | Done (in the game, v390) |
+| 98 | 367 | Gang · Slavic · man · 30–49 · 1 of 2 | `pool_gang_slav_m_m_01.webp` | Done (in the game, v390) |
+| 99 | 367 | Gang · Slavic · man · 30–49 · 2 of 2 | `pool_gang_slav_m_m_02.webp` | Done (in the game, v390) |
+| 100 | 367 | Gang · Slavic · woman · 30–49 · 1 of 2 | `pool_gang_slav_f_m_01.webp` | Done (in the game, v390) |
+| 101 | 368 | Gang · Slavic · woman · 30–49 · 2 of 2 | `pool_gang_slav_f_m_02.webp` | Done (in the game, v390) |
 
 ### Group 18 — Pool for everyone else — the motorcycle clubs (0/27)
 

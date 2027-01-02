@@ -29,12 +29,14 @@ ok(r.E>=8&&r.f0&&r.f0.p==="qp"&&r.f0.kg>0,"a line carries its product and its ki
 await p.evaluate(()=>manage("ops","Cargo"));await p.waitForTimeout(250);
 r=await p.evaluate(()=>{const v=$("#v-ops"),g=v.querySelector(".cg74"),R=g.getBoundingClientRect();const lab=[...g.querySelectorAll(".el74")],nodes=[...g.querySelectorAll(".nd74")];
 	return {paths:g.querySelectorAll(".ln74 path").length,dots:g.querySelectorAll(".ln74 circle").length,lab:lab.length,inside:lab.concat(nodes).every(e=>{const r=e.getBoundingClientRect();return r.left>=R.left-2&&r.right<=R.right+2&&r.top>=R.top-2&&r.bottom<=R.bottom+2;}),fit:v.scrollHeight-v.clientHeight<=2&&v.scrollWidth<=v.clientWidth+1,loose:g.querySelectorAll(".nd74.loose").length,cards:v.querySelectorAll(".v9sum > *").length,pager:!!g.querySelector(".pg71")};});
-ok(r.paths>=8&&r.lab>=6&&r.dots>=4,"lines, moving dots and kilo labels are drawn ("+r.paths+" / "+r.dots+" / "+r.lab+")");ok(r.inside&&r.fit&&!r.pager,"everything sits inside the chart; the page does not scroll");ok(r.loose>=1&&r.cards<=6,"the loose end is marked red; one row of cards");
+ok(r.paths===0&&r.lab===0,"all buildings without a line (v390) ("+r.paths+" / "+r.dots+" / "+r.lab+")");ok(r.inside&&r.fit&&!r.pager,"everything sits inside the chart; the page does not scroll");ok(r.loose>=1&&r.cards<=6,"the loose end is marked red; one row of cards");
 await p.screenshot({path:'shots/v74_cargo.png'});
 await p.hover('#v-ops .nd74[data-n74="stash"]');
-r=await p.evaluate(()=>{const g=$("#v-ops .cg74");return {hov:g.classList.contains("hov"),on:g.querySelectorAll(".e74.on").length,all:g.querySelectorAll(".e74").length};});
-ok(r.hov&&r.on>=1&&r.on<r.all,"hover a box: only its lines stay lit ("+r.on+" of "+r.all+")");await p.screenshot({path:'shots/v74_cargo_hover.png'});
+r=await p.evaluate(()=>{const g=$("#v-ops .cg74");return {hov:g.classList.contains("hov"),on:g.querySelectorAll(".nd74.on").length,all:g.querySelectorAll(".nd74").length};});
+ok(r.hov&&r.on>=2&&r.on<r.all,"hover a box: only what it is linked to stays lit ("+r.on+" of "+r.all+")");await p.screenshot({path:'shots/v74_cargo_hover.png'});
 await p.mouse.move(5,700);
+r=await p.evaluate(async()=>{const w=cargo74().cols[2].filter(n=>!n.virt&&n.nl)[0];focus390(w.id);renderPage("ops");await new Promise(r=>setTimeout(r,120));const g=$("#v-ops .tr390"),q=s=>g?g.querySelectorAll(s).length:0,o={p:q(".ln74 path"),l:q(".el74"),d:q(".ln74 circle"),c:q("[data-k390]")};focus390("");renderPage("ops");return o;});
+ok(r.p>=2&&r.p===r.c-1&&r.l>=1&&r.d>=1,"a click on a box draws its tree: lines, moving dots and kilo labels ("+r.p+" / "+r.d+" / "+r.l+")");
 r=await p.evaluate(async()=>{const id=G.own.find(x=>x.k==="wh").id;$(`#v-ops .nd74[data-n74="${id}"]`).click();await new Promise(r=>setTimeout(r,60));const s=G.ui.cg386.sel===id;$('#v-ops [data-c386="file"]').click();await new Promise(r=>setTimeout(r,60));const on=$("#modal").classList.contains("on");$("#modal").classList.remove("on");$('#v-ops [data-c386="x"]').click();return s&&on;});
 ok(r,"a click picks the building, 📂 FILE opens its file (v386)");
 r=await p.evaluate(()=>{const L=G.own.find(x=>x.k==="lab");for(let i=0;i<14;i++)G.own.push(Object.assign({},L,{id:"ownL"+i,name:"Lab — Extra "+i,to:null}));manage("ops","Cargo");const g=$("#v-ops .cg74"),v=$("#v-ops");const n=g.querySelectorAll(".cl74")[1].querySelectorAll(".nd74").length,more=!!g.querySelector('[data-g386="1|1"]');G.own=G.own.filter(o=>!/^ownL/.test(o.id));return {n,more,fit:v.scrollHeight-v.clientHeight<=2};});

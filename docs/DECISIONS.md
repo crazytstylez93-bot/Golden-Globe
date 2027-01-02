@@ -1086,3 +1086,7 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 **2 January 2027, v388 (Session 153), the owner's words:** "Yes that correct for the farm prices, also implement these pictures that have been made." [DECIDED]: farms 350,000 / 1,000,000 / 2,400,000 stay.
 
 **2 January 2027, v389 (Session 153), the owner's words:** "Yes do that. Also merge" [DECIDED]: the picture of a vehicle switches between outside and inside with one click; v387 to v389 into `main`.
+
+**2 January 2027, v390 (Session 153), the owner's words:** "Do a full financial test run to see if everythkngjin good connected and the right prices are removed and kept. And Aldo a full logistic test run to see if every kg is correctly distributed and profit there correctly given"; the 101 gang portraits: "add these also" [DECIDED]. Goods of one warehouse that go home on the same day share one plane or boat: this is what the page promised (a charter plane: $120,000 a trip, 1,500 kg), so it was repaired, not asked.
+
+**2 January 2027, v390 (Session 153), the owner's words:** "is there no way to devide trees of logistics here so lines do not cross and overlap each other? by some cliking open system for those dorectly connected to each other?" [DECIDED]: Cargo shows all buildings without lines; a click opens the tree of one building, branch by branch. Supersedes the lines over the whole page of v386.

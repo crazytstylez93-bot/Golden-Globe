@@ -1140,3 +1140,7 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **Moved from the handover with v382:** v381: 📀 PUSH ALBUM: the singles without an album go on one, the calendar fills with booth days up to the chosen day. v380: 🎶 pre-releases, duets and song pushes in the streaming buildings, ten upgrades. v379: 💵 who shares in the haul of a heist or a raid costs no hiring fee. v378: 💋 Silk Vice stands in Virelli Cultural Holdings again. v376: 80 vehicles for sale, options for all, the whole car list on jobs. v375: ⚙️ options and templates for the 58 convoy cars, CAR SAFETY, FLAIR, covers of songs, 116 car and 80 star pictures.
 
 **Moved from the handover with v383:** v381: 📀 PUSH ALBUM. v380: 🎶 streaming activities and upgrades. v379: who shares in the haul costs no hiring fee. v378: 💋 Silk Vice.
+
+## Moved from the handover with v390 (2 January 2027)
+
+v316: 620 asks (`docs/ASKS.md`), `scale316`. v315: bonds. v314: uncles a star higher. v313: ❤️ SEDUCE, timers on gifts, talents of skipped ranks. **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
