@@ -703,7 +703,7 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [x] (1 January 2027: "ok" — kept) **Missed pay:** half of the officials walk, the other half work that month unpaid. Recommended: keep.
 - [x] (1 January 2027: "ok" — left) **What officials take off the danger of a job** counts on missions; on raids and heists only when the police arrives. Recommended: leave.
 - [x] (v386: they take upgrades) **Nonna's two pizzerias and Nonna's Cuts** cannot be upgraded. Recommended: allow, in a later version.
-- [ ] **Assunta Russo:** her name is his call. **Maria Dellepiane (14)** has the name of her mother.
+- [x] (v387: "CHOSE" — Fortunato Russo; the daughter is Patricia Dellepiane) **Assunta Russo:** her name is his call. **Maria Dellepiane (14)** has the name of her mother.
 
 ## v385 — the ledger (Session 153)
 
@@ -711,5 +711,9 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 ## v386 — the chain (Session 153)
 
-- [ ] **Research points:** one scientist gives 1 to 4 points a month (random, not his stars), a lab has one scientist and a head. Discovery (20 points) takes 5 to 20 months, a whole own product (about 1,000 points) 21 to 83 years with one lab. Recommended: 5 points a star a month, and one kind of stars. The kilos asked (1 to 4 a phase) are fine.
-- [ ] **Sets that sell for us** sell every known product except Queens Powder. Meant so?
+- [x] (v387, 2 January 2027: "YES" — five points a star) **Research points:** one scientist gives 1 to 4 points a month (random, not his stars), a lab has one scientist and a head. Discovery (20 points) takes 5 to 20 months, a whole own product (about 1,000 points) 21 to 83 years with one lab. Recommended: 5 points a star a month, and one kind of stars. The kilos asked (1 to 4 a phase) are fine.
+- [x] (v387: "THEY SHOULD SELL EACH DESIGNER DRUG POSSIBLE") **Sets that sell for us** sell every known product except Queens Powder. Meant so?
+
+## v387 — farms, labs, research (Session 153)
+
+- [ ] The new prices and the upkeep of the farms are [PROPOSED]: right, or cheaper still?

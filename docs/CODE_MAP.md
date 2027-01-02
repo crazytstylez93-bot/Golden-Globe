@@ -759,3 +759,8 @@ Each version adds its entry here (one bullet, `- **vNN:** …`), at the end, in 
   - **Nonna's shops:** `own38("home:piz1")` = a stored stand-in `shop386(id)`, `hb386(x)` what its upgrades earn, `homes247` hands the levels on (washing).
   - **In place:** `V302.sf[0]` .1; Monthly Overview has direct `h3` heads, so one row of tabs.
   - **Trap:** a test that skips days calls `tickShips()` too (ships land on the clock, not in `dayTick`).
+- **v387:** FARMS CHEAPER, LABS DEARER, RESEARCH BY STARS (Session 153; `V387.rp` = 5; state `G.v387` = {} marks an upgraded save).
+  - **In place, prices:** `CATALOGUE` and `SPECS`: farms 350,000 / 1,000,000 / 2,400,000, a month 60,000 / 150,000 / 350,000; the set-up of the five labs (Anatra 200,000, Gallina 265,000, Capra 680,000, Porco 1,120,000, Terra 2,660,000).
+  - **In place, research:** `lc56Skill(n)` = `sci25(n)` (the stars on his file; before: a dice roll of its own), points `rp387(n)`; `lc56Step`, `lc56Labs`, `lc56Bench`; `resPop83` shows RP A MONTH and the months of each research.
+  - **In place, sets:** `muscleRaw82` and the old affiliate page offer every known product, Queens Powder too; the offers of `tickCrown167` choose among all known designer drugs.
+  - **Names:** a row in `TRE358` (`ndr:60=5.0`, Fortunato Russo, portrait through `PX358`); `famOf41` (v231): a child or a spouse with a name that is taken in the family gets `kid387(n,x,nm)`.

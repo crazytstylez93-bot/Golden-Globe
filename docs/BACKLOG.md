@@ -651,4 +651,4 @@ After the war, in four sessions (v287 to v290): **`docs/MUSIC_PLAN.md`**. Read i
 - [ ] **The 80 inside pictures of the fleet** (`docs/FLEET_PICTURES_INSIDE.md`): into `images/fleet/` as `<key>_in.webp`, then `python3 tools/pictures.py`.
 - [x] **The ledger (v385, Session 153):** every cost and every income under its right name; The Budget, Monthly Overview, Dirty Cash, the label and the holdings say the same as the ledger; HIRE shows the flight; the buttons of gangs, officials and cases use the functions of today.
 - [x] **The chain (v386, Session 153):** farm, lab, warehouse, trap house and team linked by clicks on one page; stocks, trips and teams counted right; designer drugs for street teams; the month that ended; upgrades for Nonna's shops; a safe house found 10 % a look.
-- [ ] **Research points** (`docs/OPEN_POINTS.md` › v386): wait for his answer.
+- [x] **Farms cheaper, labs dearer, research by stars, sets deal every designer drug** (v387, Session 153).
