@@ -56,15 +56,15 @@ ok(r.r===r.top||r.up,"over the months they climb to the top rank ("+r.prom+" pro
 /* 5. the family pizzeria's file */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");openLocation("piz1");const M=$("#modal");const ff=!!M.querySelector(".ff87"),rows=[...M.querySelectorAll(".bxl39b")].map(x=>x.textContent.trim());
 	M.querySelector("[data-ba39b^='jb87']").click();const jb=!!$("#modal .jb87p");const t=$("#modal h3").textContent;return {ff,rows,jb,t};});
-ok(r.ff&&["The family","Jobs","Security crew","Vehicles"].every(k=>r.rows.some(x=>x.includes(k))),"the family pizzeria opens a real file: "+r.rows.join(" · "));
+ok(r.ff&&["The family","Jobs","Security teams","Vehicles"].every(k=>r.rows.some(x=>x.includes(k))),"the family pizzeria opens a real file: "+r.rows.join(" · "));
 ok(r.jb&&/Pizzeria/.test(r.t),"its ＋ opens the pizzeria's jobs ("+r.t+")");
 await p.evaluate(()=>{$("#modal").classList.remove("on");openLocation("piz1");});await p.waitForTimeout(300);await shot("piz");
 /* 6. guards on one building */
 r=await p.evaluate(id=>{const c0=clean()+G.dirty,ok1=ACT87.guard(id,2,1),c1=clean()+G.dirty,g=gd87(id),h1=gHold87(id);ACT87.guard(id,2,4);const h2=gHold87(id);
-	openLocation(id);const row=$("#modal [data-ba39b^='gd87']");row.click();const pop=!!$("#modal .gd87p"),chips=$$("#modal .sz344").length;/* v344: one security crew, four sizes */
+	openLocation(id);const row=$("#modal [data-ba39b^='gd87']");row.click();const pop=!!$("#modal .gd87p"),chips=$$("#modal [data-gp87]").length;/* v390: three kinds of teams */
 	return {pr:price344(1),ok1,paid:Math.round(c0-c1),n:g.n,h1,h2,pop,chips,slots:gSlots87(id)};},ids.trap);
 ok(r.ok1&&r.paid>0&&r.paid<=r.pr,"a head guard and one guard cost at most a month ("+r.paid+" of "+r.pr+")");
-ok(r.h2>r.h1,"better gear stops more ("+Math.round(r.h1*100)+"% → "+Math.round(r.h2*100)+"%)");ok(r.pop&&r.chips===4,"the security window picks the men and the four sizes");
+ok(r.h2>r.h1,"better gear stops more ("+Math.round(r.h1*100)+"% → "+Math.round(r.h2*100)+"%)");ok(r.pop&&r.chips===3,"the security window offers the three kinds of teams");
 await p.waitForTimeout(200);await shot("guard");
 /* 7. a strike on a guarded building */
 r=await p.evaluate(id=>{let rep=0,hit=0;const keep=strikeBack;for(let i=0;i<30;i++){G.v87.gd[id]={n:3,eq:4,d:0};const t={id:"tx87"+i,f:laGangs()[0],dist:G.own.find(o=>o.id===id).dist,own:id,strike:Math.floor(G.t),made:0};const d0=G.dirty;strikeBack(t,Math.floor(G.t));if((G.v87.gd[id]||{n:0}).n===3)rep++;else hit++;}
@@ -73,11 +73,11 @@ r=await p.evaluate(id=>{let rep=0,hit=0;const keep=strikeBack;for(let i=0;i<30;i
 ok(r.rep>15&&r.hit>0,"guards drive off most strikes ("+r.rep+" held, "+r.hit+" got through and cost a guard)");ok(r.bare>0,"without guards the strike lands ("+r.bare+"/5)");
 /* 8. GUARD ALL per city: priority, the bill, pay, stand down; other cities untouched */
 r=await p.evaluate(()=>{const lab=G.own.find(o=>o.k==="lab");const city=city87(lab.id);ACT87.guard(lab.id,1,0);ACT87.down("Los Angeles");
-	ACT87.pri("Los Angeles","stock");const P=plan87("Los Angeles",2),first=grp87(P.rows[0].bid);ACT87.pri("Los Angeles","fam");const P2=plan87("Los Angeles",2),f2=grp87(P2.rows[0].bid);
-	guardPop87("Los Angeles");const M=$("#modal"),pop=!!M.querySelector(".gc87p"),rows=M.querySelectorAll(".g344:not(.gr87h)").length;
+	ACT87.pri("Los Angeles","stock");const P=plan87("Los Angeles"),first=grp87(P.rows[0].bid);ACT87.pri("Los Angeles","fam");const P2=plan87("Los Angeles"),f2=grp87(P2.rows[0].bid);
+	guardPop87("Los Angeles");const M=$("#modal"),pop=!!M.querySelector(".gc87p"),rows=M.querySelectorAll("[data-rw390]").length;
 	/* short of money: only the first buildings get guards */
-	const kc=G.cash,kb=G.bank,kd=G.dirty;G.cash=P2.rows[0].c+P2.rows[1].c+10;G.bank=0;G.dirty=0;const P3=plan87("Los Angeles",2);const okN=P3.rows.filter(x=>x.ok).length;G.cash=kc;G.bank=kb;G.dirty=kd;
-	const py=!!M.querySelector("[data-py87]");ACT87.all("Los Angeles",2);const all=py&&bldIn87("Los Angeles").every(b=>gd87(b).n>1);const lab1=gd87(lab.id).n;
+	const kc=G.cash,kb=G.bank,kd=G.dirty;G.cash=P2.rows[0].c+P2.rows[1].c+10;G.bank=0;G.dirty=0;const P3=plan87("Los Angeles");const okN=P3.rows.filter(x=>x.ok).length;G.cash=kc;G.bank=kb;G.dirty=kd;
+	const py=!!M.querySelector("[data-py87]");ACT87.all("Los Angeles");const all=py&&bldIn87("Los Angeles").every(b=>gd87(b).n>1);const lab1=gd87(lab.id).n;
 	ACT87.down("Los Angeles");const down=bldIn87("Los Angeles").every(b=>!gd87(b).n);return {city,first,f2,pop,rows,okN,all,lab1,down,lab2:gd87(lab.id).n,n:bldIn87("Los Angeles").length};});
 ok(r.first==="stock"&&r.f2==="fam","the city's priority decides the order (stock first → "+r.first+", family first → "+r.f2+")");
 ok(r.pop&&r.rows===r.n,"GUARD ALL shows the bill for every building in the city first ("+r.rows+")");
@@ -89,7 +89,7 @@ r=await p.evaluate(id=>{$("#modal").classList.remove("on");const f=laGangs()[0];
 	const N=needsAll64().find(x=>String(x.id).startsWith("gd87:"));if(N)go64(N);const np=!!$("#modal .gc87p");$("#modal").classList.remove("on");
 	openLocation(id);const seal=!!$("#modal .bf39b .ws87");$("#modal").classList.remove("on");
 	manage("under","Street War");const strip=!!$("#v-under .gs87 [data-gc87]");const dc=dcard66(G.own.find(o=>o.id===id).dist);
-	ACT87.all("Los Angeles",1);const gk=Object.keys(G.v87.gd)[0];if(gk)G.v87.gd[gk].n+=2;const w0=(G.out14||{}).gd87||0,x0=(G.out14||{}).war87||0;gMonthly87();const wages=((G.out14||{}).gd87||0)-w0,cut=((G.out14||{}).war87||0)-x0;
+	ACT87.all("Los Angeles");const gk=Object.keys(G.v87.gd)[0];if(gk)G.v87.gd[gk].n+=2;const w0=(G.out14||{}).gd87||0,x0=(G.out14||{}).war87||0;gMonthly87();const wages=((G.out14||{}).gd87||0)-w0,cut=((G.out14||{}).war87||0)-x0;
 	const kc=G.cash,kb=G.bank,kd=G.dirty;G.cash=0;G.bank=0;G.dirty=0;const before=Object.values(G.v87.gd).reduce((s,g)=>s+g.n,0);gMonthly87();const after=Object.values(G.v87.gd).reduce((s,g)=>s+g.n,0);G.cash=kc;G.bank=kb;G.dirty=kd;
 	G.rel[f]=0;return {was,w,N:!!N,np,seal,strip,dc:/data-gc87/.test(dc),wages,cut,before,after};},ids.front);
 ok(r.w,"a gang at −80 puts Los Angeles at war");ok(r.N&&r.np,"Needs you shows the war; GO opens GUARD ALL for the city");ok(r.seal,"the building file carries the ⚔️ AT WAR seal");
@@ -130,6 +130,7 @@ r=await p.evaluate(ids=>{$("#modal").classList.remove("on");const wh=G.own.find(
 	const T=recv43(wh.id).filter(B=>B&&typeof B==="object"&&B.k==="trap").map(B=>B.id).slice(0,3),P=round87b(VBY[f.v],wh,T);
 	fleetPop87(wh.id);FL87[wh.id]=f.id;fleetPop87(wh.id);const M=$("#modal");M.querySelector('[data-rm87b="1"]').click();
 	T.forEach(id=>$("#modal").querySelector('[data-tr87b="'+id+'"]').click());const legs=$$("#modal .lg87b").length,cards=$$("#modal .rs87b").length;$("#modal [data-rs87b]").click();
+	/* v390: hired men stand there first, ours take a place by PUT OURS IN */ACT87.guard(wh.id,3,1);v10AddRecruit("Guard T87","street",[6,6,6,6,null],["enforcer","guard"],70,1200);ACT87.our390(wh.id,tms390(wh.id)[0].i);
 	const g=Object.values(G.v87.gd).find(x=>(x.w||[]).length),gn=g?g.w[0]:"";
 	return {ld:load87b(semi),full:semi.cap+semi.hc,pl:load87b(pl),plf:pl.cap+(pl.hc||0),per:R.per,rm:R.rm,why:R.why,mo:kgMo43(semi,wh,tr),lab:L&&L.space,T:T.length,ok:P.ok,loops:P.loops,km:P.km,legs,cards,st:(f.st87b||[]).length,to:f.to43===(f.st87b||[])[0],
 		gn,gst:gn?crewStatus(gn):"",gt:gn?titles24(gn).some(t=>/Guard/.test(t[1])):false,S:places87b("pz46b_1"),Lz:["S","M","L"].map(z=>Object.values(V87B.seats[z]).reduce((a,b)=>a+b,0))};},ids);

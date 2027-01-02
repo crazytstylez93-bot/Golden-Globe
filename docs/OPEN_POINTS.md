@@ -719,3 +719,13 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [x] (2 January 2027: "Yes that correct for the farm prices") The farm prices stay.
 
 - [ ] The new prices and the upkeep of the farms are [PROPOSED]: right, or cheaper still?
+
+## v390 — the run of money and goods (Session 153)
+
+- [ ] **Extra product in a lab:** a good crew and the upgrade for purity make a third more Gold Rocks or Liquid Gold from the same kilos of Queens Powder. By design; kept.
+
+## v391 to v393 — the casinos (Session 153)
+
+- [x] (2 January 2027) **Eight pictures of the inside** are in.
+- [x] (2 January 2027: "there should be no casino payments") No payment in parts any more.
+- [ ] The numbers marked [PROPOSED] in `docs/DECISIONS.md` › v391.

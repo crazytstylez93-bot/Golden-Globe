@@ -1140,3 +1140,9 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **Moved from the handover with v382:** v381: 📀 PUSH ALBUM: the singles without an album go on one, the calendar fills with booth days up to the chosen day. v380: 🎶 pre-releases, duets and song pushes in the streaming buildings, ten upgrades. v379: 💵 who shares in the haul of a heist or a raid costs no hiring fee. v378: 💋 Silk Vice stands in Virelli Cultural Holdings again. v376: 80 vehicles for sale, options for all, the whole car list on jobs. v375: ⚙️ options and templates for the 58 convoy cars, CAR SAFETY, FLAIR, covers of songs, 116 car and 80 star pictures.
 
 **Moved from the handover with v383:** v381: 📀 PUSH ALBUM. v380: 🎶 streaming activities and upgrades. v379: who shares in the haul costs no hiring fee. v378: 💋 Silk Vice.
+
+## Moved from the handover with v390 (2 January 2027)
+
+v316: 620 asks (`docs/ASKS.md`), `scale316`. v315: bonds. v314: uncles a star higher. v313: ❤️ SEDUCE, timers on gifts, talents of skipped ranks. **v312: linked tabs ⧉, full screen ⛶.** v311: the job report, real prices, a crew keeps its things. v310: churches, 60 gifts. v309: cheap extras for a job. v308: the Family tree, pay by share, WANTS, COLLECT ALL. v307: map views with a name.
+
+**Moved from the handover on 2 January 2027 (v390):** v377: 🛫 12 jets, 8 yachts, rented parking, FLEETS for tours (buses, security, trucks, jets; own ones cost only petrol), our own jet and yacht on trips; 100 inside pictures wait (`docs/FLEET_PICTURES_INSIDE.md`, `JETS_YACHTS_PICTURES_INSIDE.md`). v374: 🎵 the new music engine plays every song, old ones too (`docs/NEW_MUSIC_ENGINE.md`). v373: 🌳 the skill trees of show business: three branches a trade, four for artists, two points a star, great moments, a crown once a year (`TREE373`).
